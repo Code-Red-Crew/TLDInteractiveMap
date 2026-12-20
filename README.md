@@ -54,9 +54,22 @@ Marker `x` and `y` are pixels in the map image, measured from its top-left corne
 
 Keep changes simple, avoid duplication, build reusable pieces where it makes sense, and give each component or function one job.
 
-Create a branch, then open a pull request against `main`. CI checks formatting, linting, types, tests and the build. Merges to `main` are deployed to GitHub Pages.
+Branch from `develop` and open a pull request back into it. CI checks formatting, linting, types, tests and the build.
+
+| Branch                                           | Purpose                                    | Merges into            |
+| ------------------------------------------------ | ------------------------------------------ | ---------------------- |
+| `main`                                           | The live site, deployed on every merge     |                        |
+| `develop`                                        | Finished work waiting for the next release | `main`                 |
+| `feat/*`, `fix/*`, `data/*`, `docs/*`, `chore/*` | Everyday work                              | `develop`              |
+| `hotfix/*`                                       | Urgent fixes for the live site             | `main`, then `develop` |
+
+Everyday branches are squashed. Releases and hotfixes use a merge commit.
 
 Only add map images and data that you made yourself or have permission to use. Do not commit files extracted from the game.
+
+## License
+
+The code is available under the [MIT License](LICENSE). It does not cover The Long Dark itself, or map images and data credited to other authors.
 
 ## Disclaimer
 
