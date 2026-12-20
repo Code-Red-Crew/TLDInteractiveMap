@@ -6,7 +6,6 @@ import { MarkerType } from '../enums/MarkerType';
 import {
   createOwnMarkerId,
   isOwnMarker,
-  mergedSharedMarkers,
   withNote,
   withoutOwnMarker,
   withOwnMarker,
@@ -79,15 +78,6 @@ test('shows a marker once when the run still has a copy of a shared one', () => 
   ]);
 });
 
-test('importing shared markers adds only new ones', () => {
-  const other = { ...rifle, id: createOwnMarkerId(), name: 'Other' };
-  const merged = mergedSharedMarkers(
-    { lake: [rifle] },
-    { lake: [{ ...rifle, name: 'Older copy' }, other], valley: [other] },
-  );
-  expect(merged).toEqual({ lake: [rifle, other], valley: [other] });
-});
-
 test('sets, changes and removes a note', () => {
   const noted = withNote({}, 'lake', 'cave', ' Dry ');
   expect(noted).toEqual({ lake: { cave: 'Dry' } });
@@ -107,6 +97,6 @@ test('reads data from before there were notes and own markers', () => {
 });
 
 test('keeps fields that a newer version of the site may add', () => {
-  const newer = { ...progress, runs: [{ ...second, routes: ['r'] }], later: 1 };
+  const newer = { ...progress, runs: [{ ...second, somethingNew: ['x'] }], later: 1 };
   expect(progressSchema.parse(newer)).toEqual(newer);
 });

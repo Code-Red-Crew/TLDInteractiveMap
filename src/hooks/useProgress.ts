@@ -7,6 +7,7 @@ import {
   foundMarkersSchema,
   progressSchema,
   type FoundMarkers,
+  type Route,
   type Run,
 } from '../data/progress';
 import { ImportProblem } from '../enums/ImportProblem';
@@ -22,6 +23,7 @@ import {
   withImportedRuns,
 } from '../utils/progressFile';
 import { withNote, withoutOwnMarker, withOwnMarker } from '../utils/ownMarkers';
+import { withoutRoute, withRoute } from '../utils/routes';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
 import { createStoredValue } from './createStoredValue';
 
@@ -73,6 +75,12 @@ const actions = {
   },
   deleteOwnMarker(regionId: string, markerId: string) {
     stored.update((progress) => withoutOwnMarker(progress, regionId, markerId));
+  },
+  saveRoute(regionId: string, route: Route, shared: boolean) {
+    stored.update((progress) => withRoute(progress, regionId, route, shared));
+  },
+  deleteRoute(regionId: string, routeId: string) {
+    stored.update((progress) => withoutRoute(progress, regionId, routeId));
   },
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));

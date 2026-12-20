@@ -1,26 +1,34 @@
 import { lazy, Suspense, useState } from 'react';
-import { AddMarkerControl } from './components/editor/AddMarkerControl';
+import { MapToolbar } from './components/editor/MapToolbar';
 import { MarkerEditor } from './components/editor/MarkerEditor';
+import { RouteEditor } from './components/editor/RouteEditor';
+import { MapClicks } from './components/map/MapClicks';
 import { MapView } from './components/map/MapView';
+import { RouteDraft } from './components/map/RouteDraft';
+import { RouteLine } from './components/map/RouteLine';
 import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
 import { ModeSelect } from './components/sidebar/ModeSelect';
+import { RouteList } from './components/sidebar/RouteList';
 import { Sidebar } from './components/sidebar/Sidebar';
 import { SelectField } from './components/ui/SelectField';
 import { MARKER_TYPES } from './constants/markers';
 import { regions } from './data/regions';
 import type { Marker } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
+import { useEditor } from './hooks/useEditor';
 import { useProgress } from './hooks/useProgress';
 import { useSelection } from './hooks/useSelection';
 import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
 import type { Editor } from './types/editor';
+import { isInside } from './utils/coordinates';
 import { markersInMode, markersOfTypes } from './utils/markers';
 import { isOwnMarker, isSharedMarker, withOwnMarkers } from './utils/ownMarkers';
+import { isSharedRoute, routesOfRegion } from './utils/routes';
 
 // Developers only: the live site is built without this code.
 const PlacementTool = import.meta.env.DEV
@@ -33,7 +41,8 @@ export function App() {
   const progress = useProgress();
   const ownRegions = regions.map((r) => withOwnMarkers(r, progress.progress));
   const { selection, select, clearMarker } = useSelection(ownRegions);
-  const [editor, setEditor] = useState<Editor>({ kind: EditorKind.Closed });
+  const { editor, setEditor, isPicking, pickPoint } = useEditor();
+  const [showRoutes, setShowRoutes] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
   const [runsOpen, setRunsOpen] = useState(false);
@@ -53,6 +62,16 @@ export function App() {
   );
   // The open marker is shown even when the filters hide it.
   const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
+
+  const routes = routesOfRegion(progress.progress, region.id);
+
+  const changeTool = (next: Editor) => {
+    // An open popup would cover part of the map.
+    clearMarker();
+    setEditor(next);
+  };
+  const closeEditor = () => setEditor({ kind: EditorKind.Closed });
+  const editRoute = (routeId: string) => setEditor({ kind: EditorKind.Route, routeId });
 
   const openFromSearch = (regionId: string, markerId: string) => {
     select(regionId, markerId);
@@ -78,6 +97,12 @@ export function App() {
         />
         <ModeSelect value={run.mode} onChange={(mode) => progress.changeRun(run.id, { mode })} />
         <MarkerFilter markers={markers} visible={visible} onToggle={toggle} />
+        <RouteList
+          routes={routes}
+          visible={showRoutes}
+          onToggleVisible={() => setShowRoutes(!showRoutes)}
+          onEdit={editRoute}
+        />
         <FoundProgress
           regionName={region.name}
           foundCount={mapMarkers.filter(isFound).length}
@@ -95,20 +120,33 @@ export function App() {
         selected={selected}
         foundIds={foundIds}
         notes={notes}
-        onSelect={(marker) => select(region.id, marker.id)}
+        // While drawing a route, a tap on a marker leads the route through it.
+        onSelect={(marker) =>
+          isPicking ? pickPoint({ x: marker.x, y: marker.y }) : select(region.id, marker.id)
+        }
         onClose={clearMarker}
         onToggleFound={progress.toggleFound}
         onEdit={setEditor}
       >
-        <AddMarkerControl
-          image={region.image}
-          isPicking={editor.kind === EditorKind.PickingSpot}
-          onChange={(next) => {
-            // An open popup would cover part of the map.
-            if (next.kind === EditorKind.PickingSpot) clearMarker();
-            setEditor(next);
-          }}
-        />
+        {showRoutes &&
+          routes.map((route) => (
+            <RouteLine
+              key={route.id}
+              route={route}
+              image={region.image}
+              onSelect={isPicking ? undefined : () => editRoute(route.id)}
+            />
+          ))}
+        {'points' in editor && <RouteDraft points={editor.points} image={region.image} />}
+        {isPicking && (
+          <MapClicks
+            image={region.image}
+            onClick={(point) => {
+              if (isInside(point, region.image)) pickPoint(point);
+            }}
+          />
+        )}
+        <MapToolbar editor={editor} onChange={changeTool} />
         {PlacementTool && (
           <Suspense>
             <PlacementTool region={region} />
@@ -129,7 +167,15 @@ export function App() {
           progress.deleteOwnMarker(region.id, id);
           clearMarker();
         }}
-        onClose={() => setEditor({ kind: EditorKind.Closed })}
+        onClose={closeEditor}
+      />
+      <RouteEditor
+        editor={editor}
+        routes={routes}
+        isShared={(id) => isSharedRoute(progress.progress, region.id, id)}
+        onSave={(route, shared) => progress.saveRoute(region.id, route, shared)}
+        onDelete={(id) => progress.deleteRoute(region.id, id)}
+        onClose={closeEditor}
       />
       <RunsDialog
         open={runsOpen}

@@ -3,10 +3,10 @@ import { MAX_MARKER_NAME_LENGTH, MAX_NOTE_LENGTH } from '../../constants/ownMark
 import type { Marker } from '../../data/schema';
 import { MarkerType } from '../../enums/MarkerType';
 import { text } from '../../text_resources';
-import { Button } from '../ui/Button';
 import { CheckboxField } from '../ui/CheckboxField';
 import { TextAreaField } from '../ui/TextAreaField';
 import { TextField } from '../ui/TextField';
+import { FormActions } from './FormActions';
 import { TypeSelect } from './TypeSelect';
 
 type Details = Pick<Marker, 'name' | 'type' | 'description'>;
@@ -46,12 +46,7 @@ export function OwnMarkerForm({ marker, shared, onSave, onDelete }: OwnMarkerFor
       <CheckboxField checked={inAllRuns} onChange={() => setInAllRuns(!inAllRuns)}>
         {text.editor.inAllRuns}
       </CheckboxField>
-      <div className="button-row">
-        <Button disabled={!name.trim()} onClick={save}>
-          {text.editor.save}
-        </Button>
-        {onDelete && <Button onClick={onDelete}>{text.editor.delete}</Button>}
-      </div>
+      <FormActions canSave={name.trim() !== ''} onSave={save} onDelete={onDelete} />
     </div>
   );
 }

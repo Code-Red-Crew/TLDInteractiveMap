@@ -9,6 +9,8 @@ function select(regionId: string, markerId?: string) {
 
 function clearMarker() {
   const params = new URLSearchParams(window.location.search);
+  // Without this, closing nothing would still add a step to the browser history.
+  if (!params.has(MARKER_PARAM)) return;
   params.delete(MARKER_PARAM);
   setUrlSearch(`?${params}`);
 }
