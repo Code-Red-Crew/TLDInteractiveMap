@@ -1,19 +1,17 @@
 import { CRS } from 'leaflet';
 import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, ZOOM_SNAP } from '../../constants/map';
-import type { Region } from '../../data/schema';
-import type { MarkerCategory } from '../../enums/MarkerCategory';
+import type { Marker, Region } from '../../data/schema';
 import { imageBounds, toLatLng } from '../../utils/coordinates';
 import { RegionMarker } from './RegionMarker';
 
 interface MapViewProps {
-  region: Region;
-  visible: ReadonlySet<MarkerCategory>;
+  image: Region['image'];
+  markers: readonly Marker[];
 }
 
 /** Leaflet reads its options only on mount, so render this with a `key` per region. */
-export function MapView({ region, visible }: MapViewProps) {
-  const { image, markers } = region;
+export function MapView({ image, markers }: MapViewProps) {
   const bounds = imageBounds(image);
 
   return (
@@ -28,11 +26,9 @@ export function MapView({ region, visible }: MapViewProps) {
       attributionControl={false}
     >
       <ImageOverlay url={import.meta.env.BASE_URL + image.src} bounds={bounds} />
-      {markers
-        .filter((marker) => visible.has(marker.category))
-        .map((marker) => (
-          <RegionMarker key={marker.id} marker={marker} position={toLatLng(marker, image)} />
-        ))}
+      {markers.map((marker) => (
+        <RegionMarker key={marker.id} marker={marker} position={toLatLng(marker, image)} />
+      ))}
     </MapContainer>
   );
 }

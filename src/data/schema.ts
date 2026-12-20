@@ -1,13 +1,20 @@
 import * as z from 'zod';
-import { MarkerCategory } from '../enums/MarkerCategory';
+import { MarkerType } from '../enums/MarkerType';
+import { SurvivalMode } from '../enums/SurvivalMode';
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
 
 const markerSchema = z.strictObject({
   id,
-  category: z.enum(MarkerCategory),
+  type: z.enum(MarkerType),
   name: z.string().min(1),
   description: z.string().min(1).optional(),
+  /** Modes the marker exists in. Leave out when it exists in all of them. */
+  modes: z
+    .array(z.enum(SurvivalMode))
+    .min(1)
+    .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
+    .optional(),
   /** Image pixels from the top-left corner. */
   x: z.number().nonnegative(),
   y: z.number().nonnegative(),

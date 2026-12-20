@@ -1,7 +1,8 @@
 import type { LatLngTuple } from 'leaflet';
 import { CircleMarker, Popup } from 'react-leaflet';
-import { CATEGORY_COLORS, MARKER_RADIUS, MARKER_STYLE } from '../../constants/markers';
+import { GROUP_COLORS, MARKER_RADIUS, MARKER_STYLE, TYPE_GROUPS } from '../../constants/markers';
 import type { Marker } from '../../data/schema';
+import { MarkerDetails } from './MarkerDetails';
 
 interface RegionMarkerProps {
   marker: Marker;
@@ -13,11 +14,10 @@ export function RegionMarker({ marker, position }: RegionMarkerProps) {
     <CircleMarker
       center={position}
       radius={MARKER_RADIUS}
-      pathOptions={{ ...MARKER_STYLE, fillColor: CATEGORY_COLORS[marker.category] }}
+      pathOptions={{ ...MARKER_STYLE, fillColor: GROUP_COLORS[TYPE_GROUPS[marker.type]] }}
     >
       <Popup>
-        <strong>{marker.name}</strong>
-        {marker.description && <p>{marker.description}</p>}
+        <MarkerDetails marker={marker} />
       </Popup>
     </CircleMarker>
   );
