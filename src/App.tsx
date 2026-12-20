@@ -27,6 +27,7 @@ const PlacementTool = import.meta.env.DEV
 export function App() {
   const { selection, select, clearMarker } = useSelection(regions);
   const { found, isSaved, toggleFound, resetFound } = useFoundMarkers();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
   const [mode, setMode] = useState<ModeFilter>(ALL_MODES);
   const { selected: visible, toggle } = useToggleSet(MARKER_TYPES);
@@ -43,10 +44,16 @@ export function App() {
   // The open marker is shown even when the filters hide it.
   const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
 
+  const openFromSearch = (regionId: string, markerId: string) => {
+    select(regionId, markerId);
+    // On small screens the panel would cover the marker.
+    setSidebarOpen(false);
+  };
+
   return (
     <div className="app">
-      <Sidebar>
-        <MarkerSearch regions={regions} onSelect={select} />
+      <Sidebar open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <MarkerSearch regions={regions} onSelect={openFromSearch} />
         <SelectField
           label={text.sidebar.region}
           options={regions}

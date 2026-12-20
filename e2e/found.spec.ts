@@ -5,6 +5,7 @@ import region from '../src/data/regions/sample-region.json' with { type: 'json' 
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { inSidebar, openSidebar } from './sidebar';
 
 const total = region.markers.length;
 const markersOnMap = (page: Page) => page.locator('path.leaflet-interactive');
@@ -33,15 +34,17 @@ test('marks a marker as found and remembers it', async ({ page }) => {
 
 test('hides found markers, except the open one', async ({ page }) => {
   await markFound(page, 'deer-clearing');
-  await page.getByRole('checkbox', { name: text.found.hide }).check();
+  await inSidebar(page, () => page.getByRole('checkbox', { name: text.found.hide }).check());
   await expect(markersOnMap(page)).toHaveCount(total);
   await button(page, text.marker.close).click();
   await expect(markersOnMap(page)).toHaveCount(total - 1);
 });
 
 test('resets only after confirmation', async ({ page }) => {
+  await openSidebar(page);
   await expect(button(page, text.found.reset)).toBeDisabled();
   await markFound(page, 'deer-clearing');
+  await openSidebar(page);
 
   page.once('dialog', (dialog) => dialog.dismiss());
   await button(page, text.found.reset).click();

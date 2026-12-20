@@ -12,6 +12,7 @@ export const en = {
     noRegions: 'No regions available.',
   },
   sidebar: {
+    toggle: 'Search and filters',
     region: 'Region',
     markers: 'Markers',
     showTypes: (group: string) => `Show types: ${group}`,

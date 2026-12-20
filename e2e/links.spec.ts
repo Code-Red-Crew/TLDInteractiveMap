@@ -5,6 +5,7 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { clickMap, mapImageBox } from './mapActions';
+import { inSidebar } from './sidebar';
 
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
 const clickMarker = (page: Page, id: string) =>
@@ -83,7 +84,7 @@ test('copies a link that opens the same marker', async ({ page, context }) => {
 test('an open marker stays visible when its group is switched off', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
-  await page.getByRole('checkbox', { name: group }).uncheck();
+  await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
 
   const markers = page.locator('path.leaflet-interactive');
   await expect(markers).toHaveCount(region.markers.length);
@@ -102,7 +103,7 @@ test('changing a filter does not move the map back to the open popup', async ({ 
   const before = await mapImageBox(page);
 
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
-  await page.getByRole('checkbox', { name: group }).uncheck();
+  await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
   await page.waitForTimeout(500);
   expect(await mapImageBox(page)).toEqual(before);
 });
