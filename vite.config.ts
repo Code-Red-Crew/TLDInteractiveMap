@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -6,7 +7,39 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   // The browser tests use their own cache, so they can run next to `npm run dev`.
   cacheDir: process.env.CACHE_DIR,
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Makes the site installable and stores it for use without internet.
+    VitePWA({
+      // Ask before updating, see UpdateNotice. Never reload while a player is typing.
+      registerType: 'prompt',
+      manifest: {
+        name: 'TLD Interactive Map (fan-made)',
+        short_name: 'TLD Map',
+        description: 'Fan-made interactive map for The Long Dark',
+        theme_color: '#10161c',
+        background_color: '#10161c',
+        display: 'standalone',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: 'icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,webp}'],
+        globIgnores: ['social-preview.png'],
+        // Larger maps would not be stored. Keep in step with the limit for map images.
+        maximumFileSizeToCacheInBytes: 5_000_000,
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

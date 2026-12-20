@@ -47,6 +47,8 @@ src/utils/            Pure helper functions
 
 ESLint reports hardcoded text, enums and constants that are outside their folders.
 
+The site can be installed and works without internet. A service worker stores it, but not in `npm run dev`; use `npm run build` and `npm run preview` to try that.
+
 ## Adding a region
 
 1. Put the map image in `public/maps/`.
