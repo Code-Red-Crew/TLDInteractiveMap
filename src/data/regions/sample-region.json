@@ -5,20 +5,32 @@
   "markers": [
     {
       "id": "lakeside-cabin",
-      "category": "shelter",
+      "type": "building",
       "name": "Lakeside cabin",
       "description": "Placeholder marker, not a real game location.",
       "x": 820,
       "y": 560
     },
-    { "id": "fallen-timber", "category": "resource", "name": "Fallen timber", "x": 480, "y": 1020 },
+    { "id": "hillside-cave", "type": "cave", "name": "Hillside cave", "x": 360, "y": 420 },
+    { "id": "cabin-workbench", "type": "workbench", "name": "Cabin workbench", "x": 900, "y": 590 },
     {
-      "id": "deer-clearing",
-      "category": "wildlife",
-      "name": "Deer clearing",
-      "x": 1420,
-      "y": 1050
+      "id": "buried-cache",
+      "type": "hidden-cache",
+      "name": "Buried cache",
+      "description": "Placeholder marker that exists only in some modes.",
+      "modes": ["pilgrim", "voyageur"],
+      "x": 1250,
+      "y": 400
     },
-    { "id": "east-tunnel", "category": "transition", "name": "East tunnel", "x": 1880, "y": 640 }
+    { "id": "fallen-timber", "type": "wood", "name": "Fallen timber", "x": 480, "y": 1020 },
+    { "id": "deer-clearing", "type": "deer", "name": "Deer clearing", "x": 1420, "y": 1050 },
+    {
+      "id": "east-tunnel",
+      "type": "region-transition",
+      "name": "East tunnel",
+      "x": 1880,
+      "y": 640
+    },
+    { "id": "lookout-rock", "type": "landmark", "name": "Lookout rock", "x": 1600, "y": 260 }
   ]
 }

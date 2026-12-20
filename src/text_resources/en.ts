@@ -1,4 +1,6 @@
-import { MarkerCategory } from '../enums/MarkerCategory';
+import { MarkerGroup } from '../enums/MarkerGroup';
+import { MarkerType } from '../enums/MarkerType';
+import { SurvivalMode } from '../enums/SurvivalMode';
 
 export const en = {
   app: {
@@ -12,11 +14,56 @@ export const en = {
   sidebar: {
     region: 'Region',
     markers: 'Markers',
+    showTypes: (group: string) => `Show types: ${group}`,
+    mode: 'Difficulty',
+    allModes: 'All modes',
   },
-  categories: {
-    [MarkerCategory.Shelter]: 'Shelter',
-    [MarkerCategory.Resource]: 'Resource',
-    [MarkerCategory.Wildlife]: 'Wildlife',
-    [MarkerCategory.Transition]: 'Region transition',
-  } satisfies Record<MarkerCategory, string>,
+  marker: {
+    onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
+  },
+  groups: {
+    [MarkerGroup.Shelter]: 'Shelter',
+    [MarkerGroup.Crafting]: 'Crafting',
+    [MarkerGroup.Loot]: 'Loot',
+    [MarkerGroup.Resources]: 'Resources',
+    [MarkerGroup.Wildlife]: 'Wildlife',
+    [MarkerGroup.Travel]: 'Travel',
+    [MarkerGroup.Discovery]: 'Discovery',
+  } satisfies Record<MarkerGroup, string>,
+  types: {
+    [MarkerType.Building]: 'Building',
+    [MarkerType.Cave]: 'Cave',
+    [MarkerType.Vehicle]: 'Vehicle',
+    [MarkerType.FishingHut]: 'Fishing hut',
+    [MarkerType.Workbench]: 'Workbench',
+    [MarkerType.Forge]: 'Forge',
+    [MarkerType.MillingMachine]: 'Milling machine',
+    [MarkerType.AmmunitionBench]: 'Ammunition bench',
+    [MarkerType.Container]: 'Container',
+    [MarkerType.Safe]: 'Safe',
+    [MarkerType.HiddenCache]: 'Hidden cache',
+    [MarkerType.Bunker]: 'Bunker',
+    [MarkerType.Plants]: 'Plants',
+    [MarkerType.Wood]: 'Wood',
+    [MarkerType.Coal]: 'Coal',
+    [MarkerType.FishingSpot]: 'Fishing spot',
+    [MarkerType.Deer]: 'Deer',
+    [MarkerType.Rabbit]: 'Rabbit',
+    [MarkerType.Wolf]: 'Wolf',
+    [MarkerType.Timberwolf]: 'Timberwolf',
+    [MarkerType.Bear]: 'Bear',
+    [MarkerType.Moose]: 'Moose',
+    [MarkerType.RegionTransition]: 'Region transition',
+    [MarkerType.RopeClimb]: 'Rope climb',
+    [MarkerType.Landmark]: 'Landmark',
+    [MarkerType.Collectible]: 'Collectible',
+    [MarkerType.Transmitter]: 'Transmitter',
+  } satisfies Record<MarkerType, string>,
+  modes: {
+    [SurvivalMode.Pilgrim]: 'Pilgrim',
+    [SurvivalMode.Voyageur]: 'Voyageur',
+    [SurvivalMode.Stalker]: 'Stalker',
+    [SurvivalMode.Interloper]: 'Interloper',
+    [SurvivalMode.Misery]: 'Misery',
+  } satisfies Record<SurvivalMode, string>,
 };

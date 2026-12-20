@@ -1,0 +1,37 @@
+import { expect, test } from 'vitest';
+import { MARKER_GROUPS, MARKER_TYPES } from '../constants/markers';
+import { ALL_MODES } from '../constants/modes';
+import type { Marker } from '../data/schema';
+import { MarkerType } from '../enums/MarkerType';
+import { SurvivalMode } from '../enums/SurvivalMode';
+import { markersInMode, markersOfTypes, typesInGroup } from './markers';
+
+const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
+const safe: Marker = {
+  id: 'safe',
+  type: MarkerType.Safe,
+  name: 'Safe',
+  modes: [SurvivalMode.Pilgrim, SurvivalMode.Voyageur],
+  x: 0,
+  y: 0,
+};
+const markers = [cave, safe];
+
+test('every group has types and every type is in exactly one group', () => {
+  const groups = MARKER_GROUPS.map(typesInGroup);
+  expect(groups.every((types) => types.length > 0)).toBe(true);
+  expect(groups.flat().sort()).toEqual([...MARKER_TYPES].sort());
+});
+
+test.each([
+  [ALL_MODES, markers],
+  [SurvivalMode.Pilgrim, markers],
+  [SurvivalMode.Interloper, [cave]],
+] as const)('mode "%s" shows the right markers', (mode, expected) => {
+  expect(markersInMode(markers, mode)).toEqual(expected);
+});
+
+test('markersOfTypes keeps only the chosen types', () => {
+  expect(markersOfTypes(markers, new Set([MarkerType.Safe]))).toEqual([safe]);
+  expect(markersOfTypes(markers, new Set())).toEqual([]);
+});

@@ -50,6 +50,8 @@ ESLint reports hardcoded text, enums and constants that are outside their folder
 
 Marker `x` and `y` are pixels in the map image, measured from its top-left corner.
 
+A marker's `type` is one of the values in `src/enums/MarkerType.ts`. If it exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
+
 ## Contributing
 
 Keep changes simple, avoid duplication, build reusable pieces where it makes sense, and give each component or function one job.
