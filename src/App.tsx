@@ -101,6 +101,8 @@ export function App() {
         onCreate={progress.addRun}
         onRename={(id, name) => progress.changeRun(id, { name })}
         onDelete={progress.deleteRun}
+        onExport={progress.exportRuns}
+        onImport={progress.importRuns}
         onClose={() => setRunsOpen(false)}
       />
     </div>

@@ -1,4 +1,5 @@
 import { ALL_MODES } from '../constants/modes';
+import { MAX_IMPORT_BYTES } from '../constants/runs';
 import { OLD_FOUND_MARKERS_KEY, PROGRESS_KEY } from '../constants/storage';
 import {
   createRun,
@@ -8,9 +9,17 @@ import {
   type FoundMarkers,
   type Run,
 } from '../data/progress';
+import { ImportProblem } from '../enums/ImportProblem';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
 import { withMarkerToggled, withoutRegion } from '../utils/foundMarkers';
+import { downloadText } from '../utils/downloadText';
+import {
+  parseProgressFile,
+  progressFileName,
+  progressFileText,
+  withImportedRuns,
+} from '../utils/progressFile';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
 import { createStoredValue } from './createStoredValue';
 
@@ -61,6 +70,17 @@ const actions = {
   },
   deleteRun(runId: string) {
     stored.update((progress) => withoutRun(progress, runId));
+  },
+  exportRuns() {
+    downloadText(progressFileName(new Date()), progressFileText(stored.get()));
+  },
+  /** Adds the runs in the file and returns how many, or what is wrong with the file. */
+  async importRuns(file: File): Promise<number | ImportProblem> {
+    if (file.size > MAX_IMPORT_BYTES) return ImportProblem.TooLarge;
+    const imported = parseProgressFile(await file.text());
+    if (typeof imported === 'string') return imported;
+    stored.update((progress) => withImportedRuns(progress, imported));
+    return imported.runs.length;
   },
 };
 

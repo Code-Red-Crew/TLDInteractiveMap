@@ -42,6 +42,7 @@ export function createStoredValue<T>(key: string, schema: ZodType<T>, createFirs
   });
 
   return {
+    get: () => value,
     /** Changes the value and returns whether it could be saved. */
     update(change: (current: T) => T): boolean {
       value = change(value);

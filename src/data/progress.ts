@@ -1,6 +1,7 @@
 import * as z from 'zod';
 import { ALL_MODES } from '../constants/modes';
 import { MAX_RUN_NAME_LENGTH } from '../constants/runs';
+import { PROGRESS_VERSION } from '../constants/storage';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import type { ModeFilter } from '../types/filters';
 import { createId } from '../utils/createId';
@@ -21,7 +22,7 @@ const runSchema = z.object({
  */
 export const progressSchema = z
   .object({
-    version: z.literal(1),
+    version: z.literal(PROGRESS_VERSION),
     activeRunId: z.string(),
     runs: z.array(runSchema).min(1),
   })
@@ -38,5 +39,5 @@ export function createRun(name: string, mode: ModeFilter, found: FoundMarkers = 
 
 /** Progress with a single run. */
 export function firstProgress(run: Run): Progress {
-  return { version: 1, activeRunId: run.id, runs: [run] };
+  return { version: PROGRESS_VERSION, activeRunId: run.id, runs: [run] };
 }
