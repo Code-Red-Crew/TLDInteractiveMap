@@ -71,6 +71,19 @@ test('renames a run, but never to an empty name', async ({ page }) => {
   await expect(runSelect(page).locator('option:checked')).toHaveText('Winter');
 });
 
+test('a late report about a closed dialog does not close an open one', async ({ page }) => {
+  await openRuns(page);
+  // The browser sends this event shortly after a dialog closes. The next may be open by then.
+  await dialog(page).dispatchEvent('close');
+  await page.waitForTimeout(200);
+  await expect(dialog(page)).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(dialog(page)).toBeHidden();
+  // Opens again, so closing with Escape was noticed.
+  await openRuns(page);
+});
+
 test('deletes a run after confirmation, but not the last one', async ({ page }) => {
   await openRuns(page);
   const deleteRun = (name: string) =>
