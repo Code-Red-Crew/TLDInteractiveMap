@@ -9,7 +9,7 @@ import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
-const markersOnMap = (page: Page) => page.locator('path.leaflet-interactive');
+const markersOnMap = (page: Page) => page.locator('.map-marker');
 const checkbox = (page: Page, label: string) =>
   page.getByRole('checkbox', { name: new RegExp(`^${label}`) });
 
@@ -47,9 +47,7 @@ test('filters markers by difficulty', async ({ page }) => {
 });
 
 test('opens a popup with the marker details', async ({ page }) => {
-  const index = region.markers.findIndex((marker) => marker.id === 'deer-clearing');
-
-  await markersOnMap(page).nth(index).click();
+  await page.getByRole('button', { name: 'Deer clearing' }).click();
   const popup = page.locator('.leaflet-popup-content');
   await expect(popup).toContainText('Deer clearing');
   await expect(popup).toContainText(text.types[MarkerType.Deer]);
