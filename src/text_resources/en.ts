@@ -18,6 +18,11 @@ export const en = {
     mode: 'Difficulty',
     allModes: 'All modes',
   },
+  search: {
+    label: 'Search markers',
+    noResults: 'No markers found.',
+    resultDetail: (type: string, region: string) => `${type}, ${region}`,
+  },
   marker: {
     close: 'Close',
     copyLink: 'Copy link',

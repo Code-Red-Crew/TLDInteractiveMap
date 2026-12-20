@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { MapView } from './components/map/MapView';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
+import { MarkerSearch } from './components/sidebar/MarkerSearch';
 import { ModeSelect } from './components/sidebar/ModeSelect';
 import { Sidebar } from './components/sidebar/Sidebar';
 import { SelectField } from './components/ui/SelectField';
@@ -36,6 +37,7 @@ export function App() {
   return (
     <div className="app">
       <Sidebar>
+        <MarkerSearch regions={regions} onSelect={select} />
         <SelectField
           label={text.sidebar.region}
           options={regions}
