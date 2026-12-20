@@ -7,15 +7,16 @@ import { markerStyle } from '../../utils/markers';
 interface RegionMarkerProps {
   type: MarkerType;
   position: LatLngTuple;
+  isFound: boolean;
   onSelect: () => void;
 }
 
-export function RegionMarker({ type, position, onSelect }: RegionMarkerProps) {
+export function RegionMarker({ type, position, isFound, onSelect }: RegionMarkerProps) {
   return (
     <CircleMarker
       center={position}
       radius={MARKER_RADIUS}
-      pathOptions={markerStyle(type)}
+      pathOptions={markerStyle(type, isFound)}
       // A click on the map itself closes the popup, so marker clicks must not reach it.
       bubblingMouseEvents={false}
       eventHandlers={{ click: onSelect }}

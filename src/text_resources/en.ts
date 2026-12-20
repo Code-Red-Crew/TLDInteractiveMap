@@ -23,7 +23,15 @@ export const en = {
     noResults: 'No markers found.',
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
   },
+  found: {
+    progress: (found: number, total: number) => `Found: ${found} of ${total}`,
+    hide: 'Hide found markers',
+    reset: 'Reset',
+    confirmReset: (region: string) => `Mark everything in ${region} as not found?`,
+    notSaved: 'Your browser blocks saving, so this is lost when you close the page.',
+  },
   marker: {
+    found: 'Found',
     close: 'Close',
     copyLink: 'Copy link',
     linkCopied: 'Link copied',

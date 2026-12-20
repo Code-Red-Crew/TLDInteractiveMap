@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { MapView } from './components/map/MapView';
+import { FoundProgress } from './components/sidebar/FoundProgress';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
 import { ModeSelect } from './components/sidebar/ModeSelect';
@@ -8,6 +9,8 @@ import { SelectField } from './components/ui/SelectField';
 import { MARKER_TYPES } from './constants/markers';
 import { ALL_MODES } from './constants/modes';
 import { regions } from './data/regions';
+import type { Marker } from './data/schema';
+import { useFoundMarkers } from './hooks/useFoundMarkers';
 import { useSelection } from './hooks/useSelection';
 import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
@@ -23,6 +26,8 @@ const PlacementTool = import.meta.env.DEV
 
 export function App() {
   const { selection, select, clearMarker } = useSelection(regions);
+  const { found, isSaved, toggleFound, resetFound } = useFoundMarkers();
+  const [hideFound, setHideFound] = useState(false);
   const [mode, setMode] = useState<ModeFilter>(ALL_MODES);
   const { selected: visible, toggle } = useToggleSet(MARKER_TYPES);
 
@@ -30,8 +35,12 @@ export function App() {
 
   const { region, marker: selected } = selection;
   const markers = markersInMode(region.markers, mode);
-  const filtered = markersOfTypes(markers, visible);
-  // A linked marker is shown even when the filters hide it.
+  const foundIds = new Set(found[region.id]);
+  const isFound = ({ id }: Marker) => foundIds.has(id);
+  const filtered = markersOfTypes(markers, visible).filter(
+    (marker) => !(hideFound && isFound(marker)),
+  );
+  // The open marker is shown even when the filters hide it.
   const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
 
   return (
@@ -46,14 +55,25 @@ export function App() {
         />
         <ModeSelect value={mode} onChange={setMode} />
         <MarkerFilter markers={markers} visible={visible} onToggle={toggle} />
+        <FoundProgress
+          regionName={region.name}
+          foundCount={markers.filter(isFound).length}
+          totalCount={markers.length}
+          isSaved={isSaved}
+          hideFound={hideFound}
+          onToggleHide={() => setHideFound(!hideFound)}
+          onReset={() => resetFound(region.id)}
+        />
       </Sidebar>
       <MapView
         key={region.id}
-        image={region.image}
+        region={region}
         markers={shown}
         selected={selected}
+        foundIds={foundIds}
         onSelect={(marker) => select(region.id, marker.id)}
         onClose={clearMarker}
+        onToggleFound={toggleFound}
       >
         {PlacementTool && (
           <Suspense>

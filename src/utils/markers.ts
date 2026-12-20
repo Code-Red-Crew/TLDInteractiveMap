@@ -1,4 +1,10 @@
-import { GROUP_COLORS, MARKER_STYLE, MARKER_TYPES, TYPE_GROUPS } from '../constants/markers';
+import {
+  FOUND_STYLE,
+  GROUP_COLORS,
+  MARKER_STYLE,
+  MARKER_TYPES,
+  TYPE_GROUPS,
+} from '../constants/markers';
 import { ALL_MODES } from '../constants/modes';
 import type { Marker } from '../data/schema';
 import type { MarkerGroup } from '../enums/MarkerGroup';
@@ -10,8 +16,12 @@ export function typesInGroup(group: MarkerGroup): MarkerType[] {
 }
 
 /** How a marker of the type is drawn on the map. */
-export function markerStyle(type: MarkerType) {
-  return { ...MARKER_STYLE, fillColor: GROUP_COLORS[TYPE_GROUPS[type]] };
+export function markerStyle(type: MarkerType, isFound = false) {
+  return {
+    ...MARKER_STYLE,
+    fillColor: GROUP_COLORS[TYPE_GROUPS[type]],
+    ...(isFound && FOUND_STYLE),
+  };
 }
 
 /** Markers that exist in the given mode. A marker without `modes` exists in all of them. */

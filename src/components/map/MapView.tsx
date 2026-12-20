@@ -8,18 +8,31 @@ import { MarkerPopup } from './MarkerPopup';
 import { RegionMarker } from './RegionMarker';
 
 interface MapViewProps {
-  image: Region['image'];
+  region: Region;
+  /** The markers to show. */
   markers: readonly Marker[];
   selected: Marker | undefined;
+  foundIds: ReadonlySet<string>;
   onSelect: (marker: Marker) => void;
-  /** Closes the popup. Keep it the same between renders; see `MarkerPopup`. */
+  // Keep these two the same between renders; see `MarkerPopup`.
   onClose: () => void;
+  onToggleFound: (regionId: string, markerId: string) => void;
   /** Extra map layers or panels. */
   children?: ReactNode;
 }
 
 /** Leaflet reads its options only on mount, so render this with a `key` per region. */
-export function MapView({ image, markers, selected, onSelect, onClose, children }: MapViewProps) {
+export function MapView({
+  region,
+  markers,
+  selected,
+  foundIds,
+  onSelect,
+  onClose,
+  onToggleFound,
+  children,
+}: MapViewProps) {
+  const { image } = region;
   const bounds = imageBounds(image);
 
   return (
@@ -41,11 +54,19 @@ export function MapView({ image, markers, selected, onSelect, onClose, children 
           key={marker.id}
           type={marker.type}
           position={toLatLng(marker, image)}
+          isFound={foundIds.has(marker.id)}
           onSelect={() => onSelect(marker)}
         />
       ))}
       {selected && (
-        <MarkerPopup key={selected.id} marker={selected} image={image} onClose={onClose} />
+        <MarkerPopup
+          key={selected.id}
+          region={region}
+          marker={selected}
+          isFound={foundIds.has(selected.id)}
+          onToggleFound={onToggleFound}
+          onClose={onClose}
+        />
       )}
       {children}
     </MapContainer>
