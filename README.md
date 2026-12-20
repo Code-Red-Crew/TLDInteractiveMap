@@ -19,13 +19,17 @@ npm run dev
 | `npm run build`     | Build the site into `dist/`             |
 | `npm run preview`   | Serve the built site locally            |
 | `npm test`          | Run the tests, including map data check |
+| `npm run test:e2e`  | Run the browser tests                   |
 | `npm run lint`      | Run ESLint                              |
 | `npm run typecheck` | Run the TypeScript compiler             |
 | `npm run format`    | Format all files with Prettier          |
 
+The browser tests need a one-time download: `npx playwright install chromium`.
+
 ## Project structure
 
 ```
+e2e/                  Browser tests
 public/maps/          Map images
 src/components/ui/    Generic, reusable components
 src/components/       Other components, grouped by area
@@ -56,7 +60,7 @@ A marker's `type` is one of the values in `src/enums/MarkerType.ts`. If it exist
 
 Keep changes simple, avoid duplication, build reusable pieces where it makes sense, and give each component or function one job.
 
-Branch from `develop` and open a pull request back into it. CI checks formatting, linting, types, tests and the build.
+Branch from `develop` and open a pull request back into it. CI checks formatting, linting, types, unit tests, browser tests and the build.
 
 | Branch                                           | Purpose                                    | Merges into            |
 | ------------------------------------------------ | ------------------------------------------ | ---------------------- |
