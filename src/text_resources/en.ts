@@ -19,6 +19,10 @@ export const en = {
     allModes: 'All modes',
   },
   marker: {
+    close: 'Close',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied',
+    linkCopyFailed: 'Could not copy. Use the address bar instead.',
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
   },
   groups: {
