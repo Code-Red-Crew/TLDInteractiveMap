@@ -7,6 +7,7 @@ import { SelectField } from './components/ui/SelectField';
 import { MARKER_TYPES } from './constants/markers';
 import { ALL_MODES } from './constants/modes';
 import { regions } from './data/regions';
+import { useSelection } from './hooks/useSelection';
 import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
 import type { ModeFilter } from './types/filters';
@@ -20,14 +21,17 @@ const PlacementTool = import.meta.env.DEV
   : null;
 
 export function App() {
-  const [regionId, setRegionId] = useState(regions[0]?.id);
+  const { selection, select, clearMarker } = useSelection(regions);
   const [mode, setMode] = useState<ModeFilter>(ALL_MODES);
   const { selected: visible, toggle } = useToggleSet(MARKER_TYPES);
-  const region = regions.find((r) => r.id === regionId);
 
-  if (!region) return <p>{text.app.noRegions}</p>;
+  if (!selection) return <p>{text.app.noRegions}</p>;
 
+  const { region, marker: selected } = selection;
   const markers = markersInMode(region.markers, mode);
+  const filtered = markersOfTypes(markers, visible);
+  // A linked marker is shown even when the filters hide it.
+  const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
 
   return (
     <div className="app">
@@ -36,12 +40,19 @@ export function App() {
           label={text.sidebar.region}
           options={regions}
           value={region.id}
-          onChange={setRegionId}
+          onChange={(id) => select(id)}
         />
         <ModeSelect value={mode} onChange={setMode} />
         <MarkerFilter markers={markers} visible={visible} onToggle={toggle} />
       </Sidebar>
-      <MapView key={region.id} image={region.image} markers={markersOfTypes(markers, visible)}>
+      <MapView
+        key={region.id}
+        image={region.image}
+        markers={shown}
+        selected={selected}
+        onSelect={(marker) => select(region.id, marker.id)}
+        onClose={clearMarker}
+      >
         {PlacementTool && (
           <Suspense>
             <PlacementTool region={region} />

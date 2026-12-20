@@ -1,17 +1,10 @@
-import type { Page } from '@playwright/test';
 import region from '../src/data/regions/sample-region.json' with { type: 'json' };
 import { MarkerType } from '../src/enums/MarkerType';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { placementText } from '../src/text_resources/placement';
 import { expect, test } from './fixtures';
-
-/** Clicks the map at a position given as fractions of the image size. */
-async function clickMap(page: Page, x: number, y: number) {
-  const box = await page.locator('img.leaflet-image-layer').boundingBox();
-  if (!box) throw new Error('The map image is not visible');
-  await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
-}
+import { clickMap, dragMap } from './mapActions';
 
 test('places a marker and copies its JSON', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -47,19 +40,8 @@ test('reaches spots that start under the panel', async ({ page }) => {
   const panel = page.locator('.map-panel');
   await panel.getByRole('button', { name: placementText.open }).click();
 
-  const image = page.locator('img.leaflet-image-layer');
-  const before = await image.boundingBox();
-  if (!before) throw new Error('The map image is not visible');
-  await page.mouse.move(before.x + 200, before.y + 100);
-  await page.mouse.down();
-  await page.mouse.move(before.x, before.y + 100, { steps: 10 });
-  // Pause before letting go, so the map does not keep gliding.
-  await page.waitForTimeout(200);
-  await page.mouse.up();
-  await page.waitForTimeout(500);
-
-  const after = await image.boundingBox();
-  expect(Math.round((after?.x ?? 0) - before.x)).toBeCloseTo(-200, -1);
+  const moved = await dragMap(page, -200);
+  expect(moved).toBeCloseTo(-200, -1);
 });
 
 test('refuses an id that is already used', async ({ page }) => {
