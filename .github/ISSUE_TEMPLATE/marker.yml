@@ -1,0 +1,14 @@
+name: Marker correction
+description: A marker is missing, misplaced or wrong
+body:
+  - type: input
+    attributes:
+      label: Region
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What should change?
+      description: Include the location, game version and a screenshot if you have one.
+    validations:
+      required: true

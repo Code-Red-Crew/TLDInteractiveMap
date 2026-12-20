@@ -1,0 +1,34 @@
+import { existsSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { regions } from './regions';
+import { regionSchema } from './schema';
+
+test('there is at least one region and ids are unique', () => {
+  expect(regions.length).toBeGreaterThan(0);
+  expect(new Set(regions.map((r) => r.id)).size).toBe(regions.length);
+});
+
+test.each(regions)('$name: map image exists', ({ image }) => {
+  expect(existsSync(`public/${image.src}`)).toBe(true);
+});
+
+describe('regionSchema', () => {
+  const marker = { id: 'cabin', category: 'shelter', name: 'Cabin', x: 10, y: 10 };
+  const region = {
+    id: 'test',
+    name: 'Test',
+    image: { src: 'maps/test.webp', width: 100, height: 100 },
+  };
+
+  test('accepts a valid region', () => {
+    expect(regionSchema.safeParse({ ...region, markers: [marker] }).success).toBe(true);
+  });
+
+  test.each([
+    ['duplicate ids', [marker, marker]],
+    ['markers outside the image', [{ ...marker, x: 101 }]],
+    ['unknown categories', [{ ...marker, category: 'nope' }]],
+  ])('rejects %s', (_, markers) => {
+    expect(regionSchema.safeParse({ ...region, markers }).success).toBe(false);
+  });
+});
