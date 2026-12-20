@@ -1,9 +1,10 @@
 import { Marker } from 'react-leaflet';
+import { IconSize } from '../../enums/IconSize';
 import type { MarkerType } from '../../enums/MarkerType';
 import type { Point, Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
 import { MapClicks } from '../map/MapClicks';
-import { markerIcons } from '../map/markerIcons';
+import { markerIcon } from '../map/markerIcons';
 
 interface PositionPickerProps {
   image: Size;
@@ -20,7 +21,7 @@ export function PositionPicker({ image, type, position, onPick }: PositionPicker
       {position && (
         <Marker
           position={toLatLng(position, image)}
-          icon={markerIcons.get(type)}
+          icon={markerIcon(type, IconSize.Medium)}
           interactive={false}
         />
       )}

@@ -3,9 +3,12 @@ import type { ReactNode } from 'react';
 import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
 import type { Marker, Region } from '../../data/schema';
+import type { IconSize } from '../../enums/IconSize';
+import type { MarkerType } from '../../enums/MarkerType';
 import type { Editor } from '../../types/editor';
 import { imageBounds, toLatLng } from '../../utils/coordinates';
 import { isOwnMarker } from '../../utils/ownMarkers';
+import { FitToContainer } from './FitToContainer';
 import { MarkerPopup } from './MarkerPopup';
 import { RegionMarker } from './RegionMarker';
 
@@ -15,6 +18,7 @@ interface MapViewProps {
   markers: readonly Marker[];
   selected: Marker | undefined;
   foundIds: ReadonlySet<string>;
+  iconSize: IconSize;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
   onSelect: (marker: Marker) => void;
@@ -22,6 +26,7 @@ interface MapViewProps {
   onClose: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  onHideType: (type: MarkerType) => void;
   /** Extra map layers or panels. */
   children?: ReactNode;
 }
@@ -32,11 +37,13 @@ export function MapView({
   markers,
   selected,
   foundIds,
+  iconSize,
   notes,
   onSelect,
   onClose,
   onToggleFound,
   onEdit,
+  onHideType,
   children,
 }: MapViewProps) {
   const { image } = region;
@@ -55,6 +62,7 @@ export function MapView({
       // Otherwise a closed popup stays on screen as an empty bubble while it fades.
       fadeAnimation={false}
     >
+      <FitToContainer />
       <ImageOverlay url={import.meta.env.BASE_URL + image.src} bounds={bounds} />
       {markers.map((marker) => (
         <RegionMarker
@@ -62,6 +70,7 @@ export function MapView({
           name={marker.name}
           type={marker.type}
           position={toLatLng(marker, image)}
+          size={iconSize}
           isOwn={isOwnMarker(marker)}
           isFound={foundIds.has(marker.id)}
           onSelect={() => onSelect(marker)}
@@ -76,7 +85,9 @@ export function MapView({
           note={notes[selected.id]}
           isFound={foundIds.has(selected.id)}
           onToggleFound={onToggleFound}
+          iconSize={iconSize}
           onEdit={onEdit}
+          onHideType={onHideType}
           onClose={onClose}
         />
       )}

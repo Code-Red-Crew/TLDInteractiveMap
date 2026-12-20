@@ -6,6 +6,7 @@ import {
   firstProgress,
   foundMarkersSchema,
   progressSchema,
+  type Area,
   type FoundMarkers,
   type Route,
   type Run,
@@ -15,6 +16,7 @@ import type { Marker } from '../data/schema';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
 import { withMarkerToggled, withoutRegion } from '../utils/foundMarkers';
+import { ownAreas, ownRoutes } from '../utils/drawings';
 import { downloadText } from '../utils/downloadText';
 import {
   parseProgressFile,
@@ -22,8 +24,7 @@ import {
   progressFileText,
   withImportedRuns,
 } from '../utils/progressFile';
-import { withNote, withoutOwnMarker, withOwnMarker } from '../utils/ownMarkers';
-import { withoutRoute, withRoute } from '../utils/routes';
+import { ownMarkers, withNote } from '../utils/ownMarkers';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
 import { createStoredValue } from './createStoredValue';
 
@@ -71,16 +72,22 @@ const actions = {
     );
   },
   saveOwnMarker(regionId: string, marker: Marker, shared: boolean) {
-    stored.update((progress) => withOwnMarker(progress, regionId, marker, shared));
+    stored.update((progress) => ownMarkers.save(progress, regionId, marker, shared));
   },
   deleteOwnMarker(regionId: string, markerId: string) {
-    stored.update((progress) => withoutOwnMarker(progress, regionId, markerId));
+    stored.update((progress) => ownMarkers.remove(progress, regionId, markerId));
   },
   saveRoute(regionId: string, route: Route, shared: boolean) {
-    stored.update((progress) => withRoute(progress, regionId, route, shared));
+    stored.update((progress) => ownRoutes.save(progress, regionId, route, shared));
   },
   deleteRoute(regionId: string, routeId: string) {
-    stored.update((progress) => withoutRoute(progress, regionId, routeId));
+    stored.update((progress) => ownRoutes.remove(progress, regionId, routeId));
+  },
+  saveArea(regionId: string, area: Area, shared: boolean) {
+    stored.update((progress) => ownAreas.save(progress, regionId, area, shared));
+  },
+  deleteArea(regionId: string, areaId: string) {
+    stored.update((progress) => ownAreas.remove(progress, regionId, areaId));
   },
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));

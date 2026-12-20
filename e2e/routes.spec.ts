@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 import { ALL_MODES } from '../src/constants/modes';
 import { EditorKind } from '../src/enums/EditorKind';
-import { RouteColor } from '../src/enums/RouteColor';
-import { ROUTE_COLOR_VALUES } from '../src/constants/routes';
+import { DrawingColor } from '../src/enums/DrawingColor';
+import { DRAWING_COLOR_VALUES } from '../src/constants/drawings';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
@@ -24,7 +24,7 @@ async function drawRoute(page: Page, name: string, { inAllRuns = false } = {}) {
 
   const form = dialog(page, EditorKind.NewRoute);
   await form.getByLabel(text.editor.name, { exact: true }).fill(name);
-  await form.getByRole('combobox').selectOption(RouteColor.Blue);
+  await form.getByRole('combobox').selectOption(DrawingColor.Blue);
   if (inAllRuns) await form.getByRole('checkbox', { name: text.editor.inAllRuns }).check();
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(form).toBeHidden();
@@ -44,7 +44,7 @@ test('draws a route that is still there after a reload', async ({ page }) => {
   await expect(points(page)).toHaveCount(0);
   await page.reload();
   await expect(routes(page)).toHaveCount(1);
-  await expect(routes(page)).toHaveAttribute('stroke', ROUTE_COLOR_VALUES[RouteColor.Blue]);
+  await expect(routes(page)).toHaveAttribute('stroke', DRAWING_COLOR_VALUES[DrawingColor.Blue]);
 });
 
 test('points can be undone, and drawing can be cancelled', async ({ page }) => {
@@ -79,9 +79,9 @@ test('a tap on a route opens it, to change or delete it', async ({ page }) => {
   await clickMap(page, 0.25, 0.9);
   const form = dialog(page, EditorKind.Route);
   await expect(form.getByLabel(text.editor.name, { exact: true })).toHaveValue('To the lake');
-  await form.getByRole('combobox').selectOption(RouteColor.Green);
+  await form.getByRole('combobox').selectOption(DrawingColor.Green);
   await form.getByRole('button', { name: text.editor.save }).click();
-  await expect(routes(page)).toHaveAttribute('stroke', ROUTE_COLOR_VALUES[RouteColor.Green]);
+  await expect(routes(page)).toHaveAttribute('stroke', DRAWING_COLOR_VALUES[DrawingColor.Green]);
 
   await clickMap(page, 0.25, 0.9);
   page.once('dialog', (question) => question.accept());
@@ -109,6 +109,6 @@ test('routes can be hidden, and edited from the sidebar', async ({ page }) => {
   await expect(routes(page)).toHaveCount(0);
   await show.check();
   await expect(routes(page)).toHaveCount(1);
-  await button(page, text.routes.editNamed('To the lake')).click();
+  await button(page, text.drawings.editNamed('To the lake')).click();
   await expect(dialog(page, EditorKind.Route)).toBeVisible();
 });

@@ -10,7 +10,7 @@ interface MapToolbarProps {
   onChange: (editor: Editor) => void;
 }
 
-/** Buttons on the map for adding markers and routes. */
+/** Buttons on the map for adding markers, routes and areas. */
 export function MapToolbar({ editor, onChange }: MapToolbarProps) {
   const cancel = (
     <Button onClick={() => onChange({ kind: EditorKind.Closed })}>{text.editor.cancel}</Button>
@@ -46,6 +46,14 @@ export function MapToolbar({ editor, onChange }: MapToolbarProps) {
         </>
       );
     }
+    if (editor.kind === EditorKind.DrawingArea) {
+      return (
+        <>
+          <span role="status">{editor.center ? text.areas.edgeHint : text.areas.centerHint}</span>
+          {cancel}
+        </>
+      );
+    }
     return (
       <>
         <Button onClick={() => onChange({ kind: EditorKind.PickingSpot })}>
@@ -53,6 +61,9 @@ export function MapToolbar({ editor, onChange }: MapToolbarProps) {
         </Button>
         <Button onClick={() => onChange({ kind: EditorKind.DrawingRoute, points: [] })}>
           {text.routes.draw}
+        </Button>
+        <Button onClick={() => onChange({ kind: EditorKind.DrawingArea })}>
+          {text.areas.draw}
         </Button>
       </>
     );
