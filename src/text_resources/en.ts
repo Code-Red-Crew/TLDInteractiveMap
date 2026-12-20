@@ -1,3 +1,4 @@
+import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
@@ -39,6 +40,29 @@ export const en = {
     newRun: 'New run',
     create: 'Create run',
   },
+  editor: {
+    titles: {
+      [EditorKind.Closed]: '',
+      [EditorKind.PickingSpot]: '',
+      [EditorKind.NewMarker]: 'New marker',
+      [EditorKind.OwnMarker]: 'Your marker',
+      [EditorKind.Note]: 'Note',
+    } satisfies Record<EditorKind, string>,
+    add: 'Add marker',
+    pickSpot: 'Tap the map where the marker belongs.',
+    cancel: 'Cancel',
+    close: 'Close',
+    name: 'Name',
+    type: 'Type',
+    typeOption: (group: string, type: string) => `${group}: ${type}`,
+    note: 'Note (optional)',
+    noteFor: (marker: string) => `Note for ${marker}`,
+    noteHint: 'Saved in the current run. Leave it empty to remove the note.',
+    inAllRuns: 'Show in all runs',
+    save: 'Save',
+    delete: 'Delete',
+    confirmDelete: (name: string) => `Delete "${name}"? This cannot be undone.`,
+  },
   backup: {
     title: 'Backup',
     hint: 'Runs are saved only in this browser. Export them to keep a copy or move to another device.',
@@ -61,6 +85,10 @@ export const en = {
     notSaved: 'Your browser blocks saving, so this is lost when you close the page.',
   },
   marker: {
+    edit: 'Edit',
+    addNote: 'Add note',
+    editNote: 'Edit note',
+    note: (note: string) => `Your note: ${note}`,
     found: 'Found',
     close: 'Close',
     copyLink: 'Copy link',

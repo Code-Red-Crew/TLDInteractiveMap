@@ -1,7 +1,8 @@
-import { Marker, useMapEvents } from 'react-leaflet';
+import { Marker } from 'react-leaflet';
 import type { MarkerType } from '../../enums/MarkerType';
 import type { Point, Size } from '../../types/geometry';
-import { fromLatLng, toLatLng } from '../../utils/coordinates';
+import { toLatLng } from '../../utils/coordinates';
+import { MapClicks } from '../map/MapClicks';
 import { markerIcons } from '../map/markerIcons';
 
 interface PositionPickerProps {
@@ -13,15 +14,16 @@ interface PositionPickerProps {
 
 /** Reports where the map is clicked and previews the marker there. */
 export function PositionPicker({ image, type, position, onPick }: PositionPickerProps) {
-  useMapEvents({ click: ({ latlng }) => onPick(fromLatLng(latlng, image)) });
-
   return (
-    position && (
-      <Marker
-        position={toLatLng(position, image)}
-        icon={markerIcons.get(type)}
-        interactive={false}
-      />
-    )
+    <>
+      <MapClicks image={image} onClick={onPick} />
+      {position && (
+        <Marker
+          position={toLatLng(position, image)}
+          icon={markerIcons.get(type)}
+          interactive={false}
+        />
+      )}
+    </>
   );
 }

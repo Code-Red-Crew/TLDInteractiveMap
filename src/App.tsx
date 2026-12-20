@@ -1,4 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
+import { AddMarkerControl } from './components/editor/AddMarkerControl';
+import { MarkerEditor } from './components/editor/MarkerEditor';
 import { MapView } from './components/map/MapView';
 import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
@@ -11,11 +13,14 @@ import { SelectField } from './components/ui/SelectField';
 import { MARKER_TYPES } from './constants/markers';
 import { regions } from './data/regions';
 import type { Marker } from './data/schema';
+import { EditorKind } from './enums/EditorKind';
 import { useProgress } from './hooks/useProgress';
 import { useSelection } from './hooks/useSelection';
 import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
+import type { Editor } from './types/editor';
 import { markersInMode, markersOfTypes } from './utils/markers';
+import { isOwnMarker, isSharedMarker, withOwnMarkers } from './utils/ownMarkers';
 
 // Developers only: the live site is built without this code.
 const PlacementTool = import.meta.env.DEV
@@ -25,8 +30,10 @@ const PlacementTool = import.meta.env.DEV
   : null;
 
 export function App() {
-  const { selection, select, clearMarker } = useSelection(regions);
   const progress = useProgress();
+  const ownRegions = regions.map((r) => withOwnMarkers(r, progress.progress));
+  const { selection, select, clearMarker } = useSelection(ownRegions);
+  const [editor, setEditor] = useState<Editor>({ kind: EditorKind.Closed });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
   const [runsOpen, setRunsOpen] = useState(false);
@@ -37,7 +44,9 @@ export function App() {
   const { region, marker: selected } = selection;
   const { runs, run } = progress;
   const markers = markersInMode(region.markers, run.mode);
+  const notes = run.notes[region.id] ?? {};
   const foundIds = new Set(run.found[region.id]);
+  const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const filtered = markersOfTypes(markers, visible).filter(
     (marker) => !(hideFound && isFound(marker)),
@@ -60,7 +69,7 @@ export function App() {
           onSelect={progress.selectRun}
           onManage={() => setRunsOpen(true)}
         />
-        <MarkerSearch regions={regions} onSelect={openFromSearch} />
+        <MarkerSearch regions={ownRegions} onSelect={openFromSearch} />
         <SelectField
           label={text.sidebar.region}
           options={regions}
@@ -71,8 +80,8 @@ export function App() {
         <MarkerFilter markers={markers} visible={visible} onToggle={toggle} />
         <FoundProgress
           regionName={region.name}
-          foundCount={markers.filter(isFound).length}
-          totalCount={markers.length}
+          foundCount={mapMarkers.filter(isFound).length}
+          totalCount={mapMarkers.length}
           isSaved={progress.isSaved}
           hideFound={hideFound}
           onToggleHide={() => setHideFound(!hideFound)}
@@ -85,16 +94,43 @@ export function App() {
         markers={shown}
         selected={selected}
         foundIds={foundIds}
+        notes={notes}
         onSelect={(marker) => select(region.id, marker.id)}
         onClose={clearMarker}
         onToggleFound={progress.toggleFound}
+        onEdit={setEditor}
       >
+        <AddMarkerControl
+          image={region.image}
+          isPicking={editor.kind === EditorKind.PickingSpot}
+          onChange={(next) => {
+            // An open popup would cover part of the map.
+            if (next.kind === EditorKind.PickingSpot) clearMarker();
+            setEditor(next);
+          }}
+        />
         {PlacementTool && (
           <Suspense>
             <PlacementTool region={region} />
           </Suspense>
         )}
       </MapView>
+      <MarkerEditor
+        editor={editor}
+        region={region}
+        notes={notes}
+        isShared={(id) => isSharedMarker(progress.progress, region.id, id)}
+        onSaveNote={(id, note) => progress.saveNote(region.id, id, note)}
+        onSaveMarker={(marker, shared) => {
+          progress.saveOwnMarker(region.id, marker, shared);
+          select(region.id, marker.id);
+        }}
+        onDeleteMarker={(id) => {
+          progress.deleteOwnMarker(region.id, id);
+          clearMarker();
+        }}
+        onClose={() => setEditor({ kind: EditorKind.Closed })}
+      />
       <RunsDialog
         open={runsOpen}
         runs={runs}

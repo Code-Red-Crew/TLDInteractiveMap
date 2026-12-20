@@ -14,6 +14,10 @@ export function fromLatLng({ lat, lng }: LatLngLiteral, image: Size): Point {
   return { x: Math.round(lng), y: Math.round(image.height - lat) };
 }
 
+export function isInside({ x, y }: Point, { width, height }: Size): boolean {
+  return x >= 0 && y >= 0 && x <= width && y <= height;
+}
+
 export function imageBounds(image: Size): LatLngBoundsLiteral {
   return [
     [0, 0],

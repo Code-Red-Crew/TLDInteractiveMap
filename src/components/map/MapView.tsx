@@ -3,7 +3,9 @@ import type { ReactNode } from 'react';
 import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
 import type { Marker, Region } from '../../data/schema';
+import type { Editor } from '../../types/editor';
 import { imageBounds, toLatLng } from '../../utils/coordinates';
+import { isOwnMarker } from '../../utils/ownMarkers';
 import { MarkerPopup } from './MarkerPopup';
 import { RegionMarker } from './RegionMarker';
 
@@ -13,10 +15,13 @@ interface MapViewProps {
   markers: readonly Marker[];
   selected: Marker | undefined;
   foundIds: ReadonlySet<string>;
+  /** Notes of the region, by marker id. */
+  notes: Readonly<Record<string, string>>;
   onSelect: (marker: Marker) => void;
-  // Keep these two the same between renders; see `MarkerPopup`.
+  // Keep these the same between renders; see `MarkerPopup`.
   onClose: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
+  onEdit: (editor: Editor) => void;
   /** Extra map layers or panels. */
   children?: ReactNode;
 }
@@ -27,9 +32,11 @@ export function MapView({
   markers,
   selected,
   foundIds,
+  notes,
   onSelect,
   onClose,
   onToggleFound,
+  onEdit,
   children,
 }: MapViewProps) {
   const { image } = region;
@@ -55,6 +62,7 @@ export function MapView({
           name={marker.name}
           type={marker.type}
           position={toLatLng(marker, image)}
+          isOwn={isOwnMarker(marker)}
           isFound={foundIds.has(marker.id)}
           onSelect={() => onSelect(marker)}
         />
@@ -62,10 +70,13 @@ export function MapView({
       {selected && (
         <MarkerPopup
           key={selected.id}
-          region={region}
+          regionId={region.id}
+          image={image}
           marker={selected}
+          note={notes[selected.id]}
           isFound={foundIds.has(selected.id)}
           onToggleFound={onToggleFound}
+          onEdit={onEdit}
           onClose={onClose}
         />
       )}

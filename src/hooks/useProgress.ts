@@ -10,6 +10,7 @@ import {
   type Run,
 } from '../data/progress';
 import { ImportProblem } from '../enums/ImportProblem';
+import type { Marker } from '../data/schema';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
 import { withMarkerToggled, withoutRegion } from '../utils/foundMarkers';
@@ -20,6 +21,7 @@ import {
   progressFileText,
   withImportedRuns,
 } from '../utils/progressFile';
+import { withNote, withoutOwnMarker, withOwnMarker } from '../utils/ownMarkers';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
 import { createStoredValue } from './createStoredValue';
 
@@ -59,6 +61,19 @@ const actions = {
   resetFound(regionId: string) {
     changeFound((found) => withoutRegion(found, regionId));
   },
+  saveNote(regionId: string, markerId: string, note: string) {
+    stored.update((progress) =>
+      withRunChanged(progress, progress.activeRunId, ({ notes }) => ({
+        notes: withNote(notes, regionId, markerId, note),
+      })),
+    );
+  },
+  saveOwnMarker(regionId: string, marker: Marker, shared: boolean) {
+    stored.update((progress) => withOwnMarker(progress, regionId, marker, shared));
+  },
+  deleteOwnMarker(regionId: string, markerId: string) {
+    stored.update((progress) => withoutOwnMarker(progress, regionId, markerId));
+  },
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));
   },
@@ -88,6 +103,7 @@ const actions = {
 export function useProgress() {
   const progress = stored.useValue();
   return {
+    progress,
     runs: progress.runs,
     run: activeRun(progress),
     isSaved: stored.useIsSaved(),

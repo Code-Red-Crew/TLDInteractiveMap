@@ -3,6 +3,7 @@ import { PROGRESS_VERSION } from '../constants/storage';
 import { progressSchema, type Progress } from '../data/progress';
 import { ImportProblem } from '../enums/ImportProblem';
 import { createId } from './createId';
+import { mergedSharedMarkers } from './ownMarkers';
 
 export function progressFileName(date: Date): string {
   return `tld-map-runs-${date.toISOString().slice(0, 10)}.json`;
@@ -36,7 +37,10 @@ function isNewer(data: unknown): boolean {
   );
 }
 
-/** Adds the runs of an imported file as new runs. Existing runs stay as they are. */
+/**
+ * Adds the runs of an imported file as new runs, and its shared markers. What is already
+ * there stays as it is.
+ */
 export function withImportedRuns(progress: Progress, imported: Progress): Progress {
   const names = new Set(progress.runs.map(({ name }) => name));
   const added = imported.runs.map((run) => {
@@ -44,7 +48,11 @@ export function withImportedRuns(progress: Progress, imported: Progress): Progre
     names.add(name);
     return { ...run, id: createId(), name };
   });
-  return { ...progress, runs: [...progress.runs, ...added] };
+  return {
+    ...progress,
+    runs: [...progress.runs, ...added],
+    sharedMarkers: mergedSharedMarkers(progress.sharedMarkers, imported.sharedMarkers),
+  };
 }
 
 /** The name itself, or with the first free number: "Winter", "Winter (2)", "Winter (3)". */
