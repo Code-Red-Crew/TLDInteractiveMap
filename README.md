@@ -29,6 +29,7 @@ The browser tests need a one-time download: `npx playwright install chromium`.
 ## Project structure
 
 ```
+design/               Source of the link preview image
 e2e/                  Browser tests
 public/maps/          Map images
 src/components/ui/    Generic, reusable components
