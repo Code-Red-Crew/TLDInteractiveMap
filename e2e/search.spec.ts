@@ -4,6 +4,7 @@ import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
+import { openSidebar } from './sidebar';
 
 const field = (page: Page) => page.getByRole('combobox', { name: text.search.label });
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
@@ -11,6 +12,10 @@ const popup = (page: Page) => page.locator('.leaflet-popup-content');
 // The options of the region and difficulty lists have the same role, so look inside the results.
 const listed = (page: Page) =>
   page.getByRole('listbox', { name: text.search.label }).getByRole('option');
+
+test.beforeEach(async ({ page }) => {
+  await openSidebar(page);
+});
 
 test('finds a marker by name and opens it', async ({ page }) => {
   await field(page).fill('DEER');
@@ -20,6 +25,7 @@ test('finds a marker by name and opens it', async ({ page }) => {
 
   await expect(popup(page)).toContainText('Deer clearing');
   await expect(page).toHaveURL(/marker=deer-clearing/);
+  await openSidebar(page);
   await expect(field(page)).toHaveValue('');
   await expect(listed(page)).toHaveCount(0);
 });

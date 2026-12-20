@@ -6,6 +6,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { placementText } from '../src/text_resources/placement';
 import { expect, test } from './fixtures';
+import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
 const markersOnMap = (page: Page) => page.locator('path.leaflet-interactive');
@@ -20,6 +21,7 @@ test('shows the map image and every marker', async ({ page }) => {
 });
 
 test('switches a whole group and a single type off and on', async ({ page }) => {
+  await openSidebar(page);
   const group = checkbox(page, text.groups[MarkerGroup.Shelter]);
 
   await group.uncheck();
@@ -35,6 +37,7 @@ test('switches a whole group and a single type off and on', async ({ page }) => 
 });
 
 test('filters markers by difficulty', async ({ page }) => {
+  await openSidebar(page);
   const mode = page.getByLabel(text.sidebar.mode);
 
   await mode.selectOption(SurvivalMode.Interloper);
@@ -53,8 +56,11 @@ test('opens a popup with the marker details', async ({ page }) => {
 });
 
 test('shows the fan project notices', async ({ page }) => {
-  await expect(page.getByText(text.app.disclaimer)).toBeAttached();
-  await expect(page.getByText(text.app.trademark)).toBeAttached();
+  await openSidebar(page);
+  for (const notice of [text.app.disclaimer, text.app.trademark]) {
+    await page.getByText(notice).scrollIntoViewIfNeeded();
+    await expect(page.getByText(notice)).toBeInViewport();
+  }
 });
 
 test('is built without the developer tools', async ({ page }) => {

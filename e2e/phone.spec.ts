@@ -1,0 +1,62 @@
+import { en as text } from '../src/text_resources/en';
+import { expect, test } from './fixtures';
+import { sidebarToggle } from './sidebar';
+
+test.skip(({ isMobile }) => !isMobile, 'The panel exists only on small screens');
+
+test('the map fills the screen until the panel is opened', async ({ page }) => {
+  const screen = page.viewportSize();
+  const map = await page.locator('.map').boundingBox();
+  if (!screen || !map) throw new Error('The map is not visible');
+  expect(map.width).toBe(screen.width);
+  expect(map.height).toBeGreaterThan(screen.height * 0.85);
+
+  const search = page.getByRole('combobox', { name: text.search.label });
+  await expect(search).toBeHidden();
+  await sidebarToggle(page).click();
+  await expect(search).toBeInViewport();
+  await sidebarToggle(page).click();
+  await expect(search).toBeHidden();
+});
+
+test('the panel opens and closes with a swipe', async ({ page, context }) => {
+  const heading = page.getByRole('heading', { name: text.app.title });
+  // Playwright can only tap, so send the touch events to the browser directly.
+  const browser = await context.newCDPSession(page);
+  const swipe = async (distance: number) => {
+    const box = await heading.boundingBox();
+    if (!box) throw new Error('The panel header is not visible');
+    const x = box.x + 20;
+    const y = box.y + 10;
+    await browser.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (const part of [0.25, 0.5, 0.75, 1]) {
+      const touchPoints = [{ x, y: y + distance * part }];
+      await browser.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints });
+    }
+    await browser.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+
+  await swipe(-100);
+  await expect(sidebarToggle(page)).toHaveAttribute('aria-expanded', 'true');
+  // Let it finish sliding up before grabbing it again.
+  await page.waitForTimeout(300);
+  await swipe(100);
+  await expect(sidebarToggle(page)).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('choosing a search result closes the panel and shows the marker', async ({ page }) => {
+  await sidebarToggle(page).click();
+  await page.getByRole('combobox', { name: text.search.label }).fill('deer');
+  await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
+
+  await expect(sidebarToggle(page)).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.leaflet-popup-content')).toBeInViewport({ ratio: 1 });
+});
+
+test('the keyboard reaches the panel button first, then its content', async ({ page }) => {
+  await page.keyboard.press('Tab');
+  await expect(sidebarToggle(page)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox', { name: text.search.label })).toBeFocused();
+});
