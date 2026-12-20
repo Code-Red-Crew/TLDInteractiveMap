@@ -4,6 +4,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    assignees: [ya6lis]
     groups:
       npm-minor:
         update-types: [minor, patch]
@@ -11,7 +12,11 @@ updates:
       # typescript-eslint does not support newer versions yet
       - dependency-name: typescript
         versions: ['>=6.1.0']
+      # Keep in step with the Node version in .nvmrc
+      - dependency-name: '@types/node'
+        versions: ['>=25']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    assignees: [ya6lis]
