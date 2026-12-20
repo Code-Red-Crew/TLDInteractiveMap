@@ -47,4 +47,7 @@ export const GROUP_COLORS: Record<MarkerGroup, string> = {
 
 export const MARKER_RADIUS = 8;
 
-export const MARKER_STYLE = { color: '#10161c', weight: 2, fillOpacity: 1 };
+export const MARKER_STYLE = { color: '#10161c', weight: 2, opacity: 1, fillOpacity: 1 };
+
+/** Laid over `MARKER_STYLE` for markers the player has found. */
+export const FOUND_STYLE = { opacity: 0.4, fillOpacity: 0.3 };
