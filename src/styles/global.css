@@ -425,7 +425,6 @@ dialog h2 {
 .update-notice {
   position: fixed;
   top: 0.75rem;
-  /* Beside the zoom buttons, which are on the left. */
   right: 0.75rem;
   /* Above the panel on small screens, which uses 1001. */
   z-index: 1002;
@@ -434,7 +433,8 @@ dialog h2 {
   gap: 0.75rem;
   box-sizing: border-box;
   width: max-content;
-  max-width: calc(100% - 1.5rem);
+  /* Leaves room for the zoom buttons on the left. */
+  max-width: calc(100% - 4.5rem);
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--muted);
   border-radius: 6px;

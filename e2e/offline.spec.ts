@@ -54,7 +54,8 @@ test('offers a new version and reloads only when asked', async ({ page }) => {
   site.publishNewVersion();
   await page.reload();
   await expect(notice(page)).toBeVisible();
-  // The notice must not cover the zoom buttons.
+  // The notice must not cover the zoom buttons, even on a very small phone.
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.getByRole('button', { name: 'Zoom in' }).click();
   await page.evaluate(() => Object.assign(window, { notReloaded: true }));
   await page.getByRole('button', { name: text.update.later }).click();
