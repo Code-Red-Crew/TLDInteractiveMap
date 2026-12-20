@@ -2,6 +2,7 @@ import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
+import { RouteColor } from '../enums/RouteColor';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
 export const en = {
@@ -47,6 +48,9 @@ export const en = {
       [EditorKind.NewMarker]: 'New marker',
       [EditorKind.OwnMarker]: 'Your marker',
       [EditorKind.Note]: 'Note',
+      [EditorKind.DrawingRoute]: '',
+      [EditorKind.NewRoute]: 'New route',
+      [EditorKind.Route]: 'Your route',
     } satisfies Record<EditorKind, string>,
     add: 'Add marker',
     pickSpot: 'Tap the map where the marker belongs.',
@@ -62,6 +66,25 @@ export const en = {
     save: 'Save',
     delete: 'Delete',
     confirmDelete: (name: string) => `Delete "${name}"? This cannot be undone.`,
+  },
+  routes: {
+    title: 'Routes',
+    show: 'Show routes',
+    edit: 'Edit',
+    editNamed: (name: string) => `Edit ${name}`,
+    draw: 'Draw route',
+    drawHint: (points: number) =>
+      points === 0 ? 'Tap the map to add points.' : `Points: ${points}`,
+    finish: 'Finish',
+    undo: 'Undo',
+    color: 'Color',
+    colors: {
+      [RouteColor.Red]: 'Red',
+      [RouteColor.Orange]: 'Orange',
+      [RouteColor.Green]: 'Green',
+      [RouteColor.Blue]: 'Blue',
+      [RouteColor.Purple]: 'Purple',
+    } satisfies Record<RouteColor, string>,
   },
   backup: {
     title: 'Backup',

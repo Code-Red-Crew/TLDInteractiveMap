@@ -1,7 +1,8 @@
 import { OWN_MARKER_PREFIX } from '../constants/ownMarkers';
-import type { Notes, OwnMarkers, Progress } from '../data/progress';
+import type { Notes, Progress } from '../data/progress';
 import type { Marker, Region } from '../data/schema';
 import { createId } from './createId';
+import { itemsOfRegion, withItem, withoutItem } from './itemsByRegion';
 import { activeRun, withRunChanged } from './runs';
 
 export function createOwnMarkerId(): string {
@@ -18,12 +19,8 @@ export function isSharedMarker(progress: Progress, regionId: string, markerId: s
 
 /** The region together with the own markers of the active run and those of all runs. */
 export function withOwnMarkers(region: Region, progress: Progress): Region {
-  const shared = progress.sharedMarkers[region.id] ?? [];
-  // After an import, a run can hold an older copy of a marker that is now shared.
-  const ofRun = (activeRun(progress).ownMarkers[region.id] ?? []).filter(
-    ({ id }) => !isSharedMarker(progress, region.id, id),
-  );
-  return { ...region, markers: [...region.markers, ...shared, ...ofRun] };
+  const own = itemsOfRegion(progress.sharedMarkers, activeRun(progress).ownMarkers, region.id);
+  return { ...region, markers: [...region.markers, ...own] };
 }
 
 /** Adds the own marker or replaces the one with its id, in the active run or in all runs. */
@@ -33,40 +30,20 @@ export function withOwnMarker(
   marker: Marker,
   shared: boolean,
 ): Progress {
-  const add = (markers: OwnMarkers): OwnMarkers => ({
-    ...markers,
-    [regionId]: [...(markers[regionId] ?? []), marker],
-  });
   const without = withoutOwnMarker(progress, regionId, marker.id);
-
   return shared
-    ? { ...without, sharedMarkers: add(without.sharedMarkers) }
+    ? { ...without, sharedMarkers: withItem(without.sharedMarkers, regionId, marker) }
     : withRunChanged(without, without.activeRunId, ({ ownMarkers }) => ({
-        ownMarkers: add(ownMarkers),
+        ownMarkers: withItem(ownMarkers, regionId, marker),
       }));
 }
 
 export function withoutOwnMarker(progress: Progress, regionId: string, markerId: string): Progress {
-  const remove = (markers: OwnMarkers): OwnMarkers => ({
-    ...markers,
-    [regionId]: (markers[regionId] ?? []).filter(({ id }) => id !== markerId),
-  });
   return withRunChanged(
-    { ...progress, sharedMarkers: remove(progress.sharedMarkers) },
+    { ...progress, sharedMarkers: withoutItem(progress.sharedMarkers, regionId, markerId) },
     progress.activeRunId,
-    ({ ownMarkers }) => ({ ownMarkers: remove(ownMarkers) }),
+    ({ ownMarkers }) => ({ ownMarkers: withoutItem(ownMarkers, regionId, markerId) }),
   );
-}
-
-/** Adds the shared markers of an imported file, except those that are already there. */
-export function mergedSharedMarkers(current: OwnMarkers, imported: OwnMarkers): OwnMarkers {
-  const merged = { ...current };
-  for (const [regionId, markers] of Object.entries(imported)) {
-    const existing = current[regionId] ?? [];
-    const known = new Set(existing.map(({ id }) => id));
-    merged[regionId] = [...existing, ...markers.filter(({ id }) => !known.has(id))];
-  }
-  return merged;
 }
 
 /** Sets the note of a marker. An empty note removes it. */

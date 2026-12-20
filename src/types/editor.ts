@@ -5,4 +5,6 @@ import type { Point } from './geometry';
 export type Editor =
   | { kind: EditorKind.Closed | EditorKind.PickingSpot }
   | { kind: EditorKind.NewMarker; position: Point }
-  | { kind: EditorKind.OwnMarker | EditorKind.Note; markerId: string };
+  | { kind: EditorKind.OwnMarker | EditorKind.Note; markerId: string }
+  | { kind: EditorKind.DrawingRoute | EditorKind.NewRoute; points: readonly Point[] }
+  | { kind: EditorKind.Route; routeId: string };

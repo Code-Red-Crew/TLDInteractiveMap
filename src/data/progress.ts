@@ -5,9 +5,11 @@ import {
   MAX_NOTE_LENGTH,
   OWN_MARKER_PREFIX,
 } from '../constants/ownMarkers';
+import { MAX_ROUTE_NAME_LENGTH, MAX_ROUTE_POINTS, MIN_ROUTE_POINTS } from '../constants/routes';
 import { MAX_RUN_NAME_LENGTH } from '../constants/runs';
 import { PROGRESS_VERSION } from '../constants/storage';
 import { MarkerType } from '../enums/MarkerType';
+import { RouteColor } from '../enums/RouteColor';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import type { ModeFilter } from '../types/filters';
 import { createId } from '../utils/createId';
@@ -36,6 +38,22 @@ const ownMarkersSchema = z.record(
   ),
 );
 
+/** Routes the player drew, by region id. */
+const routesSchema = z.record(
+  z.string(),
+  z.array(
+    z.object({
+      id: z.string().min(1),
+      name: z.string().min(1).max(MAX_ROUTE_NAME_LENGTH),
+      color: z.enum(RouteColor),
+      points: z
+        .array(z.object({ x: z.number(), y: z.number() }))
+        .min(MIN_ROUTE_POINTS)
+        .max(MAX_ROUTE_POINTS),
+    }),
+  ),
+);
+
 // Fields with a default were added later, and are missing in older data.
 const runFields = {
   id: z.string().min(1),
@@ -44,11 +62,14 @@ const runFields = {
   found: foundMarkersSchema,
   notes: notesSchema.default({}),
   ownMarkers: ownMarkersSchema.default({}),
+  routes: routesSchema.default({}),
 };
 
 export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;
 export type Notes = Readonly<z.infer<typeof notesSchema>>;
 export type OwnMarkers = Readonly<z.infer<typeof ownMarkersSchema>>;
+export type Routes = Readonly<z.infer<typeof routesSchema>>;
+export type Route = Routes[string][number];
 export type Run = Readonly<z.infer<z.ZodObject<typeof runFields>>>;
 
 export interface Progress {
@@ -57,6 +78,8 @@ export interface Progress {
   readonly runs: readonly Run[];
   /** Own markers that are shown in every run. */
   readonly sharedMarkers: OwnMarkers;
+  /** Routes that are shown in every run. */
+  readonly sharedRoutes: Routes;
 }
 
 /**
@@ -72,15 +95,22 @@ export const progressSchema: z.ZodType<Progress> = z
     activeRunId: z.string(),
     runs: z.array(z.looseObject(runFields)).min(1),
     sharedMarkers: ownMarkersSchema.default({}),
+    sharedRoutes: routesSchema.default({}),
   })
   .refine(({ runs }) => new Set(runs.map(({ id }) => id)).size === runs.length, 'repeated run id')
   .refine(({ runs, activeRunId }) => runs.some(({ id }) => id === activeRunId), 'no active run');
 
 export function createRun(name: string, mode: ModeFilter, found: FoundMarkers = {}): Run {
-  return { id: createId(), name, mode, found, notes: {}, ownMarkers: {} };
+  return { id: createId(), name, mode, found, notes: {}, ownMarkers: {}, routes: {} };
 }
 
 /** Progress with a single run. */
 export function firstProgress(run: Run): Progress {
-  return { version: PROGRESS_VERSION, activeRunId: run.id, runs: [run], sharedMarkers: {} };
+  return {
+    version: PROGRESS_VERSION,
+    activeRunId: run.id,
+    runs: [run],
+    sharedMarkers: {},
+    sharedRoutes: {},
+  };
 }
