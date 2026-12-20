@@ -1,0 +1,76 @@
+import { ALL_MODES } from '../constants/modes';
+import { OLD_FOUND_MARKERS_KEY, PROGRESS_KEY } from '../constants/storage';
+import {
+  createRun,
+  firstProgress,
+  foundMarkersSchema,
+  progressSchema,
+  type FoundMarkers,
+  type Run,
+} from '../data/progress';
+import { text } from '../text_resources';
+import type { ModeFilter } from '../types/filters';
+import { withMarkerToggled, withoutRegion } from '../utils/foundMarkers';
+import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
+import { createStoredValue } from './createStoredValue';
+
+/** Found markers saved before there were runs, if any. */
+function readOldFoundMarkers(): FoundMarkers | undefined {
+  try {
+    const saved = window.localStorage.getItem(OLD_FOUND_MARKERS_KEY);
+    return saved === null ? undefined : foundMarkersSchema.parse(JSON.parse(saved));
+  } catch {
+    return undefined;
+  }
+}
+
+let hasOldMarkersToSave = false;
+
+const stored = createStoredValue(PROGRESS_KEY, progressSchema, () => {
+  const oldFound = readOldFoundMarkers();
+  hasOldMarkersToSave = oldFound !== undefined;
+  return firstProgress(createRun(text.runs.firstName, ALL_MODES, oldFound));
+});
+
+// Remove the old data only once the new data is really saved.
+if (hasOldMarkersToSave && stored.update((progress) => progress)) {
+  window.localStorage.removeItem(OLD_FOUND_MARKERS_KEY);
+}
+
+function changeFound(change: (found: FoundMarkers) => FoundMarkers) {
+  stored.update((progress) =>
+    withRunChanged(progress, progress.activeRunId, ({ found }) => ({ found: change(found) })),
+  );
+}
+
+const actions = {
+  toggleFound(regionId: string, markerId: string) {
+    changeFound((found) => withMarkerToggled(found, regionId, markerId));
+  },
+  resetFound(regionId: string) {
+    changeFound((found) => withoutRegion(found, regionId));
+  },
+  addRun(name: string, mode: ModeFilter) {
+    stored.update((progress) => withRun(progress, createRun(name, mode)));
+  },
+  selectRun(runId: string) {
+    stored.update((progress) => ({ ...progress, activeRunId: runId }));
+  },
+  changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode'>>) {
+    stored.update((progress) => withRunChanged(progress, runId, () => changes));
+  },
+  deleteRun(runId: string) {
+    stored.update((progress) => withoutRun(progress, runId));
+  },
+};
+
+/** What the player has saved. The actions stay the same between renders. */
+export function useProgress() {
+  const progress = stored.useValue();
+  return {
+    runs: progress.runs,
+    run: activeRun(progress),
+    isSaved: stored.useIsSaved(),
+    ...actions,
+  };
+}
