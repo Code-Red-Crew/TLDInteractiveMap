@@ -33,12 +33,14 @@ body {
   font-size: 1.2rem;
 }
 
-.select-field {
+.select-field,
+.text-field {
   display: grid;
   gap: 0.4rem;
 }
 
-.select-field select {
+.select-field select,
+.text-field input {
   padding: 0.5rem;
   font: inherit;
 }
@@ -121,6 +123,61 @@ legend {
 
 .legal p {
   margin: 0.5rem 0 0;
+}
+
+.button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-panel {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(18rem, 100% - 4.5rem);
+  max-height: calc(100% - 1.5rem);
+  padding: 0.75rem;
+  overflow-y: auto;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    0.9rem system-ui,
+    sans-serif;
+  cursor: auto;
+}
+
+.placement-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.placement-form p {
+  margin: 0;
+}
+
+.placement-form pre {
+  margin: 0;
+  overflow-x: auto;
+  user-select: text;
+}
+
+.problems {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
 .map {

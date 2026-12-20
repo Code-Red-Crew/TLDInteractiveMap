@@ -1,4 +1,5 @@
 import { CRS } from 'leaflet';
+import type { ReactNode } from 'react';
 import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, ZOOM_SNAP } from '../../constants/map';
 import type { Marker, Region } from '../../data/schema';
@@ -8,10 +9,12 @@ import { RegionMarker } from './RegionMarker';
 interface MapViewProps {
   image: Region['image'];
   markers: readonly Marker[];
+  /** Extra map layers or panels. */
+  children?: ReactNode;
 }
 
 /** Leaflet reads its options only on mount, so render this with a `key` per region. */
-export function MapView({ image, markers }: MapViewProps) {
+export function MapView({ image, markers, children }: MapViewProps) {
   const bounds = imageBounds(image);
 
   return (
@@ -29,6 +32,7 @@ export function MapView({ image, markers }: MapViewProps) {
       {markers.map((marker) => (
         <RegionMarker key={marker.id} marker={marker} position={toLatLng(marker, image)} />
       ))}
+      {children}
     </MapContainer>
   );
 }
