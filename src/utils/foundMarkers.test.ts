@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { foundMarkersSchema, withMarkerToggled, withoutRegion } from './foundMarkers';
+import { withMarkerToggled, withoutRegion } from './foundMarkers';
 
 test('marks and unmarks a marker without touching other regions', () => {
   const start = { lake: ['cabin'] };
@@ -15,10 +15,3 @@ test('resets only the given region', () => {
     valley: ['cave'],
   });
 });
-
-test.each([[['cabin']], [{ lake: 'cabin' }], [{ lake: [1] }], [null]])(
-  'refuses saved data in another shape: %j',
-  (data) => {
-    expect(foundMarkersSchema.safeParse(data).success).toBe(false);
-  },
-);

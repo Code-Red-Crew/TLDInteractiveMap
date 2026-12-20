@@ -58,5 +58,5 @@ test('the keyboard reaches the panel button first, then its content', async ({ p
   await expect(sidebarToggle(page)).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('combobox', { name: text.search.label })).toBeFocused();
+  await expect(page.locator('.run-select select')).toBeFocused();
 });

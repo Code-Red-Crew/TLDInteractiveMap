@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { FOUND_MARKERS_KEY } from '../src/constants/storage';
+import { PROGRESS_KEY } from '../src/constants/storage';
 import { FOUND_OPACITY } from '../src/constants/markers';
 import region from '../src/data/regions/sample-region.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
@@ -76,10 +76,10 @@ test('still works, and says so, when the browser blocks saving', async ({ page }
   await expect(page.getByText(text.found.notSaved)).toBeAttached();
 });
 
-for (const damaged of ['not json', '["deer-clearing"]']) {
+for (const damaged of ['not json', '{"version":1,"runs":[]}']) {
   test(`starts empty when the saved data is damaged: ${damaged}`, async ({ page }) => {
     await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
-      FOUND_MARKERS_KEY,
+      PROGRESS_KEY,
       damaged,
     ] as const);
     await page.reload();
