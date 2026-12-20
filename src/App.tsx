@@ -1,5 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { MapView } from './components/map/MapView';
+import { RunsDialog } from './components/runs/RunsDialog';
+import { RunSelect } from './components/runs/RunSelect';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
@@ -7,14 +9,12 @@ import { ModeSelect } from './components/sidebar/ModeSelect';
 import { Sidebar } from './components/sidebar/Sidebar';
 import { SelectField } from './components/ui/SelectField';
 import { MARKER_TYPES } from './constants/markers';
-import { ALL_MODES } from './constants/modes';
 import { regions } from './data/regions';
 import type { Marker } from './data/schema';
-import { useFoundMarkers } from './hooks/useFoundMarkers';
+import { useProgress } from './hooks/useProgress';
 import { useSelection } from './hooks/useSelection';
 import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
-import type { ModeFilter } from './types/filters';
 import { markersInMode, markersOfTypes } from './utils/markers';
 
 // Developers only: the live site is built without this code.
@@ -26,17 +26,18 @@ const PlacementTool = import.meta.env.DEV
 
 export function App() {
   const { selection, select, clearMarker } = useSelection(regions);
-  const { found, isSaved, toggleFound, resetFound } = useFoundMarkers();
+  const progress = useProgress();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
-  const [mode, setMode] = useState<ModeFilter>(ALL_MODES);
+  const [runsOpen, setRunsOpen] = useState(false);
   const { selected: visible, toggle } = useToggleSet(MARKER_TYPES);
 
   if (!selection) return <p>{text.app.noRegions}</p>;
 
   const { region, marker: selected } = selection;
-  const markers = markersInMode(region.markers, mode);
-  const foundIds = new Set(found[region.id]);
+  const { runs, run } = progress;
+  const markers = markersInMode(region.markers, run.mode);
+  const foundIds = new Set(run.found[region.id]);
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const filtered = markersOfTypes(markers, visible).filter(
     (marker) => !(hideFound && isFound(marker)),
@@ -53,6 +54,12 @@ export function App() {
   return (
     <div className="app">
       <Sidebar open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <RunSelect
+          runs={runs}
+          selectedId={run.id}
+          onSelect={progress.selectRun}
+          onManage={() => setRunsOpen(true)}
+        />
         <MarkerSearch regions={regions} onSelect={openFromSearch} />
         <SelectField
           label={text.sidebar.region}
@@ -60,16 +67,16 @@ export function App() {
           value={region.id}
           onChange={(id) => select(id)}
         />
-        <ModeSelect value={mode} onChange={setMode} />
+        <ModeSelect value={run.mode} onChange={(mode) => progress.changeRun(run.id, { mode })} />
         <MarkerFilter markers={markers} visible={visible} onToggle={toggle} />
         <FoundProgress
           regionName={region.name}
           foundCount={markers.filter(isFound).length}
           totalCount={markers.length}
-          isSaved={isSaved}
+          isSaved={progress.isSaved}
           hideFound={hideFound}
           onToggleHide={() => setHideFound(!hideFound)}
-          onReset={() => resetFound(region.id)}
+          onReset={() => progress.resetFound(region.id)}
         />
       </Sidebar>
       <MapView
@@ -80,7 +87,7 @@ export function App() {
         foundIds={foundIds}
         onSelect={(marker) => select(region.id, marker.id)}
         onClose={clearMarker}
-        onToggleFound={toggleFound}
+        onToggleFound={progress.toggleFound}
       >
         {PlacementTool && (
           <Suspense>
@@ -88,6 +95,16 @@ export function App() {
           </Suspense>
         )}
       </MapView>
+      <RunsDialog
+        open={runsOpen}
+        runs={runs}
+        onCreate={progress.addRun}
+        onRename={(id, name) => progress.changeRun(id, { name })}
+        onDelete={progress.deleteRun}
+        onExport={progress.exportRuns}
+        onImport={progress.importRuns}
+        onClose={() => setRunsOpen(false)}
+      />
     </div>
   );
 }

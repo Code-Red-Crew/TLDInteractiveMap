@@ -1,3 +1,4 @@
+import { ImportProblem } from '../enums/ImportProblem';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -23,6 +24,34 @@ export const en = {
     label: 'Search markers',
     noResults: 'No markers found.',
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
+  },
+  runs: {
+    label: 'Run',
+    firstName: 'My run',
+    manage: 'Manage runs',
+    dialogTitle: 'Your runs',
+    close: 'Close',
+    name: 'Name',
+    summary: (mode: string, found: number) => `${mode}, ${found} found`,
+    delete: 'Delete',
+    deleteNamed: (name: string) => `Delete ${name}`,
+    confirmDelete: (name: string) => `Delete "${name}" and its progress? This cannot be undone.`,
+    newRun: 'New run',
+    create: 'Create run',
+  },
+  backup: {
+    title: 'Backup',
+    hint: 'Runs are saved only in this browser. Export them to keep a copy or move to another device.',
+    export: 'Export all runs',
+    import: 'Import runs',
+    imported: (count: number) =>
+      count === 1 ? 'Added 1 run to your list.' : `Added ${count} runs to your list.`,
+    problems: {
+      [ImportProblem.TooLarge]: 'Nothing was imported: the file is too large.',
+      [ImportProblem.Newer]:
+        'Nothing was imported: the file comes from a newer version. Reload the page and try again.',
+      [ImportProblem.Damaged]: 'Nothing was imported: this is not a runs file, or it is damaged.',
+    } satisfies Record<ImportProblem, string>,
   },
   found: {
     progress: (found: number, total: number) => `Found: ${found} of ${total}`,

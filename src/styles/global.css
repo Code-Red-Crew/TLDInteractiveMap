@@ -251,6 +251,87 @@ legend {
   cursor: not-allowed;
 }
 
+.run-select {
+  display: grid;
+  gap: 0.5rem;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(30rem, 100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+dialog h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.run-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  align-items: end;
+}
+
+.run-list p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dialog-section {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.dialog-section + .dialog-section {
+  margin-top: 1.25rem;
+}
+
+.dialog-section p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dialog-section legend {
+  padding-right: 0.5rem;
+}
+
 .map-panel {
   position: absolute;
   top: 0.75rem;

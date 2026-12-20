@@ -1,10 +1,5 @@
-import * as z from 'zod';
+import type { FoundMarkers } from '../data/progress';
 import { toggled } from './toggled';
-
-/** Ids of the found markers, by region id. */
-export const foundMarkersSchema = z.record(z.string(), z.array(z.string()));
-
-export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;
 
 export function withMarkerToggled(
   found: FoundMarkers,
