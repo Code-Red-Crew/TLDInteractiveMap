@@ -49,7 +49,7 @@ test('opens a marker that the filters hide', async ({ page }) => {
   await field(page).fill(text.types[MarkerType.Deer]);
   await field(page).press('Enter');
   await expect(popup(page)).toContainText('Deer clearing');
-  await expect(page.locator('path.leaflet-interactive')).toHaveCount(region.markers.length);
+  await expect(page.locator('.map-marker')).toHaveCount(region.markers.length);
 });
 
 test('says when nothing is found, and Escape clears the search', async ({ page }) => {

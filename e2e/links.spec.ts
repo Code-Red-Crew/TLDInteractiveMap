@@ -8,18 +8,15 @@ import { clickMap, mapImageBox } from './mapActions';
 import { inSidebar } from './sidebar';
 
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
-const clickMarker = (page: Page, id: string) =>
-  page
-    .locator('path.leaflet-interactive')
-    .nth(region.markers.findIndex((marker) => marker.id === id))
-    .click();
+const nameOf = (id: string) => region.markers.find((marker) => marker.id === id)?.name ?? '';
+const markerButton = (page: Page, id: string) => page.getByRole('button', { name: nameOf(id) });
+const clickMarker = (page: Page, id: string) => markerButton(page, id).click();
 
 // Markers in the middle, at the side and at the top: the popup must fit in each case.
 for (const id of ['deer-clearing', 'east-tunnel', 'lookout-rock']) {
   test(`a link opens its marker with the whole popup in view: ${id}`, async ({ page }) => {
-    const name = region.markers.find((marker) => marker.id === id)?.name ?? '';
     await page.goto(selectionSearch(region.id, id));
-    await expect(popup(page)).toContainText(name);
+    await expect(popup(page)).toContainText(nameOf(id));
     // Give the map time to settle, because it could still move back.
     await page.waitForTimeout(500);
 
@@ -34,7 +31,7 @@ for (const id of ['deer-clearing', 'east-tunnel', 'lookout-rock']) {
 
 test('a link with unknown ids shows the map without a popup', async ({ page }) => {
   await page.goto(selectionSearch('nope', 'nope'));
-  await expect(page.locator('path.leaflet-interactive')).toHaveCount(region.markers.length);
+  await expect(page.locator('.map-marker')).toHaveCount(region.markers.length);
   await expect(popup(page)).toHaveCount(0);
 });
 
@@ -86,7 +83,7 @@ test('an open marker stays visible when its group is switched off', async ({ pag
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
 
-  const markers = page.locator('path.leaflet-interactive');
+  const markers = page.locator('.map-marker');
   await expect(markers).toHaveCount(region.markers.length);
   await popup(page).getByRole('button', { name: text.marker.close }).click();
   await expect(markers).toHaveCount(region.markers.length - 1);
@@ -106,4 +103,14 @@ test('changing a filter does not move the map back to the open popup', async ({ 
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
   await page.waitForTimeout(500);
   expect(await mapImageBox(page)).toEqual(before);
+});
+
+test('markers can be opened and closed with the keyboard', async ({ page }) => {
+  for (const key of ['Enter', 'Space']) {
+    await markerButton(page, 'deer-clearing').focus();
+    await page.keyboard.press(key);
+    await expect(popup(page)).toContainText('Deer clearing');
+    await page.keyboard.press('Escape');
+    await expect(popup(page)).toHaveCount(0);
+  }
 });

@@ -1,9 +1,8 @@
-import { CircleMarker, useMapEvents } from 'react-leaflet';
-import { MARKER_RADIUS } from '../../constants/markers';
+import { Marker, useMapEvents } from 'react-leaflet';
 import type { MarkerType } from '../../enums/MarkerType';
 import type { Point, Size } from '../../types/geometry';
 import { fromLatLng, toLatLng } from '../../utils/coordinates';
-import { markerStyle } from '../../utils/markers';
+import { markerIcons } from '../map/markerIcons';
 
 interface PositionPickerProps {
   image: Size;
@@ -18,10 +17,9 @@ export function PositionPicker({ image, type, position, onPick }: PositionPicker
 
   return (
     position && (
-      <CircleMarker
-        center={toLatLng(position, image)}
-        radius={MARKER_RADIUS}
-        pathOptions={markerStyle(type)}
+      <Marker
+        position={toLatLng(position, image)}
+        icon={markerIcons.get(type)}
         interactive={false}
       />
     )
