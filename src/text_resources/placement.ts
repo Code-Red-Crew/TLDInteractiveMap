@@ -6,8 +6,6 @@ export const placementText = {
   position: (x: number, y: number) => `Position: ${x}, ${y}`,
   name: 'Name',
   id: 'Id',
-  type: 'Type',
-  typeOption: (group: string, type: string) => `${group}: ${type}`,
   description: 'Description (optional)',
   modes: 'Exists in',
   copy: 'Copy JSON',

@@ -2,11 +2,12 @@ import { DomEvent } from 'leaflet';
 import { useEffect, useRef, type ReactNode } from 'react';
 
 interface MapPanelProps {
+  className?: string;
   children: ReactNode;
 }
 
 /** Content that floats over the map. Clicks and scrolling inside it do not reach the map. */
-export function MapPanel({ children }: MapPanelProps) {
+export function MapPanel({ className = 'map-panel', children }: MapPanelProps) {
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -16,7 +17,7 @@ export function MapPanel({ children }: MapPanelProps) {
   }, []);
 
   return (
-    <div ref={panel} className="map-panel">
+    <div ref={panel} className={className}>
       {children}
     </div>
   );
