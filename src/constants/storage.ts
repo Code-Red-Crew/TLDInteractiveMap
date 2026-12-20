@@ -4,6 +4,9 @@
  */
 export const PROGRESS_KEY = 'tld-interactive-map.progress';
 
+/** Version of the saved format. Raise it only together with code that converts older data. */
+export const PROGRESS_VERSION = 1;
+
 /** Found markers as they were saved before there were runs. Only read, to move them over. */
 export const OLD_FOUND_MARKERS_KEY = 'tld-interactive-map.found-markers';
 

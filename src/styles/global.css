@@ -305,14 +305,30 @@ dialog h2 {
   font-size: 0.85rem;
 }
 
-.new-run {
+.dialog-section {
   display: grid;
   gap: 0.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
 
-.new-run legend {
+.dialog-section + .dialog-section {
+  margin-top: 1.25rem;
+}
+
+.dialog-section p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dialog-section legend {
   padding-right: 0.5rem;
 }
 

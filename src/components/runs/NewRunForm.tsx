@@ -16,7 +16,7 @@ export function NewRunForm({ onCreate }: NewRunFormProps) {
   const [mode, setMode] = useState<ModeFilter>(ALL_MODES);
 
   return (
-    <fieldset className="new-run">
+    <fieldset className="dialog-section">
       <legend>{text.runs.newRun}</legend>
       <TextField
         label={text.runs.name}
