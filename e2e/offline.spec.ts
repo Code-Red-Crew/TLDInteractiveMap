@@ -1,0 +1,91 @@
+import { expect, test, type Page } from '@playwright/test';
+import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import { en as text } from '../src/text_resources/en';
+import { selectionSearch } from '../src/utils/selection';
+import { openSidebar } from './sidebar';
+import { startSiteServer } from './siteServer';
+
+let site: Awaited<ReturnType<typeof startSiteServer>>;
+test.beforeEach(async () => {
+  site = await startSiteServer();
+});
+test.afterEach(() => site.stop());
+
+const markers = (page: Page) => page.locator('.map-marker');
+const notice = (page: Page) => page.getByText(text.update.ready);
+
+/** Opens the site and waits until it is stored. */
+async function openAndStore(page: Page, url: string) {
+  await page.goto(url);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+}
+
+test('opens without internet, with search and saved progress', async ({ page }) => {
+  await openAndStore(page, site.url + selectionSearch(region.id, 'deer-clearing'));
+  const found = page.getByRole('checkbox', { name: text.marker.found, exact: true });
+  await found.check();
+
+  await site.stop();
+  await page.reload();
+  await expect(found).toBeChecked();
+  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expect(page.locator('img.leaflet-image-layer')).toHaveJSProperty(
+    'naturalWidth',
+    region.image.width,
+  );
+
+  // An address that was never opened before works as well.
+  await page.goto(site.url + selectionSearch(region.id, 'east-tunnel'));
+  await expect(page.locator('.leaflet-popup-content')).toContainText('East tunnel');
+  await openSidebar(page);
+  await page.getByRole('combobox', { name: text.search.label }).fill('deer');
+  await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
+  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
+});
+
+test('offers a new version and reloads only when asked', async ({ page }) => {
+  await openAndStore(page, site.url);
+  await page.reload();
+  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expect(notice(page)).toHaveCount(0);
+
+  site.publishNewVersion();
+  await page.reload();
+  await expect(notice(page)).toBeVisible();
+  // The notice must not cover the zoom buttons, even on a very small phone.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
+  await page.getByRole('button', { name: text.update.later }).click();
+  await expect(notice(page)).toHaveCount(0);
+  expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true);
+
+  // It is offered again on the next visit.
+  await page.reload();
+  await expect(notice(page)).toBeVisible();
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
+  await page.getByRole('button', { name: text.update.reload }).click();
+  await page.waitForFunction(() => !('notReloaded' in window));
+  await expect(markers(page)).toHaveCount(region.markers.length);
+
+  await page.reload();
+  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expect(notice(page)).toHaveCount(0);
+});
+
+test('can be installed', async ({ page }) => {
+  await page.goto(site.url);
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const address = new URL(href ?? '', site.url);
+  const manifest = await (await page.request.get(address.href)).json();
+
+  expect(manifest).toMatchObject({ display: 'standalone', start_url: '/TLDInteractiveMap/' });
+  for (const { src, sizes } of manifest.icons) {
+    const icon = await page.request.get(new URL(src, address).href);
+    expect(icon.ok()).toBe(true);
+    // The width of a PNG is stored at byte 16.
+    expect((await icon.body()).readUInt32BE(16)).toBe(parseInt(sizes, 10));
+  }
+});

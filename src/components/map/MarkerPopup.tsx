@@ -1,15 +1,22 @@
 import { memo } from 'react';
 import { Popup, useMapEvents } from 'react-leaflet';
 import { MARKER_SIZE } from '../../constants/markers';
-import type { Marker, Region } from '../../data/schema';
+import type { Marker } from '../../data/schema';
+import { EditorKind } from '../../enums/EditorKind';
+import type { Editor } from '../../types/editor';
+import type { Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
+import { isOwnMarker } from '../../utils/ownMarkers';
 import { MarkerDetails } from './MarkerDetails';
 
 interface MarkerPopupProps {
-  region: Region;
+  regionId: string;
+  image: Size;
   marker: Marker;
+  note: string | undefined;
   isFound: boolean;
   onToggleFound: (regionId: string, markerId: string) => void;
+  onEdit: (editor: Editor) => void;
   onClose: () => void;
 }
 
@@ -21,12 +28,17 @@ interface MarkerPopupProps {
  * opens, as long as the props stay the same.
  */
 export const MarkerPopup = memo(function MarkerPopup({
-  region,
+  regionId,
+  image,
   marker,
+  note,
   isFound,
   onToggleFound,
+  onEdit,
   onClose,
 }: MarkerPopupProps) {
+  const isOwn = isOwnMarker(marker);
+
   useMapEvents({
     click: onClose,
     keydown: ({ originalEvent }) => {
@@ -36,7 +48,7 @@ export const MarkerPopup = memo(function MarkerPopup({
 
   return (
     <Popup
-      position={toLatLng(marker, region.image)}
+      position={toLatLng(marker, image)}
       // Keep the marker itself visible below the tip.
       offset={[0, -MARKER_SIZE / 2]}
       closeButton={false}
@@ -46,8 +58,13 @@ export const MarkerPopup = memo(function MarkerPopup({
     >
       <MarkerDetails
         marker={marker}
+        isOwn={isOwn}
+        note={note}
         isFound={isFound}
-        onToggleFound={() => onToggleFound(region.id, marker.id)}
+        onToggleFound={() => onToggleFound(regionId, marker.id)}
+        onEdit={() =>
+          onEdit({ kind: isOwn ? EditorKind.OwnMarker : EditorKind.Note, markerId: marker.id })
+        }
         onClose={onClose}
       />
     </Popup>

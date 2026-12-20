@@ -1,6 +1,8 @@
+import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
+import { RouteColor } from '../enums/RouteColor';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
 export const en = {
@@ -11,6 +13,11 @@ export const en = {
     trademark:
       'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
     noRegions: 'No regions available.',
+  },
+  update: {
+    ready: 'A new version is ready.',
+    reload: 'Reload',
+    later: 'Later',
   },
   sidebar: {
     toggle: 'Search and filters',
@@ -39,6 +46,51 @@ export const en = {
     newRun: 'New run',
     create: 'Create run',
   },
+  editor: {
+    titles: {
+      [EditorKind.Closed]: '',
+      [EditorKind.PickingSpot]: '',
+      [EditorKind.NewMarker]: 'New marker',
+      [EditorKind.OwnMarker]: 'Your marker',
+      [EditorKind.Note]: 'Note',
+      [EditorKind.DrawingRoute]: '',
+      [EditorKind.NewRoute]: 'New route',
+      [EditorKind.Route]: 'Your route',
+    } satisfies Record<EditorKind, string>,
+    add: 'Add marker',
+    pickSpot: 'Tap the map where the marker belongs.',
+    cancel: 'Cancel',
+    close: 'Close',
+    name: 'Name',
+    type: 'Type',
+    typeOption: (group: string, type: string) => `${group}: ${type}`,
+    note: 'Note (optional)',
+    noteFor: (marker: string) => `Note for ${marker}`,
+    noteHint: 'Saved in the current run. Leave it empty to remove the note.',
+    inAllRuns: 'Show in all runs',
+    save: 'Save',
+    delete: 'Delete',
+    confirmDelete: (name: string) => `Delete "${name}"? This cannot be undone.`,
+  },
+  routes: {
+    title: 'Routes',
+    show: 'Show routes',
+    edit: 'Edit',
+    editNamed: (name: string) => `Edit ${name}`,
+    draw: 'Draw route',
+    drawHint: (points: number) =>
+      points === 0 ? 'Tap the map to add points.' : `Points: ${points}`,
+    finish: 'Finish',
+    undo: 'Undo',
+    color: 'Color',
+    colors: {
+      [RouteColor.Red]: 'Red',
+      [RouteColor.Orange]: 'Orange',
+      [RouteColor.Green]: 'Green',
+      [RouteColor.Blue]: 'Blue',
+      [RouteColor.Purple]: 'Purple',
+    } satisfies Record<RouteColor, string>,
+  },
   backup: {
     title: 'Backup',
     hint: 'Runs are saved only in this browser. Export them to keep a copy or move to another device.',
@@ -61,6 +113,10 @@ export const en = {
     notSaved: 'Your browser blocks saving, so this is lost when you close the page.',
   },
   marker: {
+    edit: 'Edit',
+    addNote: 'Add note',
+    editNote: 'Edit note',
+    note: (note: string) => `Your note: ${note}`,
     found: 'Found',
     close: 'Close',
     copyLink: 'Copy link',

@@ -2,21 +2,29 @@ import type { LatLngTuple } from 'leaflet';
 import { Marker } from 'react-leaflet';
 import { FOUND_OPACITY } from '../../constants/markers';
 import type { MarkerType } from '../../enums/MarkerType';
-import { markerIcons } from './markerIcons';
+import { markerIcons, ownMarkerIcons } from './markerIcons';
 
 interface RegionMarkerProps {
   name: string;
   type: MarkerType;
   position: LatLngTuple;
+  isOwn: boolean;
   isFound: boolean;
   onSelect: () => void;
 }
 
-export function RegionMarker({ name, type, position, isFound, onSelect }: RegionMarkerProps) {
+export function RegionMarker({
+  name,
+  type,
+  position,
+  isOwn,
+  isFound,
+  onSelect,
+}: RegionMarkerProps) {
   return (
     <Marker
       position={position}
-      icon={markerIcons.get(type)}
+      icon={(isOwn ? ownMarkerIcons : markerIcons).get(type)}
       title={name}
       opacity={isFound ? FOUND_OPACITY : 1}
       riseOnHover

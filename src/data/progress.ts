@@ -1,7 +1,15 @@
 import * as z from 'zod';
 import { ALL_MODES } from '../constants/modes';
+import {
+  MAX_MARKER_NAME_LENGTH,
+  MAX_NOTE_LENGTH,
+  OWN_MARKER_PREFIX,
+} from '../constants/ownMarkers';
+import { MAX_ROUTE_NAME_LENGTH, MAX_ROUTE_POINTS, MIN_ROUTE_POINTS } from '../constants/routes';
 import { MAX_RUN_NAME_LENGTH } from '../constants/runs';
 import { PROGRESS_VERSION } from '../constants/storage';
+import { MarkerType } from '../enums/MarkerType';
+import { RouteColor } from '../enums/RouteColor';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import type { ModeFilter } from '../types/filters';
 import { createId } from '../utils/createId';
@@ -9,35 +17,100 @@ import { createId } from '../utils/createId';
 /** Ids of the found markers, by region id. */
 export const foundMarkersSchema = z.record(z.string(), z.array(z.string()));
 
-const runSchema = z.object({
+/** Notes on markers, by region id and then marker id. */
+const notesSchema = z.record(
+  z.string(),
+  z.record(z.string(), z.string().min(1).max(MAX_NOTE_LENGTH)),
+);
+
+/** Markers the player added, by region id. They can be used wherever a map marker can. */
+const ownMarkersSchema = z.record(
+  z.string(),
+  z.array(
+    z.object({
+      id: z.string().startsWith(OWN_MARKER_PREFIX),
+      type: z.enum(MarkerType),
+      name: z.string().min(1).max(MAX_MARKER_NAME_LENGTH),
+      description: z.string().min(1).max(MAX_NOTE_LENGTH).optional(),
+      x: z.number(),
+      y: z.number(),
+    }),
+  ),
+);
+
+/** Routes the player drew, by region id. */
+const routesSchema = z.record(
+  z.string(),
+  z.array(
+    z.object({
+      id: z.string().min(1),
+      name: z.string().min(1).max(MAX_ROUTE_NAME_LENGTH),
+      color: z.enum(RouteColor),
+      points: z
+        .array(z.object({ x: z.number(), y: z.number() }))
+        .min(MIN_ROUTE_POINTS)
+        .max(MAX_ROUTE_POINTS),
+    }),
+  ),
+);
+
+// Fields with a default were added later, and are missing in older data.
+const runFields = {
   id: z.string().min(1),
   name: z.string().min(1).max(MAX_RUN_NAME_LENGTH),
   mode: z.union([z.enum(SurvivalMode), z.literal(ALL_MODES)]),
   found: foundMarkersSchema,
-});
+  notes: notesSchema.default({}),
+  ownMarkers: ownMarkersSchema.default({}),
+  routes: routesSchema.default({}),
+};
+
+export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;
+export type Notes = Readonly<z.infer<typeof notesSchema>>;
+export type OwnMarkers = Readonly<z.infer<typeof ownMarkersSchema>>;
+export type Routes = Readonly<z.infer<typeof routesSchema>>;
+export type Route = Routes[string][number];
+export type Run = Readonly<z.infer<z.ZodObject<typeof runFields>>>;
+
+export interface Progress {
+  readonly version: typeof PROGRESS_VERSION;
+  readonly activeRunId: string;
+  readonly runs: readonly Run[];
+  /** Own markers that are shown in every run. */
+  readonly sharedMarkers: OwnMarkers;
+  /** Routes that are shown in every run. */
+  readonly sharedRoutes: Routes;
+}
 
 /**
  * Everything a player has saved. If old data would no longer fit a change made here, raise
  * the version and convert it: players cannot get lost progress back.
+ *
+ * The objects are "loose": they keep fields they do not know. Otherwise a tab that still
+ * runs an older version of the site would delete what a newer one has saved.
  */
-export const progressSchema = z
-  .object({
+export const progressSchema: z.ZodType<Progress> = z
+  .looseObject({
     version: z.literal(PROGRESS_VERSION),
     activeRunId: z.string(),
-    runs: z.array(runSchema).min(1),
+    runs: z.array(z.looseObject(runFields)).min(1),
+    sharedMarkers: ownMarkersSchema.default({}),
+    sharedRoutes: routesSchema.default({}),
   })
   .refine(({ runs }) => new Set(runs.map(({ id }) => id)).size === runs.length, 'repeated run id')
   .refine(({ runs, activeRunId }) => runs.some(({ id }) => id === activeRunId), 'no active run');
 
-export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;
-export type Run = Readonly<z.infer<typeof runSchema>>;
-export type Progress = Readonly<z.infer<typeof progressSchema>>;
-
 export function createRun(name: string, mode: ModeFilter, found: FoundMarkers = {}): Run {
-  return { id: createId(), name, mode, found };
+  return { id: createId(), name, mode, found, notes: {}, ownMarkers: {}, routes: {} };
 }
 
 /** Progress with a single run. */
 export function firstProgress(run: Run): Progress {
-  return { version: PROGRESS_VERSION, activeRunId: run.id, runs: [run] };
+  return {
+    version: PROGRESS_VERSION,
+    activeRunId: run.id,
+    runs: [run],
+    sharedMarkers: {},
+    sharedRoutes: {},
+  };
 }

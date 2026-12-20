@@ -55,7 +55,8 @@ body {
 }
 
 .select-field select,
-.text-field input {
+.text-field input,
+.text-field textarea {
   padding: 0.5rem;
   font: inherit;
 }
@@ -152,6 +153,12 @@ legend {
   color-scheme: light;
 }
 
+/* Keeps the line breaks that players type. */
+.marker-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 .marker-details p {
   margin: 0.25rem 0 0;
 }
@@ -167,6 +174,25 @@ legend {
 .copy-button {
   display: grid;
   gap: 0.25rem;
+}
+
+.route-list ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.route-list li > span:nth-child(2) {
+  flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .found-progress > div {
@@ -204,6 +230,11 @@ legend {
 .map-marker .line-icon {
   width: 100%;
   height: 100%;
+}
+
+/* Markers that the player added. */
+.map-marker.is-own .line-icon {
+  border-style: dashed;
 }
 
 .map-marker:focus-visible {
@@ -305,6 +336,18 @@ dialog h2 {
   font-size: 0.85rem;
 }
 
+.dialog-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.dialog-form p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .dialog-section {
   display: grid;
   gap: 0.75rem;
@@ -349,6 +392,53 @@ dialog h2 {
     0.9rem system-ui,
     sans-serif;
   cursor: auto;
+}
+
+.route-touch {
+  cursor: pointer;
+}
+
+.map-toolbar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.5rem;
+  translate: -50%;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    0.9rem system-ui,
+    sans-serif;
+  cursor: auto;
+}
+
+.update-notice {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  /* Above the panel on small screens, which uses 1001. */
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: max-content;
+  /* Leaves room for the zoom buttons on the left. */
+  max-width: calc(100% - 4.5rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--bg);
 }
 
 .placement-form {

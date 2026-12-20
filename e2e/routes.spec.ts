@@ -1,0 +1,114 @@
+import type { Page } from '@playwright/test';
+import { ALL_MODES } from '../src/constants/modes';
+import { EditorKind } from '../src/enums/EditorKind';
+import { RouteColor } from '../src/enums/RouteColor';
+import { ROUTE_COLOR_VALUES } from '../src/constants/routes';
+import { en as text } from '../src/text_resources/en';
+import { expect, test } from './fixtures';
+import { clickMap } from './mapActions';
+import { inSidebar, openSidebar } from './sidebar';
+
+const routes = (page: Page) => page.locator('path.route');
+const points = (page: Page) => page.locator('path.route-point');
+const dialog = (page: Page, kind: EditorKind) =>
+  page.getByRole('dialog', { name: text.editor.titles[kind] });
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+
+/** Draws a route through an empty part of the map. */
+async function drawRoute(page: Page, name: string, { inAllRuns = false } = {}) {
+  await button(page, text.routes.draw).click();
+  await clickMap(page, 0.1, 0.9);
+  await clickMap(page, 0.4, 0.9);
+  await expect(points(page)).toHaveCount(2);
+  await button(page, text.routes.finish).click();
+
+  const form = dialog(page, EditorKind.NewRoute);
+  await form.getByLabel(text.editor.name, { exact: true }).fill(name);
+  await form.getByRole('combobox').selectOption(RouteColor.Blue);
+  if (inAllRuns) await form.getByRole('checkbox', { name: text.editor.inAllRuns }).check();
+  await form.getByRole('button', { name: text.editor.save }).click();
+  await expect(form).toBeHidden();
+}
+
+async function startNewRun(page: Page) {
+  await openSidebar(page);
+  await page.getByRole('button', { name: text.runs.manage }).click();
+  const form = page.getByRole('group', { name: text.runs.newRun });
+  await form.getByLabel(text.runs.name).fill('Second');
+  await form.getByLabel(text.sidebar.mode).selectOption(ALL_MODES);
+  await form.getByRole('button', { name: text.runs.create }).click();
+}
+
+test('draws a route that is still there after a reload', async ({ page }) => {
+  await drawRoute(page, 'To the lake');
+  await expect(points(page)).toHaveCount(0);
+  await page.reload();
+  await expect(routes(page)).toHaveCount(1);
+  await expect(routes(page)).toHaveAttribute('stroke', ROUTE_COLOR_VALUES[RouteColor.Blue]);
+});
+
+test('points can be undone, and drawing can be cancelled', async ({ page }) => {
+  const steps = () => page.evaluate(() => history.length);
+  const stepsBefore = await steps();
+  await button(page, text.routes.draw).click();
+  await expect(button(page, text.routes.undo)).toBeDisabled();
+  await clickMap(page, 0.1, 0.9);
+  await expect(button(page, text.routes.finish)).toBeDisabled();
+  await clickMap(page, 0.4, 0.9);
+  await button(page, text.routes.undo).click();
+  await expect(points(page)).toHaveCount(1);
+  await expect(page.getByText(text.routes.drawHint(1))).toBeVisible();
+
+  await button(page, text.editor.cancel).click();
+  await expect(points(page)).toHaveCount(0);
+  await expect(routes(page)).toHaveCount(0);
+  await expect(button(page, text.routes.draw)).toBeVisible();
+  // Drawing must not fill the browser history.
+  expect(await steps()).toBe(stepsBefore);
+});
+
+test('a tap on a marker leads the route through it', async ({ page }) => {
+  await button(page, text.routes.draw).click();
+  await page.getByRole('button', { name: 'Deer clearing' }).click();
+  await expect(points(page)).toHaveCount(1);
+  await expect(page.locator('.leaflet-popup-content')).toHaveCount(0);
+});
+
+test('a tap on a route opens it, to change or delete it', async ({ page }) => {
+  await drawRoute(page, 'To the lake');
+  await clickMap(page, 0.25, 0.9);
+  const form = dialog(page, EditorKind.Route);
+  await expect(form.getByLabel(text.editor.name, { exact: true })).toHaveValue('To the lake');
+  await form.getByRole('combobox').selectOption(RouteColor.Green);
+  await form.getByRole('button', { name: text.editor.save }).click();
+  await expect(routes(page)).toHaveAttribute('stroke', ROUTE_COLOR_VALUES[RouteColor.Green]);
+
+  await clickMap(page, 0.25, 0.9);
+  page.once('dialog', (question) => question.accept());
+  await form.getByRole('button', { name: text.editor.delete }).click();
+  await expect(routes(page)).toHaveCount(0);
+});
+
+test('a route stays in its run unless it is shown in all runs', async ({ page }) => {
+  await drawRoute(page, 'Only here');
+  await drawRoute(page, 'Everywhere', { inAllRuns: true });
+  await expect(routes(page)).toHaveCount(2);
+  await startNewRun(page);
+  await expect(routes(page)).toHaveCount(1);
+});
+
+test('routes can be hidden, and edited from the sidebar', async ({ page }) => {
+  await openSidebar(page);
+  const show = page.getByRole('checkbox', { name: text.routes.show });
+  await expect(show).toHaveCount(0);
+  await inSidebar(page, async () => {});
+  await drawRoute(page, 'To the lake');
+
+  await openSidebar(page);
+  await show.uncheck();
+  await expect(routes(page)).toHaveCount(0);
+  await show.check();
+  await expect(routes(page)).toHaveCount(1);
+  await button(page, text.routes.editNamed('To the lake')).click();
+  await expect(dialog(page, EditorKind.Route)).toBeVisible();
+});
