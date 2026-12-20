@@ -4,6 +4,7 @@ import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
+import { placementText } from '../src/text_resources/placement';
 import { expect, test } from './fixtures';
 
 const total = region.markers.length;
@@ -54,4 +55,17 @@ test('opens a popup with the marker details', async ({ page }) => {
 test('shows the fan project notices', async ({ page }) => {
   await expect(page.getByText(text.app.disclaimer)).toBeAttached();
   await expect(page.getByText(text.app.trademark)).toBeAttached();
+});
+
+test('is built without the developer tools', async ({ page }) => {
+  await expect(page.locator('.map-panel')).toHaveCount(0);
+
+  const scripts = await page
+    .locator('script[src]')
+    .evaluateAll((elements) => elements.map((element) => element.getAttribute('src')));
+  expect(scripts.length).toBeGreaterThan(0);
+  for (const src of scripts) {
+    const code = await (await page.request.get(src ?? '')).text();
+    expect(code).not.toContain(placementText.open);
+  }
 });

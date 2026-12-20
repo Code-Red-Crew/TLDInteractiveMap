@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const port = 4173;
+const devPort = 4174;
+const devTests = /\.dev\.spec\.ts$/;
 const basePath = '/TLDInteractiveMap/';
 // Separate from dist/, so the tests can run at the same time as a normal build.
 const outDir = 'node_modules/.cache/e2e-site';
@@ -12,16 +14,30 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: `http://localhost:${port}${basePath}`,
+    actionTimeout: 5000,
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', testIgnore: devTests, use: { ...devices['Desktop Chrome'] } },
+    { name: 'phone', testIgnore: devTests, use: { ...devices['Pixel 7'] } },
+    {
+      // Developer tools exist only on the development server.
+      name: 'dev',
+      testMatch: devTests,
+      use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${devPort}/` },
+    },
   ],
-  webServer: {
-    // Same subpath as GitHub Pages, so wrong asset paths are caught here.
-    command: `vite build --outDir ${outDir} && vite preview --outDir ${outDir} --port ${port} --strictPort`,
-    env: { BASE_PATH: basePath },
-    url: `http://localhost:${port}${basePath}`,
-  },
+  webServer: [
+    {
+      // Same subpath as GitHub Pages, so wrong asset paths are caught here.
+      command: `vite build --outDir ${outDir} && vite preview --outDir ${outDir} --port ${port} --strictPort`,
+      env: { BASE_PATH: basePath },
+      url: `http://localhost:${port}${basePath}`,
+    },
+    {
+      command: `vite --port ${devPort} --strictPort`,
+      env: { CACHE_DIR: 'node_modules/.cache/e2e-vite' },
+      url: `http://localhost:${devPort}/`,
+    },
+  ],
 });

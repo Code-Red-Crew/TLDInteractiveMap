@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MapView } from './components/map/MapView';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { ModeSelect } from './components/sidebar/ModeSelect';
@@ -11,6 +11,13 @@ import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
 import type { ModeFilter } from './types/filters';
 import { markersInMode, markersOfTypes } from './utils/markers';
+
+// Developers only: the live site is built without this code.
+const PlacementTool = import.meta.env.DEV
+  ? lazy(async () => ({
+      default: (await import('./components/placement/PlacementTool')).PlacementTool,
+    }))
+  : null;
 
 export function App() {
   const [regionId, setRegionId] = useState(regions[0]?.id);
@@ -34,7 +41,13 @@ export function App() {
         <ModeSelect value={mode} onChange={setMode} />
         <MarkerFilter markers={markers} visible={visible} onToggle={toggle} />
       </Sidebar>
-      <MapView key={region.id} image={region.image} markers={markersOfTypes(markers, visible)} />
+      <MapView key={region.id} image={region.image} markers={markersOfTypes(markers, visible)}>
+        {PlacementTool && (
+          <Suspense>
+            <PlacementTool region={region} />
+          </Suspense>
+        )}
+      </MapView>
     </div>
   );
 }

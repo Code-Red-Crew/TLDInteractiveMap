@@ -52,6 +52,8 @@ ESLint reports hardcoded text, enums and constants that are outside their folder
 2. Create `src/data/regions/<region-id>.json`, using `sample-region.json` as a guide. It is picked up automatically.
 3. Run `npm test` to validate the data.
 
+The easiest way to add markers is the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
+
 Marker `x` and `y` are pixels in the map image, measured from its top-left corner.
 
 A marker's `type` is one of the values in `src/enums/MarkerType.ts`. If it exists only in some difficulty modes, list them in `modes`; leave it out otherwise.

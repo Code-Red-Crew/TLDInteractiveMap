@@ -1,4 +1,4 @@
-import type { LatLngBoundsLiteral, LatLngTuple } from 'leaflet';
+import type { LatLngBoundsLiteral, LatLngLiteral, LatLngTuple } from 'leaflet';
 import type { Point, Size } from '../types/geometry';
 
 /**
@@ -7,6 +7,11 @@ import type { Point, Size } from '../types/geometry';
  */
 export function toLatLng(point: Point, image: Size): LatLngTuple {
   return [image.height - point.y, point.x];
+}
+
+/** The reverse of `toLatLng`, rounded to whole pixels. */
+export function fromLatLng({ lat, lng }: LatLngLiteral, image: Size): Point {
+  return { x: Math.round(lng), y: Math.round(image.height - lat) };
 }
 
 export function imageBounds(image: Size): LatLngBoundsLiteral {
