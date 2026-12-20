@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "social-preview": "playwright screenshot --viewport-size 1200,630 design/social-preview.html public/social-preview.png"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

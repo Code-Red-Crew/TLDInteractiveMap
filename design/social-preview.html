@@ -1,0 +1,150 @@
+<!doctype html>
+<!--
+  Source of public/social-preview.png, the image shown when the site is shared.
+  After a change, create the image again from the project folder:
+  npm run social-preview
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Social preview</title>
+    <style>
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #10161c;
+        color: #e4eaee;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+
+      svg {
+        position: absolute;
+        inset: 0;
+      }
+
+      main {
+        position: absolute;
+        top: 150px;
+        left: 72px;
+        width: 480px;
+      }
+
+      img {
+        width: 84px;
+      }
+
+      h1 {
+        margin: 24px 0 16px;
+        font-size: 64px;
+        line-height: 1.1;
+      }
+
+      p {
+        margin: 0;
+        color: #b9c5ce;
+        font-size: 30px;
+        line-height: 1.35;
+      }
+
+      small {
+        display: block;
+        margin-top: 20px;
+        font-size: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      viewBox="0 0 1200 630"
+      fill="none"
+      stroke="#10161c"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M600 0H1200V630H530Q610 480 560 330T600 0Z" fill="#d5dde2" stroke="none" />
+      <g stroke="#b3c0c8" stroke-width="3">
+        <path d="M590 70Q760 10 920 60T1200 40" />
+        <path d="M580 110Q760 50 920 100T1200 85" />
+        <path d="M572 540Q760 490 940 550T1200 530" />
+        <path d="M560 580Q760 530 940 590T1200 572" />
+      </g>
+      <path
+        d="M690 320Q760 270 850 290T1000 390Q960 440 850 425T690 385Z"
+        fill="#a9c3d1"
+        stroke="#8aa9ba"
+        stroke-width="4"
+      />
+      <path
+        d="M565 470Q760 440 860 380T1200 200"
+        stroke="#8b9299"
+        stroke-width="6"
+        stroke-dasharray="22 14"
+      />
+      <g transform="translate(640 190)">
+        <circle r="38" fill="#f2b84b" />
+        <path
+          d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+      <g transform="translate(930 120)">
+        <circle r="38" fill="#e58a3c" />
+        <path
+          d="M8 6h13v3c-4 0-6 1.5-6 4H9c0-2-1-3-3-3.5S3 8 3 6h5M12 13v4M7 20c0-2 2-3 5-3s5 1 5 3Z"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+      <g transform="translate(1060 300)">
+        <circle r="38" fill="#b58be0" />
+        <path
+          d="M16 3l5 5M18.5 5.5L11 13M8 10l6 6-2 2c-2 2.5-6 3-8 2-1-2-.5-6 2-8Z"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+      <g transform="translate(700 420)">
+        <circle r="38" fill="#6fc28b" />
+        <path
+          d="M12 21v-9M12 15c0-4-3-6-8-6 0 4 3 6 8 6ZM12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+      <g transform="translate(900 330)">
+        <circle r="38" fill="#e0605c" />
+        <path
+          d="M4 3l4 5h8l4-5v10l-5 4-3 4-3-4-5-4ZM9 12h.01M15 12h.01"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+      <g transform="translate(800 235)">
+        <circle r="38" fill="#6ea8e0" />
+        <path
+          d="M8 3c4 3-4 6 0 9s-4 6 0 9M16.5 20V5M12.5 9l4-4 4 4"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+      <g transform="translate(1080 480)">
+        <circle r="38" fill="#f08fc0" />
+        <path
+          d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8Z"
+          transform="translate(-24 -24) scale(2)"
+          stroke-width="2"
+        />
+      </g>
+    </svg>
+    <main>
+      <img src="../public/favicon.svg" alt="" />
+      <h1>TLD Interactive Map</h1>
+      <p>Fan-made interactive map for The Long Dark</p>
+      <p><small>Not approved by Hinterland Studio Inc.</small></p>
+    </main>
+  </body>
+</html>
