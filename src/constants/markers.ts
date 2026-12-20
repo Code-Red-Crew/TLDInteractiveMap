@@ -1,3 +1,4 @@
+import { IconSize } from '../enums/IconSize';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 
@@ -45,8 +46,14 @@ export const GROUP_COLORS: Record<MarkerGroup, string> = {
   [MarkerGroup.Discovery]: '#f08fc0',
 };
 
+export const ICON_SIZES = Object.values(IconSize);
+
 /** Width and height of a marker on the map, in pixels. */
-export const MARKER_SIZE = 28;
+export const ICON_PIXELS: Record<IconSize, number> = {
+  [IconSize.Small]: 20,
+  [IconSize.Medium]: 28,
+  [IconSize.Large]: 38,
+};
 
 /** Markers the player has found are drawn faded. */
 export const FOUND_OPACITY = 0.4;

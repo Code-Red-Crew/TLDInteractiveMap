@@ -12,6 +12,7 @@ interface MarkerDetailsProps {
   isFound: boolean;
   onToggleFound: () => void;
   onEdit: () => void;
+  onHideType: () => void;
   onClose: () => void;
 }
 
@@ -22,6 +23,7 @@ export function MarkerDetails({
   isFound,
   onToggleFound,
   onEdit,
+  onHideType,
   onClose,
 }: MarkerDetailsProps) {
   return (
@@ -48,6 +50,7 @@ export function MarkerDetails({
         <Button onClick={onEdit}>
           {isOwn ? text.marker.edit : note ? text.marker.editNote : text.marker.addNote}
         </Button>
+        <Button onClick={onHideType}>{text.marker.hideType}</Button>
         <Button onClick={onClose}>{text.marker.close}</Button>
       </div>
     </div>

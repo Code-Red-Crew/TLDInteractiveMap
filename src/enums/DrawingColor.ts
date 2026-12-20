@@ -1,5 +1,5 @@
 /** Values are saved in players' browsers, so do not change or remove them once released. */
-export enum RouteColor {
+export enum DrawingColor {
   Red = 'red',
   Orange = 'orange',
   Green = 'green',

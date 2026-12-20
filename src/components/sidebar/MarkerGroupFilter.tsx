@@ -14,14 +14,24 @@ interface MarkerGroupFilterProps {
   group: MarkerGroup;
   markers: readonly Marker[];
   visible: ReadonlySet<MarkerType>;
+  foundIds: ReadonlySet<string>;
   onToggle: (types: readonly MarkerType[]) => void;
 }
 
-export function MarkerGroupFilter({ group, markers, visible, onToggle }: MarkerGroupFilterProps) {
+export function MarkerGroupFilter({
+  group,
+  markers,
+  visible,
+  foundIds,
+  onToggle,
+}: MarkerGroupFilterProps) {
   const types = typesInGroup(group);
   const visibleCount = types.filter((type) => visible.has(type)).length;
-  const countOf = (counted: readonly MarkerType[]) =>
-    markersOfTypes(markers, new Set(counted)).length;
+  const countOf = (counted: readonly MarkerType[]) => {
+    const all = markersOfTypes(markers, new Set(counted));
+    const found = all.filter(({ id }) => foundIds.has(id));
+    return text.sidebar.count(found.length, all.length);
+  };
 
   return (
     <Collapsible

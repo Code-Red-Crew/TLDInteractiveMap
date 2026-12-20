@@ -1,15 +1,16 @@
 import * as z from 'zod';
+import { MAX_DRAWING_NAME_LENGTH } from '../constants/drawings';
 import { ALL_MODES } from '../constants/modes';
 import {
   MAX_MARKER_NAME_LENGTH,
   MAX_NOTE_LENGTH,
   OWN_MARKER_PREFIX,
 } from '../constants/ownMarkers';
-import { MAX_ROUTE_NAME_LENGTH, MAX_ROUTE_POINTS, MIN_ROUTE_POINTS } from '../constants/routes';
+import { MAX_ROUTE_POINTS, MIN_ROUTE_POINTS } from '../constants/routes';
 import { MAX_RUN_NAME_LENGTH } from '../constants/runs';
 import { PROGRESS_VERSION } from '../constants/storage';
 import { MarkerType } from '../enums/MarkerType';
-import { RouteColor } from '../enums/RouteColor';
+import { DrawingColor } from '../enums/DrawingColor';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import type { ModeFilter } from '../types/filters';
 import { createId } from '../utils/createId';
@@ -44,12 +45,27 @@ const routesSchema = z.record(
   z.array(
     z.object({
       id: z.string().min(1),
-      name: z.string().min(1).max(MAX_ROUTE_NAME_LENGTH),
-      color: z.enum(RouteColor),
+      name: z.string().min(1).max(MAX_DRAWING_NAME_LENGTH),
+      color: z.enum(DrawingColor),
       points: z
         .array(z.object({ x: z.number(), y: z.number() }))
         .min(MIN_ROUTE_POINTS)
         .max(MAX_ROUTE_POINTS),
+    }),
+  ),
+);
+
+/** Circles the player marked, by region id. */
+const areasSchema = z.record(
+  z.string(),
+  z.array(
+    z.object({
+      id: z.string().min(1),
+      name: z.string().min(1).max(MAX_DRAWING_NAME_LENGTH),
+      color: z.enum(DrawingColor),
+      x: z.number(),
+      y: z.number(),
+      radius: z.number().positive(),
     }),
   ),
 );
@@ -63,6 +79,7 @@ const runFields = {
   notes: notesSchema.default({}),
   ownMarkers: ownMarkersSchema.default({}),
   routes: routesSchema.default({}),
+  areas: areasSchema.default({}),
 };
 
 export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;
@@ -70,6 +87,10 @@ export type Notes = Readonly<z.infer<typeof notesSchema>>;
 export type OwnMarkers = Readonly<z.infer<typeof ownMarkersSchema>>;
 export type Routes = Readonly<z.infer<typeof routesSchema>>;
 export type Route = Routes[string][number];
+export type Areas = Readonly<z.infer<typeof areasSchema>>;
+export type Area = Areas[string][number];
+/** What routes and areas have in common. */
+export type Drawing = Pick<Route & Area, 'id' | 'name' | 'color'>;
 export type Run = Readonly<z.infer<z.ZodObject<typeof runFields>>>;
 
 export interface Progress {
@@ -80,6 +101,8 @@ export interface Progress {
   readonly sharedMarkers: OwnMarkers;
   /** Routes that are shown in every run. */
   readonly sharedRoutes: Routes;
+  /** Areas that are shown in every run. */
+  readonly sharedAreas: Areas;
 }
 
 /**
@@ -96,12 +119,13 @@ export const progressSchema: z.ZodType<Progress> = z
     runs: z.array(z.looseObject(runFields)).min(1),
     sharedMarkers: ownMarkersSchema.default({}),
     sharedRoutes: routesSchema.default({}),
+    sharedAreas: areasSchema.default({}),
   })
   .refine(({ runs }) => new Set(runs.map(({ id }) => id)).size === runs.length, 'repeated run id')
   .refine(({ runs, activeRunId }) => runs.some(({ id }) => id === activeRunId), 'no active run');
 
 export function createRun(name: string, mode: ModeFilter, found: FoundMarkers = {}): Run {
-  return { id: createId(), name, mode, found, notes: {}, ownMarkers: {}, routes: {} };
+  return { id: createId(), name, mode, found, notes: {}, ownMarkers: {}, routes: {}, areas: {} };
 }
 
 /** Progress with a single run. */
@@ -112,5 +136,6 @@ export function firstProgress(run: Run): Progress {
     runs: [run],
     sharedMarkers: {},
     sharedRoutes: {},
+    sharedAreas: {},
   };
 }
