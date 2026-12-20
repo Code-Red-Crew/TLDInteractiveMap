@@ -10,7 +10,10 @@ export function Sidebar({ children }: SidebarProps) {
     <aside className="sidebar">
       <h1>{text.app.title}</h1>
       {children}
-      <p className="disclaimer">{text.app.disclaimer}</p>
+      <footer className="legal">
+        <p>{text.app.disclaimer}</p>
+        <p>{text.app.trademark}</p>
+      </footer>
     </aside>
   );
 }
