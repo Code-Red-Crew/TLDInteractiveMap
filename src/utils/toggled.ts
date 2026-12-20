@@ -1,6 +1,13 @@
-/** Returns a copy of the set with the item removed if present, or added if not. */
-export function toggled<T>(set: ReadonlySet<T>, item: T): ReadonlySet<T> {
+/**
+ * Returns a copy of the set with the items switched as one:
+ * removed if all of them are present, otherwise all added.
+ */
+export function toggled<T>(set: ReadonlySet<T>, items: readonly T[]): ReadonlySet<T> {
   const next = new Set(set);
-  if (!next.delete(item)) next.add(item);
+  const remove = items.every((item) => set.has(item));
+  for (const item of items) {
+    if (remove) next.delete(item);
+    else next.add(item);
+  }
   return next;
 }

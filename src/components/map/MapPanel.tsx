@@ -1,0 +1,23 @@
+import { DomEvent } from 'leaflet';
+import { useEffect, useRef, type ReactNode } from 'react';
+
+interface MapPanelProps {
+  children: ReactNode;
+}
+
+/** Content that floats over the map. Clicks and scrolling inside it do not reach the map. */
+export function MapPanel({ children }: MapPanelProps) {
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!panel.current) return;
+    DomEvent.disableClickPropagation(panel.current);
+    DomEvent.disableScrollPropagation(panel.current);
+  }, []);
+
+  return (
+    <div ref={panel} className="map-panel">
+      {children}
+    </div>
+  );
+}

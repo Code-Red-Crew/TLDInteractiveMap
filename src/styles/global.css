@@ -22,9 +22,7 @@ body {
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.25rem;
-  overflow-y: auto;
+  min-height: 0;
   border-right: 1px solid var(--border);
 }
 
@@ -33,14 +31,68 @@ body {
   font-size: 1.2rem;
 }
 
-.select-field {
+.sidebar > header {
+  padding: 1.25rem 1.25rem 0;
+}
+
+.sidebar-toggle {
+  display: none;
+}
+
+.sidebar-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.select-field,
+.text-field {
   display: grid;
   gap: 0.4rem;
 }
 
-.select-field select {
+.select-field select,
+.text-field input {
   padding: 0.5rem;
   font: inherit;
+}
+
+.search-field ul {
+  max-height: 15rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  list-style: none;
+}
+
+.search-field li {
+  display: grid;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+}
+
+.search-field li[aria-selected='true'],
+.search-field li:hover {
+  background: var(--border);
+}
+
+.search-field li span,
+.search-field p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.search-field p {
+  margin: 0;
+}
+
+.search-field p:not(:empty) {
+  margin-top: 0.4rem;
 }
 
 fieldset {
@@ -60,6 +112,73 @@ legend {
   gap: 0.6rem;
   padding: 0.35rem 0;
   cursor: pointer;
+}
+
+.collapsible-header {
+  display: flex;
+  align-items: center;
+}
+
+.collapsible-header > .checkbox-field {
+  flex: 1;
+}
+
+.collapsible-header > button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.collapsible-header > button::before {
+  content: '▸';
+  display: inline-block;
+}
+
+.collapsible-header > button[aria-expanded='true']::before {
+  rotate: 90deg;
+}
+
+.collapsible-content {
+  padding: 0 2rem 0.5rem 1.4rem;
+}
+
+/* Popups are white, so their checkboxes must not use the dark style of the page. */
+.marker-details {
+  color-scheme: light;
+}
+
+.marker-details p {
+  margin: 0.25rem 0 0;
+}
+
+.marker-actions {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.copy-button {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.found-progress > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.found-progress p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .color-swatch {
@@ -86,20 +205,148 @@ legend {
   margin: 0.5rem 0 0;
 }
 
+.button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-panel {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(18rem, 100% - 4.5rem);
+  max-height: calc(100% - 1.5rem);
+  padding: 0.75rem;
+  overflow-y: auto;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    0.9rem system-ui,
+    sans-serif;
+  cursor: auto;
+}
+
+.placement-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.placement-form p {
+  margin: 0;
+}
+
+.placement-form pre {
+  margin: 0;
+  overflow-x: auto;
+  user-select: text;
+}
+
+.problems {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
 .map {
   height: 100%;
   background: var(--bg);
 }
 
+/* Small screens: the map fills the screen and the sidebar becomes a panel at the bottom. */
 @media (max-width: 700px) {
   .app {
+    --panel-header: 3.5rem;
+    position: relative;
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .map {
+    height: calc(100% - var(--panel-header));
   }
 
   .sidebar {
-    max-height: 40dvh;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    /* Above the map's own controls, which use 1000. */
+    z-index: 1001;
+    max-height: 75dvh;
+    border-top: 1px solid var(--border);
     border-right: 0;
-    border-bottom: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    background: var(--bg);
+  }
+
+  .sidebar > header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: var(--panel-header);
+    padding: 0 0.5rem 0 1.25rem;
+    touch-action: none;
+  }
+
+  .sidebar h1 {
+    font-size: 1rem;
+  }
+
+  .sidebar-toggle {
+    display: block;
+    height: 3rem;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .sidebar-toggle::after {
+    content: '▴';
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .sidebar-toggle[aria-expanded='true']::after {
+    rotate: 180deg;
+  }
+
+  .sidebar[data-open='false'] .sidebar-content {
+    display: none;
+  }
+
+  .sidebar-content {
+    padding-top: 0.25rem;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .sidebar[data-open='true'] {
+    animation: slide-up 0.2s ease-out;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    translate: 0 40%;
   }
 }

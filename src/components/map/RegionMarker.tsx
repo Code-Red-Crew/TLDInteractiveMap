@@ -1,24 +1,25 @@
 import type { LatLngTuple } from 'leaflet';
-import { CircleMarker, Popup } from 'react-leaflet';
-import { CATEGORY_COLORS, MARKER_RADIUS, MARKER_STYLE } from '../../constants/markers';
-import type { Marker } from '../../data/schema';
+import { CircleMarker } from 'react-leaflet';
+import { MARKER_RADIUS } from '../../constants/markers';
+import type { MarkerType } from '../../enums/MarkerType';
+import { markerStyle } from '../../utils/markers';
 
 interface RegionMarkerProps {
-  marker: Marker;
+  type: MarkerType;
   position: LatLngTuple;
+  isFound: boolean;
+  onSelect: () => void;
 }
 
-export function RegionMarker({ marker, position }: RegionMarkerProps) {
+export function RegionMarker({ type, position, isFound, onSelect }: RegionMarkerProps) {
   return (
     <CircleMarker
       center={position}
       radius={MARKER_RADIUS}
-      pathOptions={{ ...MARKER_STYLE, fillColor: CATEGORY_COLORS[marker.category] }}
-    >
-      <Popup>
-        <strong>{marker.name}</strong>
-        {marker.description && <p>{marker.description}</p>}
-      </Popup>
-    </CircleMarker>
+      pathOptions={markerStyle(type, isFound)}
+      // A click on the map itself closes the popup, so marker clicks must not reach it.
+      bubblingMouseEvents={false}
+      eventHandlers={{ click: onSelect }}
+    />
   );
 }

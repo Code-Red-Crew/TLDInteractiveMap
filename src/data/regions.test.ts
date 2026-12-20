@@ -13,7 +13,7 @@ test.each(regions)('$name: map image exists', ({ image }) => {
 });
 
 describe('regionSchema', () => {
-  const marker = { id: 'cabin', category: 'shelter', name: 'Cabin', x: 10, y: 10 };
+  const marker = { id: 'cabin', type: 'cave', name: 'Cabin', x: 10, y: 10 };
   const region = {
     id: 'test',
     name: 'Test',
@@ -21,13 +21,17 @@ describe('regionSchema', () => {
   };
 
   test('accepts a valid region', () => {
-    expect(regionSchema.safeParse({ ...region, markers: [marker] }).success).toBe(true);
+    const markers = [marker, { ...marker, id: 'safe', modes: ['pilgrim', 'stalker'] }];
+    expect(regionSchema.safeParse({ ...region, markers }).success).toBe(true);
   });
 
   test.each([
     ['duplicate ids', [marker, marker]],
     ['markers outside the image', [{ ...marker, x: 101 }]],
-    ['unknown categories', [{ ...marker, category: 'nope' }]],
+    ['unknown types', [{ ...marker, type: 'nope' }]],
+    ['unknown modes', [{ ...marker, modes: ['nope'] }]],
+    ['an empty list of modes', [{ ...marker, modes: [] }]],
+    ['repeated modes', [{ ...marker, modes: ['pilgrim', 'pilgrim'] }]],
   ])('rejects %s', (_, markers) => {
     expect(regionSchema.safeParse({ ...region, markers }).success).toBe(false);
   });

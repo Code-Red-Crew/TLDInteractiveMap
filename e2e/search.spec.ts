@@ -1,0 +1,61 @@
+import type { Page } from '@playwright/test';
+import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import { MarkerGroup } from '../src/enums/MarkerGroup';
+import { MarkerType } from '../src/enums/MarkerType';
+import { en as text } from '../src/text_resources/en';
+import { expect, test } from './fixtures';
+import { openSidebar } from './sidebar';
+
+const field = (page: Page) => page.getByRole('combobox', { name: text.search.label });
+const popup = (page: Page) => page.locator('.leaflet-popup-content');
+
+// The options of the region and difficulty lists have the same role, so look inside the results.
+const listed = (page: Page) =>
+  page.getByRole('listbox', { name: text.search.label }).getByRole('option');
+
+test.beforeEach(async ({ page }) => {
+  await openSidebar(page);
+});
+
+test('finds a marker by name and opens it', async ({ page }) => {
+  await field(page).fill('DEER');
+  await expect(listed(page)).toHaveCount(1);
+  await expect(listed(page)).toContainText(region.name);
+  await listed(page).click();
+
+  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(page).toHaveURL(/marker=deer-clearing/);
+  await openSidebar(page);
+  await expect(field(page)).toHaveValue('');
+  await expect(listed(page)).toHaveCount(0);
+});
+
+test('works with the keyboard only', async ({ page }) => {
+  await field(page).fill('cabin');
+  await expect(listed(page)).toHaveCount(2);
+  await expect(listed(page).nth(0)).toHaveAttribute('aria-selected', 'true');
+  const second = await listed(page).nth(1).innerText();
+
+  await field(page).press('ArrowDown');
+  await expect(listed(page).nth(1)).toHaveAttribute('aria-selected', 'true');
+  await field(page).press('Enter');
+  await expect(popup(page)).toContainText(second.split('\n')[0] ?? '');
+});
+
+test('opens a marker that the filters hide', async ({ page }) => {
+  const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
+  await page.getByRole('checkbox', { name: group }).uncheck();
+
+  await field(page).fill(text.types[MarkerType.Deer]);
+  await field(page).press('Enter');
+  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(page.locator('path.leaflet-interactive')).toHaveCount(region.markers.length);
+});
+
+test('says when nothing is found, and Escape clears the search', async ({ page }) => {
+  await field(page).fill('zzz');
+  await expect(page.getByText(text.search.noResults)).toBeVisible();
+  await field(page).press('Escape');
+  await expect(field(page)).toHaveValue('');
+  await expect(page.getByText(text.search.noResults)).toHaveCount(0);
+});
