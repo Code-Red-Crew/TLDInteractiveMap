@@ -1,6 +1,6 @@
 # TLD Interactive Map
 
-An unofficial interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
+A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
 
 The project is at an early stage. It ships with one placeholder region that shows how the map works; real regions are still to come.
 
@@ -73,4 +73,6 @@ The code is available under the [MIT License](LICENSE). It does not cover The Lo
 
 ## Disclaimer
 
-This is a fan project. It is not affiliated with or endorsed by Hinterland Studio Inc. The Long Dark and related trademarks belong to their owners.
+This is a free, non-commercial project made by fans. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.
+
+The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.
