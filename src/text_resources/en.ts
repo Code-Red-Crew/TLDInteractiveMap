@@ -4,6 +4,7 @@ import { ImportProblem } from '../enums/ImportProblem';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { DrawingColor } from '../enums/DrawingColor';
+import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
 export const en = {
@@ -109,6 +110,27 @@ export const en = {
     draw: 'Mark area',
     centerHint: 'Tap the middle of the area.',
     edgeHint: 'Now tap its edge.',
+  },
+  share: {
+    open: 'Share with a friend',
+    title: 'Share with a friend',
+    hint: 'The link holds what you choose, including the notes of your markers. Nothing is uploaded.',
+    markers: 'Markers',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    copyFailed: 'Could not copy the link.',
+    tooLong: 'This is too much for a link. Choose less, or export your runs instead.',
+    receivedTitle: 'Shared with you',
+    receivedFor: (region: string) => `For the map "${region}":`,
+    addTo: (run: string) => `Add to "${run}"`,
+    addToAll: 'Add to all runs',
+    decline: 'Do not add',
+    unknownRegion: 'This link is for a map that does not exist here.',
+    problems: {
+      [ShareProblem.Newer]:
+        'This link was made with a newer version of the site. Reload the page and open it again.',
+      [ShareProblem.Damaged]: 'This link is damaged. It may have been cut off; ask for a new one.',
+    } satisfies Record<ShareProblem, string>,
   },
   settings: {
     iconSize: 'Icon size',

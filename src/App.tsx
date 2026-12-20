@@ -7,6 +7,8 @@ import { MapClicks } from './components/map/MapClicks';
 import { MapView } from './components/map/MapView';
 import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
+import { ReceivedShareDialog } from './components/share/ReceivedShareDialog';
+import { ShareForm } from './components/share/ShareForm';
 import { DrawingList } from './components/sidebar/DrawingList';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
@@ -15,6 +17,7 @@ import { MarkerSearch } from './components/sidebar/MarkerSearch';
 import { ModeSelect } from './components/sidebar/ModeSelect';
 import { Sidebar } from './components/sidebar/Sidebar';
 import { Button } from './components/ui/Button';
+import { Dialog } from './components/ui/Dialog';
 import { SelectField } from './components/ui/SelectField';
 import { MARKER_TYPES } from './constants/markers';
 import { regions } from './data/regions';
@@ -50,6 +53,7 @@ export function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
   const [runsOpen, setRunsOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const { selected: visible, toggle, replace, remove } = useToggleSet(MARKER_TYPES);
 
   if (!selection) return <p>{text.app.noRegions}</p>;
@@ -67,6 +71,7 @@ export function App() {
   // The open marker is shown even when the filters hide it.
   const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
 
+  const own = ownMarkers.inRegion(progress.progress, region.id);
   const routes = ownRoutes.inRegion(progress.progress, region.id);
   const areas = ownAreas.inRegion(progress.progress, region.id);
 
@@ -127,6 +132,9 @@ export function App() {
           onToggleVisible={() => setShowAreas(!showAreas)}
           onEdit={(areaId) => setEditor({ kind: EditorKind.Area, areaId })}
         />
+        {(own.length > 0 || routes.length > 0 || areas.length > 0) && (
+          <Button onClick={() => setShareOpen(true)}>{text.share.open}</Button>
+        )}
         <FoundProgress
           regionName={region.name}
           foundCount={mapMarkers.filter(isFound).length}
@@ -226,6 +234,22 @@ export function App() {
         onSave={(area, shared) => progress.saveArea(region.id, area, shared)}
         onDelete={(id) => progress.deleteArea(region.id, id)}
         onClose={closeEditor}
+      />
+      <Dialog
+        title={text.share.title}
+        open={shareOpen}
+        closeLabel={text.editor.close}
+        onClose={() => setShareOpen(false)}
+      >
+        <ShareForm regionId={region.id} markers={own} routes={routes} areas={areas} />
+      </Dialog>
+      <ReceivedShareDialog
+        regions={regions}
+        runName={run.name}
+        onAdd={(share, inAllRuns) => {
+          progress.addShare(share, inAllRuns);
+          select(share.regionId);
+        }}
       />
       <RunsDialog
         open={runsOpen}

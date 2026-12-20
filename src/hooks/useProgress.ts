@@ -13,6 +13,7 @@ import {
 } from '../data/progress';
 import { ImportProblem } from '../enums/ImportProblem';
 import type { Marker } from '../data/schema';
+import type { Share } from '../data/share';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
 import { withMarkerToggled, withoutRegion } from '../utils/foundMarkers';
@@ -26,6 +27,7 @@ import {
 } from '../utils/progressFile';
 import { ownMarkers, withNote } from '../utils/ownMarkers';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
+import { withShare } from '../utils/withShare';
 import { createStoredValue } from './createStoredValue';
 
 /** Found markers saved before there were runs, if any. */
@@ -88,6 +90,9 @@ const actions = {
   },
   deleteArea(regionId: string, areaId: string) {
     stored.update((progress) => ownAreas.remove(progress, regionId, areaId));
+  },
+  addShare(share: Share, inAllRuns: boolean) {
+    stored.update((progress) => withShare(progress, share, inAllRuns));
   },
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));
