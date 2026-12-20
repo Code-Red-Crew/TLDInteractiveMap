@@ -45,6 +45,41 @@ body {
   font: inherit;
 }
 
+.search-field ul {
+  max-height: 15rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  list-style: none;
+}
+
+.search-field li {
+  display: grid;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+}
+
+.search-field li[aria-selected='true'],
+.search-field li:hover {
+  background: var(--border);
+}
+
+.search-field li span,
+.search-field p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.search-field p {
+  margin: 0;
+}
+
+.search-field p:not(:empty) {
+  margin-top: 0.4rem;
+}
+
 fieldset {
   margin: 0;
   padding: 0;
