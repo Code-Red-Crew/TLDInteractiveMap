@@ -53,6 +53,7 @@ export function withImportedRuns(progress: Progress, imported: Progress): Progre
     runs: [...progress.runs, ...added],
     sharedMarkers: mergedItems(progress.sharedMarkers, imported.sharedMarkers),
     sharedRoutes: mergedItems(progress.sharedRoutes, imported.sharedRoutes),
+    sharedAreas: mergedItems(progress.sharedAreas, imported.sharedAreas),
   };
 }
 

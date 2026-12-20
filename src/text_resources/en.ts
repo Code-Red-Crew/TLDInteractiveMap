@@ -1,8 +1,9 @@
+import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
-import { RouteColor } from '../enums/RouteColor';
+import { DrawingColor } from '../enums/DrawingColor';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
 export const en = {
@@ -21,6 +22,12 @@ export const en = {
   },
   sidebar: {
     toggle: 'Search and filters',
+    hide: 'Hide sidebar',
+    hideShort: 'Hide',
+    show: 'Show sidebar',
+    showAll: 'Show all',
+    hideAll: 'Hide all',
+    count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
     markers: 'Markers',
     showTypes: (group: string) => `Show types: ${group}`,
@@ -56,6 +63,9 @@ export const en = {
       [EditorKind.DrawingRoute]: '',
       [EditorKind.NewRoute]: 'New route',
       [EditorKind.Route]: 'Your route',
+      [EditorKind.DrawingArea]: '',
+      [EditorKind.NewArea]: 'New area',
+      [EditorKind.Area]: 'Your area',
     } satisfies Record<EditorKind, string>,
     add: 'Add marker',
     pickSpot: 'Tap the map where the marker belongs.',
@@ -72,24 +82,41 @@ export const en = {
     delete: 'Delete',
     confirmDelete: (name: string) => `Delete "${name}"? This cannot be undone.`,
   },
+  drawings: {
+    edit: 'Edit',
+    editNamed: (name: string) => `Edit ${name}`,
+    color: 'Color',
+    colors: {
+      [DrawingColor.Red]: 'Red',
+      [DrawingColor.Orange]: 'Orange',
+      [DrawingColor.Green]: 'Green',
+      [DrawingColor.Blue]: 'Blue',
+      [DrawingColor.Purple]: 'Purple',
+    } satisfies Record<DrawingColor, string>,
+  },
   routes: {
     title: 'Routes',
     show: 'Show routes',
-    edit: 'Edit',
-    editNamed: (name: string) => `Edit ${name}`,
     draw: 'Draw route',
     drawHint: (points: number) =>
       points === 0 ? 'Tap the map to add points.' : `Points: ${points}`,
     finish: 'Finish',
     undo: 'Undo',
-    color: 'Color',
-    colors: {
-      [RouteColor.Red]: 'Red',
-      [RouteColor.Orange]: 'Orange',
-      [RouteColor.Green]: 'Green',
-      [RouteColor.Blue]: 'Blue',
-      [RouteColor.Purple]: 'Purple',
-    } satisfies Record<RouteColor, string>,
+  },
+  areas: {
+    title: 'Areas',
+    show: 'Show areas',
+    draw: 'Mark area',
+    centerHint: 'Tap the middle of the area.',
+    edgeHint: 'Now tap its edge.',
+  },
+  settings: {
+    iconSize: 'Icon size',
+    iconSizes: {
+      [IconSize.Small]: 'Small',
+      [IconSize.Medium]: 'Medium',
+      [IconSize.Large]: 'Large',
+    } satisfies Record<IconSize, string>,
   },
   backup: {
     title: 'Backup',
@@ -114,6 +141,7 @@ export const en = {
   },
   marker: {
     edit: 'Edit',
+    hideType: 'Hide this type',
     addNote: 'Add note',
     editNote: 'Edit note',
     note: (note: string) => `Your note: ${note}`,

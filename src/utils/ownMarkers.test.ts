@@ -3,14 +3,7 @@ import { ALL_MODES } from '../constants/modes';
 import { createRun, firstProgress, progressSchema } from '../data/progress';
 import type { Marker, Region } from '../data/schema';
 import { MarkerType } from '../enums/MarkerType';
-import {
-  createOwnMarkerId,
-  isOwnMarker,
-  withNote,
-  withoutOwnMarker,
-  withOwnMarker,
-  withOwnMarkers,
-} from './ownMarkers';
+import { createOwnMarkerId, isOwnMarker, withNote, ownMarkers, withOwnMarkers } from './ownMarkers';
 import { withRun } from './runs';
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 1, y: 1 };
@@ -41,13 +34,13 @@ test('tells own markers from those of the map', () => {
 });
 
 test('a marker of one run is not shown in another', () => {
-  const changed = withOwnMarker(progress, 'lake', rifle, false);
+  const changed = ownMarkers.save(progress, 'lake', rifle, false);
   expect(names(changed)).toEqual(['Cave', 'Rifle']);
   expect(names({ ...changed, ...inFirstRun })).toEqual(['Cave']);
 });
 
 test('a shared marker is shown in every run, but only in its region', () => {
-  const changed = withOwnMarker(progress, 'lake', rifle, true);
+  const changed = ownMarkers.save(progress, 'lake', rifle, true);
   expect(names(changed)).toEqual(['Cave', 'Rifle']);
   expect(names({ ...changed, ...inFirstRun })).toEqual(['Cave', 'Rifle']);
   expect(withOwnMarkers({ ...lake, id: 'valley' }, changed).markers).toEqual([cave]);
@@ -55,23 +48,23 @@ test('a shared marker is shown in every run, but only in its region', () => {
 
 test('editing replaces the marker and can move it to or from all runs', () => {
   const renamed = { ...rifle, name: 'Old rifle' };
-  const own = withOwnMarker(progress, 'lake', rifle, false);
-  const shared = withOwnMarker(own, 'lake', renamed, true);
+  const own = ownMarkers.save(progress, 'lake', rifle, false);
+  const shared = ownMarkers.save(own, 'lake', renamed, true);
   expect(names(shared)).toEqual(['Cave', 'Old rifle']);
   expect(names({ ...shared, ...inFirstRun })).toEqual(['Cave', 'Old rifle']);
 
-  const back = withOwnMarker(shared, 'lake', rifle, false);
+  const back = ownMarkers.save(shared, 'lake', rifle, false);
   expect(names(back)).toEqual(['Cave', 'Rifle']);
   expect(names({ ...back, ...inFirstRun })).toEqual(['Cave']);
 });
 
 test.each([true, false])('deletes a marker (shared: %s)', (shared) => {
-  const changed = withOwnMarker(progress, 'lake', rifle, shared);
-  expect(names(withoutOwnMarker(changed, 'lake', rifle.id))).toEqual(['Cave']);
+  const changed = ownMarkers.save(progress, 'lake', rifle, shared);
+  expect(names(ownMarkers.remove(changed, 'lake', rifle.id))).toEqual(['Cave']);
 });
 
 test('shows a marker once when the run still has a copy of a shared one', () => {
-  const own = withOwnMarker(progress, 'lake', rifle, false);
+  const own = ownMarkers.save(progress, 'lake', rifle, false);
   expect(names({ ...own, sharedMarkers: { lake: [{ ...rifle, name: 'Shared' }] } })).toEqual([
     'Cave',
     'Shared',
@@ -86,7 +79,12 @@ test('sets, changes and removes a note', () => {
 });
 
 test('what it creates can be read back', () => {
-  const changed = withOwnMarker(withOwnMarker(progress, 'lake', rifle, true), 'lake', rifle, false);
+  const changed = ownMarkers.save(
+    ownMarkers.save(progress, 'lake', rifle, true),
+    'lake',
+    rifle,
+    false,
+  );
   expect(progressSchema.parse(JSON.parse(JSON.stringify(changed)))).toEqual(changed);
 });
 

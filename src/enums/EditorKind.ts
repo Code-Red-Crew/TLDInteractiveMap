@@ -7,4 +7,7 @@ export enum EditorKind {
   DrawingRoute = 'drawing-route',
   NewRoute = 'new-route',
   Route = 'route',
+  DrawingArea = 'drawing-area',
+  NewArea = 'new-area',
+  Area = 'area',
 }

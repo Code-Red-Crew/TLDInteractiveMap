@@ -1,0 +1,15 @@
+import { SETTINGS_KEY } from '../constants/storage';
+import { settingsSchema, type Settings } from '../data/settings';
+import { createStoredValue } from './createStoredValue';
+
+const stored = createStoredValue<Settings>(SETTINGS_KEY, settingsSchema, () =>
+  settingsSchema.parse({}),
+);
+
+function changeSettings(changes: Partial<Settings>) {
+  stored.update((settings) => ({ ...settings, ...changes }));
+}
+
+export function useSettings() {
+  return { settings: stored.useValue(), changeSettings };
+}

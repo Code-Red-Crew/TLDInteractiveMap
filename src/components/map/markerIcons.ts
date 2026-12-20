@@ -1,24 +1,25 @@
-import { divIcon } from 'leaflet';
-import { GROUP_COLORS, MARKER_SIZE, MARKER_TYPES, TYPE_GROUPS } from '../../constants/markers';
+import { divIcon, type DivIcon } from 'leaflet';
+import { GROUP_COLORS, ICON_PIXELS, TYPE_GROUPS } from '../../constants/markers';
 import { TYPE_ICONS } from '../../constants/typeIcons';
+import type { IconSize } from '../../enums/IconSize';
+import type { MarkerType } from '../../enums/MarkerType';
+
+const icons = new Map<string, DivIcon>();
 
 /**
- * Leaflet needs HTML instead of a component; this matches `LineIcon`. The icons are made
+ * Leaflet needs HTML instead of a component; this matches `LineIcon`. Each icon is made
  * once, because Leaflet rebuilds a marker whenever it gets a new icon object.
  */
-const createIcons = (className: string) =>
-  new Map(
-    MARKER_TYPES.map((type) => [
-      type,
-      divIcon({
-        className,
-        iconSize: [MARKER_SIZE, MARKER_SIZE],
-        html: `<span class="line-icon" style="background: ${GROUP_COLORS[TYPE_GROUPS[type]]}"><svg viewBox="0 0 24 24"><path d="${TYPE_ICONS[type]}" /></svg></span>`,
-      }),
-    ]),
-  );
+export function markerIcon(type: MarkerType, size: IconSize, isOwn = false): DivIcon {
+  const key = `${type} ${size} ${isOwn}`;
+  const existing = icons.get(key);
+  if (existing) return existing;
 
-export const markerIcons = createIcons('map-marker');
-
-/** Icons of the markers that the player added. */
-export const ownMarkerIcons = createIcons('map-marker is-own');
+  const icon = divIcon({
+    className: isOwn ? 'map-marker is-own' : 'map-marker',
+    iconSize: [ICON_PIXELS[size], ICON_PIXELS[size]],
+    html: `<span class="line-icon" style="background: ${GROUP_COLORS[TYPE_GROUPS[type]]}"><svg viewBox="0 0 24 24"><path d="${TYPE_ICONS[type]}" /></svg></span>`,
+  });
+  icons.set(key, icon);
+  return icon;
+}

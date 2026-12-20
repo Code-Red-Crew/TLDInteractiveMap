@@ -1,16 +1,19 @@
 import { useId, type ReactNode } from 'react';
 import { useVerticalSwipe } from '../../hooks/useVerticalSwipe';
 import { text } from '../../text_resources';
+import { Button } from '../ui/Button';
 
 interface SidebarProps {
   /** Matters only on small screens. On larger ones the content is always shown. */
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** For larger screens, where the sidebar is beside the map. */
+  onHide: () => void;
   children: ReactNode;
 }
 
 /** Column beside the map. On small screens, a panel that slides up over it. */
-export function Sidebar({ open, onOpenChange, children }: SidebarProps) {
+export function Sidebar({ open, onOpenChange, onHide, children }: SidebarProps) {
   const contentId = useId();
   const swipe = useVerticalSwipe((direction) => onOpenChange(direction === 'up'));
 
@@ -27,6 +30,11 @@ export function Sidebar({ open, onOpenChange, children }: SidebarProps) {
         >
           {text.sidebar.toggle}
         </button>
+        <div className="sidebar-hide">
+          <Button label={text.sidebar.hide} onClick={onHide}>
+            {text.sidebar.hideShort}
+          </Button>
+        </div>
       </header>
       <div id={contentId} className="sidebar-content">
         {children}
