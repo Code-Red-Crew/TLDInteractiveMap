@@ -422,6 +422,25 @@ dialog h2 {
   cursor: auto;
 }
 
+.update-notice {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  /* Above the panel on small screens, which uses 1001. */
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: max-content;
+  /* Leaves room for the zoom buttons on the left. */
+  max-width: calc(100% - 4.5rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
 .placement-form {
   display: grid;
   gap: 0.75rem;
