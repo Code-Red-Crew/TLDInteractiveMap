@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { FOUND_MARKERS_KEY } from '../src/constants/storage';
-import { FOUND_STYLE } from '../src/constants/markers';
+import { FOUND_OPACITY } from '../src/constants/markers';
 import region from '../src/data/regions/sample-region.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
@@ -8,9 +8,9 @@ import { expect, test } from './fixtures';
 import { inSidebar, openSidebar } from './sidebar';
 
 const total = region.markers.length;
-const markersOnMap = (page: Page) => page.locator('path.leaflet-interactive');
+const markersOnMap = (page: Page) => page.locator('.map-marker');
 const fadedMarkers = (page: Page) =>
-  page.locator(`path.leaflet-interactive[fill-opacity="${FOUND_STYLE.fillOpacity}"]`);
+  page.locator(`.map-marker[style*="opacity: ${FOUND_OPACITY}"]`);
 const progress = (page: Page, found: number) => page.getByText(text.found.progress(found, total));
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 

@@ -45,9 +45,8 @@ export const GROUP_COLORS: Record<MarkerGroup, string> = {
   [MarkerGroup.Discovery]: '#f08fc0',
 };
 
-export const MARKER_RADIUS = 8;
+/** Width and height of a marker on the map, in pixels. */
+export const MARKER_SIZE = 28;
 
-export const MARKER_STYLE = { color: '#10161c', weight: 2, opacity: 1, fillOpacity: 1 };
-
-/** Laid over `MARKER_STYLE` for markers the player has found. */
-export const FOUND_STYLE = { opacity: 0.4, fillOpacity: 0.3 };
+/** Markers the player has found are drawn faded. */
+export const FOUND_OPACITY = 0.4;

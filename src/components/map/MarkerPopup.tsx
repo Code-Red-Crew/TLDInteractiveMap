@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Popup, useMapEvents } from 'react-leaflet';
+import { MARKER_SIZE } from '../../constants/markers';
 import type { Marker, Region } from '../../data/schema';
 import { toLatLng } from '../../utils/coordinates';
 import { MarkerDetails } from './MarkerDetails';
@@ -37,7 +38,7 @@ export const MarkerPopup = memo(function MarkerPopup({
     <Popup
       position={toLatLng(marker, region.image)}
       // Keep the marker itself visible below the tip.
-      offset={[0, -4]}
+      offset={[0, -MARKER_SIZE / 2]}
       closeButton={false}
       closeOnClick={false}
       closeOnEscapeKey={false}

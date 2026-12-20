@@ -52,6 +52,7 @@ export function MapView({
       {markers.map((marker) => (
         <RegionMarker
           key={marker.id}
+          name={marker.name}
           type={marker.type}
           position={toLatLng(marker, image)}
           isFound={foundIds.has(marker.id)}
