@@ -46,7 +46,7 @@ test('opens without internet, with search and saved progress', async ({ page }) 
 });
 
 test('offers a new version and reloads only when asked', async ({ page }) => {
-  await openAndStore(page, site.url);
+  await openAndStore(page, site.url + selectionSearch(region.id));
   await page.reload();
   await expect(markers(page)).toHaveCount(region.markers.length);
   await expect(notice(page)).toHaveCount(0);

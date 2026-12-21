@@ -1,5 +1,6 @@
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import { MAX_STORED_FILE_BYTES } from '../constants/offline';
 import { regions } from './regions';
 import { regionSchema } from './schema';
 
@@ -10,6 +11,10 @@ test('there is at least one region and ids are unique', () => {
 
 test.each(regions)('$name: map image exists', ({ image }) => {
   expect(existsSync(`public/${image.src}`)).toBe(true);
+});
+
+test.each(regions)('$name: map image is small enough to be stored for offline use', ({ image }) => {
+  expect(statSync(`public/${image.src}`).size).toBeLessThanOrEqual(MAX_STORED_FILE_BYTES);
 });
 
 describe('regionSchema', () => {

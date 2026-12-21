@@ -57,7 +57,7 @@ test('resets only after confirmation', async ({ page }) => {
 
 test('updates other open tabs', async ({ page, context }) => {
   const otherTab = await context.newPage();
-  await otherTab.goto('./');
+  await otherTab.goto(selectionSearch(region.id));
   await expect(progress(otherTab, 0)).toBeAttached();
   await markFound(page, 'deer-clearing');
   await expect(progress(otherTab, 1)).toBeAttached();
