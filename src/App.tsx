@@ -58,6 +58,8 @@ export function App() {
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
+  // Degrees the map is turned clockwise. Kept when the region changes.
+  const [rotation, setRotation] = useState(0);
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -182,6 +184,8 @@ export function App() {
         foundIds={foundIds}
         iconSize={settings.iconSize}
         notes={notes}
+        rotation={rotation}
+        onRotate={setRotation}
         // While drawing, a tap on a marker uses its position.
         onSelect={(marker) =>
           isPicking ? pickPoint({ x: marker.x, y: marker.y }) : select(region.id, marker.id)
@@ -196,6 +200,7 @@ export function App() {
           routes={showRoutes ? routes : []}
           areas={showAreas ? areas : []}
           editor={editor}
+          rotation={rotation}
           onEdit={isPicking ? undefined : setEditor}
         />
         {isPicking && (

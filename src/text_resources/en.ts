@@ -29,6 +29,11 @@ export const en = {
     share: 'Share',
     backup: 'Backup',
   },
+  map: {
+    northUp: 'North up',
+    turnLeft: 'Turn map left',
+    turnRight: 'Turn map right',
+  },
   sidebar: {
     toggle: 'Search and filters',
     hide: 'Hide sidebar',

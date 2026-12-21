@@ -1,4 +1,5 @@
 import { MapBrightness } from '../enums/MapBrightness';
+import type { Point } from '../types/geometry';
 
 export const MIN_ZOOM = -3;
 export const MAX_ZOOM = 3;
@@ -21,8 +22,13 @@ export const PAN_MARGIN = 0.5;
 export const MAP_BRIGHTNESSES = Object.values(MapBrightness);
 
 /**
- * Room that Leaflet keeps free when it moves an open popup into view, in screen pixels: the
+ * Room that is kept free when an open popup moves the map into view, in screen pixels: the
  * search bar and difficulty tabs are along the top, the tool buttons down the right side.
  */
-export const POPUP_PAN_PADDING_TOP_LEFT: [number, number] = [16, 130];
-export const POPUP_PAN_PADDING_BOTTOM_RIGHT: [number, number] = [72, 16];
+export const POPUP_PAN_PADDING_TOP_LEFT: Point = { x: 16, y: 130 };
+export const POPUP_PAN_PADDING_BOTTOM_RIGHT: Point = { x: 72, y: 16 };
+
+/** Degrees the map turns for each press of a turn button. */
+export const ROTATION_STEP = 15;
+
+export const FULL_TURN = 360;
