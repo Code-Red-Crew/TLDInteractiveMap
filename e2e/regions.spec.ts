@@ -7,7 +7,7 @@ import { openSidebar } from './sidebar';
 
 const mapImage = (page: Page) => page.locator('img.leaflet-image-layer');
 
-test('opens a game region first, with its whole map drawn as SVG', async ({ page }) => {
+test('opens a game region first, with its whole map', async ({ page }) => {
   await page.goto('./');
   await expect(mapImage(page)).toHaveAttribute('src', new RegExp(`${mysteryLake.image.src}$`));
   await expect(mapImage(page)).toHaveJSProperty('naturalWidth', mysteryLake.image.width);

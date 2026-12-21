@@ -5,8 +5,9 @@ export const MAX_ZOOM = 3;
 export const ZOOM_SNAP = 0.25;
 
 /**
- * From this zoom on, a map that has tiles shows them instead of its whole image. Zoomed out the whole image
- * redraws faster; zoomed in, the few tiles in view do (measured on the SVG maps: about 30 instead of 200 ms).
+ * From this zoom on, a map that has tiles shows them instead of its whole image. Zoomed out, the whole image
+ * (a WebP) is sharp enough and only needs scaling; zoomed in, the SVG tiles in view stay sharp and redraw in
+ * about 30 ms, where one SVG of the whole map took 200 ms or more.
  */
 export const TILES_MIN_ZOOM = -0.5;
 
