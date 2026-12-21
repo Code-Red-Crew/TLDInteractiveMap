@@ -24,13 +24,15 @@ class GridTileLayer extends TileLayer {
 
 interface RegionTilesProps extends Size {
   grid: TileGrid;
+  // Keep this the same between renders, or the tiles load again.
+  onLoadingChange: (isLoading: boolean) => void;
 }
 
 /**
  * The map as tiles. They exist at one size only (zoom 0); Leaflet scales them for other zooms, and the
  * browser redraws each SVG tile sharply at its new size.
  */
-export function RegionTiles({ grid, width, height }: RegionTilesProps) {
+export function RegionTiles({ grid, width, height, onLoadingChange }: RegionTilesProps) {
   const map = useMap();
 
   useEffect(() => {
@@ -49,11 +51,22 @@ export function RegionTiles({ grid, width, height }: RegionTilesProps) {
       // Styled like the whole image, so the map brightness setting dims the tiles too.
       className: 'region-tiles',
     });
+    // Leaflet never reports the end of loading for tiles that were dropped by zooming out past them.
+    const report = () => {
+      const areShown = Math.round(map.getZoom()) >= TILES_MIN_ZOOM;
+      onLoadingChange(areShown && layer.isLoading());
+    };
+    layer.on('loading load', report);
+    map.on('zoomend', report);
     layer.addTo(map);
     return () => {
+      map.off('zoomend', report);
+      onLoadingChange(false);
+      // In this order: removing it needs Leaflet's own listeners.
       layer.remove();
+      layer.off();
     };
-  }, [map, grid, width, height]);
+  }, [map, grid, width, height, onLoadingChange]);
 
   return null;
 }

@@ -43,13 +43,13 @@ export default defineConfig({
   webServer: [
     {
       // Same subpath as GitHub Pages, so wrong asset paths are caught here.
-      command: `vite build --outDir ${outDir} && vite preview --outDir ${outDir} --port ${port} --strictPort`,
+      command: `vite build --config e2e/vite.config.ts --outDir ${outDir} && vite preview --outDir ${outDir} --port ${port} --strictPort`,
       // Its own cache, because Vite refuses to run two builds that share one.
       env: { BASE_PATH: basePath, CACHE_DIR: 'node_modules/.cache/e2e-build' },
       url: `http://localhost:${port}${basePath}`,
     },
     {
-      command: `vite --port ${devPort} --strictPort`,
+      command: `vite --config e2e/vite.config.ts --port ${devPort} --strictPort`,
       env: { CACHE_DIR: 'node_modules/.cache/e2e-vite' },
       url: `http://localhost:${devPort}/`,
     },

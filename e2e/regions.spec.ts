@@ -10,7 +10,8 @@ const mapImage = (page: Page) => page.locator('img.leaflet-image-layer');
 test('opens a game region first, with its whole map', async ({ page }) => {
   await page.goto('./');
   await expect(mapImage(page)).toHaveAttribute('src', new RegExp(`${mysteryLake.image.src}$`));
-  await expect(mapImage(page)).toHaveJSProperty('naturalWidth', mysteryLake.image.width);
+  // Half size, because the tiles take over when zoomed in; a larger one makes the first zoom stop.
+  await expect(mapImage(page)).toHaveJSProperty('naturalWidth', mysteryLake.image.width / 2);
 });
 
 test('adds sharp tiles when zoomed in, over a whole map that never goes away', async ({ page }) => {
@@ -45,5 +46,5 @@ test('switches between the game regions', async ({ page }) => {
     .getByRole('combobox', { name: text.sidebar.region, exact: true })
     .selectOption(pleasantValley.id);
   await expect(mapImage(page)).toHaveAttribute('src', new RegExp(`${pleasantValley.image.src}$`));
-  await expect(mapImage(page)).toHaveJSProperty('naturalWidth', pleasantValley.image.width);
+  await expect(mapImage(page)).toHaveJSProperty('naturalWidth', pleasantValley.image.width / 2);
 });

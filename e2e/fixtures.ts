@@ -1,10 +1,10 @@
 import { test as base, expect } from '@playwright/test';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { selectionSearch } from '../src/utils/selection';
 
 /**
  * Opens the site on the sample region before each test, and fails the test if the page reported any error.
- * Tests use the sample region's placeholder markers; the site itself opens the first region by name.
+ * It exists only for the tests, see `vite.config.ts` here; the site itself opens the first region by name.
  */
 export const test = base.extend<{ openSite: void }>({
   openSite: [

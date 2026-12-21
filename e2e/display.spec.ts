@@ -1,32 +1,31 @@
 import type { Page } from '@playwright/test';
 import { ICON_PIXELS } from '../src/constants/markers';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { IconSize } from '../src/enums/IconSize';
 import { MapBrightness } from '../src/enums/MapBrightness';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import { inSidebar, openSidebar, sidebarToggle } from './sidebar';
 
 const total = region.markers.length;
-const markers = (page: Page) => page.locator('.map-marker');
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
 test('hides and shows all markers at once', async ({ page }) => {
   await openSidebar(page);
   await button(page, text.sidebar.hideAll).click();
-  await expect(markers(page)).toHaveCount(0);
+  await expectMarkers(page, 0);
   await button(page, text.sidebar.showAll).click();
-  await expect(markers(page)).toHaveCount(total);
+  await expectMarkers(page, total);
 });
 
 test('hides the type of the open marker', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
   await button(page, text.marker.hideType).click();
   await expect(page.locator('.leaflet-popup-content')).toHaveCount(0);
-  await expect(markers(page)).toHaveCount(total - 1);
-  await expect(page.getByRole('button', { name: 'Deer clearing' })).toHaveCount(0);
+  await expectMarkers(page, total - 1);
 });
 
 test('counts found markers for each group', async ({ page }) => {
@@ -40,16 +39,23 @@ test('counts found markers for each group', async ({ page }) => {
 });
 
 test('remembers the icon size', async ({ page }) => {
-  const width = async () => (await markers(page).first().boundingBox())?.width;
-  expect(await width()).toBe(ICON_PIXELS[IconSize.Medium]);
+  /** The edge of the badge is drawn, and just past it there is only the map. */
+  const expectSize = (size: IconSize) =>
+    expect(async () => {
+      const { x, y } = await onScreen(page, sampleMarker('deer-clearing'));
+      const edge = x - ICON_PIXELS[size] / 2;
+      expect(await opacityAt(page, { x: edge + 1.5, y })).toBe(1);
+      expect(await opacityAt(page, { x: edge - 1.5, y })).toBe(0);
+    }).toPass();
+  await expectSize(IconSize.Medium);
   await openSidebar(page);
   await page
     .getByRole('group', { name: text.settings.iconSize })
     .getByRole('radio', { name: text.settings.iconSizes[IconSize.Large] })
     .check();
-  expect(await width()).toBe(ICON_PIXELS[IconSize.Large]);
+  await expectSize(IconSize.Large);
   await page.reload();
-  expect(await width()).toBe(ICON_PIXELS[IconSize.Large]);
+  await expectSize(IconSize.Large);
 });
 
 test('remembers the map brightness', async ({ page }) => {
@@ -86,7 +92,7 @@ test('the sidebar can be hidden on larger screens, and the map uses the room', a
   expect(show?.y).toBeLessThan(100);
   await button(page, text.sidebar.show).click();
   await expect(search).toBeVisible();
-  await page.getByRole('button', { name: 'Deer clearing' }).click();
+  await clickMarker(page, 'deer-clearing');
   await expect(page.locator('.leaflet-popup-content')).toBeInViewport({ ratio: 1 });
 });
 

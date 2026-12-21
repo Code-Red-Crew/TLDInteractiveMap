@@ -1,6 +1,9 @@
 import { TYPE_GROUPS } from '../../constants/markers';
 import type { Marker } from '../../data/schema';
+import { RandomKind } from '../../enums/RandomKind';
+import type { SurvivalMode } from '../../enums/SurvivalMode';
 import { text } from '../../text_resources';
+import { randomCounts } from '../../utils/randomCounts';
 import { CheckboxField } from '../ui/CheckboxField';
 import { CopyButton } from '../ui/CopyButton';
 
@@ -18,7 +21,7 @@ interface MarkerDetailsProps {
 
 /** Index card of a marker: what it is, the player's note, and what they can do with it. */
 export function MarkerDetails({
-  marker: { name, type, description, modes },
+  marker: { name, type, description, modes, random, climb },
   isOwn,
   note,
   isFound,
@@ -27,6 +30,13 @@ export function MarkerDetails({
   onHideType,
   onClose,
 }: MarkerDetailsProps) {
+  const modeNames = (list: readonly SurvivalMode[]) => list.map((mode) => text.modes[mode]);
+  const chance = random && randomCounts(random, modes);
+  const counts = chance?.counts.map(({ count, modes: inModes }) => ({
+    count,
+    modes: modeNames(inModes),
+  }));
+
   return (
     <div className="marker-details">
       <header>
@@ -44,7 +54,16 @@ export function MarkerDetails({
       </header>
       <strong>{name}</strong>
       {description && <p className="marker-text">{description}</p>}
+      {climb && <p>{text.marker.climb(climb.height, climb.ledges ?? 0)}</p>}
+      {climb && !climb.hasRope && <p>{text.marker.bringRope}</p>}
       {modes && <p>{text.marker.onlyInModes(modes.map((mode) => text.modes[mode]))}</p>}
+      {random && chance && counts && (
+        <p>
+          {random.kind === RandomKind.Layouts
+            ? text.marker.randomLayouts(counts, random.of, random.in, modeNames(chance.unknown))
+            : text.marker.randomSpots(counts, random.of, modeNames(chance.unknown))}
+        </p>
+      )}
       {note && <p className="marker-text marker-note">{text.marker.note(note)}</p>}
       <button type="button" className="note-button" onClick={onEdit}>
         {isOwn ? text.marker.edit : note ? text.marker.editNote : text.marker.addNote}

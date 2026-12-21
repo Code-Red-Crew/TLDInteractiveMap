@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 import { startSiteServer } from './siteServer';
 
@@ -11,7 +12,6 @@ test.beforeEach(async () => {
 });
 test.afterEach(() => site.stop());
 
-const markers = (page: Page) => page.locator('.map-marker');
 const notice = (page: Page) => page.getByText(text.update.ready);
 
 /** Opens the site and waits until it is stored. */
@@ -30,7 +30,7 @@ test('opens without internet, with search and saved progress', async ({ page }) 
   await site.stop();
   await page.reload();
   await expect(found).toBeChecked();
-  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
   await expect(page.locator('img.leaflet-image-layer')).toHaveJSProperty(
     'naturalWidth',
     region.image.width,
@@ -40,7 +40,7 @@ test('opens without internet, with search and saved progress', async ({ page }) 
   await page.goto(site.url + selectionSearch(region.id, 'east-tunnel'));
   await expect(page.locator('.leaflet-popup-content')).toContainText('East tunnel');
   await openSidebar(page);
-  await page.getByRole('combobox', { name: text.search.label }).fill('deer');
+  await page.getByRole('combobox', { name: text.search.label }).fill('deer clearing');
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
   await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
 });
@@ -48,7 +48,7 @@ test('opens without internet, with search and saved progress', async ({ page }) 
 test('offers a new version and reloads only when asked', async ({ page }) => {
   await openAndStore(page, site.url + selectionSearch(region.id));
   await page.reload();
-  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
   await expect(notice(page)).toHaveCount(0);
 
   site.publishNewVersion();
@@ -68,10 +68,10 @@ test('offers a new version and reloads only when asked', async ({ page }) => {
   await page.evaluate(() => Object.assign(window, { notReloaded: true }));
   await page.getByRole('button', { name: text.update.reload }).click();
   await page.waitForFunction(() => !('notReloaded' in window));
-  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
 
   await page.reload();
-  await expect(markers(page)).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
   await expect(notice(page)).toHaveCount(0);
 });
 

@@ -5,13 +5,15 @@ import type { Marker } from '../../data/schema';
 import type { MarkerGroup } from '../../enums/MarkerGroup';
 import type { MarkerType } from '../../enums/MarkerType';
 import { text } from '../../text_resources';
-import { markersOfTypes, typesInGroup } from '../../utils/markers';
+import { markersOfTypes } from '../../utils/markers';
 import { CheckboxField } from '../ui/CheckboxField';
 import { Collapsible } from '../ui/Collapsible';
 import { LineIcon } from '../ui/LineIcon';
 
 interface MarkerGroupFilterProps {
   group: MarkerGroup;
+  /** The group's types to list; empty types are left out by the caller. */
+  types: readonly MarkerType[];
   markers: readonly Marker[];
   visible: ReadonlySet<MarkerType>;
   foundIds: ReadonlySet<string>;
@@ -20,12 +22,12 @@ interface MarkerGroupFilterProps {
 
 export function MarkerGroupFilter({
   group,
+  types,
   markers,
   visible,
   foundIds,
   onToggle,
 }: MarkerGroupFilterProps) {
-  const types = typesInGroup(group);
   const visibleCount = types.filter((type) => visible.has(type)).length;
   const countOf = (counted: readonly MarkerType[]) => {
     const all = markersOfTypes(markers, new Set(counted));

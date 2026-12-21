@@ -4,7 +4,8 @@ import { ALL_MODES } from '../constants/modes';
 import type { Marker } from '../data/schema';
 import { MarkerType } from '../enums/MarkerType';
 import { SurvivalMode } from '../enums/SurvivalMode';
-import { markersInMode, markersOfTypes, typesInGroup } from './markers';
+import { MarkerGroup } from '../enums/MarkerGroup';
+import { markersInMode, markersOfTypes, typesInGroup, typesInGroupWithMarkers } from './markers';
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
 const safe: Marker = {
@@ -21,6 +22,14 @@ test('every group has types and every type is in exactly one group', () => {
   const groups = MARKER_GROUPS.map(typesInGroup);
   expect(groups.every((types) => types.length > 0)).toBe(true);
   expect(groups.flat().sort()).toEqual([...MARKER_TYPES].sort());
+});
+
+test.each([
+  [MarkerGroup.Shelter, [MarkerType.Cave]],
+  [MarkerGroup.Loot, [MarkerType.Safe]],
+  [MarkerGroup.Wildlife, []],
+] as const)('group "%s" lists only the types that have markers', (group, expected) => {
+  expect(typesInGroupWithMarkers(group, markers)).toEqual(expected);
 });
 
 test.each([

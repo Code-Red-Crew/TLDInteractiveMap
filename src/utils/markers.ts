@@ -9,6 +9,15 @@ export function typesInGroup(group: MarkerGroup): MarkerType[] {
   return MARKER_TYPES.filter((type) => TYPE_GROUPS[type] === group);
 }
 
+/** Types of the group that at least one of the markers has, in enum order. */
+export function typesInGroupWithMarkers(
+  group: MarkerGroup,
+  markers: readonly Marker[],
+): MarkerType[] {
+  const present = new Set(markers.map(({ type }) => type));
+  return typesInGroup(group).filter((type) => present.has(type));
+}
+
 /** Markers that exist in the given mode. A marker without `modes` exists in all of them. */
 export function markersInMode(markers: readonly Marker[], mode: ModeFilter): Marker[] {
   return markers.filter(

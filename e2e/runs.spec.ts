@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { ALL_MODES } from '../src/constants/modes';
 import { OLD_FOUND_MARKERS_KEY, PROGRESS_KEY, UNREADABLE_SUFFIX } from '../src/constants/storage';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
