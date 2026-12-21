@@ -1,4 +1,5 @@
 import type { Drawing } from '../../data/progress';
+import type { DrawingColor } from '../../enums/DrawingColor';
 import { text } from '../../text_resources';
 import { createId } from '../../utils/createId';
 import { Dialog } from '../ui/Dialog';
@@ -10,6 +11,8 @@ interface DrawingEditorProps<T extends Drawing> {
   newShape: Omit<T, keyof Drawing> | undefined;
   /** The existing route or area to edit. */
   drawing: T | undefined;
+  /** Colour of a new one. */
+  defaultColor: DrawingColor;
   isShared: (id: string) => boolean;
   onSave: (drawing: Omit<T, keyof Drawing> & Drawing, shared: boolean) => void;
   onDelete: (id: string) => void;
@@ -21,6 +24,7 @@ export function DrawingEditor<T extends Drawing>({
   title,
   newShape,
   drawing,
+  defaultColor,
   isShared,
   onSave,
   onDelete,
@@ -30,6 +34,7 @@ export function DrawingEditor<T extends Drawing>({
     if (newShape) {
       return (
         <DrawingForm
+          defaultColor={defaultColor}
           shared={false}
           onSave={(details, shared) => {
             onSave({ ...newShape, ...details, id: createId() }, shared);
@@ -41,6 +46,7 @@ export function DrawingEditor<T extends Drawing>({
     if (!drawing) return undefined;
     return (
       <DrawingForm
+        defaultColor={defaultColor}
         drawing={drawing}
         shared={isShared(drawing.id)}
         onSave={(details, shared) => {

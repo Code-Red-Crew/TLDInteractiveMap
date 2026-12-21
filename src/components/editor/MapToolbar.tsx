@@ -1,16 +1,21 @@
 import { MIN_ROUTE_POINTS } from '../../constants/routes';
+import { TOOL_ICONS } from '../../constants/toolIcons';
 import { EditorKind } from '../../enums/EditorKind';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
 import { MapPanel } from '../map/MapPanel';
 import { Button } from '../ui/Button';
+import { IconButton } from '../ui/IconButton';
 
 interface MapToolbarProps {
   editor: Editor;
   onChange: (editor: Editor) => void;
 }
 
-/** Buttons on the map for adding markers, routes and areas. */
+/**
+ * Buttons on the map for adding markers, routes and areas. While the player picks a spot or
+ * draws, a bar with a hint and the steps takes their place.
+ */
 export function MapToolbar({ editor, onChange }: MapToolbarProps) {
   const cancel = (
     <Button onClick={() => onChange({ kind: EditorKind.Closed })}>{text.editor.cancel}</Button>
@@ -54,20 +59,32 @@ export function MapToolbar({ editor, onChange }: MapToolbarProps) {
         </>
       );
     }
-    return (
-      <>
-        <Button onClick={() => onChange({ kind: EditorKind.PickingSpot })}>
-          {text.editor.add}
-        </Button>
-        <Button onClick={() => onChange({ kind: EditorKind.DrawingRoute, points: [] })}>
-          {text.routes.draw}
-        </Button>
-        <Button onClick={() => onChange({ kind: EditorKind.DrawingArea })}>
-          {text.areas.draw}
-        </Button>
-      </>
-    );
+    return null;
   };
 
-  return <MapPanel className="map-toolbar">{content()}</MapPanel>;
+  const drawing = content();
+  if (drawing) return <MapPanel className="map-toolbar">{drawing}</MapPanel>;
+
+  return (
+    <MapPanel className="map-tools">
+      <IconButton
+        label={text.editor.add}
+        path={TOOL_ICONS.addMarker}
+        isPrimary
+        onClick={() => onChange({ kind: EditorKind.PickingSpot })}
+      />
+      <IconButton
+        label={text.routes.draw}
+        path={TOOL_ICONS.drawRoute}
+        isDashed
+        onClick={() => onChange({ kind: EditorKind.DrawingRoute, points: [] })}
+      />
+      <IconButton
+        label={text.areas.draw}
+        path={TOOL_ICONS.markArea}
+        isDashed
+        onClick={() => onChange({ kind: EditorKind.DrawingArea })}
+      />
+    </MapPanel>
+  );
 }

@@ -1,5 +1,6 @@
+import { MAX_TALLY_MARKS } from '../../constants/progress';
 import { text } from '../../text_resources';
-import { Button } from '../ui/Button';
+import { TallyMarks } from '../ui/TallyMarks';
 import { CheckboxField } from '../ui/CheckboxField';
 
 interface FoundProgressProps {
@@ -28,11 +29,17 @@ export function FoundProgress({
   return (
     <section className="found-progress">
       <div>
-        {text.found.progress(foundCount, totalCount)}
-        <Button disabled={foundCount === 0} onClick={reset}>
+        {/* The large figures are for the eye; screen readers get the sentence. */}
+        <p className="visually-hidden">{text.found.progress(foundCount, totalCount)}</p>
+        <p className="found-count" aria-hidden="true">
+          <strong>{text.found.bigCount(foundCount)}</strong>
+          {text.found.ofTotal(totalCount)}
+        </p>
+        <button type="button" className="text-button" disabled={foundCount === 0} onClick={reset}>
           {text.found.reset}
-        </Button>
+        </button>
       </div>
+      <TallyMarks filled={foundCount} total={totalCount} max={MAX_TALLY_MARKS} />
       <CheckboxField checked={hideFound} onChange={onToggleHide}>
         {text.found.hide}
       </CheckboxField>

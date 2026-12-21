@@ -19,9 +19,14 @@ export function Dialog({ title, open, closeLabel, onClose, children }: DialogPro
     else dialog.current?.close();
   }, [open]);
 
+  // Also sent when Escape is pressed. It arrives a little late, so the dialog may already be
+  // open again for something else.
+  const handleClosed = () => {
+    if (!dialog.current?.open) onClose();
+  };
+
   return (
-    // The browser also sends "close" when Escape is pressed.
-    <dialog ref={dialog} aria-labelledby={titleId} onClose={onClose}>
+    <dialog ref={dialog} aria-labelledby={titleId} onClose={handleClosed}>
       {open && (
         <>
           <header>

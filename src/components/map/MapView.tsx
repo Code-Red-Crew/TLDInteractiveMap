@@ -1,6 +1,6 @@
 import { CRS, latLngBounds } from 'leaflet';
 import type { ReactNode } from 'react';
-import { ImageOverlay, MapContainer } from 'react-leaflet';
+import { ImageOverlay, MapContainer, ZoomControl } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
 import type { Marker, Region } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
@@ -59,10 +59,13 @@ export function MapView({
       minZoom={MIN_ZOOM}
       maxZoom={MAX_ZOOM}
       attributionControl={false}
+      // Added below, in the bottom corner, away from the difficulty tabs.
+      zoomControl={false}
       // Otherwise a closed popup stays on screen as an empty bubble while it fades.
       fadeAnimation={false}
     >
       <FitToContainer />
+      <ZoomControl position="bottomright" />
       <ImageOverlay url={import.meta.env.BASE_URL + image.src} bounds={bounds} />
       {markers.map((marker) => (
         <RegionMarker
@@ -73,6 +76,7 @@ export function MapView({
           size={iconSize}
           isOwn={isOwnMarker(marker)}
           isFound={foundIds.has(marker.id)}
+          isSelected={marker.id === selected?.id}
           onSelect={() => onSelect(marker)}
         />
       ))}

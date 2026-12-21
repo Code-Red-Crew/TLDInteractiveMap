@@ -1,7 +1,11 @@
 import { CircleMarker, Polyline } from 'react-leaflet';
 import { DRAWING_COLOR_VALUES } from '../../constants/drawings';
-import { ROUTE_POINT_RADIUS, ROUTE_WEIGHT } from '../../constants/routes';
-import { DrawingColor } from '../../enums/DrawingColor';
+import {
+  ROUTE_DASHES,
+  ROUTE_DEFAULT_COLOR,
+  ROUTE_POINT_RADIUS,
+  ROUTE_WEIGHT,
+} from '../../constants/routes';
 import type { Point, Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
 
@@ -13,14 +17,15 @@ interface RouteDraftProps {
 /** The route while it is being drawn, with a dot for each point. */
 export function RouteDraft({ points, image }: RouteDraftProps) {
   const positions = points.map((point) => toLatLng(point, image));
-  const color = DRAWING_COLOR_VALUES[DrawingColor.Red];
+  const color = DRAWING_COLOR_VALUES[ROUTE_DEFAULT_COLOR];
 
   return (
     <>
       <Polyline
         positions={positions}
         interactive={false}
-        pathOptions={{ color, weight: ROUTE_WEIGHT }}
+        className="route-draft"
+        pathOptions={{ color, weight: ROUTE_WEIGHT, dashArray: ROUTE_DASHES }}
       />
       {positions.map((position, index) => (
         <CircleMarker

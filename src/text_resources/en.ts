@@ -1,9 +1,11 @@
 import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
+import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { DrawingColor } from '../enums/DrawingColor';
+import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
 export const en = {
@@ -20,16 +22,28 @@ export const en = {
     reload: 'Reload',
     later: 'Later',
   },
+  nav: {
+    label: 'Sections',
+    map: 'Map',
+    runs: 'Runs',
+    share: 'Share',
+    backup: 'Backup',
+  },
   sidebar: {
     toggle: 'Search and filters',
     hide: 'Hide sidebar',
     hideShort: 'Hide',
+    showShort: 'Show',
     show: 'Show sidebar',
     showAll: 'Show all',
     hideAll: 'Hide all',
+    change: 'Change',
+    menu: 'Open the panel',
+    showAllShort: 'all',
+    hideAllShort: 'none',
     count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
-    markers: 'Markers',
+    markers: 'Legend',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
     allModes: 'All modes',
@@ -42,6 +56,7 @@ export const en = {
   runs: {
     label: 'Run',
     firstName: 'My run',
+    mode: (mode: string) => `, ${mode}`,
     manage: 'Manage runs',
     dialogTitle: 'Your runs',
     close: 'Close',
@@ -110,6 +125,27 @@ export const en = {
     centerHint: 'Tap the middle of the area.',
     edgeHint: 'Now tap its edge.',
   },
+  share: {
+    open: 'Share with a friend',
+    title: 'Share with a friend',
+    hint: 'The link holds what you choose, including the notes of your markers. Nothing is uploaded.',
+    markers: 'Markers',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    copyFailed: 'Could not copy the link.',
+    tooLong: 'This is too much for a link. Choose less, or export your runs instead.',
+    receivedTitle: 'Shared with you',
+    receivedFor: (region: string) => `For the map "${region}":`,
+    addTo: (run: string) => `Add to "${run}"`,
+    addToAll: 'Add to all runs',
+    decline: 'Do not add',
+    unknownRegion: 'This link is for a map that does not exist here.',
+    problems: {
+      [ShareProblem.Newer]:
+        'This link was made with a newer version of the site. Reload the page and open it again.',
+      [ShareProblem.Damaged]: 'This link is damaged. It may have been cut off; ask for a new one.',
+    } satisfies Record<ShareProblem, string>,
+  },
   settings: {
     iconSize: 'Icon size',
     iconSizes: {
@@ -117,6 +153,12 @@ export const en = {
       [IconSize.Medium]: 'Medium',
       [IconSize.Large]: 'Large',
     } satisfies Record<IconSize, string>,
+    mapBrightness: 'Map brightness',
+    mapBrightnesses: {
+      [MapBrightness.Normal]: 'Normal',
+      [MapBrightness.Dim]: 'Dim',
+      [MapBrightness.Dark]: 'Dark, for night',
+    } satisfies Record<MapBrightness, string>,
   },
   backup: {
     title: 'Backup',
@@ -134,6 +176,10 @@ export const en = {
   },
   found: {
     progress: (found: number, total: number) => `Found: ${found} of ${total}`,
+    /** Large figure for the eye, beside `ofTotal`. Screen readers get `progress`. */
+    bigCount: (found: number) => String(found).padStart(2, '0'),
+    ofTotal: (total: number) => `/ ${total} found`,
+    shortCount: (found: number, total: number) => `${String(found).padStart(2, '0')}/${total}`,
     hide: 'Hide found markers',
     reset: 'Reset',
     confirmReset: (region: string) => `Mark everything in ${region} as not found?`,
@@ -150,6 +196,7 @@ export const en = {
     copyLink: 'Copy link',
     linkCopied: 'Link copied',
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
+    kind: (group: string, type: string) => `${group} · ${type}`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
   },
   groups: {

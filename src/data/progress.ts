@@ -24,51 +24,41 @@ const notesSchema = z.record(
   z.record(z.string(), z.string().min(1).max(MAX_NOTE_LENGTH)),
 );
 
-/** Markers the player added, by region id. They can be used wherever a map marker can. */
-const ownMarkersSchema = z.record(
-  z.string(),
-  z.array(
-    z.object({
-      id: z.string().startsWith(OWN_MARKER_PREFIX),
-      type: z.enum(MarkerType),
-      name: z.string().min(1).max(MAX_MARKER_NAME_LENGTH),
-      description: z.string().min(1).max(MAX_NOTE_LENGTH).optional(),
-      x: z.number(),
-      y: z.number(),
-    }),
-  ),
-);
+/** A marker the player added. It can be used wherever a map marker can. */
+export const ownMarkerSchema = z.object({
+  id: z.string().startsWith(OWN_MARKER_PREFIX),
+  type: z.enum(MarkerType),
+  name: z.string().min(1).max(MAX_MARKER_NAME_LENGTH),
+  description: z.string().min(1).max(MAX_NOTE_LENGTH).optional(),
+  x: z.number(),
+  y: z.number(),
+});
 
-/** Routes the player drew, by region id. */
-const routesSchema = z.record(
-  z.string(),
-  z.array(
-    z.object({
-      id: z.string().min(1),
-      name: z.string().min(1).max(MAX_DRAWING_NAME_LENGTH),
-      color: z.enum(DrawingColor),
-      points: z
-        .array(z.object({ x: z.number(), y: z.number() }))
-        .min(MIN_ROUTE_POINTS)
-        .max(MAX_ROUTE_POINTS),
-    }),
-  ),
-);
+/** A route the player drew. */
+export const routeSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1).max(MAX_DRAWING_NAME_LENGTH),
+  color: z.enum(DrawingColor),
+  points: z
+    .array(z.object({ x: z.number(), y: z.number() }))
+    .min(MIN_ROUTE_POINTS)
+    .max(MAX_ROUTE_POINTS),
+});
 
-/** Circles the player marked, by region id. */
-const areasSchema = z.record(
-  z.string(),
-  z.array(
-    z.object({
-      id: z.string().min(1),
-      name: z.string().min(1).max(MAX_DRAWING_NAME_LENGTH),
-      color: z.enum(DrawingColor),
-      x: z.number(),
-      y: z.number(),
-      radius: z.number().positive(),
-    }),
-  ),
-);
+/** A circle the player marked. */
+export const areaSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1).max(MAX_DRAWING_NAME_LENGTH),
+  color: z.enum(DrawingColor),
+  x: z.number(),
+  y: z.number(),
+  radius: z.number().positive(),
+});
+
+// All of these are grouped by region id.
+const ownMarkersSchema = z.record(z.string(), z.array(ownMarkerSchema));
+const routesSchema = z.record(z.string(), z.array(routeSchema));
+const areasSchema = z.record(z.string(), z.array(areaSchema));
 
 // Fields with a default were added later, and are missing in older data.
 const runFields = {
@@ -86,9 +76,9 @@ export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;
 export type Notes = Readonly<z.infer<typeof notesSchema>>;
 export type OwnMarkers = Readonly<z.infer<typeof ownMarkersSchema>>;
 export type Routes = Readonly<z.infer<typeof routesSchema>>;
-export type Route = Routes[string][number];
+export type Route = z.infer<typeof routeSchema>;
 export type Areas = Readonly<z.infer<typeof areasSchema>>;
-export type Area = Areas[string][number];
+export type Area = z.infer<typeof areaSchema>;
 /** What routes and areas have in common. */
 export type Drawing = Pick<Route & Area, 'id' | 'name' | 'color'>;
 export type Run = Readonly<z.infer<z.ZodObject<typeof runFields>>>;

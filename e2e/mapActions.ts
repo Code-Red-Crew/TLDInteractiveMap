@@ -1,4 +1,14 @@
 import type { Page } from '@playwright/test';
+import { ALL_MODES } from '../src/constants/modes';
+import { en as text } from '../src/text_resources/en';
+import type { ModeFilter } from '../src/types/filters';
+
+/** The difficulty tab of a mode, on the map. */
+export const modeTab = (page: Page, mode: ModeFilter) =>
+  page.getByRole('group', { name: text.sidebar.mode }).getByRole('radio', {
+    name: mode === ALL_MODES ? text.sidebar.allModes : text.modes[mode],
+    exact: true,
+  });
 
 export async function mapImageBox(page: Page) {
   const box = await page.locator('img.leaflet-image-layer').boundingBox();
