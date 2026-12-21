@@ -29,10 +29,33 @@ export const regionSchema = z
       src: z.string().regex(/^maps\//, 'must start with maps/'),
       width: z.number().int().positive(),
       height: z.number().int().positive(),
+      /**
+       * The same map cut into a square grid of tiles, shown when zoomed in: a large SVG is slow to redraw.
+       * `src` has `{column}` and `{row}`, counted from the top-left; `count` is tiles per side.
+       */
+      tiles: z
+        .strictObject({
+          src: z
+            .string()
+            .regex(/^maps\//, 'must start with maps/')
+            .regex(/\{column\}.*\{row\}/, 'must contain {column} and then {row}'),
+          count: z.number().int().positive(),
+        })
+        .optional(),
     }),
     markers: z.array(markerSchema),
   })
   .superRefine(({ image, markers }, ctx) => {
+    if (
+      image.tiles &&
+      (image.width % image.tiles.count !== 0 || image.height % image.tiles.count !== 0)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['image', 'tiles'],
+        message: 'tiles must divide the image exactly',
+      });
+    }
     const seen = new Set<string>();
     markers.forEach((marker, index) => {
       const fail = (message: string) =>

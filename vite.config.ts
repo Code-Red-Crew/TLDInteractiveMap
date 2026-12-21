@@ -1,6 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+// With the extension: Vite's planned native config loader needs it.
+import { MAX_STORED_FILE_BYTES } from './src/constants/offline.ts';
 
 export default defineConfig({
   // GitHub Pages serves the site from /<repository name>/; the deploy workflow sets BASE_PATH.
@@ -34,8 +36,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
         globIgnores: ['social-preview.png'],
-        // Larger maps would not be stored. Keep in step with the limit for map images.
-        maximumFileSizeToCacheInBytes: 5_000_000,
+        // Larger maps would not be stored; regions.test.ts checks every map against it.
+        maximumFileSizeToCacheInBytes: MAX_STORED_FILE_BYTES,
         cleanupOutdatedCaches: true,
       },
     }),

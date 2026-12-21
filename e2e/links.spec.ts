@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import firstRegion from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import region from '../src/data/regions/sample-region.json' with { type: 'json' };
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { en as text } from '../src/text_resources/en';
@@ -29,9 +30,12 @@ for (const id of ['deer-clearing', 'east-tunnel', 'lookout-rock']) {
   });
 }
 
-test('a link with unknown ids shows the map without a popup', async ({ page }) => {
+test('a link with unknown ids shows the first region without a popup', async ({ page }) => {
   await page.goto(selectionSearch('nope', 'nope'));
-  await expect(page.locator('.map-marker')).toHaveCount(region.markers.length);
+  await expect(page.locator('img.leaflet-image-layer')).toHaveAttribute(
+    'src',
+    new RegExp(`${firstRegion.image.src}$`),
+  );
   await expect(popup(page)).toHaveCount(0);
 });
 

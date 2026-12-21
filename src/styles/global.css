@@ -1202,15 +1202,18 @@ dialog h2 {
   background: var(--paper);
 }
 
-.leaflet-image-layer {
+.leaflet-image-layer,
+.region-tiles {
   transition: filter 0.2s;
 }
 
-.app[data-map-brightness='dim'] .leaflet-image-layer {
+.app[data-map-brightness='dim'] .leaflet-image-layer,
+.app[data-map-brightness='dim'] .region-tiles {
   filter: brightness(0.82);
 }
 
-.app[data-map-brightness='dark'] .leaflet-image-layer {
+.app[data-map-brightness='dark'] .leaflet-image-layer,
+.app[data-map-brightness='dark'] .region-tiles {
   filter: brightness(0.6) saturate(0.85);
 }
 
@@ -1488,7 +1491,8 @@ dialog h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leaflet-image-layer {
+  .leaflet-image-layer,
+  .region-tiles {
     transition: none;
   }
 }

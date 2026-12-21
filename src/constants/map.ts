@@ -5,6 +5,13 @@ export const MAX_ZOOM = 3;
 export const ZOOM_SNAP = 0.25;
 
 /**
+ * From this zoom on, a map that has tiles shows them on top of its whole image. Zoomed out, the whole image
+ * (a WebP) is sharp enough and only needs scaling; zoomed in, the SVG tiles in view stay sharp and redraw in
+ * about 30 ms, where one SVG of the whole map took 200 ms or more. Leaflet rounds the zoom for this check.
+ */
+export const TILES_MIN_ZOOM = -0.5;
+
+/**
  * How far the map can be moved past its edges, as a part of its size. Popups and panels
  * need this room, or markers near an edge could not be seen in full.
  */
