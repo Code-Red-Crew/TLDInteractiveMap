@@ -6,6 +6,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { modeTab } from './mapActions';
 import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
@@ -41,24 +42,24 @@ test('each run has its own found markers and difficulty', async ({ page }) => {
 
   // One sample marker does not exist in Interloper.
   await expect(foundCount(page, 0, total - 1)).toBeAttached();
-  await expect(page.getByLabel(text.sidebar.mode)).toHaveValue(SurvivalMode.Interloper);
+  await expect(modeTab(page, SurvivalMode.Interloper)).toBeChecked();
 
   await page.reload();
   await openSidebar(page);
   await expect(runSelect(page).locator('option:checked')).toHaveText('Cold one');
   await runSelect(page).selectOption({ label: text.runs.firstName });
   await expect(foundCount(page, 1)).toBeAttached();
-  await expect(page.getByLabel(text.sidebar.mode)).toHaveValue(ALL_MODES);
+  await expect(modeTab(page, ALL_MODES)).toBeChecked();
 });
 
 test('changing the difficulty changes only the current run', async ({ page }) => {
   await createRun(page, 'Second', SurvivalMode.Stalker);
   await openSidebar(page);
-  await page.getByLabel(text.sidebar.mode).selectOption(SurvivalMode.Pilgrim);
+  await modeTab(page, SurvivalMode.Pilgrim).check();
   await runSelect(page).selectOption({ label: text.runs.firstName });
-  await expect(page.getByLabel(text.sidebar.mode)).toHaveValue(ALL_MODES);
+  await expect(modeTab(page, ALL_MODES)).toBeChecked();
   await runSelect(page).selectOption({ label: 'Second' });
-  await expect(page.getByLabel(text.sidebar.mode)).toHaveValue(SurvivalMode.Pilgrim);
+  await expect(modeTab(page, SurvivalMode.Pilgrim)).toBeChecked();
 });
 
 test('renames a run, but never to an empty name', async ({ page }) => {

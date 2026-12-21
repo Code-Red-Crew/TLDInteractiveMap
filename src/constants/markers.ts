@@ -36,14 +36,15 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Transmitter]: MarkerGroup.Discovery,
 };
 
+/** Dark inks, so the light icon on top stays readable. Each group also has its own icons. */
 export const GROUP_COLORS: Record<MarkerGroup, string> = {
-  [MarkerGroup.Shelter]: '#f2b84b',
-  [MarkerGroup.Crafting]: '#e58a3c',
-  [MarkerGroup.Loot]: '#b58be0',
-  [MarkerGroup.Resources]: '#6fc28b',
-  [MarkerGroup.Wildlife]: '#e0605c',
-  [MarkerGroup.Travel]: '#6ea8e0',
-  [MarkerGroup.Discovery]: '#f08fc0',
+  [MarkerGroup.Shelter]: '#7b3f2b',
+  [MarkerGroup.Crafting]: '#4a5578',
+  [MarkerGroup.Loot]: '#9c6b1c',
+  [MarkerGroup.Resources]: '#3d6647',
+  [MarkerGroup.Wildlife]: '#8a2e3b',
+  [MarkerGroup.Travel]: '#2c6a7e',
+  [MarkerGroup.Discovery]: '#2b2722',
 };
 
 export const ICON_SIZES = Object.values(IconSize);

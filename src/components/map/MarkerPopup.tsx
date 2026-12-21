@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Popup, useMapEvents } from 'react-leaflet';
+import { POPUP_PAN_PADDING_BOTTOM_RIGHT, POPUP_PAN_PADDING_TOP_LEFT } from '../../constants/map';
 import { ICON_PIXELS } from '../../constants/markers';
 import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
@@ -57,6 +58,8 @@ export const MarkerPopup = memo(function MarkerPopup({
       position={toLatLng(marker, image)}
       // Keep the marker itself visible below the tip.
       offset={[0, -ICON_PIXELS[iconSize] / 2]}
+      autoPanPaddingTopLeft={POPUP_PAN_PADDING_TOP_LEFT}
+      autoPanPaddingBottomRight={POPUP_PAN_PADDING_BOTTOM_RIGHT}
       closeButton={false}
       closeOnClick={false}
       closeOnEscapeKey={false}

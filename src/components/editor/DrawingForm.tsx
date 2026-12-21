@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DRAWING_COLORS, MAX_DRAWING_NAME_LENGTH } from '../../constants/drawings';
 import type { Drawing } from '../../data/progress';
-import { DrawingColor } from '../../enums/DrawingColor';
+import type { DrawingColor } from '../../enums/DrawingColor';
 import { text } from '../../text_resources';
 import { CheckboxField } from '../ui/CheckboxField';
 import { SelectField } from '../ui/SelectField';
@@ -14,13 +14,15 @@ interface DrawingFormProps {
   /** The route or area to edit. Empty for a new one. */
   drawing?: Drawing;
   shared: boolean;
+  /** Colour of a new one. */
+  defaultColor: DrawingColor;
   onSave: (details: DrawingDetails, shared: boolean) => void;
   onDelete?: () => void;
 }
 
-export function DrawingForm({ drawing, shared, onSave, onDelete }: DrawingFormProps) {
+export function DrawingForm({ drawing, shared, defaultColor, onSave, onDelete }: DrawingFormProps) {
   const [name, setName] = useState(drawing?.name ?? '');
-  const [color, setColor] = useState(drawing?.color ?? DrawingColor.Red);
+  const [color, setColor] = useState(drawing?.color ?? defaultColor);
   const [inAllRuns, setInAllRuns] = useState(shared);
 
   return (

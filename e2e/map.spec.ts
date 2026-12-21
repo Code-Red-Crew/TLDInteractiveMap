@@ -6,6 +6,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { placementText } from '../src/text_resources/placement';
 import { expect, test } from './fixtures';
+import { modeTab } from './mapActions';
 import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
@@ -37,12 +38,9 @@ test('switches a whole group and a single type off and on', async ({ page }) => 
 });
 
 test('filters markers by difficulty', async ({ page }) => {
-  await openSidebar(page);
-  const mode = page.getByLabel(text.sidebar.mode);
-
-  await mode.selectOption(SurvivalMode.Interloper);
+  await modeTab(page, SurvivalMode.Interloper).check();
   await expect(markersOnMap(page)).toHaveCount(total - 1);
-  await mode.selectOption(SurvivalMode.Pilgrim);
+  await modeTab(page, SurvivalMode.Pilgrim).check();
   await expect(markersOnMap(page)).toHaveCount(total);
 });
 

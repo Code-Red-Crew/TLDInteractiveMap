@@ -1,3 +1,4 @@
+import { GROUP_ICONS } from '../../constants/groupIcons';
 import { GROUP_COLORS } from '../../constants/markers';
 import { TYPE_ICONS } from '../../constants/typeIcons';
 import type { Marker } from '../../data/schema';
@@ -7,7 +8,6 @@ import { text } from '../../text_resources';
 import { markersOfTypes, typesInGroup } from '../../utils/markers';
 import { CheckboxField } from '../ui/CheckboxField';
 import { Collapsible } from '../ui/Collapsible';
-import { ColorSwatch } from '../ui/ColorSwatch';
 import { LineIcon } from '../ui/LineIcon';
 
 interface MarkerGroupFilterProps {
@@ -42,8 +42,9 @@ export function MarkerGroupFilter({
           indeterminate={visibleCount > 0 && visibleCount < types.length}
           onChange={() => onToggle(types)}
         >
-          <ColorSwatch color={GROUP_COLORS[group]} />
+          <LineIcon path={GROUP_ICONS[group]} color={GROUP_COLORS[group]} />
           {text.groups[group]}
+          <span className="leader" />
           <span className="count">{countOf(types)}</span>
         </CheckboxField>
       }
@@ -52,6 +53,7 @@ export function MarkerGroupFilter({
         <CheckboxField key={type} checked={visible.has(type)} onChange={() => onToggle([type])}>
           <LineIcon path={TYPE_ICONS[type]} color={GROUP_COLORS[group]} />
           {text.types[type]}
+          <span className="leader" />
           <span className="count">{countOf([type])}</span>
         </CheckboxField>
       ))}

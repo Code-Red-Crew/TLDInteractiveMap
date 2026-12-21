@@ -4,6 +4,7 @@ import { EditorKind } from '../../enums/EditorKind';
 import type { Editor } from '../../types/editor';
 import type { Size } from '../../types/geometry';
 import { AreaCircle } from './AreaCircle';
+import { DrawingDefs } from './DrawingDefs';
 import { RouteDraft } from './RouteDraft';
 import { RouteLine } from './RouteLine';
 
@@ -23,6 +24,7 @@ export function Drawings({ image, routes, areas, editor, onEdit }: DrawingsProps
 
   return (
     <>
+      <DrawingDefs />
       {areas.map((area) => (
         <AreaCircle
           key={area.id}

@@ -17,8 +17,8 @@ export default defineConfig({
         name: 'TLD Interactive Map (fan-made)',
         short_name: 'TLD Map',
         description: 'Fan-made interactive map for The Long Dark',
-        theme_color: '#10161c',
-        background_color: '#10161c',
+        theme_color: '#161d22',
+        background_color: '#161d22',
         display: 'standalone',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -32,7 +32,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
         globIgnores: ['social-preview.png'],
         // Larger maps would not be stored. Keep in step with the limit for map images.
         maximumFileSizeToCacheInBytes: 5_000_000,
