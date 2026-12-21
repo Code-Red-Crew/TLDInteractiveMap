@@ -92,7 +92,8 @@ test('Escape counts as declining', async ({ page }) => {
   await openLink(page, share);
   await page.keyboard.press('Escape');
   await expect(received(page)).toBeHidden();
-  expect(page.url()).not.toContain('#');
+  // The address is cleared once the dialog reports that it closed, a moment after it hides.
+  await expect(page).not.toHaveURL(/#/);
   await expect(routes(page)).toHaveCount(0);
 });
 
