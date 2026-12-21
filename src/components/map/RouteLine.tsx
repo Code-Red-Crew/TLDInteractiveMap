@@ -53,7 +53,9 @@ export function RouteLine({ route, image, onSelect }: RouteLineProps) {
           pathOptions={{ opacity: 0, weight: DRAWING_TOUCH_WEIGHT }}
           eventHandlers={{ click: onSelect }}
         >
-          <Tooltip sticky>{route.name}</Tooltip>
+          <Tooltip sticky className="drawing-name">
+            <span>{route.name}</span>
+          </Tooltip>
         </Polyline>
       )}
     </>

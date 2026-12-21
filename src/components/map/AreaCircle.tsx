@@ -5,10 +5,13 @@ import type { Area } from '../../data/progress';
 import type { Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
 import { hatchPatternId } from '../../utils/drawings';
+import { rotatePoint } from '../../utils/rotation';
 
 interface AreaCircleProps {
   area: Area;
   image: Size;
+  /** Degrees the map is turned clockwise. The name stays below the circle on screen. */
+  rotation: number;
   /** Leave out while the map is used for something else. */
   onSelect?: () => void;
 }
@@ -17,9 +20,11 @@ interface AreaCircleProps {
  * A hatched circle with a dashed edge and its name written below it in pencil. A click or tap
  * anywhere on it opens it; markers lie above it, so they still open as usual.
  */
-export function AreaCircle({ area, image, onSelect }: AreaCircleProps) {
+export function AreaCircle({ area, image, rotation, onSelect }: AreaCircleProps) {
   const center = toLatLng(area, image);
-  const bottom = toLatLng({ x: area.x, y: area.y + area.radius }, image);
+  // The point of the edge that is lowest on screen, wherever the map is turned.
+  const down = rotatePoint({ x: 0, y: area.radius }, -rotation);
+  const bottom = toLatLng({ x: area.x + down.x, y: area.y + down.y }, image);
   const color = DRAWING_COLOR_VALUES[area.color];
 
   return (
@@ -52,7 +57,9 @@ export function AreaCircle({ area, image, onSelect }: AreaCircleProps) {
           pathOptions={{ opacity: 0, fillOpacity: 0, weight: DRAWING_TOUCH_WEIGHT }}
           eventHandlers={{ click: onSelect }}
         >
-          <Tooltip sticky>{area.name}</Tooltip>
+          <Tooltip sticky className="drawing-name">
+            <span>{area.name}</span>
+          </Tooltip>
         </Circle>
       )}
     </>

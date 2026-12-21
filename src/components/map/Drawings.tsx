@@ -13,12 +13,14 @@ interface DrawingsProps {
   routes: readonly Route[];
   areas: readonly Area[];
   editor: Editor;
+  /** Degrees the map is turned clockwise. */
+  rotation: number;
   /** Leave out while the map is used for something else. */
   onEdit?: (editor: Editor) => void;
 }
 
 /** The player's areas and routes, and the one that is being drawn. */
-export function Drawings({ image, routes, areas, editor, onEdit }: DrawingsProps) {
+export function Drawings({ image, routes, areas, editor, rotation, onEdit }: DrawingsProps) {
   const draft = 'points' in editor ? editor.points : undefined;
   const center = editor.kind === EditorKind.DrawingArea ? editor.center : undefined;
 
@@ -30,6 +32,7 @@ export function Drawings({ image, routes, areas, editor, onEdit }: DrawingsProps
           key={area.id}
           area={area}
           image={image}
+          rotation={rotation}
           onSelect={onEdit && (() => onEdit({ kind: EditorKind.Area, areaId: area.id }))}
         />
       ))}
