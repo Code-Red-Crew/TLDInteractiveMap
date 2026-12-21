@@ -49,12 +49,9 @@ test('a second tap on the same spot does not finish the area', async ({ page }) 
   await expect(areas(page)).toHaveCount(0);
 });
 
-test('a tap on the edge opens the area, a tap inside does not', async ({ page }) => {
+test('a tap inside an area opens it', async ({ page }) => {
   await markArea(page, 'Bears');
   await clickMap(page, 0.33, 0.86);
-  await expect(dialog(page, EditorKind.Area)).toBeHidden();
-
-  await clickMap(page, 0.15, 0.88);
   const form = dialog(page, EditorKind.Area);
   await expect(form.getByLabel(text.editor.name, { exact: true })).toHaveValue('Bears');
   await form.getByRole('combobox').selectOption(DrawingColor.Purple);
@@ -74,4 +71,24 @@ test('areas can be hidden and deleted from the sidebar', async ({ page }) => {
   page.once('dialog', (question) => question.accept());
   await dialog(page, EditorKind.Area).getByRole('button', { name: text.editor.delete }).click();
   await expect(areas(page)).toHaveCount(0);
+});
+
+test('a tap on the edge also opens the area', async ({ page }) => {
+  await markArea(page, 'Bears');
+  await clickMap(page, 0.15, 0.88);
+  await expect(dialog(page, EditorKind.Area)).toBeVisible();
+});
+
+test('a marker inside an area still opens its own popup', async ({ page }) => {
+  await button(page, text.areas.draw).click();
+  // Around the hillside cave, which no other marker overlaps.
+  await clickMap(page, 0.18, 0.31);
+  await clickMap(page, 0.3, 0.31);
+  const form = dialog(page, EditorKind.NewArea);
+  await form.getByLabel(text.editor.name, { exact: true }).fill('Lake');
+  await form.getByRole('button', { name: text.editor.save }).click();
+
+  await page.getByRole('button', { name: 'Hillside cave' }).click();
+  await expect(page.locator('.leaflet-popup-content')).toContainText('Hillside cave');
+  await expect(dialog(page, EditorKind.Area)).toBeHidden();
 });

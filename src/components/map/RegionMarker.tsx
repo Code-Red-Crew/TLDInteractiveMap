@@ -12,6 +12,8 @@ interface RegionMarkerProps {
   size: IconSize;
   isOwn: boolean;
   isFound: boolean;
+  /** Its popup is open. */
+  isSelected: boolean;
   onSelect: () => void;
 }
 
@@ -22,12 +24,13 @@ export function RegionMarker({
   size,
   isOwn,
   isFound,
+  isSelected,
   onSelect,
 }: RegionMarkerProps) {
   return (
     <Marker
       position={position}
-      icon={markerIcon(type, size, isOwn)}
+      icon={markerIcon(type, size, isOwn, isSelected)}
       title={name}
       opacity={isFound ? FOUND_OPACITY : 1}
       riseOnHover

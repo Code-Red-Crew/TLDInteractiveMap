@@ -17,9 +17,15 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "social-preview": "playwright screenshot --viewport-size 1200,630 design/social-preview.html public/social-preview.png"
+    "social-preview": "playwright screenshot --viewport-size 1200,630 design/social-preview.html public/social-preview.png",
+    "sample-map": "node design/render-map.mjs design/sample-region.svg public/maps/sample-region.webp",
+    "icons": "node design/render-icons.mjs"
   },
   "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "leaflet": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

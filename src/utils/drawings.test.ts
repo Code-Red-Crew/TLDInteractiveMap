@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { ALL_MODES } from '../constants/modes';
+import { DRAWING_COLORS } from '../constants/drawings';
 import { MAX_ROUTE_POINTS } from '../constants/routes';
 import { createRun, firstProgress, progressSchema, type Area, type Route } from '../data/progress';
 import { DrawingColor } from '../enums/DrawingColor';
-import { ownAreas, ownRoutes } from './drawings';
+import { hatchPatternId, ownAreas, ownRoutes } from './drawings';
 import { withRun } from './runs';
 
 const point = { x: 1, y: 1 };
@@ -66,4 +67,11 @@ test.each([
   ['an area without a size', ownAreas.save(progress, 'lake', { ...area, radius: 0 }, true)],
 ])('refuses saved data with %s', (_, data) => {
   expect(progressSchema.safeParse(data).success).toBe(false);
+});
+
+describe('hatchPatternId', () => {
+  test('gives each colour its own pattern', () => {
+    const ids = DRAWING_COLORS.map(hatchPatternId);
+    expect(new Set(ids).size).toBe(DRAWING_COLORS.length);
+  });
 });

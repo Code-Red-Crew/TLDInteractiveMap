@@ -8,12 +8,12 @@ import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
-const dialog = (page: Page) => page.getByRole('dialog', { name: text.runs.dialogTitle });
-const runs = (page: Page) => dialog(page).getByRole('listitem');
+const dialog = (page: Page) => page.getByRole('dialog', { name: text.backup.title });
+const runs = (page: Page) => page.locator('.run-select select option');
 
-async function openRuns(page: Page) {
+async function openBackup(page: Page) {
   await openSidebar(page);
-  await page.getByRole('button', { name: text.runs.manage }).click();
+  await page.getByRole('button', { name: text.nav.backup, exact: true }).click();
 }
 
 async function importFile(page: Page, content: string | Buffer) {
@@ -26,7 +26,7 @@ async function importFile(page: Page, content: string | Buffer) {
 test('exported runs can be imported after the browser data is gone', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
   await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
-  await openRuns(page);
+  await openBackup(page);
 
   const started = page.waitForEvent('download');
   await dialog(page).getByRole('button', { name: text.backup.export }).click();
@@ -36,13 +36,13 @@ test('exported runs can be imported after the browser data is gone', async ({ pa
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await openRuns(page);
+  await openBackup(page);
   await expect(runs(page)).toHaveCount(1);
   await importFile(page, file);
   await expect(dialog(page).getByRole('status')).toHaveText(text.backup.imported(1));
+  await page.keyboard.press('Escape');
   await expect(runs(page)).toHaveCount(2);
 
-  await page.keyboard.press('Escape');
   const name = `${text.runs.firstName} (2)`;
   await page.locator('.run-select select').selectOption({ label: name });
   await page.reload();
@@ -55,7 +55,7 @@ for (const [problem, content] of [
   [ImportProblem.TooLarge, Buffer.alloc(MAX_IMPORT_BYTES + 1, ' ')],
 ] as const) {
   test(`a file that cannot be used changes nothing: ${problem}`, async ({ page }) => {
-    await openRuns(page);
+    await openBackup(page);
     await importFile(page, content);
     await expect(dialog(page).getByRole('status')).toHaveText(text.backup.problems[problem]);
     await expect(runs(page)).toHaveCount(1);

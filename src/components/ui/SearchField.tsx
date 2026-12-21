@@ -61,9 +61,10 @@ export function SearchField({
   return (
     <div className="search-field">
       <label className="text-field">
-        {label}
+        <span className="visually-hidden">{label}</span>
         <input
           type="text"
+          placeholder={label}
           role="combobox"
           autoComplete="off"
           aria-autocomplete="list"

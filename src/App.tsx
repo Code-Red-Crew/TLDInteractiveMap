@@ -5,6 +5,9 @@ import { MarkerEditor } from './components/editor/MarkerEditor';
 import { Drawings } from './components/map/Drawings';
 import { MapClicks } from './components/map/MapClicks';
 import { MapView } from './components/map/MapView';
+import { ModeTabs } from './components/map/ModeTabs';
+import { PhoneSearch } from './components/map/PhoneSearch';
+import { RunsBackup } from './components/runs/RunsBackup';
 import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
 import { ReceivedShareDialog } from './components/share/ReceivedShareDialog';
@@ -12,14 +15,16 @@ import { ShareForm } from './components/share/ShareForm';
 import { DrawingList } from './components/sidebar/DrawingList';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
+import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
-import { ModeSelect } from './components/sidebar/ModeSelect';
+import { RegionSelect } from './components/sidebar/RegionSelect';
+import { SidebarNav } from './components/sidebar/SidebarNav';
 import { Sidebar } from './components/sidebar/Sidebar';
-import { Button } from './components/ui/Button';
 import { Dialog } from './components/ui/Dialog';
-import { SelectField } from './components/ui/SelectField';
+import { AREA_DEFAULT_COLOR } from './constants/areas';
 import { MARKER_TYPES } from './constants/markers';
+import { ROUTE_DEFAULT_COLOR } from './constants/routes';
 import { regions } from './data/regions';
 import type { Marker } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
@@ -33,6 +38,7 @@ import type { Editor } from './types/editor';
 import { isInside } from './utils/coordinates';
 import { ownAreas, ownRoutes } from './utils/drawings';
 import { markersInMode, markersOfTypes } from './utils/markers';
+import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
 
 // Developers only: the live site is built without this code.
@@ -54,6 +60,7 @@ export function App() {
   const [hideFound, setHideFound] = useState(false);
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [backupOpen, setBackupOpen] = useState(false);
   const { selected: visible, toggle, replace, remove } = useToggleSet(MARKER_TYPES);
 
   if (!selection) return <p>{text.app.noRegions}</p>;
@@ -65,6 +72,7 @@ export function App() {
   const foundIds = new Set(run.found[region.id]);
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
+  const foundCount = mapMarkers.filter(isFound).length;
   const filtered = markersOfTypes(markers, visible).filter(
     (marker) => !(hideFound && isFound(marker)),
   );
@@ -89,26 +97,51 @@ export function App() {
   };
 
   return (
-    <div className="app" data-sidebar-hidden={settings.isSidebarHidden}>
+    <div
+      className="app"
+      data-sidebar-hidden={settings.isSidebarHidden}
+      data-map-brightness={settings.mapBrightness}
+    >
       <Sidebar
         open={sidebarOpen}
         onOpenChange={setSidebarOpen}
-        onHide={() => changeSettings({ isSidebarHidden: true })}
+        summary={
+          <>
+            <span className="summary-region">{region.name}</span>
+            <span className="summary-count">
+              {text.found.shortCount(foundCount, mapMarkers.length)}
+            </span>
+          </>
+        }
       >
+        <SidebarNav
+          onOpenRuns={() => setRunsOpen(true)}
+          onOpenBackup={() => setBackupOpen(true)}
+          onShare={
+            own.length > 0 || routes.length > 0 || areas.length > 0
+              ? () => setShareOpen(true)
+              : undefined
+          }
+          onHide={() => changeSettings({ isSidebarHidden: true })}
+        />
+        <RegionSelect regions={regions} value={region.id} onChange={(id) => select(id)} />
         <RunSelect
           runs={runs}
           selectedId={run.id}
+          modeName={modeOptions().find(({ id }) => id === run.mode)?.name ?? ''}
           onSelect={progress.selectRun}
           onManage={() => setRunsOpen(true)}
         />
         <MarkerSearch regions={ownRegions} onSelect={openFromSearch} />
-        <SelectField
-          label={text.sidebar.region}
-          options={regions}
-          value={region.id}
-          onChange={(id) => select(id)}
+        <FoundProgress
+          regionName={region.name}
+          foundCount={foundCount}
+          totalCount={mapMarkers.length}
+          isSaved={progress.isSaved}
+          hideFound={hideFound}
+          onToggleHide={() => setHideFound(!hideFound)}
+          onReset={() => progress.resetFound(region.id)}
         />
-        <ModeSelect value={run.mode} onChange={(mode) => progress.changeRun(run.id, { mode })} />
         <MarkerFilter
           markers={markers}
           visible={visible}
@@ -132,21 +165,13 @@ export function App() {
           onToggleVisible={() => setShowAreas(!showAreas)}
           onEdit={(areaId) => setEditor({ kind: EditorKind.Area, areaId })}
         />
-        {(own.length > 0 || routes.length > 0 || areas.length > 0) && (
-          <Button onClick={() => setShareOpen(true)}>{text.share.open}</Button>
-        )}
-        <FoundProgress
-          regionName={region.name}
-          foundCount={mapMarkers.filter(isFound).length}
-          totalCount={mapMarkers.length}
-          isSaved={progress.isSaved}
-          hideFound={hideFound}
-          onToggleHide={() => setHideFound(!hideFound)}
-          onReset={() => progress.resetFound(region.id)}
-        />
         <IconSizeSelect
           value={settings.iconSize}
           onChange={(iconSize) => changeSettings({ iconSize })}
+        />
+        <MapBrightnessSelect
+          value={settings.mapBrightness}
+          onChange={(mapBrightness) => changeSettings({ mapBrightness })}
         />
       </Sidebar>
       <MapView
@@ -181,6 +206,28 @@ export function App() {
             }}
           />
         )}
+        <PhoneSearch
+          regions={ownRegions}
+          onSelect={openFromSearch}
+          onOpenMenu={() => setSidebarOpen(true)}
+        />
+        <ModeTabs
+          value={run.mode}
+          onChange={(mode) => progress.changeRun(run.id, { mode })}
+          // In the top-left corner, where "Hide" was, so both are found in the same place.
+          before={
+            settings.isSidebarHidden && (
+              <button
+                type="button"
+                className="sidebar-show"
+                aria-label={text.sidebar.show}
+                onClick={() => changeSettings({ isSidebarHidden: false })}
+              >
+                {text.sidebar.showShort}
+              </button>
+            )
+          }
+        />
         <MapToolbar editor={editor} onChange={changeTool} />
         {PlacementTool && (
           <Suspense>
@@ -188,13 +235,6 @@ export function App() {
           </Suspense>
         )}
       </MapView>
-      {settings.isSidebarHidden && (
-        <div className="sidebar-show">
-          <Button onClick={() => changeSettings({ isSidebarHidden: false })}>
-            {text.sidebar.show}
-          </Button>
-        </div>
-      )}
       <MarkerEditor
         editor={editor}
         region={region}
@@ -213,6 +253,7 @@ export function App() {
       />
       <DrawingEditor
         title={text.editor.titles[editor.kind]}
+        defaultColor={ROUTE_DEFAULT_COLOR}
         newShape={editor.kind === EditorKind.NewRoute ? { points: [...editor.points] } : undefined}
         drawing={
           editor.kind === EditorKind.Route
@@ -226,6 +267,7 @@ export function App() {
       />
       <DrawingEditor
         title={text.editor.titles[editor.kind]}
+        defaultColor={AREA_DEFAULT_COLOR}
         newShape={editor.kind === EditorKind.NewArea ? editor.circle : undefined}
         drawing={
           editor.kind === EditorKind.Area ? areas.find(({ id }) => id === editor.areaId) : undefined
@@ -243,6 +285,14 @@ export function App() {
       >
         <ShareForm regionId={region.id} markers={own} routes={routes} areas={areas} />
       </Dialog>
+      <Dialog
+        title={text.backup.title}
+        open={backupOpen}
+        closeLabel={text.editor.close}
+        onClose={() => setBackupOpen(false)}
+      >
+        <RunsBackup onExport={progress.exportRuns} onImport={progress.importRuns} />
+      </Dialog>
       <ReceivedShareDialog
         regions={regions}
         runName={run.name}
@@ -257,8 +307,6 @@ export function App() {
         onCreate={progress.addRun}
         onRename={(id, name) => progress.changeRun(id, { name })}
         onDelete={progress.deleteRun}
-        onExport={progress.exportRuns}
-        onImport={progress.importRuns}
         onClose={() => setRunsOpen(false)}
       />
     </div>

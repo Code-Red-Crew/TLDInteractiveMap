@@ -1,21 +1,63 @@
+/* Fonts ship with the site, so they work offline and no request goes to a font service. */
+@import '@fontsource/big-shoulders-display/latin-800';
+@import '@fontsource/caveat/latin-500';
+@import '@fontsource/ibm-plex-mono/latin-400';
+@import '@fontsource/ibm-plex-mono/latin-500';
+@import '@fontsource/ibm-plex-sans/latin-400';
+@import '@fontsource/ibm-plex-sans/latin-600';
+
+/*
+ * "Survey map" look: dark ink panels beside a toned-down paper map. Square corners and hard
+ * shadows, like a hand-made map and a field journal. One flare colour, kept for what the
+ * player did or chose: the selected marker, progress and focus.
+ */
 :root {
   color-scheme: dark;
-  --bg: #10161c;
-  --text: #e4eaee;
-  --muted: #9aa8b3;
-  --border: #2b3742;
-  font-family: system-ui, sans-serif;
+  --ink: #161d22;
+  --ink-raised: #1f282e;
+  --ink-deep: #0d1215;
+  --line: #2e3a42;
+  --line-strong: #4a5760;
+  --text: #e4ddcf;
+  --muted: #a49c8e;
+  --paper: #cec3aa;
+  --card: #efe8d8;
+  --card-ink: #1c1915;
+  --card-muted: #5a5247;
+  --flare: #e2642f;
+  --hard-shadow: 3px 3px 0 rgb(13 18 21 / 35%);
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  font-family: var(--font-body);
   color: var(--text);
-  background: var(--bg);
+  background: var(--ink);
+  accent-color: var(--flare);
 }
 
 body {
   margin: 0;
 }
 
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--flare);
+  outline-offset: 2px;
+}
+
 .app {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 360px 1fr;
   height: 100dvh;
 }
 
@@ -23,20 +65,186 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-right: 1px solid var(--border);
+  background: var(--ink);
+  border-right: 3px solid var(--ink-deep);
 }
 
 .sidebar h1 {
   margin: 0;
-  font-size: 1.05rem;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Tabs along the top of the sidebar. */
+.sidebar-nav {
+  display: flex;
+  gap: 1.4rem;
+  align-items: stretch;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-nav > * {
+  display: flex;
+  align-items: center;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sidebar-nav > [aria-current='page'] {
+  border-bottom-color: var(--flare);
+  color: var(--text);
+  cursor: default;
+}
+
+.sidebar-nav > button:hover {
+  color: var(--text);
+}
+
+.sidebar-nav > .sidebar-hide {
+  margin-left: auto;
+}
+
+/*
+ * The region's name in large type. An invisible list lies over it, so the name can wrap
+ * while a click still opens the list of regions.
+ */
+.region-select {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.region-name {
+  color: var(--text);
+  font: 800 4rem/0.86 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.region-change {
+  flex-shrink: 0;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font: 0.75rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-transform: uppercase;
+  text-underline-offset: 4px;
+}
+
+.region-select:hover .region-change {
+  color: var(--text);
+}
+
+.region-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.region-select:has(select:focus-visible) {
+  outline: 2px solid var(--flare);
+  outline-offset: 4px;
+}
+
+.region-select option {
+  background: var(--ink);
+  color: var(--text);
+}
+
+/* Small actions that read as typed links. */
+.text-button {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 0.75rem var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.text-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The current run on one line, with the link to all runs. */
+.run-select {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: -0.5rem;
+}
+
+.run-select .select-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.run-select .select-field select {
+  flex: 0 0 auto;
+  field-sizing: content;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 1.25rem 0 0;
+  border: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a49c8e' stroke-width='2'/%3E%3C/svg%3E")
+    right center / 1rem no-repeat;
+  color: var(--muted);
+  font: 0.8rem var(--font-mono);
+  appearance: none;
+}
+
+.run-mode {
+  flex: 1;
+  margin-left: -0.75rem;
+  color: var(--muted);
+  font: 0.8rem var(--font-mono);
+  white-space: nowrap;
+}
+
+.run-select option {
+  background: var(--ink);
+}
+
+.run-select .text-button {
+  color: var(--flare);
+  text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
 }
 
 .sidebar > header {
   padding: 1.25rem 1.25rem 0;
 }
 
-.sidebar-toggle,
-.sidebar-show {
+/* Only small screens have the panel with this button. */
+.sidebar-toggle {
   display: none;
 }
 
@@ -45,8 +253,18 @@ body {
   flex: 1;
   flex-direction: column;
   gap: 1.25rem;
-  padding: 1.25rem;
+  padding: 1.25rem 1.75rem;
   overflow-y: auto;
+}
+
+/* Small headings of fields and groups: typed labels, as on a map's legend. */
+.select-field,
+.text-field,
+legend {
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .select-field,
@@ -58,8 +276,28 @@ body {
 .select-field select,
 .text-field input,
 .text-field textarea {
-  padding: 0.5rem;
-  font: inherit;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--ink-deep);
+  color: var(--text);
+  font: 1rem var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.search-field input {
+  padding-left: 2rem;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23a49c8e' stroke-width='2'/%3E%3Cpath d='M15.5 15.5L21 21' stroke='%23a49c8e' stroke-width='2'/%3E%3C/svg%3E")
+    0.25rem center / 1.1rem no-repeat;
+}
+
+.search-field input::placeholder {
+  color: #8c8576;
 }
 
 .search-field ul {
@@ -67,20 +305,21 @@ body {
   margin: 0.25rem 0 0;
   padding: 0;
   overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--ink-deep);
   list-style: none;
 }
 
 .search-field li {
   display: grid;
-  padding: 0.4rem 0.5rem;
+  padding: 0.5rem 0.6rem;
   cursor: pointer;
 }
 
 .search-field li[aria-selected='true'],
 .search-field li:hover {
-  background: var(--border);
+  background: var(--ink-raised);
+  box-shadow: inset 2px 0 0 var(--flare);
 }
 
 .search-field li span,
@@ -104,7 +343,7 @@ fieldset {
 }
 
 legend {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
   padding: 0;
 }
 
@@ -112,8 +351,18 @@ legend {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.35rem 0;
+  min-height: 2.5rem;
   cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.collapsible {
+  border-bottom: 1px dotted var(--line);
 }
 
 .collapsible-header {
@@ -126,13 +375,13 @@ legend {
 }
 
 .collapsible-header > button {
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text);
-  font-size: 1.25rem;
+  color: var(--muted);
+  font-size: 1rem;
   cursor: pointer;
 }
 
@@ -146,12 +395,83 @@ legend {
 }
 
 .collapsible-content {
-  padding: 0 2rem 0.5rem 1.4rem;
+  padding: 0 2.5rem 0.5rem 1.6rem;
 }
 
-/* Popups are white, so their checkboxes must not use the dark style of the page. */
+.collapsible-content .checkbox-field {
+  min-height: 2.25rem;
+}
+
+/* The popup is an index card pinned to the map. */
+.leaflet-popup-content-wrapper {
+  border-radius: 0;
+  rotate: -0.6deg;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1.5px var(--card-ink),
+    5px 6px 0 rgb(13 18 21 / 35%);
+  color: var(--card-ink);
+}
+
+.leaflet-popup-tip {
+  background: var(--card);
+  box-shadow: 0 0 0 1.5px var(--card-ink);
+}
+
+.leaflet-container .leaflet-popup-content {
+  margin: 1rem 1.1rem;
+  font: 0.9rem/1.45 var(--font-body);
+}
+
 .marker-details {
   color-scheme: light;
+  min-width: 14rem;
+}
+
+.marker-details strong {
+  display: block;
+  font: 800 1.75rem/0.95 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* Group and type, typed above a rule, with the close button. */
+.marker-details header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--card-ink);
+}
+
+.marker-details header p {
+  margin: 0;
+  color: var(--card-muted);
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.close-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.4rem -0.5rem -0.4rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--card-ink);
+  cursor: pointer;
+}
+
+.close-button svg {
+  width: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
 }
 
 /* Keeps the line breaks that players type. */
@@ -161,15 +481,81 @@ legend {
 }
 
 .marker-details p {
-  margin: 0.25rem 0 0;
+  margin: 0.4rem 0 0;
 }
 
-.marker-actions {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  align-items: start;
-  gap: 0.5rem;
+.marker-note {
+  font: 1.25rem/1.2 var(--font-hand);
+}
+
+/* Pencil line for the player's note. */
+.note-button {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0;
+  border: 0;
+  border-bottom: 1px dashed #9c9282;
+  background: none;
+  color: #6b6255;
+  font: 1.3rem var(--font-hand);
+  text-align: left;
+  cursor: pointer;
+}
+
+.note-button:hover {
+  color: var(--card-ink);
+}
+
+.found-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 0.75rem;
+}
+
+.found-row .checkbox-field {
+  flex: 1;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: var(--card-ink);
+  color: var(--card);
+  font: 600 0.75rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* A stamp, as if pressed on the card. */
+.found-stamp {
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--flare);
+  color: #c24e1e;
+  font: 800 1.3rem var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+
+.marker-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.marker-links .text-button,
+.marker-links .button {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--card-ink);
+  font: 0.75rem var(--font-mono);
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-transform: lowercase;
+  text-underline-offset: 3px;
 }
 
 .copy-button {
@@ -196,10 +582,16 @@ legend {
   overflow-wrap: anywhere;
 }
 
-.found-progress > div {
+.found-progress {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.found-progress > div:first-child {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .found-progress p {
@@ -208,22 +600,76 @@ legend {
   font-size: 0.85rem;
 }
 
+/* "04 / 14 found": a large figure, then the total in type. */
+.found-progress .found-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font: 0.8rem var(--font-mono);
+}
+
+.found-count strong {
+  color: var(--text);
+  font: 800 2.75rem/1 var(--font-display);
+}
+
+.found-progress .text-button {
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+/* Progress as tally marks: one tick per marker, the found ones in flare. */
+.tally {
+  display: flex;
+  gap: 4px;
+  height: 1.15rem;
+}
+
+.tally > span {
+  width: 4px;
+  background: var(--line-strong);
+}
+
+.tally > span.is-filled {
+  background: var(--flare);
+}
+
+/* Drawn by hand: no two ticks stand quite straight. */
+.tally > span:nth-child(3n + 1) {
+  rotate: -1.5deg;
+}
+
+.tally > span:nth-child(3n) {
+  rotate: 1.5deg;
+}
+
+.found-progress .checkbox-field {
+  min-height: 2rem;
+  color: #cfc7b8;
+  font-size: 0.85rem;
+}
+
+/* Markers are inked stamps: a square of the group's colour with a light icon. */
 .line-icon {
   display: grid;
   flex-shrink: 0;
   place-items: center;
   box-sizing: border-box;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 2px solid var(--bg);
-  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--card-ink);
+}
+
+.sidebar .line-icon {
+  outline: 1px solid var(--line-strong);
 }
 
 .line-icon svg {
-  width: 75%;
+  width: 72%;
   fill: none;
-  stroke: var(--bg);
-  stroke-width: 2;
+  stroke: var(--card);
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -231,23 +677,37 @@ legend {
 .map-marker .line-icon {
   width: 100%;
   height: 100%;
+  box-shadow:
+    inset 0 0 0 1.5px var(--card-ink),
+    2px 2px 0 rgb(28 25 21 / 40%);
 }
 
 /* Markers that the player added. */
 .map-marker.is-own .line-icon {
-  border-style: dashed;
+  outline: 2px dashed var(--card-ink);
+  outline-offset: 2px;
+}
+
+/* The open marker is circled in pencil. */
+.map-marker.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  background: var(--flare);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M33 6c14 0 25 10 25 25s-11 27-27 27S6 47 6 32 17 7 36 9' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
 }
 
 .map-marker:focus-visible {
-  border-radius: 50%;
-  outline: 3px solid var(--bg);
-  outline-offset: 2px;
+  outline: 3px solid var(--flare);
+  outline-offset: 3px;
 }
 
 .color-swatch {
   width: 0.8rem;
   height: 0.8rem;
-  border-radius: 50%;
+  outline: 1px solid var(--line-strong);
 }
 
 .count,
@@ -256,12 +716,84 @@ legend {
 }
 
 .count {
-  margin-left: auto;
+  font: 0.8rem var(--font-mono);
+}
+
+/* Dotted line from a name to its count, as in a printed legend. */
+.leader {
+  flex: 1;
+  align-self: flex-end;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dotted var(--line-strong);
+}
+
+/* Legend: the checkboxes are hidden; a row that is off is struck out and faded. */
+.marker-filter {
+  position: relative;
+}
+
+.marker-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.marker-filter-header > span {
+  flex: 1;
+}
+
+.marker-filter-header .text-button {
+  text-decoration: none;
+}
+
+.marker-filter-header .text-button:nth-child(2) {
+  color: var(--flare);
+}
+
+.marker-filter .checkbox-field {
+  position: relative;
+  gap: 0.75rem;
+}
+
+/* Drawn invisible over the whole row, so the row is what gets clicked. */
+.marker-filter .checkbox-field input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.marker-filter .checkbox-field:has(:focus-visible) {
+  outline: 2px solid var(--flare);
+  outline-offset: 2px;
+}
+
+.marker-filter .checkbox-field:has(input:not(:checked, :indeterminate)) {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.marker-filter .checkbox-field:has(input:not(:checked, :indeterminate)) .line-icon {
+  opacity: 0.3;
+}
+
+.marker-filter .checkbox-field:has(input:indeterminate) .line-icon {
+  opacity: 0.65;
 }
 
 .legal {
   margin-top: auto;
-  font-size: 0.8rem;
+  font: 0.7rem/1.5 var(--font-mono);
 }
 
 .legal p {
@@ -269,23 +801,25 @@ legend {
 }
 
 .button {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--border);
+  min-height: 2.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--ink-raised);
   color: var(--text);
-  font: inherit;
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--line-strong);
 }
 
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.run-select {
-  display: grid;
-  gap: 0.5rem;
 }
 
 dialog {
@@ -294,25 +828,30 @@ dialog {
   max-height: calc(100dvh - 2rem);
   padding: 1.25rem;
   overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--ink);
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 45%);
   color: var(--text);
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 60%);
+  background: rgb(13 18 21 / 70%);
 }
 
 dialog > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
 }
 
 dialog h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font: 800 1.9rem/1 var(--font-display);
+  text-transform: uppercase;
 }
 
 .run-list {
@@ -364,7 +903,7 @@ dialog h2 {
   display: grid;
   gap: 0.75rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 }
 
 .dialog-section + .dialog-section {
@@ -390,20 +929,206 @@ dialog h2 {
 .map-panel {
   position: absolute;
   top: 0.75rem;
-  right: 0.75rem;
+  /* Beside the tool buttons. */
+  right: 4.5rem;
   z-index: 1000;
   box-sizing: border-box;
   width: min(18rem, 100% - 4.5rem);
   max-height: calc(100% - 1.5rem);
   padding: 0.75rem;
   overflow-y: auto;
-  border-radius: 6px;
-  background: var(--bg);
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
   color: var(--text);
-  font:
-    0.9rem system-ui,
-    sans-serif;
+  font: 0.9rem var(--font-body);
   cursor: auto;
+}
+
+/* Difficulty, as tabs along the top of the map. */
+.mode-tabs {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  max-width: calc(100% - 5.25rem);
+  overflow-x: auto;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  cursor: auto;
+}
+
+.mode-tabs {
+  display: flex;
+}
+
+/* Brings back the hidden sidebar, at the start of the difficulty tabs. Looks like "Hide". */
+.sidebar-show {
+  flex-shrink: 0;
+  height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sidebar-show:hover {
+  color: var(--text);
+}
+
+.segmented-field {
+  display: flex;
+}
+
+.segmented-field label {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.segmented-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented-field span {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 0.9rem;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.segmented-field span:hover {
+  color: var(--text);
+}
+
+.segmented-field input:checked + span {
+  background: var(--ink-raised);
+  box-shadow: inset 0 -2px 0 var(--flare);
+  color: var(--text);
+}
+
+.segmented-field input:focus-visible + span {
+  outline: 2px solid var(--flare);
+  outline-offset: -2px;
+}
+
+/* Square tool buttons down the right edge of the map. */
+.map-tools {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--hard-shadow);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--ink-raised);
+}
+
+.icon-button.is-primary {
+  background: var(--flare);
+  color: var(--ink);
+}
+
+.icon-button svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.icon-button.is-primary svg {
+  stroke-width: 2.4;
+}
+
+.icon-button svg[data-dashed='true'] {
+  stroke-dasharray: 3 3;
+}
+
+/* Display settings in the sidebar: the same tabs, in a framed row. */
+.sidebar .segmented-field {
+  flex-wrap: wrap;
+}
+
+.sidebar .segmented-field > legend {
+  width: 100%;
+}
+
+.sidebar .segmented-field label {
+  flex: 1;
+  border: 1px solid var(--line);
+}
+
+.sidebar .segmented-field label + label {
+  border-left: 0;
+}
+
+.sidebar .segmented-field span {
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+}
+
+/* The player's drawings. The hatching of areas is in DrawingDefs. */
+.drawing-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.route-end svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* The name of an area, written below it. */
+.leaflet-tooltip.area-label {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: 1.4rem/1 var(--font-hand);
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.area-label::before {
+  display: none;
 }
 
 .drawing-touch {
@@ -425,12 +1150,10 @@ dialog h2 {
   max-width: calc(100% - 1.5rem);
   padding: 0.5rem;
   translate: -50%;
-  border-radius: 6px;
-  background: var(--bg);
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
   color: var(--text);
-  font:
-    0.9rem system-ui,
-    sans-serif;
+  font: 0.9rem var(--font-body);
   cursor: auto;
 }
 
@@ -448,9 +1171,9 @@ dialog h2 {
   /* Leaves room for the zoom buttons on the left. */
   max-width: calc(100% - 4.5rem);
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--muted);
-  border-radius: 6px;
-  background: var(--bg);
+  border: 1px solid var(--flare);
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
 }
 
 .placement-form {
@@ -476,15 +1199,64 @@ dialog h2 {
 
 .map {
   height: 100%;
-  background: var(--bg);
+  background: var(--paper);
+}
+
+.leaflet-image-layer {
+  transition: filter 0.2s;
+}
+
+.app[data-map-brightness='dim'] .leaflet-image-layer {
+  filter: brightness(0.82);
+}
+
+.app[data-map-brightness='dark'] .leaflet-image-layer {
+  filter: brightness(0.6) saturate(0.85);
+}
+
+/* The paper around the image, dimmed by about as much. */
+.app[data-map-brightness='dim'] .map {
+  background: #a99f8b;
+}
+
+.app[data-map-brightness='dark'] .map {
+  background: #7a7365;
+}
+
+/* Zoom buttons in the same ink squares as the other map controls. */
+.leaflet-touch .leaflet-bar {
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--hard-shadow);
+}
+
+.leaflet-touch .leaflet-bar a,
+.leaflet-touch .leaflet-bar a:first-child,
+.leaflet-touch .leaflet-bar a:last-child {
+  border-color: var(--line);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--text);
+}
+
+.leaflet-touch .leaflet-bar a:hover {
+  background: var(--ink-raised);
 }
 
 /* Larger screens: the sidebar is beside the map and can be hidden. */
 @media (min-width: 701px) {
+  /* Beside the map the sidebar starts with its tabs. */
   .sidebar > header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    padding: 0;
+  }
+
+  .sidebar-content {
+    padding-top: 0;
+  }
+
+  .phone-search,
+  .sidebar-summary {
+    display: none;
   }
 
   .app[data-sidebar-hidden='true'] {
@@ -495,25 +1267,23 @@ dialog h2 {
   .app[data-sidebar-hidden='true'] .sidebar {
     display: none;
   }
-
-  .sidebar-show {
-    display: block;
-    position: absolute;
-    /* Beside the zoom buttons of the map, which use 1000. */
-    top: 0.75rem;
-    left: 3.75rem;
-    z-index: 1000;
-  }
 }
 
 /* Small screens: the map fills the screen and the sidebar becomes a panel at the bottom. */
 @media (max-width: 700px) {
-  .sidebar-hide {
+  /* The sidebar is always a panel here, so it cannot be hidden. */
+  .sidebar-hide,
+  .sidebar-show,
+  .sidebar-content > .search-field {
     display: none;
   }
 
+  .region-name {
+    font-size: 2.5rem;
+  }
+
   .app {
-    --panel-header: 3.5rem;
+    --panel-header: 4rem;
     position: relative;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
@@ -521,6 +1291,71 @@ dialog h2 {
 
   .map {
     height: calc(100% - var(--panel-header));
+  }
+
+  /* Search along the top of the map, with the button that opens the panel. */
+  .phone-search {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    /* Its results open over the tabs and tools below it. */
+    z-index: 1001;
+    display: flex;
+    gap: 2px;
+    box-shadow: var(--hard-shadow);
+    cursor: auto;
+  }
+
+  .phone-search .search-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: var(--ink);
+  }
+
+  .phone-search .search-field input {
+    width: 100%;
+    min-height: 3rem;
+    padding-left: 2.5rem;
+    border-bottom: 0;
+    background-position: 0.85rem center;
+  }
+
+  .phone-search .search-field ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    margin: 2px 0 0;
+    box-shadow: var(--hard-shadow);
+  }
+
+  .phone-search .search-field p:not(:empty) {
+    position: absolute;
+    top: 100%;
+    margin: 2px 0 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--ink);
+  }
+
+  .mode-tabs {
+    top: 4.5rem;
+    max-width: calc(100% - 1.5rem);
+  }
+
+  .map-tools {
+    top: 8.25rem;
+  }
+
+  /* Developer tools only: kept clear of the controls above. */
+  .map-panel {
+    top: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-height: 45%;
   }
 
   .sidebar {
@@ -531,43 +1366,78 @@ dialog h2 {
     /* Above the map's own controls, which use 1000. */
     z-index: 1001;
     max-height: 75dvh;
-    border-top: 1px solid var(--border);
+    border-top: 3px solid var(--ink-deep);
     border-right: 0;
-    border-radius: 12px 12px 0 0;
-    background: var(--bg);
+    box-shadow: 0 -6px 0 rgb(13 18 21 / 25%);
   }
 
+  /* The panel's header: a handle, the region and what has been found. */
   .sidebar > header {
+    position: relative;
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    justify-content: space-between;
+    gap: 0.5rem;
     box-sizing: border-box;
     height: var(--panel-header);
-    padding: 0 0.5rem 0 1.25rem;
+    padding: 0.35rem 0.5rem 0 1.25rem;
     touch-action: none;
   }
 
-  .sidebar h1 {
-    font-size: 1rem;
+  .sidebar > header::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 4px;
+    translate: -50%;
+    background: #3a4852;
+  }
+
+  .sidebar-summary {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .summary-region {
+    overflow: hidden;
+    color: var(--text);
+    font: 800 1.9rem/1 var(--font-display);
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* When open, the content shows the region in large type already. */
+  .sidebar[data-open='true'] .summary-region {
+    visibility: hidden;
+  }
+
+  .summary-count {
+    color: var(--muted);
+    font: 0.75rem var(--font-mono);
   }
 
   .sidebar-toggle {
-    display: block;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3rem;
     height: 3rem;
-    padding: 0 0.75rem;
+    padding: 0;
     border: 0;
     background: none;
     color: var(--text);
-    font: inherit;
-    white-space: nowrap;
     cursor: pointer;
   }
 
   .sidebar-toggle::after {
     content: '▴';
-    display: inline-block;
-    margin-left: 0.5rem;
     font-size: 1.25rem;
   }
 
@@ -582,11 +1452,44 @@ dialog h2 {
   .sidebar-content {
     padding-top: 0.25rem;
   }
+
+  /* The legend in two columns, as on a folded map. */
+  .marker-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .marker-filter-header {
+    grid-column: 1 / -1;
+  }
+
+  .marker-filter .leader {
+    display: none;
+  }
+
+  .marker-filter .count {
+    margin-left: auto;
+  }
+
+  .marker-filter .collapsible-header > button {
+    width: 1.75rem;
+  }
+
+  .marker-filter .collapsible-content {
+    padding: 0 0 0.5rem 0.5rem;
+  }
 }
 
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   .sidebar[data-open='true'] {
     animation: slide-up 0.2s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-image-layer {
+    transition: none;
   }
 }
 

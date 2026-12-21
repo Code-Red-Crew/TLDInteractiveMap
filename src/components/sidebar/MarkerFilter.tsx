@@ -2,7 +2,6 @@ import { MARKER_GROUPS, MARKER_TYPES } from '../../constants/markers';
 import type { Marker } from '../../data/schema';
 import type { MarkerType } from '../../enums/MarkerType';
 import { text } from '../../text_resources';
-import { Button } from '../ui/Button';
 import { MarkerGroupFilter } from './MarkerGroupFilter';
 
 interface MarkerFilterProps {
@@ -21,11 +20,26 @@ export function MarkerFilter({
   onReplace,
 }: MarkerFilterProps) {
   return (
-    <fieldset>
-      <legend>{text.sidebar.markers}</legend>
-      <div className="button-row">
-        <Button onClick={() => onReplace(MARKER_TYPES)}>{text.sidebar.showAll}</Button>
-        <Button onClick={() => onReplace([])}>{text.sidebar.hideAll}</Button>
+    <fieldset className="marker-filter">
+      <legend className="visually-hidden">{text.sidebar.markers}</legend>
+      <div className="marker-filter-header">
+        <span aria-hidden="true">{text.sidebar.markers}</span>
+        <button
+          type="button"
+          className="text-button"
+          aria-label={text.sidebar.showAll}
+          onClick={() => onReplace(MARKER_TYPES)}
+        >
+          {text.sidebar.showAllShort}
+        </button>
+        <button
+          type="button"
+          className="text-button"
+          aria-label={text.sidebar.hideAll}
+          onClick={() => onReplace([])}
+        >
+          {text.sidebar.hideAllShort}
+        </button>
       </div>
       {MARKER_GROUPS.map((group) => (
         <MarkerGroupFilter

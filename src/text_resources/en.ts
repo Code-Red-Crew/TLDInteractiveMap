@@ -1,6 +1,7 @@
 import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
+import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { DrawingColor } from '../enums/DrawingColor';
@@ -21,16 +22,28 @@ export const en = {
     reload: 'Reload',
     later: 'Later',
   },
+  nav: {
+    label: 'Sections',
+    map: 'Map',
+    runs: 'Runs',
+    share: 'Share',
+    backup: 'Backup',
+  },
   sidebar: {
     toggle: 'Search and filters',
     hide: 'Hide sidebar',
     hideShort: 'Hide',
+    showShort: 'Show',
     show: 'Show sidebar',
     showAll: 'Show all',
     hideAll: 'Hide all',
+    change: 'Change',
+    menu: 'Open the panel',
+    showAllShort: 'all',
+    hideAllShort: 'none',
     count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
-    markers: 'Markers',
+    markers: 'Legend',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
     allModes: 'All modes',
@@ -43,6 +56,7 @@ export const en = {
   runs: {
     label: 'Run',
     firstName: 'My run',
+    mode: (mode: string) => `, ${mode}`,
     manage: 'Manage runs',
     dialogTitle: 'Your runs',
     close: 'Close',
@@ -139,6 +153,12 @@ export const en = {
       [IconSize.Medium]: 'Medium',
       [IconSize.Large]: 'Large',
     } satisfies Record<IconSize, string>,
+    mapBrightness: 'Map brightness',
+    mapBrightnesses: {
+      [MapBrightness.Normal]: 'Normal',
+      [MapBrightness.Dim]: 'Dim',
+      [MapBrightness.Dark]: 'Dark, for night',
+    } satisfies Record<MapBrightness, string>,
   },
   backup: {
     title: 'Backup',
@@ -156,6 +176,10 @@ export const en = {
   },
   found: {
     progress: (found: number, total: number) => `Found: ${found} of ${total}`,
+    /** Large figure for the eye, beside `ofTotal`. Screen readers get `progress`. */
+    bigCount: (found: number) => String(found).padStart(2, '0'),
+    ofTotal: (total: number) => `/ ${total} found`,
+    shortCount: (found: number, total: number) => `${String(found).padStart(2, '0')}/${total}`,
     hide: 'Hide found markers',
     reset: 'Reset',
     confirmReset: (region: string) => `Mark everything in ${region} as not found?`,
@@ -172,6 +196,7 @@ export const en = {
     copyLink: 'Copy link',
     linkCopied: 'Link copied',
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
+    kind: (group: string, type: string) => `${group} · ${type}`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
   },
   groups: {
