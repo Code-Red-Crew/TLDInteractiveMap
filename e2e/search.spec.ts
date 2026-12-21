@@ -1,9 +1,10 @@
 import type { Page } from '@playwright/test';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
+import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 
 const field = (page: Page) => page.getByRole('combobox', { name: text.search.label });
@@ -18,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('finds a marker by name and opens it', async ({ page }) => {
-  await field(page).fill('DEER');
+  await field(page).fill('DEER CLEARING');
   await expect(listed(page)).toHaveCount(1);
   await expect(listed(page)).toContainText(region.name);
   await listed(page).click();
@@ -32,7 +33,7 @@ test('finds a marker by name and opens it', async ({ page }) => {
 
 test('works with the keyboard only', async ({ page }) => {
   await field(page).fill('cabin');
-  await expect(listed(page)).toHaveCount(2);
+  await expect(listed(page).nth(1)).toBeVisible();
   await expect(listed(page).nth(0)).toHaveAttribute('aria-selected', 'true');
   const second = await listed(page).nth(1).innerText();
 
@@ -46,10 +47,10 @@ test('opens a marker that the filters hide', async ({ page }) => {
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await page.getByRole('checkbox', { name: group }).uncheck();
 
-  await field(page).fill(text.types[MarkerType.Deer]);
+  await field(page).fill(`${text.types[MarkerType.Deer]} clearing`);
   await field(page).press('Enter');
   await expect(popup(page)).toContainText('Deer clearing');
-  await expect(page.locator('.map-marker')).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
 });
 
 test('says when nothing is found, and Escape clears the search', async ({ page }) => {

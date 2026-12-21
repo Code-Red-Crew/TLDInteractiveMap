@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { MAX_IMPORT_BYTES } from '../src/constants/runs';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { ImportProblem } from '../src/enums/ImportProblem';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';

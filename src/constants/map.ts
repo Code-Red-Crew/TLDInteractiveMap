@@ -5,6 +5,20 @@ export const MIN_ZOOM = -3;
 export const MAX_ZOOM = 3;
 export const ZOOM_SNAP = 0.25;
 
+/** Zoom levels for each pixel of the wheel: half a level for the usual notch of 100 pixels. */
+export const ZOOM_PER_WHEEL_PIXEL = 0.005;
+/** A pointer that moved less than this between two turns of the wheel still points at the same spot. */
+export const POINTER_REST_PIXELS = 3;
+/** Pixels for a line, in browsers that count wheel turns in lines: three of them make a notch. */
+export const WHEEL_LINE_PIXELS = 33;
+/** Milliseconds in which a zoom covers about two thirds of the way that is left. */
+export const ZOOM_GLIDE_TIME = 70;
+/** After this many milliseconds without zooming further, the zoom settles on a whole `ZOOM_SNAP` step. */
+export const ZOOM_IDLE_TIME = 120;
+
+/** The same as Leaflet's own zoom animation (leaflet.css), so the markers stay on their spots of the map. */
+export const ZOOM_ANIMATION = { duration: 250, easing: 'cubic-bezier(0, 0, 0.25, 1)' };
+
 /**
  * From this zoom on, a map that has tiles shows them on top of its whole image. Zoomed out, the whole image
  * (a WebP) is sharp enough and only needs scaling; zoomed in, the SVG tiles in view stay sharp and redraw in

@@ -1,9 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
 import { ROTATION_STEP } from '../src/constants/map';
+import region from './regions/sample-region.json' with { type: 'json' };
 import { EditorKind } from '../src/enums/EditorKind';
 import { en as text } from '../src/text_resources/en';
+import type { Point } from '../src/types/geometry';
+import { rotatePoint } from '../src/utils/rotation';
 import { expect, test } from './fixtures';
 import { mapImageBox } from './mapActions';
+import { expectNameAt, opacityAt, sampleMarker } from './markers';
 
 // Without the turning animation, every check sees the final angle.
 test.use({ reducedMotion: 'reduce' });
@@ -26,15 +30,40 @@ async function frameCenter(page: Page) {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
 
+/** Where a spot of the turned map is on the screen. */
+async function onTurnedScreen(page: Page, spot: Point, degrees: number) {
+  const box = await mapImageBox(page);
+  const width = await page
+    .locator('img.leaflet-image-layer')
+    .evaluate((node: HTMLElement) => node.offsetWidth);
+  const scale = width / region.image.width;
+  const turned = rotatePoint(
+    { x: (spot.x - region.image.width / 2) * scale, y: (spot.y - region.image.height / 2) * scale },
+    degrees,
+  );
+  return { x: box.x + box.width / 2 + turned.x, y: box.y + box.height / 2 + turned.y };
+}
+
+/** Checks a marker's drawing: an upright badge is wider along its corners than along its sides. */
+const expectUpright = (page: Page, degrees: number) =>
+  expect(async () => {
+    const { x, y } = await onTurnedScreen(page, sampleMarker('deer-clearing'), degrees);
+    for (const [dx, dy] of [
+      [-11, -11],
+      [-11, 11],
+    ] as const) {
+      expect(await opacityAt(page, { x: x + dx, y: y + dy }, degrees)).toBeGreaterThan(0.9);
+    }
+    expect(await opacityAt(page, { x: x - 17, y }, degrees)).toBe(0);
+  }).toPass();
+
 test('turns the map with markers upright, and back to north', async ({ page }) => {
   const north = await mapImageBox(page);
   await turnRight(page, 45);
 
   const turned = await mapImageBox(page);
   expect(turned.width).toBeGreaterThan(north.width);
-  const marker = page.locator('.map-marker').first();
-  expect(await screenScale(marker)).toBeCloseTo(Math.SQRT2, 1);
-  expect(await screenScale(marker.locator('.line-icon'))).toBeCloseTo(1, 1);
+  await expectUpright(page, 45);
   // The controls do not turn.
   expect(await screenScale(button(page, text.editor.add))).toBeCloseTo(1, 1);
 
@@ -57,11 +86,9 @@ test('puts a new marker where the turned map is tapped', async ({ page }) => {
 
   // Measured from the image, because the new marker's popup may move the map into view.
   await expect(async () => {
-    const placed = await page.locator('.map-marker.is-own').boundingBox();
-    if (!placed) throw new Error('The new marker is not visible');
     const moved = await mapImageBox(page);
-    expect(placed.x + placed.width / 2 - moved.x).toBeCloseTo(spot.x - image.x, -1);
-    expect(placed.y + placed.height / 2 - moved.y).toBeCloseTo(spot.y - image.y, -1);
+    const placed = { x: moved.x + spot.x - image.x, y: moved.y + spot.y - image.y };
+    await expectNameAt(page, placed, 'Turned');
   }).toPass();
 });
 

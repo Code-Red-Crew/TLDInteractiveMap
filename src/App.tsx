@@ -17,6 +17,8 @@ import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
+import { RandomFilter } from './components/sidebar/RandomFilter';
+import { RopeKey } from './components/sidebar/RopeKey';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
 import { RegionSelect } from './components/sidebar/RegionSelect';
 import { SidebarNav } from './components/sidebar/SidebarNav';
@@ -58,6 +60,7 @@ export function App() {
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hideFound, setHideFound] = useState(false);
+  const [showRandom, setShowRandom] = useState(true);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
   const [runsOpen, setRunsOpen] = useState(false);
@@ -75,8 +78,9 @@ export function App() {
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const foundCount = mapMarkers.filter(isFound).length;
+  const randomMarkers = mapMarkers.filter((marker) => marker.random);
   const filtered = markersOfTypes(markers, visible).filter(
-    (marker) => !(hideFound && isFound(marker)),
+    (marker) => !(hideFound && isFound(marker)) && (showRandom || !marker.random),
   );
   // The open marker is shown even when the filters hide it.
   const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
@@ -150,7 +154,17 @@ export function App() {
           foundIds={foundIds}
           onToggle={toggle}
           onReplace={replace}
-        />
+        >
+          {randomMarkers.length > 0 && (
+            <RandomFilter
+              checked={showRandom}
+              foundCount={randomMarkers.filter(isFound).length}
+              totalCount={randomMarkers.length}
+              onChange={() => setShowRandom(!showRandom)}
+            />
+          )}
+          {mapMarkers.some((marker) => marker.climb) && <RopeKey />}
+        </MarkerFilter>
         <DrawingList
           title={text.routes.title}
           showLabel={text.routes.show}

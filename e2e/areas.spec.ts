@@ -5,6 +5,7 @@ import { EditorKind } from '../src/enums/EditorKind';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
+import { clickMarker } from './markers';
 import { openSidebar } from './sidebar';
 
 const areas = (page: Page) => page.locator('path.area');
@@ -88,7 +89,7 @@ test('a marker inside an area still opens its own popup', async ({ page }) => {
   await form.getByLabel(text.editor.name, { exact: true }).fill('Lake');
   await form.getByRole('button', { name: text.editor.save }).click();
 
-  await page.getByRole('button', { name: 'Hillside cave' }).click();
+  await clickMarker(page, 'hillside-cave');
   await expect(page.locator('.leaflet-popup-content')).toContainText('Hillside cave');
   await expect(dialog(page, EditorKind.Area)).toBeHidden();
 });

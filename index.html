@@ -29,9 +29,54 @@
       content="A map with markers for shelters, crafting and wildlife"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html {
+        background: #161d22;
+      }
+
+      .page-loading.is-first {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        justify-items: center;
+        margin: 0;
+        translate: -50% -50%;
+        color: #e4ddcf;
+        font-family: 'Caveat', 'Segoe Print', cursive;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Shown until the app takes its place. It has its basic look here, because it can be on the screen
+      before the stylesheet is. The lines are those of CONTOUR_LINES.
+    -->
+    <div id="root">
+      <p class="page-loading is-first" role="status">
+        <svg
+          class="contour-spinner"
+          viewBox="0 0 64 64"
+          width="96"
+          height="96"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path
+            pathLength="1"
+            d="M33 5c13-1 25 9 26 23 1 9-4 13-6 20-3 9-12 12-22 11C18 58 7 51 5 37 3 22 17 6 33 5Z"
+          />
+          <path
+            pathLength="1"
+            d="M33 15c9-1 16 5 17 14 1 7-4 9-6 14-2 5-8 6-14 5-8-1-15-6-15-14 0-10 9-18 18-19Z"
+          />
+          <path pathLength="1" d="M32 25c5-1 9 2 9 6 0 5-4 8-9 8-5 0-8-3-8-7 0-4 3-6 8-7Z" />
+        </svg>
+        Loading the map…
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,20 +1,22 @@
 import { CRS, latLngBounds } from 'leaflet';
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { MapContainer, ZoomControl } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
 import { ICON_PIXELS } from '../../constants/markers';
 import type { Marker, Region } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
+import { MapImageState } from '../../enums/MapImageState';
 import type { MarkerType } from '../../enums/MarkerType';
 import type { Editor } from '../../types/editor';
-import { imageBounds, toLatLng } from '../../utils/coordinates';
-import { isOwnMarker } from '../../utils/ownMarkers';
+import { imageBounds } from '../../utils/coordinates';
 import { FitToContainer } from './FitToContainer';
+import { MapLoading } from './MapLoading';
 import { MapRotation } from './MapRotation';
+import { MarkerCanvas } from './MarkerCanvas';
 import { MarkerPopup } from './MarkerPopup';
 import { RegionImage } from './RegionImage';
-import { RegionMarker } from './RegionMarker';
 import { RotationControls } from './RotationControls';
+import { SmoothZoom } from './SmoothZoom';
 
 interface MapViewProps {
   region: Region;
@@ -64,6 +66,8 @@ export function MapView({
   const { image } = region;
   const bounds = imageBounds(image);
   const frame = useRef<HTMLDivElement>(null);
+  const [imageState, setImageState] = useState(MapImageState.Loading);
+  const [areTilesLoading, setTilesLoading] = useState(false);
 
   // Read by the CSS that turns the map and keeps its markers and popups upright.
   useLayoutEffect(() => {
@@ -79,6 +83,8 @@ export function MapView({
         bounds={bounds}
         maxBounds={latLngBounds(bounds).pad(PAN_MARGIN)}
         zoomSnap={ZOOM_SNAP}
+        // `SmoothZoom` handles the wheel.
+        scrollWheelZoom={false}
         minZoom={MIN_ZOOM}
         maxZoom={MAX_ZOOM}
         attributionControl={false}
@@ -89,23 +95,24 @@ export function MapView({
       >
         <FitToContainer />
         <MapRotation rotation={rotation} />
+        <SmoothZoom />
         <ZoomControl position="bottomright" />
         {/* Added after zoom, so Leaflet puts it above. */}
         <RotationControls rotation={rotation} onChange={onRotate} />
-        <RegionImage image={image} />
-        {markers.map((marker) => (
-          <RegionMarker
-            key={marker.id}
-            name={marker.name}
-            type={marker.type}
-            position={toLatLng(marker, image)}
-            size={iconSize}
-            isOwn={isOwnMarker(marker)}
-            isFound={foundIds.has(marker.id)}
-            isSelected={marker.id === selected?.id}
-            onSelect={() => onSelect(marker)}
-          />
-        ))}
+        <RegionImage
+          image={image}
+          onStateChange={setImageState}
+          onTilesLoadingChange={setTilesLoading}
+        />
+        <MarkerCanvas
+          image={image}
+          markers={markers}
+          foundIds={foundIds}
+          iconSize={iconSize}
+          selectedId={selected?.id}
+          rotation={rotation}
+          onSelect={onSelect}
+        />
         {selected && (
           <MarkerPopup
             key={selected.id}
@@ -122,7 +129,10 @@ export function MapView({
             onClose={onClose}
           />
         )}
-        <div className="map-overlay">{children}</div>
+        <div className="map-overlay">
+          <MapLoading image={imageState} areTilesLoading={areTilesLoading} />
+          {children}
+        </div>
       </MapContainer>
     </div>
   );

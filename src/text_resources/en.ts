@@ -8,6 +8,22 @@ import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
+/** How many of a random group the game turns on, for the modes listed (none: every mode). */
+interface RandomCountText {
+  count: number;
+  modes: readonly string[];
+}
+
+const countList = (counts: readonly RandomCountText[]) =>
+  counts
+    .map(({ count, modes }) =>
+      modes.length > 0 ? `${count} in ${modes.join(', ')}` : String(count),
+    )
+    .join(', ');
+
+const unknownModes = (modes: readonly string[]) =>
+  modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
+
 export const en = {
   app: {
     title: 'TLD Interactive Map',
@@ -33,6 +49,13 @@ export const en = {
     northUp: 'North up',
     turnLeft: 'Turn map left',
     turnRight: 'Turn map right',
+    // The page says the same before this file has loaded: see index.html.
+    loading: 'Loading the map…',
+    loadingDetails: 'Loading details…',
+    loadFailed: 'The map could not be loaded. Check your connection, then reload the page.',
+    markerCount: (markers: number) =>
+      `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
+    markerKeys: 'Markers. Move between them with the arrow keys.',
   },
   sidebar: {
     toggle: 'Search and filters',
@@ -49,6 +72,11 @@ export const en = {
     count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
     markers: 'Legend',
+    showRandom: 'Random spots',
+    ropeKey: 'Rope climbs: the rope joins the top and the bottom',
+    ropeInPlace: 'Rope in place',
+    bringRope: 'Bring your own rope',
+    randomHint: 'May not be there: the game picks some of them.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
     allModes: 'All modes',
@@ -203,11 +231,25 @@ export const en = {
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
     kind: (group: string, type: string) => `${group} · ${type}`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
+    climb: (height: number, ledges: number) =>
+      `Climb of ${height} m${ledges > 0 ? `, with ${ledges} ${ledges === 1 ? 'ledge' : 'ledges'} partway` : ''}.`,
+    bringRope: 'No rope here when the game starts: bring a climbing rope for the anchor.',
+    climbBottom: (name: string) => `${name}, bottom`,
+    randomSpots: (counts: readonly RandomCountText[], of: number, unknown: readonly string[]) =>
+      `Random spot: one of ${of} like it. The game turns on ${countList(counts)}.${unknownModes(unknown)}`,
+    randomLayouts: (
+      counts: readonly RandomCountText[],
+      of: number,
+      within: number,
+      unknown: readonly string[],
+    ) =>
+      `Random layout: the game builds ${countList(counts)} of ${of} layouts of this place, and this marker is in ${within} of them.${unknownModes(unknown)}`,
   },
   groups: {
     [MarkerGroup.Shelter]: 'Shelter',
     [MarkerGroup.Crafting]: 'Crafting',
     [MarkerGroup.Loot]: 'Loot',
+    [MarkerGroup.Items]: 'Items',
     [MarkerGroup.Resources]: 'Resources',
     [MarkerGroup.Wildlife]: 'Wildlife',
     [MarkerGroup.Travel]: 'Travel',
@@ -218,15 +260,38 @@ export const en = {
     [MarkerType.Cave]: 'Cave',
     [MarkerType.Vehicle]: 'Vehicle',
     [MarkerType.FishingHut]: 'Fishing hut',
+    [MarkerType.Bed]: 'Bed',
     [MarkerType.Workbench]: 'Workbench',
     [MarkerType.Forge]: 'Forge',
     [MarkerType.MillingMachine]: 'Milling machine',
     [MarkerType.AmmunitionBench]: 'Ammunition bench',
     [MarkerType.Container]: 'Container',
     [MarkerType.Safe]: 'Safe',
-    [MarkerType.HiddenCache]: 'Hidden cache',
-    [MarkerType.Bunker]: 'Bunker',
-    [MarkerType.Plants]: 'Plants',
+    [MarkerType.HiddenCache]: 'Rock cache',
+    [MarkerType.Bunker]: 'Prepper cache',
+    [MarkerType.Corpse]: 'Corpse',
+    [MarkerType.Firearm]: 'Firearm',
+    [MarkerType.Ammunition]: 'Ammunition',
+    [MarkerType.Archery]: 'Bow and arrows',
+    [MarkerType.Knife]: 'Knife',
+    [MarkerType.Hatchet]: 'Hatchet',
+    [MarkerType.Tool]: 'Tool',
+    [MarkerType.FireAndLight]: 'Fire and light',
+    [MarkerType.Food]: 'Food and drink',
+    [MarkerType.Medicine]: 'Medicine',
+    [MarkerType.Clothing]: 'Clothing and bedding',
+    [MarkerType.Supplies]: 'Crafting supplies',
+    [MarkerType.Campfire]: 'Campfire',
+    [MarkerType.Acorns]: 'Acorns',
+    [MarkerType.Breakdown]: 'Break down',
+    [MarkerType.Stone]: 'Stones',
+    [MarkerType.Cattail]: 'Cattail',
+    [MarkerType.Sapling]: 'Sapling',
+    [MarkerType.RoseHip]: 'Rose hip',
+    [MarkerType.Reishi]: 'Reishi mushroom',
+    [MarkerType.OldMansBeard]: "Old man's beard",
+    [MarkerType.Burdock]: 'Burdock',
+    [MarkerType.Plants]: 'Other plant',
     [MarkerType.Wood]: 'Wood',
     [MarkerType.Coal]: 'Coal',
     [MarkerType.FishingSpot]: 'Fishing spot',
@@ -236,9 +301,11 @@ export const en = {
     [MarkerType.Timberwolf]: 'Timberwolf',
     [MarkerType.Bear]: 'Bear',
     [MarkerType.Moose]: 'Moose',
+    [MarkerType.Carcass]: 'Carcass',
     [MarkerType.RegionTransition]: 'Region transition',
     [MarkerType.RopeClimb]: 'Rope climb',
     [MarkerType.Landmark]: 'Landmark',
+    [MarkerType.Cairn]: 'Cairn',
     [MarkerType.Collectible]: 'Collectible',
     [MarkerType.Transmitter]: 'Transmitter',
   } satisfies Record<MarkerType, string>,

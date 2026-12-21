@@ -1,26 +1,36 @@
-import { ImageOverlay } from 'react-leaflet';
 import type { Region } from '../../data/schema';
-import { imageBounds } from '../../utils/coordinates';
+import type { MapImageState } from '../../enums/MapImageState';
+import { OverviewImage } from './OverviewImage';
 import { RegionTiles } from './RegionTiles';
 
 interface RegionImageProps {
   image: Region['image'];
+  // Keep these the same between renders.
+  onStateChange: (state: MapImageState) => void;
+  onTilesLoadingChange: (areLoading: boolean) => void;
 }
 
 /**
  * The region's map. The whole image is always there, so the map never goes blank; if the map has tiles, they
  * lie on top of it when zoomed in and sharpen it once they have loaded.
  */
-export function RegionImage({ image }: RegionImageProps) {
+export function RegionImage({ image, onStateChange, onTilesLoadingChange }: RegionImageProps) {
   return (
     <>
-      {/* In the tile pane, under the tiles: Leaflet puts image overlays above tiles otherwise. */}
-      <ImageOverlay
+      <OverviewImage
         url={import.meta.env.BASE_URL + image.src}
-        bounds={imageBounds(image)}
-        pane="tilePane"
+        width={image.width}
+        height={image.height}
+        onStateChange={onStateChange}
       />
-      {image.tiles && <RegionTiles grid={image.tiles} width={image.width} height={image.height} />}
+      {image.tiles && (
+        <RegionTiles
+          grid={image.tiles}
+          width={image.width}
+          height={image.height}
+          onLoadingChange={onTilesLoadingChange}
+        />
+      )}
     </>
   );
 }

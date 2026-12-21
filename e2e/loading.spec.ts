@@ -1,0 +1,63 @@
+import { expect, test, type Page } from '@playwright/test';
+import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
+import { en as text } from '../src/text_resources/en';
+import { selectionSearch } from '../src/utils/selection';
+
+// Not the shared fixture: it fails a test for the error that a blocked image causes.
+
+const image = `**/${mysteryLake.image.src}`;
+const tiles = '**/maps/mystery-lake/*.svg';
+const loading = (page: Page) => page.getByText(text.map.loading, { exact: true });
+const details = (page: Page) => page.getByText(text.map.loadingDetails, { exact: true });
+
+/** Holds back the files at an address. Returns a function that lets them through. */
+async function holdBack(page: Page, address: string) {
+  let letThrough = () => {};
+  const wait = new Promise<void>((resolve) => (letThrough = resolve));
+  await page.route(address, async (route) => {
+    await wait;
+    await route.continue();
+  });
+  return letThrough;
+}
+
+test('says so while the page itself loads', async ({ page }) => {
+  const start = await holdBack(page, '**/assets/*.js');
+  await page.goto('./', { waitUntil: 'commit' });
+  await expect(loading(page)).toBeVisible();
+  start();
+  await expect(page.locator('.map')).toBeVisible();
+  await expect(loading(page)).toHaveCount(0);
+});
+
+test('says so until the map image is there', async ({ page }) => {
+  const start = await holdBack(page, image);
+  await page.goto(selectionSearch(mysteryLake.id), { waitUntil: 'commit' });
+  await expect(page.locator('.map').getByText(text.map.loading)).toBeVisible();
+  start();
+  await expect(loading(page)).toHaveCount(0);
+});
+
+test('says so when the map image cannot be loaded', async ({ page }) => {
+  await page.route(image, (route) => route.abort());
+  await page.goto(selectionSearch(mysteryLake.id));
+  await expect(page.getByText(text.map.loadFailed)).toBeVisible();
+  await expect(loading(page)).toHaveCount(0);
+});
+
+test('says so while the details of a zoomed map load', async ({ page }) => {
+  const start = await holdBack(page, tiles);
+  await page.goto(selectionSearch(mysteryLake.id));
+  const zoom = (name: string) => page.getByRole('button', { name }).click({ clickCount: 4 });
+  await zoom('Zoom in');
+  await expect(details(page)).toBeVisible();
+
+  // Zoomed out they are not needed, so nothing is missing.
+  await zoom('Zoom out');
+  await expect(details(page)).toHaveCount(0);
+
+  await zoom('Zoom in');
+  await expect(details(page)).toBeVisible();
+  start();
+  await expect(details(page)).toHaveCount(0);
+});

@@ -1,0 +1,111 @@
+import region from './regions/sample-region.json' with { type: 'json' };
+import { MAX_ZOOM } from '../src/constants/map';
+import { ICON_PIXELS } from '../src/constants/markers';
+import { IconSize } from '../src/enums/IconSize';
+import { MarkerGroup } from '../src/enums/MarkerGroup';
+import { MarkerType } from '../src/enums/MarkerType';
+import { SurvivalMode } from '../src/enums/SurvivalMode';
+import { en as text } from '../src/text_resources/en';
+import { climbOffset, climbSize } from '../src/utils/climbOffset';
+import { ropeShape } from '../src/utils/ropeShape';
+import { expect, test } from './fixtures';
+import { mapImageBox } from './mapActions';
+import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
+import { openSidebar } from './sidebar';
+
+test('lists only the types that have markers on the map', async ({ page }) => {
+  await openSidebar(page);
+  await page
+    .getByRole('button', { name: text.sidebar.showTypes(text.groups[MarkerGroup.Crafting]) })
+    .click();
+  const legend = page.getByRole('group', { name: text.sidebar.markers });
+  const workbench = `${text.types[MarkerType.Workbench]} ${text.sidebar.count(0, 1)}`;
+  await expect(legend.getByRole('checkbox', { name: workbench })).toBeVisible();
+  const forge = new RegExp(`^${text.types[MarkerType.Forge]}`);
+  await expect(legend.getByRole('checkbox', { name: forge })).toHaveCount(0);
+});
+
+test('marks random spots and says how the game picks them', async ({ page }) => {
+  // The "?" tag sticks out of the top right corner, where other markers have nothing.
+  const tagOpacity = async (id: string) => {
+    const { x, y } = await onScreen(page, sampleMarker(id));
+    return opacityAt(page, { x: x + 17, y: y - 13 });
+  };
+  await expect.poll(() => tagOpacity('dropped-backpack')).toBe(1);
+  expect(await tagOpacity('deer-clearing')).toBe(0);
+  await clickMarker(page, 'dropped-backpack');
+  const chance = text.marker.randomSpots([{ count: 1, modes: [] }], 3, [
+    text.modes[SurvivalMode.Misery],
+  ]);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(chance);
+});
+
+test('hides random spots from the legend', async ({ page }) => {
+  await expectMarkers(page, region.markers.length);
+  await openSidebar(page);
+  await page
+    .getByRole('group', { name: text.sidebar.markers })
+    .getByRole('checkbox', { name: new RegExp(`^${text.sidebar.showRandom}`) })
+    .uncheck();
+  await expectMarkers(page, region.markers.length - 1);
+});
+
+test('draws the bottom of a rope climb and opens the climb from it', async ({ page }) => {
+  const { climb, ...top } = sampleMarker('ridge-rope');
+  if (!climb) throw new Error('The rope has no bottom');
+  const spot = await onScreen(page, top);
+  const scale = (await mapImageBox(page)).width / region.image.width;
+  const offset = climbOffset(
+    top,
+    climb.bottom,
+    scale,
+    climbSize(Math.log2(scale), ICON_PIXELS[IconSize.Medium]).minLength,
+  );
+  await page.mouse.click(spot.x + offset.x, spot.y + offset.y);
+  const popup = page.locator('.leaflet-popup-content');
+  await expect(popup).toContainText(text.marker.climb(52, 1));
+  await expect(popup).toContainText(text.marker.bringRope);
+
+  await openSidebar(page);
+  await expect(page.getByText(text.sidebar.bringRope)).toBeVisible();
+});
+
+test('lists items lying in the world in their own group', async ({ page }) => {
+  await clickMarker(page, 'old-rifle');
+  const kind = text.marker.kind(text.groups[MarkerGroup.Items], text.types[MarkerType.Firearm]);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(kind);
+
+  await openSidebar(page);
+  const items = `${text.groups[MarkerGroup.Items]} ${text.sidebar.count(0, 1)}`;
+  await expect(page.getByRole('checkbox', { name: items })).toBeVisible();
+});
+
+test('the rope joins both ends of a climb, zoomed out and all the way in', async ({ page }) => {
+  const { climb, ...top } = sampleMarker('ridge-rope');
+  if (!climb) throw new Error('The rope has no bottom');
+
+  const expectJoined = async () => {
+    const start = await onScreen(page, top);
+    const scale = (await mapImageBox(page)).width / region.image.width;
+    const { minLength } = climbSize(Math.log2(scale), ICON_PIXELS[IconSize.Medium]);
+    const offset = climbOffset(top, climb.bottom, scale, minLength);
+    // From the bottom's badge to the top's: the middle of a rope between exactly those two is drawn.
+    const { middle } = ropeShape({ x: -offset.x, y: -offset.y });
+    const spot = { x: start.x + offset.x + middle.x, y: start.y + offset.y + middle.y };
+    expect(await opacityAt(page, spot)).toBe(1);
+    return { offset, scale, minLength };
+  };
+
+  const far = await expectJoined();
+  expect(Math.hypot(far.offset.x, far.offset.y)).toBeCloseTo(far.minLength);
+
+  const { x, y } = await onScreen(page, top);
+  await page.mouse.move(x, y);
+  // Playwright makes wheel turns smaller on dense screens, so more than enough for those too.
+  for (let turn = 0; turn < 14; turn++) await page.mouse.wheel(0, -300);
+  const closest = region.image.width * 2 ** MAX_ZOOM;
+  await expect.poll(async () => (await mapImageBox(page)).width).toBeCloseTo(closest);
+  const near = await expectJoined();
+  // Now the bottom is on its true spot.
+  expect(near.offset.y).toBeCloseTo((climb.bottom.y - top.y) * near.scale);
+});

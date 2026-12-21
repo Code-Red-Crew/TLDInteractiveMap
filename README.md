@@ -52,7 +52,7 @@ The site can be installed and works without internet. A service worker stores it
 ## Adding a region
 
 1. Put the map image in `public/maps/`.
-2. Create `src/data/regions/<region-id>.json`, using `sample-region.json` as a guide. It is picked up automatically.
+2. Create `src/data/regions/<region-id>.json`, using `mystery-lake.json` as a guide; `src/data/schema.ts` describes every field. It is picked up automatically.
 3. Run `npm test` to validate the data.
 
 The easiest way to add markers is the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
