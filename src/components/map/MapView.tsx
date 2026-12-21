@@ -1,6 +1,6 @@
 import { CRS, latLngBounds } from 'leaflet';
 import type { ReactNode } from 'react';
-import { ImageOverlay, MapContainer, ZoomControl } from 'react-leaflet';
+import { MapContainer, ZoomControl } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
 import type { Marker, Region } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
@@ -10,6 +10,7 @@ import { imageBounds, toLatLng } from '../../utils/coordinates';
 import { isOwnMarker } from '../../utils/ownMarkers';
 import { FitToContainer } from './FitToContainer';
 import { MarkerPopup } from './MarkerPopup';
+import { RegionImage } from './RegionImage';
 import { RegionMarker } from './RegionMarker';
 
 interface MapViewProps {
@@ -66,7 +67,7 @@ export function MapView({
     >
       <FitToContainer />
       <ZoomControl position="bottomright" />
-      <ImageOverlay url={import.meta.env.BASE_URL + image.src} bounds={bounds} />
+      <RegionImage image={image} />
       {markers.map((marker) => (
         <RegionMarker
           key={marker.id}

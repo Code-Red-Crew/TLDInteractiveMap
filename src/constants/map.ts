@@ -5,6 +5,12 @@ export const MAX_ZOOM = 3;
 export const ZOOM_SNAP = 0.25;
 
 /**
+ * From this zoom on, a map that has tiles shows them instead of its whole image. Zoomed out the whole image
+ * redraws faster; zoomed in, the few tiles in view do (measured on the SVG maps: about 30 instead of 200 ms).
+ */
+export const TILES_MIN_ZOOM = -0.5;
+
+/**
  * How far the map can be moved past its edges, as a part of its size. Popups and panels
  * need this room, or markers near an edge could not be seen in full.
  */

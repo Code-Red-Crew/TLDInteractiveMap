@@ -1,6 +1,14 @@
 {
   "id": "pleasant-valley",
   "name": "Pleasant Valley",
-  "image": { "src": "maps/pleasant-valley.svg", "width": 4600, "height": 4600 },
+  "image": {
+    "src": "maps/pleasant-valley.svg",
+    "width": 4600,
+    "height": 4600,
+    "tiles": {
+      "src": "maps/pleasant-valley/{column}_{row}.svg",
+      "count": 10
+    }
+  },
   "markers": []
 }
