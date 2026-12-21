@@ -1,7 +1,7 @@
 import { TileLayer, type Coords, type TileLayerOptions } from 'leaflet';
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
-import { MIN_ZOOM } from '../../constants/map';
+import { TILES_MIN_ZOOM } from '../../constants/map';
 import type { Size } from '../../types/geometry';
 import { imageBounds } from '../../utils/coordinates';
 import { tileSrc, type TileGrid } from '../../utils/tiles';
@@ -36,10 +36,14 @@ export function RegionTiles({ grid, width, height }: RegionTilesProps) {
   useEffect(() => {
     const layer = new GridTileLayer(grid, import.meta.env.BASE_URL, {
       tileSize: width / grid.count,
-      // Leaflet hides a tile layer below its minZoom, 0 unless set; this map zooms out past 0.
-      minZoom: MIN_ZOOM,
+      // Zoomed further out the whole image is sharp enough; Leaflet then hides the tiles but keeps the layer.
+      minZoom: TILES_MIN_ZOOM,
       minNativeZoom: 0,
       maxNativeZoom: 0,
+      // Redraw the tiles when a zoom ends, not at every step of it: each redraw rasterizes the SVG again.
+      updateWhenZooming: false,
+      // Above the whole image, which shares the tile pane.
+      zIndex: 1,
       bounds: imageBounds({ width, height }),
       noWrap: true,
       // Styled like the whole image, so the map brightness setting dims the tiles too.
