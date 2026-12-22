@@ -1,0 +1,48 @@
+{
+  "id": "open-vehicle-669-418",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-669-418/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-6687-4184",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-6673-4166",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 50,
+          "loot": "metal-box-00fbee",
+          "x": 70,
+          "y": 277
+        },
+        {
+          "id": "supplies-6696-4202",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}
