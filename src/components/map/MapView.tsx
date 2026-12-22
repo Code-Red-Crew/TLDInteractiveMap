@@ -1,23 +1,30 @@
-import { CRS, latLngBounds } from 'leaflet';
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { MapContainer, ZoomControl } from 'react-leaflet';
-import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
+import { CRS } from 'leaflet';
+import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { MapContainer, Pane, ZoomControl } from 'react-leaflet';
+import { LABEL_PANE } from '../../constants/labels';
+import { MAX_ZOOM, MIN_ZOOM, POPUP_PAN_PADDING_BOTTOM_RIGHT, ZOOM_SNAP } from '../../constants/map';
 import { ICON_PIXELS } from '../../constants/markers';
+import { PAPER_PANE } from '../../constants/paper';
 import type { Interior } from '../../data/interiorSchema';
+import type { LootLists } from '../../data/lootSchema';
 import type { Marker, Region } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
 import { LoadState } from '../../enums/LoadState';
 import type { MarkerType } from '../../enums/MarkerType';
+import type { SurvivalMode } from '../../enums/SurvivalMode';
 import type { Editor } from '../../types/editor';
 import { imageBounds } from '../../utils/coordinates';
 import { combinedState } from '../../utils/loadState';
 import { FitToContainer } from './FitToContainer';
 import { MapLoading } from './MapLoading';
+import { MapOverlay } from './MapOverlay';
 import { MapRotation } from './MapRotation';
 import { MarkerCanvas } from './MarkerCanvas';
 import { MarkerPopup, type LookInside } from './MarkerPopup';
+import { PanLimits } from './PanLimits';
+import { PaperGrain } from './PaperGrain';
 import { RegionImage } from './RegionImage';
-import { RotationControls } from './RotationControls';
+import { RotationControls, type RotationButtons } from './RotationControls';
 import { SmoothZoom } from './SmoothZoom';
 
 interface MapViewProps {
@@ -29,14 +36,22 @@ interface MapViewProps {
   selected: Marker | undefined;
   /** The details of the open marker are shown outside the map. */
   hidePopup?: boolean;
+  /** Screen pixels that an open popup keeps free on the right side of the map. */
+  popupRoomRight?: number;
   foundIds: ReadonlySet<string>;
   iconSize: IconSize;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
+  /** What containers can hold. */
+  loot: LootLists;
+  /** The player's difficulty, if they chose one. */
+  mode: SurvivalMode | undefined;
+  /** The texture of the paper. */
+  showGrain: boolean;
   /** Degrees the map is turned clockwise. */
   rotation: number;
-  /** Leave out for a map that cannot be turned. */
-  onRotate?: (rotation: number) => void;
+  rotationButtons: RotationButtons;
+  onRotate: (rotation: number) => void;
   onSelect: (marker: Marker) => void;
   // Keep these the same between renders; see `MarkerPopup`.
   onClose: () => void;
@@ -49,6 +64,8 @@ interface MapViewProps {
   onLookInside?: LookInside;
   /** Something lies over the whole map: it cannot be used or focused. */
   isCovered?: boolean;
+  /** What is written on the map, under the markers. */
+  labels?: ReactNode;
   /** Extra map layers or panels. Panels stay upright while the map turns. */
   children?: ReactNode;
 }
@@ -57,8 +74,8 @@ interface MapViewProps {
  * Leaflet reads its options only on mount, so render this with a `key` per region.
  *
  * Leaflet cannot turn a map, so CSS turns its whole container, made large enough to cover the visible area
- * at any angle. Controls, panels, markers and popups turn back, so they stay upright; `MapRotation` fixes
- * Leaflet's input to match.
+ * at any angle. Markers and popups turn back, so they stay upright; `MapOverlay` keeps controls and panels out
+ * of it, and `MapRotation` fixes Leaflet's input to match.
  */
 export function MapView({
   region,
@@ -66,10 +83,15 @@ export function MapView({
   markers,
   selected,
   hidePopup = false,
+  popupRoomRight = POPUP_PAN_PADDING_BOTTOM_RIGHT.x,
   foundIds,
   iconSize,
   notes,
+  loot,
+  mode,
+  showGrain,
   rotation,
+  rotationButtons,
   onRotate,
   onSelect,
   onClose,
@@ -80,27 +102,28 @@ export function MapView({
   interior,
   onLookInside,
   isCovered = false,
+  labels,
   children,
 }: MapViewProps) {
   const { image } = region;
   const bounds = imageBounds(image);
-  const frame = useRef<HTMLDivElement>(null);
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const [imageState, setImageState] = useState(LoadState.Loading);
   const [areTilesLoading, setTilesLoading] = useState(false);
 
   // Read by the CSS that turns the map and keeps its markers and popups upright.
   useLayoutEffect(() => {
-    frame.current?.style.setProperty('--map-rotation', `${rotation}deg`);
-    frame.current?.style.setProperty('--marker-icon-pixels', `${ICON_PIXELS[iconSize]}px`);
-  }, [rotation, iconSize]);
+    frame?.style.setProperty('--map-rotation', `${rotation}deg`);
+    frame?.style.setProperty('--marker-icon-pixels', `${ICON_PIXELS[iconSize]}px`);
+  }, [frame, rotation, iconSize]);
 
   return (
-    <div ref={frame} className="map-frame" inert={isCovered}>
+    // Leaflet's styles for its controls look for the second class, which it only gives the map itself.
+    <div ref={setFrame} className="map-frame leaflet-touch" inert={isCovered}>
       <MapContainer
         className="map"
         crs={CRS.Simple}
         bounds={bounds}
-        maxBounds={latLngBounds(bounds).pad(PAN_MARGIN)}
         zoomSnap={ZOOM_SNAP}
         // `SmoothZoom` handles the wheel.
         scrollWheelZoom={false}
@@ -113,16 +136,27 @@ export function MapView({
         fadeAnimation={false}
       >
         <FitToContainer />
+        <PanLimits
+          width={image.width}
+          height={image.height}
+          hasPopup={selected !== undefined && !hidePopup}
+        />
         <MapRotation rotation={rotation} />
         <SmoothZoom />
         <ZoomControl position="bottomright" />
         {/* Added after zoom, so Leaflet puts it above. */}
-        {onRotate && <RotationControls rotation={rotation} onChange={onRotate} />}
+        <RotationControls rotation={rotation} buttons={rotationButtons} onChange={onRotate} />
         <RegionImage
           image={image}
           onStateChange={setImageState}
           onTilesLoadingChange={setTilesLoading}
         />
+        <Pane name={PAPER_PANE.name} style={{ zIndex: PAPER_PANE.zIndex }}>
+          {showGrain && <PaperGrain width={image.width} height={image.height} />}
+        </Pane>
+        <Pane name={LABEL_PANE.name} style={{ zIndex: LABEL_PANE.zIndex }}>
+          {labels}
+        </Pane>
         <MarkerCanvas
           image={image}
           markers={markers}
@@ -139,10 +173,13 @@ export function MapView({
             image={image}
             marker={selected}
             note={notes[selected.id]}
+            loot={selected.loot === undefined ? undefined : loot[selected.loot]}
+            mode={mode}
             isFound={foundIds.has(selected.id)}
             onToggleFound={onToggleFound}
             iconSize={iconSize}
             rotation={rotation}
+            roomRight={popupRoomRight}
             onEdit={onEdit}
             onHideType={onHideType}
             onReport={onReport}
@@ -151,13 +188,15 @@ export function MapView({
             onClose={onClose}
           />
         )}
-        <div className="map-overlay">
-          <MapLoading
-            map={combinedState(imageState, dataState)}
-            areTilesLoading={areTilesLoading}
-          />
-          {children}
-        </div>
+        {frame && (
+          <MapOverlay frame={frame}>
+            <MapLoading
+              map={combinedState(imageState, dataState)}
+              areTilesLoading={areTilesLoading}
+            />
+            {children}
+          </MapOverlay>
+        )}
       </MapContainer>
     </div>
   );

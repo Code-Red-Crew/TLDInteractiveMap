@@ -1,4 +1,5 @@
 import type { LatLngBoundsLiteral, LatLngLiteral, LatLngTuple } from 'leaflet';
+import { PAN_MARGIN } from '../constants/map';
 import type { Point, Size } from '../types/geometry';
 
 /**
@@ -16,6 +17,16 @@ export function fromLatLng({ lat, lng }: LatLngLiteral, image: Size): Point {
 
 export function isInside({ x, y }: Point, { width, height }: Size): boolean {
   return x >= 0 && y >= 0 && x <= width && y <= height;
+}
+
+/** The area that the view stays in: past each edge of the image by a part of its size, or by `room` if that is more. */
+export function panBounds({ width, height }: Size, room = 0): LatLngBoundsLiteral {
+  const across = Math.max(width * PAN_MARGIN, room);
+  const down = Math.max(height * PAN_MARGIN, room);
+  return [
+    [-down, -across],
+    [height + down, width + across],
+  ];
 }
 
 export function imageBounds(image: Size): LatLngBoundsLiteral {

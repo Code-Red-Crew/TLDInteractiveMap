@@ -69,12 +69,17 @@ export const markerSchema = z.strictObject({
    */
   chance: z.union([percent.max(99), z.partialRecord(z.enum(SurvivalMode), percent)]).optional(),
   climb: climbSchema.optional(),
+  /** What it can hold by chance: a list of `lootListsSchema`. */
+  loot: idSchema.optional(),
   /** The building's inside, from ./interiors. Several buildings can have the same one. */
   interior: idSchema.optional(),
   /** Image pixels from the top-left corner. */
   x: z.number().nonnegative(),
   y: z.number().nonnegative(),
 });
+
+/** The name of a place, written on the map around this point. */
+const placeSchema = pointSchema.extend({ name: z.string().min(1) });
 
 export const regionSchema = z
   .strictObject({
@@ -102,9 +107,19 @@ export const regionSchema = z
         })
         .optional(),
     }),
+    /** The largest first: its name stays where two have no room. */
+    places: z.array(placeSchema).default([]),
     markers: z.array(markerSchema),
   })
-  .superRefine(({ image, markers }, ctx) => {
+  .superRefine(({ image, places, markers }, ctx) => {
+    places.forEach(({ name, x, y }, index) => {
+      if (x <= image.width && y <= image.height) return;
+      ctx.addIssue({
+        code: 'custom',
+        path: ['places', index],
+        message: `"${name}" is outside the image`,
+      });
+    });
     if (
       image.tiles &&
       (image.width % image.tiles.count !== 0 || image.height % image.tiles.count !== 0)
@@ -131,6 +146,7 @@ export const regionSchema = z
 
 export type Region = z.infer<typeof regionSchema>;
 export type Marker = Region['markers'][number];
+export type Place = Region['places'][number];
 export type MarkerRandom = NonNullable<Marker['random']>;
 export type MarkerChance = NonNullable<Marker['chance']>;
 export type MarkerClimb = NonNullable<Marker['climb']>;

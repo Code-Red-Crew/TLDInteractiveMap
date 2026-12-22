@@ -1,7 +1,7 @@
 import 'leaflet';
 
 /**
- * Leaflet internals that turning the map (`MapRotation`, `MarkerPopup`), the marker canvas (`MarkerLayer`)
+ * Leaflet internals that turning the map (`MapRotation`, `MapOverlay`, `MarkerPopup`), the marker canvas (`MarkerLayer`)
  * and gliding zooms (`glideZoom`) need. Leaflet has no public way to do this; checked against Leaflet 1.9.
  */
 declare module 'leaflet' {
@@ -25,6 +25,8 @@ declare module 'leaflet' {
   }
 
   interface Map {
+    /** Holds the controls of all corners. */
+    _controlContainer?: HTMLElement;
     /** Shows another view and tells the layers, without an animation or the events around a move. */
     _move(center: LatLng, zoom: number): this;
     /** While true, the end of a move does not bring the map back inside its `maxBounds`. */

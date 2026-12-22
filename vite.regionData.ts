@@ -3,13 +3,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 // With the extensions: see vite.config.ts.
 import type { Interior } from './src/data/interiorSchema.ts';
+import type { LootLists } from './src/data/lootSchema.ts';
 import type { RegionSummary } from './src/data/regions.ts';
 import type { Marker, Region } from './src/data/schema.ts';
 import type { IndexedMarker, SearchIndex } from './src/data/searchIndex.ts';
 import { regionFiles } from './src/utils/regionFiles.ts';
 
 export interface DataFolder {
-  /** Has the folders `regions` and `interiors` with the JSON files. */
+  /** Has the folders `regions` and `interiors` with the JSON files, and `loot.json`. */
   data: string;
   /** Has the images that they name. */
   images: string;
@@ -46,6 +47,23 @@ export const readRegions = (folders: readonly DataFolder[]) =>
     )
     .sort((a, b) => a.region.name.localeCompare(b.region.name));
 
+/** The loot lists that the markers of a region and its buildings name. */
+function usedLoot(folder: string, region: Region, interiors: readonly Interior[]): LootLists {
+  const all: LootLists = JSON.parse(readFileSync(`${folder}/loot.json`, 'utf8'));
+  const markers = [
+    ...region.markers,
+    ...interiors.flatMap(({ floors }) => floors.flatMap((floor) => floor.markers)),
+  ];
+  const used = new Set(markers.flatMap(({ loot }) => loot ?? []));
+  return Object.fromEntries(
+    [...used].map((id) => {
+      const list = all[id];
+      if (!list) throw new Error(`${folder}/loot.json has no list "${id}"`);
+      return [id, list];
+    }),
+  );
+}
+
 function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion {
   const interiorIds = new Set(region.markers.flatMap(({ interior }) => interior ?? []));
   const interiors = [...interiorIds].map((id): Interior =>
@@ -75,7 +93,11 @@ function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion 
     })),
   }));
 
-  const json = JSON.stringify({ region: { ...region, image }, interiors: versionedInteriors });
+  const json = JSON.stringify({
+    region: { ...region, image },
+    interiors: versionedInteriors,
+    loot: usedLoot(data, region, interiors),
+  });
   const version = versionOf(json);
   const imageBytes = [...contents.values()].reduce((sum, content) => sum + content.length, 0);
   return {
@@ -119,7 +141,7 @@ function searchIndex(built: readonly BuiltRegion[]): SearchIndex {
 /**
  * Splits the map data, so that a player only downloads what they open:
  * - `virtual:regions` lists the regions, without their markers
- * - `data/<region>.json` has the markers of one region and the insides of its buildings
+ * - `data/<region>.json` has the markers of one region, the insides of its buildings and what the containers hold
  * - `virtual:search-index` has what the search needs of all of them
  */
 export function regionData(folders: readonly DataFolder[]): Plugin {
@@ -139,6 +161,7 @@ export function regionData(folders: readonly DataFolder[]): Plugin {
       const content = modules[id];
       if (!content) return undefined;
       for (const { data } of folders) {
+        this.addWatchFile(`${process.cwd()}/${data}/loot.json`);
         for (const kind of ['regions', 'interiors']) {
           for (const file of readdirSync(`${data}/${kind}`)) {
             this.addWatchFile(`${process.cwd()}/${data}/${kind}/${file}`);

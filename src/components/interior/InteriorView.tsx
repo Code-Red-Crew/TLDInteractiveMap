@@ -1,15 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { INDOOR_ICON_SIZE } from '../../constants/interiors';
 import { PHONE_QUERY } from '../../constants/layout';
+import { FLOORS_PAN_PADDING_RIGHT } from '../../constants/map';
+import { TOOL_ICONS } from '../../constants/toolIcons';
 import type { Floor } from '../../data/interiorSchema';
+import type { LootLists } from '../../data/lootSchema';
 import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
 import type { MarkerType } from '../../enums/MarkerType';
+import type { SurvivalMode } from '../../enums/SurvivalMode';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
 import type { Inside } from '../../utils/interiors';
+import { KeepWhole } from '../map/KeepWhole';
+import { LootTable } from '../map/LootTable';
 import { MapView } from '../map/MapView';
 import { MarkerDetails } from '../map/MarkerDetails';
 import { CloseButton } from '../ui/CloseButton';
@@ -26,7 +32,13 @@ interface InteriorViewProps {
   foundIds: ReadonlySet<string>;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
+  /** What containers can hold. */
+  loot: LootLists;
+  /** The player's difficulty, if they chose one. */
+  mode: SurvivalMode | undefined;
   iconSize: IconSize;
+  /** The texture of the paper. */
+  showGrain: boolean;
   onFloorChange: (floorId: string) => void;
   onSelect: (marker: Marker) => void;
   // Keep these the same between renders; see `MarkerPopup`.
@@ -47,7 +59,10 @@ export function InteriorView({
   shownOn,
   foundIds,
   notes,
+  loot,
+  mode,
   iconSize,
+  showGrain,
   onFloorChange,
   onSelect,
   onCloseItem,
@@ -61,8 +76,11 @@ export function InteriorView({
   const isPhone = useMediaQuery(PHONE_QUERY);
   const sheet = useRef<HTMLDivElement>(null);
   const [cameFrom, setCameFrom] = useState<string>();
+  // Degrees the plan is turned clockwise. Every floor is turned the same way.
+  const [rotation, setRotation] = useState(0);
   const { plan } = floor;
   const markers = shownOn(floor);
+  const itemLoot = item?.loot === undefined ? undefined : loot[item.loot];
 
   // The keyboard goes on from here, not from the map behind.
   useEffect(() => sheet.current?.focus(), []);
@@ -94,10 +112,21 @@ export function InteriorView({
           markers={markers}
           selected={item}
           hidePopup={isPhone}
+          popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
           foundIds={foundIds}
           iconSize={INDOOR_ICON_SIZE[iconSize]}
           notes={notes}
-          rotation={0}
+          loot={loot}
+          mode={mode}
+          showGrain={showGrain}
+          rotation={rotation}
+          rotationButtons={{
+            upright: text.interior.planUpright,
+            uprightIcon: TOOL_ICONS.planTop,
+            left: text.interior.turnLeft,
+            right: text.interior.turnRight,
+          }}
+          onRotate={setRotation}
           onSelect={onSelect}
           onClose={onCloseItem}
           onToggleFound={onToggleFound}
@@ -105,11 +134,13 @@ export function InteriorView({
           onHideType={onHideType}
           onReport={onReport}
         >
+          <KeepWhole image={plan} rotation={rotation} />
           {floor.stairs.map(({ to, x, y }) => (
             <StairsButton
               key={`${floor.id}/${to}/${x}/${y}`}
               position={{ x, y }}
               plan={plan}
+              rotation={rotation}
               floorName={nameOf(to)}
               isUp={levelOf(to) < levelOf(floor.id)}
               isArrival={to === cameFrom}
@@ -150,6 +181,7 @@ export function InteriorView({
                 }}
                 onReport={onReport}
                 onClose={onCloseItem}
+                loot={itemLoot && <LootTable loot={itemLoot} modes={item.modes} mode={mode} />}
               />
             ) : (
               <IndoorList

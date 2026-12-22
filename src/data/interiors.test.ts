@@ -2,7 +2,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { MAX_IMAGE_FILE_BYTES } from '../constants/offline';
 import { interiorSchema } from './interiorSchema';
-import { allInteriors as all, allRegions as regions } from './allFiles';
+import { allInteriors as all, allLoot, allRegions as regions } from './allFiles';
 
 const buildings = regions.flatMap(({ name, markers }) =>
   markers.flatMap(({ id, interior }) => (interior ? [{ name: `${name}: ${id}`, interior }] : [])),
@@ -40,6 +40,14 @@ test.each(all.filter(({ floors }) => floors.length > 1))(
     }
   },
 );
+
+test('every container has its loot list, and every list is used', () => {
+  const markers = [...regions, ...all.flatMap(({ floors }) => floors)].flatMap(
+    (place) => place.markers,
+  );
+  const named = new Set(markers.flatMap(({ loot }) => loot ?? []));
+  expect([...named].sort()).toEqual(Object.keys(allLoot).sort());
+});
 
 describe('interiorSchema', () => {
   const plan = { src: 'interiors/test/ground.svg', width: 100, height: 100 };

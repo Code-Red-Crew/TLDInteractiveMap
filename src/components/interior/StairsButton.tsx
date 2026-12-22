@@ -7,10 +7,13 @@ import { TOOL_ICONS } from '../../constants/toolIcons';
 import { text } from '../../text_resources';
 import type { Point, Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
+import { acrossTurned } from '../../utils/rotation';
 
 interface StairsButtonProps {
   position: Point;
   plan: Size;
+  /** Degrees the plan is turned clockwise. */
+  rotation: number;
   /** Name of the floor they lead to. */
   floorName: string;
   isUp: boolean;
@@ -28,6 +31,7 @@ function sideOf(across: number): 'left' | 'right' | undefined {
 export function StairsButton({
   position,
   plan,
+  rotation,
   floorName,
   isUp,
   isArrival,
@@ -58,7 +62,7 @@ export function StairsButton({
           type="button"
           className={isArrival ? 'stairs-button is-arrival' : 'stairs-button'}
           aria-label={text.interior.stairsTo(floorName)}
-          data-side={sideOf(position.x / plan.width)}
+          data-side={sideOf(acrossTurned(position, plan, rotation))}
           onClick={onClick}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
