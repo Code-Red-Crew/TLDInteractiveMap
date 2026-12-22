@@ -189,8 +189,8 @@ body {
   cursor: not-allowed;
 }
 
-/* How many maps are stored, with the link to choose them. */
-.offline-summary {
+/* A short text with a link beside it. */
+.sidebar-line {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -199,7 +199,7 @@ body {
   font: 0.8rem var(--font-mono);
 }
 
-.offline-summary .text-button {
+.sidebar-line .text-button {
   color: var(--flare);
   text-decoration: none;
 }
@@ -910,6 +910,14 @@ legend {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
 }
 
 .button:hover:not(:disabled) {

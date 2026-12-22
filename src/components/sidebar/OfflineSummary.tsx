@@ -9,7 +9,7 @@ interface OfflineSummaryProps {
 /** One line: how many maps work without internet, and a link to choose them. */
 export function OfflineSummary({ savedCount, totalCount, onChoose }: OfflineSummaryProps) {
   return (
-    <div className="offline-summary">
+    <div className="sidebar-line">
       <span>{text.offline.summary(savedCount, totalCount)}</span>
       <button
         type="button"

@@ -232,6 +232,18 @@ export const en = {
         'Could not be saved. Check your connection and the free space, then try again.',
     } satisfies Record<OfflineState, (bytes: number, part: number) => string>,
   },
+  feedback: {
+    question: 'Found a mistake?',
+    open: 'send feedback',
+    report: 'Report a mistake',
+    title: 'Send feedback',
+    hint: 'Tell us about a mistake on the map, a problem with the site or an idea. The form opens on Google Forms in a new tab. You do not need an account.',
+    place: (names: readonly string[]) =>
+      `The form starts with the place you have open, and you can change it: ${names.join(', ')}.`,
+    privacy: 'Your runs, notes and own markers are not sent.',
+    openForm: 'Open the form',
+    offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
+  },
   backup: {
     title: 'Backup',
     hint: 'Runs are saved only in this browser. Export them to keep a copy or move to another device.',

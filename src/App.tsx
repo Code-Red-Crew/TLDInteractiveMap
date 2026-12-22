@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
+import { FeedbackDialog } from './components/app/FeedbackDialog';
 import { DrawingEditor } from './components/editor/DrawingEditor';
 import { MapToolbar } from './components/editor/MapToolbar';
 import { MarkerEditor } from './components/editor/MarkerEditor';
@@ -15,6 +16,7 @@ import { ReceivedShareDialog } from './components/share/ReceivedShareDialog';
 import { ShareForm } from './components/share/ShareForm';
 import { BuildingTitle } from './components/sidebar/BuildingTitle';
 import { DrawingList } from './components/sidebar/DrawingList';
+import { FeedbackLine } from './components/sidebar/FeedbackLine';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
@@ -48,6 +50,7 @@ import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
 import type { Editor } from './types/editor';
 import { isInside } from './utils/coordinates';
+import { feedbackPlace } from './utils/feedback';
 import { idInInterior } from './utils/interiors';
 import { ownAreas, ownRoutes } from './utils/drawings';
 import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
@@ -84,6 +87,9 @@ export function App() {
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [offlineOpen, setOfflineOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  // Always the same function; see `MarkerPopup`.
+  const openFeedback = useCallback(() => setFeedbackOpen(true), []);
   const outdoorTypes = useToggleSet(MARKER_TYPES);
   // On its own: types hidden to make room on the map are still wanted inside.
   const indoorTypes = useToggleSet(MARKER_TYPES);
@@ -290,6 +296,7 @@ export function App() {
             onChoose={() => setOfflineOpen(true)}
           />
         )}
+        <FeedbackLine onOpen={openFeedback} />
       </Sidebar>
       <MapView
         key={region.id}
@@ -316,6 +323,7 @@ export function App() {
         onToggleFound={progress.toggleFound}
         onEdit={setEditor}
         onHideType={outdoorTypes.remove}
+        onReport={openFeedback}
       >
         <Drawings
           image={region.image}
@@ -362,6 +370,7 @@ export function App() {
           onToggleFound={progress.toggleFound}
           onEdit={setEditor}
           onHideType={indoorTypes.remove}
+          onReport={openFeedback}
           onLeave={leaveBuilding}
         >
           {modeTabs}
@@ -438,6 +447,11 @@ export function App() {
           onRemove={offline.remove}
         />
       </Dialog>
+      <FeedbackDialog
+        open={feedbackOpen}
+        place={feedbackPlace(region, selected, inside)}
+        onClose={() => setFeedbackOpen(false)}
+      />
       <ReceivedShareDialog
         regions={regions}
         runName={run.name}
