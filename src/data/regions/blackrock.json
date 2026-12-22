@@ -1062,14 +1062,6 @@
       "y": 1969
     },
     {
-      "id": "building-m186-6",
-      "type": "building",
-      "name": "Blackrock Prison Buildings",
-      "description": "The way into an area of its own, which has no map here yet.",
-      "x": 1579,
-      "y": 1922
-    },
-    {
       "id": "building-m353-443",
       "type": "building",
       "name": "Power Plant",
@@ -3703,6 +3695,13 @@
       "id": "cave-m311-435",
       "type": "cave",
       "name": "Steam Tunnels",
+      "leadsTo": [
+        {
+          "region": "blackrock-prison",
+          "name": "Blackrock Prison",
+          "through": ["Steam Tunnels"]
+        }
+      ],
       "x": 1374,
       "y": 1215
     },
@@ -6517,6 +6516,20 @@
       ],
       "x": 3028,
       "y": 2429
+    },
+    {
+      "id": "region-transition-m186-6",
+      "type": "region-transition",
+      "name": "Prison Entrance",
+      "leadsTo": [
+        {
+          "region": "blackrock-prison",
+          "name": "Blackrock Prison",
+          "through": []
+        }
+      ],
+      "x": 1579,
+      "y": 1922
     },
     {
       "id": "reishi-m135-m752",
