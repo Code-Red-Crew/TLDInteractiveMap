@@ -1,0 +1,130 @@
+{
+  "id": "open-vehicle-m41-m759",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m41-m759/ground.svg",
+        "width": 268,
+        "height": 361
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m406-m7595",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "bed-m416-m7586",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "882cb7e4",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 44,
+          "y": 107
+        },
+        {
+          "id": "collectible-m409-m7603",
+          "type": "collectible",
+          "name": "Memento Key",
+          "x": 56,
+          "y": 200
+        },
+        {
+          "id": "collectible-m408-m7602",
+          "type": "collectible",
+          "name": "Note",
+          "x": 61,
+          "y": 200
+        },
+        {
+          "id": "container-m408-m7607",
+          "type": "container",
+          "name": "Glove Box",
+          "description": "Always holds: Rifle Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 55,
+          "y": 220
+        },
+        {
+          "id": "container-m415-m7574",
+          "type": "container",
+          "name": "Suitcase",
+          "chance": 75,
+          "loot": "suitcase-ad2207",
+          "x": 66,
+          "y": 54
+        },
+        {
+          "id": "container-m382-m7559",
+          "type": "container",
+          "name": "Coal Bin",
+          "description": "Always holds: Fir Firewood.",
+          "loot": "coal-bin-0810d7",
+          "x": 251,
+          "y": 27
+        },
+        {
+          "id": "fire-and-light-m403-m7605",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "d0ac7396",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 80,
+          "y": 218
+        },
+        {
+          "id": "food-m405-m7606",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "2 of: Beef Jerky, Flare, Salty Crackers, Stacy's Grape Soda.",
+          "x": 70,
+          "y": 219
+        },
+        {
+          "id": "stove-m404-m7631",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 39,
+          "y": 343
+        },
+        {
+          "id": "supplies-m396-m7613",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 101,
+          "y": 268
+        }
+      ]
+    }
+  ]
+}

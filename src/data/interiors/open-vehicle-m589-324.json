@@ -1,0 +1,74 @@
+{
+  "id": "open-vehicle-m589-324",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m589-324/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m5894-3240",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "container-m5906-3241",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 108,
+          "y": 55
+        },
+        {
+          "id": "food-m5905-3238",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 50,
+          "x": 109,
+          "y": 70
+        },
+        {
+          "id": "supplies-m5912-3229",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 101
+        },
+        {
+          "id": "tool-m5906-3239",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "73244f98",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 105,
+          "y": 63
+        }
+      ]
+    }
+  ]
+}

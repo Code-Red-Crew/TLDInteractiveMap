@@ -1,0 +1,112 @@
+{
+  "id": "open-building-m818-433",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m818-433/ground.svg",
+        "width": 433,
+        "height": 711
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m8208-4287",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "882cb7e4",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 90,
+          "y": 654
+        },
+        {
+          "id": "fire-and-light-m8163-4338",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "x": 265,
+          "y": 363
+        },
+        {
+          "id": "knife-m8206-4303",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "63ad3e31",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 87,
+          "y": 574
+        },
+        {
+          "id": "medicine-m8182-4344",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "spots",
+            "group": "ff97becd",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 164,
+          "y": 352
+        },
+        {
+          "id": "stove-m8174-4291",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 257,
+          "y": 604
+        },
+        {
+          "id": "tool-m8171-4293",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 60,
+          "x": 270,
+          "y": 590
+        },
+        {
+          "id": "wood-m8197-4374",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "description": "Up to 3 of them here.",
+          "chance": {
+            "pilgrim": 98,
+            "voyageur": 97,
+            "stalker": 83,
+            "interloper": 21,
+            "misery": 21
+          },
+          "x": 61,
+          "y": 217
+        }
+      ]
+    }
+  ]
+}

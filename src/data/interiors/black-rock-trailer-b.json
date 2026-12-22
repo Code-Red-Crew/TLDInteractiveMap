@@ -1,0 +1,429 @@
+{
+  "id": "black-rock-trailer-b",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/black-rock-trailer-b/ground.svg",
+        "width": 727,
+        "height": 243
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-22-13",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 490,
+          "y": 58
+        },
+        {
+          "id": "ammunition-23-13",
+          "type": "ammunition",
+          "name": "Revolver Shell Casing",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 496,
+          "y": 56
+        },
+        {
+          "id": "archery-41-m14",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 80,
+            "voyageur": 72,
+            "stalker": 48
+          },
+          "x": 583,
+          "y": 193
+        },
+        {
+          "id": "bed-54-m14",
+          "type": "bed",
+          "name": "Bed",
+          "x": 652,
+          "y": 193
+        },
+        {
+          "id": "bed-m42-m10",
+          "type": "bed",
+          "name": "Bed",
+          "x": 167,
+          "y": 172
+        },
+        {
+          "id": "bed-m66-m9",
+          "type": "bed",
+          "name": "Bed",
+          "x": 50,
+          "y": 164
+        },
+        {
+          "id": "clothing-m38-m13",
+          "type": "clothing",
+          "name": "Cargo Pants",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 24,
+          "x": 187,
+          "y": 189
+        },
+        {
+          "id": "clothing-53-m13",
+          "type": "clothing",
+          "name": "Jeans",
+          "chance": 38,
+          "x": 645,
+          "y": 186
+        },
+        {
+          "id": "clothing-m65-m11",
+          "type": "clothing",
+          "name": "Work Pants",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 38,
+          "x": 53,
+          "y": 175
+        },
+        {
+          "id": "clothing-m43-m6",
+          "type": "clothing",
+          "name": "Sweater",
+          "description": "1 of: Cowichan Sweater, Fisherman's Sweater, Hoodie, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "chance": 60,
+          "x": 163,
+          "y": 154
+        },
+        {
+          "id": "clothing-m68-18",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Insulated Boots, Running Shoes, Trail Boots, Work Boots.",
+          "chance": 70,
+          "x": 40,
+          "y": 34
+        },
+        {
+          "id": "container-m33-m16",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-00fbee",
+          "x": 215,
+          "y": 200
+        },
+        {
+          "id": "container-14-m14",
+          "type": "container",
+          "name": "Plastic Container",
+          "description": "Always holds: Thermal Underwear.",
+          "random": {
+            "kind": "layouts",
+            "group": "fff4c53d",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 57,
+            "voyageur": 57,
+            "stalker": 57,
+            "interloper": 29,
+            "misery": 29
+          },
+          "loot": "plastic-box-501c29",
+          "x": 447,
+          "y": 193
+        },
+        {
+          "id": "container-m3-m14",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "file-cabinet-899678",
+          "x": 363,
+          "y": 191
+        },
+        {
+          "id": "container-61-m12",
+          "type": "container",
+          "name": "Plastic Container",
+          "description": "Always holds: Wool Socks.",
+          "random": {
+            "kind": "layouts",
+            "group": "fff4c53d",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 57,
+            "voyageur": 57,
+            "stalker": 57,
+            "interloper": 29,
+            "misery": 29
+          },
+          "loot": "plastic-box-501c29",
+          "x": 687,
+          "y": 183
+        },
+        {
+          "id": "container-65-13",
+          "type": "container",
+          "name": "First Aid Kit",
+          "loot": "first-aid-kit-9c0e6b",
+          "x": 706,
+          "y": 57
+        },
+        {
+          "id": "container-20-16",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here.",
+          "loot": "locker-ded2d8",
+          "x": 478,
+          "y": 43
+        },
+        {
+          "id": "container-29-16",
+          "type": "container",
+          "name": "Locker",
+          "loot": "locker-a0332f",
+          "x": 526,
+          "y": 43
+        },
+        {
+          "id": "container-m33-16",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here. Always holds: Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "tool-chest-drawer-202803",
+          "x": 212,
+          "y": 40
+        },
+        {
+          "id": "container-m1-16",
+          "type": "container",
+          "name": "Plastic Container",
+          "description": "Always holds: T-Shirt.",
+          "random": {
+            "kind": "layouts",
+            "group": "fff4c53d",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 57,
+            "voyageur": 57,
+            "stalker": 57,
+            "interloper": 29,
+            "misery": 29
+          },
+          "loot": "plastic-box-501c29",
+          "x": 376,
+          "y": 40
+        },
+        {
+          "id": "door-48-20",
+          "type": "door",
+          "name": "Way out",
+          "x": 618,
+          "y": 21
+        },
+        {
+          "id": "fire-and-light-64-4",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ef14df2d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 697,
+          "y": 103
+        },
+        {
+          "id": "fire-and-light-m29-13",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ef14df2d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 236,
+          "y": 58
+        },
+        {
+          "id": "fire-and-light-m27-15",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 246,
+          "y": 48
+        },
+        {
+          "id": "fire-and-light-m62-18",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ef14df2d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 70,
+          "y": 30
+        },
+        {
+          "id": "food-64-2",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "x": 699,
+          "y": 112
+        },
+        {
+          "id": "food-64-4",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 50,
+          "x": 699,
+          "y": 104
+        },
+        {
+          "id": "food-m6-18",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 40,
+          "x": 351,
+          "y": 32
+        },
+        {
+          "id": "food-m55-19",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 55,
+          "x": 106,
+          "y": 28
+        },
+        {
+          "id": "supplies-m38-13",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 191,
+          "y": 56
+        },
+        {
+          "id": "wood-25-m17",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "description": "2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "9a4a5ea5",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 3,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 505,
+          "y": 205
+        },
+        {
+          "id": "wood-m63-m16",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "9a4a5ea5",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 3,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 66,
+          "y": 204
+        },
+        {
+          "id": "wood-m67-4",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "9a4a5ea5",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 3,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 46,
+          "y": 103
+        }
+      ]
+    }
+  ]
+}

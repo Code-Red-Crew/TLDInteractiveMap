@@ -1,0 +1,118 @@
+{
+  "id": "open-vehicle-m259-m651",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m259-m651/ground.svg",
+        "width": 319,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m2591-m6509",
+          "type": "bed",
+          "name": "Bed",
+          "x": 152,
+          "y": 80
+        },
+        {
+          "id": "container-m2579-m6513",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4e01f7",
+          "x": 212,
+          "y": 107
+        },
+        {
+          "id": "fire-and-light-m2578-m6515",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare.",
+          "chance": 20,
+          "x": 214,
+          "y": 114
+        },
+        {
+          "id": "food-m2578-m6516",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Accelerant, Antibiotics, Antiseptic, Go! Energy Drink, Lantern Fuel, Orange Soda, Painkillers, Recycled Can, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 35,
+          "x": 216,
+          "y": 123
+        },
+        {
+          "id": "food-m2578-m6508",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "chance": 35,
+          "x": 220,
+          "y": 83
+        },
+        {
+          "id": "food-m2580-m6507",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 209,
+          "y": 76
+        },
+        {
+          "id": "supplies-m2593-m6508",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1 of: Book, Cloth, Cured Leather, Firelog, Flare, Newsprint, Newsprint Roll, Scrap Metal, Water Purification Tablets.",
+          "chance": 35,
+          "x": 145,
+          "y": 75
+        },
+        {
+          "id": "supplies-m2567-m6502",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 278,
+          "y": 57
+        },
+        {
+          "id": "tool-m2579-m6513",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 1,
+          "x": 212,
+          "y": 105
+        },
+        {
+          "id": "tool-m2580-m6510",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "73244f98",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 210,
+          "y": 89
+        }
+      ]
+    }
+  ]
+}

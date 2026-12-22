@@ -1,0 +1,173 @@
+{
+  "id": "blackrock-powerplant-a",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/blackrock-powerplant-a/ground.svg",
+        "width": 889,
+        "height": 1116
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-22-m84",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51
+          },
+          "x": 108,
+          "y": 699
+        },
+        {
+          "id": "clothing-11-18",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Insulated Boots, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "chance": 70,
+          "x": 50,
+          "y": 188
+        },
+        {
+          "id": "clothing-114-27",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 566,
+          "y": 144
+        },
+        {
+          "id": "container-102-9",
+          "type": "container",
+          "name": "First Aid Kit",
+          "loot": "first-aid-kit-9c0e6b",
+          "x": 504,
+          "y": 233
+        },
+        {
+          "id": "container-115-15",
+          "type": "container",
+          "name": "Trash Can",
+          "loot": "trash-94e45c",
+          "x": 570,
+          "y": 204
+        },
+        {
+          "id": "container-111-23",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "loot": "file-cabinet-c48c5e",
+          "x": 553,
+          "y": 162
+        },
+        {
+          "id": "container-111-31",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Candy Bar.",
+          "x": 552,
+          "y": 123
+        },
+        {
+          "id": "container-109-40",
+          "type": "container",
+          "name": "Drawer",
+          "x": 542,
+          "y": 79
+        },
+        {
+          "id": "container-93-47",
+          "type": "container",
+          "name": "Locker",
+          "description": "3 of them here.",
+          "loot": "locker-324d10",
+          "x": 462,
+          "y": 46
+        },
+        {
+          "id": "door-23-m140",
+          "type": "door",
+          "name": "Way out",
+          "x": 113,
+          "y": 978
+        },
+        {
+          "id": "door-11-31",
+          "type": "door",
+          "name": "Way out",
+          "x": 50,
+          "y": 125
+        },
+        {
+          "id": "fire-and-light-99-m10",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 493,
+          "y": 327
+        },
+        {
+          "id": "fire-and-light-101-m8",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 500,
+          "y": 316
+        },
+        {
+          "id": "food-81-m106",
+          "type": "food",
+          "name": "Cup of Coffee",
+          "x": 400,
+          "y": 811
+        },
+        {
+          "id": "food-114-34",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "x": 569,
+          "y": 110
+        },
+        {
+          "id": "supplies-65-m125",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 321,
+          "y": 902
+        },
+        {
+          "id": "supplies-23-m92",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 113,
+          "y": 740
+        },
+        {
+          "id": "tool-101-49",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "x": 500,
+          "y": 35
+        }
+      ]
+    }
+  ]
+}

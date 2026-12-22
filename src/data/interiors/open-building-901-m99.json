@@ -1,0 +1,342 @@
+{
+  "id": "open-building-901-m99",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-901-m99/ground.svg",
+        "width": 538,
+        "height": 342
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-9021-m968",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15
+          },
+          "x": 310,
+          "y": 67
+        },
+        {
+          "id": "bed-9032-m1004",
+          "type": "bed",
+          "name": "Bed",
+          "x": 374,
+          "y": 242
+        },
+        {
+          "id": "bed-8989-m966",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "882cb7e4",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 150,
+          "y": 57
+        },
+        {
+          "id": "clothing-8989-m1001",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Insulated Boots, Leather Shoes, Mukluks, Running Shoes, Trail Boots, Work Boots.",
+          "chance": 70,
+          "x": 157,
+          "y": 236
+        },
+        {
+          "id": "clothing-9033-m997",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+          "x": 375,
+          "y": 206
+        },
+        {
+          "id": "collectible-9055-m991",
+          "type": "collectible",
+          "name": "Note",
+          "x": 486,
+          "y": 173
+        },
+        {
+          "id": "container-8990-m1008",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "bathroom-cabinet-9f3874",
+          "x": 164,
+          "y": 268
+        },
+        {
+          "id": "container-9047-m1010",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "cabinet-f1a33b",
+          "x": 448,
+          "y": 267
+        },
+        {
+          "id": "fire-and-light-9023-m1015",
+          "type": "fire-and-light",
+          "name": "Flashlight",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d2695aae",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 329,
+          "y": 299
+        },
+        {
+          "id": "fire-and-light-8989-m1010",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d2695aae",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 160,
+          "y": 281
+        },
+        {
+          "id": "fire-and-light-9051-m990",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 467,
+          "y": 171
+        },
+        {
+          "id": "fire-and-light-9051-m990-2",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "x": 463,
+          "y": 167
+        },
+        {
+          "id": "fire-and-light-9026-m972",
+          "type": "fire-and-light",
+          "name": "Flashlight",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d2695aae",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 338,
+          "y": 84
+        },
+        {
+          "id": "fire-and-light-9051-m970",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d2695aae",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 460,
+          "y": 68
+        },
+        {
+          "id": "fire-and-light-9020-m965",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "f28866ab",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 307,
+          "y": 49
+        },
+        {
+          "id": "food-9007-m976",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 244,
+          "y": 107
+        },
+        {
+          "id": "food-9007-m970",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 75,
+          "x": 238,
+          "y": 76
+        },
+        {
+          "id": "food-9019-m970",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 303,
+          "y": 75
+        },
+        {
+          "id": "medicine-9023-m1007",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "spots",
+            "group": "ff97becd",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 329,
+          "y": 261
+        },
+        {
+          "id": "stove-9054-m979",
+          "type": "stove",
+          "name": "Fire Place",
+          "x": 477,
+          "y": 114
+        },
+        {
+          "id": "supplies-8996-m1012",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 191,
+          "y": 287
+        },
+        {
+          "id": "supplies-9019-m1004",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint. Up to 3 of them here.",
+          "chance": 98,
+          "x": 306,
+          "y": 242
+        },
+        {
+          "id": "supplies-9036-m973",
+          "type": "supplies",
+          "name": "Newsprint",
+          "description": "3 of them here.",
+          "x": 388,
+          "y": 85
+        },
+        {
+          "id": "tool-8997-m1016",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "5356f24c",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 200,
+          "y": 309
+        },
+        {
+          "id": "tool-8979-m996",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "14dd2adf",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 106,
+          "y": 210
+        },
+        {
+          "id": "tool-9001-m966",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "5356f24c",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 212,
+          "y": 57
+        }
+      ]
+    }
+  ]
+}
