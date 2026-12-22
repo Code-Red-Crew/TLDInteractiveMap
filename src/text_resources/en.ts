@@ -369,6 +369,7 @@ export const en = {
     [MarkerType.Bear]: 'Bear',
     [MarkerType.Moose]: 'Moose',
     [MarkerType.Carcass]: 'Carcass',
+    [MarkerType.PlayerSpawn]: 'Player spawn',
     [MarkerType.RegionTransition]: 'Region transition',
     [MarkerType.RopeClimb]: 'Rope climb',
     [MarkerType.Door]: 'Door',

@@ -9,7 +9,7 @@ import { en as text } from '../src/text_resources/en';
 import { climbOffset, climbSize } from '../src/utils/climbOffset';
 import { ropeShape } from '../src/utils/ropeShape';
 import { expect, test } from './fixtures';
-import { mapImageBox } from './mapActions';
+import { mapImageBox, modeTab } from './mapActions';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import { openSidebar } from './sidebar';
 
@@ -78,6 +78,31 @@ test('lists items lying in the world in their own group', async ({ page }) => {
   await openSidebar(page);
   const items = `${text.groups[MarkerGroup.Items]} ${text.sidebar.count(0, 1)}`;
   await expect(page.getByRole('checkbox', { name: items })).toBeVisible();
+});
+
+test('says that a marker is where a new game can start', async ({ page }) => {
+  await clickMarker(page, 'sample-start');
+  await expect(page.locator('.leaflet-popup-content')).toContainText(
+    text.marker.kind(text.groups[MarkerGroup.Travel], text.types[MarkerType.PlayerSpawn]),
+  );
+});
+
+test('filters the starts of a new game by type and by difficulty', async ({ page }) => {
+  const type = text.types[MarkerType.PlayerSpawn];
+  await openSidebar(page);
+  await page
+    .getByRole('button', { name: text.sidebar.showTypes(text.groups[MarkerGroup.Travel]) })
+    .click();
+  const row = page
+    .getByRole('group', { name: text.sidebar.markers })
+    .getByRole('checkbox', { name: `${type} ${text.sidebar.count(0, 1)}` });
+  await row.uncheck();
+  await expectMarkers(page, region.markers.length - 1);
+  await row.check();
+  await expectMarkers(page, region.markers.length);
+
+  await modeTab(page, SurvivalMode.Misery).check();
+  await expect(row).toHaveCount(0);
 });
 
 test('the rope joins both ends of a climb, zoomed out and all the way in', async ({ page }) => {

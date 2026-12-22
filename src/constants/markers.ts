@@ -54,6 +54,7 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Bear]: MarkerGroup.Wildlife,
   [MarkerType.Moose]: MarkerGroup.Wildlife,
   [MarkerType.Carcass]: MarkerGroup.Wildlife,
+  [MarkerType.PlayerSpawn]: MarkerGroup.Travel,
   [MarkerType.RegionTransition]: MarkerGroup.Travel,
   [MarkerType.RopeClimb]: MarkerGroup.Travel,
   [MarkerType.Door]: MarkerGroup.Travel,
