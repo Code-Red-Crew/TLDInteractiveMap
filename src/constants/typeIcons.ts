@@ -72,6 +72,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
     'M9 14c0-2 1-3 3-3s3 1 3 3v5c0 3-6 3-6 0ZM10 12C6 13 2 10 2 4l3 3 1-4 2 5 2 3M14 12c4 1 8-2 8-8l-3 3-1-4-2 5-2 3',
   [MarkerType.Carcass]:
     'M3 12h18M7 12c0-4 1-6 2-7M7 12c0 4 1 6 2 7M11 12c0-4 .5-6 1-7M11 12c0 4 .5 6 1 7M15 12c0-3 0-5 .5-6M15 12c0 3 0 5 .5 6',
+  [MarkerType.PlayerSpawn]:
+    'M12 2.5a2.5 2.5 0 1 0 .01 0M8 14v-3q0-2 2-2h4q2 0 2 2v3M10 9v10M14 9v10M7 17c-6 1.5-4 4.5 5 4.5s11-3 5-4.5',
   [MarkerType.RegionTransition]: 'M12 4h7v16h-7M3 12h11M10 8l4 4-4 4',
   [MarkerType.RopeClimb]: 'M8 3c4 3-4 6 0 9s-4 6 0 9M16.5 20V5M12.5 9l4-4 4 4',
   [MarkerType.Door]: 'M6 21V3h12v18M3 21h18M14.5 12h.01',

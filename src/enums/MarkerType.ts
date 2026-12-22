@@ -53,6 +53,7 @@ export enum MarkerType {
   Moose = 'moose',
   Carcass = 'carcass',
 
+  PlayerSpawn = 'player-spawn',
   RegionTransition = 'region-transition',
   RopeClimb = 'rope-climb',
   Door = 'door',
