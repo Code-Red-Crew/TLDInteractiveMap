@@ -60,6 +60,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.Wood]: 'M6 8a3 4 0 1 0 .01 0M6 8h12a3 4 0 0 1 0 8H6M6 12h.01M12 12h4',
   [MarkerType.Coal]: 'M4 15l3-8 6-3 6 4 1 8-6 4H8ZM7 7l4 5 8-4M11 12l-1 8',
   [MarkerType.FishingSpot]: 'M2.5 12c4-6.5 10-6.5 14 0-4 6.5-10 6.5-14 0ZM16.5 12l5-4v8ZM7 11h.01',
+  [MarkerType.Beachcombing]:
+    'M3 20q2.25-2 4.5 0t4.5 0 4.5 0 4.5 0M12 16L4 9q1.5-4.5 8-5 6.5.5 8 5ZM12 16V4M12 16L8 5M12 16l4-11',
   [MarkerType.Deer]:
     'M12 21c-2 0-3-3-3-6 0-2 1-3 3-3s3 1 3 3c0 3-1 6-3 6ZM10 12C8 10 6 9 6 3M7 7.5L3 6M14 12c2-2 4-3 4-9M17 7.5L21 6',
   [MarkerType.Rabbit]:

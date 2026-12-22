@@ -429,6 +429,7 @@ export const en = {
     [MarkerType.Wood]: 'Wood',
     [MarkerType.Coal]: 'Coal',
     [MarkerType.FishingSpot]: 'Fishing spot',
+    [MarkerType.Beachcombing]: 'Beachcombing',
     [MarkerType.Deer]: 'Deer',
     [MarkerType.Rabbit]: 'Rabbit',
     [MarkerType.Wolf]: 'Wolf',

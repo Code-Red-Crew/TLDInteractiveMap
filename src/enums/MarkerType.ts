@@ -44,6 +44,7 @@ export enum MarkerType {
   Coal = 'coal',
   Stone = 'stone',
   FishingSpot = 'fishing-spot',
+  Beachcombing = 'beachcombing',
 
   Deer = 'deer',
   Rabbit = 'rabbit',
