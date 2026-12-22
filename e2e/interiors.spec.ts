@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import cabin from './interiors/sample-cabin.json' with { type: 'json' };
 import region from './regions/sample-region.json' with { type: 'json' };
-import { ROTATION_STEP } from '../src/constants/map';
+import { POPUP_PAN_PADDING_TOP_LEFT, ROTATION_STEP } from '../src/constants/map';
 import { FloorKind } from '../src/enums/FloorKind';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
@@ -46,6 +46,20 @@ test('the card of a building opens its inside, and closing it returns to the car
   await expect(inside(page)).toHaveCount(0);
   await expect(page.locator('.leaflet-popup-content')).toContainText(building.name);
   await expect(progress(page, 0, region.markers.length)).toBeAttached();
+});
+
+test('the card of a linked building stays below the search and the difficulties', async ({
+  page,
+}) => {
+  await page.goto(selectionSearch(region.id, building.id));
+  const card = page.locator('.leaflet-popup-content-wrapper');
+  const top = async () => (await card.boundingBox())?.y;
+  // Slightly askew, so its corner reaches a little further.
+  const highest = POPUP_PAN_PADDING_TOP_LEFT.y - 5;
+  await expect.poll(top).toBeGreaterThanOrEqual(highest);
+  // The limits of the map could pull it back up again after it had arrived.
+  await page.waitForTimeout(600);
+  expect(await top()).toBeGreaterThanOrEqual(highest);
 });
 
 test('stairs lead to the other floors and back', async ({ page }) => {
