@@ -5,9 +5,11 @@ import { selectionSearch } from '../src/utils/selection';
 import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 import { startSiteServer } from './siteServer';
+import { skipWelcome } from './welcome';
 
 let site: Awaited<ReturnType<typeof startSiteServer>>;
-test.beforeEach(async () => {
+test.beforeEach(async ({ context }) => {
+  await skipWelcome(context);
   site = await startSiteServer();
 });
 test.afterEach(() => site.stop());
