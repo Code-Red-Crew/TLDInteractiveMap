@@ -36,6 +36,8 @@ export const en = {
       'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',
     trademark:
       'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
+    analytics:
+      'Visits are counted with Cloudflare Web Analytics. It does not collect personal data.',
     noRegions: 'No regions available.',
   },
   welcome: {

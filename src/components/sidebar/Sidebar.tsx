@@ -35,6 +35,7 @@ export function Sidebar({ open, onOpenChange, summary, children }: SidebarProps)
         <footer className="legal">
           <p>{text.app.disclaimer}</p>
           <p>{text.app.trademark}</p>
+          <p>{text.app.analytics}</p>
         </footer>
       </div>
     </aside>
