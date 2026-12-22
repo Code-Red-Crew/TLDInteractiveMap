@@ -2,6 +2,10 @@
   "id": "sample-region",
   "name": "Sample Region",
   "image": { "src": "maps/sample-region.webp", "width": 2000, "height": 1500 },
+  "places": [
+    { "name": "Sample Lake", "x": 980, "y": 780 },
+    { "name": "North Ridge", "x": 1600, "y": 520 }
+  ],
   "markers": [
     {
       "id": "lakeside-cabin",
@@ -59,8 +63,18 @@
         "of": 3,
         "counts": { "pilgrim": 1, "voyageur": 1, "stalker": 1, "interloper": 1 }
       },
+      "loot": "sample-backpack",
       "x": 700,
       "y": 900
+    },
+    {
+      "id": "supply-crate",
+      "type": "container",
+      "name": "Supply crate",
+      "description": "Placeholder container with a long list.",
+      "loot": "sample-crate",
+      "x": 1300,
+      "y": 1350
     },
     {
       "id": "ridge-rope",

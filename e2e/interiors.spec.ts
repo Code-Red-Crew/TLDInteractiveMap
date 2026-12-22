@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import cabin from './interiors/sample-cabin.json' with { type: 'json' };
 import region from './regions/sample-region.json' with { type: 'json' };
+import { ROTATION_STEP } from '../src/constants/map';
 import { FloorKind } from '../src/enums/FloorKind';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
@@ -236,4 +237,56 @@ test('says how likely a thing is, and hides it with the other random ones', asyn
     page.getByRole('checkbox', { name: new RegExp(`^${text.sidebar.showRandom}`) }).uncheck(),
   );
   await expect(ground).toContainText('3');
+});
+
+test('the plan turns in steps, and its stairs stay upright and work', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await goInside(page, { floorId: 'ground' });
+  await expect(plan(page)).toBeVisible();
+  const turn = (name: string) => inside(page).getByRole('button', { name, exact: true }).click();
+  const angle = () =>
+    inside(page)
+      .locator('.map')
+      .evaluate((map) => getComputedStyle(map).rotate);
+
+  await turn(text.interior.turnRight);
+  expect(await angle()).toBe(`${ROTATION_STEP}deg`);
+  const stairs = stairsTo(page, FloorKind.Basement);
+  const scale = await stairs.evaluate(
+    (node: HTMLElement) => node.getBoundingClientRect().height / node.offsetHeight,
+  );
+  expect(scale).toBeCloseTo(1, 1);
+
+  const isWhole = async () => {
+    const image = await plan(page).boundingBox();
+    const frame = await inside(page).locator('.map-frame').boundingBox();
+    if (!image || !frame) return false;
+    return (
+      image.x >= frame.x - 1 &&
+      image.y >= frame.y - 1 &&
+      image.x + image.width <= frame.x + frame.width + 1 &&
+      image.y + image.height <= frame.y + frame.height + 1
+    );
+  };
+  await expect.poll(isWhole).toBe(true);
+
+  // The next floor is turned the same way.
+  await stairs.click();
+  await expect(floorTab(page, FloorKind.Basement)).toBeChecked();
+  expect(await angle()).toBe(`${ROTATION_STEP}deg`);
+  await expect.poll(isWhole).toBe(true);
+  await turn(text.interior.planUpright);
+  expect(await angle()).toBe('0deg');
+});
+
+test('the list of floors takes only the room it needs', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones have the floors above the plan');
+  await goInside(page, { floorId: 'ground' });
+  await expect(plan(page)).toBeVisible();
+  const map = await inside(page).locator('.map-frame').boundingBox();
+  const floors = await inside(page).locator('.interior-rail').boundingBox();
+  if (!map || !floors) throw new Error('The plan is not visible');
+  // It lies over the corner of the plan, and ends below the last floor.
+  expect(floors.x + floors.width).toBeLessThanOrEqual(map.x + map.width + 1);
+  expect(floors.height).toBeLessThan(map.height * 0.6);
 });

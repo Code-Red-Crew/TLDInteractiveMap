@@ -3,16 +3,19 @@ import { memo, useLayoutEffect, useRef } from 'react';
 import { Popup, useMap, useMapEvents } from 'react-leaflet';
 import { ICON_PIXELS } from '../../constants/markers';
 import type { Interior } from '../../data/interiorSchema';
+import type { LootList } from '../../data/lootSchema';
 import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
 import type { MarkerType } from '../../enums/MarkerType';
+import type { SurvivalMode } from '../../enums/SurvivalMode';
 import type { Editor } from '../../types/editor';
 import type { Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
 import { entranceFloor } from '../../utils/interiors';
 import { isOwnMarker } from '../../utils/ownMarkers';
 import { InteriorPeek } from '../interior/InteriorPeek';
+import { LootTable } from './LootTable';
 import { MarkerDetails } from './MarkerDetails';
 import { turnPopupPan } from './turnPopupPan';
 
@@ -24,10 +27,16 @@ interface MarkerPopupProps {
   image: Size;
   marker: Marker;
   note: string | undefined;
+  /** What it can hold by chance, if it is a container. */
+  loot: LootList | undefined;
+  /** The player's difficulty, if they chose one. */
+  mode: SurvivalMode | undefined;
   isFound: boolean;
   iconSize: IconSize;
   /** Degrees the map is turned clockwise. */
   rotation: number;
+  /** Screen pixels kept free on the right side of the map. */
+  roomRight: number;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
   onHideType: (type: MarkerType) => void;
@@ -50,9 +59,12 @@ export const MarkerPopup = memo(function MarkerPopup({
   image,
   marker,
   note,
+  loot,
+  mode,
   isFound,
   iconSize,
   rotation,
+  roomRight,
   onToggleFound,
   onEdit,
   onHideType,
@@ -67,8 +79,8 @@ export const MarkerPopup = memo(function MarkerPopup({
 
   // Before the popup opens, which is when it first moves the map.
   useLayoutEffect(() => {
-    if (popup.current) turnPopupPan(popup.current, map, rotation);
-  }, [map, rotation]);
+    if (popup.current) turnPopupPan(popup.current, map, rotation, roomRight);
+  }, [map, rotation, roomRight]);
 
   useMapEvents({
     click: onClose,
@@ -107,6 +119,7 @@ export const MarkerPopup = memo(function MarkerPopup({
         }}
         onReport={onReport}
         onClose={onClose}
+        loot={loot && <LootTable loot={loot} modes={marker.modes} mode={mode} />}
       >
         {interior && onLookInside && (
           <InteriorPeek

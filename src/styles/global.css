@@ -504,6 +504,47 @@ legend {
   font: 1.25rem/1.2 var(--font-hand);
 }
 
+/* What a container can hold: a list that scrolls, so the card keeps its size. */
+.loot {
+  margin-top: 0.6rem;
+  border-top: 1px dashed #9c9282;
+  padding-top: 0.5rem;
+}
+
+.loot h3 {
+  margin: 0;
+  color: var(--card-muted);
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.loot ul {
+  max-height: 8.5rem;
+  margin: 0.3rem 0 0;
+  padding: 0 0.5rem 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.loot li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.loot .count {
+  color: var(--card-ink);
+  font: 0.75rem var(--font-mono);
+  white-space: nowrap;
+}
+
+.loot p {
+  color: var(--card-muted);
+  font-size: 0.75rem;
+}
+
 /* Pencil line for the player's note. */
 .note-button {
   display: block;
@@ -697,8 +738,55 @@ legend {
 /* While the map glides to another zoom, the image and tiles are only stretched; drawing them sharply at
    every size on the way takes most of the graphics card's time. They are drawn again when it stops. */
 .map.is-gliding .leaflet-image-layer,
+.map.is-gliding .paper-grain,
 .map.is-gliding .leaflet-tile-container {
   will-change: transform;
+}
+
+/* A drawing of ours that repeats: see design/render-grain.mjs. */
+.paper-grain {
+  position: absolute;
+  background: url('/paper-grain.webp');
+  pointer-events: none;
+}
+
+/* Text on the map, centred on its point by the inner element. */
+.map-label > span {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: calc(-1 * var(--map-rotation, 0deg));
+  transition: rotate var(--map-turn-time);
+  white-space: nowrap;
+}
+
+/* Pencil on paper: the paper shows around the letters, so they can be read over trees and slopes. */
+.place-name {
+  color: #33291f;
+  font: 500 var(--place-name-size, 1rem) / 1 var(--font-hand);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px rgb(206 195 170 / 85%);
+}
+
+/* Around the map, on the bare paper. */
+.grid-label {
+  color: #4a443a;
+  font: 500 0.85rem/1 var(--font-mono);
+}
+
+.grid-label.is-top > span {
+  translate: -50% calc(-50% - 1rem);
+}
+
+.grid-label.is-bottom > span {
+  translate: -50% calc(-50% + 1rem);
+}
+
+.grid-label.is-left > span {
+  translate: calc(-50% - 1rem) -50%;
+}
+
+.grid-label.is-right > span {
+  translate: calc(-50% + 1rem) -50%;
 }
 
 /* Leaflet adds up the colours of tiles where they overlap, which hides gaps when nothing lies below them. Here
@@ -1312,6 +1400,8 @@ dialog h2 {
   /* Not hidden: that can still be scrolled, such as when something inside gets focus. */
   overflow: clip;
   container-type: size;
+  /* What lies over the map stays below what lies over the whole frame, such as the sheet of a building. */
+  isolation: isolate;
 }
 
 /*
@@ -1333,18 +1423,24 @@ dialog h2 {
   background: var(--paper);
 }
 
-/* Controls and panels: turned back and the size of the frame, so they sit where they always do. */
+/* On the way it passes other angles. The diagonal covers the frame at all of them. */
+.map.is-turning {
+  width: hypot(100cqw, 100cqh);
+  height: hypot(100cqw, 100cqh);
+}
+
+/* Controls and panels lie beside the map on the page, so they do not turn; see `MapOverlay`. */
 .map-overlay,
-.map > .leaflet-control-container {
+.map-frame > .leaflet-control-container {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   z-index: 1000;
-  width: 100cqw;
-  height: 100cqh;
-  translate: -50% -50%;
-  rotate: calc(-1 * var(--map-rotation, 0deg));
-  transition: rotate var(--map-turn-time);
+  /* The map's own text style (leaflet.css), which they are outside of. */
+  font:
+    0.75rem/1.5 'Helvetica Neue',
+    Arial,
+    Helvetica,
+    sans-serif;
   pointer-events: none;
 }
 
@@ -1613,6 +1709,10 @@ dialog h2 {
 
   .region-name {
     font-size: 2.5rem;
+  }
+
+  .loot ul {
+    max-height: 6rem;
   }
 
   .app {

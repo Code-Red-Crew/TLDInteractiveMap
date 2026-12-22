@@ -3,7 +3,7 @@ import { removeMap, savedMap, saveMap } from './offlineMaps';
 import type { RegionSummary } from './regions';
 
 const image = { src: 'maps/lake.webp?v=1', width: 10, height: 10 };
-const data = { region: { id: 'lake', name: 'Lake', image, markers: [] }, interiors: [] };
+const data = { region: { id: 'lake', name: 'Lake', image, markers: [] }, interiors: [], loot: {} };
 const summary = (version: string): RegionSummary => ({
   id: 'lake',
   name: 'Lake',

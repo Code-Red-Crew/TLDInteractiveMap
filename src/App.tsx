@@ -6,9 +6,11 @@ import { MarkerEditor } from './components/editor/MarkerEditor';
 import { InteriorView } from './components/interior/InteriorView';
 import { Drawings } from './components/map/Drawings';
 import { MapClicks } from './components/map/MapClicks';
+import { MapGrid } from './components/map/MapGrid';
 import { MapView } from './components/map/MapView';
 import { ModeTabs } from './components/map/ModeTabs';
 import { PhoneSearch } from './components/map/PhoneSearch';
+import { PlaceNames } from './components/map/PlaceNames';
 import { RunsBackup } from './components/runs/RunsBackup';
 import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
@@ -20,6 +22,7 @@ import { FeedbackLine } from './components/sidebar/FeedbackLine';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
+import { MapDetailsField } from './components/sidebar/MapDetailsField';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { OfflineMapList } from './components/sidebar/OfflineMapList';
 import { OfflineSummary } from './components/sidebar/OfflineSummary';
@@ -32,7 +35,9 @@ import { Sidebar } from './components/sidebar/Sidebar';
 import { Dialog } from './components/ui/Dialog';
 import { AREA_DEFAULT_COLOR } from './constants/areas';
 import { MARKER_TYPES } from './constants/markers';
+import { ALL_MODES } from './constants/modes';
 import { ROUTE_DEFAULT_COLOR } from './constants/routes';
+import { TOOL_ICONS } from './constants/toolIcons';
 import type { Floor } from './data/interiorSchema';
 import { regions } from './data/regions';
 import type { Marker, Region } from './data/schema';
@@ -104,12 +109,13 @@ export function App() {
   const { id, name, image } = summary;
   // The map and the player's own markers are shown while the rest loads.
   const region: Region = withOwnMarkers(
-    { id, name, image, markers: [...regionData.markers] },
+    { id, name, image, places: [...regionData.places], markers: [...regionData.markers] },
     progress.progress,
   );
   const { marker: selected, inside } = findSelection(address, region, regionData.interiors);
   const types = inside ? indoorTypes : outdoorTypes;
   const { runs, run } = progress;
+  const mode = run.mode === ALL_MODES ? undefined : run.mode;
   const markers = markersInMode(region.markers, run.mode);
   const notes = run.notes[region.id] ?? {};
   const foundIds = new Set(run.found[region.id]);
@@ -284,6 +290,12 @@ export function App() {
             />
           </>
         )}
+        <MapDetailsField
+          showPlaceNames={settings.showPlaceNames}
+          showPaperGrain={settings.showPaperGrain}
+          hasPlaceNames={!inside && region.places.length > 0}
+          onChange={changeSettings}
+        />
         <IconSizeSelect
           value={settings.iconSize}
           onChange={(iconSize) => changeSettings({ iconSize })}
@@ -318,7 +330,16 @@ export function App() {
         foundIds={foundIds}
         iconSize={settings.iconSize}
         notes={notes}
+        loot={regionData.loot}
+        mode={mode}
+        showGrain={settings.showPaperGrain}
         rotation={rotation}
+        rotationButtons={{
+          upright: text.map.northUp,
+          uprightIcon: TOOL_ICONS.north,
+          left: text.map.turnLeft,
+          right: text.map.turnRight,
+        }}
         onRotate={setRotation}
         // While drawing, a tap on a marker uses its position.
         onSelect={(marker) =>
@@ -329,6 +350,14 @@ export function App() {
         onEdit={setEditor}
         onHideType={outdoorTypes.remove}
         onReport={openFeedback}
+        labels={
+          <>
+            <MapGrid image={image} />
+            {settings.showPlaceNames && (
+              <PlaceNames places={region.places} image={image} rotation={rotation} />
+            )}
+          </>
+        }
       >
         <Drawings
           image={region.image}
@@ -363,7 +392,10 @@ export function App() {
           shownOn={shownOn}
           foundIds={foundIds}
           notes={notes}
+          loot={regionData.loot}
+          mode={mode}
           iconSize={settings.iconSize}
+          showGrain={settings.showPaperGrain}
           onFloorChange={(floorId) => select(region.id, inside.building.id, { floorId })}
           onSelect={({ id }) =>
             select(region.id, inside.building.id, {

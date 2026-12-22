@@ -21,6 +21,8 @@ interface MarkerDetailsProps {
   /** Tells the makers of the map that the marker is wrong. */
   onReport: () => void;
   onClose: () => void;
+  /** What it can hold by chance. A long list, so it comes after what the player can do. */
+  loot?: ReactNode;
   /** More about the marker, shown under its texts. */
   children?: ReactNode;
 }
@@ -36,6 +38,7 @@ export function MarkerDetails({
   onHideType,
   onReport,
   onClose,
+  loot,
   children,
 }: MarkerDetailsProps) {
   const modeNames = (list: readonly SurvivalMode[]) => list.map((mode) => text.modes[mode]);
@@ -79,6 +82,7 @@ export function MarkerDetails({
           </span>
         )}
       </div>
+      {loot}
       <div className="marker-links">
         {/* Nobody else has the player's own markers, so a link to one would not work. */}
         {!isOwn && (

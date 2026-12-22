@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { fromLatLng, imageBounds, isInside, toLatLng } from './coordinates';
+import { fromLatLng, imageBounds, isInside, panBounds, toLatLng } from './coordinates';
 
 const image = { width: 2000, height: 1000 };
 
@@ -29,5 +29,17 @@ test('bounds cover the whole image', () => {
   expect(imageBounds(image)).toEqual([
     [0, 0],
     [1000, 2000],
+  ]);
+});
+
+test('the view can go past the map by half its size, or by the room it is given', () => {
+  const map = { width: 4000, height: 2000 };
+  expect(panBounds(map)).toEqual([
+    [-1000, -2000],
+    [3000, 6000],
+  ]);
+  expect(panBounds(map, 5600)).toEqual([
+    [-5600, -5600],
+    [7600, 9600],
   ]);
 });

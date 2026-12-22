@@ -1,5 +1,13 @@
-import { expect, test } from 'vitest';
-import { isNorthUp, northUp, pointInTurnedBox, rotatePoint } from './rotation';
+import { describe, expect, test } from 'vitest';
+import {
+  acrossTurned,
+  isNorthUp,
+  northUp,
+  pointInTurnedBox,
+  rotatePoint,
+  turnedSize,
+  wholeImageZoom,
+} from './rotation';
 
 const closeTo = ({ x, y }: { x: number; y: number }) => ({
   x: expect.closeTo(x, 9),
@@ -40,4 +48,37 @@ test('knows when north is up', () => {
   expect(isNorthUp(0)).toBe(true);
   expect(isNorthUp(-720)).toBe(true);
   expect(isNorthUp(15)).toBe(false);
+});
+
+describe('acrossTurned', () => {
+  const plan = { width: 400, height: 200 };
+
+  test.each([
+    [0, 0],
+    [90, 1],
+    [180, 1],
+    [270, 0],
+    [45, 0.5 + (-200 + 100) / (200 + 100) / 2],
+  ])('finds the top-left corner of a plan turned by %i degrees', (degrees, across) => {
+    expect(acrossTurned({ x: 0, y: 0 }, plan, degrees)).toBeCloseTo(across);
+  });
+
+  test('the middle stays in the middle', () => {
+    expect(acrossTurned({ x: 200, y: 100 }, plan, 135)).toBeCloseTo(0.5);
+  });
+});
+
+test('a turned box takes up the room of its corners', () => {
+  const quarter = turnedSize({ width: 400, height: 200 }, 90);
+  expect(quarter.width).toBeCloseTo(200);
+  expect(quarter.height).toBeCloseTo(400);
+  expect(turnedSize({ width: 100, height: 100 }, 45).width).toBeCloseTo(Math.SQRT2 * 100);
+});
+
+test('finds the zoom that shows a whole image, also when it is turned', () => {
+  const frame = { width: 400, height: 400 };
+  expect(wholeImageZoom({ width: 800, height: 400 }, frame, 0)).toBe(-1);
+  expect(wholeImageZoom({ width: 400, height: 400 }, frame, 45)).toBe(-0.5);
+  // Never past the limits of the map.
+  expect(wholeImageZoom({ width: 1, height: 1 }, frame, 0)).toBe(3);
 });

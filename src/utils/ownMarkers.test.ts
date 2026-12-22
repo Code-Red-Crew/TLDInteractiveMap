@@ -11,6 +11,7 @@ const lake: Region = {
   id: 'lake',
   name: 'Lake',
   image: { src: 'maps/lake.webp', width: 100, height: 100 },
+  places: [],
   markers: [cave],
 };
 const rifle: Marker = {

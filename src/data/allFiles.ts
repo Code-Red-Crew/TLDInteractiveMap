@@ -1,4 +1,6 @@
 import { interiorSchema } from './interiorSchema';
+import lootFile from './loot.json';
+import { lootListsSchema } from './lootSchema';
 import { parseFiles } from './parseFiles';
 import { regionSchema } from './schema';
 
@@ -13,3 +15,5 @@ export const allInteriors = parseFiles(
   import.meta.glob('./interiors/*.json', { eager: true, import: 'default' }),
   interiorSchema,
 );
+
+export const allLoot = lootListsSchema.parse(lootFile);

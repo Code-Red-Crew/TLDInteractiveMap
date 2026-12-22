@@ -1,11 +1,12 @@
 import regionList from 'virtual:regions';
 import * as z from 'zod';
 import { interiorSchema } from './interiorSchema';
+import { lootListsSchema } from './lootSchema';
 import { regionSchema, type Region } from './schema';
 
 /** What is known of a region before it is opened. */
 export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
-  /** Path of the file with its markers and interiors. */
+  /** Path of the file with its markers, interiors and loot. */
   dataSrc: string;
   /** Changes with anything in the region. */
   version: string;
@@ -16,6 +17,8 @@ export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
 const regionDataSchema = z.strictObject({
   region: regionSchema,
   interiors: z.array(interiorSchema),
+  /** What the containers of the region and its buildings can hold. */
+  loot: lootListsSchema,
 });
 
 export type RegionData = z.infer<typeof regionDataSchema>;

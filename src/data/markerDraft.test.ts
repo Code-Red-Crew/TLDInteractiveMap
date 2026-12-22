@@ -18,6 +18,7 @@ const region: Region = {
   id: 'test',
   name: 'Test',
   image: { src: 'maps/test.webp', width: 100, height: 100 },
+  places: [],
   markers: [],
 };
 
