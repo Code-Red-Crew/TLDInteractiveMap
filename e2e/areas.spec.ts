@@ -3,6 +3,7 @@ import { DRAWING_COLOR_VALUES } from '../src/constants/drawings';
 import { DrawingColor } from '../src/enums/DrawingColor';
 import { EditorKind } from '../src/enums/EditorKind';
 import { en as text } from '../src/text_resources/en';
+import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
 import { clickMarker } from './markers';
@@ -55,7 +56,7 @@ test('a tap inside an area opens it', async ({ page }) => {
   await clickMap(page, 0.33, 0.86);
   const form = dialog(page, EditorKind.Area);
   await expect(form.getByLabel(text.editor.name, { exact: true })).toHaveValue('Bears');
-  await form.getByRole('combobox').selectOption(DrawingColor.Purple);
+  await choose(form.getByRole('combobox'), text.drawings.colors[DrawingColor.Purple]);
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(areas(page)).toHaveAttribute('stroke', DRAWING_COLOR_VALUES[DrawingColor.Purple]);
 });

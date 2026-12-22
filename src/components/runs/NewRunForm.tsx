@@ -25,7 +25,7 @@ export function NewRunForm({ onCreate }: NewRunFormProps) {
         onChange={setName}
       />
       <ModeSelect value={mode} onChange={setMode} />
-      <Button disabled={!name.trim()} onClick={() => onCreate(name.trim(), mode)}>
+      <Button isPrimary disabled={!name.trim()} onClick={() => onCreate(name.trim(), mode)}>
         {text.runs.create}
       </Button>
     </fieldset>

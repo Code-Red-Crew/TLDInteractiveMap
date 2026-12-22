@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
+import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
@@ -46,9 +47,10 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
 test('switches between the game regions', async ({ page }) => {
   await page.goto('./');
   await openSidebar(page);
-  await page
-    .getByRole('combobox', { name: text.sidebar.region, exact: true })
-    .selectOption(pleasantValley.id);
+  await choose(
+    page.getByRole('combobox', { name: text.sidebar.region, exact: true }),
+    pleasantValley.name,
+  );
   await expect(mapImage(page)).toHaveAttribute('src', addressOf(pleasantValley.image.src));
   await expect(mapImage(page)).toHaveJSProperty('naturalWidth', pleasantValley.image.width / 2);
 });

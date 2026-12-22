@@ -52,6 +52,7 @@ export function ShareForm({ regionId, markers, routes, areas }: ShareFormProps) 
       )}
       {isTooLong && <p role="status">{text.share.tooLong}</p>}
       <CopyButton
+        isPrimary
         value={link ?? ''}
         label={text.share.copy}
         copiedMessage={text.share.copied}
