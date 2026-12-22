@@ -1,0 +1,443 @@
+{
+  "id": "ash-wood-cabin-a",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/ash-wood-cabin-a/ground.svg",
+        "width": 270,
+        "height": 440
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m1-m35",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 133,
+          "y": 395
+        },
+        {
+          "id": "ammunition-m6-14",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 108,
+          "y": 152
+        },
+        {
+          "id": "ammunition-m13-28",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 76,
+          "y": 80
+        },
+        {
+          "id": "ammunition-m17-30",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 52,
+          "y": 72
+        },
+        {
+          "id": "bed-11-m22",
+          "type": "bed",
+          "name": "Bed",
+          "x": 195,
+          "y": 332
+        },
+        {
+          "id": "clothing-m16-m36",
+          "type": "clothing",
+          "name": "Sweater",
+          "description": "1 of: Light Shell, Mackinaw Jacket, Thick Wool Sweater, Thin Wool Sweater.",
+          "x": 59,
+          "y": 398
+        },
+        {
+          "id": "clothing-9-m16",
+          "type": "clothing",
+          "name": "Combat Pants",
+          "modes": ["interloper", "misery"],
+          "x": 182,
+          "y": 302
+        },
+        {
+          "id": "clothing-6-m13",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 75,
+          "x": 168,
+          "y": 284
+        },
+        {
+          "id": "clothing-m15-5",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 61,
+          "y": 197
+        },
+        {
+          "id": "clothing-m19-29",
+          "type": "clothing",
+          "name": "Scarf",
+          "description": "1 of: Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "chance": 70,
+          "x": 43,
+          "y": 75
+        },
+        {
+          "id": "container-m4-m34",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "end-table-b75e07",
+          "x": 120,
+          "y": 391
+        },
+        {
+          "id": "container-7-m32",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "0c857643",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "metal-box-988fae",
+          "x": 176,
+          "y": 378
+        },
+        {
+          "id": "container-12-m22",
+          "type": "container",
+          "name": "Suitcase",
+          "random": {
+            "kind": "layouts",
+            "group": "0c857643",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "suitcase-ad2207",
+          "x": 196,
+          "y": 331
+        },
+        {
+          "id": "container-18-9",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "wardrobeouter-b3ba49",
+          "x": 228,
+          "y": 177
+        },
+        {
+          "id": "container-17-24",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "0c857643",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-d3613c",
+          "x": 226,
+          "y": 102
+        },
+        {
+          "id": "door-m22-m11",
+          "type": "door",
+          "name": "Way out",
+          "x": 29,
+          "y": 277
+        },
+        {
+          "id": "fire-and-light-m19-21",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 46,
+          "y": 114
+        },
+        {
+          "id": "fire-and-light-m8-33",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "x": 100,
+          "y": 55
+        },
+        {
+          "id": "firearm-0-m35",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 139,
+          "y": 393
+        },
+        {
+          "id": "firearm-m8-14",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 100,
+          "y": 152
+        },
+        {
+          "id": "food-m7-11",
+          "type": "food",
+          "name": "Dog Food",
+          "modes": ["interloper", "misery"],
+          "x": 103,
+          "y": 163
+        },
+        {
+          "id": "food-20-27",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "x": 238,
+          "y": 86
+        },
+        {
+          "id": "food-m13-33",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "x": 75,
+          "y": 57
+        },
+        {
+          "id": "food-m11-36",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "x": 83,
+          "y": 41
+        },
+        {
+          "id": "food-m12-37",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "x": 77,
+          "y": 36
+        },
+        {
+          "id": "medicine-m2-m37",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 70,
+          "x": 129,
+          "y": 405
+        },
+        {
+          "id": "stove-0-36",
+          "type": "stove",
+          "name": "Fire Place",
+          "x": 138,
+          "y": 38
+        },
+        {
+          "id": "supplies-m5-m35",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 115,
+          "y": 396
+        },
+        {
+          "id": "supplies-m6-m35",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "random": {
+            "kind": "layouts",
+            "group": "a6b90f48",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 110,
+          "y": 394
+        },
+        {
+          "id": "supplies-m20-7",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint.",
+          "chance": 70,
+          "x": 40,
+          "y": 184
+        },
+        {
+          "id": "supplies-18-20",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "random": {
+            "kind": "layouts",
+            "group": "a6b90f48",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 226,
+          "y": 121
+        },
+        {
+          "id": "supplies-m19-25",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "random": {
+            "kind": "layouts",
+            "group": "a6b90f48",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 45,
+          "y": 93
+        },
+        {
+          "id": "supplies-m17-26",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "random": {
+            "kind": "layouts",
+            "group": "a6b90f48",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 52,
+          "y": 89
+        },
+        {
+          "id": "tool-m21-m20",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "layouts",
+            "group": "f15d1197",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 31,
+          "y": 320
+        },
+        {
+          "id": "tool-16-m10",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "layouts",
+            "group": "f15d1197",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 217,
+          "y": 271
+        },
+        {
+          "id": "tool-17-31",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "layouts",
+            "group": "f15d1197",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 226,
+          "y": 65
+        },
+        {
+          "id": "wood-m14-38",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 70,
+          "y": 31
+        }
+      ]
+    }
+  ]
+}
