@@ -1,0 +1,179 @@
+{
+  "id": "open-vehicle-m679-m187",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m679-m187/ground.svg",
+        "width": 667,
+        "height": 307
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m6832-m1869",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 144,
+          "y": 246
+        },
+        {
+          "id": "clothing-m6768-m1894",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 492,
+          "y": 242
+        },
+        {
+          "id": "container-m6834-m1866",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 50,
+          "loot": "plastic-box-501c29",
+          "x": 132,
+          "y": 236
+        },
+        {
+          "id": "corpse-m6824-m1847",
+          "type": "corpse",
+          "name": "Corpse",
+          "description": "Always holds: Go! Energy Drink (only in Pilgrim, Voyageur, Stalker).",
+          "random": {
+            "kind": "spots",
+            "group": "6a46772d",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-e72580",
+          "x": 137,
+          "y": 123
+        },
+        {
+          "id": "food-m6759-m1898",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 538,
+          "y": 244
+        },
+        {
+          "id": "food-m6767-m1889",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 487,
+          "y": 217
+        },
+        {
+          "id": "knife-m6831-m1853",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "6a46772d",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 118,
+          "y": 169
+        },
+        {
+          "id": "medicine-m6808-m1880",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["interloper", "misery"],
+          "x": 279,
+          "y": 250
+        },
+        {
+          "id": "medicine-m6782-m1866",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 369,
+          "y": 130
+        },
+        {
+          "id": "supplies-m6825-m1871",
+          "type": "supplies",
+          "name": "Advanced Guns Guns Guns!",
+          "x": 182,
+          "y": 240
+        },
+        {
+          "id": "supplies-m6820-m1865",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 196,
+          "y": 206
+        },
+        {
+          "id": "supplies-m6782-m1862",
+          "type": "supplies",
+          "name": "Frontier Shooting Guide",
+          "x": 363,
+          "y": 111
+        },
+        {
+          "id": "supplies-m6800-m1848",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Fresh Leather, Newsprint.",
+          "chance": 65,
+          "x": 253,
+          "y": 82
+        },
+        {
+          "id": "supplies-m6793-m1851",
+          "type": "supplies",
+          "name": "Advanced Guns Guns Guns!",
+          "x": 286,
+          "y": 61
+        },
+        {
+          "id": "tool-m6780-m1891",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "0492a3e3",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 426,
+          "y": 241
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { TileLayer, type Coords, type TileLayerOptions } from 'leaflet';
+import { Point, TileLayer, type Coords, type TileLayerOptions } from 'leaflet';
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import { TILES_MIN_ZOOM } from '../../constants/map';
@@ -37,7 +37,8 @@ export function RegionTiles({ grid, width, height, onLoadingChange }: RegionTile
 
   useEffect(() => {
     const layer = new GridTileLayer(grid, import.meta.env.BASE_URL, {
-      tileSize: width / grid.count,
+      // A map that is wider than high has tiles of that shape.
+      tileSize: new Point(width / grid.count, height / grid.count),
       // Zoomed further out the whole image is sharp enough; Leaflet then hides the tiles but keeps the layer.
       minZoom: TILES_MIN_ZOOM,
       minNativeZoom: 0,
