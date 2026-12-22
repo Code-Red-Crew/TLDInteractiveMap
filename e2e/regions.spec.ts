@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
-import mountainTown from '../src/data/regions/mountain-town.json' with { type: 'json' };
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
+import { otherRegions } from './gameRegions';
 import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
@@ -45,7 +45,7 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
   await expect(mapImage(page)).toBeVisible();
 });
 
-for (const region of [pleasantValley, mountainTown]) {
+for (const region of otherRegions) {
   test(`switches to ${region.name}`, async ({ page }) => {
     await page.goto('./');
     await openSidebar(page);
