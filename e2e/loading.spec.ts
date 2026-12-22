@@ -2,8 +2,11 @@ import { expect, test, type Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { skipWelcome } from './welcome';
 
 // Not the shared fixture: it fails a test for the error that a blocked image causes.
+
+test.beforeEach(({ context }) => skipWelcome(context));
 
 // The addresses end with a version.
 const image = `**/${mysteryLake.image.src}?*`;

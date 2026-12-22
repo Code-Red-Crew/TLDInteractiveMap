@@ -12,6 +12,7 @@ import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
 import { clickMarkerAt, expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
+import { skipWelcome } from './welcome';
 
 const routes = (page: Page) => page.locator('path.route');
 const received = (page: Page) => page.getByRole('dialog', { name: text.share.receivedTitle });
@@ -62,7 +63,9 @@ test('a friend can open the link and add what it holds', async ({ page, context,
   await expect(dialog.getByRole('status')).toHaveText(text.share.copied);
   const link = await page.evaluate(() => navigator.clipboard.readText());
 
-  const friend = await (await browser.newContext()).newPage();
+  const friendContext = await browser.newContext();
+  await skipWelcome(friendContext);
+  const friend = await friendContext.newPage();
   await friend.goto(link);
   await expect(received(friend)).toContainText('My rifle');
   await expect(received(friend)).not.toContainText('Not for you');
@@ -77,7 +80,7 @@ test('a friend can open the link and add what it holds', async ({ page, context,
   await expectMarkers(friend, region.markers.length + 1);
   await expect(received(friend)).toBeHidden();
   expect(friend.url()).not.toContain('#');
-  await friend.context().close();
+  await friendContext.close();
 });
 
 test('nothing is added when the player declines', async ({ page }) => {

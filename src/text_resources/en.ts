@@ -38,6 +38,12 @@ export const en = {
       'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
     noRegions: 'No regions available.',
   },
+  welcome: {
+    title: 'Work in progress',
+    message:
+      'This map is still being made. You may run into bugs, slow moments or missing details. Thank you for your patience!',
+    close: 'Got it',
+  },
   update: {
     ready: 'A new version is ready.',
     reload: 'Reload',

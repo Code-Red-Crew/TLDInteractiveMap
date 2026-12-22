@@ -76,7 +76,10 @@ test('still works, and says so, when the browser blocks saving', async ({ page }
       },
     });
   });
-  await markFound(page, 'deer-clearing');
+  await page.goto(selectionSearch(region.id, 'deer-clearing'));
+  // Without storage every visit is a first one.
+  await button(page, text.welcome.close).click();
+  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
   await expect(progress(page, 1)).toBeAttached();
   await expect(page.getByText(text.found.notSaved)).toBeAttached();
 });
