@@ -1,0 +1,481 @@
+{
+  "id": "open-building-m440-m571",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "loft",
+      "kind": "loft",
+      "plan": {
+        "src": "interiors/open-building-m440-m571/loft.svg",
+        "width": 1552,
+        "height": 2630
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 774,
+          "y": 2166
+        },
+        {
+          "to": "ground",
+          "x": 725,
+          "y": 1119
+        }
+      ],
+      "markers": [
+        {
+          "id": "container-m4214-m5829",
+          "type": "container",
+          "name": "Plastic Container",
+          "loot": "plastic-box-0fe243",
+          "x": 1016,
+          "y": 2468
+        },
+        {
+          "id": "container-m4392-m5634",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-00fbee",
+          "x": 1078,
+          "y": 1146
+        },
+        {
+          "id": "container-m4569-m5680",
+          "type": "container",
+          "name": "First Aid Kit",
+          "description": "Always holds: Emergency Stim (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "first-aid-kit-35e2f6",
+          "x": 289,
+          "y": 683
+        },
+        {
+          "id": "fire-and-light-m4355-m5761",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 759,
+          "y": 1730
+        },
+        {
+          "id": "fire-and-light-m4344-m5664",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 1140,
+          "y": 1424
+        },
+        {
+          "id": "food-m4388-m5561",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 1347,
+          "y": 904
+        },
+        {
+          "id": "supplies-m4372-m5607",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 1245,
+          "y": 1125
+        },
+        {
+          "id": "supplies-m4385-m5564",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 1348,
+          "y": 924
+        },
+        {
+          "id": "supplies-m4583-m5667",
+          "type": "supplies",
+          "name": "Dusting Sulfur",
+          "random": {
+            "kind": "spots",
+            "group": "0f796f1f",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "x": 288,
+          "y": 590
+        },
+        {
+          "id": "wood-m4367-m5606",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 1265,
+          "y": 1139
+        },
+        {
+          "id": "wood-m4459-m5586",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 1009,
+          "y": 743
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m440-m571/ground.svg",
+        "width": 1552,
+        "height": 2630
+      },
+      "stairs": [
+        {
+          "to": "loft",
+          "x": 1346,
+          "y": 2485
+        },
+        {
+          "to": "loft",
+          "x": 581,
+          "y": 1097
+        }
+      ],
+      "markers": [
+        {
+          "id": "bed-m4609-m5629",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "ac33359d",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 328,
+          "y": 363
+        },
+        {
+          "id": "clothing-m4305-m5687",
+          "type": "clothing",
+          "name": "Thermal Underwear",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 1197,
+          "y": 1642
+        },
+        {
+          "id": "clothing-m4303-m5677",
+          "type": "clothing",
+          "name": "Scarf",
+          "description": "1 of: Cotton Scarf, Fleece Cowl, Wool Scarf.",
+          "chance": 60,
+          "x": 1238,
+          "y": 1614
+        },
+        {
+          "id": "clothing-m4321-m5692",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 1124,
+          "y": 1604
+        },
+        {
+          "id": "clothing-m4312-m5682",
+          "type": "clothing",
+          "name": "Sports Socks",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 1190,
+          "y": 1600
+        },
+        {
+          "id": "container-m4305-m5886",
+          "type": "container",
+          "name": "First Aid Kit",
+          "loot": "first-aid-kit-f38d75",
+          "x": 494,
+          "y": 2346
+        },
+        {
+          "id": "container-m4309-m5672",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "wardrobeouter-e068eb",
+          "x": 1235,
+          "y": 1576
+        },
+        {
+          "id": "container-m4329-m5690",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "wardrobeouter-e068eb",
+          "x": 1102,
+          "y": 1571
+        },
+        {
+          "id": "container-m4451-m5688",
+          "type": "container",
+          "name": "Backpack",
+          "loot": "back-pack-d2211d",
+          "x": 678,
+          "y": 1127
+        },
+        {
+          "id": "container-m4598-m5642",
+          "type": "container",
+          "name": "Locker",
+          "description": "3 of them here.",
+          "loot": "locker-8aa489",
+          "x": 319,
+          "y": 448
+        },
+        {
+          "id": "container-m4602-m5635",
+          "type": "container",
+          "name": "Locker",
+          "loot": "locker-1f0162",
+          "x": 330,
+          "y": 408
+        },
+        {
+          "id": "fire-and-light-m4323-m5904",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 364,
+          "y": 2347
+        },
+        {
+          "id": "fire-and-light-m4275-m5651",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 1434,
+          "y": 1623
+        },
+        {
+          "id": "fire-and-light-m4445-m5689",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 696,
+          "y": 1157
+        },
+        {
+          "id": "food-m4606-m5637",
+          "type": "food",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel.",
+          "chance": 75,
+          "x": 309,
+          "y": 404
+        },
+        {
+          "id": "food-m4520-m5474",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "random": {
+            "kind": "spots",
+            "group": "184fb709",
+            "of": 33,
+            "counts": {
+              "pilgrim": 20,
+              "voyageur": 16,
+              "stalker": 12,
+              "interloper": 10,
+              "misery": 10
+            }
+          },
+          "x": 1192,
+          "y": 129
+        },
+        {
+          "id": "food-m4518-m5470",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "description": "5 of them here.",
+          "x": 1212,
+          "y": 120
+        },
+        {
+          "id": "food-m4512-m5456",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "description": "7 of them here.",
+          "x": 1283,
+          "y": 97
+        },
+        {
+          "id": "food-m4528-m5468",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "description": "5 of them here.",
+          "x": 1181,
+          "y": 80
+        },
+        {
+          "id": "safe-m4274-m5648",
+          "type": "safe",
+          "name": "Safe",
+          "loot": "safe-9c514f",
+          "x": 1444,
+          "y": 1617
+        },
+        {
+          "id": "supplies-m4168-m5811",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 1242,
+          "y": 2566
+        },
+        {
+          "id": "supplies-m4608-m5636",
+          "type": "supplies",
+          "name": "Insulated Flask",
+          "random": {
+            "kind": "spots",
+            "group": "268a7b66",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 308,
+          "y": 393
+        },
+        {
+          "id": "tool-m4596-m5643",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "group": "6d16b097",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 325,
+          "y": 459
+        }
+      ]
+    }
+  ]
+}
