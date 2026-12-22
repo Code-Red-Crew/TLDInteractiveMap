@@ -1,0 +1,119 @@
+{
+  "id": "open-vehicle-786-768",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-786-768/ground.svg",
+        "width": 319,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-7858-7683",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 154,
+          "y": 80
+        },
+        {
+          "id": "ammunition-7849-7681",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 108,
+          "y": 80
+        },
+        {
+          "id": "bed-7861-7683",
+          "type": "bed",
+          "name": "Bed",
+          "x": 166,
+          "y": 80
+        },
+        {
+          "id": "clothing-7867-7683",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Baseball Cap, Cardboard Matches, Cotton Scarf, Cotton Toque, Driving Gloves, Fishing Tackle, Fleece Mittens, Wool Toque.",
+          "chance": 35,
+          "x": 200,
+          "y": 83
+        },
+        {
+          "id": "food-7849-7680",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 110,
+          "y": 85
+        },
+        {
+          "id": "food-7847-7682",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "chance": 35,
+          "x": 99,
+          "y": 78
+        },
+        {
+          "id": "supplies-7836-7675",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 41,
+          "y": 104
+        },
+        {
+          "id": "supplies-7862-7682",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1 of: Book, Cloth, Cured Leather, Firelog, Flare, Newsprint, Newsprint Roll, Scrap Metal, Water Purification Tablets.",
+          "chance": 35,
+          "x": 174,
+          "y": 86
+        },
+        {
+          "id": "tool-7861-7685",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 20,
+          "x": 168,
+          "y": 72
+        }
+      ]
+    }
+  ]
+}
