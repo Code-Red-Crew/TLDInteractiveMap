@@ -3,6 +3,7 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { LEGAL_PATH } from '../src/constants/url';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { REGION_COUNT } from './gameRegions';
 import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 import { startSiteServer } from './siteServer';
@@ -131,7 +132,7 @@ test('can be installed', async ({ page }) => {
 test('stores only the maps that the player chooses, until they are removed', async ({ page }) => {
   await openAndStore(page, site.url + selectionSearch(region.id));
   await saveMap(page, region.name);
-  const summary = page.getByText(offline.summary(1, 4));
+  const summary = page.getByText(offline.summary(1, REGION_COUNT));
   await expect(summary).toBeVisible();
 
   // The choice is still there on the next visit, and another map was never stored.
