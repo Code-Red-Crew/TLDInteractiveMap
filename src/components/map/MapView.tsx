@@ -1,5 +1,5 @@
 import { CRS } from 'leaflet';
-import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MapContainer, Pane, ZoomControl } from 'react-leaflet';
 import { LABEL_PANE } from '../../constants/labels';
 import { MAX_ZOOM, MIN_ZOOM, POPUP_PAN_PADDING_BOTTOM_RIGHT, ZOOM_SNAP } from '../../constants/map';
@@ -26,6 +26,7 @@ import { PaperGrain } from './PaperGrain';
 import { RegionImage } from './RegionImage';
 import { RotationControls, type RotationButtons } from './RotationControls';
 import { SmoothZoom } from './SmoothZoom';
+import { StartView } from './StartView';
 
 interface MapViewProps {
   region: Pick<Region, 'id' | 'image'>;
@@ -119,15 +120,19 @@ export function MapView({
   const [imageState, setImageState] = useState(LoadState.Loading);
   const [areTilesLoading, setTilesLoading] = useState(false);
 
-  // Read by the CSS that turns the map and keeps its markers and popups upright.
-  useLayoutEffect(() => {
-    frame?.style.setProperty('--map-rotation', `${rotation}deg`);
-    frame?.style.setProperty('--marker-icon-pixels', `${ICON_PIXELS[iconSize]}px`);
-  }, [frame, rotation, iconSize]);
-
   return (
     // Leaflet's styles for its controls look for the second class, which it only gives the map itself.
-    <div ref={setFrame} className="map-frame leaflet-touch" inert={isCovered}>
+    <div
+      ref={setFrame}
+      className="map-frame leaflet-touch"
+      inert={isCovered}
+      // Read by the CSS that turns the map and keeps its markers and popups upright. Here, and not in an effect, so
+      // a new map starts turned instead of swinging round from north.
+      style={{
+        '--map-rotation': `${rotation}deg`,
+        '--marker-icon-pixels': `${ICON_PIXELS[iconSize]}px`,
+      }}
+    >
       <MapContainer
         className="map"
         crs={CRS.Simple}
@@ -143,6 +148,7 @@ export function MapView({
         // Otherwise a closed popup stays on screen as an empty bubble while it fades.
         fadeAnimation={false}
       >
+        <StartView image={image} />
         <FitToContainer />
         <PanLimits
           width={image.width}
