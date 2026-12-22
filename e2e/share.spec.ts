@@ -1,17 +1,19 @@
 import { deflateRawSync } from 'node:zlib';
 import type { Page } from '@playwright/test';
 import { SHARE_PREFIX, SHARE_VERSION } from '../src/constants/share';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { DrawingColor } from '../src/enums/DrawingColor';
 import { EditorKind } from '../src/enums/EditorKind';
 import { MarkerType } from '../src/enums/MarkerType';
 import { ShareProblem } from '../src/enums/ShareProblem';
 import { en as text } from '../src/text_resources/en';
+import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
+import { clickMarkerAt, expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
+import { skipWelcome } from './welcome';
 
-const ownMarkers = (page: Page) => page.locator('.map-marker.is-own');
 const routes = (page: Page) => page.locator('path.route');
 const received = (page: Page) => page.getByRole('dialog', { name: text.share.receivedTitle });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -61,30 +63,32 @@ test('a friend can open the link and add what it holds', async ({ page, context,
   await expect(dialog.getByRole('status')).toHaveText(text.share.copied);
   const link = await page.evaluate(() => navigator.clipboard.readText());
 
-  const friend = await (await browser.newContext()).newPage();
+  const friendContext = await browser.newContext();
+  await skipWelcome(friendContext);
+  const friend = await friendContext.newPage();
   await friend.goto(link);
   await expect(received(friend)).toContainText('My rifle');
   await expect(received(friend)).not.toContainText('Not for you');
-  await expect(ownMarkers(friend)).toHaveCount(0);
+  await expectMarkers(friend, region.markers.length);
   await received(friend)
     .getByRole('button', { name: text.share.addTo(text.runs.firstName) })
     .click();
-  await expect(ownMarkers(friend)).toHaveCount(1);
+  await expectMarkers(friend, region.markers.length + 1);
 
   // Not offered again, and still there.
   await friend.reload();
-  await expect(ownMarkers(friend)).toHaveCount(1);
+  await expectMarkers(friend, region.markers.length + 1);
   await expect(received(friend)).toBeHidden();
   expect(friend.url()).not.toContain('#');
-  await friend.context().close();
+  await friendContext.close();
 });
 
 test('nothing is added when the player declines', async ({ page }) => {
   await openLink(page, share);
   await button(page, text.share.decline).click();
   await expect(received(page)).toBeHidden();
-  await page.reload();
-  await expect(ownMarkers(page)).toHaveCount(0);
+  await page.goto(selectionSearch(region.id));
+  await expectMarkers(page, region.markers.length);
   await expect(routes(page)).toHaveCount(0);
 });
 
@@ -101,7 +105,7 @@ test('can be added to all runs', async ({ page }) => {
   await openLink(page, share);
   await received(page).getByRole('checkbox', { name: text.editor.inAllRuns }).check();
   await button(page, text.share.addToAll).click();
-  await expect(ownMarkers(page)).toHaveCount(1);
+  await expectMarkers(page, region.markers.length + 1);
   await expect(routes(page)).toHaveCount(1);
 });
 
@@ -110,7 +114,7 @@ test('names in a link are shown as text, never as code', async ({ page }) => {
   await openLink(page, { ...share, markers: [{ ...share.markers[0], name }] });
   await expect(received(page)).toContainText(name);
   await button(page, text.share.addTo(text.runs.firstName)).click();
-  await ownMarkers(page).click();
+  await clickMarkerAt(page, { x: 600, y: 1250 });
   await expect(page.locator('.leaflet-popup-content')).toContainText(name);
   expect(await page.evaluate(() => 'hacked' in window)).toBe(false);
 });

@@ -1,9 +1,11 @@
 import type { Page } from '@playwright/test';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
+import { LoadState } from '../src/enums/LoadState';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
+import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 
 const field = (page: Page) => page.getByRole('combobox', { name: text.search.label });
@@ -18,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('finds a marker by name and opens it', async ({ page }) => {
-  await field(page).fill('DEER');
+  await field(page).fill('DEER CLEARING');
   await expect(listed(page)).toHaveCount(1);
   await expect(listed(page)).toContainText(region.name);
   await listed(page).click();
@@ -30,9 +32,14 @@ test('finds a marker by name and opens it', async ({ page }) => {
   await expect(listed(page)).toHaveCount(0);
 });
 
+test('finds text inside a word', async ({ page }) => {
+  await field(page).fill('earin');
+  await expect(listed(page).first()).toContainText('Deer clearing');
+});
+
 test('works with the keyboard only', async ({ page }) => {
   await field(page).fill('cabin');
-  await expect(listed(page)).toHaveCount(2);
+  await expect(listed(page).nth(1)).toBeVisible();
   await expect(listed(page).nth(0)).toHaveAttribute('aria-selected', 'true');
   const second = await listed(page).nth(1).innerText();
 
@@ -46,16 +53,17 @@ test('opens a marker that the filters hide', async ({ page }) => {
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await page.getByRole('checkbox', { name: group }).uncheck();
 
-  await field(page).fill(text.types[MarkerType.Deer]);
+  await field(page).fill(`${text.types[MarkerType.Deer]} clearing`);
+  await expect(listed(page)).toHaveCount(1);
   await field(page).press('Enter');
   await expect(popup(page)).toContainText('Deer clearing');
-  await expect(page.locator('.map-marker')).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
 });
 
 test('says when nothing is found, and Escape clears the search', async ({ page }) => {
   await field(page).fill('zzz');
-  await expect(page.getByText(text.search.noResults)).toBeVisible();
+  await expect(page.getByText(text.search.empty[LoadState.Ready])).toBeVisible();
   await field(page).press('Escape');
   await expect(field(page)).toHaveValue('');
-  await expect(page.getByText(text.search.noResults)).toHaveCount(0);
+  await expect(page.getByText(text.search.empty[LoadState.Ready])).toHaveCount(0);
 });

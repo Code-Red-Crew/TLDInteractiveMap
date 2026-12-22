@@ -1,0 +1,34 @@
+import { expect, test } from 'vitest';
+import type { Interior } from '../data/interiorSchema';
+import { FloorKind } from '../enums/FloorKind';
+import { regionFiles } from './regionFiles';
+
+const interior = (id: string): Interior => ({
+  id,
+  pixelsPerMetre: 50,
+  floors: [
+    {
+      id: 'ground',
+      kind: FloorKind.Ground,
+      plan: { src: 'interiors/shared.svg', width: 1, height: 1 },
+      stairs: [],
+      markers: [],
+    },
+  ],
+});
+
+test('lists the image, the tiles and each plan once', () => {
+  const tiles = { src: 'maps/lake/{column}_{row}.svg?v=1', count: 1 };
+  const image = { src: 'maps/lake.webp', width: 1, height: 1, tiles };
+  expect(regionFiles(image, [interior('a'), interior('b')])).toEqual([
+    'maps/lake.webp',
+    'maps/lake/0_0.svg?v=1',
+    'interiors/shared.svg',
+  ]);
+});
+
+test('works for a map without tiles or buildings', () => {
+  expect(regionFiles({ src: 'maps/lake.webp', width: 1, height: 1 }, [])).toEqual([
+    'maps/lake.webp',
+  ]);
+});

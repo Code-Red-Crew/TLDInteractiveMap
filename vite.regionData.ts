@@ -1,0 +1,160 @@
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import type { Plugin } from 'vite';
+// With the extensions: see vite.config.ts.
+import type { Interior } from './src/data/interiorSchema.ts';
+import type { RegionSummary } from './src/data/regions.ts';
+import type { Marker, Region } from './src/data/schema.ts';
+import type { IndexedMarker, SearchIndex } from './src/data/searchIndex.ts';
+import { regionFiles } from './src/utils/regionFiles.ts';
+
+export interface DataFolder {
+  /** Has the folders `regions` and `interiors` with the JSON files. */
+  data: string;
+  /** Has the images that they name. */
+  images: string;
+}
+
+interface BuiltRegion {
+  summary: RegionSummary;
+  /** Content of the region's data file. */
+  json: string;
+  region: Region;
+  interiors: Interior[];
+}
+
+const VIRTUAL_REGIONS = 'virtual:regions';
+const VIRTUAL_SEARCH_INDEX = 'virtual:search-index';
+const VERSION_LENGTH = 10;
+
+const versionOf = (...contents: (Buffer | string)[]) => {
+  const hash = createHash('sha256');
+  contents.forEach((content) => hash.update(content));
+  return hash.digest('hex').slice(0, VERSION_LENGTH);
+};
+
+function buildRegion({ data, images }: DataFolder, file: string): BuiltRegion {
+  const region: Region = JSON.parse(readFileSync(`${data}/regions/${file}`, 'utf8'));
+  const interiorIds = new Set(region.markers.flatMap(({ interior }) => interior ?? []));
+  const interiors = [...interiorIds].map((id): Interior =>
+    JSON.parse(readFileSync(`${data}/interiors/${id}.json`, 'utf8')),
+  );
+
+  const contents = new Map(
+    regionFiles(region.image, interiors).map((src) => [src, readFileSync(`${images}/${src}`)]),
+  );
+  // A changed file gets a new address, so an old stored copy is never mistaken for it.
+  const versioned = (src: string, files = [src]) =>
+    `${src}?v=${versionOf(...files.map((name) => contents.get(name) ?? ''))}`;
+
+  const { src, tiles, ...size } = region.image;
+  const image = {
+    src: versioned(src),
+    ...size,
+    ...(tiles && {
+      tiles: { ...tiles, src: versioned(tiles.src, regionFiles(region.image, []).slice(1)) },
+    }),
+  };
+  const versionedInteriors = interiors.map((interior) => ({
+    ...interior,
+    floors: interior.floors.map((floor) => ({
+      ...floor,
+      plan: { ...floor.plan, src: versioned(floor.plan.src) },
+    })),
+  }));
+
+  const json = JSON.stringify({ region: { ...region, image }, interiors: versionedInteriors });
+  const version = versionOf(json);
+  const imageBytes = [...contents.values()].reduce((sum, content) => sum + content.length, 0);
+  return {
+    summary: {
+      id: region.id,
+      name: region.name,
+      image,
+      dataSrc: `data/${region.id}.json?v=${version}`,
+      version,
+      bytes: imageBytes + Buffer.byteLength(json),
+    },
+    json,
+    region,
+    interiors,
+  };
+}
+
+const indexed = ({ id, type, name, description, interior }: Marker): IndexedMarker => ({
+  id,
+  type,
+  name,
+  description,
+  interior,
+});
+
+function searchIndex(built: readonly BuiltRegion[]): SearchIndex {
+  const interiors = new Map(built.flatMap((one) => one.interiors.map((i) => [i.id, i] as const)));
+  return {
+    regions: built.map(({ region: { id, name, markers } }) => ({
+      id,
+      name,
+      markers: markers.map(indexed),
+    })),
+    interiors: [...interiors.values()].map(({ id, floors }) => ({
+      id,
+      floors: floors.map((floor) => ({ id: floor.id, markers: floor.markers.map(indexed) })),
+    })),
+  };
+}
+
+/**
+ * Splits the map data, so that a player only downloads what they open:
+ * - `virtual:regions` lists the regions, without their markers
+ * - `data/<region>.json` has the markers of one region and the insides of its buildings
+ * - `virtual:search-index` has what the search needs of all of them
+ */
+export function regionData(folders: readonly DataFolder[]): Plugin {
+  const buildAll = () =>
+    folders
+      .flatMap((folder) =>
+        readdirSync(`${folder.data}/regions`)
+          .filter((file) => file.endsWith('.json'))
+          .map((file) => buildRegion(folder, file)),
+      )
+      .sort((a, b) => a.summary.name.localeCompare(b.summary.name));
+
+  const modules: Record<string, () => unknown> = {
+    [`\0${VIRTUAL_REGIONS}`]: () => buildAll().map(({ summary }) => summary),
+    [`\0${VIRTUAL_SEARCH_INDEX}`]: () => searchIndex(buildAll()),
+  };
+
+  return {
+    name: 'region-data',
+    resolveId: (id) =>
+      id === VIRTUAL_REGIONS || id === VIRTUAL_SEARCH_INDEX ? `\0${id}` : undefined,
+    load(id) {
+      const content = modules[id];
+      if (!content) return undefined;
+      for (const { data } of folders) {
+        for (const kind of ['regions', 'interiors']) {
+          for (const file of readdirSync(`${data}/${kind}`)) {
+            this.addWatchFile(`${process.cwd()}/${data}/${kind}/${file}`);
+          }
+        }
+      }
+      // Browsers read a long JSON text faster than the same data as code.
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(content()))});`;
+    },
+    generateBundle() {
+      for (const { region, json } of buildAll()) {
+        this.emitFile({ type: 'asset', fileName: `data/${region.id}.json`, source: json });
+      }
+    },
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const id = /^\/data\/([a-z0-9-]+)\.json(?:\?|$)/.exec(request.url ?? '')?.[1];
+        const built = id && buildAll().find(({ region }) => region.id === id);
+        if (!built) return next();
+        response.setHeader('Content-Type', 'application/json');
+        response.end(built.json);
+      });
+    },
+  };
+}

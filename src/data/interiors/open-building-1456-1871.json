@@ -1,0 +1,114 @@
+{
+  "id": "open-building-1456-1871",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-1456-1871/ground.svg",
+        "width": 825,
+        "height": 438
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "food-14531-18686",
+          "type": "food",
+          "name": "Jerry Can",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 306,
+          "y": 392
+        },
+        {
+          "id": "supplies-14520-18700",
+          "type": "supplies",
+          "name": "Field Dressing Your Kill, Vol. I",
+          "x": 230,
+          "y": 348
+        },
+        {
+          "id": "supplies-14525-18703",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 243,
+          "y": 323
+        },
+        {
+          "id": "supplies-14561-18720",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 377,
+          "y": 177
+        },
+        {
+          "id": "tool-14524-18705",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 236,
+          "y": 319
+        },
+        {
+          "id": "tool-14521-18708",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 7,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 218,
+          "y": 308
+        },
+        {
+          "id": "wood-14524-18705",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 235,
+          "y": 318
+        }
+      ]
+    }
+  ]
+}

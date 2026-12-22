@@ -1,11 +1,58 @@
 import * as z from 'zod';
 import { MarkerType } from '../enums/MarkerType';
+import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
+export const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
 
-const markerSchema = z.strictObject({
-  id,
+/**
+ * How many of a random group the game turns on in each mode. A mode left out is not known
+ * from the game data: it does not mean the marker is missing there.
+ */
+const randomCounts = z.partialRecord(z.enum(SurvivalMode), z.number().int().min(1));
+
+/** The game turns this marker on by chance. */
+const randomSchema = z
+  .discriminatedUnion('kind', [
+    /** One of `of` spots like it, of which the game turns on `counts`. */
+    z.strictObject({
+      kind: z.literal(RandomKind.Spots),
+      of: z.number().int().min(2),
+      counts: randomCounts,
+    }),
+    /** The game builds `counts` of `of` layouts of this place; the marker is in `in` of them. */
+    z.strictObject({
+      kind: z.literal(RandomKind.Layouts),
+      of: z.number().int().min(2),
+      counts: randomCounts,
+      in: z.number().int().min(1),
+    }),
+  ])
+  .refine(({ of, counts }) => Object.values(counts).every((count) => count <= of), {
+    message: 'a count cannot be more than `of`',
+  });
+
+const percent = z.number().int().min(1).max(100);
+
+/** Image pixels from the top-left corner. */
+export const pointSchema = z.strictObject({
+  x: z.number().nonnegative(),
+  y: z.number().nonnegative(),
+});
+
+/** A rope climb: the marker is its top. */
+const climbSchema = z.strictObject({
+  bottom: pointSchema,
+  /** Ledges partway down where the player can step off. */
+  ledges: z.number().int().min(1).optional(),
+  /** Metres from the top to the bottom. */
+  height: z.number().int().positive(),
+  /** A rope hangs there when the game starts. Otherwise the player brings one for the anchor. */
+  hasRope: z.boolean(),
+});
+
+export const markerSchema = z.strictObject({
+  id: idSchema,
   type: z.enum(MarkerType),
   name: z.string().min(1),
   description: z.string().min(1).optional(),
@@ -15,6 +62,15 @@ const markerSchema = z.strictObject({
     .min(1)
     .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
     .optional(),
+  random: randomSchema.optional(),
+  /**
+   * Percent chance that it is there in a run, or one for each mode it is in. Leave out when it always is
+   * there.
+   */
+  chance: z.union([percent.max(99), z.partialRecord(z.enum(SurvivalMode), percent)]).optional(),
+  climb: climbSchema.optional(),
+  /** The building's inside, from ./interiors. Several buildings can have the same one. */
+  interior: idSchema.optional(),
   /** Image pixels from the top-left corner. */
   x: z.number().nonnegative(),
   y: z.number().nonnegative(),
@@ -22,26 +78,59 @@ const markerSchema = z.strictObject({
 
 export const regionSchema = z
   .strictObject({
-    id,
+    id: idSchema,
     name: z.string().min(1),
     image: z.strictObject({
-      /** Path inside public/, without a leading slash. */
+      /**
+       * Path inside public/, without a leading slash. The file may be smaller than `width` by `height`,
+       * which is the size that positions are measured in: a map with tiles only needs half of it.
+       */
       src: z.string().regex(/^maps\//, 'must start with maps/'),
       width: z.number().int().positive(),
       height: z.number().int().positive(),
+      /**
+       * The same map cut into a square grid of tiles, shown when zoomed in: a large SVG is slow to redraw.
+       * `src` has `{column}` and `{row}`, counted from the top-left; `count` is tiles per side.
+       */
+      tiles: z
+        .strictObject({
+          src: z
+            .string()
+            .regex(/^maps\//, 'must start with maps/')
+            .regex(/\{column\}.*\{row\}/, 'must contain {column} and then {row}'),
+          count: z.number().int().positive(),
+        })
+        .optional(),
     }),
     markers: z.array(markerSchema),
   })
   .superRefine(({ image, markers }, ctx) => {
+    if (
+      image.tiles &&
+      (image.width % image.tiles.count !== 0 || image.height % image.tiles.count !== 0)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['image', 'tiles'],
+        message: 'tiles must divide the image exactly',
+      });
+    }
     const seen = new Set<string>();
     markers.forEach((marker, index) => {
       const fail = (message: string) =>
         ctx.addIssue({ code: 'custom', path: ['markers', index], message });
       if (seen.has(marker.id)) fail(`duplicate marker id "${marker.id}"`);
       if (marker.x > image.width || marker.y > image.height) fail('marker is outside the image');
+      const bottom = marker.climb?.bottom;
+      if (bottom && (bottom.x > image.width || bottom.y > image.height)) {
+        fail('the bottom of the climb is outside the image');
+      }
       seen.add(marker.id);
     });
   });
 
 export type Region = z.infer<typeof regionSchema>;
 export type Marker = Region['markers'][number];
+export type MarkerRandom = NonNullable<Marker['random']>;
+export type MarkerChance = NonNullable<Marker['chance']>;
+export type MarkerClimb = NonNullable<Marker['climb']>;

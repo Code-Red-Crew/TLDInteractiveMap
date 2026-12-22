@@ -1,0 +1,384 @@
+import {
+  Bounds,
+  DomUtil,
+  Layer,
+  Point,
+  type LatLngTuple,
+  type LeafletEventHandlerFn,
+  type Map as LeafletMap,
+  type ZoomAnimEvent,
+} from 'leaflet';
+import { ZOOM_ANIMATION } from '../../constants/map';
+import {
+  ARROW_DIRECTIONS,
+  CANVAS_MARGIN,
+  KEYBOARD_PAN_PADDING,
+} from '../../constants/markerCanvas';
+import type { Marker } from '../../data/schema';
+import type { DrawnMarker } from '../../types/drawnMarker';
+import type { Point as Position, Size } from '../../types/geometry';
+import { climbOffset, climbSize } from '../../utils/climbOffset';
+import { toLatLng } from '../../utils/coordinates';
+import { badgeAt, badgeTowards, nearestBadge, type Badge } from '../../utils/markerPicking';
+import { rotatePoint } from '../../utils/rotation';
+import { MarkerPainter } from './markerPainter';
+
+/** What Leaflet measures positions from: they change when the map zooms, not when it moves. */
+interface View {
+  zoom: number;
+  origin: Point;
+}
+
+/** A marker placed for the current view, in the pixels of the map's panes. */
+interface PlacedMarker extends Badge {
+  drawn: DrawnMarker;
+  /** The other end of its rope, from `center`, and its thickness as a part of the full one. */
+  rope?: { end: Point; scale: number };
+}
+
+interface MarkerLayerTexts {
+  /** Name of the keyboard button before it is on a marker. */
+  keyboardHint: string;
+  /** Describes the canvas. */
+  count: (markers: number) => string;
+}
+
+/**
+ * All markers on one canvas. A page element for each marker makes a map with over a thousand slow to zoom
+ * and drag, whatever the elements look like.
+ *
+ * A canvas has no parts to click or focus, so this also finds the marker under the pointer and has one button
+ * that the keyboard moves from marker to marker.
+ */
+export class MarkerLayer extends Layer {
+  private readonly image: Size;
+  private readonly texts: MarkerLayerTexts;
+  private readonly canvas = document.createElement('canvas');
+  private readonly keyboardButton = document.createElement('button');
+  private painter = new MarkerPainter(window.devicePixelRatio);
+  private pixelRatio = window.devicePixelRatio;
+  private markers: readonly DrawnMarker[] = [];
+  private placed: PlacedMarker[] = [];
+  private view: View | undefined;
+  /** The part of the map that is drawn, in pane pixels. */
+  private area: Bounds | undefined;
+  private hovered: PlacedMarker | undefined;
+  private focused: DrawnMarker | undefined;
+  /** The turn on the screen now, which runs behind `targetRotation` while the map turns. */
+  private rotation = 0;
+  private targetRotation = 0;
+  private turnFrame = 0;
+  private onSelect: (marker: Marker) => void = () => undefined;
+
+  constructor(image: Size, texts: MarkerLayerTexts) {
+    super();
+    this.image = image;
+    this.texts = texts;
+    this.canvas.className = 'marker-canvas';
+    this.canvas.setAttribute('role', 'img');
+    this.keyboardButton.className = 'marker-focus';
+    this.keyboardButton.type = 'button';
+    this.keyboardButton.setAttribute('aria-label', texts.keyboardHint);
+  }
+
+  setMarkers(markers: readonly DrawnMarker[]) {
+    this.markers = markers;
+    // A climb has two badges but is one marker.
+    const count = markers.filter(({ rope }) => !rope).length;
+    this.canvas.setAttribute('aria-label', this.texts.count(count));
+    const { marker, name } = this.focused ?? {};
+    this.focused = markers.find((next) => next.marker.id === marker?.id && next.name === name);
+    this.redraw();
+  }
+
+  setSelectHandler(onSelect: (marker: Marker) => void) {
+    this.onSelect = onSelect;
+  }
+
+  /** Follows the CSS that turns the map, so the badges stay upright all the way. */
+  setRotation(rotation: number) {
+    this.targetRotation = rotation;
+    cancelAnimationFrame(this.turnFrame);
+    if (this.rotation !== rotation) this.turnFrame = requestAnimationFrame(this.followTurn);
+  }
+
+  override onAdd(map: LeafletMap): this {
+    this.markerPane()?.append(this.canvas, this.keyboardButton);
+    this.rotation = this.targetRotation;
+    const frame = this.frameOf(map);
+    frame.addEventListener('click', this.handleClick, true);
+    // Two clicks on a marker do not zoom the map.
+    frame.addEventListener('dblclick', this.handleDoubleClick, true);
+    frame.addEventListener('mousemove', this.handlePointer);
+    frame.addEventListener('mouseleave', this.handlePointerLeave);
+    this.keyboardButton.addEventListener('focus', this.handleFocus);
+    this.keyboardButton.addEventListener('keydown', this.handleKey);
+    this.keyboardButton.addEventListener('click', this.handleKeyboardClick);
+    this.redraw();
+    return this;
+  }
+
+  override onRemove(map: LeafletMap): this {
+    cancelAnimationFrame(this.turnFrame);
+    const frame = this.frameOf(map);
+    frame.removeEventListener('click', this.handleClick, true);
+    frame.removeEventListener('dblclick', this.handleDoubleClick, true);
+    frame.removeEventListener('mousemove', this.handlePointer);
+    frame.removeEventListener('mouseleave', this.handlePointerLeave);
+    this.keyboardButton.removeEventListener('focus', this.handleFocus);
+    this.keyboardButton.removeEventListener('keydown', this.handleKey);
+    this.keyboardButton.removeEventListener('click', this.handleKeyboardClick);
+    this.setHovered(undefined);
+    this.canvas.remove();
+    this.keyboardButton.remove();
+    return this;
+  }
+
+  override getEvents(): Record<string, LeafletEventHandlerFn> {
+    const update = () => this.update();
+    return {
+      viewreset: update,
+      zoom: update,
+      move: update,
+      moveend: update,
+      resize: update,
+      zoomanim: (event) => this.animateZoom(event as ZoomAnimEvent),
+    };
+  }
+
+  /** Above the routes and areas. Leaflet's `getPane` would give the one for overlays, below them. */
+  private markerPane(): HTMLElement | undefined {
+    return this._map.getPane('markerPane');
+  }
+
+  /** The element around the map. Listening here comes before Leaflet, which listens on the map itself. */
+  private frameOf(map: LeafletMap): HTMLElement {
+    return map.getContainer().parentElement ?? map.getContainer();
+  }
+
+  /** The visible part of the map in pane pixels, with a margin given as a part of its size. */
+  private visibleArea(margin: number): Bounds {
+    const size = this._map.getSize();
+    const corner = this._map.containerPointToLayerPoint(size.multiplyBy(-margin)).round();
+    return new Bounds(corner, corner.add(size.multiplyBy(1 + 2 * margin)).ceil());
+  }
+
+  private currentView(): View {
+    return { zoom: this._map.getZoom(), origin: this._map.getPixelOrigin() };
+  }
+
+  /** Draws again only if the map zoomed or moved past what is drawn. Panes move with the map by themselves. */
+  private update() {
+    const { zoom, origin } = this.currentView();
+    const isCurrent =
+      this.view?.zoom === zoom &&
+      this.view.origin.equals(origin) &&
+      this.pixelRatio === window.devicePixelRatio &&
+      this.area?.contains(this.visibleArea(0));
+    if (!isCurrent) this.redraw();
+  }
+
+  private redraw() {
+    // Leaflet has no view until the map is ready; `viewreset` follows.
+    if (this._map) this.draw(this.currentView());
+  }
+
+  private draw(view: View) {
+    if (this.pixelRatio !== window.devicePixelRatio) {
+      this.pixelRatio = window.devicePixelRatio;
+      this.painter = new MarkerPainter(this.pixelRatio);
+    }
+    const isNewView = this.view?.zoom !== view.zoom || !this.view.origin.equals(view.origin);
+    const area = this.visibleArea(CANVAS_MARGIN);
+    this.view = view;
+    this.area = area;
+    this.placed = this.markers.map((drawn) => this.place(drawn, view));
+    // The pointer is over something else now; its next move finds out what.
+    if (isNewView) this.setHovered(undefined);
+
+    const min = area.getTopLeft();
+    const size = area.getSize();
+    const width = Math.round(size.x * this.pixelRatio);
+    const height = Math.round(size.y * this.pixelRatio);
+    // Setting the size also clears the canvas, but is slow.
+    if (this.canvas.width !== width || this.canvas.height !== height) {
+      this.canvas.width = width;
+      this.canvas.height = height;
+      this.canvas.style.width = `${size.x}px`;
+      this.canvas.style.height = `${size.y}px`;
+    }
+    DomUtil.setPosition(this.canvas, min);
+
+    const context = this.canvas.getContext('2d');
+    if (!context) return;
+    context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+    context.clearRect(0, 0, size.x, size.y);
+    const paint = ({ drawn, center, size: side, rope }: PlacedMarker) => {
+      const x = center.x - min.x;
+      const y = center.y - min.y;
+      const reach = side + (rope ? Math.hypot(rope.end.x, rope.end.y) : 0);
+      if (x < -reach || y < -reach || x > size.x + reach || y > size.y + reach) return;
+      this.painter.paint(context, drawn, { center: { x, y }, size: side, rope }, this.rotation);
+    };
+    this.placed.forEach(paint);
+    // The marker under the pointer comes to the top.
+    if (this.hovered) paint(this.hovered);
+    this.placeKeyboardButton();
+  }
+
+  private place(drawn: DrawnMarker, view: View): PlacedMarker {
+    const { spot, rope, look } = drawn;
+    const inPane = (point: Position) =>
+      this._map.project(toLatLng(point, this.image), view.zoom).subtract(view.origin).round();
+    if (!rope) return { drawn, center: inPane(spot), size: look.size };
+
+    // Placed from the top's badge, so the rope joins the two at every zoom.
+    const scale = this._map.getZoomScale(view.zoom, 0);
+    const size = climbSize(view.zoom, look.size);
+    const { x, y } = climbOffset(rope.top, spot, scale, size.minLength);
+    return {
+      drawn,
+      center: inPane(rope.top).add([x, y]),
+      size: look.size * size.bottom,
+      rope: { end: new Point(-x, -y), scale: size.rope },
+    };
+  }
+
+  private latLngOf({ spot }: DrawnMarker): LatLngTuple {
+    return toLatLng(spot, this.image);
+  }
+
+  /**
+   * Draws the markers where they will be after a zoom step, and moves them there from where they are with one
+   * animation that keeps step with the map's own.
+   */
+  private animateZoom({ center, zoom }: ZoomAnimEvent) {
+    const pane = this.markerPane();
+    // Leaflet also sends this event for every move of a pinch, which it does not animate.
+    const isAnimated = this._map.getPane('mapPane')?.classList.contains('leaflet-zoom-anim');
+    if (!pane || !isAnimated) return;
+
+    const origin = this._map
+      .project(center, zoom)
+      .subtract(this._map.getSize().divideBy(2))
+      .subtract(this._map.containerPointToLayerPoint([0, 0]))
+      .round();
+    // Where the present corner of the pane will be.
+    const corner = this._map.project(this._map.layerPointToLatLng([0, 0]), zoom).subtract(origin);
+    const scale = this._map.getZoomScale(this._map.getZoom(), zoom);
+    this.draw({ zoom, origin });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = `translate(${-corner.x * scale}px, ${-corner.y * scale}px) scale(${scale})`;
+    pane.animate([{ transform: start }, { transform: 'none' }], ZOOM_ANIMATION);
+  }
+
+  private readonly followTurn = () => {
+    const shown = Number.parseFloat(getComputedStyle(this._map.getContainer()).rotate) || 0;
+    this.rotation = shown;
+    this.redraw();
+    if (shown !== this.targetRotation) this.turnFrame = requestAnimationFrame(this.followTurn);
+  };
+
+  /** The marker under the pointer, unless a popup or a panel lies over the map there. */
+  private markerUnder(event: MouseEvent): PlacedMarker | undefined {
+    const { target } = event;
+    const panes = this._map.getPane('mapPane');
+    if (!(target instanceof Element) || !panes) return undefined;
+    const isOnMap = target === this._map.getContainer() || panes.contains(target);
+    if (!isOnMap || this._map.getPane('popupPane')?.contains(target)) return undefined;
+    // The keyboard's button, or one that lies on the map, such as stairs.
+    if (target.closest('button')) return undefined;
+
+    const point = this._map.mouseEventToLayerPoint(event);
+    // It was drawn on top, so it is also the one that is picked.
+    if (this.hovered && badgeAt([this.hovered], point, this.rotation)) return this.hovered;
+    return badgeAt(this.placed, point, this.rotation);
+  }
+
+  private setHovered(marker: PlacedMarker | undefined) {
+    if (this.hovered === marker) return;
+    this.hovered = marker;
+    const container = this._map.getContainer();
+    container.classList.toggle('is-over-marker', marker !== undefined);
+    if (marker) container.title = marker.drawn.name;
+    else container.removeAttribute('title');
+  }
+
+  private readonly handlePointer = (event: MouseEvent) => {
+    const before = this.hovered;
+    // While the map is dragged the markers move with the pointer.
+    if (event.buttons === 0) this.setHovered(this.markerUnder(event));
+    if (this.hovered !== before) this.redraw();
+  };
+
+  private readonly handlePointerLeave = () => {
+    if (!this.hovered) return;
+    this.setHovered(undefined);
+    this.redraw();
+  };
+
+  private readonly handleClick = (event: MouseEvent) => {
+    // The click that ends a drag is not meant for the marker under it.
+    if (this._map.dragging.moved()) return;
+    const marker = this.markerUnder(event);
+    if (!marker) return;
+    event.stopPropagation();
+    this.onSelect(marker.drawn.marker);
+  };
+
+  private readonly handleDoubleClick = (event: MouseEvent) => {
+    if (this.markerUnder(event)) event.stopPropagation();
+  };
+
+  private readonly handleKeyboardClick = (event: MouseEvent) => {
+    event.stopPropagation();
+    if (this.focused) this.onSelect(this.focused.marker);
+  };
+
+  private readonly handleFocus = () => {
+    if (this.focused) return;
+    const middle = this._map.containerPointToLayerPoint(this._map.getSize().divideBy(2));
+    this.focusMarker(nearestBadge(this.placed, middle));
+  };
+
+  private readonly handleKey = (event: KeyboardEvent) => {
+    const direction = ARROW_DIRECTIONS[event.key as keyof typeof ARROW_DIRECTIONS];
+    if (!direction) return;
+    // Otherwise the page scrolls and Leaflet moves the map.
+    event.preventDefault();
+    event.stopPropagation();
+    const from = this.placed.find(({ drawn }) => drawn === this.focused);
+    if (from) {
+      this.focusMarker(
+        badgeTowards(this.placed, from.center, rotatePoint(direction, -this.rotation)),
+      );
+    }
+  };
+
+  private focusMarker(marker: PlacedMarker | undefined) {
+    if (!marker) return;
+    this.focused = marker.drawn;
+    this.keyboardButton.setAttribute('aria-label', marker.drawn.name);
+    this.placeKeyboardButton();
+    this._map.panInside(this.latLngOf(marker.drawn), {
+      padding: [KEYBOARD_PAN_PADDING, KEYBOARD_PAN_PADDING],
+    });
+  }
+
+  /** Puts the button around the marker it stands for, where its focus ring shows. */
+  private placeKeyboardButton() {
+    const button = this.keyboardButton;
+    const place = this.placed.find(({ drawn }) => drawn === this.focused);
+    if (!place) {
+      button.setAttribute('aria-label', this.texts.keyboardHint);
+      return;
+    }
+    const { center, size } = place;
+    button.style.width = `${size}px`;
+    button.style.height = `${size}px`;
+    button.style.rotate = `${-this.rotation}deg`;
+    button.style.left = `${center.x - size / 2}px`;
+    button.style.top = `${center.y - size / 2}px`;
+  }
+}

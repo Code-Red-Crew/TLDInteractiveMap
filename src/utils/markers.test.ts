@@ -4,7 +4,15 @@ import { ALL_MODES } from '../constants/modes';
 import type { Marker } from '../data/schema';
 import { MarkerType } from '../enums/MarkerType';
 import { SurvivalMode } from '../enums/SurvivalMode';
-import { markersInMode, markersOfTypes, typesInGroup } from './markers';
+import { MarkerGroup } from '../enums/MarkerGroup';
+import { RandomKind } from '../enums/RandomKind';
+import {
+  markersInMode,
+  markersOfTypes,
+  mayBeMissing,
+  typesInGroup,
+  typesInGroupWithMarkers,
+} from './markers';
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
 const safe: Marker = {
@@ -24,6 +32,14 @@ test('every group has types and every type is in exactly one group', () => {
 });
 
 test.each([
+  [MarkerGroup.Shelter, [MarkerType.Cave]],
+  [MarkerGroup.Loot, [MarkerType.Safe]],
+  [MarkerGroup.Wildlife, []],
+] as const)('group "%s" lists only the types that have markers', (group, expected) => {
+  expect(typesInGroupWithMarkers(group, markers)).toEqual(expected);
+});
+
+test.each([
   [ALL_MODES, markers],
   [SurvivalMode.Pilgrim, markers],
   [SurvivalMode.Interloper, [cave]],
@@ -34,4 +50,12 @@ test.each([
 test('markersOfTypes keeps only the chosen types', () => {
   expect(markersOfTypes(markers, new Set([MarkerType.Safe]))).toEqual([safe]);
   expect(markersOfTypes(markers, new Set())).toEqual([]);
+});
+
+test('a marker with a chance or a random group may be missing', () => {
+  expect(mayBeMissing(cave)).toBe(false);
+  expect(mayBeMissing({ ...cave, chance: 16 })).toBe(true);
+  expect(mayBeMissing({ ...cave, random: { kind: RandomKind.Spots, of: 2, counts: {} } })).toBe(
+    true,
+  );
 });

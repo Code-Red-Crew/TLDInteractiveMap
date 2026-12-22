@@ -1,0 +1,167 @@
+{
+  "id": "open-building-397-2056",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-397-2056/ground.svg",
+        "width": 176,
+        "height": 188
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-3972-20549",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 142,
+          "y": 160
+        },
+        {
+          "id": "archery-3979-20571",
+          "type": "archery",
+          "name": "Simple Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 98,
+          "y": 53
+        },
+        {
+          "id": "archery-3987-20571",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 130,
+          "y": 29
+        },
+        {
+          "id": "bed-3979-20558",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 140,
+          "y": 100
+        },
+        {
+          "id": "clothing-3985-20565",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 50,
+          "x": 142,
+          "y": 56
+        },
+        {
+          "id": "container-3987-20568",
+          "type": "container",
+          "name": "Backpack",
+          "chance": 50,
+          "x": 139,
+          "y": 36
+        },
+        {
+          "id": "fire-and-light-3970-20550",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 128,
+          "y": 161
+        },
+        {
+          "id": "food-3985-20569",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Ketchup Chips.",
+          "chance": 75,
+          "x": 128,
+          "y": 40
+        },
+        {
+          "id": "supplies-3975-20577",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 65,
+          "y": 41
+        },
+        {
+          "id": "supplies-3985-20571",
+          "type": "supplies",
+          "name": "Insulated Flask",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 121,
+          "y": 33
+        },
+        {
+          "id": "wood-3972-20553",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "Up to 3 of them here.",
+          "chance": {
+            "pilgrim": 82,
+            "voyageur": 77,
+            "stalker": 60,
+            "interloper": 12,
+            "misery": 12
+          },
+          "x": 127,
+          "y": 143
+        }
+      ]
+    }
+  ]
+}

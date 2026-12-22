@@ -1,0 +1,75 @@
+{
+  "id": "open-building-358-2268",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-358-2268/ground.svg",
+        "width": 283,
+        "height": 639
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-3619-22664",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 242,
+          "y": 496
+        },
+        {
+          "id": "container-3621-22660",
+          "type": "container",
+          "name": "Metal Container",
+          "x": 235,
+          "y": 520
+        },
+        {
+          "id": "food-3619-22655",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Cup of Coffee, Tin of Coffee.",
+          "chance": 75,
+          "x": 214,
+          "y": 535
+        },
+        {
+          "id": "stove-3624-22650",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 218,
+          "y": 569
+        },
+        {
+          "id": "tool-3627-22652",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 60,
+          "x": 235,
+          "y": 567
+        },
+        {
+          "id": "wood-3620-22642",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "3 of them here.",
+          "x": 177,
+          "y": 587
+        }
+      ]
+    }
+  ]
+}

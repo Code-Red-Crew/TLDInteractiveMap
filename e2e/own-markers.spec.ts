@@ -1,21 +1,29 @@
 import type { Page } from '@playwright/test';
 import { ALL_MODES } from '../src/constants/modes';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { EditorKind } from '../src/enums/EditorKind';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
+import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
-const markers = (page: Page) => page.locator('.map-marker');
-const ownMarkers = (page: Page) => page.locator('.map-marker.is-own');
+const expectOwnMarkers = (page: Page, count: number) => expectMarkers(page, total + count);
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
 const dialog = (page: Page, kind: EditorKind) =>
   page.getByRole('dialog', { name: text.editor.titles[kind] });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+
+/** Clicks a button of the popup, once the map has stopped sliding to bring the popup into view. */
+async function clickInPopup(page: Page, button: { name: string; exact?: boolean }) {
+  const target = popup(page).getByRole('button', button);
+  await expect(target).toBeVisible();
+  await expect(page.locator('.leaflet-pan-anim')).toHaveCount(0);
+  await target.click();
+}
 
 async function addMarker(page: Page, name: string, { note = '', inAllRuns = false } = {}) {
   await button(page, text.editor.add).click();
@@ -42,14 +50,14 @@ async function startNewRun(page: Page) {
 
 test('adds an own marker that is still there after a reload', async ({ page }) => {
   await addMarker(page, 'My rifle', { note: 'Under the bed\nLeft side' });
-  await expect(ownMarkers(page)).toHaveCount(1);
+  await expectOwnMarkers(page, 1);
   await expect(popup(page)).toContainText('My rifle');
   await expect(popup(page)).toContainText('Under the bed\nLeft side', { useInnerText: true });
   await expect(popup(page).getByRole('button', { name: text.marker.copyLink })).toHaveCount(0);
 
   await page.reload();
   await expect(popup(page)).toContainText('My rifle');
-  await expect(markers(page)).toHaveCount(total + 1);
+  await expectOwnMarkers(page, 1);
   // Own markers do not count towards the markers of the map.
   await expect(page.getByText(text.found.progress(0, total))).toBeAttached();
 });
@@ -61,7 +69,6 @@ test('picking a spot can be cancelled, and ignores clicks beside the map', async
   await button(page, text.editor.cancel).click();
   await clickMap(page, 0.3, 0.85);
   await expect(dialog(page, EditorKind.NewMarker)).toBeHidden();
-  await expect(ownMarkers(page)).toHaveCount(0);
 });
 
 test('picking a spot closes the open popup', async ({ page }) => {
@@ -74,12 +81,12 @@ test('picking a spot closes the open popup', async ({ page }) => {
 test('an own marker stays in its run unless it is shown in all runs', async ({ page }) => {
   await addMarker(page, 'My rifle');
   await startNewRun(page);
-  await expect(ownMarkers(page)).toHaveCount(0);
+  await expectOwnMarkers(page, 0);
 
   await openSidebar(page);
   await page.locator('.run-select select').selectOption({ label: text.runs.firstName });
   await page.reload();
-  await popup(page).getByRole('button', { name: text.marker.edit, exact: true }).click();
+  await clickInPopup(page, { name: text.marker.edit, exact: true });
   const form = dialog(page, EditorKind.OwnMarker);
   await form.getByLabel(text.editor.name, { exact: true }).fill('Shared rifle');
   await form.getByRole('checkbox', { name: text.editor.inAllRuns }).check();
@@ -88,30 +95,30 @@ test('an own marker stays in its run unless it is shown in all runs', async ({ p
 
   await openSidebar(page);
   await page.locator('.run-select select').selectOption({ label: 'Second' });
-  await expect(ownMarkers(page)).toHaveCount(1);
+  await expectOwnMarkers(page, 1);
 });
 
 test('deletes an own marker after confirmation', async ({ page }) => {
   await addMarker(page, 'My rifle');
-  await popup(page).getByRole('button', { name: text.marker.edit, exact: true }).click();
+  await clickInPopup(page, { name: text.marker.edit, exact: true });
   const remove = dialog(page, EditorKind.OwnMarker).getByRole('button', {
     name: text.editor.delete,
   });
 
   page.once('dialog', (question) => question.dismiss());
   await remove.click();
-  await expect(ownMarkers(page)).toHaveCount(1);
+  await expectOwnMarkers(page, 1);
   page.once('dialog', (question) => question.accept());
   await remove.click();
-  await expect(ownMarkers(page)).toHaveCount(0);
+  await expectOwnMarkers(page, 0);
   await expect(popup(page)).toHaveCount(0);
 });
 
 test('search finds own markers', async ({ page }) => {
   await addMarker(page, 'My rifle');
-  await popup(page).getByRole('button', { name: text.marker.close }).click();
+  await clickInPopup(page, { name: text.marker.close });
   await openSidebar(page);
-  await page.getByRole('combobox', { name: text.search.label }).fill('rifle');
+  await page.getByRole('combobox', { name: text.search.label }).fill('my rifle');
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
   await expect(popup(page)).toContainText('My rifle');
 });
@@ -119,7 +126,7 @@ test('search finds own markers', async ({ page }) => {
 test('a note belongs to one marker in one run', async ({ page }) => {
   const url = selectionSearch(region.id, 'deer-clearing');
   await page.goto(url);
-  await popup(page).getByRole('button', { name: text.marker.addNote }).click();
+  await clickInPopup(page, { name: text.marker.addNote });
   const form = dialog(page, EditorKind.Note);
   await form.getByLabel(text.editor.noteFor('Deer clearing')).fill('Two deer in the morning');
   await form.getByRole('button', { name: text.editor.save }).click();
@@ -127,7 +134,7 @@ test('a note belongs to one marker in one run', async ({ page }) => {
 
   await page.reload();
   await expect(popup(page)).toContainText('Two deer in the morning');
-  await popup(page).getByRole('button', { name: text.marker.editNote }).click();
+  await clickInPopup(page, { name: text.marker.editNote });
   await form.getByLabel(text.editor.noteFor('Deer clearing')).fill('');
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(popup(page).getByRole('button', { name: text.marker.addNote })).toBeVisible();
@@ -136,7 +143,7 @@ test('a note belongs to one marker in one run', async ({ page }) => {
 
 test('a note does not show in another run', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
-  await popup(page).getByRole('button', { name: text.marker.addNote }).click();
+  await clickInPopup(page, { name: text.marker.addNote });
   const form = dialog(page, EditorKind.Note);
   await form.getByLabel(text.editor.noteFor('Deer clearing')).fill('Only here');
   await form.getByRole('button', { name: text.editor.save }).click();

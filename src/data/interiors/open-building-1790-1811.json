@@ -1,0 +1,116 @@
+{
+  "id": "open-building-1790-1811",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-1790-1811/ground.svg",
+        "width": 687,
+        "height": 993
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-17887-18163",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 117,
+          "y": 330
+        },
+        {
+          "id": "food-17882-18167",
+          "type": "food",
+          "name": "Dog Food",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 87,
+          "y": 329
+        },
+        {
+          "id": "tool-17876-18163",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 7,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 74,
+          "y": 362
+        },
+        {
+          "id": "tool-17878-18166",
+          "type": "tool",
+          "name": "Simple Tools",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 72,
+          "y": 344
+        },
+        {
+          "id": "tool-17889-18165",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 122,
+          "y": 317
+        },
+        {
+          "id": "wood-17873-18178",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "Up to 3 of them here.",
+          "chance": {
+            "pilgrim": 92,
+            "voyageur": 89,
+            "stalker": 72,
+            "interloper": 16,
+            "misery": 16
+          },
+          "x": 17,
+          "y": 310
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,33 @@
+import { FloorKind } from '../enums/FloorKind';
 import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
+import { LoadState } from '../enums/LoadState';
+import { OfflineState } from '../enums/OfflineState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
+
+/** A number from the game, for the modes listed (none: every mode). */
+interface RandomCountText {
+  count: number;
+  modes: readonly string[];
+}
+
+const countList = (counts: readonly RandomCountText[]) =>
+  counts
+    .map(({ count, modes }) =>
+      modes.length > 0 ? `${count} in ${modes.join(', ')}` : String(count),
+    )
+    .join(', ');
+
+const unknownModes = (modes: readonly string[]) =>
+  modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
+
+const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 export const en = {
   app: {
@@ -16,6 +37,12 @@ export const en = {
     trademark:
       'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
     noRegions: 'No regions available.',
+  },
+  welcome: {
+    title: 'Work in progress',
+    message:
+      'This map is still being made. You may run into bugs, slow moments or missing details. Thank you for your patience!',
+    close: 'Got it',
   },
   update: {
     ready: 'A new version is ready.',
@@ -28,6 +55,19 @@ export const en = {
     runs: 'Runs',
     share: 'Share',
     backup: 'Backup',
+  },
+  map: {
+    northUp: 'North up',
+    turnLeft: 'Turn map left',
+    turnRight: 'Turn map right',
+    // The page says the same before this file has loaded: see index.html.
+    loading: 'Loading the map…',
+    loadingDetails: 'Loading details…',
+    loadFailed:
+      'The map could not be loaded. Check your connection, then reload the page. Without internet, only saved maps open.',
+    markerCount: (markers: number) =>
+      `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
+    markerKeys: 'Markers. Move between them with the arrow keys.',
   },
   sidebar: {
     toggle: 'Search and filters',
@@ -44,14 +84,27 @@ export const en = {
     count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
     markers: 'Legend',
+    showRandom: 'Random spots',
+    ropeKey: 'Rope climbs: the rope joins the top and the bottom',
+    ropeInPlace: 'Rope in place',
+    bringRope: 'Bring your own rope',
+    randomHint: 'May not be there: the game leaves some of them out of each run.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
     allModes: 'All modes',
   },
   search: {
     label: 'Search markers',
-    noResults: 'No markers found.',
+    /** Shown instead of results. */
+    empty: {
+      [LoadState.Loading]: 'Getting the search ready…',
+      [LoadState.Ready]: 'No markers found.',
+      [LoadState.Failed]:
+        'The search could not be loaded. Check your connection, then reload the page.',
+    } satisfies Record<LoadState, string>,
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
+    indoorDetail: (type: string, building: string, region: string) =>
+      `${type}, inside ${building}, ${region}`,
   },
   runs: {
     label: 'Run',
@@ -160,6 +213,37 @@ export const en = {
       [MapBrightness.Dark]: 'Dark, for night',
     } satisfies Record<MapBrightness, string>,
   },
+  offline: {
+    title: 'Offline maps',
+    summary: (saved: number, total: number) => `Offline maps: ${saved} of ${total}`,
+    choose: 'choose',
+    chooseMaps: 'Choose offline maps',
+    hint: 'Saved maps open without internet, with their buildings. They are kept in this browser.',
+    save: 'Save',
+    saveNamed: (region: string) => `Save ${region}`,
+    remove: 'Remove',
+    removeNamed: (region: string) => `Remove ${region}`,
+    states: {
+      [OfflineState.NotSaved]: (bytes) => megabytes(bytes),
+      [OfflineState.Saving]: (bytes, part) =>
+        `Saving: ${Math.floor(part * 100)}% of ${megabytes(bytes)}`,
+      [OfflineState.Saved]: (bytes) => `Saved, ${megabytes(bytes)}`,
+      [OfflineState.Failed]: () =>
+        'Could not be saved. Check your connection and the free space, then try again.',
+    } satisfies Record<OfflineState, (bytes: number, part: number) => string>,
+  },
+  feedback: {
+    question: 'Found a mistake?',
+    open: 'send feedback',
+    report: 'Report a mistake',
+    title: 'Send feedback',
+    hint: 'Tell us about a mistake on the map, a problem with the site or an idea. The form opens on Google Forms in a new tab. You do not need an account.',
+    place: (names: readonly string[]) =>
+      `The form starts with the place you have open, and you can change it: ${names.join(', ')}.`,
+    privacy: 'Your runs, notes and own markers are not sent.',
+    openForm: 'Open the form',
+    offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
+  },
   backup: {
     title: 'Backup',
     hint: 'Runs are saved only in this browser. Export them to keep a copy or move to another device.',
@@ -182,7 +266,7 @@ export const en = {
     shortCount: (found: number, total: number) => `${String(found).padStart(2, '0')}/${total}`,
     hide: 'Hide found markers',
     reset: 'Reset',
-    confirmReset: (region: string) => `Mark everything in ${region} as not found?`,
+    confirmReset: (place: string) => `Mark everything in ${place} as not found?`,
     notSaved: 'Your browser blocks saving, so this is lost when you close the page.',
   },
   marker: {
@@ -197,12 +281,53 @@ export const en = {
     linkCopied: 'Link copied',
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
     kind: (group: string, type: string) => `${group} · ${type}`,
+    chance: (percents: readonly RandomCountText[]) =>
+      `Chance to be here: about ${percents
+        .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
+        .join('; ')}.`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
+    climb: (height: number, ledges: number) =>
+      `Climb of ${height} m${ledges > 0 ? `, with ${ledges} ${ledges === 1 ? 'ledge' : 'ledges'} partway` : ''}.`,
+    bringRope: 'No rope here when the game starts: bring a climbing rope for the anchor.',
+    climbBottom: (name: string) => `${name}, bottom`,
+    randomSpots: (counts: readonly RandomCountText[], of: number, unknown: readonly string[]) =>
+      `Random spot: one of ${of} like it. The game turns on ${countList(counts)}.${unknownModes(unknown)}`,
+    randomLayouts: (
+      counts: readonly RandomCountText[],
+      of: number,
+      within: number,
+      unknown: readonly string[],
+    ) =>
+      `Random layout: the game builds ${countList(counts)} of ${of} layouts of this place, and this marker is in ${within} of them.${unknownModes(unknown)}`,
+  },
+  interior: {
+    lookInside: 'Look inside',
+    contents: (things: number, floors: number) =>
+      `Markers inside: ${things}${floors > 1 ? `, on ${floors} floors` : ''}`,
+    label: (building: string) => `Inside: ${building}`,
+    back: (region: string) => `Back to ${region}`,
+    close: 'Back to the map',
+    floors: 'Floors',
+    stairsTo: (floor: string) => `Stairs: ${floor}`,
+    metres: (length: number) => `${length} m`,
+    list: 'On this floor',
+    empty: 'Nothing to show on this floor. Check the legend.',
+    foundNamed: (name: string) => `Found: ${name}`,
+    maybe: 'may not be there',
+    kinds: {
+      [FloorKind.Upper]: 'Upper floor',
+      [FloorKind.Upstairs]: 'Upstairs',
+      [FloorKind.Loft]: 'Loft',
+      [FloorKind.Ground]: 'Ground floor',
+      [FloorKind.Basement]: 'Basement',
+      [FloorKind.Lower]: 'Lower floor',
+    } satisfies Record<FloorKind, string>,
   },
   groups: {
     [MarkerGroup.Shelter]: 'Shelter',
     [MarkerGroup.Crafting]: 'Crafting',
     [MarkerGroup.Loot]: 'Loot',
+    [MarkerGroup.Items]: 'Items',
     [MarkerGroup.Resources]: 'Resources',
     [MarkerGroup.Wildlife]: 'Wildlife',
     [MarkerGroup.Travel]: 'Travel',
@@ -213,15 +338,39 @@ export const en = {
     [MarkerType.Cave]: 'Cave',
     [MarkerType.Vehicle]: 'Vehicle',
     [MarkerType.FishingHut]: 'Fishing hut',
+    [MarkerType.Bed]: 'Bed',
     [MarkerType.Workbench]: 'Workbench',
     [MarkerType.Forge]: 'Forge',
     [MarkerType.MillingMachine]: 'Milling machine',
     [MarkerType.AmmunitionBench]: 'Ammunition bench',
     [MarkerType.Container]: 'Container',
     [MarkerType.Safe]: 'Safe',
-    [MarkerType.HiddenCache]: 'Hidden cache',
-    [MarkerType.Bunker]: 'Bunker',
-    [MarkerType.Plants]: 'Plants',
+    [MarkerType.HiddenCache]: 'Rock cache',
+    [MarkerType.Bunker]: 'Prepper cache',
+    [MarkerType.Corpse]: 'Corpse',
+    [MarkerType.Firearm]: 'Firearm',
+    [MarkerType.Ammunition]: 'Ammunition',
+    [MarkerType.Archery]: 'Bow and arrows',
+    [MarkerType.Knife]: 'Knife',
+    [MarkerType.Hatchet]: 'Hatchet',
+    [MarkerType.Tool]: 'Tool',
+    [MarkerType.FireAndLight]: 'Fire and light',
+    [MarkerType.Food]: 'Food and drink',
+    [MarkerType.Medicine]: 'Medicine',
+    [MarkerType.Clothing]: 'Clothing and bedding',
+    [MarkerType.Supplies]: 'Crafting supplies',
+    [MarkerType.Campfire]: 'Campfire',
+    [MarkerType.Stove]: 'Stove',
+    [MarkerType.Acorns]: 'Acorns',
+    [MarkerType.Breakdown]: 'Break down',
+    [MarkerType.Stone]: 'Stones',
+    [MarkerType.Cattail]: 'Cattail',
+    [MarkerType.Sapling]: 'Sapling',
+    [MarkerType.RoseHip]: 'Rose hip',
+    [MarkerType.Reishi]: 'Reishi mushroom',
+    [MarkerType.OldMansBeard]: "Old man's beard",
+    [MarkerType.Burdock]: 'Burdock',
+    [MarkerType.Plants]: 'Other plant',
     [MarkerType.Wood]: 'Wood',
     [MarkerType.Coal]: 'Coal',
     [MarkerType.FishingSpot]: 'Fishing spot',
@@ -231,9 +380,13 @@ export const en = {
     [MarkerType.Timberwolf]: 'Timberwolf',
     [MarkerType.Bear]: 'Bear',
     [MarkerType.Moose]: 'Moose',
+    [MarkerType.Carcass]: 'Carcass',
+    [MarkerType.PlayerSpawn]: 'Player spawn',
     [MarkerType.RegionTransition]: 'Region transition',
     [MarkerType.RopeClimb]: 'Rope climb',
+    [MarkerType.Door]: 'Door',
     [MarkerType.Landmark]: 'Landmark',
+    [MarkerType.Cairn]: 'Cairn',
     [MarkerType.Collectible]: 'Collectible',
     [MarkerType.Transmitter]: 'Transmitter',
   } satisfies Record<MarkerType, string>,

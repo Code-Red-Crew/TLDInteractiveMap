@@ -1,7 +1,12 @@
+import type { ReactNode } from 'react';
 import { TYPE_GROUPS } from '../../constants/markers';
 import type { Marker } from '../../data/schema';
+import { RandomKind } from '../../enums/RandomKind';
+import type { SurvivalMode } from '../../enums/SurvivalMode';
 import { text } from '../../text_resources';
+import { chanceCounts, randomCounts, type RandomCount } from '../../utils/randomCounts';
 import { CheckboxField } from '../ui/CheckboxField';
+import { CloseButton } from '../ui/CloseButton';
 import { CopyButton } from '../ui/CopyButton';
 
 interface MarkerDetailsProps {
@@ -13,38 +18,53 @@ interface MarkerDetailsProps {
   onToggleFound: () => void;
   onEdit: () => void;
   onHideType: () => void;
+  /** Tells the makers of the map that the marker is wrong. */
+  onReport: () => void;
   onClose: () => void;
+  /** More about the marker, shown under its texts. */
+  children?: ReactNode;
 }
 
 /** Index card of a marker: what it is, the player's note, and what they can do with it. */
 export function MarkerDetails({
-  marker: { name, type, description, modes },
+  marker: { name, type, description, modes, random, chance, climb },
   isOwn,
   note,
   isFound,
   onToggleFound,
   onEdit,
   onHideType,
+  onReport,
   onClose,
+  children,
 }: MarkerDetailsProps) {
+  const modeNames = (list: readonly SurvivalMode[]) => list.map((mode) => text.modes[mode]);
+  const withNames = (numbers: readonly RandomCount[]) =>
+    numbers.map(({ count, modes: inModes }) => ({ count, modes: modeNames(inModes) }));
+  const group = random && randomCounts(random, modes);
+  const counts = group && withNames(group.counts);
+  const percents = chance === undefined ? undefined : chanceCounts(chance, modes);
+
   return (
     <div className="marker-details">
       <header>
         <p>{text.marker.kind(text.groups[TYPE_GROUPS[type]], text.types[type])}</p>
-        <button
-          type="button"
-          className="close-button"
-          aria-label={text.marker.close}
-          onClick={onClose}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 5l14 14M19 5L5 19" />
-          </svg>
-        </button>
+        <CloseButton label={text.marker.close} onClick={onClose} />
       </header>
       <strong>{name}</strong>
       {description && <p className="marker-text">{description}</p>}
+      {climb && <p>{text.marker.climb(climb.height, climb.ledges ?? 0)}</p>}
+      {climb && !climb.hasRope && <p>{text.marker.bringRope}</p>}
+      {percents && <p>{text.marker.chance(withNames(percents))}</p>}
       {modes && <p>{text.marker.onlyInModes(modes.map((mode) => text.modes[mode]))}</p>}
+      {random && group && counts && (
+        <p>
+          {random.kind === RandomKind.Layouts
+            ? text.marker.randomLayouts(counts, random.of, random.in, modeNames(group.unknown))
+            : text.marker.randomSpots(counts, random.of, modeNames(group.unknown))}
+        </p>
+      )}
+      {children}
       {note && <p className="marker-text marker-note">{text.marker.note(note)}</p>}
       <button type="button" className="note-button" onClick={onEdit}>
         {isOwn ? text.marker.edit : note ? text.marker.editNote : text.marker.addNote}
@@ -73,6 +93,11 @@ export function MarkerDetails({
         <button type="button" className="text-button" onClick={onHideType}>
           {text.marker.hideType}
         </button>
+        {!isOwn && (
+          <button type="button" className="text-button" onClick={onReport}>
+            {text.feedback.report}
+          </button>
+        )}
       </div>
     </div>
   );

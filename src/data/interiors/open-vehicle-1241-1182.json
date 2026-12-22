@@ -1,0 +1,181 @@
+{
+  "id": "open-vehicle-1241-1182",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1241-1182/ground.svg",
+        "width": 667,
+        "height": 307
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-12381-11788",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 128,
+          "y": 201
+        },
+        {
+          "id": "ammunition-12406-11831",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 362,
+          "y": 112
+        },
+        {
+          "id": "ammunition-12405-11835",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "3 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 367,
+          "y": 96
+        },
+        {
+          "id": "bed-12386-11827",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 272,
+          "y": 65
+        },
+        {
+          "id": "clothing-12368-11805",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 60,
+          "x": 134,
+          "y": 97
+        },
+        {
+          "id": "food-12442-11826",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 487,
+          "y": 247
+        },
+        {
+          "id": "knife-12449-11840",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 8,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 555,
+          "y": 214
+        },
+        {
+          "id": "supplies-12450-11835",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 543,
+          "y": 235
+        },
+        {
+          "id": "supplies-12432-11827",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "x": 449,
+          "y": 210
+        },
+        {
+          "id": "supplies-12376-11787",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 105,
+          "y": 190
+        },
+        {
+          "id": "supplies-12382-11817",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 224,
+          "y": 95
+        },
+        {
+          "id": "supplies-12407-11842",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 398,
+          "y": 74
+        },
+        {
+          "id": "tool-12432-11857",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "of": 6,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 546,
+          "y": 94
+        }
+      ]
+    }
+  ]
+}

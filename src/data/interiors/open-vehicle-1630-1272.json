@@ -1,0 +1,46 @@
+{
+  "id": "open-vehicle-1630-1272",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1630-1272/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-16303-12718",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "collectible-16296-12722",
+          "type": "collectible",
+          "name": "Note",
+          "x": 128,
+          "y": 61
+        },
+        {
+          "id": "supplies-16282-12715",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 101
+        }
+      ]
+    }
+  ]
+}

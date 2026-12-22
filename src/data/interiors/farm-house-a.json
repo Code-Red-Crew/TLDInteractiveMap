@@ -1,0 +1,2448 @@
+{
+  "id": "farm-house-a",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "upstairs",
+      "kind": "upstairs",
+      "plan": {
+        "src": "interiors/farm-house-a/upstairs.svg",
+        "width": 1044,
+        "height": 840
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 677,
+          "y": 470
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-87-6",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 985,
+          "y": 481
+        },
+        {
+          "id": "ammunition-m48-8",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 308,
+          "y": 472
+        },
+        {
+          "id": "ammunition-33-54",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 716,
+          "y": 240
+        },
+        {
+          "id": "bed-m78-m46",
+          "type": "bed",
+          "name": "Bed",
+          "x": 159,
+          "y": 742
+        },
+        {
+          "id": "bed-46-m6",
+          "type": "bed",
+          "name": "Bed",
+          "x": 781,
+          "y": 539
+        },
+        {
+          "id": "clothing-m77-m41",
+          "type": "clothing",
+          "name": "Urban Parka",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 166,
+          "y": 714
+        },
+        {
+          "id": "clothing-50-m14",
+          "type": "clothing",
+          "name": "Mackinaw Jacket",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 800,
+          "y": 580
+        },
+        {
+          "id": "clothing-m33-m5",
+          "type": "clothing",
+          "name": "Ski Jacket",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 383,
+          "y": 533
+        },
+        {
+          "id": "clothing-m43-6",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Insulated Boots, Mukluks, Ski Boots, Trail Boots, Work Boots.",
+          "chance": 40,
+          "x": 336,
+          "y": 478
+        },
+        {
+          "id": "clothing-33-65",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 60,
+          "x": 712,
+          "y": 188
+        },
+        {
+          "id": "clothing-m10-91",
+          "type": "clothing",
+          "name": "Scarf",
+          "description": "1 of: Cotton Scarf, Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "chance": 60,
+          "x": 498,
+          "y": 53
+        },
+        {
+          "id": "clothing-18-94",
+          "type": "clothing",
+          "name": "Sports Socks",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 641,
+          "y": 41
+        },
+        {
+          "id": "clothing-m30-94",
+          "type": "clothing",
+          "name": "Sports Socks",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 398,
+          "y": 40
+        },
+        {
+          "id": "container-24-m59",
+          "type": "container",
+          "name": "Cabinet Door",
+          "x": 669,
+          "y": 805
+        },
+        {
+          "id": "container-88-m43",
+          "type": "container",
+          "name": "Drawer",
+          "x": 988,
+          "y": 726
+        },
+        {
+          "id": "container-42-m35",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 758,
+          "y": 684
+        },
+        {
+          "id": "container-m42-m31",
+          "type": "container",
+          "name": "Cabinet Door",
+          "x": 341,
+          "y": 667
+        },
+        {
+          "id": "container-m33-m30",
+          "type": "container",
+          "name": "Drawer",
+          "x": 386,
+          "y": 659
+        },
+        {
+          "id": "container-m41-m30",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 75,
+          "x": 344,
+          "y": 659
+        },
+        {
+          "id": "container-m90-m26",
+          "type": "container",
+          "name": "Drawer",
+          "x": 100,
+          "y": 638
+        },
+        {
+          "id": "container-m33-m17",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 75,
+          "x": 384,
+          "y": 594
+        },
+        {
+          "id": "container-m43-m12",
+          "type": "container",
+          "name": "Drawer",
+          "x": 336,
+          "y": 572
+        },
+        {
+          "id": "container-m43-m2",
+          "type": "container",
+          "name": "Drawer",
+          "x": 336,
+          "y": 521
+        },
+        {
+          "id": "container-60-5",
+          "type": "container",
+          "name": "Drawer",
+          "x": 848,
+          "y": 484
+        },
+        {
+          "id": "container-28-46",
+          "type": "container",
+          "name": "Drawer",
+          "x": 688,
+          "y": 280
+        },
+        {
+          "id": "container-m10-46",
+          "type": "container",
+          "name": "Drawer",
+          "x": 501,
+          "y": 279
+        },
+        {
+          "id": "container-m19-49",
+          "type": "container",
+          "name": "Drawer",
+          "x": 455,
+          "y": 266
+        },
+        {
+          "id": "container-m10-56",
+          "type": "container",
+          "name": "Drawer",
+          "x": 501,
+          "y": 228
+        },
+        {
+          "id": "container-m15-61",
+          "type": "container",
+          "name": "Medicine Shelf",
+          "x": 475,
+          "y": 206
+        },
+        {
+          "id": "container-m10-65",
+          "type": "container",
+          "name": "Backpack",
+          "chance": 50,
+          "x": 497,
+          "y": 187
+        },
+        {
+          "id": "fire-and-light-91-m55",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 1002,
+          "y": 787
+        },
+        {
+          "id": "fire-and-light-9-m7",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 594,
+          "y": 544
+        },
+        {
+          "id": "fire-and-light-59-9",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 842,
+          "y": 466
+        },
+        {
+          "id": "fire-and-light-m11-77",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 492,
+          "y": 128
+        },
+        {
+          "id": "firearm-m69-m57",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 204,
+          "y": 794
+        },
+        {
+          "id": "food-91-m40",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Beef Jerky, Candy Bar, Granola Bar, Ketchup Chips, Summit Soda.",
+          "chance": 75,
+          "x": 1004,
+          "y": 709
+        },
+        {
+          "id": "food-m15-m7",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 472,
+          "y": 548
+        },
+        {
+          "id": "food-m12-69",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 490,
+          "y": 168
+        },
+        {
+          "id": "food-6-92",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 50,
+          "x": 580,
+          "y": 49
+        },
+        {
+          "id": "food-10-93",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 40,
+          "x": 601,
+          "y": 46
+        },
+        {
+          "id": "medicine-m33-m27",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 383,
+          "y": 648
+        },
+        {
+          "id": "medicine-m48-8",
+          "type": "medicine",
+          "name": "Antibiotics",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 309,
+          "y": 469
+        },
+        {
+          "id": "medicine-m15-62",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 50,
+          "x": 475,
+          "y": 203
+        },
+        {
+          "id": "supplies-87-m29",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 983,
+          "y": 657
+        },
+        {
+          "id": "supplies-m90-m28",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 100,
+          "y": 652
+        },
+        {
+          "id": "supplies-90-m15",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1000,
+          "y": 585
+        },
+        {
+          "id": "supplies-m40-m9",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 349,
+          "y": 556
+        },
+        {
+          "id": "supplies-m82-m4",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 139,
+          "y": 530
+        },
+        {
+          "id": "supplies-80-m1",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 950,
+          "y": 517
+        },
+        {
+          "id": "supplies-52-2",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 60,
+          "x": 811,
+          "y": 500
+        },
+        {
+          "id": "supplies-28-52",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 691,
+          "y": 252
+        },
+        {
+          "id": "supplies-20-94",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 649,
+          "y": 42
+        },
+        {
+          "id": "supplies-24-94",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "x": 668,
+          "y": 39
+        },
+        {
+          "id": "tool-67-6",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 886,
+          "y": 479
+        },
+        {
+          "id": "tool-m8-93",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 511,
+          "y": 47
+        },
+        {
+          "id": "wood-32-77",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 709,
+          "y": 124
+        },
+        {
+          "id": "wood-27-80",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 682,
+          "y": 109
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/farm-house-a/ground.svg",
+        "width": 1044,
+        "height": 840
+      },
+      "stairs": [
+        {
+          "to": "upstairs",
+          "x": 677,
+          "y": 693
+        },
+        {
+          "to": "basement",
+          "x": 622,
+          "y": 492
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-60-m19",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 847,
+          "y": 605
+        },
+        {
+          "id": "ammunition-13-m14",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 613,
+          "y": 578
+        },
+        {
+          "id": "ammunition-93-m13",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 1012,
+          "y": 574
+        },
+        {
+          "id": "ammunition-41-m12",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 755,
+          "y": 572
+        },
+        {
+          "id": "clothing-m18-m58",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "x": 457,
+          "y": 800
+        },
+        {
+          "id": "clothing-89-m8",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Ski Gloves, Wool Ear Wrap, Wool Mittens, Work Gloves.",
+          "chance": 50,
+          "x": 995,
+          "y": 549
+        },
+        {
+          "id": "clothing-m26-4",
+          "type": "clothing",
+          "name": "Sport Vest",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 417,
+          "y": 490
+        },
+        {
+          "id": "clothing-32-36",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 711,
+          "y": 329
+        },
+        {
+          "id": "collectible-32-69",
+          "type": "collectible",
+          "name": "Note",
+          "x": 710,
+          "y": 167
+        },
+        {
+          "id": "container-m35-m45",
+          "type": "container",
+          "name": "Cabinet Door",
+          "x": 373,
+          "y": 735
+        },
+        {
+          "id": "container-42-m39",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here.",
+          "x": 758,
+          "y": 707
+        },
+        {
+          "id": "container-66-m17",
+          "type": "container",
+          "name": "Drawer",
+          "x": 880,
+          "y": 594
+        },
+        {
+          "id": "container-41-m9",
+          "type": "container",
+          "name": "Cabinet Door",
+          "x": 753,
+          "y": 556
+        },
+        {
+          "id": "container-10-m7",
+          "type": "container",
+          "name": "Backpack",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 50,
+          "x": 598,
+          "y": 546
+        },
+        {
+          "id": "container-41-m6",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 75,
+          "x": 752,
+          "y": 542
+        },
+        {
+          "id": "container-90-8",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 50,
+          "x": 1000,
+          "y": 470
+        },
+        {
+          "id": "container-15-32",
+          "type": "container",
+          "name": "Medicine Shelf",
+          "x": 623,
+          "y": 348
+        },
+        {
+          "id": "container-25-34",
+          "type": "container",
+          "name": "Drawer",
+          "x": 676,
+          "y": 342
+        },
+        {
+          "id": "container-21-46",
+          "type": "container",
+          "name": "Fridge",
+          "x": 654,
+          "y": 280
+        },
+        {
+          "id": "container-21-46-2",
+          "type": "container",
+          "name": "Freezer",
+          "x": 654,
+          "y": 280
+        },
+        {
+          "id": "container-m28-79",
+          "type": "container",
+          "name": "Cabinet",
+          "x": 407,
+          "y": 117
+        },
+        {
+          "id": "container-m28-85",
+          "type": "container",
+          "name": "Cabinet",
+          "x": 407,
+          "y": 86
+        },
+        {
+          "id": "container-m9-88",
+          "type": "container",
+          "name": "Cabinet",
+          "x": 502,
+          "y": 68
+        },
+        {
+          "id": "container-9-88",
+          "type": "container",
+          "name": "Cabinet",
+          "x": 594,
+          "y": 68
+        },
+        {
+          "id": "container-m28-91",
+          "type": "container",
+          "name": "Cabinet",
+          "x": 407,
+          "y": 56
+        },
+        {
+          "id": "door-0-m61",
+          "type": "door",
+          "name": "Way out",
+          "x": 549,
+          "y": 815
+        },
+        {
+          "id": "door-15-4",
+          "type": "door",
+          "name": "Way out",
+          "x": 626,
+          "y": 492
+        },
+        {
+          "id": "door-m37-25",
+          "type": "door",
+          "name": "Way out",
+          "x": 366,
+          "y": 387
+        },
+        {
+          "id": "door-37-53",
+          "type": "door",
+          "name": "Way out",
+          "x": 732,
+          "y": 245
+        },
+        {
+          "id": "fire-and-light-22-m60",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 657,
+          "y": 808
+        },
+        {
+          "id": "fire-and-light-m89-m58",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 103,
+          "y": 802
+        },
+        {
+          "id": "fire-and-light-11-m34",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 605,
+          "y": 680
+        },
+        {
+          "id": "fire-and-light-12-m31",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 611,
+          "y": 666
+        },
+        {
+          "id": "fire-and-light-86-m30",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 980,
+          "y": 661
+        },
+        {
+          "id": "fire-and-light-m89-0",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 104,
+          "y": 510
+        },
+        {
+          "id": "fire-and-light-m59-4",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 70,
+          "x": 253,
+          "y": 490
+        },
+        {
+          "id": "fire-and-light-41-7",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 752,
+          "y": 474
+        },
+        {
+          "id": "fire-and-light-35-65",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 724,
+          "y": 188
+        },
+        {
+          "id": "fire-and-light-32-74",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 709,
+          "y": 143
+        },
+        {
+          "id": "fire-and-light-16-94",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4
+          },
+          "x": 627,
+          "y": 42
+        },
+        {
+          "id": "fire-and-light-15-94",
+          "type": "fire-and-light",
+          "name": "Accelerant",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4
+          },
+          "x": 625,
+          "y": 38
+        },
+        {
+          "id": "food-82-m60",
+          "type": "food",
+          "name": "Summit Soda",
+          "description": "2 of: Summit Soda.",
+          "modes": ["interloper", "misery"],
+          "chance": 29,
+          "x": 957,
+          "y": 808
+        },
+        {
+          "id": "food-m42-m48",
+          "type": "food",
+          "name": "Maple Syrup",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 338,
+          "y": 753
+        },
+        {
+          "id": "food-m41-m44",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 60,
+          "x": 345,
+          "y": 729
+        },
+        {
+          "id": "food-m73-m41",
+          "type": "food",
+          "name": "Cup of Herbal Tea",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 186,
+          "y": 713
+        },
+        {
+          "id": "food-m42-m39",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 50,
+          "x": 338,
+          "y": 704
+        },
+        {
+          "id": "food-m85-m38",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 50,
+          "x": 125,
+          "y": 703
+        },
+        {
+          "id": "food-74-m20",
+          "type": "food",
+          "name": "Cup of Coffee",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 918,
+          "y": 611
+        },
+        {
+          "id": "food-73-m16",
+          "type": "food",
+          "name": "Candy Bar",
+          "description": "2 of: Candy Bar.",
+          "modes": ["interloper", "misery"],
+          "chance": 29,
+          "x": 915,
+          "y": 589
+        },
+        {
+          "id": "food-63-m16",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 862,
+          "y": 589
+        },
+        {
+          "id": "food-10-m10",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 50,
+          "x": 600,
+          "y": 560
+        },
+        {
+          "id": "food-m41-m3",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 344,
+          "y": 525
+        },
+        {
+          "id": "food-m78-6",
+          "type": "food",
+          "name": "Granola Bar",
+          "description": "2 of: Granola Bar.",
+          "modes": ["interloper", "misery"],
+          "chance": 29,
+          "x": 161,
+          "y": 481
+        },
+        {
+          "id": "food-74-8",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Go! Energy Drink, Orange Soda, Stacy's Grape Soda.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 919,
+          "y": 469
+        },
+        {
+          "id": "food-m20-13",
+          "type": "food",
+          "name": "Tea or coffee",
+          "description": "1 of: Herbal Tea, Tin of Coffee.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 70,
+          "x": 447,
+          "y": 447
+        },
+        {
+          "id": "food-32-41",
+          "type": "food",
+          "name": "Dog Food",
+          "description": "2 of: Dog Food.",
+          "modes": ["interloper", "misery"],
+          "chance": 29,
+          "x": 709,
+          "y": 305
+        },
+        {
+          "id": "food-m22-54",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Peanut Butter, Tomato Soup.",
+          "chance": 40,
+          "x": 437,
+          "y": 239
+        },
+        {
+          "id": "food-m34-58",
+          "type": "food",
+          "name": "Maple Syrup",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 378,
+          "y": 223
+        },
+        {
+          "id": "food-m30-73",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "description": "2 of: Tin of Sardines.",
+          "modes": ["interloper", "misery"],
+          "chance": 29,
+          "x": 399,
+          "y": 145
+        },
+        {
+          "id": "food-m35-75",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 50,
+          "x": 375,
+          "y": 135
+        },
+        {
+          "id": "food-m32-89",
+          "type": "food",
+          "name": "Pinnacle Peaches",
+          "description": "2 of: Pinnacle Peaches.",
+          "modes": ["interloper", "misery"],
+          "chance": 57,
+          "x": 387,
+          "y": 65
+        },
+        {
+          "id": "food-m1-90",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 45,
+          "x": 543,
+          "y": 62
+        },
+        {
+          "id": "food-m29-95",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 50,
+          "x": 403,
+          "y": 36
+        },
+        {
+          "id": "food-m8-95",
+          "type": "food",
+          "name": "Salty Crackers",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 510,
+          "y": 35
+        },
+        {
+          "id": "food-8-95",
+          "type": "food",
+          "name": "Maple Syrup",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 2
+          },
+          "x": 587,
+          "y": 34
+        },
+        {
+          "id": "food-m8-96",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 40,
+          "x": 512,
+          "y": 31
+        },
+        {
+          "id": "medicine-11-m29",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 603,
+          "y": 656
+        },
+        {
+          "id": "medicine-12-30",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 608,
+          "y": 363
+        },
+        {
+          "id": "medicine-15-32",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 50,
+          "x": 622,
+          "y": 351
+        },
+        {
+          "id": "medicine-23-34",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 662,
+          "y": 338
+        },
+        {
+          "id": "stove-m67-7",
+          "type": "stove",
+          "name": "Fire Place",
+          "x": 213,
+          "y": 475
+        },
+        {
+          "id": "stove-32-83",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 710,
+          "y": 94
+        },
+        {
+          "id": "supplies-m88-m59",
+          "type": "supplies",
+          "name": "Wilderness Kitchen",
+          "x": 107,
+          "y": 806
+        },
+        {
+          "id": "supplies-92-m49",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 55,
+          "x": 1007,
+          "y": 753
+        },
+        {
+          "id": "supplies-m42-m41",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 340,
+          "y": 714
+        },
+        {
+          "id": "supplies-42-m35",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 758,
+          "y": 683
+        },
+        {
+          "id": "supplies-11-m32",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 602,
+          "y": 672
+        },
+        {
+          "id": "supplies-m101-m30",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 43,
+          "y": 660
+        },
+        {
+          "id": "supplies-11-m17",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 604,
+          "y": 594
+        },
+        {
+          "id": "supplies-m67-m9",
+          "type": "supplies",
+          "name": "Book",
+          "x": 212,
+          "y": 554
+        },
+        {
+          "id": "supplies-48-0",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 789,
+          "y": 508
+        },
+        {
+          "id": "supplies-54-8",
+          "type": "supplies",
+          "name": "Book",
+          "description": "3 of them here.",
+          "x": 821,
+          "y": 470
+        },
+        {
+          "id": "supplies-80-8",
+          "type": "supplies",
+          "name": "Book",
+          "description": "3 of them here.",
+          "x": 951,
+          "y": 468
+        },
+        {
+          "id": "supplies-34-16",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 720,
+          "y": 428
+        },
+        {
+          "id": "supplies-m31-60",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 393,
+          "y": 210
+        },
+        {
+          "id": "supplies-33-63",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 713,
+          "y": 196
+        },
+        {
+          "id": "supplies-32-69",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 709,
+          "y": 165
+        },
+        {
+          "id": "supplies-32-71",
+          "type": "supplies",
+          "name": "Wilderness Kitchen",
+          "x": 709,
+          "y": 154
+        },
+        {
+          "id": "supplies-31-91",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 704,
+          "y": 55
+        },
+        {
+          "id": "tool-m17-m58",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 465,
+          "y": 800
+        },
+        {
+          "id": "tool-m42-m50",
+          "type": "tool",
+          "name": "Can Opener",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 341,
+          "y": 760
+        },
+        {
+          "id": "tool-40-m38",
+          "type": "tool",
+          "name": "Simple Tools",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 751,
+          "y": 702
+        },
+        {
+          "id": "tool-34-76",
+          "type": "tool",
+          "name": "Can Opener",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 722,
+          "y": 130
+        },
+        {
+          "id": "tool-33-77",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 70,
+          "x": 712,
+          "y": 127
+        },
+        {
+          "id": "tool-m34-90",
+          "type": "tool",
+          "name": "Can Opener",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 377,
+          "y": 61
+        },
+        {
+          "id": "tool-m9-92",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "x": 506,
+          "y": 48
+        },
+        {
+          "id": "tool-1-96",
+          "type": "tool",
+          "name": "Can Opener",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            },
+            "in": 1
+          },
+          "x": 552,
+          "y": 29
+        },
+        {
+          "id": "wood-m54-6",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 280,
+          "y": 480
+        },
+        {
+          "id": "wood-m56-7",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5
+          },
+          "x": 271,
+          "y": 474
+        },
+        {
+          "id": "wood-m54-8",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 281,
+          "y": 471
+        },
+        {
+          "id": "wood-34-93",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 720,
+          "y": 46
+        },
+        {
+          "id": "wood-33-95",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5
+          },
+          "x": 712,
+          "y": 37
+        },
+        {
+          "id": "wood-34-95",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5
+          },
+          "x": 720,
+          "y": 35
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "kind": "basement",
+      "plan": {
+        "src": "interiors/farm-house-a/basement.svg",
+        "width": 884,
+        "height": 793
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 64,
+          "y": 175
+        }
+      ],
+      "markers": [
+        {
+          "id": "farm-house-a-basement-ammunition-m57-0",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "description": "4-6 of: Flare Shell.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 164,
+          "y": 310
+        },
+        {
+          "id": "farm-house-a-basement-clothing-17-m5",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Driving Gloves, Fleece Mittens, Gauntlets, Ski Gloves, Wool Mittens, Work Gloves.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 75,
+          "x": 537,
+          "y": 335
+        },
+        {
+          "id": "farm-house-a-basement-clothing-m32-10",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Trail Boots, Work Boots.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 75,
+          "x": 291,
+          "y": 260
+        },
+        {
+          "id": "farm-house-a-basement-container-m11-m90",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 75,
+          "x": 395,
+          "y": 756
+        },
+        {
+          "id": "farm-house-a-basement-container-m32-m58",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here.",
+          "x": 289,
+          "y": 596
+        },
+        {
+          "id": "farm-house-a-basement-container-m67-m40",
+          "type": "container",
+          "name": "Washer",
+          "x": 118,
+          "y": 506
+        },
+        {
+          "id": "farm-house-a-basement-container-m53-m40",
+          "type": "container",
+          "name": "Dryer",
+          "description": "Always holds: Wool Socks, Thermal Underwear.",
+          "x": 187,
+          "y": 506
+        },
+        {
+          "id": "farm-house-a-basement-container-58-m7",
+          "type": "container",
+          "name": "First Aid Kit",
+          "description": "Always holds: Bandage, Painkillers.",
+          "x": 742,
+          "y": 345
+        },
+        {
+          "id": "farm-house-a-basement-container-m84-m5",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 50,
+          "x": 33,
+          "y": 332
+        },
+        {
+          "id": "farm-house-a-basement-container-m57-m3",
+          "type": "container",
+          "name": "Drawer",
+          "x": 164,
+          "y": 324
+        },
+        {
+          "id": "farm-house-a-basement-container-m46-0",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here. Always holds: Book, Summit Soda.",
+          "x": 221,
+          "y": 307
+        },
+        {
+          "id": "farm-house-a-basement-door-105-m20",
+          "type": "door",
+          "name": "Way out",
+          "x": 884,
+          "y": 405
+        },
+        {
+          "id": "farm-house-a-basement-fire-and-light-m9-m90",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": 75,
+          "x": 404,
+          "y": 760
+        },
+        {
+          "id": "farm-house-a-basement-fire-and-light-m1-m90",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8
+          },
+          "x": 445,
+          "y": 757
+        },
+        {
+          "id": "farm-house-a-basement-fire-and-light-m36-m59",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["interloper", "misery"],
+          "x": 271,
+          "y": 604
+        },
+        {
+          "id": "farm-house-a-basement-fire-and-light-m75-m43",
+          "type": "fire-and-light",
+          "name": "Flashlight",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 74,
+          "y": 524
+        },
+        {
+          "id": "farm-house-a-basement-firearm-m56-0",
+          "type": "firearm",
+          "name": "Distress Pistol",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 172,
+          "y": 307
+        },
+        {
+          "id": "farm-house-a-basement-food-m10-m91",
+          "type": "food",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel.",
+          "chance": 75,
+          "x": 399,
+          "y": 762
+        },
+        {
+          "id": "farm-house-a-basement-food-m42-1",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 240,
+          "y": 300
+        },
+        {
+          "id": "farm-house-a-basement-food-54-55",
+          "type": "food",
+          "name": "Jerry Can",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3
+          },
+          "x": 719,
+          "y": 30
+        },
+        {
+          "id": "farm-house-a-basement-supplies-m14-m90",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 383,
+          "y": 756
+        },
+        {
+          "id": "farm-house-a-basement-supplies-m21-m89",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 346,
+          "y": 751
+        },
+        {
+          "id": "farm-house-a-basement-supplies-m28-m46",
+          "type": "supplies",
+          "name": "Frontier Shooting Guide",
+          "x": 309,
+          "y": 535
+        },
+        {
+          "id": "farm-house-a-basement-supplies-7-m45",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 487,
+          "y": 534
+        },
+        {
+          "id": "farm-house-a-basement-supplies-56-m45",
+          "type": "supplies",
+          "name": "Dusting Sulfur",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 730,
+          "y": 530
+        },
+        {
+          "id": "farm-house-a-basement-supplies-15-m28",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 526,
+          "y": 449
+        },
+        {
+          "id": "farm-house-a-basement-supplies-5-m14",
+          "type": "supplies",
+          "name": "The Frozen Angler",
+          "x": 475,
+          "y": 377
+        },
+        {
+          "id": "farm-house-a-basement-supplies-m51-m3",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51,
+            "interloper": 10,
+            "misery": 10
+          },
+          "x": 194,
+          "y": 321
+        },
+        {
+          "id": "farm-house-a-basement-supplies-m69-m2",
+          "type": "supplies",
+          "name": "Fresh Leather",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 107,
+          "y": 316
+        },
+        {
+          "id": "farm-house-a-basement-supplies-8-12",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 493,
+          "y": 246
+        },
+        {
+          "id": "farm-house-a-basement-supplies-5-16",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 478,
+          "y": 228
+        },
+        {
+          "id": "farm-house-a-basement-supplies-m27-41",
+          "type": "supplies",
+          "name": "Newsprint",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51,
+            "interloper": 10,
+            "misery": 10
+          },
+          "x": 316,
+          "y": 103
+        },
+        {
+          "id": "farm-house-a-basement-supplies-34-47",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 623,
+          "y": 71
+        },
+        {
+          "id": "farm-house-a-basement-tool-49-m88",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 696,
+          "y": 747
+        },
+        {
+          "id": "farm-house-a-basement-tool-m33-m77",
+          "type": "tool",
+          "name": "Whetstone",
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 284,
+          "y": 693
+        },
+        {
+          "id": "farm-house-a-basement-tool-m84-m16",
+          "type": "tool",
+          "name": "Tools",
+          "description": "1 of: Quality Tools, Simple Tools.",
+          "chance": 70,
+          "x": 30,
+          "y": 390
+        },
+        {
+          "id": "farm-house-a-basement-tool-m70-1",
+          "type": "tool",
+          "name": "Whetstone",
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 101,
+          "y": 302
+        },
+        {
+          "id": "farm-house-a-basement-tool-m26-6",
+          "type": "tool",
+          "name": "Mixed items",
+          "description": "1 of: Hacksaw, Heavy Hammer, Prybar.",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "x": 323,
+          "y": 279
+        },
+        {
+          "id": "farm-house-a-basement-tool-56-38",
+          "type": "tool",
+          "name": "Whetstone",
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 729,
+          "y": 117
+        },
+        {
+          "id": "farm-house-a-basement-wood-m7-m23",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 417,
+          "y": 423
+        },
+        {
+          "id": "farm-house-a-basement-wood-53-8",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 717,
+          "y": 267
+        },
+        {
+          "id": "farm-house-a-basement-wood-m12-22",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 391,
+          "y": 195
+        },
+        {
+          "id": "farm-house-a-basement-workbench-m63-m3",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 138,
+          "y": 321
+        }
+      ]
+    }
+  ]
+}

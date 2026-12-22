@@ -1,0 +1,83 @@
+{
+  "id": "sample-region",
+  "name": "Sample Region",
+  "image": { "src": "maps/sample-region.webp", "width": 2000, "height": 1500 },
+  "markers": [
+    {
+      "id": "lakeside-cabin",
+      "type": "building",
+      "name": "Lakeside cabin",
+      "description": "Placeholder marker, not a real game location.",
+      "interior": "sample-cabin",
+      "x": 820,
+      "y": 560
+    },
+    {
+      "id": "hillside-cave",
+      "type": "cave",
+      "name": "Hillside cave",
+      "interior": "sample-hollow",
+      "x": 360,
+      "y": 420
+    },
+    { "id": "cabin-workbench", "type": "workbench", "name": "Cabin workbench", "x": 900, "y": 590 },
+    {
+      "id": "buried-cache",
+      "type": "hidden-cache",
+      "name": "Buried cache",
+      "description": "Placeholder marker that exists only in some modes.",
+      "modes": ["pilgrim", "voyageur"],
+      "x": 1250,
+      "y": 400
+    },
+    { "id": "fallen-timber", "type": "wood", "name": "Fallen timber", "x": 480, "y": 1020 },
+    { "id": "deer-clearing", "type": "deer", "name": "Deer clearing", "x": 1420, "y": 1050 },
+    {
+      "id": "east-tunnel",
+      "type": "region-transition",
+      "name": "East tunnel",
+      "x": 1880,
+      "y": 640
+    },
+    {
+      "id": "sample-start",
+      "type": "player-spawn",
+      "name": "Player spawn",
+      "description": "Placeholder start of a new game.",
+      "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+      "x": 1100,
+      "y": 1250
+    },
+    { "id": "lookout-rock", "type": "landmark", "name": "Lookout rock", "x": 1600, "y": 260 },
+    {
+      "id": "dropped-backpack",
+      "type": "container",
+      "name": "Dropped backpack",
+      "description": "Placeholder marker that the game turns on by chance.",
+      "random": {
+        "kind": "spots",
+        "of": 3,
+        "counts": { "pilgrim": 1, "voyageur": 1, "stalker": 1, "interloper": 1 }
+      },
+      "x": 700,
+      "y": 900
+    },
+    {
+      "id": "ridge-rope",
+      "type": "rope-climb",
+      "name": "Ridge rope",
+      "description": "Placeholder rope climb.",
+      "climb": { "bottom": { "x": 1704, "y": 1012 }, "ledges": 1, "height": 52, "hasRope": false },
+      "x": 1700,
+      "y": 1000
+    },
+    {
+      "id": "old-rifle",
+      "type": "firearm",
+      "name": "Old rifle",
+      "description": "Placeholder item.",
+      "x": 1850,
+      "y": 150
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "id": "dam-trailer-b",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/dam-trailer-b/ground.svg",
+        "width": 727,
+        "height": 243
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m35-9",
+          "type": "bed",
+          "name": "Bed",
+          "x": 205,
+          "y": 74
+        },
+        {
+          "id": "bed-m13-10",
+          "type": "bed",
+          "name": "Bed",
+          "x": 317,
+          "y": 73
+        },
+        {
+          "id": "bed-10-10",
+          "type": "bed",
+          "name": "Bed",
+          "x": 431,
+          "y": 72
+        },
+        {
+          "id": "clothing-m66-1",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 48,
+          "y": 115
+        },
+        {
+          "id": "clothing-m34-11",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Down Vest, Light Shell, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Windbreaker.",
+          "chance": 70,
+          "x": 208,
+          "y": 67
+        },
+        {
+          "id": "clothing-6-14",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 410,
+          "y": 49
+        },
+        {
+          "id": "container-51-m16",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 632,
+          "y": 202
+        },
+        {
+          "id": "container-m7-m16",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here. Always holds: Work Gloves, Beef Jerky. Always holds: Thick Wool Sweater (only in Pilgrim, Voyageur, Stalker), Water Bottle (only in Pilgrim, Voyageur, Stalker).",
+          "x": 345,
+          "y": 201
+        },
+        {
+          "id": "container-62-m15",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 689,
+          "y": 198
+        },
+        {
+          "id": "container-45-m14",
+          "type": "container",
+          "name": "Drawer",
+          "x": 606,
+          "y": 192
+        },
+        {
+          "id": "container-m68-9",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 38,
+          "y": 78
+        },
+        {
+          "id": "container-m26-16",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 250,
+          "y": 42
+        },
+        {
+          "id": "container-4-18",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 397,
+          "y": 33
+        },
+        {
+          "id": "container-34-20",
+          "type": "container",
+          "name": "First Aid Kit",
+          "x": 549,
+          "y": 22
+        },
+        {
+          "id": "door-48-20",
+          "type": "door",
+          "name": "Way out",
+          "x": 618,
+          "y": 21
+        },
+        {
+          "id": "fire-and-light-64-9",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 700,
+          "y": 75
+        },
+        {
+          "id": "food-6-m19",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 70,
+          "x": 411,
+          "y": 214
+        },
+        {
+          "id": "food-43-m18",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 65,
+          "x": 593,
+          "y": 210
+        },
+        {
+          "id": "food-m70-m10",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 27,
+          "y": 173
+        },
+        {
+          "id": "food-m70-m9",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "x": 32,
+          "y": 165
+        },
+        {
+          "id": "food-m70-2",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 30,
+          "y": 109
+        },
+        {
+          "id": "food-m53-16",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 116,
+          "y": 39
+        },
+        {
+          "id": "supplies-1-m16",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 382,
+          "y": 201
+        },
+        {
+          "id": "supplies-39-m14",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 577,
+          "y": 193
+        },
+        {
+          "id": "supplies-47-m12",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 614,
+          "y": 179
+        },
+        {
+          "id": "supplies-34-m9",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 547,
+          "y": 168
+        },
+        {
+          "id": "supplies-m44-m2",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 161,
+          "y": 130
+        },
+        {
+          "id": "supplies-m56-1",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 98,
+          "y": 118
+        },
+        {
+          "id": "supplies-64-9",
+          "type": "supplies",
+          "name": "Stump Remover",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 700,
+          "y": 75
+        },
+        {
+          "id": "supplies-16-16",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 460,
+          "y": 41
+        },
+        {
+          "id": "tool-64-15",
+          "type": "tool",
+          "name": "Tools",
+          "description": "1 of: Quality Tools, Simple Tools.",
+          "chance": 60,
+          "x": 697,
+          "y": 45
+        }
+      ]
+    }
+  ]
+}

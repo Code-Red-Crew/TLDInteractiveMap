@@ -11,6 +11,7 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Cave]: MarkerGroup.Shelter,
   [MarkerType.Vehicle]: MarkerGroup.Shelter,
   [MarkerType.FishingHut]: MarkerGroup.Shelter,
+  [MarkerType.Bed]: MarkerGroup.Shelter,
   [MarkerType.Workbench]: MarkerGroup.Crafting,
   [MarkerType.Forge]: MarkerGroup.Crafting,
   [MarkerType.MillingMachine]: MarkerGroup.Crafting,
@@ -19,6 +20,29 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Safe]: MarkerGroup.Loot,
   [MarkerType.HiddenCache]: MarkerGroup.Loot,
   [MarkerType.Bunker]: MarkerGroup.Loot,
+  [MarkerType.Corpse]: MarkerGroup.Loot,
+  [MarkerType.Firearm]: MarkerGroup.Items,
+  [MarkerType.Ammunition]: MarkerGroup.Items,
+  [MarkerType.Archery]: MarkerGroup.Items,
+  [MarkerType.Knife]: MarkerGroup.Items,
+  [MarkerType.Hatchet]: MarkerGroup.Items,
+  [MarkerType.Tool]: MarkerGroup.Items,
+  [MarkerType.FireAndLight]: MarkerGroup.Items,
+  [MarkerType.Food]: MarkerGroup.Items,
+  [MarkerType.Medicine]: MarkerGroup.Items,
+  [MarkerType.Clothing]: MarkerGroup.Items,
+  [MarkerType.Supplies]: MarkerGroup.Items,
+  [MarkerType.Campfire]: MarkerGroup.Shelter,
+  [MarkerType.Stove]: MarkerGroup.Shelter,
+  [MarkerType.Acorns]: MarkerGroup.Resources,
+  [MarkerType.Breakdown]: MarkerGroup.Resources,
+  [MarkerType.Stone]: MarkerGroup.Resources,
+  [MarkerType.Cattail]: MarkerGroup.Resources,
+  [MarkerType.Sapling]: MarkerGroup.Resources,
+  [MarkerType.RoseHip]: MarkerGroup.Resources,
+  [MarkerType.Reishi]: MarkerGroup.Resources,
+  [MarkerType.OldMansBeard]: MarkerGroup.Resources,
+  [MarkerType.Burdock]: MarkerGroup.Resources,
   [MarkerType.Plants]: MarkerGroup.Resources,
   [MarkerType.Wood]: MarkerGroup.Resources,
   [MarkerType.Coal]: MarkerGroup.Resources,
@@ -29,9 +53,13 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Timberwolf]: MarkerGroup.Wildlife,
   [MarkerType.Bear]: MarkerGroup.Wildlife,
   [MarkerType.Moose]: MarkerGroup.Wildlife,
+  [MarkerType.Carcass]: MarkerGroup.Wildlife,
+  [MarkerType.PlayerSpawn]: MarkerGroup.Travel,
   [MarkerType.RegionTransition]: MarkerGroup.Travel,
   [MarkerType.RopeClimb]: MarkerGroup.Travel,
+  [MarkerType.Door]: MarkerGroup.Travel,
   [MarkerType.Landmark]: MarkerGroup.Discovery,
+  [MarkerType.Cairn]: MarkerGroup.Discovery,
   [MarkerType.Collectible]: MarkerGroup.Discovery,
   [MarkerType.Transmitter]: MarkerGroup.Discovery,
 };
@@ -41,6 +69,7 @@ export const GROUP_COLORS: Record<MarkerGroup, string> = {
   [MarkerGroup.Shelter]: '#7b3f2b',
   [MarkerGroup.Crafting]: '#4a5578',
   [MarkerGroup.Loot]: '#9c6b1c',
+  [MarkerGroup.Items]: '#6b4f2a',
   [MarkerGroup.Resources]: '#3d6647',
   [MarkerGroup.Wildlife]: '#8a2e3b',
   [MarkerGroup.Travel]: '#2c6a7e',
@@ -58,3 +87,18 @@ export const ICON_PIXELS: Record<IconSize, number> = {
 
 /** Markers the player has found are drawn faded. */
 export const FOUND_OPACITY = 0.4;
+
+/** Legend key of random markers: a die, in the muted ink of the cards. */
+export const RANDOM_KEY_ICON = 'M5 5h14v14H5ZM9 9h.01M15 15h.01M12 12h.01';
+export const RANDOM_KEY_COLOR = '#5a5247';
+
+/**
+ * Rope climbs grow with the zoom: on the whole map a full rope would seem to cross half a valley. They have
+ * the `far` size up to one zoom level, the `near` size from another, and glide from one to the other between.
+ * `length` is the least distance between top and bottom, in icon widths; `bottom` is the size of the bottom's
+ * badge as a part of the top's, and `rope` the thickness of the rope as a part of its full one.
+ */
+export const CLIMB_FAR = { zoom: -2.25, length: 0.95, bottom: 0.5, rope: 0.55 };
+export const CLIMB_NEAR = { zoom: 0, length: 2.3, bottom: 0.75, rope: 1 };
+/** Ends of a climb closer than this many image pixels lie on one spot and give no direction. */
+export const CLIMB_MIN_DIRECTION_PIXELS = 0.5;

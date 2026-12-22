@@ -1,0 +1,239 @@
+{
+  "id": "lake-cabin-b",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/lake-cabin-b/ground.svg",
+        "width": 290,
+        "height": 390
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m12-m33",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 85,
+          "y": 361
+        },
+        {
+          "id": "ammunition-23-6",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 51,
+            "voyageur": 47,
+            "stalker": 33
+          },
+          "x": 257,
+          "y": 165
+        },
+        {
+          "id": "bed-18-21",
+          "type": "bed",
+          "name": "Bed",
+          "x": 232,
+          "y": 90
+        },
+        {
+          "id": "clothing-20-m10",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Insulated Boots, Leather Shoes, Mukluks, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "chance": 50,
+          "x": 242,
+          "y": 244
+        },
+        {
+          "id": "clothing-m20-m4",
+          "type": "clothing",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Rifle Cartridge, Sewing Kit, Sports Socks, Tin of Sardines, Wool Scarf.",
+          "x": 42,
+          "y": 216
+        },
+        {
+          "id": "container-23-m31",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 259,
+          "y": 351
+        },
+        {
+          "id": "container-21-m23",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 247,
+          "y": 309
+        },
+        {
+          "id": "container-m21-m12",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 40,
+          "y": 252
+        },
+        {
+          "id": "container-16-27",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 224,
+          "y": 62
+        },
+        {
+          "id": "container-m22-27",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 34,
+          "y": 60
+        },
+        {
+          "id": "door-0-m35",
+          "type": "door",
+          "name": "Way out",
+          "x": 141,
+          "y": 371
+        },
+        {
+          "id": "fire-and-light-m10-m33",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 95,
+          "y": 360
+        },
+        {
+          "id": "food-20-m12",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 60,
+          "x": 245,
+          "y": 256
+        },
+        {
+          "id": "food-24-m4",
+          "type": "food",
+          "name": "Hot drink",
+          "description": "1 of: Cup of Herbal Tea, Herbal Tea, Tin of Coffee.",
+          "chance": 70,
+          "x": 263,
+          "y": 213
+        },
+        {
+          "id": "food-m22-32",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "x": 35,
+          "y": 35
+        },
+        {
+          "id": "supplies-20-m16",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 244,
+          "y": 274
+        },
+        {
+          "id": "supplies-6-33",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint, Newsprint Roll.",
+          "x": 171,
+          "y": 31
+        },
+        {
+          "id": "wood-m20-m18",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 43,
+          "y": 285
+        },
+        {
+          "id": "wood-m22-m12",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 35,
+          "y": 254
+        }
+      ]
+    }
+  ]
+}

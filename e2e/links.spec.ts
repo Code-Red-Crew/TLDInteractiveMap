@@ -1,16 +1,16 @@
 import type { Page } from '@playwright/test';
-import region from '../src/data/regions/sample-region.json' with { type: 'json' };
+import firstRegion from '../src/data/regions/mystery-lake.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { clickMap, mapImageBox } from './mapActions';
+import { clickMarker, expectMarkers } from './markers';
 import { inSidebar } from './sidebar';
 
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
 const nameOf = (id: string) => region.markers.find((marker) => marker.id === id)?.name ?? '';
-const markerButton = (page: Page, id: string) => page.getByRole('button', { name: nameOf(id) });
-const clickMarker = (page: Page, id: string) => markerButton(page, id).click();
 
 // Markers in the middle, at the side and at the top: the popup must fit in each case.
 for (const id of ['deer-clearing', 'east-tunnel', 'lookout-rock']) {
@@ -29,9 +29,12 @@ for (const id of ['deer-clearing', 'east-tunnel', 'lookout-rock']) {
   });
 }
 
-test('a link with unknown ids shows the map without a popup', async ({ page }) => {
+test('a link with unknown ids shows the first region without a popup', async ({ page }) => {
   await page.goto(selectionSearch('nope', 'nope'));
-  await expect(page.locator('.map-marker')).toHaveCount(region.markers.length);
+  await expect(page.locator('img.leaflet-image-layer')).toHaveAttribute(
+    'src',
+    new RegExp(`${firstRegion.image.src}\\?v=`),
+  );
   await expect(popup(page)).toHaveCount(0);
 });
 
@@ -83,10 +86,9 @@ test('an open marker stays visible when its group is switched off', async ({ pag
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
 
-  const markers = page.locator('.map-marker');
-  await expect(markers).toHaveCount(region.markers.length);
+  await expectMarkers(page, region.markers.length);
   await popup(page).getByRole('button', { name: text.marker.close }).click();
-  await expect(markers).toHaveCount(region.markers.length - 1);
+  await expectMarkers(page, region.markers.length - 1);
 });
 
 test('changing a filter does not move the map back to the open popup', async ({ page }) => {
@@ -106,10 +108,14 @@ test('changing a filter does not move the map back to the open popup', async ({ 
 });
 
 test('markers can be opened and closed with the keyboard', async ({ page }) => {
+  const markers = page.locator('.marker-focus');
+  await markers.focus();
+  const name = (await markers.getAttribute('aria-label')) ?? '';
+  expect(region.markers.map((marker) => marker.name)).toContain(name);
   for (const key of ['Enter', 'Space']) {
-    await markerButton(page, 'deer-clearing').focus();
+    await markers.focus();
     await page.keyboard.press(key);
-    await expect(popup(page)).toContainText('Deer clearing');
+    await expect(popup(page)).toContainText(name);
     await page.keyboard.press('Escape');
     await expect(popup(page)).toHaveCount(0);
   }

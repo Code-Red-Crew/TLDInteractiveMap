@@ -1,0 +1,85 @@
+{
+  "id": "open-building-2336-2258",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-2336-2258/ground.svg",
+        "width": 286,
+        "height": 468
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "clothing-23354-22603",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 225,
+          "y": 144
+        },
+        {
+          "id": "container-23335-22571",
+          "type": "container",
+          "name": "Backpack",
+          "chance": 50,
+          "x": 45,
+          "y": 193
+        },
+        {
+          "id": "food-23368-22579",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 193,
+          "y": 275
+        },
+        {
+          "id": "supplies-23338-22578",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 80,
+          "y": 182
+        },
+        {
+          "id": "tool-23327-22580",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 46,
+          "y": 137
+        },
+        {
+          "id": "wood-23329-22613",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 163,
+          "y": 21
+        }
+      ]
+    }
+  ]
+}

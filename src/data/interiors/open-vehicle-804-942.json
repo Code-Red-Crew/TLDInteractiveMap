@@ -1,0 +1,59 @@
+{
+  "id": "open-vehicle-804-942",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-804-942/ground.svg",
+        "width": 372,
+        "height": 323
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-8035-9432",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 183,
+          "y": 98
+        },
+        {
+          "id": "clothing-8029-9438",
+          "type": "clothing",
+          "name": "Driving Gloves",
+          "x": 145,
+          "y": 81
+        },
+        {
+          "id": "container-8041-9420",
+          "type": "container",
+          "name": "Hatch",
+          "x": 234,
+          "y": 141
+        },
+        {
+          "id": "medicine-8037-9431",
+          "type": "medicine",
+          "name": "Painkillers",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 195,
+          "y": 100
+        }
+      ]
+    }
+  ]
+}

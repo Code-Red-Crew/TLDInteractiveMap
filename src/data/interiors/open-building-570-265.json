@@ -1,0 +1,106 @@
+{
+  "id": "open-building-570-265",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-570-265/ground.svg",
+        "width": 639,
+        "height": 283
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-5676-2675",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 50,
+          "x": 164,
+          "y": 63
+        },
+        {
+          "id": "hatchet-5650-2649",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 93,
+          "y": 231
+        },
+        {
+          "id": "stove-5647-2653",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 70,
+          "y": 218
+        },
+        {
+          "id": "tool-5646-2650",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 60,
+          "x": 72,
+          "y": 235
+        },
+        {
+          "id": "tool-5733-2622",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 530,
+          "y": 204
+        },
+        {
+          "id": "tool-5649-2660",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 71,
+          "y": 185
+        },
+        {
+          "id": "wood-5652-2645",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 109,
+          "y": 246
+        }
+      ]
+    }
+  ]
+}

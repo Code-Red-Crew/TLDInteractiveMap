@@ -1,0 +1,85 @@
+{
+  "id": "open-building-470-566",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-470-566/ground.svg",
+        "width": 299,
+        "height": 338
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-4685-5662",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 69,
+          "y": 172
+        },
+        {
+          "id": "food-4682-5688",
+          "type": "food",
+          "name": "Jerry Can",
+          "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1
+            }
+          },
+          "x": 55,
+          "y": 38
+        },
+        {
+          "id": "hatchet-4690-5673",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 93,
+          "y": 116
+        },
+        {
+          "id": "wood-4684-5679",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 64,
+          "y": 84
+        },
+        {
+          "id": "wood-4690-5681",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 94,
+          "y": 74
+        }
+      ]
+    }
+  ]
+}

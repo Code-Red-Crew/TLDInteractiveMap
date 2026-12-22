@@ -6,7 +6,7 @@ import { Dialog } from '../ui/Dialog';
 import { ReceivedShare } from './ReceivedShare';
 
 interface ReceivedShareDialogProps {
-  regions: readonly Region[];
+  regions: readonly Pick<Region, 'id' | 'name'>[];
   runName: string;
   onAdd: (share: Share, inAllRuns: boolean) => void;
 }

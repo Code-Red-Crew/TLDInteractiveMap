@@ -16,7 +16,7 @@ import type { Marker } from '../data/schema';
 import type { Share } from '../data/share';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
-import { withMarkerToggled, withoutRegion } from '../utils/foundMarkers';
+import { withMarkerToggled, withoutBuilding, withoutRegion } from '../utils/foundMarkers';
 import { ownAreas, ownRoutes } from '../utils/drawings';
 import { downloadText } from '../utils/downloadText';
 import {
@@ -65,6 +65,9 @@ const actions = {
   },
   resetFound(regionId: string) {
     changeFound((found) => withoutRegion(found, regionId));
+  },
+  resetFoundInside(regionId: string, buildingId: string) {
+    changeFound((found) => withoutBuilding(found, regionId, buildingId));
   },
   saveNote(regionId: string, markerId: string, note: string) {
     stored.update((progress) =>

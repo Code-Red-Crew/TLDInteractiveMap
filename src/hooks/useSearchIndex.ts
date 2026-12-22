@@ -1,0 +1,30 @@
+import { useCallback, useMemo, useState } from 'react';
+import type { IndexedInterior, SearchIndex } from '../data/searchIndex';
+import { LoadState } from '../enums/LoadState';
+
+const noInteriors: readonly IndexedInterior[] = [];
+
+/** What the search looks through. It is loaded by the first search, not with the page. */
+export function useSearchIndex() {
+  const [index, setIndex] = useState<SearchIndex>();
+  const [hasFailed, setHasFailed] = useState(false);
+
+  // The browser loads it only once, however often this is called.
+  const load = useCallback(() => {
+    import('virtual:search-index').then(
+      (module) => {
+        setIndex(module.default);
+        setHasFailed(false);
+      },
+      (error: unknown) => {
+        console.error(error);
+        setHasFailed(true);
+      },
+    );
+  }, []);
+
+  const listed = index?.interiors ?? noInteriors;
+  const interiors = useMemo(() => new Map(listed.map((one) => [one.id, one])), [listed]);
+  const missing = hasFailed ? LoadState.Failed : LoadState.Loading;
+  return { index, interiors, state: index ? LoadState.Ready : missing, load };
+}

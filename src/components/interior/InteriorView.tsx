@@ -1,0 +1,167 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { INDOOR_ICON_SIZE } from '../../constants/interiors';
+import { PHONE_QUERY } from '../../constants/layout';
+import type { Floor } from '../../data/interiorSchema';
+import type { Marker } from '../../data/schema';
+import { EditorKind } from '../../enums/EditorKind';
+import type { IconSize } from '../../enums/IconSize';
+import type { MarkerType } from '../../enums/MarkerType';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { text } from '../../text_resources';
+import type { Editor } from '../../types/editor';
+import type { Inside } from '../../utils/interiors';
+import { MapView } from '../map/MapView';
+import { MarkerDetails } from '../map/MarkerDetails';
+import { CloseButton } from '../ui/CloseButton';
+import { SegmentedField } from '../ui/SegmentedField';
+import { IndoorList } from './IndoorList';
+import { ScaleBar } from './ScaleBar';
+import { StairsButton } from './StairsButton';
+
+interface InteriorViewProps {
+  regionId: string;
+  inside: Inside;
+  /** The markers to show, of a floor. The open marker is always among them. */
+  shownOn: (floor: Floor) => readonly Marker[];
+  foundIds: ReadonlySet<string>;
+  /** Notes of the region, by marker id. */
+  notes: Readonly<Record<string, string>>;
+  iconSize: IconSize;
+  onFloorChange: (floorId: string) => void;
+  onSelect: (marker: Marker) => void;
+  // Keep these the same between renders; see `MarkerPopup`.
+  onCloseItem: () => void;
+  onToggleFound: (regionId: string, markerId: string) => void;
+  onEdit: (editor: Editor) => void;
+  onHideType: (type: MarkerType) => void;
+  onReport: () => void;
+  onLeave: () => void;
+  /** Controls along the top. */
+  children: ReactNode;
+}
+
+/** The inside of a building: a sheet of paper over the map, with the plan of one floor. */
+export function InteriorView({
+  regionId,
+  inside: { building, interior, floors, floor, item },
+  shownOn,
+  foundIds,
+  notes,
+  iconSize,
+  onFloorChange,
+  onSelect,
+  onCloseItem,
+  onToggleFound,
+  onEdit,
+  onHideType,
+  onReport,
+  onLeave,
+  children,
+}: InteriorViewProps) {
+  const isPhone = useMediaQuery(PHONE_QUERY);
+  const sheet = useRef<HTMLDivElement>(null);
+  const [cameFrom, setCameFrom] = useState<string>();
+  const { plan } = floor;
+  const markers = shownOn(floor);
+
+  // The keyboard goes on from here, not from the map behind.
+  useEffect(() => sheet.current?.focus(), []);
+
+  const goTo = (floorId: string, from?: string) => {
+    setCameFrom(from);
+    onFloorChange(floorId);
+  };
+  const nameOf = (floorId: string) => {
+    const kind = floors.find(({ id }) => id === floorId)?.kind;
+    return kind ? text.interior.kinds[kind] : floorId;
+  };
+  const levelOf = (floorId: string) => floors.findIndex(({ id }) => id === floorId);
+
+  return (
+    <section
+      className="interior"
+      aria-label={text.interior.label(building.name)}
+      onKeyDown={({ key }) => {
+        if (key === 'Escape') onLeave();
+      }}
+    >
+      {children}
+      <div ref={sheet} className="interior-sheet" tabIndex={-1}>
+        <MapView
+          // Floors with plans of one size lie exactly over each other, so the view stays as it is.
+          key={`${plan.width}x${plan.height}`}
+          region={{ id: regionId, image: plan }}
+          markers={markers}
+          selected={item}
+          hidePopup={isPhone}
+          foundIds={foundIds}
+          iconSize={INDOOR_ICON_SIZE[iconSize]}
+          notes={notes}
+          rotation={0}
+          onSelect={onSelect}
+          onClose={onCloseItem}
+          onToggleFound={onToggleFound}
+          onEdit={onEdit}
+          onHideType={onHideType}
+          onReport={onReport}
+        >
+          {floor.stairs.map(({ to, x, y }) => (
+            <StairsButton
+              key={`${floor.id}/${to}/${x}/${y}`}
+              position={{ x, y }}
+              plan={plan}
+              floorName={nameOf(to)}
+              isUp={levelOf(to) < levelOf(floor.id)}
+              isArrival={to === cameFrom}
+              onClick={() => goTo(to, floor.id)}
+            />
+          ))}
+          <ScaleBar pixelsPerMetre={interior.pixelsPerMetre} />
+        </MapView>
+        <div className={floors.length > 1 ? 'interior-rail' : 'interior-rail is-floating'}>
+          <CloseButton label={text.interior.close} onClick={onLeave} />
+          {floors.length > 1 && (
+            <SegmentedField
+              label={text.interior.floors}
+              hideLabel
+              options={floors.map((other) => ({
+                id: other.id,
+                name: text.interior.kinds[other.kind],
+                detail: String(shownOn(other).length),
+              }))}
+              value={floor.id}
+              onChange={(floorId) => goTo(floorId)}
+            />
+          )}
+        </div>
+        {isPhone && (
+          <div className="interior-list">
+            {item ? (
+              <MarkerDetails
+                marker={item}
+                isOwn={false}
+                note={notes[item.id]}
+                isFound={foundIds.has(item.id)}
+                onToggleFound={() => onToggleFound(regionId, item.id)}
+                onEdit={() => onEdit({ kind: EditorKind.Note, markerId: item.id })}
+                onHideType={() => {
+                  onCloseItem();
+                  onHideType(item.type);
+                }}
+                onReport={onReport}
+                onClose={onCloseItem}
+              />
+            ) : (
+              <IndoorList
+                markers={markers}
+                foundIds={foundIds}
+                onSelect={onSelect}
+                onToggleFound={({ id }) => onToggleFound(regionId, id)}
+              />
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

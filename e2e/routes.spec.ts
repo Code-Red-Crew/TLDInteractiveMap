@@ -6,6 +6,7 @@ import { DRAWING_COLOR_VALUES } from '../src/constants/drawings';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
+import { clickMarker } from './markers';
 import { inSidebar, openSidebar } from './sidebar';
 
 const routes = (page: Page) => page.locator('path.route');
@@ -69,7 +70,7 @@ test('points can be undone, and drawing can be cancelled', async ({ page }) => {
 
 test('a tap on a marker leads the route through it', async ({ page }) => {
   await button(page, text.routes.draw).click();
-  await page.getByRole('button', { name: 'Deer clearing' }).click();
+  await clickMarker(page, 'deer-clearing');
   await expect(points(page)).toHaveCount(1);
   await expect(page.locator('.leaflet-popup-content')).toHaveCount(0);
 });
