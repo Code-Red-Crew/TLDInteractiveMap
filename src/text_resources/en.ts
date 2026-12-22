@@ -95,7 +95,7 @@ export const en = {
     allModes: 'All modes',
   },
   search: {
-    label: 'Search markers',
+    label: 'Search the map',
     /** Shown instead of results. */
     empty: {
       [LoadState.Loading]: 'Getting the search ready…',
@@ -104,8 +104,22 @@ export const en = {
         'The search could not be loaded. Check your connection, then reload the page.',
     } satisfies Record<LoadState, string>,
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
+    place: 'Place',
+    itemDetail: (containers: number, region: string) =>
+      `Show on the map: ${containers} ${containers === 1 ? 'container' : 'containers'}, ${region}`,
+    /** `item` is what was searched for, `where` the building and region. */
+    containerDetail: (item: string, chance: string, where: readonly string[], isMaybe: boolean) =>
+      [`${item} ${chance}`, ...where, ...(isMaybe ? ['may not be there'] : [])].join(', '),
+    inside: (building: string) => `inside ${building}`,
     indoorDetail: (type: string, building: string, region: string) =>
       `${type}, inside ${building}, ${region}`,
+  },
+  highlight: {
+    containers: (item: string, containers: number) =>
+      containers === 0
+        ? `${item}: no containers on this map`
+        : `${item}: ${containers} ${containers === 1 ? 'container' : 'containers'} can hold it`,
+    clear: 'Show all markers again',
   },
   runs: {
     label: 'Run',

@@ -846,6 +846,12 @@ input[type='checkbox']:checked {
   -webkit-text-stroke: 4px rgb(206 195 170 / 85%);
 }
 
+/* The place that was searched for. */
+.place-name.is-highlighted {
+  color: #a8340f;
+  font-weight: 700;
+}
+
 /* Around the map, on the bare paper. */
 .grid-label {
   color: #4a443a;
@@ -1286,6 +1292,38 @@ dialog h2 {
   box-shadow: var(--hard-shadow);
   cursor: auto;
   scrollbar-width: thin;
+}
+
+/* What the highlighted markers are, under the difficulty tabs. */
+.highlight-bar {
+  position: absolute;
+  top: calc(var(--control) + 2 * var(--map-gap));
+  left: var(--map-gap);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  max-width: calc(100% - var(--control) - 3 * var(--map-gap));
+  padding-left: 0.9rem;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  color: var(--text);
+  font: 0.9rem var(--font-body);
+  cursor: auto;
+}
+
+/* On the sheet, clear of its edge. */
+.interior .highlight-bar {
+  top: calc(var(--control) + 3 * var(--map-gap));
+  left: calc(2 * var(--map-gap));
+}
+
+.highlight-bar .close-button {
+  width: var(--control);
+  height: var(--control);
+  margin: 0;
+  color: inherit;
 }
 
 /* Brings back the hidden sidebar, at the start of the difficulty tabs. Looks like "Hide". */
@@ -1931,6 +1969,21 @@ dialog h2 {
     max-width: calc(100% - 2 * var(--map-gap));
     /* The cut-off name shows that there is more; a bar would hide the line under the chosen one. */
     scrollbar-width: none;
+  }
+
+  .highlight-bar {
+    top: calc(2 * var(--control) + 3 * var(--map-gap));
+  }
+
+  /* Under the list of floors: the search is not there. */
+  .interior .highlight-bar {
+    top: calc(var(--control) + 2 * var(--map-gap));
+    left: var(--map-gap);
+  }
+
+  /* A card needs the room. */
+  .map-frame:has(.leaflet-popup) .highlight-bar {
+    display: none;
   }
 
   .map-tools {

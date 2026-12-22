@@ -22,6 +22,8 @@ export interface DrawnMarker {
   spot: Point;
   look: MarkerLook;
   isFound: boolean;
+  /** Other markers are highlighted. */
+  isFaded: boolean;
   /** For the bottom of a rope climb: the rope goes up from it to `top`, in image pixels. */
   rope?: {
     top: Point;

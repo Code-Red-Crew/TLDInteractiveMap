@@ -5,12 +5,14 @@ import { MapToolbar } from './components/editor/MapToolbar';
 import { MarkerEditor } from './components/editor/MarkerEditor';
 import { InteriorView } from './components/interior/InteriorView';
 import { Drawings } from './components/map/Drawings';
+import { HighlightBar } from './components/map/HighlightBar';
 import { MapClicks } from './components/map/MapClicks';
 import { MapGrid } from './components/map/MapGrid';
 import { MapView } from './components/map/MapView';
 import { ModeTabs } from './components/map/ModeTabs';
 import { PhoneSearch } from './components/map/PhoneSearch';
 import { PlaceNames } from './components/map/PlaceNames';
+import { ShowPlace } from './components/map/ShowPlace';
 import { RunsBackup } from './components/runs/RunsBackup';
 import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
@@ -41,9 +43,11 @@ import { ROUTE_DEFAULT_COLOR } from './constants/routes';
 import { TOOL_ICONS } from './constants/toolIcons';
 import type { Floor } from './data/interiorSchema';
 import { regions } from './data/regions';
-import type { Marker, Region } from './data/schema';
+import type { Marker, Place, Region } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
+import { LoadState } from './enums/LoadState';
 import { OfflineState } from './enums/OfflineState';
+import { SearchResultKind } from './enums/SearchResultKind';
 import { useEditor } from './hooks/useEditor';
 import { useOfflineMaps } from './hooks/useOfflineMaps';
 import { useProgress } from './hooks/useProgress';
@@ -57,6 +61,7 @@ import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
 import { pagesText } from './text_resources/pages';
 import type { Editor } from './types/editor';
+import { containersInMode, containersWith, idsToHighlight } from './utils/containers';
 import { isInside } from './utils/coordinates';
 import { feedbackPlace } from './utils/feedback';
 import { idInInterior } from './utils/interiors';
@@ -64,7 +69,9 @@ import { ownAreas, ownRoutes } from './utils/drawings';
 import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
-import { findRegion, findSelection, isRegionLinked, type IndoorSpot } from './utils/selection';
+import { placedId, placedMarkers } from './utils/placedMarkers';
+import type { SearchResult } from './utils/searchMap';
+import { findRegion, findSelection, isRegionLinked } from './utils/selection';
 
 // Developers only: the live site is built without this code.
 const PlacementTool = import.meta.env.DEV
@@ -94,6 +101,9 @@ export function App() {
   const [showRandom, setShowRandom] = useState(true);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
+  /** Containers that can hold it stand out. */
+  const [searchedItem, setSearchedItem] = useState<string>();
+  const [searchedPlace, setSearchedPlace] = useState<{ regionId: string; place: Place }>();
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -124,10 +134,23 @@ export function App() {
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const isWanted = (marker: Marker) =>
     !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
+  const holding =
+    searchedItem === undefined
+      ? undefined
+      : containersWith(
+          searchedItem,
+          containersInMode(placedMarkers(region.markers, regionData.interiors), run.mode),
+          regionData.loot,
+          run.mode,
+        ).filter((container) => !(hideFound && foundIds.has(placedId(container))));
+  const highlightedIds = holding && idsToHighlight(holding);
+  const shownPlace = searchedPlace?.regionId === region.id ? searchedPlace.place : undefined;
   const foundCount = mapMarkers.filter(isFound).length;
-  const filtered = markersOfTypes(markers, outdoorTypes.selected).filter(isWanted);
-  // The open marker is shown even when the filters hide it.
-  const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
+  const filtered = new Set(markersOfTypes(markers, outdoorTypes.selected).filter(isWanted));
+  // The open marker and what was searched for are shown even when the filters hide them.
+  const shown = region.markers.filter(
+    (marker) => marker === selected || filtered.has(marker) || highlightedIds?.has(marker.id),
+  );
 
   const indoorMarkers = markersInMode(
     inside?.floors.flatMap((floor) => floor.markers) ?? [],
@@ -137,6 +160,7 @@ export function App() {
     floor.markers.filter(
       (marker) =>
         marker === inside?.item ||
+        highlightedIds?.has(marker.id) ||
         (indoorMarkers.includes(marker) &&
           indoorTypes.selected.has(marker.type) &&
           isWanted(marker)),
@@ -159,41 +183,70 @@ export function App() {
   };
   const closeEditor = () => setEditor({ kind: EditorKind.Closed });
 
-  const openFromSearch = (regionId: string, markerId: string, spot?: IndoorSpot) => {
-    select(regionId, markerId, spot);
+  const openFromSearch = (result: SearchResult) => {
+    const { region } = result;
+    if (result.kind === SearchResultKind.Item) {
+      setSearchedItem(result.item);
+      select(region.id);
+    } else if (result.kind === SearchResultKind.Place) {
+      // A new object, so the map also moves when the same place is chosen again.
+      setSearchedPlace({ regionId: region.id, place: { ...result.place } });
+      select(region.id);
+    } else {
+      const { marker, inside } = result;
+      if (inside) {
+        select(region.id, inside.building.id, { floorId: inside.floorId, itemId: marker.id });
+      } else {
+        select(region.id, marker.id);
+      }
+    }
     // On small screens the panel would cover the marker.
     setSidebarOpen(false);
   };
 
   const search = {
-    regions: (searchIndex.index?.regions ?? []).map((indexed) => ({
-      ...indexed,
-      markers: [...indexed.markers, ...ownMarkers.inRegion(progress.progress, indexed.id)],
-    })),
-    interiors: searchIndex.interiors,
+    searchable: {
+      regions: (searchIndex.index?.regions ?? []).map((indexed) => ({
+        ...indexed,
+        markers: [...indexed.markers, ...ownMarkers.inRegion(progress.progress, indexed.id)],
+      })),
+      interiors: searchIndex.interiors,
+      loot: searchIndex.loot,
+    },
+    mode: run.mode,
+    openRegionId: region.id,
     state: searchIndex.state,
     onStart: searchIndex.load,
     onSelect: openFromSearch,
   };
 
-  const modeTabs = (
-    <ModeTabs
-      value={run.mode}
-      onChange={(mode) => progress.changeRun(run.id, { mode })}
-      // In the top-left corner, where "Hide" was, so both are found in the same place.
-      before={
-        settings.isSidebarHidden && (
-          <button
-            type="button"
-            className="sidebar-show"
-            aria-label={text.sidebar.show}
-            onClick={() => changeSettings({ isSidebarHidden: false })}
-          >
-            {text.sidebar.showShort}
-          </button>
-        )
-      }
-    />
+  const topControls = (
+    <>
+      <ModeTabs
+        value={run.mode}
+        onChange={(mode) => progress.changeRun(run.id, { mode })}
+        // In the top-left corner, where "Hide" was, so both are found in the same place.
+        before={
+          settings.isSidebarHidden && (
+            <button
+              type="button"
+              className="sidebar-show"
+              aria-label={text.sidebar.show}
+              onClick={() => changeSettings({ isSidebarHidden: false })}
+            >
+              {text.sidebar.showShort}
+            </button>
+          )
+        }
+      />
+      {searchedItem !== undefined && holding && regionData.state === LoadState.Ready && (
+        <HighlightBar
+          message={text.highlight.containers(searchedItem, holding.length)}
+          clearLabel={text.highlight.clear}
+          onClear={() => setSearchedItem(undefined)}
+        />
+      )}
+    </>
   );
 
   return (
@@ -232,7 +285,14 @@ export function App() {
             onBack={leaveBuilding}
           />
         ) : (
-          <RegionSelect regions={regions} value={region.id} onChange={(id) => select(id)} />
+          <RegionSelect
+            regions={regions}
+            value={region.id}
+            onChange={(id) => {
+              setSearchedPlace(undefined);
+              select(id);
+            }}
+          />
         )}
         <RunSelect
           runs={runs}
@@ -331,6 +391,7 @@ export function App() {
         markers={shown}
         // It opens again when the player comes back out.
         selected={inside ? undefined : selected}
+        highlightedIds={highlightedIds}
         interior={
           selected?.interior === undefined ? undefined : regionData.interiors.get(selected.interior)
         }
@@ -362,8 +423,13 @@ export function App() {
         labels={
           <>
             <MapGrid image={image} />
-            {settings.showPlaceNames && (
-              <PlaceNames places={region.places} image={image} rotation={rotation} />
+            {(settings.showPlaceNames || shownPlace) && (
+              <PlaceNames
+                places={settings.showPlaceNames ? region.places : []}
+                highlighted={shownPlace}
+                image={image}
+                rotation={rotation}
+              />
             )}
           </>
         }
@@ -385,7 +451,8 @@ export function App() {
           />
         )}
         <PhoneSearch {...search} onOpenMenu={() => setSidebarOpen(true)} />
-        {!inside && modeTabs}
+        {shownPlace && <ShowPlace place={shownPlace} image={image} />}
+        {!inside && topControls}
         <MapToolbar editor={editor} onChange={changeTool} />
         {PlacementTool && (
           <Suspense>
@@ -400,6 +467,7 @@ export function App() {
           inside={inside}
           shownOn={shownOn}
           foundIds={foundIds}
+          highlightedIds={highlightedIds}
           notes={notes}
           loot={regionData.loot}
           mode={mode}
@@ -419,7 +487,7 @@ export function App() {
           onReport={openFeedback}
           onLeave={leaveBuilding}
         >
-          {modeTabs}
+          {topControls}
         </InteriorView>
       )}
       <MarkerEditor

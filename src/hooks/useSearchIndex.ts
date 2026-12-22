@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
-import type { IndexedInterior, SearchIndex } from '../data/searchIndex';
+import type { IndexedInterior, IndexedLoot, SearchIndex } from '../data/searchIndex';
 import { LoadState } from '../enums/LoadState';
 
 const noInteriors: readonly IndexedInterior[] = [];
+const noLoot: IndexedLoot = {};
 
 /** What the search looks through. It is loaded by the first search, not with the page. */
 export function useSearchIndex() {
@@ -26,5 +27,6 @@ export function useSearchIndex() {
   const listed = index?.interiors ?? noInteriors;
   const interiors = useMemo(() => new Map(listed.map((one) => [one.id, one])), [listed]);
   const missing = hasFailed ? LoadState.Failed : LoadState.Loading;
-  return { index, interiors, state: index ? LoadState.Ready : missing, load };
+  const loot = index?.loot ?? noLoot;
+  return { index, interiors, loot, state: index ? LoadState.Ready : missing, load };
 }

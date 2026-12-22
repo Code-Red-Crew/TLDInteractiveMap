@@ -30,6 +30,8 @@ interface InteriorViewProps {
   /** The markers to show, of a floor. The open marker is always among them. */
   shownOn: (floor: Floor) => readonly Marker[];
   foundIds: ReadonlySet<string>;
+  /** The other markers are faded. Undefined: none is. */
+  highlightedIds: ReadonlySet<string> | undefined;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
   /** What containers can hold. */
@@ -58,6 +60,7 @@ export function InteriorView({
   inside: { building, interior, floors, floor, item },
   shownOn,
   foundIds,
+  highlightedIds,
   notes,
   loot,
   mode,
@@ -111,6 +114,7 @@ export function InteriorView({
           region={{ id: regionId, image: plan }}
           markers={markers}
           selected={item}
+          highlightedIds={highlightedIds}
           hidePopup={isPhone}
           popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
           foundIds={foundIds}

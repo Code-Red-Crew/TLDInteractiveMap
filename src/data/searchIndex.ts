@@ -1,10 +1,14 @@
 import type { Interior } from './interiorSchema';
+import type { LootList } from './lootSchema';
 import type { Marker, Region } from './schema';
 
 /** What the search needs to know of a marker. */
-export type IndexedMarker = Pick<Marker, 'id' | 'type' | 'name' | 'description' | 'interior'>;
+export type IndexedMarker = Pick<
+  Marker,
+  'id' | 'type' | 'name' | 'description' | 'interior' | 'loot' | 'modes' | 'random' | 'chance'
+>;
 
-export interface IndexedRegion extends Pick<Region, 'id' | 'name'> {
+export interface IndexedRegion extends Pick<Region, 'id' | 'name' | 'places'> {
   markers: readonly IndexedMarker[];
 }
 
@@ -12,8 +16,12 @@ export interface IndexedInterior extends Pick<Interior, 'id'> {
   floors: readonly { id: string; markers: readonly IndexedMarker[] }[];
 }
 
+/** What containers can hold by chance, by the id of the list. */
+export type IndexedLoot = Readonly<Record<string, Pick<LootList, 'items'>>>;
+
 /** All markers of all regions, without what only the open region needs. Made by `vite.regionData.ts`. */
 export interface SearchIndex {
   regions: readonly IndexedRegion[];
   interiors: readonly IndexedInterior[];
+  loot: IndexedLoot;
 }

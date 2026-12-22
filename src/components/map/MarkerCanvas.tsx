@@ -14,6 +14,8 @@ interface MarkerCanvasProps {
   iconSize: IconSize;
   /** The marker whose popup is open. */
   selectedId: string | undefined;
+  /** The other markers are faded. Undefined: none is. */
+  highlightedIds: ReadonlySet<string> | undefined;
   /** Degrees the map is turned clockwise. The markers stay upright. */
   rotation: number;
   onSelect: (marker: Marker) => void;
@@ -26,6 +28,7 @@ export function MarkerCanvas({
   foundIds,
   iconSize,
   selectedId,
+  highlightedIds,
   rotation,
   onSelect,
 }: MarkerCanvasProps) {
@@ -38,8 +41,8 @@ export function MarkerCanvas({
       }),
   );
   const drawn = useMemo(
-    () => drawnMarkers(markers, { iconSize, foundIds, selectedId }),
-    [markers, iconSize, foundIds, selectedId],
+    () => drawnMarkers(markers, { iconSize, foundIds, selectedId, highlightedIds }),
+    [markers, iconSize, foundIds, selectedId, highlightedIds],
   );
 
   useEffect(() => layer.setRotation(rotation), [layer, rotation]);

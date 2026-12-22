@@ -12,7 +12,7 @@ import {
   QUESTION_MARK_LINE_WIDTH,
   RANDOM_TAG,
 } from '../../constants/markerCanvas';
-import { FOUND_OPACITY } from '../../constants/markers';
+import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
 import { ANCHOR_RING, ROPE_IN_PLACE, ROPE_MISSING, ROPE_TWIST } from '../../constants/ropes';
 import type { DrawnMarker, MarkerLook } from '../../types/drawnMarker';
 import type { Point } from '../../types/geometry';
@@ -77,14 +77,15 @@ export class MarkerPainter {
   /** Draws a marker, upright on a map that is turned by `rotation` degrees. */
   paint(
     context: CanvasRenderingContext2D,
-    { look, isFound, rope: kind }: DrawnMarker,
+    { look, isFound, isFaded, rope: kind }: DrawnMarker,
     { center, size, rope }: Placement,
     rotation: number,
   ) {
     const side = size * (1 + 2 * BADGE_MARGIN);
     context.save();
     context.translate(center.x, center.y);
-    if (isFound) context.globalAlpha = FOUND_OPACITY;
+    if (isFaded) context.globalAlpha = FADED_OPACITY;
+    else if (isFound) context.globalAlpha = FOUND_OPACITY;
     if (rope && kind) this.paintRope(context, rope, kind.isMissing);
     context.rotate((-rotation * Math.PI) / 180);
     context.drawImage(this.badge(look), -side / 2, -side / 2, side, side);

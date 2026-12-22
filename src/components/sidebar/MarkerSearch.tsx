@@ -1,56 +1,83 @@
 import { useState } from 'react';
-import type { IndexedInterior, IndexedRegion } from '../../data/searchIndex';
 import type { LoadState } from '../../enums/LoadState';
+import { SearchResultKind } from '../../enums/SearchResultKind';
 import { text } from '../../text_resources';
-import { indoorId } from '../../utils/interiors';
-import { searchMarkers } from '../../utils/searchMarkers';
-import type { IndoorSpot } from '../../utils/selection';
+import type { ModeFilter } from '../../types/filters';
+import { mayBeMissing } from '../../utils/markers';
+import { resultId, searchMap, type Searchable, type SearchResult } from '../../utils/searchMap';
 import { SearchField } from '../ui/SearchField';
 
 export interface MarkerSearchProps {
-  regions: readonly IndexedRegion[];
-  interiors: ReadonlyMap<string, IndexedInterior>;
+  searchable: Searchable;
+  mode: ModeFilter;
+  openRegionId: string;
   /** Of what there is to search. */
   state: LoadState;
   /** The player is about to search. */
   onStart: () => void;
-  onSelect: (regionId: string, markerId: string, spot?: IndoorSpot) => void;
+  onSelect: (result: SearchResult) => void;
 }
 
-export function MarkerSearch({ regions, interiors, state, onStart, onSelect }: MarkerSearchProps) {
-  const [query, setQuery] = useState('');
-  // Marker ids are unique only within their region or building.
-  const results = searchMarkers(regions, interiors, query).map((result) => {
-    const { region, marker, inside } = result;
-    const id = inside ? indoorId(inside.building.id, marker.id) : marker.id;
-    return { ...result, id: `${region.id}/${id}` };
-  });
-
-  const select = (id: string) => {
-    const result = results.find((r) => r.id === id);
-    if (!result) return;
-    const { region, marker, inside } = result;
-    if (inside) {
-      onSelect(region.id, inside.building.id, { floorId: inside.floorId, itemId: marker.id });
-    } else {
-      onSelect(region.id, marker.id);
+function describe(result: SearchResult): { name: string; detail: string } {
+  const { region } = result;
+  switch (result.kind) {
+    case SearchResultKind.Place:
+      return {
+        name: result.place.name,
+        detail: text.search.resultDetail(text.search.place, region.name),
+      };
+    case SearchResultKind.Item:
+      return {
+        name: result.item,
+        detail: text.search.itemDetail(result.containerCount, region.name),
+      };
+    case SearchResultKind.Container: {
+      const { marker, inside, item } = result;
+      return {
+        name: marker.name,
+        detail: text.search.containerDetail(
+          item.name,
+          text.loot.percent(item.min, item.max),
+          [...(inside ? [text.search.inside(inside.building.name)] : []), region.name],
+          mayBeMissing(marker),
+        ),
+      };
     }
-  };
+    case SearchResultKind.Marker: {
+      const { marker, inside } = result;
+      const type = text.types[marker.type];
+      return {
+        name: marker.name,
+        detail: inside
+          ? text.search.indoorDetail(type, inside.building.name, region.name)
+          : text.search.resultDetail(type, region.name),
+      };
+    }
+  }
+}
+
+export function MarkerSearch({
+  searchable,
+  mode,
+  openRegionId,
+  state,
+  onStart,
+  onSelect,
+}: MarkerSearchProps) {
+  const [query, setQuery] = useState('');
+  const results = searchMap(searchable, query, { mode, openRegionId });
 
   return (
     <SearchField
       label={text.search.label}
       query={query}
       onQueryChange={setQuery}
-      options={results.map(({ id, region, marker, inside }) => ({
-        id,
-        name: marker.name,
-        detail: inside
-          ? text.search.indoorDetail(text.types[marker.type], inside.building.name, region.name)
-          : text.search.resultDetail(text.types[marker.type], region.name),
-      }))}
+      options={results.map((result) => ({ id: resultId(result), ...describe(result) }))}
       emptyMessage={text.search.empty[state]}
-      onSelect={select}
+      onSelect={(id) => {
+        const result = results.find((one) => resultId(one) === id);
+        if (result) onSelect(result);
+      }}
       onFocus={onStart}
     />
   );

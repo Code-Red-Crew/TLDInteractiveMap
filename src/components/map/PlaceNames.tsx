@@ -8,13 +8,15 @@ import { MapLabel } from './MapLabel';
 
 interface PlaceNamesProps {
   places: readonly Place[];
+  /** Written in the marking colour, and always shown. */
+  highlighted?: Place;
   image: Size;
   /** Degrees the map is turned clockwise. */
   rotation: number;
 }
 
 /** The names of places, in pencil. Zoomed in they are larger, and those that had no room appear. */
-export function PlaceNames({ places, image, rotation }: PlaceNamesProps) {
+export function PlaceNames({ places, highlighted, image, rotation }: PlaceNamesProps) {
   const map = useMap();
   const [zoom, setZoom] = useState(() => map.getZoom());
   // Not at every step of a zoom: names would flicker on the way.
@@ -26,13 +28,19 @@ export function PlaceNames({ places, image, rotation }: PlaceNamesProps) {
       ?.style.setProperty('--place-name-size', `${placeNameSize(zoom)}px`);
   }, [map, zoom]);
 
-  return placesWithRoom(places, zoom, rotation).map(({ name, x, y }) => (
+  const keyOf = ({ name, x, y }: Place) => `${name}/${x}/${y}`;
+  const highlightedKey = highlighted && keyOf(highlighted);
+  const others = places.filter((place) => keyOf(place) !== highlightedKey);
+  // The first ones get their room first.
+  const ordered = highlighted ? [highlighted, ...others] : others;
+
+  return placesWithRoom(ordered, zoom, rotation).map((place) => (
     <MapLabel
-      key={`${name}/${x}/${y}`}
-      className="place-name"
-      position={{ x, y }}
+      key={keyOf(place)}
+      className={keyOf(place) === highlightedKey ? 'place-name is-highlighted' : 'place-name'}
+      position={place}
       image={image}
-      text={name}
+      text={place.name}
     />
   ));
 }

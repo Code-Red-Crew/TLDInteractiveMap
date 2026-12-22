@@ -22,6 +22,7 @@ interface BuiltRegion {
   json: string;
   region: Region;
   interiors: Interior[];
+  loot: LootLists;
 }
 
 const VIRTUAL_REGIONS = 'virtual:regions';
@@ -93,10 +94,11 @@ function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion 
     })),
   }));
 
+  const loot = usedLoot(data, region, interiors);
   const json = JSON.stringify({
     region: { ...region, image },
     interiors: versionedInteriors,
-    loot: usedLoot(data, region, interiors),
+    loot,
   });
   const version = versionOf(json);
   const imageBytes = [...contents.values()].reduce((sum, content) => sum + content.length, 0);
@@ -112,29 +114,48 @@ function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion 
     json,
     region,
     interiors,
+    loot,
   };
 }
 
-const indexed = ({ id, type, name, description, interior }: Marker): IndexedMarker => ({
+const indexed = ({
   id,
   type,
   name,
   description,
   interior,
+  loot,
+  modes,
+  random,
+  chance,
+}: Marker): IndexedMarker => ({
+  id,
+  type,
+  name,
+  description,
+  interior,
+  loot,
+  modes,
+  random,
+  chance,
 });
 
 function searchIndex(built: readonly BuiltRegion[]): SearchIndex {
   const interiors = new Map(built.flatMap((one) => one.interiors.map((i) => [i.id, i] as const)));
   return {
-    regions: built.map(({ region: { id, name, markers } }) => ({
+    regions: built.map(({ region: { id, name, places, markers } }) => ({
       id,
       name,
+      places,
       markers: markers.map(indexed),
     })),
     interiors: [...interiors.values()].map(({ id, floors }) => ({
       id,
       floors: floors.map((floor) => ({ id: floor.id, markers: floor.markers.map(indexed) })),
     })),
+    loot: Object.fromEntries(
+      built.flatMap((one) => Object.entries(one.loot)).map(([id, { items }]) => [id, { items }]),
+    ),
   };
 }
 
