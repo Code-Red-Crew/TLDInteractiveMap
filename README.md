@@ -2,7 +2,15 @@
 
 A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
 
-The project is at an early stage. It ships with one placeholder region that shows how the map works; real regions are still to come.
+It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
+
+- search and filter shelters, loot, items, plants, animals and more, for each difficulty
+- look inside buildings, huts and vehicles, floor by floor
+- tick off what you have found, separately for each run
+- add your own markers, notes, routes and areas, and share them with a link
+- install the site and use it without internet
+
+Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
 ## Getting started
 
@@ -23,6 +31,7 @@ npm run dev
 | `npm run lint`      | Run ESLint                              |
 | `npm run typecheck` | Run the TypeScript compiler             |
 | `npm run format`    | Format all files with Prettier          |
+| `npm run icons`     | Draw the app icons again                |
 
 The browser tests need a one-time download: `npx playwright install chromium`.
 
@@ -31,7 +40,7 @@ The browser tests need a one-time download: `npx playwright install chromium`.
 ```
 design/               Source of the link preview image and the vehicle drawings
 e2e/                  Browser tests
-public/maps/          Map images
+public/maps/          Map images, each as one WebP and a grid of SVG tiles
 public/interiors/     Plans of the floors of buildings
 src/components/ui/    Generic, reusable components
 src/components/       Other components, grouped by area
@@ -51,23 +60,43 @@ ESLint reports hardcoded text, enums and constants that are outside their folder
 
 The site can be installed and works without internet. A service worker stores it, but not in `npm run dev`; use `npm run build` and `npm run preview` to try that.
 
-## Adding a region
+## Map data
 
-1. Put the map image in `public/maps/`.
+The markers of Mystery Lake and Pleasant Valley, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
+
+- `markers` in `src/data/regions/*.json`
+- `src/data/interiors/`
+- `public/interiors/`
+
+If a marker is missing or wrong, open an issue with the "Marker correction" form.
+
+### Adding a region
+
+1. Put the map image in `public/maps/<region-id>.webp`.
 2. Create `src/data/regions/<region-id>.json`, using `mystery-lake.json` as a guide; `src/data/schema.ts` describes every field. It is picked up automatically.
 3. Run `npm test` to validate the data.
 
-The easiest way to add markers is the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
+`image.width` and `image.height` set the size that marker positions are measured in. A marker's `x` and `y` are pixels from the top-left corner at that size. Do not change the size or the crop of a published map: the markers, routes and areas that players added would move.
 
-Marker `x` and `y` are pixels in the map image, measured from its top-left corner.
+A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB, so that it can be stored for use without internet.
 
-A marker's `type` is one of the values in `src/enums/MarkerType.ts`. If it exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
+To add markers by hand to a new region, use the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
 
-## Interiors
+If a marker exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
+
+### Adding a marker type to the legend
+
+1. Add the type to `src/enums/MarkerType.ts`. The legend follows the order of this file.
+2. Run `npm run typecheck`. It lists what is still missing: the group in `src/constants/markers.ts`, the icon in `src/constants/typeIcons.ts` and the label in `src/text_resources/en.ts`.
+3. Draw the icon yourself, as a line on a 24 by 24 grid. Do not copy artwork from the game.
+
+The legend only lists types that have markers in the open region. Never rename or remove a published type or marker id, because players' saved data refers to them.
+
+### Interiors
 
 A marker with an `interior` can be opened: its value is the id of a file in `src/data/interiors/`, described by `src/data/interiorSchema.ts`. Several markers can share one interior; what a player finds is still remembered for each building.
 
-An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. Both folders are generated, so do not edit them by hand.
+An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. The plans of vehicles come from the drawings in `design/vehicles/`.
 
 ## Contributing
 
