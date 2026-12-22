@@ -581,6 +581,65 @@ input[type='checkbox']:checked {
   font: 1.25rem/1.2 var(--font-hand);
 }
 
+/* The regions behind an exit. */
+.leads-to {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leads-to li + li {
+  margin-top: 0.4rem;
+}
+
+.leads-to small {
+  display: block;
+}
+
+.leads-to .text-button {
+  color: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+.world-overview > p {
+  margin: 1rem 0;
+  color: var(--muted);
+}
+
+.world-overview h3 {
+  margin: 0;
+}
+
+.world-overview h3 .text-button {
+  color: var(--text);
+  font: 800 1.4rem/1 var(--font-display);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.world-overview ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.world-overview .dialog-section > ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.world-overview .text-button {
+  color: var(--flare);
+  text-align: left;
+}
+
+.world-overview .leads-to {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
 /* What a container can hold: a list that scrolls, so the card keeps its size. */
 .loot {
   margin-top: 0.6rem;

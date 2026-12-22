@@ -51,6 +51,15 @@ const climbSchema = z.strictObject({
   hasRope: z.boolean(),
 });
 
+/** Another region that an exit leads to. */
+const connectionSchema = z.strictObject({
+  /** Id that the region has, or will have, on this site. */
+  region: idSchema,
+  name: z.string().min(1),
+  /** Names of the caves, mines and passes between the two, in the order that the player comes through. */
+  through: z.array(z.string().min(1)),
+});
+
 export const markerSchema = z.strictObject({
   id: idSchema,
   type: z.enum(MarkerType),
@@ -69,6 +78,7 @@ export const markerSchema = z.strictObject({
    */
   chance: z.union([percent.max(99), z.partialRecord(z.enum(SurvivalMode), percent)]).optional(),
   climb: climbSchema.optional(),
+  leadsTo: z.array(connectionSchema).min(1).optional(),
   /** What it can hold by chance: a list of `lootListsSchema`. */
   loot: idSchema.optional(),
   /** The building's inside, from ./interiors. Several buildings can have the same one. */
@@ -149,4 +159,5 @@ export type Marker = Region['markers'][number];
 export type Place = Region['places'][number];
 export type MarkerRandom = NonNullable<Marker['random']>;
 export type MarkerChance = NonNullable<Marker['chance']>;
+export type Connection = z.infer<typeof connectionSchema>;
 export type MarkerClimb = NonNullable<Marker['climb']>;

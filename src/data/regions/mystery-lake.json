@@ -1002,6 +1002,13 @@
       "id": "building-1677-1386",
       "type": "building",
       "name": "Carter Hydro Dam",
+      "leadsTo": [
+        {
+          "region": "pleasant-valley",
+          "name": "Pleasant Valley",
+          "through": ["Upper Dam", "Lower Dam", "Winding River", "Cave System"]
+        }
+      ],
       "interior": "dam",
       "x": 3481,
       "y": 646
@@ -4763,6 +4770,13 @@
       "id": "region-transition-766-m152",
       "type": "region-transition",
       "name": "To Forlorn Muskeg",
+      "leadsTo": [
+        {
+          "region": "forlorn-muskeg",
+          "name": "Forlorn Muskeg",
+          "through": []
+        }
+      ],
       "x": 1717,
       "y": 3627
     },
@@ -4770,6 +4784,13 @@
       "id": "region-transition-139-m96",
       "type": "region-transition",
       "name": "To Cave System",
+      "leadsTo": [
+        {
+          "region": "mountain-town",
+          "name": "Mountain Town",
+          "through": ["Cave"]
+        }
+      ],
       "x": 502,
       "y": 3518
     },
@@ -4777,6 +4798,18 @@
       "id": "region-transition-1798-1296",
       "type": "region-transition",
       "name": "To Ravine",
+      "leadsTo": [
+        {
+          "region": "bleak-inlet",
+          "name": "Bleak Inlet",
+          "through": ["Ravine"]
+        },
+        {
+          "region": "coastal-highway",
+          "name": "Coastal Highway",
+          "through": ["Ravine"]
+        }
+      ],
       "x": 3700,
       "y": 820
     },
