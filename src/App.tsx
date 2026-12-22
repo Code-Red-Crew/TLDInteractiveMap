@@ -16,6 +16,7 @@ import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
 import { ReceivedShareDialog } from './components/share/ReceivedShareDialog';
 import { ShareForm } from './components/share/ShareForm';
+import { AboutMap } from './components/sidebar/AboutMap';
 import { BuildingTitle } from './components/sidebar/BuildingTitle';
 import { DrawingList } from './components/sidebar/DrawingList';
 import { FeedbackLine } from './components/sidebar/FeedbackLine';
@@ -202,6 +203,7 @@ export function App() {
       data-map-brightness={settings.mapBrightness}
     >
       <Sidebar
+        heading={page.title}
         open={sidebarOpen}
         onOpenChange={setSidebarOpen}
         summary={
@@ -314,6 +316,13 @@ export function App() {
           />
         )}
         <FeedbackLine onOpen={openFeedback} />
+        <AboutMap
+          description={page.description}
+          links={regions.map((region) => ({
+            href: `${import.meta.env.BASE_URL}${region.id}/`,
+            label: pagesText.regionLink(region.name),
+          }))}
+        />
       </Sidebar>
       <MapView
         key={region.id}

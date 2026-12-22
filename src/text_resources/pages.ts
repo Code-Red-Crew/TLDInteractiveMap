@@ -9,8 +9,9 @@ export const pagesText = {
       'Fan-made interactive map for The Long Dark. Search and filter shelters, loot, plants and animals, look inside buildings and tick off what you have found.',
   },
   region: (name: string) => ({
-    title: `${name} map for The Long Dark (fan-made)`,
+    title: `${name} interactive map for The Long Dark (fan-made)`,
     description: `Fan-made interactive map of ${name} in The Long Dark. Search and filter shelters, loot, plants and animals, look inside buildings and tick off what you have found.`,
   }),
   regionLink: (name: string) => `${name} map`,
+  places: (names: readonly string[]) => `Places on this map: ${names.join(', ')}.`,
 };

@@ -3,6 +3,7 @@ import { SITE_URL } from '../src/constants/url';
 import { pagesText } from '../src/text_resources/pages';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { openSidebar } from './sidebar';
 
 /** Loads an image of the tested site in the page and returns its size. */
 const imageSize = (src: string) =>
@@ -56,10 +57,31 @@ test('the title follows the open region', async ({ page }) => {
   await expect(page).toHaveTitle(pagesText.home.title);
 });
 
+test('the running app says what the page is and links to the regions', async ({ page }) => {
+  const { title, description } = pagesText.region(region.name);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  await openSidebar(page);
+  await expect(page.getByText(description)).toBeVisible();
+
+  await page.goto('./');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(pagesText.home.title);
+  await openSidebar(page);
+  await page.getByRole('link', { name: pagesText.regionLink(region.name) }).click();
+  await expect(page).toHaveTitle(title);
+});
+
 test('the sitemap lists pages that exist', async ({ page, baseURL }) => {
   const sitemap = await (await page.request.get('sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].flatMap(([, url]) => url ?? []);
   expect(urls).toContain(`${SITE_URL}${region.id}/`);
+  const images = [...sitemap.matchAll(/<image:loc>(.+?)<\/image:loc>/g)].flatMap(
+    ([, url]) => url ?? [],
+  );
+  expect(images).toHaveLength(urls.length - 1);
+  for (const url of images) {
+    const response = await page.request.get(url.replace(SITE_URL, baseURL ?? ''));
+    expect(response.headers()['content-type']).toContain('image/');
+  }
   for (const url of urls) {
     const html = await (await page.request.get(url.replace(SITE_URL, baseURL ?? ''))).text();
     expect(html).toContain(`<link rel="canonical" href="${url}"`);
@@ -73,5 +95,11 @@ test.describe('without JavaScript', () => {
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(pagesText.home.title);
     await expect(page.getByRole('link', { name: region.name })).toBeVisible();
+
+    await page.goto(`${region.id}/`);
+    // By class: `getByText` skips everything inside <noscript>.
+    await expect(page.locator('.no-script')).toContainText(
+      pagesText.places(region.places.map(({ name }) => name)),
+    );
   });
 });

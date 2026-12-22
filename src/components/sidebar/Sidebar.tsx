@@ -3,6 +3,8 @@ import { useVerticalSwipe } from '../../hooks/useVerticalSwipe';
 import { text } from '../../text_resources';
 
 interface SidebarProps {
+  /** Main heading of the page, for screen readers and search engines. */
+  heading: string;
   /** Matters only on small screens. On larger ones the content is always shown. */
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -12,14 +14,14 @@ interface SidebarProps {
 }
 
 /** Column beside the map. On small screens, a panel that slides up over it. */
-export function Sidebar({ open, onOpenChange, summary, children }: SidebarProps) {
+export function Sidebar({ heading, open, onOpenChange, summary, children }: SidebarProps) {
   const contentId = useId();
   const swipe = useVerticalSwipe((direction) => onOpenChange(direction === 'up'));
 
   return (
     <aside className="sidebar" data-open={open}>
       <header {...swipe}>
-        <h1 className="visually-hidden">{text.app.title}</h1>
+        <h1 className="visually-hidden">{heading}</h1>
         <div className="sidebar-summary">{summary}</div>
         <button
           type="button"
