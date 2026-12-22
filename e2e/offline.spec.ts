@@ -63,6 +63,10 @@ test('opens a saved map without internet, with search and saved progress', async
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
   await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
 
+  // So does the page of the region that search engines list.
+  await page.goto(`${site.url}${region.id}/`);
+  await expectMarkers(page, region.markers.length);
+
   // So does the inside of a building.
   await page.goto(site.url + selectionSearch(region.id, 'lakeside-cabin', { floorId: 'loft' }));
   await expect(page.locator('.interior img.leaflet-image-layer')).toHaveJSProperty(

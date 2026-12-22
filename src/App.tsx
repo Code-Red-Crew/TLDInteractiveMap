@@ -42,12 +42,14 @@ import { useEditor } from './hooks/useEditor';
 import { useOfflineMaps } from './hooks/useOfflineMaps';
 import { useProgress } from './hooks/useProgress';
 import { useRegionData } from './hooks/useRegionData';
+import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useSearchIndex } from './hooks/useSearchIndex';
 import { selectionActions } from './hooks/selectionActions';
 import { useSettings } from './hooks/useSettings';
 import { useToggleSet } from './hooks/useToggleSet';
 import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
+import { pagesText } from './text_resources/pages';
 import type { Editor } from './types/editor';
 import { isInside } from './utils/coordinates';
 import { feedbackPlace } from './utils/feedback';
@@ -56,7 +58,7 @@ import { ownAreas, ownRoutes } from './utils/drawings';
 import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
-import { findRegion, findSelection, type IndoorSpot } from './utils/selection';
+import { findRegion, findSelection, isRegionLinked, type IndoorSpot } from './utils/selection';
 
 // Developers only: the live site is built without this code.
 const PlacementTool = import.meta.env.DEV
@@ -71,6 +73,9 @@ export function App() {
   const progress = useProgress();
   const address = useUrlSearch();
   const summary = findRegion(address, regions);
+  const page =
+    summary && isRegionLinked(address, summary) ? pagesText.region(summary.name) : pagesText.home;
+  useDocumentTitle(page.title);
   const regionData = useRegionData(summary);
   const searchIndex = useSearchIndex();
   const offline = useOfflineMaps(regions);
