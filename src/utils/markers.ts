@@ -18,6 +18,13 @@ export function typesInGroupWithMarkers(
   return typesInGroup(group).filter((type) => present.has(type));
 }
 
+/** Whether exactly these types are shown, among the listed ones. */
+export const showsExactly = (
+  types: readonly MarkerType[],
+  visible: ReadonlySet<MarkerType>,
+  listed: readonly MarkerType[],
+) => listed.every((type) => visible.has(type) === types.includes(type));
+
 /** Whether the marker exists in the given mode. One without `modes` exists in all of them. */
 export const isInMode = ({ modes }: Pick<Marker, 'modes'>, mode: ModeFilter) =>
   mode === ALL_MODES || !modes || modes.includes(mode);

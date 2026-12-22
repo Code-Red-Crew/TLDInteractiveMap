@@ -1,6 +1,14 @@
 import * as z from 'zod';
 import { IconSize } from '../enums/IconSize';
 import { MapBrightness } from '../enums/MapBrightness';
+import { MarkerType } from '../enums/MarkerType';
+
+const markerType = z.enum(MarkerType);
+/** Types that this version of the site does not know are left out. */
+const markerTypes = z
+  .array(z.unknown())
+  .transform((types) => types.flatMap((type) => markerType.safeParse(type).data ?? []))
+  .catch([]);
 
 /** How the player wants the map to look. A value that cannot be read gets its default. */
 export const settingsSchema = z.object({
@@ -10,6 +18,15 @@ export const settingsSchema = z.object({
   showPaperGrain: z.boolean().catch(true),
   /** Only for larger screens. On small ones the sidebar is a panel that starts closed. */
   isSidebarHidden: z.boolean().catch(false),
+  /**
+   * What the legend hides, on the map and inside buildings: types hidden to make room on the map are still
+   * wanted inside. Saved as what is hidden, so a type that is added later shows.
+   */
+  hiddenTypes: z
+    .object({ outdoor: markerTypes, indoor: markerTypes })
+    .catch({ outdoor: [], indoor: [] }),
+  hideFound: z.boolean().catch(false),
+  showRandom: z.boolean().catch(true),
 });
 
 export type Settings = Readonly<z.infer<typeof settingsSchema>>;

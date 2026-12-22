@@ -10,6 +10,7 @@ import {
   markersInMode,
   markersOfTypes,
   mayBeMissing,
+  showsExactly,
   typesInGroup,
   typesInGroupWithMarkers,
 } from './markers';
@@ -58,4 +59,12 @@ test('a marker with a chance or a random group may be missing', () => {
   expect(mayBeMissing({ ...cave, random: { kind: RandomKind.Spots, of: 2, counts: {} } })).toBe(
     true,
   );
+});
+
+test('compares what is shown only among the types that are listed', () => {
+  const visible = new Set([MarkerType.Cave, MarkerType.Deer]);
+  const listed = [MarkerType.Cave, MarkerType.Safe];
+  expect(showsExactly([MarkerType.Cave], visible, listed)).toBe(true);
+  expect(showsExactly([MarkerType.Cave, MarkerType.Safe], visible, listed)).toBe(false);
+  expect(showsExactly([], visible, listed)).toBe(false);
 });

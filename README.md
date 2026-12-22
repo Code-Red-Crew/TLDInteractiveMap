@@ -5,6 +5,7 @@ A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), bu
 It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
 
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
+- show only what you need, such as shelter, loot or hunting; the site remembers it
 - look inside buildings, huts and vehicles, floor by floor
 - see what a container can hold, and how likely, for each difficulty
 - search for a place, or for an item to see which containers can hold it

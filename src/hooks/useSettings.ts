@@ -6,8 +6,13 @@ const stored = createStoredValue<Settings>(SETTINGS_KEY, settingsSchema, () =>
   settingsSchema.parse({}),
 );
 
-function changeSettings(changes: Partial<Settings>) {
-  stored.update((settings) => ({ ...settings, ...changes }));
+type Changes = Partial<Settings>;
+
+function changeSettings(changes: Changes | ((settings: Settings) => Changes)) {
+  stored.update((settings) => ({
+    ...settings,
+    ...(typeof changes === 'function' ? changes(settings) : changes),
+  }));
 }
 
 export function useSettings() {

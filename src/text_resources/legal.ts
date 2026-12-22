@@ -39,7 +39,7 @@ const sections: readonly LegalSection[] = [
     ],
     points: [
       'your runs, with found markers, notes, and your own markers, routes and areas',
-      'how you want the map to look, and that you closed the welcome message',
+      'how you want the map to look, what the legend shows, and that you closed the welcome message',
       'a copy of the site, and the maps you choose under "Offline maps"',
     ],
     more: [
