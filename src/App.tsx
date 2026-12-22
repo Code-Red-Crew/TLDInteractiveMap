@@ -19,6 +19,8 @@ import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
+import { OfflineMapList } from './components/sidebar/OfflineMapList';
+import { OfflineSummary } from './components/sidebar/OfflineSummary';
 import { RandomFilter } from './components/sidebar/RandomFilter';
 import { RopeKey } from './components/sidebar/RopeKey';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
@@ -30,15 +32,19 @@ import { AREA_DEFAULT_COLOR } from './constants/areas';
 import { MARKER_TYPES } from './constants/markers';
 import { ROUTE_DEFAULT_COLOR } from './constants/routes';
 import type { Floor } from './data/interiorSchema';
-import { interiors } from './data/interiors';
 import { regions } from './data/regions';
-import type { Marker } from './data/schema';
+import type { Marker, Region } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
+import { OfflineState } from './enums/OfflineState';
 import { useEditor } from './hooks/useEditor';
+import { useOfflineMaps } from './hooks/useOfflineMaps';
 import { useProgress } from './hooks/useProgress';
-import { useSelection } from './hooks/useSelection';
+import { useRegionData } from './hooks/useRegionData';
+import { useSearchIndex } from './hooks/useSearchIndex';
+import { selectionActions } from './hooks/selectionActions';
 import { useSettings } from './hooks/useSettings';
 import { useToggleSet } from './hooks/useToggleSet';
+import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
 import type { Editor } from './types/editor';
 import { isInside } from './utils/coordinates';
@@ -47,7 +53,7 @@ import { ownAreas, ownRoutes } from './utils/drawings';
 import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
-import type { IndoorSpot } from './utils/selection';
+import { findRegion, findSelection, type IndoorSpot } from './utils/selection';
 
 // Developers only: the live site is built without this code.
 const PlacementTool = import.meta.env.DEV
@@ -56,13 +62,15 @@ const PlacementTool = import.meta.env.DEV
     }))
   : null;
 
+const { select, clearMarker, leaveBuilding, clearItem } = selectionActions;
+
 export function App() {
   const progress = useProgress();
-  const ownRegions = regions.map((r) => withOwnMarkers(r, progress.progress));
-  const { selection, select, clearMarker, leaveBuilding, clearItem } = useSelection(
-    ownRegions,
-    interiors,
-  );
+  const address = useUrlSearch();
+  const summary = findRegion(address, regions);
+  const regionData = useRegionData(summary);
+  const searchIndex = useSearchIndex();
+  const offline = useOfflineMaps(regions);
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const { settings, changeSettings } = useSettings();
   const [showRoutes, setShowRoutes] = useState(true);
@@ -75,13 +83,20 @@ export function App() {
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [offlineOpen, setOfflineOpen] = useState(false);
   const outdoorTypes = useToggleSet(MARKER_TYPES);
   // On its own: types hidden to make room on the map are still wanted inside.
   const indoorTypes = useToggleSet(MARKER_TYPES);
 
-  if (!selection) return <p>{text.app.noRegions}</p>;
+  if (!summary) return <p>{text.app.noRegions}</p>;
 
-  const { region, marker: selected, inside } = selection;
+  const { id, name, image } = summary;
+  // The map and the player's own markers are shown while the rest loads.
+  const region: Region = withOwnMarkers(
+    { id, name, image, markers: [...regionData.markers] },
+    progress.progress,
+  );
+  const { marker: selected, inside } = findSelection(address, region, regionData.interiors);
   const types = inside ? indoorTypes : outdoorTypes;
   const { runs, run } = progress;
   const markers = markersInMode(region.markers, run.mode);
@@ -130,6 +145,17 @@ export function App() {
     select(regionId, markerId, spot);
     // On small screens the panel would cover the marker.
     setSidebarOpen(false);
+  };
+
+  const search = {
+    regions: (searchIndex.index?.regions ?? []).map((indexed) => ({
+      ...indexed,
+      markers: [...indexed.markers, ...ownMarkers.inRegion(progress.progress, indexed.id)],
+    })),
+    interiors: searchIndex.interiors,
+    state: searchIndex.state,
+    onStart: searchIndex.load,
+    onSelect: openFromSearch,
   };
 
   const modeTabs = (
@@ -196,7 +222,7 @@ export function App() {
           onSelect={progress.selectRun}
           onManage={() => setRunsOpen(true)}
         />
-        <MarkerSearch regions={ownRegions} interiors={interiors} onSelect={openFromSearch} />
+        <MarkerSearch {...search} />
         <FoundProgress
           placeName={place.name}
           foundCount={placeFound}
@@ -255,14 +281,26 @@ export function App() {
           value={settings.mapBrightness}
           onChange={(mapBrightness) => changeSettings({ mapBrightness })}
         />
+        {offline.maps.size > 0 && (
+          <OfflineSummary
+            savedCount={
+              [...offline.maps.values()].filter(({ state }) => state === OfflineState.Saved).length
+            }
+            totalCount={regions.length}
+            onChoose={() => setOfflineOpen(true)}
+          />
+        )}
       </Sidebar>
       <MapView
         key={region.id}
         region={region}
+        dataState={regionData.state}
         markers={shown}
         // It opens again when the player comes back out.
         selected={inside ? undefined : selected}
-        interior={selected?.interior === undefined ? undefined : interiors.get(selected.interior)}
+        interior={
+          selected?.interior === undefined ? undefined : regionData.interiors.get(selected.interior)
+        }
         onLookInside={select}
         isCovered={inside !== undefined}
         foundIds={foundIds}
@@ -295,12 +333,7 @@ export function App() {
             }}
           />
         )}
-        <PhoneSearch
-          regions={ownRegions}
-          interiors={interiors}
-          onSelect={openFromSearch}
-          onOpenMenu={() => setSidebarOpen(true)}
-        />
+        <PhoneSearch {...search} onOpenMenu={() => setSidebarOpen(true)} />
         {!inside && modeTabs}
         <MapToolbar editor={editor} onChange={changeTool} />
         {PlacementTool && (
@@ -391,6 +424,19 @@ export function App() {
         onClose={() => setBackupOpen(false)}
       >
         <RunsBackup onExport={progress.exportRuns} onImport={progress.importRuns} />
+      </Dialog>
+      <Dialog
+        title={text.offline.title}
+        open={offlineOpen}
+        closeLabel={text.editor.close}
+        onClose={() => setOfflineOpen(false)}
+      >
+        <OfflineMapList
+          regions={regions}
+          maps={offline.maps}
+          onSave={offline.save}
+          onRemove={offline.remove}
+        />
       </Dialog>
       <ReceivedShareDialog
         regions={regions}

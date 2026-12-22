@@ -1,0 +1,15 @@
+import { interiorSchema } from './interiorSchema';
+import { parseFiles } from './parseFiles';
+import { regionSchema } from './schema';
+
+// Only for tests: the site loads one region at a time, see `regions.ts`.
+
+export const allRegions = parseFiles(
+  import.meta.glob('./regions/*.json', { eager: true, import: 'default' }),
+  regionSchema,
+);
+
+export const allInteriors = parseFiles(
+  import.meta.glob('./interiors/*.json', { eager: true, import: 'default' }),
+  interiorSchema,
+);

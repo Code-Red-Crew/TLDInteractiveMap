@@ -5,8 +5,10 @@ import { selectionSearch } from '../src/utils/selection';
 
 // Not the shared fixture: it fails a test for the error that a blocked image causes.
 
-const image = `**/${mysteryLake.image.src}`;
-const tiles = '**/maps/mystery-lake/*.svg';
+// The addresses end with a version.
+const image = `**/${mysteryLake.image.src}?*`;
+const tiles = '**/maps/mystery-lake/*.svg?*';
+const data = `**/data/${mysteryLake.id}.json?*`;
 const loading = (page: Page) => page.getByText(text.map.loading, { exact: true });
 const details = (page: Page) => page.getByText(text.map.loadingDetails, { exact: true });
 
@@ -38,10 +40,26 @@ test('says so until the map image is there', async ({ page }) => {
   await expect(loading(page)).toHaveCount(0);
 });
 
-test('says so when the map image cannot be loaded', async ({ page }) => {
-  await page.route(image, (route) => route.abort());
-  await page.goto(selectionSearch(mysteryLake.id));
-  await expect(page.getByText(text.map.loadFailed)).toBeVisible();
+for (const [name, address] of [
+  ['map image', image],
+  ['markers', data],
+] as const) {
+  test(`says so when the ${name} cannot be loaded`, async ({ page }) => {
+    await page.route(address, (route) => route.abort());
+    await page.goto(selectionSearch(mysteryLake.id));
+    await expect(page.getByText(text.map.loadFailed)).toBeVisible();
+    await expect(loading(page)).toHaveCount(0);
+  });
+}
+
+test('shows the map before its markers, and then opens the linked one', async ({ page }) => {
+  const start = await holdBack(page, data);
+  const cairn = mysteryLake.markers.find(({ type }) => type === 'cairn');
+  await page.goto(selectionSearch(mysteryLake.id, cairn?.id));
+  await expect(page.locator('img.leaflet-image-layer')).toBeVisible();
+  await expect(loading(page)).toBeVisible();
+  start();
+  await expect(page.locator('.leaflet-popup-content')).toContainText(cairn?.name ?? '');
   await expect(loading(page)).toHaveCount(0);
 });
 

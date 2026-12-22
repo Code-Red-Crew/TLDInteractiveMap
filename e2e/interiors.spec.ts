@@ -52,7 +52,7 @@ test('stairs lead to the other floors and back', async ({ page }) => {
   for (const kind of [FloorKind.Loft, FloorKind.Basement]) {
     await stairsTo(page, kind).click();
     await expect(floorTab(page, kind)).toBeChecked();
-    await expect(plan(page)).toHaveAttribute('src', new RegExp(`${kind}\\.svg$`));
+    await expect(plan(page)).toHaveAttribute('src', new RegExp(`${kind}\\.svg\\?v=`));
     // The way back is marked, so the player sees where they came out.
     await expect(stairsTo(page, FloorKind.Ground)).toHaveClass(/is-arrival/);
     await stairsTo(page, FloorKind.Ground).click();
@@ -75,7 +75,7 @@ test('floors are listed from the top down, and the plan stays in place between t
   await page.waitForTimeout(600);
   const before = await plan(page).boundingBox();
   await floorTab(page, FloorKind.Loft).check();
-  await expect(plan(page)).toHaveAttribute('src', /loft\.svg$/);
+  await expect(plan(page)).toHaveAttribute('src', /loft\.svg\?v=/);
   expect(await plan(page).boundingBox()).toEqual(before);
 });
 

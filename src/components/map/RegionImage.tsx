@@ -1,12 +1,12 @@
 import type { Region } from '../../data/schema';
-import type { MapImageState } from '../../enums/MapImageState';
+import type { LoadState } from '../../enums/LoadState';
 import { OverviewImage } from './OverviewImage';
 import { RegionTiles } from './RegionTiles';
 
 interface RegionImageProps {
   image: Region['image'];
   // Keep these the same between renders.
-  onStateChange: (state: MapImageState) => void;
+  onStateChange: (state: LoadState) => void;
   onTilesLoadingChange: (areLoading: boolean) => void;
 }
 

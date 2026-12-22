@@ -6,7 +6,7 @@ import {
 } from 'leaflet';
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
-import { MapImageState } from '../../enums/MapImageState';
+import { LoadState } from '../../enums/LoadState';
 import type { Size } from '../../types/geometry';
 import { imageBounds } from '../../utils/coordinates';
 
@@ -32,7 +32,7 @@ class StretchedImageOverlay extends ImageOverlay {
 interface OverviewImageProps extends Size {
   url: string;
   // Keep this the same between renders, or the image loads again.
-  onStateChange: (state: MapImageState) => void;
+  onStateChange: (state: LoadState) => void;
 }
 
 /** The whole map as one image. */
@@ -43,9 +43,9 @@ export function OverviewImage({ url, width, height, onStateChange }: OverviewIma
     const bounds: LatLngBoundsLiteral = imageBounds({ width, height });
     // In the tile pane, under the tiles: Leaflet puts image overlays above tiles otherwise.
     const overlay = new StretchedImageOverlay(url, bounds, { pane: 'tilePane' });
-    onStateChange(MapImageState.Loading);
-    overlay.on('load', () => onStateChange(MapImageState.Ready));
-    overlay.on('error', () => onStateChange(MapImageState.Failed));
+    onStateChange(LoadState.Loading);
+    overlay.on('load', () => onStateChange(LoadState.Ready));
+    overlay.on('error', () => onStateChange(LoadState.Failed));
     overlay.addTo(map);
     return () => {
       // In this order: removing it needs Leaflet's own listeners.

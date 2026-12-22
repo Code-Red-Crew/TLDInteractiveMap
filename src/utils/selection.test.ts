@@ -3,7 +3,7 @@ import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
 import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
-import { findSelection, selectionSearch } from './selection';
+import { findRegion, findSelection, selectionSearch } from './selection';
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
 const image = { src: 'maps/test.webp', width: 100, height: 100 };
@@ -13,11 +13,10 @@ const regions = [first, second];
 const interiors = new Map<string, Interior>();
 
 test('reads back the link it creates', () => {
-  expect(findSelection(selectionSearch('second', 'cave'), regions, interiors)).toEqual({
-    region: second,
-    marker: cave,
-  });
-  expect(findSelection(selectionSearch('second'), regions, interiors)).toEqual({ region: second });
+  const link = selectionSearch('second', 'cave');
+  expect(findRegion(link, regions)).toBe(second);
+  expect(findSelection(link, second, interiors)).toEqual({ marker: cave });
+  expect(findSelection(selectionSearch('second'), second, interiors)).toEqual({});
 });
 
 test.each([
@@ -27,11 +26,12 @@ test.each([
   ['a marker without a region', '?marker=cave'],
   ['an unknown marker', '?region=first&marker=nope'],
 ])('shows the first region and no marker for %s', (_, search) => {
-  expect(findSelection(search, regions, interiors)).toEqual({ region: first });
+  expect(findRegion(search, regions)).toBe(first);
+  expect(findSelection(search, first, interiors)).toEqual({});
 });
 
 test('finds nothing when there are no regions', () => {
-  expect(findSelection('', [], interiors)).toBeUndefined();
+  expect(findRegion('', [])).toBeUndefined();
 });
 
 describe('inside a building', () => {
@@ -50,8 +50,7 @@ describe('inside a building', () => {
   };
   const building = (id: string): Marker => ({ ...cave, id, interior: 'cabin' });
   const lake = { ...first, markers: [building('north'), building('south'), cave] };
-  const find = (search: string) =>
-    findSelection(search, [lake], new Map([[cabin.id, cabin]]))?.inside;
+  const find = (search: string) => findSelection(search, lake, new Map([[cabin.id, cabin]])).inside;
 
   test('reads back a link to a marker, with an id that belongs to its building', () => {
     const inside = find(selectionSearch('first', 'south', { floorId: 'loft', itemId: 'lamp' }));

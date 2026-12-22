@@ -1,49 +1,29 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { extname } from 'node:path';
 import { mergeConfig, type Plugin } from 'vite';
-import site from '../vite.config.ts';
+import { siteConfig } from '../vite.config.ts';
 
-/** Files of the sample region and building, by their path on the site, with their type. */
-const assets = [
-  { path: 'maps/sample-region.webp', source: 'e2e/regions/sample-region.webp', type: 'image/webp' },
-  ...['loft', 'ground', 'basement'].map((floor) => ({
-    path: `interiors/sample-cabin/${floor}.svg`,
-    source: `e2e/interiors/${floor}.svg`,
-    type: 'image/svg+xml',
-  })),
-].map((asset) => ({ ...asset, content: readFileSync(asset.source) }));
+const samples = { data: 'e2e', images: 'e2e/public' };
+const types: Record<string, string> = { '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
-/** Where the site lists its data files, and the folder with the samples to add there. */
-const dataFiles = [
-  { module: '/src/data/regions.ts', files: "'./regions/*.json'", samples: "'/e2e/regions/*.json'" },
-  {
-    module: '/src/data/interiors.ts',
-    files: "'./interiors/*.json'",
-    samples: "'/e2e/interiors/*.json'",
-  },
-];
+/** The images of the samples, by their path on the site. */
+const images = readdirSync(samples.images, { recursive: true, encoding: 'utf8' })
+  .map((path) => ({ path: path.replaceAll('\\', '/'), type: types[extname(path)] }))
+  .flatMap(({ path, type }) =>
+    type ? [{ path, type, content: readFileSync(`${samples.images}/${path}`) }] : [],
+  );
 
-/**
- * Adds the sample region, with the inside of its cabin, to the site that the browser tests use. Its few placeholder markers stay the same
- * when the real maps are made again from the game. The real site has no trace of it.
- */
-function sampleRegion(): Plugin {
+/** Adds the images of the samples to the site, which has a public folder of its own. */
+function sampleImages(): Plugin {
   return {
-    name: 'sample-region',
-    enforce: 'pre',
-    transform(code, id) {
-      const data = dataFiles.find(({ module }) => id.split('?')[0]?.endsWith(module));
-      if (!data) return undefined;
-      if (!code.includes(data.files))
-        throw new Error(`${data.module} no longer lists its files this way`);
-      return code.replace(data.files, `[${data.files}, ${data.samples}]`);
-    },
+    name: 'sample-images',
     generateBundle() {
-      for (const { path, content } of assets) {
+      for (const { path, content } of images) {
         this.emitFile({ type: 'asset', fileName: path, source: content });
       }
     },
     configureServer(server) {
-      for (const { path, type, content } of assets) {
+      for (const { path, type, content } of images) {
         server.middlewares.use(`/${path}`, (_, response) => {
           response.setHeader('Content-Type', type);
           response.end(content);
@@ -53,4 +33,8 @@ function sampleRegion(): Plugin {
   };
 }
 
-export default mergeConfig(site, { plugins: [sampleRegion()] });
+// The sample region and buildings are only in the site that the browser tests use. Their few placeholder markers
+// stay the same when the real maps are made again from the game.
+export default mergeConfig(siteConfig([{ data: 'src/data', images: 'public' }, samples]), {
+  plugins: [sampleImages()],
+});

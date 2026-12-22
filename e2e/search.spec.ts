@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
+import { LoadState } from '../src/enums/LoadState';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
@@ -53,6 +54,7 @@ test('opens a marker that the filters hide', async ({ page }) => {
   await page.getByRole('checkbox', { name: group }).uncheck();
 
   await field(page).fill(`${text.types[MarkerType.Deer]} clearing`);
+  await expect(listed(page)).toHaveCount(1);
   await field(page).press('Enter');
   await expect(popup(page)).toContainText('Deer clearing');
   await expectMarkers(page, region.markers.length);
@@ -60,8 +62,8 @@ test('opens a marker that the filters hide', async ({ page }) => {
 
 test('says when nothing is found, and Escape clears the search', async ({ page }) => {
   await field(page).fill('zzz');
-  await expect(page.getByText(text.search.noResults)).toBeVisible();
+  await expect(page.getByText(text.search.empty[LoadState.Ready])).toBeVisible();
   await field(page).press('Escape');
   await expect(field(page)).toHaveValue('');
-  await expect(page.getByText(text.search.noResults)).toHaveCount(0);
+  await expect(page.getByText(text.search.empty[LoadState.Ready])).toHaveCount(0);
 });

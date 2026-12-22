@@ -1,19 +1,23 @@
 import { useState } from 'react';
-import type { Interior } from '../../data/interiorSchema';
-import type { Region } from '../../data/schema';
+import type { IndexedInterior, IndexedRegion } from '../../data/searchIndex';
+import type { LoadState } from '../../enums/LoadState';
 import { text } from '../../text_resources';
 import { indoorId } from '../../utils/interiors';
 import { searchMarkers } from '../../utils/searchMarkers';
 import type { IndoorSpot } from '../../utils/selection';
 import { SearchField } from '../ui/SearchField';
 
-interface MarkerSearchProps {
-  regions: readonly Region[];
-  interiors: ReadonlyMap<string, Interior>;
+export interface MarkerSearchProps {
+  regions: readonly IndexedRegion[];
+  interiors: ReadonlyMap<string, IndexedInterior>;
+  /** Of what there is to search. */
+  state: LoadState;
+  /** The player is about to search. */
+  onStart: () => void;
   onSelect: (regionId: string, markerId: string, spot?: IndoorSpot) => void;
 }
 
-export function MarkerSearch({ regions, interiors, onSelect }: MarkerSearchProps) {
+export function MarkerSearch({ regions, interiors, state, onStart, onSelect }: MarkerSearchProps) {
   const [query, setQuery] = useState('');
   // Marker ids are unique only within their region or building.
   const results = searchMarkers(regions, interiors, query).map((result) => {
@@ -45,8 +49,9 @@ export function MarkerSearch({ regions, interiors, onSelect }: MarkerSearchProps
           ? text.search.indoorDetail(text.types[marker.type], inside.building.name, region.name)
           : text.search.resultDetail(text.types[marker.type], region.name),
       }))}
-      emptyMessage={text.search.noResults}
+      emptyMessage={text.search.empty[state]}
       onSelect={select}
+      onFocus={onStart}
     />
   );
 }

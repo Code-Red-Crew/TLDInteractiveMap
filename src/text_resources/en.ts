@@ -5,6 +5,8 @@ import { ImportProblem } from '../enums/ImportProblem';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
+import { LoadState } from '../enums/LoadState';
+import { OfflineState } from '../enums/OfflineState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -24,6 +26,8 @@ const countList = (counts: readonly RandomCountText[]) =>
 
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
+
+const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 export const en = {
   app: {
@@ -53,7 +57,8 @@ export const en = {
     // The page says the same before this file has loaded: see index.html.
     loading: 'Loading the map…',
     loadingDetails: 'Loading details…',
-    loadFailed: 'The map could not be loaded. Check your connection, then reload the page.',
+    loadFailed:
+      'The map could not be loaded. Check your connection, then reload the page. Without internet, only saved maps open.',
     markerCount: (markers: number) =>
       `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
     markerKeys: 'Markers. Move between them with the arrow keys.',
@@ -84,7 +89,13 @@ export const en = {
   },
   search: {
     label: 'Search markers',
-    noResults: 'No markers found.',
+    /** Shown instead of results. */
+    empty: {
+      [LoadState.Loading]: 'Getting the search ready…',
+      [LoadState.Ready]: 'No markers found.',
+      [LoadState.Failed]:
+        'The search could not be loaded. Check your connection, then reload the page.',
+    } satisfies Record<LoadState, string>,
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
     indoorDetail: (type: string, building: string, region: string) =>
       `${type}, inside ${building}, ${region}`,
@@ -195,6 +206,25 @@ export const en = {
       [MapBrightness.Dim]: 'Dim',
       [MapBrightness.Dark]: 'Dark, for night',
     } satisfies Record<MapBrightness, string>,
+  },
+  offline: {
+    title: 'Offline maps',
+    summary: (saved: number, total: number) => `Offline maps: ${saved} of ${total}`,
+    choose: 'choose',
+    chooseMaps: 'Choose offline maps',
+    hint: 'Saved maps open without internet, with their buildings. They are kept in this browser.',
+    save: 'Save',
+    saveNamed: (region: string) => `Save ${region}`,
+    remove: 'Remove',
+    removeNamed: (region: string) => `Remove ${region}`,
+    states: {
+      [OfflineState.NotSaved]: (bytes) => megabytes(bytes),
+      [OfflineState.Saving]: (bytes, part) =>
+        `Saving: ${Math.floor(part * 100)}% of ${megabytes(bytes)}`,
+      [OfflineState.Saved]: (bytes) => `Saved, ${megabytes(bytes)}`,
+      [OfflineState.Failed]: () =>
+        'Could not be saved. Check your connection and the free space, then try again.',
+    } satisfies Record<OfflineState, (bytes: number, part: number) => string>,
   },
   backup: {
     title: 'Backup',
