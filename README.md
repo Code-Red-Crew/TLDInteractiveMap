@@ -12,6 +12,8 @@ It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
 
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
+Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent.
+
 ## Getting started
 
 You need Node.js 24 or newer.
