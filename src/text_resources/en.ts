@@ -1,6 +1,7 @@
 import { FloorKind } from '../enums/FloorKind';
 import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
+import { FilterPreset } from '../enums/FilterPreset';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
@@ -85,6 +86,13 @@ export const en = {
     count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
     markers: 'Legend',
+    presets: 'Show only',
+    presetNames: {
+      [FilterPreset.ShelterAndTravel]: 'Shelter and travel',
+      [FilterPreset.Loot]: 'Loot',
+      [FilterPreset.Hunting]: 'Hunting',
+      [FilterPreset.Gathering]: 'Gathering',
+    } satisfies Record<FilterPreset, string>,
     showRandom: 'Random spots',
     ropeKey: 'Rope climbs: the rope joins the top and the bottom',
     ropeInPlace: 'Rope in place',

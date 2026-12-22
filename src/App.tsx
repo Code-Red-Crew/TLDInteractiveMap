@@ -37,7 +37,6 @@ import { SidebarNav } from './components/sidebar/SidebarNav';
 import { Sidebar } from './components/sidebar/Sidebar';
 import { Dialog } from './components/ui/Dialog';
 import { AREA_DEFAULT_COLOR } from './constants/areas';
-import { MARKER_TYPES } from './constants/markers';
 import { ALL_MODES } from './constants/modes';
 import { ROUTE_DEFAULT_COLOR } from './constants/routes';
 import { TOOL_ICONS } from './constants/toolIcons';
@@ -56,7 +55,7 @@ import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useSearchIndex } from './hooks/useSearchIndex';
 import { selectionActions } from './hooks/selectionActions';
 import { useSettings } from './hooks/useSettings';
-import { useToggleSet } from './hooks/useToggleSet';
+import { useTypeFilter } from './hooks/useTypeFilter';
 import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
 import { pagesText } from './text_resources/pages';
@@ -94,11 +93,10 @@ export function App() {
   const offline = useOfflineMaps(regions);
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const { settings, changeSettings } = useSettings();
+  const { hideFound, showRandom } = settings;
   const [showRoutes, setShowRoutes] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [hideFound, setHideFound] = useState(false);
-  const [showRandom, setShowRandom] = useState(true);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
   /** Containers that can hold it stand out. */
@@ -111,9 +109,8 @@ export function App() {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Always the same function; see `MarkerPopup`.
   const openFeedback = useCallback(() => setFeedbackOpen(true), []);
-  const outdoorTypes = useToggleSet(MARKER_TYPES);
-  // On its own: types hidden to make room on the map are still wanted inside.
-  const indoorTypes = useToggleSet(MARKER_TYPES);
+  const outdoorTypes = useTypeFilter('outdoor');
+  const indoorTypes = useTypeFilter('indoor');
 
   if (!summary) return <p>{text.app.noRegions}</p>;
 
@@ -308,7 +305,7 @@ export function App() {
           totalCount={counted.length}
           isSaved={progress.isSaved}
           hideFound={hideFound}
-          onToggleHide={() => setHideFound(!hideFound)}
+          onToggleHide={() => changeSettings({ hideFound: !hideFound })}
           onReset={() =>
             inside
               ? progress.resetFoundInside(region.id, inside.building.id)
@@ -327,7 +324,7 @@ export function App() {
               checked={showRandom}
               foundCount={randomMarkers.filter(isFound).length}
               totalCount={randomMarkers.length}
-              onChange={() => setShowRandom(!showRandom)}
+              onChange={() => changeSettings({ showRandom: !showRandom })}
             />
           )}
           {counted.some((marker) => marker.climb) && <RopeKey />}
