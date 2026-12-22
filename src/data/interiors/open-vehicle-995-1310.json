@@ -1,0 +1,77 @@
+{
+  "id": "open-vehicle-995-1310",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-995-1310/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-9949-13098",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "collectible-9945-13089",
+          "type": "collectible",
+          "name": "Note",
+          "x": 61,
+          "y": 199
+        },
+        {
+          "id": "container-9948-13085",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 55,
+          "y": 220
+        },
+        {
+          "id": "food-9952-13087",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 70,
+          "y": 219
+        },
+        {
+          "id": "food-9939-13101",
+          "type": "food",
+          "name": "Jerry Can",
+          "chance": {
+            "pilgrim": 35,
+            "voyageur": 32,
+            "stalker": 21,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 57,
+          "y": 127
+        },
+        {
+          "id": "supplies-9961-13082",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 101,
+          "y": 268
+        }
+      ]
+    }
+  ]
+}

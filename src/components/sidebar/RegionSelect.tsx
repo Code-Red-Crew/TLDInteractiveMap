@@ -1,5 +1,6 @@
 import type { Region } from '../../data/schema';
 import { text } from '../../text_resources';
+import { longestWord } from '../../utils/longestWord';
 import { SelectMenu } from '../ui/SelectMenu';
 
 interface RegionSelectProps {
@@ -15,7 +16,12 @@ export function RegionSelect({ regions, value, onChange }: RegionSelectProps) {
   return (
     <div className="region-select">
       <SelectMenu label={text.sidebar.region} options={regions} value={value} onChange={onChange}>
-        <span className="region-name">{current?.name}</span>
+        <span
+          className="region-name"
+          style={{ '--longest-word': longestWord(current?.name ?? '') }}
+        >
+          {current?.name}
+        </span>
         <span className="region-change" aria-hidden="true">
           {text.sidebar.change}
         </span>

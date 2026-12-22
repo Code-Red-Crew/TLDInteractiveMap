@@ -47,6 +47,7 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Wood]: MarkerGroup.Resources,
   [MarkerType.Coal]: MarkerGroup.Resources,
   [MarkerType.FishingSpot]: MarkerGroup.Resources,
+  [MarkerType.Beachcombing]: MarkerGroup.Resources,
   [MarkerType.Deer]: MarkerGroup.Wildlife,
   [MarkerType.Rabbit]: MarkerGroup.Wildlife,
   [MarkerType.Wolf]: MarkerGroup.Wildlife,

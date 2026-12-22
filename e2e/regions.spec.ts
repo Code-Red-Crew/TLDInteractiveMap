@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
@@ -9,6 +9,20 @@ import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
 const addressOf = (src: string) => new RegExp(`${src}\\?v=\\w+$`);
+/** The words of a text that are split over two lines. */
+const brokenWords = (element: Locator) =>
+  element.evaluate((node) => {
+    const content = node.firstChild;
+    if (!content?.textContent) throw new Error('The element has no text');
+    return [...content.textContent.matchAll(/\S+/g)]
+      .filter(({ 0: word, index }) => {
+        const range = document.createRange();
+        range.setStart(content, index);
+        range.setEnd(content, index + word.length);
+        return range.getClientRects().length > 1;
+      })
+      .map(([word]) => word);
+  });
 const mapImage = (page: Page) => page.locator('img.leaflet-image-layer');
 
 test('opens a game region first, with its whole map', async ({ page }) => {
@@ -55,6 +69,7 @@ for (const region of otherRegions) {
     );
     await expect(mapImage(page)).toHaveAttribute('src', addressOf(region.image.src));
     await expect(mapImage(page)).toHaveJSProperty('naturalWidth', region.image.width / 2);
+    expect(await brokenWords(page.locator('.region-name'))).toEqual([]);
   });
 }
 
