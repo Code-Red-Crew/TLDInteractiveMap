@@ -6,10 +6,11 @@ import { ICON_PIXELS } from '../../constants/markers';
 import type { Interior } from '../../data/interiorSchema';
 import type { Marker, Region } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
-import { MapImageState } from '../../enums/MapImageState';
+import { LoadState } from '../../enums/LoadState';
 import type { MarkerType } from '../../enums/MarkerType';
 import type { Editor } from '../../types/editor';
 import { imageBounds } from '../../utils/coordinates';
+import { combinedState } from '../../utils/loadState';
 import { FitToContainer } from './FitToContainer';
 import { MapLoading } from './MapLoading';
 import { MapRotation } from './MapRotation';
@@ -21,6 +22,8 @@ import { SmoothZoom } from './SmoothZoom';
 
 interface MapViewProps {
   region: Pick<Region, 'id' | 'image'>;
+  /** Of everything but the image. */
+  dataState?: LoadState;
   /** The markers to show. */
   markers: readonly Marker[];
   selected: Marker | undefined;
@@ -58,6 +61,7 @@ interface MapViewProps {
  */
 export function MapView({
   region,
+  dataState = LoadState.Ready,
   markers,
   selected,
   hidePopup = false,
@@ -79,7 +83,7 @@ export function MapView({
   const { image } = region;
   const bounds = imageBounds(image);
   const frame = useRef<HTMLDivElement>(null);
-  const [imageState, setImageState] = useState(MapImageState.Loading);
+  const [imageState, setImageState] = useState(LoadState.Loading);
   const [areTilesLoading, setTilesLoading] = useState(false);
 
   // Read by the CSS that turns the map and keeps its markers and popups upright.
@@ -145,7 +149,10 @@ export function MapView({
           />
         )}
         <div className="map-overlay">
-          <MapLoading image={imageState} areTilesLoading={areTilesLoading} />
+          <MapLoading
+            map={combinedState(imageState, dataState)}
+            areTilesLoading={areTilesLoading}
+          />
           {children}
         </div>
       </MapContainer>

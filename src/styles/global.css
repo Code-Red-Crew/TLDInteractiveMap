@@ -189,6 +189,21 @@ body {
   cursor: not-allowed;
 }
 
+/* How many maps are stored, with the link to choose them. */
+.offline-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--muted);
+  font: 0.8rem var(--font-mono);
+}
+
+.offline-summary .text-button {
+  color: var(--flare);
+  text-decoration: none;
+}
+
 /* The current run on one line, with the link to all runs. */
 .run-select {
   display: flex;
@@ -684,6 +699,12 @@ legend {
 .map.is-gliding .leaflet-image-layer,
 .map.is-gliding .leaflet-tile-container {
   will-change: transform;
+}
+
+/* Leaflet adds up the colours of tiles where they overlap, which hides gaps when nothing lies below them. Here
+   they lie on the whole image, so it would draw a white line along their edges. */
+.map img.leaflet-tile {
+  mix-blend-mode: normal;
 }
 
 /* `MarkerLayer` animates this pane from its corner when the map zooms. */

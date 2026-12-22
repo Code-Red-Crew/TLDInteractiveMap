@@ -8,7 +8,7 @@ It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
 - look inside buildings, huts and vehicles, floor by floor
 - tick off what you have found, separately for each run
 - add your own markers, notes, routes and areas, and share them with a link
-- install the site and use it without internet
+- install the site and save the maps you choose for use without internet
 
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
@@ -58,7 +58,7 @@ src/utils/            Pure helper functions
 
 ESLint reports hardcoded text, enums and constants that are outside their folders.
 
-The site can be installed and works without internet. A service worker stores it, but not in `npm run dev`; use `npm run build` and `npm run preview` to try that.
+The site can be installed and works without internet. A service worker stores the site itself; maps are stored when the player chooses them under "Offline maps". There is no service worker in `npm run dev`; use `npm run build` and `npm run preview` to try that.
 
 ## Map data
 
@@ -78,7 +78,9 @@ If a marker is missing or wrong, open an issue with the "Marker correction" form
 
 `image.width` and `image.height` set the size that marker positions are measured in. A marker's `x` and `y` are pixels from the top-left corner at that size. Do not change the size or the crop of a published map: the markers, routes and areas that players added would move.
 
-A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB, so that it can be stored for use without internet.
+A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB.
+
+`vite.regionData.ts` splits the data when the site is built. The page starts with a short list of the regions; the markers and interiors of a region are loaded when it is opened, and the search has an index of its own. Files of a map get a version in their address, so a changed one is always loaded again.
 
 To add markers by hand to a new region, use the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
 

@@ -1,7 +1,31 @@
-import { parseFiles } from './parseFiles';
-import { regionSchema } from './schema';
+import regionList from 'virtual:regions';
+import * as z from 'zod';
+import { interiorSchema } from './interiorSchema';
+import { regionSchema, type Region } from './schema';
 
-const files = import.meta.glob('./regions/*.json', { eager: true, import: 'default' });
+/** What is known of a region before it is opened. */
+export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
+  /** Path of the file with its markers and interiors. */
+  dataSrc: string;
+  /** Changes with anything in the region. */
+  version: string;
+  /** Size of all its files together. */
+  bytes: number;
+}
 
-/** Every JSON file in ./regions, validated and sorted by name. */
-export const regions = parseFiles(files, regionSchema).sort((a, b) => a.name.localeCompare(b.name));
+const regionDataSchema = z.strictObject({
+  region: regionSchema,
+  interiors: z.array(interiorSchema),
+});
+
+export type RegionData = z.infer<typeof regionDataSchema>;
+
+/** Every region, sorted by name. */
+export const regions = regionList;
+
+/** Reads a region's data file. Throws when it does not fit. */
+export async function readRegionData(response: Response): Promise<RegionData> {
+  const result = regionDataSchema.safeParse(await response.json());
+  if (!result.success) throw new Error(`${response.url}: ${result.error.message}`);
+  return result.data;
+}

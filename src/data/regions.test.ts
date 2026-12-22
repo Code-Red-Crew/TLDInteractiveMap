@@ -1,8 +1,8 @@
 import { existsSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { MAX_STORED_FILE_BYTES } from '../constants/offline';
+import { MAX_IMAGE_FILE_BYTES } from '../constants/offline';
 import { allTileSrcs } from '../utils/tiles';
-import { regions } from './regions';
+import { allRegions as regions } from './allFiles';
 import { regionSchema } from './schema';
 
 test('there is at least one region and ids are unique', () => {
@@ -14,16 +14,16 @@ test.each(regions)('$name: map image exists', ({ image }) => {
   expect(existsSync(`public/${image.src}`)).toBe(true);
 });
 
-test.each(regions)('$name: map image is small enough to be stored for offline use', ({ image }) => {
-  expect(statSync(`public/${image.src}`).size).toBeLessThanOrEqual(MAX_STORED_FILE_BYTES);
+test.each(regions)('$name: map image is small enough to load on a phone', ({ image }) => {
+  expect(statSync(`public/${image.src}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
 });
 
 test.each(regions.filter(({ image }) => image.tiles))(
-  '$name: every tile exists and can be stored',
+  '$name: every tile exists and is small enough',
   ({ image }) => {
     for (const src of allTileSrcs(image.tiles ?? { src: '', count: 0 })) {
       expect(existsSync(`public/${src}`), src).toBe(true);
-      expect(statSync(`public/${src}`).size).toBeLessThanOrEqual(MAX_STORED_FILE_BYTES);
+      expect(statSync(`public/${src}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
     }
   },
 );

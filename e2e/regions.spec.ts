@@ -5,11 +5,13 @@ import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
+/** Files of a map have their version at the end. */
+const addressOf = (src: string) => new RegExp(`${src}\\?v=\\w+$`);
 const mapImage = (page: Page) => page.locator('img.leaflet-image-layer');
 
 test('opens a game region first, with its whole map', async ({ page }) => {
   await page.goto('./');
-  await expect(mapImage(page)).toHaveAttribute('src', new RegExp(`${mysteryLake.image.src}$`));
+  await expect(mapImage(page)).toHaveAttribute('src', addressOf(mysteryLake.image.src));
   // Half size, because the tiles take over when zoomed in; a larger one makes the first zoom stop.
   await expect(mapImage(page)).toHaveJSProperty('naturalWidth', mysteryLake.image.width / 2);
 });
@@ -27,8 +29,10 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
       return tiles.count();
     })
     .toBeGreaterThan(0);
-  await expect(tiles.first()).toHaveAttribute('src', /maps\/mystery-lake\/\d+_\d+\.svg$/);
+  await expect(tiles.first()).toHaveAttribute('src', /maps\/mystery-lake\/\d+_\d+\.svg\?v=/);
   await expect(mapImage(page)).toHaveCount(1);
+  // Leaflet's own blending adds the tiles to the image below them, which draws white lines at their edges.
+  await expect(tiles.first()).toHaveCSS('mix-blend-mode', 'normal');
 
   await expect
     .poll(async () => {
@@ -45,6 +49,28 @@ test('switches between the game regions', async ({ page }) => {
   await page
     .getByRole('combobox', { name: text.sidebar.region, exact: true })
     .selectOption(pleasantValley.id);
-  await expect(mapImage(page)).toHaveAttribute('src', new RegExp(`${pleasantValley.image.src}$`));
+  await expect(mapImage(page)).toHaveAttribute('src', addressOf(pleasantValley.image.src));
   await expect(mapImage(page)).toHaveJSProperty('naturalWidth', pleasantValley.image.width / 2);
+});
+
+test('downloads a region when it is opened, and the search when it is used', async ({ page }) => {
+  const requested: string[] = [];
+  page.on('request', (request) => requested.push(new URL(request.url()).pathname));
+  const wasRequested = (part: string) => requested.some((path) => path.includes(part));
+
+  await page.goto('./');
+  await expect(page.locator('.marker-canvas')).toHaveAttribute('aria-label', /^[1-9]/);
+  expect(wasRequested(`data/${mysteryLake.id}.json`)).toBe(true);
+  expect(wasRequested(pleasantValley.id)).toBe(false);
+  expect(wasRequested('search-index')).toBe(false);
+
+  // The search still finds what is in the other regions, and opens it.
+  await openSidebar(page);
+  await page.getByRole('combobox', { name: text.search.label }).fill('barn');
+  const results = page.getByRole('listbox', { name: text.search.label }).getByRole('option');
+  await results.filter({ hasText: pleasantValley.name }).first().click();
+  expect(wasRequested('search-index')).toBe(true);
+  await expect(page).toHaveURL(new RegExp(`region=${pleasantValley.id}&marker=`));
+  await expect(page.locator('.leaflet-popup-content')).toBeVisible();
+  expect(wasRequested(`data/${pleasantValley.id}.json`)).toBe(true);
 });

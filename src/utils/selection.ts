@@ -4,7 +4,6 @@ import type { Marker, Region } from '../data/schema';
 import { openInside, type Inside } from './interiors';
 
 interface Selection {
-  region: Region;
   marker?: Marker;
   /** Set when the marker is a building that is open. */
   inside?: Inside;
@@ -17,35 +16,39 @@ export interface IndoorSpot {
   itemId?: string;
 }
 
-/**
- * Finds what the query string of the address points to. Unknown ids are ignored:
- * the first region is used instead, or no marker. Undefined only without regions.
- */
+/** The region that the address points to. Without a known one, the first. Undefined only without regions. */
+export function findRegion<R extends { id: string }>(
+  search: string,
+  regions: readonly R[],
+): R | undefined {
+  const linkedId = new URLSearchParams(search).get(REGION_PARAM);
+  return regions.find(({ id }) => id === linkedId) ?? regions[0];
+}
+
+/** Finds what the address points to in the region that `findRegion` gives. Unknown ids are ignored. */
 export function findSelection(
   search: string,
-  regions: readonly Region[],
+  region: Region,
   interiors: ReadonlyMap<string, Interior>,
-): Selection | undefined {
+): Selection {
   const params = new URLSearchParams(search);
-  const linked = regions.find(({ id }) => id === params.get(REGION_PARAM));
-  const region = linked ?? regions[0];
-  const marker = linked?.markers.find(({ id }) => id === params.get(MARKER_PARAM));
+  const isLinked = params.get(REGION_PARAM) === region.id;
+  const marker = isLinked
+    ? region.markers.find(({ id }) => id === params.get(MARKER_PARAM))
+    : undefined;
   const interior = marker?.interior === undefined ? undefined : interiors.get(marker.interior);
   const floorId = params.get(FLOOR_PARAM);
 
-  return (
-    region && {
-      region,
-      marker,
-      inside:
-        marker && interior && floorId !== null
-          ? openInside(marker, interior, floorId, params.get(ITEM_PARAM))
-          : undefined,
-    }
-  );
+  return {
+    marker,
+    inside:
+      marker && interior && floorId !== null
+        ? openInside(marker, interior, floorId, params.get(ITEM_PARAM))
+        : undefined,
+  };
 }
 
-/** The query string that `findSelection` reads. */
+/** The query string that `findRegion` and `findSelection` read. */
 export function selectionSearch(regionId: string, markerId?: string, spot?: IndoorSpot): string {
   const params = new URLSearchParams({ [REGION_PARAM]: regionId });
   if (markerId) params.set(MARKER_PARAM, markerId);

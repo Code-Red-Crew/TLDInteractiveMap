@@ -14,6 +14,7 @@ interface SearchFieldProps {
   options: readonly SearchOption[];
   emptyMessage: string;
   onSelect: (id: string) => void;
+  onFocus: () => void;
 }
 
 /** Text field with a list of results that can be used with the mouse, touch or keyboard. */
@@ -24,6 +25,7 @@ export function SearchField({
   options,
   emptyMessage,
   onSelect,
+  onFocus,
 }: SearchFieldProps) {
   const listId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -74,6 +76,7 @@ export function SearchField({
           value={query}
           onChange={(e) => changeQuery(e.target.value)}
           onKeyDown={handleKey}
+          onFocus={onFocus}
         />
       </label>
       <ul id={listId} role="listbox" aria-label={label} hidden={!isOpen}>

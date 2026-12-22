@@ -33,7 +33,7 @@ test('a link with unknown ids shows the first region without a popup', async ({ 
   await page.goto(selectionSearch('nope', 'nope'));
   await expect(page.locator('img.leaflet-image-layer')).toHaveAttribute(
     'src',
-    new RegExp(`${firstRegion.image.src}$`),
+    new RegExp(`${firstRegion.image.src}\\?v=`),
   );
   await expect(popup(page)).toHaveCount(0);
 });

@@ -1,18 +1,20 @@
 import { TYPE_GROUPS } from '../constants/markers';
 import { MAX_SEARCH_RESULTS, NAME_RANKS } from '../constants/search';
-import type { Interior } from '../data/interiorSchema';
-import type { Marker, Region } from '../data/schema';
+import type { IndexedInterior, IndexedMarker, IndexedRegion } from '../data/searchIndex';
 import { text } from '../text_resources';
 import { foldText } from './foldText';
 
 interface SearchResult {
-  region: Region;
-  marker: Marker;
+  region: IndexedRegion;
+  marker: IndexedMarker;
   /** Where the marker is, when it is inside a building. Its id is then the one in the interior's file. */
-  inside?: { building: Marker; floorId: string };
+  inside?: { building: IndexedMarker; floorId: string };
 }
 
-function indoorResults(region: Region, interiors: ReadonlyMap<string, Interior>): SearchResult[] {
+function indoorResults(
+  region: IndexedRegion,
+  interiors: ReadonlyMap<string, IndexedInterior>,
+): SearchResult[] {
   return region.markers.flatMap((building) => {
     const interior = building.interior === undefined ? undefined : interiors.get(building.interior);
     return (interior?.floors ?? []).flatMap(({ id: floorId, markers }) =>
@@ -42,8 +44,8 @@ function rankOf(name: string, query: string, words: readonly string[]): number |
  * common thing, such as rifle ammunition, would fill the list and hide the rifles.
  */
 export function searchMarkers(
-  regions: readonly Region[],
-  interiors: ReadonlyMap<string, Interior>,
+  regions: readonly IndexedRegion[],
+  interiors: ReadonlyMap<string, IndexedInterior>,
   query: string,
 ): SearchResult[] {
   const folded = foldText(query).trim().replace(/\s+/g, ' ');

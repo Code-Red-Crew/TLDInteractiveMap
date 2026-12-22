@@ -1,30 +1,31 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { MAX_STORED_FILE_BYTES } from '../constants/offline';
+import { MAX_IMAGE_FILE_BYTES } from '../constants/offline';
 import { interiorSchema } from './interiorSchema';
-import { interiors } from './interiors';
-import { regions } from './regions';
+import { allInteriors as all, allRegions as regions } from './allFiles';
 
-const all = [...interiors.values()];
 const buildings = regions.flatMap(({ name, markers }) =>
   markers.flatMap(({ id, interior }) => (interior ? [{ name: `${name}: ${id}`, interior }] : [])),
 );
 
 test.each(buildings)('$name has its interior', ({ interior }) => {
-  expect(interiors.has(interior)).toBe(true);
+  expect(all.some(({ id }) => id === interior)).toBe(true);
 });
 
 test.each(all)('$id belongs to a building on a map', ({ id }) => {
   expect(buildings.some(({ interior }) => interior === id)).toBe(true);
 });
 
-test.each(all)('$id: every plan exists and can be stored for offline use', ({ id, floors }) => {
-  for (const { plan } of floors) {
-    expect(existsSync(`public/${plan.src}`), plan.src).toBe(true);
-    expect(statSync(`public/${plan.src}`).size).toBeLessThanOrEqual(MAX_STORED_FILE_BYTES);
-  }
-  expect(readdirSync(`public/interiors/${id}`)).toHaveLength(floors.length);
-});
+test.each(all)(
+  '$id: every plan exists and is small enough to load on a phone',
+  ({ id, floors }) => {
+    for (const { plan } of floors) {
+      expect(existsSync(`public/${plan.src}`), plan.src).toBe(true);
+      expect(statSync(`public/${plan.src}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
+    }
+    expect(readdirSync(`public/interiors/${id}`)).toHaveLength(floors.length);
+  },
+);
 
 test.each(all.filter(({ floors }) => floors.length > 1))(
   '$id: stairs go both ways',

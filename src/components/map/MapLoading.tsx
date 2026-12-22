@@ -1,9 +1,10 @@
-import { MapImageState } from '../../enums/MapImageState';
+import { LoadState } from '../../enums/LoadState';
 import { text } from '../../text_resources';
 import { ContourSpinner } from '../ui/ContourSpinner';
 
 interface MapLoadingProps {
-  image: MapImageState;
+  /** Of the whole image and the markers. */
+  map: LoadState;
   /** Sharper parts of the map are on their way. */
   areTilesLoading: boolean;
 }
@@ -12,20 +13,20 @@ interface MapLoadingProps {
  * Says that the map is still loading: in the middle while there is no map at all, and in a corner while only
  * its details are missing. CSS holds it back for a moment, so quick loads do not flash.
  */
-export function MapLoading({ image, areTilesLoading }: MapLoadingProps) {
+export function MapLoading({ map, areTilesLoading }: MapLoadingProps) {
   return (
     <>
       <div role="status" className="map-loading">
-        {image === MapImageState.Loading && (
+        {map === LoadState.Loading && (
           <p className="page-loading">
             <ContourSpinner />
             {text.map.loading}
           </p>
         )}
-        {image === MapImageState.Failed && <p className="page-loading">{text.map.loadFailed}</p>}
+        {map === LoadState.Failed && <p className="page-loading">{text.map.loadFailed}</p>}
       </div>
       {/* Not announced: it comes and goes with every move of the map. */}
-      {image === MapImageState.Ready && areTilesLoading && (
+      {map === LoadState.Ready && areTilesLoading && (
         <p className="tiles-loading">
           <ContourSpinner />
           {text.map.loadingDetails}
