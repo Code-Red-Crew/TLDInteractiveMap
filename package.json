@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "social-preview": "playwright screenshot --viewport-size 1200,630 design/social-preview.html public/social-preview.png",
+    "social-preview": "playwright screenshot --wait-for-timeout 500 --viewport-size 1200,630 design/social-preview.html public/social-preview.jpg",
     "icons": "node design/render-icons.mjs"
   },
   "dependencies": {

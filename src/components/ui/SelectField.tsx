@@ -1,36 +1,19 @@
-interface SelectOption<T extends string> {
-  id: T;
-  name: string;
-}
+import { SelectMenu, type SelectMenuProps } from './SelectMenu';
 
-interface SelectFieldProps<T extends string> {
-  label: string;
-  options: readonly SelectOption<T>[];
-  value: T;
-  onChange: (id: T) => void;
-}
-
+/** Dropdown with its label above it. */
 export function SelectField<T extends string>({
   label,
   options,
   value,
   onChange,
-}: SelectFieldProps<T>) {
-  const select = (id: string) => {
-    const option = options.find((o) => o.id === id);
-    if (option) onChange(option.id);
-  };
-
+}: SelectMenuProps<T>) {
   return (
-    <label className="select-field">
-      {label}
-      <select value={value} onChange={(e) => select(e.target.value)}>
-        {options.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="select-field">
+      {/* The button has the label as its name already. */}
+      <span aria-hidden="true">{label}</span>
+      <SelectMenu label={label} options={options} value={value} onChange={onChange}>
+        <span className="select-value">{options.find(({ id }) => id === value)?.name}</span>
+      </SelectMenu>
+    </div>
   );
 }

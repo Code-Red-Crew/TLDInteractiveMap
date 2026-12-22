@@ -1,5 +1,6 @@
 import type { Region } from '../../data/schema';
 import { text } from '../../text_resources';
+import { SelectMenu } from '../ui/SelectMenu';
 
 interface RegionSelectProps {
   regions: readonly Pick<Region, 'id' | 'name'>[];
@@ -12,21 +13,13 @@ export function RegionSelect({ regions, value, onChange }: RegionSelectProps) {
   const current = regions.find(({ id }) => id === value);
 
   return (
-    <label className="region-select">
-      <span className="region-name" aria-hidden="true">
-        {current?.name}
-      </span>
-      <span className="region-change" aria-hidden="true">
-        {text.sidebar.change}
-      </span>
-      <span className="visually-hidden">{text.sidebar.region}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {regions.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="region-select">
+      <SelectMenu label={text.sidebar.region} options={regions} value={value} onChange={onChange}>
+        <span className="region-name">{current?.name}</span>
+        <span className="region-change" aria-hidden="true">
+          {text.sidebar.change}
+        </span>
+      </SelectMenu>
+    </div>
   );
 }

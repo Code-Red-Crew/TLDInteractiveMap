@@ -1,8 +1,10 @@
 import region from './regions/sample-region.json' with { type: 'json' };
+import { TYPE_GROUPS } from '../src/constants/markers';
 import { MarkerType } from '../src/enums/MarkerType';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { placementText } from '../src/text_resources/placement';
+import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { clickMap, dragMap, mapImageBox } from './mapActions';
 
@@ -17,7 +19,11 @@ test('places a marker and copies its JSON', async ({ page, context }) => {
   await expect(copy).toBeDisabled();
 
   await panel.getByLabel(placementText.name, { exact: true }).fill("Trapper's Cabin");
-  await panel.getByRole('combobox').selectOption(MarkerType.Cave);
+  const cave = text.editor.typeOption(
+    text.groups[TYPE_GROUPS[MarkerType.Cave]],
+    text.types[MarkerType.Cave],
+  );
+  await choose(panel.getByRole('combobox'), cave);
   await panel.getByRole('checkbox', { name: text.modes[SurvivalMode.Misery] }).uncheck();
   await copy.click();
   await expect(panel.getByRole('status')).toHaveText(placementText.copied);

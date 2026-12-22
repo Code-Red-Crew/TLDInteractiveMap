@@ -111,7 +111,7 @@ export const en = {
   runs: {
     label: 'Run',
     firstName: 'My run',
-    mode: (mode: string) => `, ${mode}`,
+    mode: (mode: string) => `/ ${mode}`,
     manage: 'Manage runs',
     dialogTitle: 'Your runs',
     close: 'Close',
@@ -215,7 +215,7 @@ export const en = {
     mapBrightnesses: {
       [MapBrightness.Normal]: 'Normal',
       [MapBrightness.Dim]: 'Dim',
-      [MapBrightness.Dark]: 'Dark, for night',
+      [MapBrightness.Dark]: 'Dark',
     } satisfies Record<MapBrightness, string>,
   },
   offline: {

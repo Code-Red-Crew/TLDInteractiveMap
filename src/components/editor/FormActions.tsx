@@ -10,7 +10,7 @@ interface FormActionsProps {
 export function FormActions({ canSave, onSave, onDelete }: FormActionsProps) {
   return (
     <div className="button-row">
-      <Button disabled={!canSave} onClick={onSave}>
+      <Button isPrimary disabled={!canSave} onClick={onSave}>
         {text.editor.save}
       </Button>
       {onDelete && <Button onClick={onDelete}>{text.editor.delete}</Button>}

@@ -22,7 +22,9 @@ export function NoteForm({ markerName, note, onSave }: NoteFormProps) {
         onChange={setValue}
       />
       <p>{text.editor.noteHint}</p>
-      <Button onClick={() => onSave(value)}>{text.editor.save}</Button>
+      <Button isPrimary onClick={() => onSave(value)}>
+        {text.editor.save}
+      </Button>
     </div>
   );
 }

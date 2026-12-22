@@ -1,10 +1,11 @@
 import type { Page } from '@playwright/test';
-import { ALL_MODES } from '../src/constants/modes';
 import region from './regions/sample-region.json' with { type: 'json' };
 import { EditorKind } from '../src/enums/EditorKind';
+import { TYPE_GROUPS } from '../src/constants/markers';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { choose, runSelect } from './choose';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
 import { expectMarkers } from './markers';
@@ -32,7 +33,12 @@ async function addMarker(page: Page, name: string, { note = '', inAllRuns = fals
 
   const form = dialog(page, EditorKind.NewMarker);
   await form.getByLabel(text.editor.name, { exact: true }).fill(name);
-  await form.getByRole('combobox').selectOption(MarkerType.Container);
+  const { typeOption } = text.editor;
+  const container = typeOption(
+    text.groups[TYPE_GROUPS[MarkerType.Container]],
+    text.types[MarkerType.Container],
+  );
+  await choose(form.getByRole('combobox'), container);
   await form.getByLabel(text.editor.note).fill(note);
   if (inAllRuns) await form.getByRole('checkbox', { name: text.editor.inAllRuns }).check();
   await form.getByRole('button', { name: text.editor.save }).click();
@@ -44,7 +50,7 @@ async function startNewRun(page: Page) {
   await page.getByRole('button', { name: text.runs.manage }).click();
   const form = page.getByRole('group', { name: text.runs.newRun });
   await form.getByLabel(text.runs.name).fill('Second');
-  await form.getByLabel(text.sidebar.mode).selectOption(ALL_MODES);
+  await choose(form.getByLabel(text.sidebar.mode), text.sidebar.allModes);
   await form.getByRole('button', { name: text.runs.create }).click();
 }
 
@@ -84,7 +90,7 @@ test('an own marker stays in its run unless it is shown in all runs', async ({ p
   await expectOwnMarkers(page, 0);
 
   await openSidebar(page);
-  await page.locator('.run-select select').selectOption({ label: text.runs.firstName });
+  await choose(runSelect(page), text.runs.firstName);
   await page.reload();
   await clickInPopup(page, { name: text.marker.edit, exact: true });
   const form = dialog(page, EditorKind.OwnMarker);
@@ -94,7 +100,7 @@ test('an own marker stays in its run unless it is shown in all runs', async ({ p
   await expect(popup(page)).toContainText('Shared rifle');
 
   await openSidebar(page);
-  await page.locator('.run-select select').selectOption({ label: 'Second' });
+  await choose(runSelect(page), 'Second');
   await expectOwnMarkers(page, 1);
 });
 

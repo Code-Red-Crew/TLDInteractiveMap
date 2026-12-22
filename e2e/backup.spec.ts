@@ -5,11 +5,12 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { ImportProblem } from '../src/enums/ImportProblem';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { runSelect } from './choose';
 import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: text.backup.title });
-const runs = (page: Page) => page.locator('.run-select select option');
+const runs = (page: Page) => page.getByRole('option');
 
 async function openBackup(page: Page) {
   await openSidebar(page);
@@ -36,15 +37,19 @@ test('exported runs can be imported after the browser data is gone', async ({ pa
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await openBackup(page);
+  await openSidebar(page);
+  await runSelect(page).click();
   await expect(runs(page)).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await openBackup(page);
   await importFile(page, file);
   await expect(dialog(page).getByRole('status')).toHaveText(text.backup.imported(1));
   await page.keyboard.press('Escape');
+  await runSelect(page).click();
   await expect(runs(page)).toHaveCount(2);
-
-  const name = `${text.runs.firstName} (2)`;
-  await page.locator('.run-select select').selectOption({ label: name });
+  await runs(page)
+    .filter({ hasText: `${text.runs.firstName} (2)` })
+    .click();
   await page.reload();
   await expect(page.getByText(text.found.progress(1, region.markers.length))).toBeAttached();
 });
@@ -58,6 +63,8 @@ for (const [problem, content] of [
     await openBackup(page);
     await importFile(page, content);
     await expect(dialog(page).getByRole('status')).toHaveText(text.backup.problems[problem]);
+    await page.keyboard.press('Escape');
+    await runSelect(page).click();
     await expect(runs(page)).toHaveCount(1);
   });
 }

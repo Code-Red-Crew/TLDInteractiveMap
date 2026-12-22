@@ -7,6 +7,7 @@ interface CopyButtonProps {
   copiedMessage: string;
   failedMessage: string;
   disabled?: boolean;
+  isPrimary?: boolean;
 }
 
 export function CopyButton({
@@ -15,6 +16,7 @@ export function CopyButton({
   copiedMessage,
   failedMessage,
   disabled,
+  isPrimary,
 }: CopyButtonProps) {
   const [result, setResult] = useState<{ value: string; message: string }>();
 
@@ -29,7 +31,7 @@ export function CopyButton({
 
   return (
     <div className="copy-button">
-      <Button disabled={disabled} onClick={copy}>
+      <Button disabled={disabled} isPrimary={isPrimary} onClick={copy}>
         {label}
       </Button>
       {/* Hidden again once the value changes, because the copy is then out of date. */}

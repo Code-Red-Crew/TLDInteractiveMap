@@ -48,7 +48,7 @@ export function ReceivedShare({
         {text.editor.inAllRuns}
       </CheckboxField>
       <div className="button-row">
-        <Button onClick={() => onAdd(inAllRuns)}>
+        <Button isPrimary onClick={() => onAdd(inAllRuns)}>
           {inAllRuns ? text.share.addToAll : text.share.addTo(runName)}
         </Button>
         <Button onClick={onDecline}>{text.share.decline}</Button>

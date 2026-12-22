@@ -65,8 +65,8 @@
 
 .interior-rail > .close-button {
   align-self: flex-end;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--control);
+  height: var(--control);
   margin: -0.5rem -0.5rem 0 0;
 }
 
@@ -234,7 +234,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 2.5rem;
+  min-height: var(--control);
   padding: 0 0.75rem;
   background: var(--flare);
   font: 500 0.8rem var(--font-mono);
@@ -267,7 +267,7 @@
   align-items: center;
   gap: 0.5rem;
   justify-self: start;
-  min-height: 2.75rem;
+  min-height: var(--control);
   padding: 0;
   border: 0;
   background: none;
@@ -345,12 +345,6 @@
   cursor: pointer;
 }
 
-.indoor-list input {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-}
-
 .indoor-list-empty {
   margin: 0;
   padding: 1rem;
@@ -372,6 +366,13 @@
 
   .interior-rail > * {
     pointer-events: auto;
+  }
+}
+
+/* The sheet has its own margin, so the map's buttons end where the floors and the close button do. */
+@media (min-width: 701px) {
+  .interior .map-frame .leaflet-right .leaflet-control {
+    margin-right: 0;
   }
 }
 
@@ -431,7 +432,7 @@
 
   .interior-rail .segmented-field span {
     justify-content: center;
-    min-height: 2.75rem;
+    min-height: var(--control);
     padding: 0 0.25rem;
     font-size: 0.8rem;
     text-align: center;

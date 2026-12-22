@@ -1,0 +1,99 @@
+import type { Locator } from '@playwright/test';
+import { SurvivalMode } from '../src/enums/SurvivalMode';
+import { en as text } from '../src/text_resources/en';
+import { choose, runSelect } from './choose';
+import { expect, test } from './fixtures';
+import { openSidebar } from './sidebar';
+
+/** Rounded, because a browser may place things between two pixels. */
+const boxes = (controls: Locator) =>
+  controls.evaluateAll((elements) =>
+    elements.map((element) => {
+      const { width, height, right } = element.getBoundingClientRect();
+      return { width: Math.round(width), height: Math.round(height), right: Math.round(right) };
+    }),
+  );
+
+test('the buttons on the map are the same size and in one column', async ({ page }) => {
+  await expect(page.getByRole('button', { name: text.map.northUp })).toBeVisible();
+  const [first, ...others] = await boxes(
+    page.locator('.map-tools button, .map-rotation button, .leaflet-bar a'),
+  );
+  expect(others).toHaveLength(7);
+  expect(first?.width).toBe(first?.height);
+  for (const box of others) expect(box).toEqual(first);
+});
+
+test('the short buttons of a dialog are the same size and in one column', async ({ page }) => {
+  await openSidebar(page);
+  await page.getByRole('button', { name: text.runs.manage }).click();
+  const dialog = page.getByRole('dialog', { name: text.runs.dialogTitle });
+  const [close] = await boxes(dialog.getByRole('button', { name: text.runs.close }));
+  const [remove] = await boxes(dialog.getByText(text.runs.delete, { exact: true }));
+  expect(close).toBeDefined();
+  expect(remove).toEqual(close);
+});
+
+test('every row of the legend ends at the same edge', async ({ page }) => {
+  await openSidebar(page);
+  const legend = page.getByRole('group', { name: text.sidebar.markers });
+  const [edge] = await boxes(legend);
+  const arrows = await boxes(legend.locator('.collapsible-header > button'));
+  expect(arrows.length).toBeGreaterThan(0);
+  for (const { right } of arrows) expect(right).toBe(edge?.right);
+});
+
+test('a list opens in the look of the site, and choosing from it works', async ({ page }) => {
+  await openSidebar(page);
+  await page.getByRole('button', { name: text.runs.manage }).click();
+  const form = page.getByRole('group', { name: text.runs.newRun });
+  const mode = form.getByLabel(text.sidebar.mode);
+  const [name] = await boxes(form.getByLabel(text.runs.name));
+  expect(await boxes(mode)).toEqual([name]);
+
+  await choose(mode, text.modes[SurvivalMode.Stalker]);
+  await expect(mode).toHaveText(text.modes[SurvivalMode.Stalker]);
+});
+
+test('a list can be used with the keyboard, and Escape closes only the list', async ({ page }) => {
+  await openSidebar(page);
+  await page.getByRole('button', { name: text.runs.manage }).click();
+  const dialog = page.getByRole('dialog', { name: text.runs.dialogTitle });
+  const mode = dialog.getByLabel(text.sidebar.mode);
+  const list = page.getByRole('listbox', { name: text.sidebar.mode });
+
+  await mode.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(list).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Escape');
+  await expect(list).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await expect(mode).toHaveText(text.sidebar.allModes);
+
+  await page.keyboard.press('Enter');
+  await page.keyboard.press(text.modes[SurvivalMode.Voyageur].charAt(0));
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(mode).toHaveText(text.modes[SurvivalMode.Stalker]);
+});
+
+test('a click elsewhere closes a list', async ({ page }) => {
+  await openSidebar(page);
+  await runSelect(page).click();
+  const list = page.getByRole('listbox', { name: text.runs.label, exact: true });
+  await expect(list).toBeVisible();
+  await page.getByText(text.found.hide).click();
+  await expect(list).toHaveCount(0);
+});
+
+test('checkboxes are the same size and can be ticked with the keyboard', async ({ page }) => {
+  await openSidebar(page);
+  const hide = page.getByRole('checkbox', { name: text.found.hide });
+  const [first] = await boxes(hide);
+  const [second] = await boxes(page.getByRole('checkbox', { name: text.settings.paperGrain }));
+  expect(first?.width).toBe(first?.height);
+  expect(second?.width).toBe(first?.width);
+  await hide.focus();
+  await page.keyboard.press('Space');
+  await expect(hide).toBeChecked();
+});

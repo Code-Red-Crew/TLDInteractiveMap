@@ -5,13 +5,13 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { choose, runSelect } from './choose';
 import { expect, test } from './fixtures';
 import { modeTab } from './mapActions';
 import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
 const dialog = (page: Page) => page.getByRole('dialog', { name: text.runs.dialogTitle });
-const runSelect = (page: Page) => page.locator('.run-select select');
 const foundCount = (page: Page, found: number, of = total) =>
   page.getByText(text.found.progress(found, of));
 const stored = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k), key);
@@ -26,7 +26,7 @@ async function createRun(page: Page, name: string, mode: string) {
   await openRuns(page);
   const form = dialog(page).getByRole('group', { name: text.runs.newRun });
   await form.getByLabel(text.runs.name).fill(name);
-  await form.getByLabel(text.sidebar.mode).selectOption(mode);
+  await choose(form.getByLabel(text.sidebar.mode), mode);
   await form.getByRole('button', { name: text.runs.create }).click();
   await expect(dialog(page)).toBeHidden();
 }
@@ -38,7 +38,7 @@ async function markFound(page: Page, id: string) {
 
 test('each run has its own found markers and difficulty', async ({ page }) => {
   await markFound(page, 'deer-clearing');
-  await createRun(page, 'Cold one', SurvivalMode.Interloper);
+  await createRun(page, 'Cold one', text.modes[SurvivalMode.Interloper]);
 
   // One sample marker does not exist in Interloper.
   await expect(foundCount(page, 0, total - 1)).toBeAttached();
@@ -46,19 +46,19 @@ test('each run has its own found markers and difficulty', async ({ page }) => {
 
   await page.reload();
   await openSidebar(page);
-  await expect(runSelect(page).locator('option:checked')).toHaveText('Cold one');
-  await runSelect(page).selectOption({ label: text.runs.firstName });
+  await expect(runSelect(page)).toHaveText('Cold one');
+  await choose(runSelect(page), text.runs.firstName);
   await expect(foundCount(page, 1)).toBeAttached();
   await expect(modeTab(page, ALL_MODES)).toBeChecked();
 });
 
 test('changing the difficulty changes only the current run', async ({ page }) => {
-  await createRun(page, 'Second', SurvivalMode.Stalker);
+  await createRun(page, 'Second', text.modes[SurvivalMode.Stalker]);
   await openSidebar(page);
   await modeTab(page, SurvivalMode.Pilgrim).check();
-  await runSelect(page).selectOption({ label: text.runs.firstName });
+  await choose(runSelect(page), text.runs.firstName);
   await expect(modeTab(page, ALL_MODES)).toBeChecked();
-  await runSelect(page).selectOption({ label: 'Second' });
+  await choose(runSelect(page), 'Second');
   await expect(modeTab(page, SurvivalMode.Pilgrim)).toBeChecked();
 });
 
@@ -69,7 +69,7 @@ test('renames a run, but never to an empty name', async ({ page }) => {
   await name.fill('  ');
   await page.keyboard.press('Escape');
   await expect(dialog(page)).toBeHidden();
-  await expect(runSelect(page).locator('option:checked')).toHaveText('Winter');
+  await expect(runSelect(page)).toHaveText('Winter');
 });
 
 test('a late report about a closed dialog does not close an open one', async ({ page }) => {
@@ -91,7 +91,7 @@ test('deletes a run after confirmation, but not the last one', async ({ page }) 
     dialog(page).getByRole('button', { name: text.runs.deleteNamed(name) });
   await expect(deleteRun(text.runs.firstName)).toBeDisabled();
   await page.keyboard.press('Escape');
-  await createRun(page, 'Second', ALL_MODES);
+  await createRun(page, 'Second', text.sidebar.allModes);
   await openRuns(page);
 
   page.once('dialog', (question) => question.dismiss());
@@ -117,7 +117,7 @@ test.describe('progress saved before there were runs', () => {
     );
     await page.reload();
     await expect(foundCount(page, 2)).toBeAttached();
-    await expect(runSelect(page).locator('option:checked')).toHaveText(text.runs.firstName);
+    await expect(runSelect(page)).toHaveText(text.runs.firstName);
     expect(await stored(page, OLD_FOUND_MARKERS_KEY)).toBeNull();
 
     await page.reload();
