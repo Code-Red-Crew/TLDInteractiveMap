@@ -75,14 +75,16 @@ test('the map stays under the pointer when it is dragged and zoomed at once', as
   // Grabbed while it still zooms.
   await page.mouse.down();
   const held = await spotAt(page, x, y);
+  // In and back out, but it ends closer than the first turn alone could bring it. Otherwise the map can have the
+  // width that it was grabbed with again, which depends on how fast the machine is.
   for (let step = 1; step <= 20; step++) {
     await page.mouse.move(x - 6 * step, y + 2 * step);
-    if (step === 5) await page.mouse.wheel(0, -100);
-    if (step === 12) await page.mouse.wheel(0, 200);
+    if (step === 5) await page.mouse.wheel(0, -300);
+    if (step === 12) await page.mouse.wheel(0, 100);
     await page.waitForTimeout(12);
   }
   const during = await spotAt(page, x - 120, y + 40);
-  expect(during.width).not.toBeCloseTo(held.width, 0);
+  expect(during.width).toBeGreaterThan(held.width);
   expectSameSpot(during, held);
   await page.mouse.up();
 });
