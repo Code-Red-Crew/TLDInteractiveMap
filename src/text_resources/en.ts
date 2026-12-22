@@ -31,7 +31,6 @@ const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 export const en = {
   app: {
-    title: 'TLD Interactive Map',
     disclaimer:
       'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',
     trademark:

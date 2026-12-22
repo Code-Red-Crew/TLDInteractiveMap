@@ -6,7 +6,15 @@ import { pagesText } from '../text_resources/pages';
 import { regionPage, sitemap, withSiteSummary } from './searchPages';
 
 const html = readFileSync('index.html', 'utf8');
-const lake = { id: 'lake', name: 'Lake' };
+const lake = {
+  id: 'lake',
+  name: 'Lake',
+  image: { src: 'maps/lake.webp', width: 10, height: 10 },
+  places: [
+    { name: 'Old Camp', x: 1, y: 1 },
+    { name: 'North Pier', x: 2, y: 2 },
+  ],
+};
 const lakeUrl = `${SITE_URL}lake/`;
 
 test('gives a region its own title, description and address', () => {
@@ -21,6 +29,14 @@ test('gives a region its own title, description and address', () => {
   expect(page).toContain(`${SITE_URL}social-preview.jpg`);
 });
 
+test('names the places of a region only on its own page', () => {
+  const home = withSiteSummary(html, [lake]);
+  const places = pagesText.places(['Old Camp', 'North Pier']);
+  expect(regionPage(home, lake)).toContain(`<p>${places}</p>`);
+  expect(home).not.toContain(places);
+  expect(regionPage(home, { ...lake, places: [] })).not.toContain(pagesText.places([]));
+});
+
 test('links to every region', () => {
   const page = withSiteSummary(html, [lake]);
   expect(page).toContain(`<a href="${lakeUrl}">${pagesText.regionLink('Lake')}</a>`);
@@ -29,6 +45,10 @@ test('links to every region', () => {
 
 test('refuses a page without the expected text', () => {
   expect(() => regionPage('<title>Other</title>', lake)).toThrow(pagesText.home.title);
+});
+
+test('lists the map image of a region in the sitemap', () => {
+  expect(sitemap([lake])).toContain(`<image:loc>${SITE_URL}maps/lake.webp</image:loc>`);
 });
 
 test('lists the home page and every region in the sitemap', () => {

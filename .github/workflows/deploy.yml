@@ -39,3 +39,17 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Bing, Yandex and others look at the pages soon after this. Google does not take part.
+      # The key is public: search engines compare it with the copy on the site.
+      - name: Tell search engines about the new version
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          grep -oP '<loc>\K[^<]+' dist/sitemap.xml | while read -r url; do
+            curl --get --fail-with-body --silent --show-error --max-time 30 \
+              --data-urlencode "url=$url" \
+              --data-urlencode "key=$(cat public/indexnow.txt)" \
+              --data-urlencode "keyLocation=${SITE_URL}indexnow.txt" \
+              https://api.indexnow.org/indexnow
+          done
