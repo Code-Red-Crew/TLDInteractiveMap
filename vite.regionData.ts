@@ -33,8 +33,20 @@ const versionOf = (...contents: (Buffer | string)[]) => {
   return hash.digest('hex').slice(0, VERSION_LENGTH);
 };
 
-function buildRegion({ data, images }: DataFolder, file: string): BuiltRegion {
-  const region: Region = JSON.parse(readFileSync(`${data}/regions/${file}`, 'utf8'));
+/** Every region, sorted by name, with the folder it is from. */
+export const readRegions = (folders: readonly DataFolder[]) =>
+  folders
+    .flatMap((folder) =>
+      readdirSync(`${folder.data}/regions`)
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => {
+          const region: Region = JSON.parse(readFileSync(`${folder.data}/regions/${file}`, 'utf8'));
+          return { folder, region };
+        }),
+    )
+    .sort((a, b) => a.region.name.localeCompare(b.region.name));
+
+function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion {
   const interiorIds = new Set(region.markers.flatMap(({ interior }) => interior ?? []));
   const interiors = [...interiorIds].map((id): Interior =>
     JSON.parse(readFileSync(`${data}/interiors/${id}.json`, 'utf8')),
@@ -112,13 +124,7 @@ function searchIndex(built: readonly BuiltRegion[]): SearchIndex {
  */
 export function regionData(folders: readonly DataFolder[]): Plugin {
   const buildAll = () =>
-    folders
-      .flatMap((folder) =>
-        readdirSync(`${folder.data}/regions`)
-          .filter((file) => file.endsWith('.json'))
-          .map((file) => buildRegion(folder, file)),
-      )
-      .sort((a, b) => a.summary.name.localeCompare(b.summary.name));
+    readRegions(folders).map(({ folder, region }) => buildRegion(folder, region));
 
   const modules: Record<string, () => unknown> = {
     [`\0${VIRTUAL_REGIONS}`]: () => buildAll().map(({ summary }) => summary),

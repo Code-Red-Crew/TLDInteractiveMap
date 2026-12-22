@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Fan-made interactive map for The Long Dark" />
-    <title>TLD Interactive Map (fan-made)</title>
+    <!--
+      Seen by search engines. The text is that of src/text_resources/pages.ts. The build makes a copy of
+      this page for every region, with its own title, description and address.
+    -->
+    <title>TLD Interactive Map – fan-made map for The Long Dark</title>
+    <meta
+      name="description"
+      content="Fan-made interactive map for The Long Dark. Search and filter shelters, loot, plants and animals, look inside buildings and tick off what you have found."
+    />
+    <link rel="canonical" href="https://code-red-crew.github.io/TLDInteractiveMap/" />
     <meta name="theme-color" content="#161d22" />
     <!-- Raise ?v= when an icon changes: browsers keep icons apart from the page, by address. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -13,10 +21,10 @@
     <!-- Preview of shared links. These must be full addresses, or most apps show no image. -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://code-red-crew.github.io/TLDInteractiveMap/" />
-    <meta property="og:title" content="TLD Interactive Map (fan-made)" />
+    <meta property="og:title" content="TLD Interactive Map – fan-made map for The Long Dark" />
     <meta
       property="og:description"
-      content="Fan-made interactive map for The Long Dark: search, filter and tick off locations."
+      content="Fan-made interactive map for The Long Dark. Search and filter shelters, loot, plants and animals, look inside buildings and tick off what you have found."
     />
     <meta
       property="og:image"
@@ -46,8 +54,31 @@
         font-family: 'Caveat', 'Segoe Print', cursive;
       }
     </style>
+    <noscript>
+      <style>
+        .page-loading.is-first {
+          display: none;
+        }
+
+        .no-script {
+          padding: 1rem;
+          color: #e4ddcf;
+        }
+
+        .no-script a {
+          color: inherit;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <noscript>
+      <main class="no-script">
+        <h1>TLD Interactive Map – fan-made map for The Long Dark</h1>
+        <!-- site summary -->
+        <p>The map needs JavaScript. Turn it on in your browser to use it.</p>
+      </main>
+    </noscript>
     <!--
       Shown until the app takes its place. It has its basic look here, because it can be on the screen
       before the stylesheet is. The lines are those of CONTOUR_LINES.
