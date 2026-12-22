@@ -41,7 +41,13 @@ export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
         // Maps are stored only when the player chooses them, see src/data/offlineMaps.ts.
         // The pages of the regions are not needed either: without internet, index.html opens in their place.
-        globIgnores: ['social-preview.jpg', 'maps/**', 'interiors/**', '*/index.html'],
+        globIgnores: [
+          'social-preview.jpg',
+          'maps/**',
+          'interiors/**',
+          '*/index.html',
+          'google*.html',
+        ],
         navigateFallbackDenylist: [/\/(?:sitemap\.xml|indexnow\.txt)$/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
