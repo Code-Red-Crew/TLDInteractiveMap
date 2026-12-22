@@ -1,0 +1,63 @@
+{
+  "id": "open-vehicle-825-448",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-825-448/ground.svg",
+        "width": 307,
+        "height": 667
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-8262-4475",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 50,
+          "loot": "plastic-box-501c29",
+          "x": 214,
+          "y": 364
+        },
+        {
+          "id": "container-8248-4530",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 50,
+          "loot": "first-aid-kit-35e2f6",
+          "x": 62,
+          "y": 126
+        },
+        {
+          "id": "fire-and-light-8232-4450",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "x": 105,
+          "y": 532
+        },
+        {
+          "id": "tool-8233-4431",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "group": "3320421f",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 139,
+          "y": 622
+        }
+      ]
+    }
+  ]
+}

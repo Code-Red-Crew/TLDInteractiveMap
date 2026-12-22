@@ -1,0 +1,94 @@
+{
+  "id": "open-building-253-575",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-253-575/ground.svg",
+        "width": 189,
+        "height": 177
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-2534-5736",
+          "type": "container",
+          "name": "Backpack",
+          "description": "Always holds: Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "random": {
+            "kind": "spots",
+            "group": "e7744c4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "back-pack-42947c",
+          "x": 71,
+          "y": 141
+        },
+        {
+          "id": "corpse-2530-5739",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "e7744c4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-bf24f8",
+          "x": 50,
+          "y": 129
+        },
+        {
+          "id": "fire-and-light-2528-5744",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "05c03a4b",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 34,
+          "y": 107
+        },
+        {
+          "id": "knife-2537-5737",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "e7744c4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 87,
+          "y": 136
+        }
+      ]
+    }
+  ]
+}
