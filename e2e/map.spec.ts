@@ -47,7 +47,7 @@ test('filters markers by difficulty', async ({ page }) => {
 test('opens a popup with the marker details', async ({ page }) => {
   await clickMarker(page, 'deer-clearing');
   const popup = page.locator('.leaflet-popup-content');
-  await expect(popup).toContainText('Deer clearing');
+  await expect(popup).toContainText('Deer hollow');
   await expect(popup).toContainText(text.types[MarkerType.Deer]);
 });
 
@@ -120,7 +120,7 @@ test('markers stay on their spots of the map while it zooms', async ({ page }) =
 test('names the marker under the pointer', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones have no pointer that rests on a marker');
   const { x, y } = await onScreen(page, sampleMarker('deer-clearing'));
-  await expectNameAt(page, { x, y }, 'Deer clearing');
+  await expectNameAt(page, { x, y }, 'Deer hollow');
   await expectNameAt(page, { x: x + 40, y }, undefined);
 });
 
