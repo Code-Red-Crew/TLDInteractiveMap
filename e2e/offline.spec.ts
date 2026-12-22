@@ -43,6 +43,13 @@ test('opens without internet, with search and saved progress', async ({ page }) 
   await page.getByRole('combobox', { name: text.search.label }).fill('deer clearing');
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
   await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
+
+  // So does the inside of a building.
+  await page.goto(site.url + selectionSearch(region.id, 'lakeside-cabin', { floorId: 'loft' }));
+  await expect(page.locator('.interior img.leaflet-image-layer')).toHaveJSProperty(
+    'naturalWidth',
+    600,
+  );
 });
 
 test('offers a new version and reloads only when asked', async ({ page }) => {

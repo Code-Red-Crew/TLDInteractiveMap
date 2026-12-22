@@ -1,0 +1,89 @@
+{
+  "id": "open-building-2336-2316",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-2336-2316/ground.svg",
+        "width": 234,
+        "height": 204
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-23358-23173",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 59,
+          "y": 44
+        },
+        {
+          "id": "corpse-23354-23156",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 70,
+          "y": 130
+        },
+        {
+          "id": "supplies-23354-23160",
+          "type": "supplies",
+          "name": "Insulated Flask",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 60,
+          "y": 112
+        },
+        {
+          "id": "tool-23371-23151",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "of": 6,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 156,
+          "y": 124
+        }
+      ]
+    }
+  ]
+}

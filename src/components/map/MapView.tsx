@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { MapContainer, ZoomControl } from 'react-leaflet';
 import { MAX_ZOOM, MIN_ZOOM, PAN_MARGIN, ZOOM_SNAP } from '../../constants/map';
 import { ICON_PIXELS } from '../../constants/markers';
+import type { Interior } from '../../data/interiorSchema';
 import type { Marker, Region } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
 import { MapImageState } from '../../enums/MapImageState';
@@ -13,29 +14,37 @@ import { FitToContainer } from './FitToContainer';
 import { MapLoading } from './MapLoading';
 import { MapRotation } from './MapRotation';
 import { MarkerCanvas } from './MarkerCanvas';
-import { MarkerPopup } from './MarkerPopup';
+import { MarkerPopup, type LookInside } from './MarkerPopup';
 import { RegionImage } from './RegionImage';
 import { RotationControls } from './RotationControls';
 import { SmoothZoom } from './SmoothZoom';
 
 interface MapViewProps {
-  region: Region;
+  region: Pick<Region, 'id' | 'image'>;
   /** The markers to show. */
   markers: readonly Marker[];
   selected: Marker | undefined;
+  /** The details of the open marker are shown outside the map. */
+  hidePopup?: boolean;
   foundIds: ReadonlySet<string>;
   iconSize: IconSize;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
   /** Degrees the map is turned clockwise. */
   rotation: number;
-  onRotate: (rotation: number) => void;
+  /** Leave out for a map that cannot be turned. */
+  onRotate?: (rotation: number) => void;
   onSelect: (marker: Marker) => void;
   // Keep these the same between renders; see `MarkerPopup`.
   onClose: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
   onHideType: (type: MarkerType) => void;
+  /** The inside of the open marker's building. */
+  interior?: Interior;
+  onLookInside?: LookInside;
+  /** Something lies over the whole map: it cannot be used or focused. */
+  isCovered?: boolean;
   /** Extra map layers or panels. Panels stay upright while the map turns. */
   children?: ReactNode;
 }
@@ -51,6 +60,7 @@ export function MapView({
   region,
   markers,
   selected,
+  hidePopup = false,
   foundIds,
   iconSize,
   notes,
@@ -61,6 +71,9 @@ export function MapView({
   onToggleFound,
   onEdit,
   onHideType,
+  interior,
+  onLookInside,
+  isCovered = false,
   children,
 }: MapViewProps) {
   const { image } = region;
@@ -76,7 +89,7 @@ export function MapView({
   }, [rotation, iconSize]);
 
   return (
-    <div ref={frame} className="map-frame">
+    <div ref={frame} className="map-frame" inert={isCovered}>
       <MapContainer
         className="map"
         crs={CRS.Simple}
@@ -98,7 +111,7 @@ export function MapView({
         <SmoothZoom />
         <ZoomControl position="bottomright" />
         {/* Added after zoom, so Leaflet puts it above. */}
-        <RotationControls rotation={rotation} onChange={onRotate} />
+        {onRotate && <RotationControls rotation={rotation} onChange={onRotate} />}
         <RegionImage
           image={image}
           onStateChange={setImageState}
@@ -113,7 +126,7 @@ export function MapView({
           rotation={rotation}
           onSelect={onSelect}
         />
-        {selected && (
+        {selected && !hidePopup && (
           <MarkerPopup
             key={selected.id}
             regionId={region.id}
@@ -126,6 +139,8 @@ export function MapView({
             rotation={rotation}
             onEdit={onEdit}
             onHideType={onHideType}
+            interior={interior}
+            onLookInside={onLookInside}
             onClose={onClose}
           />
         )}

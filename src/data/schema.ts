@@ -3,7 +3,7 @@ import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
+export const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
 
 /**
  * How many of a random group the game turns on in each mode. A mode left out is not known
@@ -32,8 +32,13 @@ const randomSchema = z
     message: 'a count cannot be more than `of`',
   });
 
+const percent = z.number().int().min(1).max(100);
+
 /** Image pixels from the top-left corner. */
-const pointSchema = z.strictObject({ x: z.number().nonnegative(), y: z.number().nonnegative() });
+export const pointSchema = z.strictObject({
+  x: z.number().nonnegative(),
+  y: z.number().nonnegative(),
+});
 
 /** A rope climb: the marker is its top. */
 const climbSchema = z.strictObject({
@@ -46,8 +51,8 @@ const climbSchema = z.strictObject({
   hasRope: z.boolean(),
 });
 
-const markerSchema = z.strictObject({
-  id,
+export const markerSchema = z.strictObject({
+  id: idSchema,
   type: z.enum(MarkerType),
   name: z.string().min(1),
   description: z.string().min(1).optional(),
@@ -58,7 +63,14 @@ const markerSchema = z.strictObject({
     .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
     .optional(),
   random: randomSchema.optional(),
+  /**
+   * Percent chance that it is there in a run, or one for each mode it is in. Leave out when it always is
+   * there.
+   */
+  chance: z.union([percent.max(99), z.partialRecord(z.enum(SurvivalMode), percent)]).optional(),
   climb: climbSchema.optional(),
+  /** The building's inside, from ./interiors. Several buildings can have the same one. */
+  interior: idSchema.optional(),
   /** Image pixels from the top-left corner. */
   x: z.number().nonnegative(),
   y: z.number().nonnegative(),
@@ -66,7 +78,7 @@ const markerSchema = z.strictObject({
 
 export const regionSchema = z
   .strictObject({
-    id,
+    id: idSchema,
     name: z.string().min(1),
     image: z.strictObject({
       /**
@@ -120,4 +132,5 @@ export const regionSchema = z
 export type Region = z.infer<typeof regionSchema>;
 export type Marker = Region['markers'][number];
 export type MarkerRandom = NonNullable<Marker['random']>;
+export type MarkerChance = NonNullable<Marker['chance']>;
 export type MarkerClimb = NonNullable<Marker['climb']>;

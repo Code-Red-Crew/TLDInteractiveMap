@@ -1,4 +1,4 @@
-import type { Marker, Region } from '../../data/schema';
+import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
@@ -9,8 +9,8 @@ import { OwnMarkerForm } from './OwnMarkerForm';
 
 interface MarkerEditorProps {
   editor: Editor;
-  /** The current region, with the own markers. */
-  region: Region;
+  /** All that can be edited now: the region's markers with the own ones, or those of an open building. */
+  markers: readonly Marker[];
   notes: Readonly<Record<string, string>>;
   isShared: (markerId: string) => boolean;
   onSaveNote: (markerId: string, note: string) => void;
@@ -22,7 +22,7 @@ interface MarkerEditorProps {
 /** Dialog for the note of a marker, or for an own marker. */
 export function MarkerEditor({
   editor,
-  region,
+  markers,
   notes,
   isShared,
   onSaveNote,
@@ -32,7 +32,7 @@ export function MarkerEditor({
 }: MarkerEditorProps) {
   // Undefined also when another tab has just deleted the marker.
   const marker =
-    'markerId' in editor ? region.markers.find(({ id }) => id === editor.markerId) : undefined;
+    'markerId' in editor ? markers.find(({ id }) => id === editor.markerId) : undefined;
 
   const form = () => {
     if (editor.kind === EditorKind.NewMarker) {

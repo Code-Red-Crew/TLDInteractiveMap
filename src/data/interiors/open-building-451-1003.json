@@ -1,0 +1,67 @@
+{
+  "id": "open-building-451-1003",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-451-1003/ground.svg",
+        "width": 287,
+        "height": 456
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "collectible-4501-9999",
+          "type": "collectible",
+          "name": "Postcard",
+          "x": 44,
+          "y": 377
+        },
+        {
+          "id": "corpse-4530-10010",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 192,
+          "y": 322
+        },
+        {
+          "id": "firearm-4535-10006",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 217,
+          "y": 340
+        },
+        {
+          "id": "supplies-4512-10008",
+          "type": "supplies",
+          "name": "Stay On Target",
+          "x": 100,
+          "y": 328
+        }
+      ]
+    }
+  ]
+}

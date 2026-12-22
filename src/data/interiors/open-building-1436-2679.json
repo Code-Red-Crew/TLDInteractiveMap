@@ -1,0 +1,51 @@
+{
+  "id": "open-building-1436-2679",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-1436-2679/ground.svg",
+        "width": 340,
+        "height": 273
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "knife-14350-26774",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2
+            }
+          },
+          "x": 151,
+          "y": 223
+        },
+        {
+          "id": "stove-14342-26812",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 52,
+          "y": 54
+        },
+        {
+          "id": "tool-14339-26813",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 60,
+          "x": 35,
+          "y": 57
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "open-vehicle-550-1725",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-550-1725/ground.svg",
+        "width": 435,
+        "height": 705
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-5512-17236",
+          "type": "container",
+          "name": "Overhead Locker",
+          "x": 227,
+          "y": 455
+        },
+        {
+          "id": "container-5526-17250",
+          "type": "container",
+          "name": "Overhead Locker",
+          "x": 323,
+          "y": 434
+        },
+        {
+          "id": "corpse-5488-17256",
+          "type": "corpse",
+          "name": "Corpse",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 181,
+          "y": 303
+        },
+        {
+          "id": "corpse-5481-17262",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 168,
+          "y": 257
+        },
+        {
+          "id": "corpse-5458-17263",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 73,
+          "y": 190
+        }
+      ]
+    }
+  ]
+}

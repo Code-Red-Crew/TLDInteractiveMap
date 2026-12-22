@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import type { MarkerRandom } from '../data/schema';
 import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
-import { randomCounts } from './randomCounts';
+import { chanceCounts, randomCounts } from './randomCounts';
 
 const { Pilgrim, Voyageur, Stalker, Interloper, Misery } = SurvivalMode;
 
@@ -39,4 +39,14 @@ test("only looks at the marker's own modes", () => {
     counts: [{ count: 1, modes: [] }],
     unknown: [Misery],
   });
+});
+
+test('groups the modes that share a chance', () => {
+  expect(chanceCounts(16)).toEqual([{ count: 16, modes: [] }]);
+  const chance = { [Pilgrim]: 40, [Interloper]: 4, [Misery]: 4 };
+  expect(chanceCounts(chance, [Pilgrim, Interloper, Misery])).toEqual([
+    { count: 40, modes: [Pilgrim] },
+    { count: 4, modes: [Interloper, Misery] },
+  ]);
+  expect(chanceCounts({ [Stalker]: 24 }, [Stalker])).toEqual([{ count: 24, modes: [] }]);
 });

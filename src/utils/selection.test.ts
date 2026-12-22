@@ -1,5 +1,7 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
+import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
+import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
 import { findSelection, selectionSearch } from './selection';
 
@@ -8,13 +10,14 @@ const image = { src: 'maps/test.webp', width: 100, height: 100 };
 const first: Region = { id: 'first', name: 'First', image, markers: [cave] };
 const second: Region = { id: 'second', name: 'Second', image, markers: [cave] };
 const regions = [first, second];
+const interiors = new Map<string, Interior>();
 
 test('reads back the link it creates', () => {
-  expect(findSelection(selectionSearch('second', 'cave'), regions)).toEqual({
+  expect(findSelection(selectionSearch('second', 'cave'), regions, interiors)).toEqual({
     region: second,
     marker: cave,
   });
-  expect(findSelection(selectionSearch('second'), regions)).toEqual({ region: second });
+  expect(findSelection(selectionSearch('second'), regions, interiors)).toEqual({ region: second });
 });
 
 test.each([
@@ -24,9 +27,52 @@ test.each([
   ['a marker without a region', '?marker=cave'],
   ['an unknown marker', '?region=first&marker=nope'],
 ])('shows the first region and no marker for %s', (_, search) => {
-  expect(findSelection(search, regions)).toEqual({ region: first });
+  expect(findSelection(search, regions, interiors)).toEqual({ region: first });
 });
 
 test('finds nothing when there are no regions', () => {
-  expect(findSelection('', [])).toBeUndefined();
+  expect(findSelection('', [], interiors)).toBeUndefined();
+});
+
+describe('inside a building', () => {
+  const lamp: Marker = { id: 'lamp', type: MarkerType.FireAndLight, name: 'Lamp', x: 1, y: 1 };
+  const floor = (id: string, kind: FloorKind, markers: Marker[]) => ({
+    id,
+    kind,
+    plan: { src: `interiors/cabin/${id}.svg`, width: 10, height: 10 },
+    stairs: [],
+    markers,
+  });
+  const cabin: Interior = {
+    id: 'cabin',
+    pixelsPerMetre: 50,
+    floors: [floor('loft', FloorKind.Loft, [lamp]), floor('ground', FloorKind.Ground, [])],
+  };
+  const building = (id: string): Marker => ({ ...cave, id, interior: 'cabin' });
+  const lake = { ...first, markers: [building('north'), building('south'), cave] };
+  const find = (search: string) =>
+    findSelection(search, [lake], new Map([[cabin.id, cabin]]))?.inside;
+
+  test('reads back a link to a marker, with an id that belongs to its building', () => {
+    const inside = find(selectionSearch('first', 'south', { floorId: 'loft', itemId: 'lamp' }));
+    expect(inside?.building.id).toBe('south');
+    expect(inside?.floor.id).toBe('loft');
+    expect(inside?.item?.id).toBe('south/lamp');
+  });
+
+  test('stays outside without a floor', () => {
+    expect(find(selectionSearch('first', 'south'))).toBeUndefined();
+  });
+
+  test.each([
+    ['a marker that moved to another floor', { floorId: 'ground', itemId: 'lamp' }, 'loft'],
+    ['a floor that is gone', { floorId: 'attic' }, 'ground'],
+    ['a marker that is gone', { floorId: 'loft', itemId: 'nope' }, 'loft'],
+  ])('still opens %s', (_, spot, floorId) => {
+    expect(find(selectionSearch('first', 'north', spot))?.floor.id).toBe(floorId);
+  });
+
+  test('ignores a floor for a marker that has no inside', () => {
+    expect(find(selectionSearch('first', 'cave', { floorId: 'ground' }))).toBeUndefined();
+  });
 });

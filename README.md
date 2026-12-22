@@ -32,11 +32,13 @@ The browser tests need a one-time download: `npx playwright install chromium`.
 design/               Source of the link preview image
 e2e/                  Browser tests
 public/maps/          Map images
+public/interiors/     Plans of the floors of buildings
 src/components/ui/    Generic, reusable components
 src/components/       Other components, grouped by area
 src/constants/        Fixed values: colours, zoom limits, defaults
 src/data/             Data schema and loader
 src/data/regions/     One JSON file per region
+src/data/interiors/   One JSON file per building interior
 src/enums/            Enums, one per file
 src/hooks/            Stateful logic
 src/styles/           CSS
@@ -60,6 +62,12 @@ The easiest way to add markers is the placement tool. Run `npm run dev`, choose 
 Marker `x` and `y` are pixels in the map image, measured from its top-left corner.
 
 A marker's `type` is one of the values in `src/enums/MarkerType.ts`. If it exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
+
+## Interiors
+
+A marker with an `interior` can be opened: its value is the id of a file in `src/data/interiors/`, described by `src/data/interiorSchema.ts`. Several markers can share one interior; what a player finds is still remembered for each building.
+
+An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. Both folders are generated, so do not edit them by hand.
 
 ## Contributing
 

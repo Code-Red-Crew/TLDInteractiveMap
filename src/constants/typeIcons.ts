@@ -42,6 +42,7 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.Supplies]: 'M4 8l8-4 8 4v9l-8 4-8-4ZM4 8l8 4 8-4M12 12v9',
   [MarkerType.Campfire]:
     'M4 20l16-4M4 16l16 4M12 15c-3 0-4-2-4-4 0-3 4-4 4-8 2 2 4 5 4 8 0 2-1 4-4 4Z',
+  [MarkerType.Stove]: 'M5 8h14v11H5ZM7 19v2M17 19v2M9 12h6v4H9ZM15 8V3',
   [MarkerType.Acorns]: 'M6 10c0-3 3-5 6-5s6 2 6 5ZM7 10c0 6 2 10 5 10s5-4 5-10M12 5V3',
   [MarkerType.Breakdown]: 'M4 6h16v14H4ZM4 11h16M10 6l3 5-2 4 3 5',
   [MarkerType.Stone]: 'M4 16c0-5 4-9 9-9 4 0 7 3 7 7 0 3-2 5-5 5H7c-2 0-3-1-3-3Z',
@@ -73,6 +74,7 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
     'M3 12h18M7 12c0-4 1-6 2-7M7 12c0 4 1 6 2 7M11 12c0-4 .5-6 1-7M11 12c0 4 .5 6 1 7M15 12c0-3 0-5 .5-6M15 12c0 3 0 5 .5 6',
   [MarkerType.RegionTransition]: 'M12 4h7v16h-7M3 12h11M10 8l4 4-4 4',
   [MarkerType.RopeClimb]: 'M8 3c4 3-4 6 0 9s-4 6 0 9M16.5 20V5M12.5 9l4-4 4 4',
+  [MarkerType.Door]: 'M6 21V3h12v18M3 21h18M14.5 12h.01',
   [MarkerType.Landmark]: 'M6 21V4h12l-3 4.5 3 4.5H6',
   [MarkerType.Cairn]:
     'M5 16h14a2 2 0 0 1 0 4H5a2 2 0 0 1 0-4ZM7 11h10a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4ZM9.5 6h5a2 2 0 0 1 0 4h-5a2 2 0 0 1 0-4Z',

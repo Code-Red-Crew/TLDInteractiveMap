@@ -4,7 +4,8 @@ import { TallyMarks } from '../ui/TallyMarks';
 import { CheckboxField } from '../ui/CheckboxField';
 
 interface FoundProgressProps {
-  regionName: string;
+  /** The region or building the numbers are about. */
+  placeName: string;
   foundCount: number;
   totalCount: number;
   isSaved: boolean;
@@ -14,7 +15,7 @@ interface FoundProgressProps {
 }
 
 export function FoundProgress({
-  regionName,
+  placeName,
   foundCount,
   totalCount,
   isSaved,
@@ -23,7 +24,7 @@ export function FoundProgress({
   onReset,
 }: FoundProgressProps) {
   const reset = () => {
-    if (window.confirm(text.found.confirmReset(regionName))) onReset();
+    if (window.confirm(text.found.confirmReset(placeName))) onReset();
   };
 
   return (

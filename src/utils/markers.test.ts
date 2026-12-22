@@ -5,7 +5,14 @@ import type { Marker } from '../data/schema';
 import { MarkerType } from '../enums/MarkerType';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import { MarkerGroup } from '../enums/MarkerGroup';
-import { markersInMode, markersOfTypes, typesInGroup, typesInGroupWithMarkers } from './markers';
+import { RandomKind } from '../enums/RandomKind';
+import {
+  markersInMode,
+  markersOfTypes,
+  mayBeMissing,
+  typesInGroup,
+  typesInGroupWithMarkers,
+} from './markers';
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
 const safe: Marker = {
@@ -43,4 +50,12 @@ test.each([
 test('markersOfTypes keeps only the chosen types', () => {
   expect(markersOfTypes(markers, new Set([MarkerType.Safe]))).toEqual([safe]);
   expect(markersOfTypes(markers, new Set())).toEqual([]);
+});
+
+test('a marker with a chance or a random group may be missing', () => {
+  expect(mayBeMissing(cave)).toBe(false);
+  expect(mayBeMissing({ ...cave, chance: 16 })).toBe(true);
+  expect(mayBeMissing({ ...cave, random: { kind: RandomKind.Spots, of: 2, counts: {} } })).toBe(
+    true,
+  );
 });

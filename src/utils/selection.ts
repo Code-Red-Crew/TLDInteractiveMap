@@ -1,31 +1,55 @@
-import { MARKER_PARAM, REGION_PARAM } from '../constants/url';
+import { FLOOR_PARAM, ITEM_PARAM, MARKER_PARAM, REGION_PARAM } from '../constants/url';
+import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
+import { openInside, type Inside } from './interiors';
 
 interface Selection {
   region: Region;
   marker?: Marker;
+  /** Set when the marker is a building that is open. */
+  inside?: Inside;
+}
+
+/** A place inside a building, for a link. */
+export interface IndoorSpot {
+  floorId: string;
+  /** Id in the interior's own file. */
+  itemId?: string;
 }
 
 /**
  * Finds what the query string of the address points to. Unknown ids are ignored:
  * the first region is used instead, or no marker. Undefined only without regions.
  */
-export function findSelection(search: string, regions: readonly Region[]): Selection | undefined {
+export function findSelection(
+  search: string,
+  regions: readonly Region[],
+  interiors: ReadonlyMap<string, Interior>,
+): Selection | undefined {
   const params = new URLSearchParams(search);
   const linked = regions.find(({ id }) => id === params.get(REGION_PARAM));
   const region = linked ?? regions[0];
+  const marker = linked?.markers.find(({ id }) => id === params.get(MARKER_PARAM));
+  const interior = marker?.interior === undefined ? undefined : interiors.get(marker.interior);
+  const floorId = params.get(FLOOR_PARAM);
 
   return (
     region && {
       region,
-      marker: linked?.markers.find(({ id }) => id === params.get(MARKER_PARAM)),
+      marker,
+      inside:
+        marker && interior && floorId !== null
+          ? openInside(marker, interior, floorId, params.get(ITEM_PARAM))
+          : undefined,
     }
   );
 }
 
 /** The query string that `findSelection` reads. */
-export function selectionSearch(regionId: string, markerId?: string): string {
+export function selectionSearch(regionId: string, markerId?: string, spot?: IndoorSpot): string {
   const params = new URLSearchParams({ [REGION_PARAM]: regionId });
   if (markerId) params.set(MARKER_PARAM, markerId);
+  if (spot) params.set(FLOOR_PARAM, spot.floorId);
+  if (spot?.itemId) params.set(ITEM_PARAM, spot.itemId);
   return `?${params}`;
 }

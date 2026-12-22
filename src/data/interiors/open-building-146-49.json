@@ -1,0 +1,74 @@
+{
+  "id": "open-building-146-49",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-146-49/ground.svg",
+        "width": 431,
+        "height": 823
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-1418-501",
+          "type": "container",
+          "name": "Backpack",
+          "chance": 50,
+          "x": 94,
+          "y": 267
+        },
+        {
+          "id": "hatchet-1461-526",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 340,
+          "y": 315
+        },
+        {
+          "id": "tool-1454-533",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 6,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 331,
+          "y": 265
+        },
+        {
+          "id": "wood-1462-533",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 3 of them here.",
+          "chance": {
+            "pilgrim": 95,
+            "voyageur": 92,
+            "stalker": 74,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 364,
+          "y": 292
+        }
+      ]
+    }
+  ]
+}

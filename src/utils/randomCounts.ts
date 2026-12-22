@@ -1,5 +1,5 @@
 import { SURVIVAL_MODES } from '../constants/modes';
-import type { MarkerRandom } from '../data/schema';
+import type { MarkerChance, MarkerRandom } from '../data/schema';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 
 export interface RandomCount {
@@ -22,10 +22,26 @@ export function randomCounts(
   random: MarkerRandom,
   modes: readonly SurvivalMode[] = SURVIVAL_MODES,
 ): RandomCounts {
+  return groupedByMode(random.counts, modes);
+}
+
+/** The chance of a marker in percent, with the modes that share it. */
+export function chanceCounts(
+  chance: MarkerChance,
+  modes: readonly SurvivalMode[] = SURVIVAL_MODES,
+): RandomCount[] {
+  if (typeof chance === 'number') return [{ count: chance, modes: [] }];
+  return groupedByMode(chance, modes).counts;
+}
+
+function groupedByMode(
+  numbers: Partial<Record<SurvivalMode, number>>,
+  modes: readonly SurvivalMode[],
+): RandomCounts {
   const counts: RandomCount[] = [];
   const unknown: SurvivalMode[] = [];
   for (const mode of modes) {
-    const count = random.counts[mode];
+    const count = numbers[mode];
     if (count === undefined) {
       unknown.push(mode);
       continue;

@@ -3,6 +3,8 @@ import { useId } from 'react';
 interface SegmentedOption<T extends string> {
   id: T;
   name: string;
+  /** Shown after the name, such as a count. */
+  detail?: string;
 }
 
 interface SegmentedFieldProps<T extends string> {
@@ -36,7 +38,10 @@ export function SegmentedField<T extends string>({
             checked={option.id === value}
             onChange={() => onChange(option.id)}
           />
-          <span>{option.name}</span>
+          <span>
+            {option.name}
+            {option.detail && <small>{option.detail}</small>}
+          </span>
         </label>
       ))}
     </fieldset>

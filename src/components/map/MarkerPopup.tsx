@@ -2,6 +2,7 @@ import type { Popup as LeafletPopup } from 'leaflet';
 import { memo, useLayoutEffect, useRef } from 'react';
 import { Popup, useMap, useMapEvents } from 'react-leaflet';
 import { ICON_PIXELS } from '../../constants/markers';
+import type { Interior } from '../../data/interiorSchema';
 import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
@@ -9,9 +10,14 @@ import type { MarkerType } from '../../enums/MarkerType';
 import type { Editor } from '../../types/editor';
 import type { Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
+import { entranceFloor } from '../../utils/interiors';
 import { isOwnMarker } from '../../utils/ownMarkers';
+import { InteriorPeek } from '../interior/InteriorPeek';
 import { MarkerDetails } from './MarkerDetails';
 import { turnPopupPan } from './turnPopupPan';
+
+/** Opens a building on a floor. */
+export type LookInside = (regionId: string, markerId: string, spot: { floorId: string }) => void;
 
 interface MarkerPopupProps {
   regionId: string;
@@ -25,6 +31,9 @@ interface MarkerPopupProps {
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
   onHideType: (type: MarkerType) => void;
+  /** The inside of the marker's building, if it is known. */
+  interior?: Interior;
+  onLookInside?: LookInside;
   onClose: () => void;
 }
 
@@ -46,6 +55,8 @@ export const MarkerPopup = memo(function MarkerPopup({
   onToggleFound,
   onEdit,
   onHideType,
+  interior,
+  onLookInside,
   onClose,
 }: MarkerPopupProps) {
   const isOwn = isOwnMarker(marker);
@@ -60,7 +71,10 @@ export const MarkerPopup = memo(function MarkerPopup({
   useMapEvents({
     click: onClose,
     keydown: ({ originalEvent }) => {
-      if (originalEvent.key === 'Escape') onClose();
+      if (originalEvent.key !== 'Escape') return;
+      // Only the popup closes, not also what is around the map.
+      originalEvent.stopPropagation();
+      onClose();
     },
   });
 
@@ -90,7 +104,16 @@ export const MarkerPopup = memo(function MarkerPopup({
           onHideType(marker.type);
         }}
         onClose={onClose}
-      />
+      >
+        {interior && onLookInside && (
+          <InteriorPeek
+            interior={interior}
+            onLookInside={() =>
+              onLookInside(regionId, marker.id, { floorId: entranceFloor(interior).id })
+            }
+          />
+        )}
+      </MarkerDetails>
     </Popup>
   );
 });

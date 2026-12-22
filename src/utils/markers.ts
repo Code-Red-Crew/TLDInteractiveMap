@@ -25,6 +25,11 @@ export function markersInMode(markers: readonly Marker[], mode: ModeFilter): Mar
   );
 }
 
+/** Whether a run can be without the marker: the game picks its spot, or rolls a chance for it. */
+export function mayBeMissing({ random, chance }: Marker): boolean {
+  return random !== undefined || chance !== undefined;
+}
+
 export function markersOfTypes(
   markers: readonly Marker[],
   types: ReadonlySet<MarkerType>,

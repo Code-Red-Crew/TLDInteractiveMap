@@ -1,3 +1,4 @@
+import { FloorKind } from '../enums/FloorKind';
 import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { ImportProblem } from '../enums/ImportProblem';
@@ -8,7 +9,7 @@ import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
 
-/** How many of a random group the game turns on, for the modes listed (none: every mode). */
+/** A number from the game, for the modes listed (none: every mode). */
 interface RandomCountText {
   count: number;
   modes: readonly string[];
@@ -76,7 +77,7 @@ export const en = {
     ropeKey: 'Rope climbs: the rope joins the top and the bottom',
     ropeInPlace: 'Rope in place',
     bringRope: 'Bring your own rope',
-    randomHint: 'May not be there: the game picks some of them.',
+    randomHint: 'May not be there: the game leaves some of them out of each run.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
     allModes: 'All modes',
@@ -85,6 +86,8 @@ export const en = {
     label: 'Search markers',
     noResults: 'No markers found.',
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
+    indoorDetail: (type: string, building: string, region: string) =>
+      `${type}, inside ${building}, ${region}`,
   },
   runs: {
     label: 'Run',
@@ -215,7 +218,7 @@ export const en = {
     shortCount: (found: number, total: number) => `${String(found).padStart(2, '0')}/${total}`,
     hide: 'Hide found markers',
     reset: 'Reset',
-    confirmReset: (region: string) => `Mark everything in ${region} as not found?`,
+    confirmReset: (place: string) => `Mark everything in ${place} as not found?`,
     notSaved: 'Your browser blocks saving, so this is lost when you close the page.',
   },
   marker: {
@@ -230,6 +233,10 @@ export const en = {
     linkCopied: 'Link copied',
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
     kind: (group: string, type: string) => `${group} · ${type}`,
+    chance: (percents: readonly RandomCountText[]) =>
+      `Chance to be here: about ${percents
+        .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
+        .join('; ')}.`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
     climb: (height: number, ledges: number) =>
       `Climb of ${height} m${ledges > 0 ? `, with ${ledges} ${ledges === 1 ? 'ledge' : 'ledges'} partway` : ''}.`,
@@ -244,6 +251,29 @@ export const en = {
       unknown: readonly string[],
     ) =>
       `Random layout: the game builds ${countList(counts)} of ${of} layouts of this place, and this marker is in ${within} of them.${unknownModes(unknown)}`,
+  },
+  interior: {
+    lookInside: 'Look inside',
+    contents: (things: number, floors: number) =>
+      `Markers inside: ${things}${floors > 1 ? `, on ${floors} floors` : ''}`,
+    label: (building: string) => `Inside: ${building}`,
+    back: (region: string) => `Back to ${region}`,
+    close: 'Back to the map',
+    floors: 'Floors',
+    stairsTo: (floor: string) => `Stairs: ${floor}`,
+    metres: (length: number) => `${length} m`,
+    list: 'On this floor',
+    empty: 'Nothing to show on this floor. Check the legend.',
+    foundNamed: (name: string) => `Found: ${name}`,
+    maybe: 'may not be there',
+    kinds: {
+      [FloorKind.Upper]: 'Upper floor',
+      [FloorKind.Upstairs]: 'Upstairs',
+      [FloorKind.Loft]: 'Loft',
+      [FloorKind.Ground]: 'Ground floor',
+      [FloorKind.Basement]: 'Basement',
+      [FloorKind.Lower]: 'Lower floor',
+    } satisfies Record<FloorKind, string>,
   },
   groups: {
     [MarkerGroup.Shelter]: 'Shelter',
@@ -282,6 +312,7 @@ export const en = {
     [MarkerType.Clothing]: 'Clothing and bedding',
     [MarkerType.Supplies]: 'Crafting supplies',
     [MarkerType.Campfire]: 'Campfire',
+    [MarkerType.Stove]: 'Stove',
     [MarkerType.Acorns]: 'Acorns',
     [MarkerType.Breakdown]: 'Break down',
     [MarkerType.Stone]: 'Stones',
@@ -304,6 +335,7 @@ export const en = {
     [MarkerType.Carcass]: 'Carcass',
     [MarkerType.RegionTransition]: 'Region transition',
     [MarkerType.RopeClimb]: 'Rope climb',
+    [MarkerType.Door]: 'Door',
     [MarkerType.Landmark]: 'Landmark',
     [MarkerType.Cairn]: 'Cairn',
     [MarkerType.Collectible]: 'Collectible',

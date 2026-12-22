@@ -1,0 +1,266 @@
+{
+  "id": "lake-cabin-d",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/lake-cabin-d/ground.svg",
+        "width": 290,
+        "height": 390
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-15-28",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 44,
+            "voyageur": 40,
+            "stalker": 28
+          },
+          "x": 219,
+          "y": 57
+        },
+        {
+          "id": "bed-4-22",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 86
+        },
+        {
+          "id": "clothing-5-16",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Down Vest, Light Shell, Mackinaw Jacket, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+          "chance": 50,
+          "x": 169,
+          "y": 116
+        },
+        {
+          "id": "container-14-m33",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 215,
+          "y": 361
+        },
+        {
+          "id": "container-m21-m15",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 35,
+          "x": 36,
+          "y": 268
+        },
+        {
+          "id": "container-21-m14",
+          "type": "container",
+          "name": "Cooler",
+          "x": 248,
+          "y": 266
+        },
+        {
+          "id": "container-24-1",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 35,
+          "x": 262,
+          "y": 190
+        },
+        {
+          "id": "container-m11-29",
+          "type": "container",
+          "name": "Metal Container",
+          "x": 89,
+          "y": 49
+        },
+        {
+          "id": "container-18-31",
+          "type": "container",
+          "name": "Drawer",
+          "x": 233,
+          "y": 40
+        },
+        {
+          "id": "door-m24-m1",
+          "type": "door",
+          "name": "Way out",
+          "x": 21,
+          "y": 198
+        },
+        {
+          "id": "fire-and-light-m16-m33",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 70,
+          "x": 63,
+          "y": 358
+        },
+        {
+          "id": "fire-and-light-m19-m15",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51
+          },
+          "x": 47,
+          "y": 271
+        },
+        {
+          "id": "food-8-m34",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Go! Energy Drink, Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 185,
+          "y": 362
+        },
+        {
+          "id": "food-25-m4",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 266,
+          "y": 216
+        },
+        {
+          "id": "food-m19-30",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 50,
+          "x": 48,
+          "y": 45
+        },
+        {
+          "id": "food-m7-31",
+          "type": "food",
+          "name": "Peanut Butter",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 108,
+          "y": 38
+        },
+        {
+          "id": "supplies-m13-m34",
+          "type": "supplies",
+          "name": "Stump Remover",
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 77,
+          "y": 363
+        },
+        {
+          "id": "supplies-m20-m33",
+          "type": "supplies",
+          "name": "Stump Remover",
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 44,
+          "y": 358
+        },
+        {
+          "id": "supplies-23-m32",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 256,
+          "y": 354
+        },
+        {
+          "id": "supplies-m24-12",
+          "type": "supplies",
+          "name": "Stump Remover",
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 22,
+          "y": 135
+        },
+        {
+          "id": "wood-24-m34",
+          "type": "wood",
+          "name": "Firelog",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 261,
+          "y": 364
+        }
+      ]
+    }
+  ]
+}

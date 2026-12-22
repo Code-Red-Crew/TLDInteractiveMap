@@ -1,0 +1,63 @@
+{
+  "id": "open-vehicle-1423-1912",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1423-1912/ground.svg",
+        "width": 266,
+        "height": 158
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-14232-19120",
+          "type": "bed",
+          "name": "Bed",
+          "x": 150,
+          "y": 83
+        },
+        {
+          "id": "fire-and-light-14226-19117",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 123,
+          "y": 103
+        },
+        {
+          "id": "fire-and-light-14227-19117",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 126,
+          "y": 102
+        },
+        {
+          "id": "food-14225-19117",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 55,
+          "x": 118,
+          "y": 106
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+import type { Page } from '@playwright/test';
+import cabin from './interiors/sample-cabin.json' with { type: 'json' };
+import region from './regions/sample-region.json' with { type: 'json' };
+import { FloorKind } from '../src/enums/FloorKind';
+import { MarkerGroup } from '../src/enums/MarkerGroup';
+import { SurvivalMode } from '../src/enums/SurvivalMode';
+import { en as text } from '../src/text_resources/en';
+import { selectionSearch, type IndoorSpot } from '../src/utils/selection';
+import { expect, test } from './fixtures';
+import { modeTab } from './mapActions';
+import { sampleMarker } from './markers';
+import { inSidebar, openSidebar } from './sidebar';
+
+const building = sampleMarker('lakeside-cabin');
+const total = cabin.floors.reduce((count, { markers }) => count + markers.length, 0);
+const { kinds } = text.interior;
+
+const inside = (page: Page) =>
+  page.getByRole('region', { name: text.interior.label(building.name) });
+const floorTab = (page: Page, kind: FloorKind) =>
+  inside(page)
+    .getByRole('group', { name: text.interior.floors })
+    .getByRole('radio', { name: new RegExp(`^${kinds[kind]}`) });
+const stairsTo = (page: Page, kind: FloorKind) =>
+  inside(page).getByRole('button', { name: text.interior.stairsTo(kinds[kind]) });
+const plan = (page: Page) => inside(page).locator('img.leaflet-image-layer');
+const foundBox = (page: Page) =>
+  inside(page).getByRole('checkbox', { name: text.marker.found, exact: true });
+const progress = (page: Page, found: number, of = total) =>
+  page.getByText(text.found.progress(found, of));
+
+const goInside = (page: Page, spot: IndoorSpot) =>
+  page.goto(selectionSearch(region.id, building.id, spot));
+
+test('the card of a building opens its inside, and closing it returns to the card', async ({
+  page,
+}) => {
+  await page.goto(selectionSearch(region.id, building.id));
+  await page.getByRole('button', { name: text.interior.lookInside }).click();
+  await expect(floorTab(page, FloorKind.Ground)).toBeChecked();
+  await expect(plan(page)).toHaveJSProperty('naturalWidth', 600);
+  await expect(progress(page, 0)).toBeAttached();
+
+  await inside(page).getByRole('button', { name: text.interior.close }).click();
+  await expect(inside(page)).toHaveCount(0);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(building.name);
+  await expect(progress(page, 0, region.markers.length)).toBeAttached();
+});
+
+test('stairs lead to the other floors and back', async ({ page }) => {
+  await goInside(page, { floorId: 'ground' });
+  for (const kind of [FloorKind.Loft, FloorKind.Basement]) {
+    await stairsTo(page, kind).click();
+    await expect(floorTab(page, kind)).toBeChecked();
+    await expect(plan(page)).toHaveAttribute('src', new RegExp(`${kind}\\.svg$`));
+    // The way back is marked, so the player sees where they came out.
+    await expect(stairsTo(page, FloorKind.Ground)).toHaveClass(/is-arrival/);
+    await stairsTo(page, FloorKind.Ground).click();
+    await expect(floorTab(page, FloorKind.Ground)).toBeChecked();
+  }
+});
+
+test('floors are listed from the top down, and the plan stays in place between them', async ({
+  page,
+}) => {
+  await goInside(page, { floorId: 'ground' });
+  const names = await inside(page)
+    .getByRole('group', { name: text.interior.floors })
+    .getByRole('radio')
+    .evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value')));
+  expect(names).toEqual(['loft', 'ground', 'basement']);
+
+  await expect(plan(page)).toBeVisible();
+  await inside(page).getByRole('button', { name: 'Zoom in' }).click();
+  await page.waitForTimeout(600);
+  const before = await plan(page).boundingBox();
+  await floorTab(page, FloorKind.Loft).check();
+  await expect(plan(page)).toHaveAttribute('src', /loft\.svg$/);
+  expect(await plan(page).boundingBox()).toEqual(before);
+});
+
+test('what is found inside is remembered for this building only', async ({ page }) => {
+  await goInside(page, { floorId: 'ground', itemId: 'stove' });
+  await expect(inside(page)).toContainText('Wood stove');
+  await foundBox(page).check();
+  await expect(progress(page, 1)).toBeAttached();
+
+  await page.reload();
+  await expect(foundBox(page)).toBeChecked();
+  await page.goto(selectionSearch(region.id));
+  await expect(progress(page, 0, region.markers.length)).toBeAttached();
+});
+
+test('reset inside a building leaves the map alone', async ({ page }) => {
+  await page.goto(selectionSearch(region.id, 'deer-clearing'));
+  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await goInside(page, { floorId: 'ground', itemId: 'stove' });
+  await foundBox(page).check();
+
+  await openSidebar(page);
+  page.once('dialog', (dialog) => {
+    expect(dialog.message()).toBe(text.found.confirmReset(building.name));
+    return dialog.accept();
+  });
+  await page.getByRole('button', { name: text.found.reset, exact: true }).click();
+  await expect(progress(page, 0)).toBeAttached();
+  await page.goto(selectionSearch(region.id));
+  await expect(progress(page, 1, region.markers.length)).toBeAttached();
+});
+
+test('notes can be written on things inside', async ({ page }) => {
+  await goInside(page, { floorId: 'basement', itemId: 'cellar-bench' });
+  await inside(page).getByRole('button', { name: text.marker.addNote }).click();
+  await page.getByRole('textbox', { name: text.editor.noteFor('Cellar bench') }).fill('Has tools');
+  await page.getByRole('button', { name: text.editor.save, exact: true }).click();
+  await expect(inside(page)).toContainText(text.marker.note('Has tools'));
+});
+
+test('difficulty and legend filter every floor', async ({ page }) => {
+  await goInside(page, { floorId: 'ground' });
+  const ground = floorTab(page, FloorKind.Ground).locator('xpath=..');
+  await expect(ground).toContainText('4');
+  await modeTab(page, SurvivalMode.Interloper).check();
+  await expect(ground).toContainText('3');
+  await expect(progress(page, 0, total - 1)).toBeAttached();
+
+  await inSidebar(page, async () => {
+    await page.getByRole('button', { name: text.sidebar.hideAll }).click();
+    const crafting = new RegExp(`^${text.groups[MarkerGroup.Crafting]}`);
+    await page.getByRole('checkbox', { name: crafting }).check();
+  });
+  await expect(ground).toContainText('0');
+  await expect(floorTab(page, FloorKind.Basement).locator('xpath=..')).toContainText('1');
+});
+
+test('search opens things inside buildings', async ({ page, isMobile }) => {
+  const search = page.getByRole('combobox', { name: text.search.label });
+  await search.fill('loft bed');
+  const result = page.getByRole('listbox', { name: text.search.label }).getByRole('option');
+  await expect(result).toContainText(building.name);
+  await result.click();
+  await expect(floorTab(page, FloorKind.Loft)).toBeChecked();
+  await expect(inside(page)).toContainText('Loft bed');
+  // Where the plan is large enough, the details are a popup on it.
+  await expect(inside(page).locator('.leaflet-popup-content')).toHaveCount(isMobile ? 0 : 1);
+});
+
+test('the browser goes back through floors and out of the building', async ({ page }) => {
+  await page.goto(selectionSearch(region.id, building.id));
+  await page.getByRole('button', { name: text.interior.lookInside }).click();
+  await floorTab(page, FloorKind.Loft).check();
+  await page.goBack();
+  await expect(floorTab(page, FloorKind.Ground)).toBeChecked();
+  await page.goBack();
+  await expect(inside(page)).toHaveCount(0);
+  await page.goForward();
+  await expect(floorTab(page, FloorKind.Ground)).toBeChecked();
+});
+
+test('a marker on the plan opens with a click, and Escape closes one thing at a time', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Phones have no Escape key');
+  await goInside(page, { floorId: 'ground' });
+  await expect(plan(page)).toBeVisible();
+  const box = await plan(page).boundingBox();
+  const stove = cabin.floors[1]?.markers.find(({ id }) => id === 'stove');
+  if (!box || !stove) throw new Error('The plan is not visible');
+  await page.mouse.click(box.x + (stove.x / 600) * box.width, box.y + (stove.y / 400) * box.height);
+  const popup = inside(page).locator('.leaflet-popup-content');
+  await expect(popup).toContainText('Wood stove');
+
+  await inside(page).locator('.map').press('Escape');
+  await expect(popup).toHaveCount(0);
+  await expect(inside(page)).toHaveCount(1);
+  await inside(page).locator('.map').press('Escape');
+  await expect(inside(page)).toHaveCount(0);
+});
+
+test('phones list what is on the floor', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Larger screens have only the plan');
+  await goInside(page, { floorId: 'ground' });
+  const list = inside(page).getByRole('list', { name: text.interior.list });
+  await expect(list.getByRole('listitem')).toHaveCount(4);
+  await list.getByRole('checkbox', { name: text.interior.foundNamed('Pantry shelf') }).check();
+  await expect(progress(page, 1)).toBeAttached();
+
+  await list.getByRole('button', { name: /^Pantry shelf/ }).click();
+  await expect(foundBox(page)).toBeChecked();
+  await expect(foundBox(page)).toBeInViewport();
+  await inside(page).getByRole('button', { name: text.marker.close, exact: true }).click();
+  await expect(list).toBeVisible();
+});
+
+test('the map behind an open building cannot be reached with the keyboard', async ({ page }) => {
+  await goInside(page, { floorId: 'ground' });
+  await expect(inside(page)).toBeVisible();
+  for (let step = 0; step < 15; step++) {
+    await page.keyboard.press('Tab');
+    const isBehind = await page.evaluate(
+      () => document.activeElement?.closest('.app > .map-frame') !== null,
+    );
+    expect(isBehind).toBe(false);
+  }
+});
+
+test('a place with one floor has no floor list, and its plan takes the whole sheet', async ({
+  page,
+}) => {
+  const cave = sampleMarker('hillside-cave');
+  await page.goto(selectionSearch(region.id, cave.id, { floorId: 'ground' }));
+  const view = page.getByRole('region', { name: text.interior.label(cave.name) });
+  await expect(view.locator('img.leaflet-image-layer')).toBeVisible();
+  await expect(view.getByRole('group', { name: text.interior.floors })).toHaveCount(0);
+
+  const map = await view.locator('.map-frame').boundingBox();
+  const close = view.getByRole('button', { name: text.interior.close });
+  const button = await close.boundingBox();
+  if (!map || !button) throw new Error('The plan is not visible');
+  // The button lies over the plan's corner instead of beside or above it.
+  expect(button.x + button.width / 2).toBeLessThan(map.x + map.width);
+  expect(button.y + button.height / 2).toBeGreaterThan(map.y);
+  await close.click();
+  await expect(view).toHaveCount(0);
+});
+
+test('says how likely a thing is, and hides it with the other random ones', async ({ page }) => {
+  await goInside(page, { floorId: 'ground', itemId: 'pantry' });
+  await expect(inside(page)).toContainText(text.marker.chance([{ count: 16, modes: [] }]));
+  await inside(page).getByRole('button', { name: text.marker.close, exact: true }).click();
+
+  const ground = floorTab(page, FloorKind.Ground).locator('xpath=..');
+  await expect(ground).toContainText('4');
+  await inSidebar(page, () =>
+    page.getByRole('checkbox', { name: new RegExp(`^${text.sidebar.showRandom}`) }).uncheck(),
+  );
+  await expect(ground).toContainText('3');
+});

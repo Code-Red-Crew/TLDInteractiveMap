@@ -1,0 +1,118 @@
+{
+  "id": "open-vehicle-969-851",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-969-851/ground.svg",
+        "width": 280,
+        "height": 773
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-9692-8555",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 50,
+          "y": 187
+        },
+        {
+          "id": "ammunition-9704-8560",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "3 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 99,
+          "y": 139
+        },
+        {
+          "id": "ammunition-9710-8568",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 114,
+          "y": 90
+        },
+        {
+          "id": "corpse-9699-8562",
+          "type": "corpse",
+          "name": "Corpse",
+          "chance": 60,
+          "x": 73,
+          "y": 139
+        },
+        {
+          "id": "firearm-9707-8568",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 97,
+          "y": 97
+        },
+        {
+          "id": "supplies-9694-8559",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "x": 53,
+          "y": 163
+        },
+        {
+          "id": "tool-9712-8566",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 6,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 125,
+          "y": 99
+        }
+      ]
+    }
+  ]
+}

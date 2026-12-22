@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { DrawingEditor } from './components/editor/DrawingEditor';
 import { MapToolbar } from './components/editor/MapToolbar';
 import { MarkerEditor } from './components/editor/MarkerEditor';
+import { InteriorView } from './components/interior/InteriorView';
 import { Drawings } from './components/map/Drawings';
 import { MapClicks } from './components/map/MapClicks';
 import { MapView } from './components/map/MapView';
@@ -12,6 +13,7 @@ import { RunsDialog } from './components/runs/RunsDialog';
 import { RunSelect } from './components/runs/RunSelect';
 import { ReceivedShareDialog } from './components/share/ReceivedShareDialog';
 import { ShareForm } from './components/share/ShareForm';
+import { BuildingTitle } from './components/sidebar/BuildingTitle';
 import { DrawingList } from './components/sidebar/DrawingList';
 import { FoundProgress } from './components/sidebar/FoundProgress';
 import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
@@ -27,6 +29,8 @@ import { Dialog } from './components/ui/Dialog';
 import { AREA_DEFAULT_COLOR } from './constants/areas';
 import { MARKER_TYPES } from './constants/markers';
 import { ROUTE_DEFAULT_COLOR } from './constants/routes';
+import type { Floor } from './data/interiorSchema';
+import { interiors } from './data/interiors';
 import { regions } from './data/regions';
 import type { Marker } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
@@ -38,10 +42,12 @@ import { useToggleSet } from './hooks/useToggleSet';
 import { text } from './text_resources';
 import type { Editor } from './types/editor';
 import { isInside } from './utils/coordinates';
+import { idInInterior } from './utils/interiors';
 import { ownAreas, ownRoutes } from './utils/drawings';
-import { markersInMode, markersOfTypes } from './utils/markers';
+import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
+import type { IndoorSpot } from './utils/selection';
 
 // Developers only: the live site is built without this code.
 const PlacementTool = import.meta.env.DEV
@@ -53,7 +59,10 @@ const PlacementTool = import.meta.env.DEV
 export function App() {
   const progress = useProgress();
   const ownRegions = regions.map((r) => withOwnMarkers(r, progress.progress));
-  const { selection, select, clearMarker } = useSelection(ownRegions);
+  const { selection, select, clearMarker, leaveBuilding, clearItem } = useSelection(
+    ownRegions,
+    interiors,
+  );
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const { settings, changeSettings } = useSettings();
   const [showRoutes, setShowRoutes] = useState(true);
@@ -66,24 +75,45 @@ export function App() {
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
-  const { selected: visible, toggle, replace, remove } = useToggleSet(MARKER_TYPES);
+  const outdoorTypes = useToggleSet(MARKER_TYPES);
+  // On its own: types hidden to make room on the map are still wanted inside.
+  const indoorTypes = useToggleSet(MARKER_TYPES);
 
   if (!selection) return <p>{text.app.noRegions}</p>;
 
-  const { region, marker: selected } = selection;
+  const { region, marker: selected, inside } = selection;
+  const types = inside ? indoorTypes : outdoorTypes;
   const { runs, run } = progress;
   const markers = markersInMode(region.markers, run.mode);
   const notes = run.notes[region.id] ?? {};
   const foundIds = new Set(run.found[region.id]);
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
+  const isWanted = (marker: Marker) =>
+    !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
   const foundCount = mapMarkers.filter(isFound).length;
-  const randomMarkers = mapMarkers.filter((marker) => marker.random);
-  const filtered = markersOfTypes(markers, visible).filter(
-    (marker) => !(hideFound && isFound(marker)) && (showRandom || !marker.random),
-  );
+  const filtered = markersOfTypes(markers, outdoorTypes.selected).filter(isWanted);
   // The open marker is shown even when the filters hide it.
   const shown = selected && !filtered.includes(selected) ? [...filtered, selected] : filtered;
+
+  const indoorMarkers = markersInMode(
+    inside?.floors.flatMap((floor) => floor.markers) ?? [],
+    run.mode,
+  );
+  const shownOn = (floor: Floor) =>
+    floor.markers.filter(
+      (marker) =>
+        marker === inside?.item ||
+        (indoorMarkers.includes(marker) &&
+          indoorTypes.selected.has(marker.type) &&
+          isWanted(marker)),
+    );
+  // What the sidebar is about: the open building, or the whole region.
+  const listed = inside ? indoorMarkers : markers;
+  const counted = inside ? indoorMarkers : mapMarkers;
+  const place = inside?.building ?? region;
+  const placeFound = inside ? indoorMarkers.filter(isFound).length : foundCount;
+  const randomMarkers = counted.filter(mayBeMissing);
 
   const own = ownMarkers.inRegion(progress.progress, region.id);
   const routes = ownRoutes.inRegion(progress.progress, region.id);
@@ -96,11 +126,31 @@ export function App() {
   };
   const closeEditor = () => setEditor({ kind: EditorKind.Closed });
 
-  const openFromSearch = (regionId: string, markerId: string) => {
-    select(regionId, markerId);
+  const openFromSearch = (regionId: string, markerId: string, spot?: IndoorSpot) => {
+    select(regionId, markerId, spot);
     // On small screens the panel would cover the marker.
     setSidebarOpen(false);
   };
+
+  const modeTabs = (
+    <ModeTabs
+      value={run.mode}
+      onChange={(mode) => progress.changeRun(run.id, { mode })}
+      // In the top-left corner, where "Hide" was, so both are found in the same place.
+      before={
+        settings.isSidebarHidden && (
+          <button
+            type="button"
+            className="sidebar-show"
+            aria-label={text.sidebar.show}
+            onClick={() => changeSettings({ isSidebarHidden: false })}
+          >
+            {text.sidebar.showShort}
+          </button>
+        )
+      }
+    />
+  );
 
   return (
     <div
@@ -113,9 +163,9 @@ export function App() {
         onOpenChange={setSidebarOpen}
         summary={
           <>
-            <span className="summary-region">{region.name}</span>
+            <span className="summary-region">{place.name}</span>
             <span className="summary-count">
-              {text.found.shortCount(foundCount, mapMarkers.length)}
+              {text.found.shortCount(placeFound, counted.length)}
             </span>
           </>
         }
@@ -130,7 +180,15 @@ export function App() {
           }
           onHide={() => changeSettings({ isSidebarHidden: true })}
         />
-        <RegionSelect regions={regions} value={region.id} onChange={(id) => select(id)} />
+        {inside ? (
+          <BuildingTitle
+            name={inside.building.name}
+            regionName={region.name}
+            onBack={leaveBuilding}
+          />
+        ) : (
+          <RegionSelect regions={regions} value={region.id} onChange={(id) => select(id)} />
+        )}
         <RunSelect
           runs={runs}
           selectedId={run.id}
@@ -138,22 +196,26 @@ export function App() {
           onSelect={progress.selectRun}
           onManage={() => setRunsOpen(true)}
         />
-        <MarkerSearch regions={ownRegions} onSelect={openFromSearch} />
+        <MarkerSearch regions={ownRegions} interiors={interiors} onSelect={openFromSearch} />
         <FoundProgress
-          regionName={region.name}
-          foundCount={foundCount}
-          totalCount={mapMarkers.length}
+          placeName={place.name}
+          foundCount={placeFound}
+          totalCount={counted.length}
           isSaved={progress.isSaved}
           hideFound={hideFound}
           onToggleHide={() => setHideFound(!hideFound)}
-          onReset={() => progress.resetFound(region.id)}
+          onReset={() =>
+            inside
+              ? progress.resetFoundInside(region.id, inside.building.id)
+              : progress.resetFound(region.id)
+          }
         />
         <MarkerFilter
-          markers={markers}
-          visible={visible}
+          markers={listed}
+          visible={types.selected}
           foundIds={foundIds}
-          onToggle={toggle}
-          onReplace={replace}
+          onToggle={types.toggle}
+          onReplace={types.replace}
         >
           {randomMarkers.length > 0 && (
             <RandomFilter
@@ -163,24 +225,28 @@ export function App() {
               onChange={() => setShowRandom(!showRandom)}
             />
           )}
-          {mapMarkers.some((marker) => marker.climb) && <RopeKey />}
+          {counted.some((marker) => marker.climb) && <RopeKey />}
         </MarkerFilter>
-        <DrawingList
-          title={text.routes.title}
-          showLabel={text.routes.show}
-          drawings={routes}
-          visible={showRoutes}
-          onToggleVisible={() => setShowRoutes(!showRoutes)}
-          onEdit={(routeId) => setEditor({ kind: EditorKind.Route, routeId })}
-        />
-        <DrawingList
-          title={text.areas.title}
-          showLabel={text.areas.show}
-          drawings={areas}
-          visible={showAreas}
-          onToggleVisible={() => setShowAreas(!showAreas)}
-          onEdit={(areaId) => setEditor({ kind: EditorKind.Area, areaId })}
-        />
+        {!inside && (
+          <>
+            <DrawingList
+              title={text.routes.title}
+              showLabel={text.routes.show}
+              drawings={routes}
+              visible={showRoutes}
+              onToggleVisible={() => setShowRoutes(!showRoutes)}
+              onEdit={(routeId) => setEditor({ kind: EditorKind.Route, routeId })}
+            />
+            <DrawingList
+              title={text.areas.title}
+              showLabel={text.areas.show}
+              drawings={areas}
+              visible={showAreas}
+              onToggleVisible={() => setShowAreas(!showAreas)}
+              onEdit={(areaId) => setEditor({ kind: EditorKind.Area, areaId })}
+            />
+          </>
+        )}
         <IconSizeSelect
           value={settings.iconSize}
           onChange={(iconSize) => changeSettings({ iconSize })}
@@ -194,7 +260,11 @@ export function App() {
         key={region.id}
         region={region}
         markers={shown}
-        selected={selected}
+        // It opens again when the player comes back out.
+        selected={inside ? undefined : selected}
+        interior={selected?.interior === undefined ? undefined : interiors.get(selected.interior)}
+        onLookInside={select}
+        isCovered={inside !== undefined}
         foundIds={foundIds}
         iconSize={settings.iconSize}
         notes={notes}
@@ -207,7 +277,7 @@ export function App() {
         onClose={clearMarker}
         onToggleFound={progress.toggleFound}
         onEdit={setEditor}
-        onHideType={remove}
+        onHideType={outdoorTypes.remove}
       >
         <Drawings
           image={region.image}
@@ -227,26 +297,11 @@ export function App() {
         )}
         <PhoneSearch
           regions={ownRegions}
+          interiors={interiors}
           onSelect={openFromSearch}
           onOpenMenu={() => setSidebarOpen(true)}
         />
-        <ModeTabs
-          value={run.mode}
-          onChange={(mode) => progress.changeRun(run.id, { mode })}
-          // In the top-left corner, where "Hide" was, so both are found in the same place.
-          before={
-            settings.isSidebarHidden && (
-              <button
-                type="button"
-                className="sidebar-show"
-                aria-label={text.sidebar.show}
-                onClick={() => changeSettings({ isSidebarHidden: false })}
-              >
-                {text.sidebar.showShort}
-              </button>
-            )
-          }
-        />
+        {!inside && modeTabs}
         <MapToolbar editor={editor} onChange={changeTool} />
         {PlacementTool && (
           <Suspense>
@@ -254,9 +309,34 @@ export function App() {
           </Suspense>
         )}
       </MapView>
+      {inside && (
+        <InteriorView
+          key={inside.building.id}
+          regionId={region.id}
+          inside={inside}
+          shownOn={shownOn}
+          foundIds={foundIds}
+          notes={notes}
+          iconSize={settings.iconSize}
+          onFloorChange={(floorId) => select(region.id, inside.building.id, { floorId })}
+          onSelect={({ id }) =>
+            select(region.id, inside.building.id, {
+              floorId: inside.floor.id,
+              itemId: idInInterior(id),
+            })
+          }
+          onCloseItem={clearItem}
+          onToggleFound={progress.toggleFound}
+          onEdit={setEditor}
+          onHideType={indoorTypes.remove}
+          onLeave={leaveBuilding}
+        >
+          {modeTabs}
+        </InteriorView>
+      )}
       <MarkerEditor
         editor={editor}
-        region={region}
+        markers={inside ? inside.floors.flatMap((floor) => floor.markers) : region.markers}
         notes={notes}
         isShared={(id) => ownMarkers.isShared(progress.progress, region.id, id)}
         onSaveNote={(id, note) => progress.saveNote(region.id, id, note)}
