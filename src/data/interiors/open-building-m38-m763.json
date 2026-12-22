@@ -1,0 +1,144 @@
+{
+  "id": "open-building-m38-m763",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m38-m763/ground.svg",
+        "width": 434,
+        "height": 821
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-m343-m7641",
+          "type": "container",
+          "name": "Drawer",
+          "description": "5 of them here. Always holds: Bandage, Firearm Cleaning Kit (only in Pilgrim, Voyageur, Stalker). Always holds: Can of Gunpowder, Work Pants (only in Pilgrim, Voyageur, Stalker), Cured Leather. Always holds: Bandage, Firearm Cleaning Kit (only in Pilgrim, Voyageur, Stalker). Always holds: Can of Gunpowder, Work Pants (only in Pilgrim, Voyageur, Stalker), Cured Leather.",
+          "loot": "tool-chest-drawer-d683c7",
+          "x": 358,
+          "y": 537
+        },
+        {
+          "id": "fire-and-light-m410-m7634",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "265ff656",
+            "of": 6,
+            "counts": {
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "x": 74,
+          "y": 356
+        },
+        {
+          "id": "food-m375-m7563",
+          "type": "food",
+          "name": "Jerry Can",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 386,
+          "y": 114
+        },
+        {
+          "id": "hatchet-m333-m7667",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "605efa79",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 347,
+          "y": 676
+        },
+        {
+          "id": "supplies-m333-m7664",
+          "type": "supplies",
+          "name": "Cloth",
+          "x": 351,
+          "y": 663
+        },
+        {
+          "id": "supplies-m337-m7640",
+          "type": "supplies",
+          "name": "Stump Remover",
+          "random": {
+            "kind": "spots",
+            "group": "6dd00592",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 384,
+          "y": 543
+        },
+        {
+          "id": "tool-m331-m7663",
+          "type": "tool",
+          "name": "Whetstone",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 360,
+          "y": 662
+        },
+        {
+          "id": "wood-m360-m7671",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 214,
+          "y": 632
+        },
+        {
+          "id": "wood-m361-m7667",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 218,
+          "y": 611
+        },
+        {
+          "id": "wood-m356-m7660",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 259,
+          "y": 594
+        }
+      ]
+    }
+  ]
+}

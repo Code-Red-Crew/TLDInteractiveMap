@@ -1,0 +1,445 @@
+{
+  "id": "radio-control-hut-c",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/radio-control-hut-c/ground.svg",
+        "width": 524,
+        "height": 431
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-33-2",
+          "type": "bed",
+          "name": "Bed",
+          "x": 452,
+          "y": 217
+        },
+        {
+          "id": "clothing-m43-m18",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 72,
+          "y": 313
+        },
+        {
+          "id": "clothing-32-2",
+          "type": "clothing",
+          "name": "Shirt",
+          "description": "1 of: Dress Shirt, Plaid Shirt, T-Shirt, Wool Shirt.",
+          "chance": 60,
+          "x": 444,
+          "y": 214
+        },
+        {
+          "id": "container-14-m33",
+          "type": "container",
+          "name": "Locker",
+          "description": "3 of them here. Always holds: Ski Jacket, Wool Socks. Always holds: Sewing Kit.",
+          "loot": "locker-6a3dbb",
+          "x": 357,
+          "y": 389
+        },
+        {
+          "id": "container-40-m7",
+          "type": "container",
+          "name": "Trash Can",
+          "loot": "trash-94e45c",
+          "x": 487,
+          "y": 262
+        },
+        {
+          "id": "container-18-m5",
+          "type": "container",
+          "name": "Medicine Shelf",
+          "description": "Always holds: Painkillers, Bandage.",
+          "loot": "first-aid-kit-bebea2",
+          "x": 378,
+          "y": 252
+        },
+        {
+          "id": "container-m2-31",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here. Always holds: Newsprint Roll (only in Pilgrim, Voyageur, Stalker), Orange Soda (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "file-cabinet-9b9fc7",
+          "x": 277,
+          "y": 70
+        },
+        {
+          "id": "container-18-34",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "file-cabinet-582b82",
+          "x": 375,
+          "y": 57
+        },
+        {
+          "id": "container-27-34",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Granola Bar.",
+          "loot": "file-cabinet-582b82",
+          "x": 419,
+          "y": 56
+        },
+        {
+          "id": "container-34-34",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here. Always holds: Book.",
+          "loot": "file-cabinet-c48c5e",
+          "x": 458,
+          "y": 56
+        },
+        {
+          "id": "door-43-m21",
+          "type": "door",
+          "name": "Way out",
+          "x": 501,
+          "y": 331
+        },
+        {
+          "id": "fire-and-light-23-m8",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 398,
+          "y": 264
+        },
+        {
+          "id": "food-m3-m1",
+          "type": "food",
+          "name": "Tomato Soup",
+          "description": "2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 271,
+          "y": 230
+        },
+        {
+          "id": "food-m3-0",
+          "type": "food",
+          "name": "Condensed Milk",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 269,
+          "y": 223
+        },
+        {
+          "id": "food-m2-11",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "description": "2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 276,
+          "y": 171
+        },
+        {
+          "id": "food-m2-13",
+          "type": "food",
+          "name": "Herbal Tea",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 277,
+          "y": 159
+        },
+        {
+          "id": "food-m2-14",
+          "type": "food",
+          "name": "Pinnacle Peaches",
+          "description": "2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 274,
+          "y": 156
+        },
+        {
+          "id": "food-m2-19",
+          "type": "food",
+          "name": "Peanut Butter",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 2
+          },
+          "x": 275,
+          "y": 132
+        },
+        {
+          "id": "food-m3-19",
+          "type": "food",
+          "name": "Dog Food",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 270,
+          "y": 131
+        },
+        {
+          "id": "food-m1-19",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 280,
+          "y": 128
+        },
+        {
+          "id": "food-m1-20",
+          "type": "food",
+          "name": "Energy Bar",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 282,
+          "y": 127
+        },
+        {
+          "id": "food-m1-27",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "random": {
+            "kind": "layouts",
+            "group": "dac5430d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 283,
+          "y": 91
+        },
+        {
+          "id": "medicine-3-m33",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "9bae8d13",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 298,
+          "y": 388
+        },
+        {
+          "id": "medicine-m1-m32",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "layouts",
+            "group": "22a3c599",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 281,
+          "y": 383
+        },
+        {
+          "id": "medicine-42-13",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "layouts",
+            "group": "22a3c599",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 498,
+          "y": 161
+        },
+        {
+          "id": "medicine-32-28",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "9bae8d13",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 443,
+          "y": 83
+        },
+        {
+          "id": "medicine-m11-33",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "layouts",
+            "group": "22a3c599",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 230,
+          "y": 59
+        },
+        {
+          "id": "medicine-15-37",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "9bae8d13",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 362,
+          "y": 38
+        },
+        {
+          "id": "supplies-23-m8",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 398,
+          "y": 263
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "open-vehicle-m839-m446",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m839-m446/ground.svg",
+        "width": 313,
+        "height": 159
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m8391-m4464",
+          "type": "bed",
+          "name": "Bed",
+          "x": 162,
+          "y": 80
+        },
+        {
+          "id": "clothing-m8390-m4466",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Cloth, Cotton Toque, Driving Gloves, Newsprint, Wool Toque.",
+          "chance": 1,
+          "x": 169,
+          "y": 86
+        },
+        {
+          "id": "container-m8371-m4477",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "vehicle-trunk-c9b0e8",
+          "x": 283,
+          "y": 89
+        },
+        {
+          "id": "container-m8398-m4454",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-f3f620",
+          "x": 106,
+          "y": 52
+        },
+        {
+          "id": "food-m8398-m4450",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Cardboard Matches, Flare, Newsprint Roll, Orange Soda, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 1,
+          "x": 98,
+          "y": 34
+        },
+        {
+          "id": "tool-m8387-m4469",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "73244f98",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 192,
+          "y": 90
+        }
+      ]
+    }
+  ]
+}
