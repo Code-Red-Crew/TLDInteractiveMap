@@ -1,0 +1,64 @@
+{
+  "id": "open-vehicle-1770-2089",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1770-2089/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-17696-20891",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "clothing-17692-20902",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Expedition Parka, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Urban Parka.",
+          "x": 101,
+          "y": 110
+        },
+        {
+          "id": "container-17693-20903",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-17691-20901",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Newsprint Roll, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 1,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "supplies-17680-20904",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

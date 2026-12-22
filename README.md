@@ -2,7 +2,7 @@
 
 A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
 
-It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
+It covers three regions so far: Mystery Lake, Pleasant Valley and Mountain Town. You can:
 
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
 - show only what you need, such as shelter, loot or hunting; the site remembers it
@@ -69,7 +69,7 @@ The site can be installed and works without internet. A service worker stores th
 
 ## Map data
 
-The markers of Mystery Lake and Pleasant Valley, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
+The markers of the regions, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
 
 - `markers` and `places` in `src/data/regions/*.json`
 - `src/data/interiors/`

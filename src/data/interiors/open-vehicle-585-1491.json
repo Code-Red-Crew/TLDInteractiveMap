@@ -1,0 +1,94 @@
+{
+  "id": "open-vehicle-585-1491",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-585-1491/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-5847-14911",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "collectible-5850-14924",
+          "type": "collectible",
+          "name": "Paradise Meadows Farm Key",
+          "random": {
+            "kind": "spots",
+            "group": "1f3d0194",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 93,
+          "y": 106
+        },
+        {
+          "id": "container-5852-14923",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-5850-14922",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Newsprint Roll, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "supplies-5845-14933",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        },
+        {
+          "id": "tool-5847-14901",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "group": "1f3d0194",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 93,
+          "y": 219
+        }
+      ]
+    }
+  ]
+}

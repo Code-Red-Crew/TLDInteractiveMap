@@ -1,0 +1,74 @@
+{
+  "id": "open-vehicle-716-2065",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-716-2065/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-7159-20654",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-7163-20641",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 55,
+          "y": 220
+        },
+        {
+          "id": "food-7164-20644",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 70,
+          "y": 219
+        },
+        {
+          "id": "hatchet-7147-20673",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "81516e9a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 81,
+          "y": 44
+        },
+        {
+          "id": "supplies-7176-20639",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 101,
+          "y": 268
+        }
+      ]
+    }
+  ]
+}

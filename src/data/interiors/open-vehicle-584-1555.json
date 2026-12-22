@@ -1,0 +1,62 @@
+{
+  "id": "open-vehicle-584-1555",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-584-1555/ground.svg",
+        "width": 268,
+        "height": 187
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-5846-15551",
+          "type": "bed",
+          "name": "Bed",
+          "x": 158,
+          "y": 98
+        },
+        {
+          "id": "collectible-5841-15547",
+          "type": "collectible",
+          "name": "Paradise Meadows Farm Key",
+          "random": {
+            "kind": "spots",
+            "group": "1f3d0194",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 129,
+          "y": 115
+        },
+        {
+          "id": "knife-5841-15555",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "1f3d0194",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 138,
+          "y": 74
+        }
+      ]
+    }
+  ]
+}

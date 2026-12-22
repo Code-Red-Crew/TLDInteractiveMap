@@ -1,0 +1,750 @@
+{
+  "id": "bank-a",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/bank-a/ground.svg",
+        "width": 832,
+        "height": 680
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m36-m24",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 237,
+          "y": 460
+        },
+        {
+          "id": "ammunition-11-49",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 472,
+          "y": 92
+        },
+        {
+          "id": "clothing-m68-m31",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Leather Shoes, Running Shoes, Trail Boots, Work Boots.",
+          "chance": 50,
+          "x": 74,
+          "y": 493
+        },
+        {
+          "id": "clothing-11-28",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 472,
+          "y": 201
+        },
+        {
+          "id": "container-m62-m62",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "back-pack-42947c",
+          "x": 108,
+          "y": 648
+        },
+        {
+          "id": "container-m56-m61",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here.",
+          "loot": "file-cabinet-9b9fc7",
+          "x": 136,
+          "y": 646
+        },
+        {
+          "id": "container-m48-m60",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here.",
+          "loot": "locker-f37571",
+          "x": 177,
+          "y": 638
+        },
+        {
+          "id": "container-m38-m60",
+          "type": "container",
+          "name": "Locker",
+          "description": "Always holds: Antiseptic, Combat Boots.",
+          "loot": "locker-ed88d4",
+          "x": 225,
+          "y": 638
+        },
+        {
+          "id": "container-64-m59",
+          "type": "container",
+          "name": "Briefcase",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "briefcase-9075ce",
+          "x": 735,
+          "y": 632
+        },
+        {
+          "id": "container-m75-m43",
+          "type": "container",
+          "name": "Metal Container",
+          "description": "Always holds: Herbal Tea.",
+          "loot": "food-box-c6417a",
+          "x": 42,
+          "y": 557
+        },
+        {
+          "id": "container-m75-m29",
+          "type": "container",
+          "name": "Metal Container",
+          "description": "Always holds: Newsprint.",
+          "loot": "file-cabinet-df7b64",
+          "x": 43,
+          "y": 484
+        },
+        {
+          "id": "container-m74-m26",
+          "type": "container",
+          "name": "Register",
+          "loot": "cash-register-421f61",
+          "x": 45,
+          "y": 472
+        },
+        {
+          "id": "container-m75-m22",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "file-cabinet-df7b64",
+          "x": 42,
+          "y": 450
+        },
+        {
+          "id": "container-m77-m6",
+          "type": "container",
+          "name": "Locker",
+          "loot": "locker-9ba5ec",
+          "x": 31,
+          "y": 372
+        },
+        {
+          "id": "container-m22-1",
+          "type": "container",
+          "name": "Lock Box",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "deposit-box-c88e8b",
+          "x": 304,
+          "y": 334
+        },
+        {
+          "id": "container-m2-5",
+          "type": "container",
+          "name": "Briefcase",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "briefcase-9075ce",
+          "x": 407,
+          "y": 317
+        },
+        {
+          "id": "container-m22-10",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-501c29",
+          "x": 305,
+          "y": 290
+        },
+        {
+          "id": "container-m35-21",
+          "type": "container",
+          "name": "Lock Box",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "deposit-box-c88e8b",
+          "x": 240,
+          "y": 233
+        },
+        {
+          "id": "container-m28-25",
+          "type": "container",
+          "name": "First Aid Kit",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "first-aid-kit-35e2f6",
+          "x": 278,
+          "y": 216
+        },
+        {
+          "id": "container-0-25",
+          "type": "container",
+          "name": "Trash Can",
+          "loot": "trash-94e45c",
+          "x": 416,
+          "y": 216
+        },
+        {
+          "id": "container-m75-29",
+          "type": "container",
+          "name": "Metal Container",
+          "description": "Always holds: Newsprint.",
+          "loot": "briefcase-4c4154",
+          "x": 42,
+          "y": 194
+        },
+        {
+          "id": "container-m35-30",
+          "type": "container",
+          "name": "Lock Box",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "deposit-box-c88e8b",
+          "x": 243,
+          "y": 191
+        },
+        {
+          "id": "container-m34-38",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "back-pack-42947c",
+          "x": 244,
+          "y": 152
+        },
+        {
+          "id": "container-m26-38",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here.",
+          "loot": "locker-661cfa",
+          "x": 288,
+          "y": 152
+        },
+        {
+          "id": "container-10-45",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "loot": "file-cabinet-c48c5e",
+          "x": 466,
+          "y": 117
+        },
+        {
+          "id": "container-18-45",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "file-cabinet-582b82",
+          "x": 505,
+          "y": 116
+        },
+        {
+          "id": "container-27-45",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Granola Bar.",
+          "loot": "file-cabinet-582b82",
+          "x": 549,
+          "y": 116
+        },
+        {
+          "id": "container-m35-49",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "briefcase-4c4154",
+          "x": 239,
+          "y": 96
+        },
+        {
+          "id": "container-m75-50",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "file-cabinet-df7b64",
+          "x": 42,
+          "y": 87
+        },
+        {
+          "id": "container-m35-57",
+          "type": "container",
+          "name": "Lock Box",
+          "random": {
+            "kind": "layouts",
+            "group": "54315717",
+            "of": 10,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "loot": "deposit-box-c88e8b",
+          "x": 241,
+          "y": 54
+        },
+        {
+          "id": "container-40-62",
+          "type": "container",
+          "name": "Trash Can",
+          "loot": "trash-94e45c",
+          "x": 615,
+          "y": 31
+        },
+        {
+          "id": "container-m51-64",
+          "type": "container",
+          "name": "Safety Deposit Box",
+          "description": "6 of them here. Always holds: Magnifying Lens (only in Pilgrim, Voyageur, Stalker), 2 Cash. Always holds: Cash, 2 Flare Shell (only in Pilgrim, Voyageur, Stalker). Always holds: Book. Always holds: Cash.",
+          "loot": "deposit-box-6ee0a4",
+          "x": 162,
+          "y": 19
+        },
+        {
+          "id": "container-m65-64",
+          "type": "container",
+          "name": "Safety Deposit Box",
+          "description": "6 of them here. Always holds: Candy Bar. Always holds: Balaclava (only in Pilgrim, Voyageur, Stalker), Book, Ski Gloves (only in Pilgrim, Voyageur, Stalker). Always holds: Cash.",
+          "loot": "deposit-box-7f7f72",
+          "x": 92,
+          "y": 19
+        },
+        {
+          "id": "corpse-38-42",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "layouts",
+            "group": "e3beca1a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 20,
+          "loot": "human-corpse-a1bb61",
+          "x": 604,
+          "y": 130
+        },
+        {
+          "id": "corpse-m41-57",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "layouts",
+            "group": "e3beca1a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 40,
+          "loot": "human-corpse-a1bb61",
+          "x": 209,
+          "y": 54
+        },
+        {
+          "id": "door-76-m1",
+          "type": "door",
+          "name": "Way out",
+          "x": 793,
+          "y": 342
+        },
+        {
+          "id": "fire-and-light-42-m31",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 628,
+          "y": 495
+        },
+        {
+          "id": "food-m54-m63",
+          "type": "food",
+          "name": "Herbal Tea",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 143,
+          "y": 653
+        },
+        {
+          "id": "food-m74-m61",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Granola Bar, Salty Crackers, Summit Soda.",
+          "x": 47,
+          "y": 646
+        },
+        {
+          "id": "food-48-m59",
+          "type": "food",
+          "name": "Water Bottle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18
+          },
+          "x": 657,
+          "y": 633
+        },
+        {
+          "id": "food-40-m58",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "x": 617,
+          "y": 628
+        },
+        {
+          "id": "food-m26-m57",
+          "type": "food",
+          "name": "Cup of Coffee",
+          "x": 284,
+          "y": 624
+        },
+        {
+          "id": "food-m75-m55",
+          "type": "food",
+          "name": "Cup of Coffee",
+          "x": 40,
+          "y": 613
+        },
+        {
+          "id": "food-m28-m26",
+          "type": "food",
+          "name": "Cup of Herbal Tea",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 275,
+          "y": 468
+        },
+        {
+          "id": "food-m35-m12",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 70,
+          "x": 241,
+          "y": 397
+        },
+        {
+          "id": "food-m34-m11",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 70,
+          "x": 246,
+          "y": 394
+        },
+        {
+          "id": "food-44-m8",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 636,
+          "y": 381
+        },
+        {
+          "id": "food-m1-16",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 60,
+          "x": 411,
+          "y": 259
+        },
+        {
+          "id": "food-26-28",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 544,
+          "y": 198
+        },
+        {
+          "id": "knife-41-45",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "e3beca1a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 20,
+          "x": 620,
+          "y": 114
+        },
+        {
+          "id": "medicine-m23-60",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 299,
+          "y": 39
+        },
+        {
+          "id": "safe-m76-3",
+          "type": "safe",
+          "name": "Safe",
+          "modes": ["interloper", "misery"],
+          "loot": "safe-interloper-c25803",
+          "x": 35,
+          "y": 323
+        },
+        {
+          "id": "safe-m76-3-2",
+          "type": "safe",
+          "name": "Safe",
+          "description": "Always holds: Book, 3 Cash.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "loot": "safe-318c85",
+          "x": 35,
+          "y": 323
+        },
+        {
+          "id": "supplies-69-m59",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 760,
+          "y": 635
+        },
+        {
+          "id": "supplies-69-m29",
+          "type": "supplies",
+          "name": "Newsprint",
+          "x": 760,
+          "y": 485
+        },
+        {
+          "id": "supplies-44-m25",
+          "type": "supplies",
+          "name": "Newsprint",
+          "x": 636,
+          "y": 463
+        },
+        {
+          "id": "supplies-m18-m12",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 327,
+          "y": 400
+        },
+        {
+          "id": "supplies-m25-46",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 291,
+          "y": 110
+        },
+        {
+          "id": "supplies-25-46",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 542,
+          "y": 107
+        },
+        {
+          "id": "supplies-m3-51",
+          "type": "supplies",
+          "name": "Newsprint",
+          "x": 401,
+          "y": 83
+        },
+        {
+          "id": "tool-m41-51",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "layouts",
+            "group": "e3beca1a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 40,
+          "x": 210,
+          "y": 87
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { FIRST_REGION_ID } from '../constants/map';
 import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
 import { FloorKind } from '../enums/FloorKind';
@@ -28,6 +29,12 @@ test.each([
 ])('shows the first region and no marker for %s', (_, search) => {
   expect(findRegion(search, regions)).toBe(first);
   expect(findSelection(search, first, interiors)).toEqual({});
+});
+
+test('opens the chosen first region, also when another one comes before it', () => {
+  const chosen = { ...second, id: FIRST_REGION_ID };
+  expect(findRegion('', [first, chosen])).toBe(chosen);
+  expect(findRegion('?region=first', [first, chosen])).toBe(first);
 });
 
 test('finds nothing when there are no regions', () => {
