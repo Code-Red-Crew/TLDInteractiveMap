@@ -13,7 +13,7 @@ It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
 
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
-Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent.
+Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://code-red-crew.github.io/TLDInteractiveMap/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
 
 ## Getting started
 

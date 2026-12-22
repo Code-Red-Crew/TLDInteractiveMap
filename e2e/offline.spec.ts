@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
+import { LEGAL_PATH } from '../src/constants/url';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expectMarkers } from './markers';
@@ -103,6 +104,13 @@ test('offers a new version and reloads only when asked', async ({ page }) => {
   await page.reload();
   await expectMarkers(page, region.markers.length);
   await expect(notice(page)).toHaveCount(0);
+});
+
+test('the stored site opens the legal notice, not the map in its place', async ({ page }) => {
+  await openAndStore(page, site.url + selectionSearch(region.id));
+  await site.stop();
+  await page.goto(site.url + LEGAL_PATH);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.app.legalNotice);
 });
 
 test('can be installed', async ({ page }) => {
