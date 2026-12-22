@@ -291,7 +291,8 @@
 
 .building-title .region-name {
   margin: 0;
-  font-size: 3.5rem;
+  /* Smaller for a long word, such as "Mountaineer's", which would be broken over two lines otherwise. */
+  font-size: min(3.5rem, 40rem / var(--longest-word));
 }
 
 .indoor-list {

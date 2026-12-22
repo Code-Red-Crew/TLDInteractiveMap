@@ -40,17 +40,17 @@ test('a link with unknown ids shows the first region without a popup', async ({ 
 
 test('back and forward move between opened markers', async ({ page }) => {
   await clickMarker(page, 'deer-clearing');
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
   await clickMarker(page, 'fallen-timber');
   await expect(popup(page)).toContainText('Fallen timber');
   await expect(popup(page)).toHaveCount(1);
 
   await page.goBack();
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
   await page.goBack();
   await expect(popup(page)).toHaveCount(0);
   await page.goForward();
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
 });
 
 test('the popup closes with its button, Escape and a click on the map', async ({ page }) => {
@@ -78,7 +78,7 @@ test('copies a link that opens the same marker', async ({ page, context }) => {
   const link = await page.evaluate(() => navigator.clipboard.readText());
   const newTab = await context.newPage();
   await newTab.goto(link);
-  await expect(popup(newTab)).toContainText('Deer clearing');
+  await expect(popup(newTab)).toContainText('Deer hollow');
 });
 
 test('an open marker stays visible when its group is switched off', async ({ page }) => {

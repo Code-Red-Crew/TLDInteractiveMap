@@ -50,7 +50,7 @@ test('the panel opens and closes with a swipe', async ({ page, context }) => {
 test('choosing a search result closes the panel and shows the marker', async ({ page }) => {
   await sidebarToggle(page).click();
   await expect(sidebarToggle(page)).toHaveAttribute('aria-expanded', 'true');
-  await page.getByRole('combobox', { name: text.search.label }).fill('deer clearing');
+  await page.getByRole('combobox', { name: text.search.label }).fill('deer hollow');
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
 
   await expect(sidebarToggle(page)).toHaveAttribute('aria-expanded', 'false');

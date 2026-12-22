@@ -61,9 +61,9 @@ test('opens a saved map without internet, with search and saved progress', async
   await page.goto(site.url + selectionSearch(region.id, 'east-tunnel'));
   await expect(page.locator('.leaflet-popup-content')).toContainText('East tunnel');
   await openSidebar(page);
-  await page.getByRole('combobox', { name: text.search.label }).fill('deer clearing');
+  await page.getByRole('combobox', { name: text.search.label }).fill('deer hollow');
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
-  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
+  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer hollow');
 
   // So does the page of the region that search engines list.
   await page.goto(`${site.url}${region.id}/`);

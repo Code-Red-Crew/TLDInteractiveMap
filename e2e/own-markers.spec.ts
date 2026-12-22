@@ -134,14 +134,14 @@ test('a note belongs to one marker in one run', async ({ page }) => {
   await page.goto(url);
   await clickInPopup(page, { name: text.marker.addNote });
   const form = dialog(page, EditorKind.Note);
-  await form.getByLabel(text.editor.noteFor('Deer clearing')).fill('Two deer in the morning');
+  await form.getByLabel(text.editor.noteFor('Deer hollow')).fill('Two deer in the morning');
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(popup(page)).toContainText(text.marker.note('Two deer in the morning'));
 
   await page.reload();
   await expect(popup(page)).toContainText('Two deer in the morning');
   await clickInPopup(page, { name: text.marker.editNote });
-  await form.getByLabel(text.editor.noteFor('Deer clearing')).fill('');
+  await form.getByLabel(text.editor.noteFor('Deer hollow')).fill('');
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(popup(page).getByRole('button', { name: text.marker.addNote })).toBeVisible();
   await expect(popup(page)).not.toContainText('Two deer');
@@ -151,7 +151,7 @@ test('a note does not show in another run', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
   await clickInPopup(page, { name: text.marker.addNote });
   const form = dialog(page, EditorKind.Note);
-  await form.getByLabel(text.editor.noteFor('Deer clearing')).fill('Only here');
+  await form.getByLabel(text.editor.noteFor('Deer hollow')).fill('Only here');
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(popup(page)).toContainText('Only here');
   await startNewRun(page);

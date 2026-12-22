@@ -20,12 +20,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('finds a marker by name and opens it', async ({ page }) => {
-  await field(page).fill('DEER CLEARING');
+  await field(page).fill('DEER HOLLOW');
   await expect(listed(page)).toHaveCount(1);
   await expect(listed(page)).toContainText(region.name);
   await listed(page).click();
 
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
   await expect(page).toHaveURL(/marker=deer-clearing/);
   await openSidebar(page);
   await expect(field(page)).toHaveValue('');
@@ -33,8 +33,8 @@ test('finds a marker by name and opens it', async ({ page }) => {
 });
 
 test('finds text inside a word', async ({ page }) => {
-  await field(page).fill('eer clea');
-  await expect(listed(page).first()).toContainText('Deer clearing');
+  await field(page).fill('eer holl');
+  await expect(listed(page).first()).toContainText('Deer hollow');
 });
 
 test('works with the keyboard only', async ({ page }) => {
@@ -53,10 +53,10 @@ test('opens a marker that the filters hide', async ({ page }) => {
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await page.getByRole('checkbox', { name: group }).uncheck();
 
-  await field(page).fill(`${text.types[MarkerType.Deer]} clearing`);
+  await field(page).fill(`${text.types[MarkerType.Deer]} hollow`);
   await expect(listed(page)).toHaveCount(1);
   await field(page).press('Enter');
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
   await expectMarkers(page, region.markers.length);
 });
 
