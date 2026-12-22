@@ -1,0 +1,81 @@
+{
+  "id": "open-building-667-567",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-667-567/ground.svg",
+        "width": 232,
+        "height": 206
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-6682-5687",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 191,
+          "y": 62
+        },
+        {
+          "id": "collectible-6660-5665",
+          "type": "collectible",
+          "name": "Note",
+          "x": 45,
+          "y": 115
+        },
+        {
+          "id": "corpse-6666-5660",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "d00f3c77",
+            "of": 9,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 65,
+          "y": 152
+        },
+        {
+          "id": "supplies-6663-5666",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 66,
+          "y": 116
+        },
+        {
+          "id": "supplies-6660-5677",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 71,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}
