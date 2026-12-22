@@ -2,9 +2,10 @@ import type { Locator, Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
+import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
-import { otherRegions } from './gameRegions';
+import { gameRegions, otherRegions } from './gameRegions';
 import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
@@ -57,6 +58,39 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
     })
     .toBe(0);
   await expect(mapImage(page)).toBeVisible();
+});
+
+test('puts the tiles of a map that is not square in the right place', async ({ page }) => {
+  const wide = gameRegions.find(({ image }) => image.width !== image.height);
+  if (!wide) throw new Error('Every map is square');
+  await page.goto(selectionSearch(wide.id));
+  const tiles = page.locator('img.leaflet-tile');
+  await expect
+    .poll(async () => {
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      return tiles.count();
+    })
+    .toBeGreaterThan(0);
+
+  // How far the worst tile is from its place in the whole image, in pixels, once the map stands still.
+  await expect
+    .poll(() =>
+      tiles.evaluateAll((images, count) => {
+        const whole = document.querySelector('img.leaflet-image-layer')?.getBoundingClientRect();
+        if (!whole) return Infinity;
+        return Math.max(
+          ...images.map((image) => {
+            const [, column, row] = /(\d+)_(\d+)\.svg/.exec(image.getAttribute('src') ?? '') ?? [];
+            const { x, y } = image.getBoundingClientRect();
+            return Math.max(
+              Math.abs(x - whole.x - (Number(column) * whole.width) / count),
+              Math.abs(y - whole.y - (Number(row) * whole.height) / count),
+            );
+          }),
+        );
+      }, wide.image.tiles?.count ?? 1),
+    )
+    .toBeLessThan(2);
 });
 
 for (const region of otherRegions) {
