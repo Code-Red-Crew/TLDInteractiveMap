@@ -1,0 +1,110 @@
+{
+  "id": "sample-cabin",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "loft",
+      "kind": "loft",
+      "plan": {
+        "src": "interiors/sample-cabin/loft.svg",
+        "width": 600,
+        "height": 400
+      },
+      "stairs": [
+        {
+          "x": 480,
+          "y": 100,
+          "to": "ground"
+        }
+      ],
+      "markers": [
+        {
+          "id": "loft-bed",
+          "type": "bed",
+          "name": "Loft bed",
+          "x": 150,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/sample-cabin/ground.svg",
+        "width": 600,
+        "height": 400
+      },
+      "stairs": [
+        {
+          "x": 480,
+          "y": 100,
+          "to": "loft"
+        },
+        {
+          "x": 480,
+          "y": 300,
+          "to": "basement"
+        }
+      ],
+      "markers": [
+        {
+          "id": "front-door",
+          "type": "door",
+          "name": "Way out",
+          "x": 60,
+          "y": 200
+        },
+        {
+          "id": "stove",
+          "type": "stove",
+          "name": "Wood stove",
+          "x": 200,
+          "y": 100
+        },
+        {
+          "id": "pantry",
+          "type": "container",
+          "name": "Pantry shelf",
+          "description": "Placeholder marker, not a real game item.",
+          "x": 300,
+          "y": 300,
+          "chance": 16
+        },
+        {
+          "id": "spare-lamp",
+          "type": "fire-and-light",
+          "name": "Spare lamp",
+          "modes": ["pilgrim", "voyageur"],
+          "x": 330,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "kind": "basement",
+      "plan": {
+        "src": "interiors/sample-cabin/basement.svg",
+        "width": 400,
+        "height": 400
+      },
+      "stairs": [
+        {
+          "x": 80,
+          "y": 80,
+          "to": "ground"
+        }
+      ],
+      "markers": [
+        {
+          "id": "cellar-bench",
+          "type": "workbench",
+          "name": "Cellar bench",
+          "x": 250,
+          "y": 250
+        }
+      ]
+    }
+  ]
+}

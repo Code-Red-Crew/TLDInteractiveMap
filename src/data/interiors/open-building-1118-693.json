@@ -1,0 +1,98 @@
+{
+  "id": "open-building-1118-693",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-1118-693/ground.svg",
+        "width": 827,
+        "height": 440
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-11105-6932",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 71,
+          "y": 385
+        },
+        {
+          "id": "bed-11138-6919",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 246,
+          "y": 362
+        },
+        {
+          "id": "fire-and-light-11127-6920",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 196,
+          "y": 388
+        },
+        {
+          "id": "stone-11179-6932",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 2-2 within 2 m, they do not come back.",
+          "x": 395,
+          "y": 210
+        },
+        {
+          "id": "supplies-11131-6922",
+          "type": "supplies",
+          "name": "Book",
+          "description": "3 of them here.",
+          "x": 208,
+          "y": 368
+        },
+        {
+          "id": "tool-11108-6931",
+          "type": "tool",
+          "name": "Quality Tools",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 86,
+          "y": 387
+        }
+      ]
+    }
+  ]
+}

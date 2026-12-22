@@ -4,6 +4,7 @@ import type { Marker } from '../data/schema';
 import type { IconSize } from '../enums/IconSize';
 import { text } from '../text_resources';
 import type { DrawnMarker } from '../types/drawnMarker';
+import { mayBeMissing } from './markers';
 import { isOwnMarker } from './ownMarkers';
 
 interface DrawingState {
@@ -36,7 +37,7 @@ export function drawnMarkers(
           color,
           size,
           isOwn: isOwnMarker(marker),
-          isRandom: marker.random !== undefined,
+          isRandom: mayBeMissing(marker),
           isSelected,
         },
         isFound,

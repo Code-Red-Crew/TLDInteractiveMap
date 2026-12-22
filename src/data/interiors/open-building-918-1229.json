@@ -1,0 +1,102 @@
+{
+  "id": "open-building-918-1229",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-918-1229/ground.svg",
+        "width": 638,
+        "height": 288
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-9141-12282",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 75,
+          "x": 162,
+          "y": 237
+        },
+        {
+          "id": "fire-and-light-9122-12283",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 66,
+          "y": 246
+        },
+        {
+          "id": "stove-9124-12288",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 69,
+          "y": 217
+        },
+        {
+          "id": "tool-9123-12285",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 60,
+          "x": 71,
+          "y": 234
+        },
+        {
+          "id": "tool-9145-12284",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 6,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 177,
+          "y": 223
+        },
+        {
+          "id": "wood-9140-12312",
+          "type": "wood",
+          "name": "Firelog",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 131,
+          "y": 87
+        },
+        {
+          "id": "wood-9146-12312",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 159,
+          "y": 84
+        }
+      ]
+    }
+  ]
+}

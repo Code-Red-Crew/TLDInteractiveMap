@@ -6,6 +6,7 @@ export enum MarkerType {
   FishingHut = 'fishing-hut',
   Bed = 'bed',
   Campfire = 'campfire',
+  Stove = 'stove',
 
   Workbench = 'workbench',
   Forge = 'forge',
@@ -54,6 +55,7 @@ export enum MarkerType {
 
   RegionTransition = 'region-transition',
   RopeClimb = 'rope-climb',
+  Door = 'door',
 
   Landmark = 'landmark',
   Cairn = 'cairn',

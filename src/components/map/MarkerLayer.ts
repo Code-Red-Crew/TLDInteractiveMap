@@ -287,7 +287,8 @@ export class MarkerLayer extends Layer {
     if (!(target instanceof Element) || !panes) return undefined;
     const isOnMap = target === this._map.getContainer() || panes.contains(target);
     if (!isOnMap || this._map.getPane('popupPane')?.contains(target)) return undefined;
-    if (target === this.keyboardButton) return undefined;
+    // The keyboard's button, or one that lies on the map, such as stairs.
+    if (target.closest('button')) return undefined;
 
     const point = this._map.mouseEventToLayerPoint(event);
     // It was drawn on top, so it is also the one that is picked.

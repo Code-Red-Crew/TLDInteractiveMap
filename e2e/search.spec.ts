@@ -31,6 +31,11 @@ test('finds a marker by name and opens it', async ({ page }) => {
   await expect(listed(page)).toHaveCount(0);
 });
 
+test('finds text inside a word', async ({ page }) => {
+  await field(page).fill('earin');
+  await expect(listed(page).first()).toContainText('Deer clearing');
+});
+
 test('works with the keyboard only', async ({ page }) => {
   await field(page).fill('cabin');
   await expect(listed(page).nth(1)).toBeVisible();

@@ -1,0 +1,97 @@
+{
+  "id": "open-building-1497-1076",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-1497-1076/ground.svg",
+        "width": 822,
+        "height": 438
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-14928-10735",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 206,
+          "y": 404
+        },
+        {
+          "id": "stone-15007-10763",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 2-2 within 2 m, they do not come back.",
+          "x": 575,
+          "y": 202
+        },
+        {
+          "id": "tool-14944-10763",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "of": 6,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 261,
+          "y": 252
+        },
+        {
+          "id": "tool-14947-10770",
+          "type": "tool",
+          "name": "Simple Tools",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 271,
+          "y": 217
+        },
+        {
+          "id": "tool-14938-10779",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 221,
+          "y": 178
+        }
+      ]
+    }
+  ]
+}

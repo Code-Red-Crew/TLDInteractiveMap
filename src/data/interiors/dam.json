@@ -1,0 +1,1969 @@
+{
+  "id": "dam",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "upper",
+      "kind": "upper",
+      "plan": {
+        "src": "interiors/dam/upper.svg",
+        "width": 303,
+        "height": 594
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 182,
+          "y": 54
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-m153-m204",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 13,
+          "y": 497
+        },
+        {
+          "id": "ammunition-m67-m102",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 229,
+          "y": 243
+        },
+        {
+          "id": "ammunition-m110-m50",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 119,
+          "y": 114
+        },
+        {
+          "id": "clothing-m107-m219",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 128,
+          "y": 536
+        },
+        {
+          "id": "clothing-m48-m65",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 275,
+          "y": 151
+        },
+        {
+          "id": "clothing-m138-m15",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+          "chance": 70,
+          "x": 51,
+          "y": 27
+        },
+        {
+          "id": "container-m131-m227",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 67,
+          "y": 556
+        },
+        {
+          "id": "container-m151-m224",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here. Always holds: Running Shoes, Light Shell. Always holds: Rifle Ammunition (only in Pilgrim, Voyageur, Stalker).",
+          "x": 19,
+          "y": 548
+        },
+        {
+          "id": "container-m123-m224",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 87,
+          "y": 547
+        },
+        {
+          "id": "container-m116-m223",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Candy Bar.",
+          "x": 107,
+          "y": 547
+        },
+        {
+          "id": "container-m107-m221",
+          "type": "container",
+          "name": "Drawer",
+          "x": 129,
+          "y": 542
+        },
+        {
+          "id": "container-m126-m195",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 82,
+          "y": 475
+        },
+        {
+          "id": "container-m151-m190",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here.",
+          "x": 18,
+          "y": 464
+        },
+        {
+          "id": "container-m126-m187",
+          "type": "container",
+          "name": "Drawer",
+          "x": 81,
+          "y": 455
+        },
+        {
+          "id": "container-m151-m184",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here. Always holds: Book. Always holds: Herbal Tea, Newsprint.",
+          "x": 18,
+          "y": 448
+        },
+        {
+          "id": "container-m126-m178",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Book.",
+          "x": 81,
+          "y": 433
+        },
+        {
+          "id": "container-m152-m177",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 15,
+          "y": 431
+        },
+        {
+          "id": "container-m51-m168",
+          "type": "container",
+          "name": "Drawer",
+          "x": 268,
+          "y": 409
+        },
+        {
+          "id": "container-m94-m167",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here.",
+          "x": 160,
+          "y": 406
+        },
+        {
+          "id": "container-m137-m158",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 53,
+          "y": 384
+        },
+        {
+          "id": "container-m149-m146",
+          "type": "container",
+          "name": "Locker",
+          "description": "Always holds: Sport Vest.",
+          "x": 22,
+          "y": 354
+        },
+        {
+          "id": "container-m149-m121",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here.",
+          "x": 22,
+          "y": 291
+        },
+        {
+          "id": "container-m125-m119",
+          "type": "container",
+          "name": "Drawer",
+          "x": 83,
+          "y": 286
+        },
+        {
+          "id": "container-m82-m118",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here. Always holds: Cotton Toque, Newsprint Roll (only in Pilgrim, Voyageur, Stalker).",
+          "x": 190,
+          "y": 284
+        },
+        {
+          "id": "container-m108-m118",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here. Always holds: Driving Gloves.",
+          "x": 125,
+          "y": 284
+        },
+        {
+          "id": "container-m90-m118",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Candy Bar.",
+          "x": 171,
+          "y": 283
+        },
+        {
+          "id": "container-m99-m117",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Stacy's Grape Soda (only in Pilgrim, Voyageur, Stalker), Book.",
+          "x": 149,
+          "y": 280
+        },
+        {
+          "id": "container-m116-m117",
+          "type": "container",
+          "name": "Drawer",
+          "x": 105,
+          "y": 280
+        },
+        {
+          "id": "container-m152-m115",
+          "type": "container",
+          "name": "Medical Supply Locker",
+          "x": 16,
+          "y": 276
+        },
+        {
+          "id": "container-m119-m101",
+          "type": "container",
+          "name": "Drawer",
+          "x": 99,
+          "y": 241
+        },
+        {
+          "id": "container-m92-m101",
+          "type": "container",
+          "name": "Drawer",
+          "x": 165,
+          "y": 241
+        },
+        {
+          "id": "container-m110-m101",
+          "type": "container",
+          "name": "Drawer",
+          "x": 121,
+          "y": 241
+        },
+        {
+          "id": "container-m83-m101",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Newsprint Roll (only in Pilgrim, Voyageur, Stalker), Tin of Coffee.",
+          "x": 187,
+          "y": 241
+        },
+        {
+          "id": "container-m100-m100",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 146,
+          "y": 238
+        },
+        {
+          "id": "container-m127-m100",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 79,
+          "y": 237
+        },
+        {
+          "id": "container-m145-m97",
+          "type": "container",
+          "name": "File Cabinet",
+          "x": 33,
+          "y": 232
+        },
+        {
+          "id": "container-m150-m84",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "3 of them here.",
+          "x": 21,
+          "y": 198
+        },
+        {
+          "id": "container-m151-m78",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "3 of them here.",
+          "x": 19,
+          "y": 182
+        },
+        {
+          "id": "container-m146-m67",
+          "type": "container",
+          "name": "Drawer",
+          "x": 30,
+          "y": 157
+        },
+        {
+          "id": "container-m146-m59",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Candy Bar.",
+          "x": 30,
+          "y": 135
+        },
+        {
+          "id": "container-m94-m54",
+          "type": "container",
+          "name": "Drawer",
+          "x": 160,
+          "y": 124
+        },
+        {
+          "id": "container-m85-m54",
+          "type": "container",
+          "name": "Drawer",
+          "x": 182,
+          "y": 124
+        },
+        {
+          "id": "container-m78-m54",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here. Always holds: Cotton Toque.",
+          "x": 201,
+          "y": 123
+        },
+        {
+          "id": "container-m146-m51",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 30,
+          "y": 115
+        },
+        {
+          "id": "container-m53-m49",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 263,
+          "y": 110
+        },
+        {
+          "id": "fire-and-light-m96-m171",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 154,
+          "y": 415
+        },
+        {
+          "id": "fire-and-light-m61-m38",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 242,
+          "y": 84
+        },
+        {
+          "id": "firearm-m98-m120",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15
+          },
+          "x": 151,
+          "y": 288
+        },
+        {
+          "id": "food-m77-m81",
+          "type": "food",
+          "name": "Water Bottle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 203,
+          "y": 192
+        },
+        {
+          "id": "medicine-m131-m196",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 68,
+          "y": 478
+        },
+        {
+          "id": "supplies-m153-m206",
+          "type": "supplies",
+          "name": "Book",
+          "description": "2 of them here.",
+          "x": 13,
+          "y": 503
+        },
+        {
+          "id": "supplies-m122-m182",
+          "type": "supplies",
+          "name": "Book",
+          "x": 90,
+          "y": 442
+        },
+        {
+          "id": "supplies-m128-m99",
+          "type": "supplies",
+          "name": "Book",
+          "x": 75,
+          "y": 235
+        },
+        {
+          "id": "supplies-m59-m23",
+          "type": "supplies",
+          "name": "Frontier Shooting Guide",
+          "x": 247,
+          "y": 46
+        },
+        {
+          "id": "tool-m151-m152",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 17,
+          "y": 369
+        },
+        {
+          "id": "tool-m77-m119",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 203,
+          "y": 286
+        },
+        {
+          "id": "tool-m115-m103",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 107,
+          "y": 246
+        },
+        {
+          "id": "tool-m95-m54",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 157,
+          "y": 123
+        },
+        {
+          "id": "tool-m63-m18",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 238,
+          "y": 34
+        },
+        {
+          "id": "workbench-m50-m163",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 270,
+          "y": 396
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/dam/ground.svg",
+        "width": 1299,
+        "height": 1437
+      },
+      "stairs": [
+        {
+          "to": "lower",
+          "x": 1269,
+          "y": 886
+        },
+        {
+          "to": "upper",
+          "x": 458,
+          "y": 168
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-m259-m312",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 21,
+          "y": 882
+        },
+        {
+          "id": "ammunition-99-m266",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 916,
+          "y": 767
+        },
+        {
+          "id": "ammunition-51-m194",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 797,
+          "y": 587
+        },
+        {
+          "id": "ammunition-117-m179",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 962,
+          "y": 550
+        },
+        {
+          "id": "ammunition-m185-m138",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 207,
+          "y": 446
+        },
+        {
+          "id": "ammunition-m28-m104",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 599,
+          "y": 363
+        },
+        {
+          "id": "ammunition-72-m82",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 848,
+          "y": 307
+        },
+        {
+          "id": "ammunition-56-m34",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 810,
+          "y": 186
+        },
+        {
+          "id": "clothing-m256-m287",
+          "type": "clothing",
+          "name": "Trousers",
+          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Snow Pants, Work Pants.",
+          "chance": 60,
+          "x": 30,
+          "y": 819
+        },
+        {
+          "id": "clothing-m189-m132",
+          "type": "clothing",
+          "name": "Trail Boots",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 198,
+          "y": 433
+        },
+        {
+          "id": "clothing-m52-m99",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Fleece Mittens, Gauntlets, Wool Mittens, Work Gloves.",
+          "chance": 65,
+          "x": 540,
+          "y": 350
+        },
+        {
+          "id": "clothing-m12-m24",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 638,
+          "y": 161
+        },
+        {
+          "id": "container-m259-m483",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 60,
+          "x": 22,
+          "y": 1309
+        },
+        {
+          "id": "container-233-m279",
+          "type": "container",
+          "name": "Locker",
+          "description": "Always holds: Lantern Fuel.",
+          "x": 1252,
+          "y": 801
+        },
+        {
+          "id": "container-m10-m269",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 645,
+          "y": 776
+        },
+        {
+          "id": "container-113-m218",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 951,
+          "y": 648
+        },
+        {
+          "id": "container-113-m211",
+          "type": "container",
+          "name": "Drawer",
+          "x": 951,
+          "y": 630
+        },
+        {
+          "id": "container-m123-m207",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here.",
+          "x": 363,
+          "y": 620
+        },
+        {
+          "id": "container-113-m203",
+          "type": "container",
+          "name": "Drawer",
+          "x": 951,
+          "y": 610
+        },
+        {
+          "id": "container-m96-m198",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 429,
+          "y": 597
+        },
+        {
+          "id": "container-111-m192",
+          "type": "container",
+          "name": "Drawer",
+          "x": 947,
+          "y": 583
+        },
+        {
+          "id": "container-m96-m190",
+          "type": "container",
+          "name": "Drawer",
+          "x": 428,
+          "y": 578
+        },
+        {
+          "id": "container-m96-m181",
+          "type": "container",
+          "name": "Drawer",
+          "x": 428,
+          "y": 556
+        },
+        {
+          "id": "container-m122-m180",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "3 of them here.",
+          "x": 365,
+          "y": 551
+        },
+        {
+          "id": "container-27-m175",
+          "type": "container",
+          "name": "First Aid Kit",
+          "x": 737,
+          "y": 540
+        },
+        {
+          "id": "container-90-m168",
+          "type": "container",
+          "name": "Locker",
+          "description": "3 of them here. Always holds: 2 Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "x": 894,
+          "y": 521
+        },
+        {
+          "id": "container-m158-m138",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 274,
+          "y": 446
+        },
+        {
+          "id": "container-m170-m136",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 245,
+          "y": 443
+        },
+        {
+          "id": "container-107-m119",
+          "type": "container",
+          "name": "Plastic Container",
+          "x": 936,
+          "y": 401
+        },
+        {
+          "id": "container-m103-m104",
+          "type": "container",
+          "name": "Metal Container",
+          "x": 411,
+          "y": 362
+        },
+        {
+          "id": "container-m29-m104",
+          "type": "container",
+          "name": "Locker",
+          "x": 596,
+          "y": 362
+        },
+        {
+          "id": "container-90-m79",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 893,
+          "y": 301
+        },
+        {
+          "id": "container-m179-m58",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 223,
+          "y": 248
+        },
+        {
+          "id": "container-62-m54",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Rifle Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "x": 823,
+          "y": 238
+        },
+        {
+          "id": "container-m44-m54",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 560,
+          "y": 236
+        },
+        {
+          "id": "container-m92-m52",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here.",
+          "x": 439,
+          "y": 232
+        },
+        {
+          "id": "container-42-m50",
+          "type": "container",
+          "name": "File Cabinet",
+          "description": "4 of them here.",
+          "x": 775,
+          "y": 228
+        },
+        {
+          "id": "container-m8-m40",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "x": 650,
+          "y": 201
+        },
+        {
+          "id": "container-55-m38",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here. Always holds: Down Vest.",
+          "x": 807,
+          "y": 197
+        },
+        {
+          "id": "container-m7-m32",
+          "type": "container",
+          "name": "Drawer",
+          "x": 651,
+          "y": 182
+        },
+        {
+          "id": "container-m7-m23",
+          "type": "container",
+          "name": "Drawer",
+          "x": 651,
+          "y": 160
+        },
+        {
+          "id": "container-m26-m7",
+          "type": "container",
+          "name": "Trash Can",
+          "x": 605,
+          "y": 120
+        },
+        {
+          "id": "container-m25-11",
+          "type": "container",
+          "name": "Briefcase",
+          "x": 608,
+          "y": 74
+        },
+        {
+          "id": "container-40-32",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 60,
+          "x": 769,
+          "y": 22
+        },
+        {
+          "id": "door-16-39",
+          "type": "door",
+          "name": "Way out",
+          "x": 709,
+          "y": 4
+        },
+        {
+          "id": "fire-and-light-84-m482",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 880,
+          "y": 1308
+        },
+        {
+          "id": "fire-and-light-m2-m372",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 663,
+          "y": 1032
+        },
+        {
+          "id": "fire-and-light-m259-m300",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 22,
+          "y": 851
+        },
+        {
+          "id": "fire-and-light-m259-m295",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 23,
+          "y": 838
+        },
+        {
+          "id": "fire-and-light-m2-m269",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 664,
+          "y": 774
+        },
+        {
+          "id": "fire-and-light-61-m261",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 70,
+          "x": 822,
+          "y": 755
+        },
+        {
+          "id": "fire-and-light-20-m225",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 719,
+          "y": 664
+        },
+        {
+          "id": "fire-and-light-81-m115",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 871,
+          "y": 388
+        },
+        {
+          "id": "fire-and-light-m90-m114",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 443,
+          "y": 387
+        },
+        {
+          "id": "fire-and-light-116-m87",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 90,
+          "x": 959,
+          "y": 320
+        },
+        {
+          "id": "fire-and-light-m61-m27",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["interloper", "misery"],
+          "x": 517,
+          "y": 170
+        },
+        {
+          "id": "fire-and-light-57-8",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 811,
+          "y": 83
+        },
+        {
+          "id": "firearm-m258-m338",
+          "type": "firearm",
+          "name": "Hunting Rifle",
+          "description": "A special version of it with the expansion that adds one.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 23,
+          "y": 947
+        },
+        {
+          "id": "food-m261-m477",
+          "type": "food",
+          "name": "Snack",
+          "description": "1 of: Beef Jerky, Energy Bar, Salty Crackers.",
+          "chance": 80,
+          "x": 16,
+          "y": 1296
+        },
+        {
+          "id": "food-m257-m448",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 70,
+          "x": 26,
+          "y": 1221
+        },
+        {
+          "id": "food-m39-m217",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 572,
+          "y": 644
+        },
+        {
+          "id": "food-67-m194",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 55,
+          "x": 836,
+          "y": 586
+        },
+        {
+          "id": "food-113-m71",
+          "type": "food",
+          "name": "Jerry Can",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 951,
+          "y": 280
+        },
+        {
+          "id": "hatchet-m247-m487",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 53,
+          "y": 1318
+        },
+        {
+          "id": "medicine-m253-m483",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 37,
+          "y": 1309
+        },
+        {
+          "id": "medicine-114-m213",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 953,
+          "y": 634
+        },
+        {
+          "id": "medicine-66-m55",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 835,
+          "y": 240
+        },
+        {
+          "id": "safe-115-m267",
+          "type": "safe",
+          "name": "Safe",
+          "description": "Always holds: Cash, Magnifying Lens (only in Pilgrim, Voyageur, Stalker).",
+          "x": 956,
+          "y": 770
+        },
+        {
+          "id": "supplies-37-m227",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 761,
+          "y": 671
+        },
+        {
+          "id": "supplies-m38-m227",
+          "type": "supplies",
+          "name": "Water Purification Tablets",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 573,
+          "y": 670
+        },
+        {
+          "id": "supplies-37-m227-2",
+          "type": "supplies",
+          "name": "Book",
+          "x": 761,
+          "y": 670
+        },
+        {
+          "id": "supplies-27-m227",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 736,
+          "y": 669
+        },
+        {
+          "id": "supplies-113-m221",
+          "type": "supplies",
+          "name": "Frontier Shooting Guide",
+          "x": 952,
+          "y": 654
+        },
+        {
+          "id": "supplies-37-m221",
+          "type": "supplies",
+          "name": "Book",
+          "x": 763,
+          "y": 654
+        },
+        {
+          "id": "supplies-111-m219",
+          "type": "supplies",
+          "name": "Book",
+          "x": 947,
+          "y": 650
+        },
+        {
+          "id": "supplies-32-m183",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 749,
+          "y": 559
+        },
+        {
+          "id": "tool-m8-m238",
+          "type": "tool",
+          "name": "Simple Tools",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 648,
+          "y": 697
+        },
+        {
+          "id": "tool-m93-m224",
+          "type": "tool",
+          "name": "Simple Tools",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 437,
+          "y": 663
+        },
+        {
+          "id": "tool-m39-m216",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 571,
+          "y": 641
+        },
+        {
+          "id": "tool-m66-m119",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 504,
+          "y": 400
+        },
+        {
+          "id": "tool-m187-m107",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 202,
+          "y": 371
+        },
+        {
+          "id": "tool-m35-m107",
+          "type": "tool",
+          "name": "Spray Paint",
+          "x": 582,
+          "y": 369
+        },
+        {
+          "id": "tool-116-m91",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 958,
+          "y": 328
+        },
+        {
+          "id": "tool-m186-m59",
+          "type": "tool",
+          "name": "Prybar",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 203,
+          "y": 249
+        },
+        {
+          "id": "tool-110-m52",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 944,
+          "y": 231
+        },
+        {
+          "id": "tool-98-m51",
+          "type": "tool",
+          "name": "Simple Tools",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 915,
+          "y": 229
+        },
+        {
+          "id": "wood-96-m486",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 910,
+          "y": 1317
+        },
+        {
+          "id": "wood-89-m479",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 892,
+          "y": 1298
+        },
+        {
+          "id": "wood-99-m478",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 916,
+          "y": 1298
+        },
+        {
+          "id": "workbench-112-m187",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 949,
+          "y": 570
+        },
+        {
+          "id": "workbench-56-m54",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 810,
+          "y": 236
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "kind": "lower",
+      "plan": {
+        "src": "interiors/dam/lower.svg",
+        "width": 1299,
+        "height": 1437
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 1224,
+          "y": 914
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-122-m302",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 974,
+          "y": 856
+        },
+        {
+          "id": "ammunition-m100-m11",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 418,
+          "y": 129
+        },
+        {
+          "id": "clothing-m92-m23",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 438,
+          "y": 161
+        },
+        {
+          "id": "corpse-98-m186",
+          "type": "corpse",
+          "name": "Corpse",
+          "chance": 70,
+          "x": 913,
+          "y": 567
+        },
+        {
+          "id": "door-212-m473",
+          "type": "door",
+          "name": "Way out",
+          "x": 1200,
+          "y": 1286
+        },
+        {
+          "id": "fire-and-light-74-m387",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 855,
+          "y": 1070
+        },
+        {
+          "id": "fire-and-light-242-m362",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 1275,
+          "y": 1008
+        },
+        {
+          "id": "fire-and-light-68-m190",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 840,
+          "y": 577
+        },
+        {
+          "id": "food-68-m381",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 55,
+          "x": 838,
+          "y": 1054
+        },
+        {
+          "id": "food-245-m361",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 1281,
+          "y": 1004
+        },
+        {
+          "id": "medicine-103-m187",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 926,
+          "y": 570
+        },
+        {
+          "id": "medicine-103-m185",
+          "type": "medicine",
+          "name": "Painkillers",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 926,
+          "y": 564
+        },
+        {
+          "id": "stove-m176-m359",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 230,
+          "y": 998
+        },
+        {
+          "id": "supplies-93-m469",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 901,
+          "y": 1276
+        },
+        {
+          "id": "supplies-m151-m403",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 291,
+          "y": 1108
+        },
+        {
+          "id": "tool-m109-m470",
+          "type": "tool",
+          "name": "Simple Tools",
+          "random": {
+            "kind": "spots",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 396,
+          "y": 1278
+        },
+        {
+          "id": "tool-91-m186",
+          "type": "tool",
+          "name": "Can Opener",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 897,
+          "y": 567
+        },
+        {
+          "id": "tool-m70-m25",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 494,
+          "y": 165
+        },
+        {
+          "id": "wood-m182-m359",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 214,
+          "y": 999
+        },
+        {
+          "id": "wood-m162-m347",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 264,
+          "y": 970
+        }
+      ]
+    }
+  ]
+}

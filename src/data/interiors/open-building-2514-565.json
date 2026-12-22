@@ -1,0 +1,172 @@
+{
+  "id": "open-building-2514-565",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-2514-565/ground.svg",
+        "width": 190,
+        "height": 178
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-25159-5645",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 158,
+          "y": 126
+        },
+        {
+          "id": "ammunition-25158-5660",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18
+          },
+          "x": 154,
+          "y": 50
+        },
+        {
+          "id": "archery-25129-5644",
+          "type": "archery",
+          "name": "Simple Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 5,
+          "y": 127
+        },
+        {
+          "id": "corpse-25138-5643",
+          "type": "corpse",
+          "name": "Corpse",
+          "chance": 50,
+          "x": 49,
+          "y": 132
+        },
+        {
+          "id": "firearm-25134-5646",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 31,
+          "y": 117
+        },
+        {
+          "id": "food-25157-5641",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 55,
+          "x": 146,
+          "y": 144
+        },
+        {
+          "id": "food-25159-5642",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 50,
+          "x": 154,
+          "y": 141
+        },
+        {
+          "id": "food-25158-5646",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 60,
+          "x": 150,
+          "y": 120
+        },
+        {
+          "id": "supplies-25154-5641",
+          "type": "supplies",
+          "name": "Insulated Flask",
+          "random": {
+            "kind": "spots",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 130,
+          "y": 147
+        },
+        {
+          "id": "supplies-25155-5647",
+          "type": "supplies",
+          "name": "Stay On Target",
+          "x": 135,
+          "y": 115
+        },
+        {
+          "id": "supplies-25152-5648",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 123,
+          "y": 109
+        },
+        {
+          "id": "supplies-25156-5651",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 144,
+          "y": 98
+        },
+        {
+          "id": "tool-25142-5641",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "of": 7,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 70,
+          "y": 144
+        }
+      ]
+    }
+  ]
+}

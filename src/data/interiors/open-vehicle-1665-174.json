@@ -1,0 +1,148 @@
+{
+  "id": "open-vehicle-1665-174",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1665-174/ground.svg",
+        "width": 313,
+        "height": 158
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-16654-1742",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 79
+        },
+        {
+          "id": "clothing-16660-1746",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Baseball Cap, Cardboard Matches, Cotton Scarf, Cotton Toque, Driving Gloves, Fishing Tackle, Fleece Mittens, Wool Toque.",
+          "chance": 35,
+          "x": 197,
+          "y": 78
+        },
+        {
+          "id": "collectible-16652-1737",
+          "type": "collectible",
+          "name": "Note",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 140,
+          "y": 96
+        },
+        {
+          "id": "container-16674-1756",
+          "type": "container",
+          "name": "Trunk",
+          "x": 284,
+          "y": 71
+        },
+        {
+          "id": "container-16641-1741",
+          "type": "container",
+          "name": "Glove Box",
+          "x": 103,
+          "y": 53
+        },
+        {
+          "id": "fire-and-light-16640-1742",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare.",
+          "chance": 20,
+          "x": 101,
+          "y": 47
+        },
+        {
+          "id": "food-16645-1736",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 107,
+          "y": 84
+        },
+        {
+          "id": "food-16642-1736",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "chance": 35,
+          "x": 96,
+          "y": 78
+        },
+        {
+          "id": "food-16639-1743",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Accelerant, Antibiotics, Antiseptic, Go! Energy Drink, Lantern Fuel, Orange Soda, Painkillers, Recycled Can, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 35,
+          "x": 99,
+          "y": 38
+        },
+        {
+          "id": "supplies-16635-1726",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 40,
+          "y": 106
+        },
+        {
+          "id": "supplies-16656-1742",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1 of: Book, Cloth, Cured Leather, Firelog, Flare, Newsprint, Newsprint Roll, Scrap Metal, Water Purification Tablets.",
+          "chance": 35,
+          "x": 171,
+          "y": 83
+        },
+        {
+          "id": "tool-16653-1744",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 165,
+          "y": 69
+        },
+        {
+          "id": "tool-16655-1745",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 174,
+          "y": 69
+        },
+        {
+          "id": "tool-16641-1741",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 103,
+          "y": 56
+        }
+      ]
+    }
+  ]
+}
