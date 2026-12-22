@@ -131,7 +131,7 @@ test('can be installed', async ({ page }) => {
 test('stores only the maps that the player chooses, until they are removed', async ({ page }) => {
   await openAndStore(page, site.url + selectionSearch(region.id));
   await saveMap(page, region.name);
-  const summary = page.getByText(offline.summary(1, 3));
+  const summary = page.getByText(offline.summary(1, 4));
   await expect(summary).toBeVisible();
 
   // The choice is still there on the next visit, and another map was never stored.

@@ -1,0 +1,78 @@
+{
+  "id": "open-vehicle-743-1136",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-743-1136/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-7434-11349",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "45362684",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 52,
+          "y": 232
+        },
+        {
+          "id": "bed-7428-11363",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-7436-11350",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 55,
+          "y": 220
+        },
+        {
+          "id": "firearm-7440-11353",
+          "type": "firearm",
+          "name": "Distress Pistol",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "45362684",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 78,
+          "y": 222
+        },
+        {
+          "id": "food-7435-11353",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Newsprint Roll, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 50,
+          "x": 70,
+          "y": 219
+        }
+      ]
+    }
+  ]
+}

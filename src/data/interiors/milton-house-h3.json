@@ -1,0 +1,251 @@
+{
+  "id": "milton-house-h3",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/milton-house-h3/ground.svg",
+        "width": 433,
+        "height": 414
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m18-m18",
+          "type": "bed",
+          "name": "Bed",
+          "x": 192,
+          "y": 298
+        },
+        {
+          "id": "clothing-3-m8",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 299,
+          "y": 249
+        },
+        {
+          "id": "clothing-23-m6",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Driving Gloves, Fleece Mittens, Gauntlets, Wool Mittens, Work Gloves.",
+          "chance": 75,
+          "x": 400,
+          "y": 238
+        },
+        {
+          "id": "container-m41-m22",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "a4535bb4",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "back-pack-42947c",
+          "x": 79,
+          "y": 318
+        },
+        {
+          "id": "container-4-18",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-00fbee",
+          "x": 304,
+          "y": 116
+        },
+        {
+          "id": "container-m12-31",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "a4535bb4",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "metal-box-00fbee",
+          "x": 226,
+          "y": 54
+        },
+        {
+          "id": "container-m30-31",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "a4535bb4",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-501c29",
+          "x": 133,
+          "y": 50
+        },
+        {
+          "id": "door-m52-9",
+          "type": "door",
+          "name": "Way out",
+          "x": 22,
+          "y": 161
+        },
+        {
+          "id": "door-12-37",
+          "type": "door",
+          "name": "Way out",
+          "x": 343,
+          "y": 22
+        },
+        {
+          "id": "fire-and-light-m11-18",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 228,
+          "y": 118
+        },
+        {
+          "id": "firearm-m11-m30",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 227,
+          "y": 357
+        },
+        {
+          "id": "food-m15-m33",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 70,
+          "x": 210,
+          "y": 372
+        },
+        {
+          "id": "food-19-m32",
+          "type": "food",
+          "name": "Jerry Can",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 379,
+          "y": 366
+        },
+        {
+          "id": "food-m8-m27",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Summit Soda, Tin of Sardines.",
+          "x": 243,
+          "y": 344
+        },
+        {
+          "id": "supplies-m27-m32",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 149,
+          "y": 366
+        },
+        {
+          "id": "supplies-m42-m28",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 76,
+          "y": 346
+        },
+        {
+          "id": "supplies-23-m6",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Fresh Leather.",
+          "chance": 75,
+          "x": 399,
+          "y": 238
+        },
+        {
+          "id": "supplies-m16-m5",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 205,
+          "y": 232
+        },
+        {
+          "id": "supplies-4-25",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 303,
+          "y": 83
+        },
+        {
+          "id": "supplies-m42-30",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "x": 72,
+          "y": 57
+        },
+        {
+          "id": "supplies-22-32",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 395,
+          "y": 48
+        },
+        {
+          "id": "tool-m48-m19",
+          "type": "tool",
+          "name": "Tools",
+          "description": "1 of: Quality Tools, Simple Tools.",
+          "chance": 60,
+          "x": 43,
+          "y": 301
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import mountainTown from '../src/data/regions/mountain-town.json' with { type: 'json' };
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import region from './regions/sample-region.json' with { type: 'json' };
@@ -23,25 +24,29 @@ test('an exit opens the region behind it, or says that it has no map yet', async
   await expect(page).toHaveURL(new RegExp(`region=${open.region}`));
 });
 
-test('the way between two game regions leads to the exit on the other side', async ({ page }) => {
-  const exitTo = (from: typeof mysteryLake | typeof pleasantValley, id: string) => {
-    const markers: { id: string; leadsTo?: { region: string }[] }[] = from.markers;
-    return markers.find(({ leadsTo }) => leadsTo?.some((to) => to.region === id))?.id;
-  };
-  const start = exitTo(pleasantValley, mysteryLake.id);
-  await page.goto(selectionSearch(pleasantValley.id, start));
-  const card = page.locator('.leaflet-popup-content');
-  await card.getByRole('button', { name: text.connections.open(mysteryLake.name) }).click();
-  await expect(page).toHaveURL(new RegExp(`marker=${exitTo(mysteryLake, pleasantValley.id)}$`));
-  await card.getByRole('button', { name: text.connections.open(pleasantValley.name) }).click();
-  await expect(page).toHaveURL(new RegExp(`marker=${start}$`));
-});
+for (const neighbour of [pleasantValley, mountainTown]) {
+  test(`the way from ${neighbour.name} to ${mysteryLake.name} leads to the exit on the other side`, async ({
+    page,
+  }) => {
+    const exitTo = (
+      { markers }: { markers: { id: string; leadsTo?: { region: string }[] }[] },
+      id: string,
+    ) => markers.find(({ leadsTo }) => leadsTo?.some((to) => to.region === id))?.id;
+    const start = exitTo(neighbour, mysteryLake.id);
+    await page.goto(selectionSearch(neighbour.id, start));
+    const card = page.locator('.leaflet-popup-content');
+    await card.getByRole('button', { name: text.connections.open(mysteryLake.name) }).click();
+    await expect(page).toHaveURL(new RegExp(`marker=${exitTo(mysteryLake, neighbour.id)}$`));
+    await card.getByRole('button', { name: text.connections.open(neighbour.name) }).click();
+    await expect(page).toHaveURL(new RegExp(`marker=${start}$`));
+  });
+}
 
 test('the overview lists the regions and opens their exits', async ({ page }) => {
   await openSidebar(page);
   await page.getByRole('button', { name: text.connections.title }).click();
   const overview = page.getByRole('dialog', { name: text.connections.title });
-  await expect(overview.getByRole('heading', { level: 3 })).toHaveCount(3);
+  await expect(overview.getByRole('heading', { level: 3 })).toHaveCount(4);
   await overview
     .getByRole('region', { name: region.name })
     .getByRole('button', { name: 'East tunnel' })

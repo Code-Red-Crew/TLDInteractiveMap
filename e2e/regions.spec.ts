@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import mountainTown from '../src/data/regions/mountain-town.json' with { type: 'json' };
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
@@ -44,16 +45,18 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
   await expect(mapImage(page)).toBeVisible();
 });
 
-test('switches between the game regions', async ({ page }) => {
-  await page.goto('./');
-  await openSidebar(page);
-  await choose(
-    page.getByRole('combobox', { name: text.sidebar.region, exact: true }),
-    pleasantValley.name,
-  );
-  await expect(mapImage(page)).toHaveAttribute('src', addressOf(pleasantValley.image.src));
-  await expect(mapImage(page)).toHaveJSProperty('naturalWidth', pleasantValley.image.width / 2);
-});
+for (const region of [pleasantValley, mountainTown]) {
+  test(`switches to ${region.name}`, async ({ page }) => {
+    await page.goto('./');
+    await openSidebar(page);
+    await choose(
+      page.getByRole('combobox', { name: text.sidebar.region, exact: true }),
+      region.name,
+    );
+    await expect(mapImage(page)).toHaveAttribute('src', addressOf(region.image.src));
+    await expect(mapImage(page)).toHaveJSProperty('naturalWidth', region.image.width / 2);
+  });
+}
 
 test('downloads a region when it is opened, and the search when it is used', async ({ page }) => {
   const requested: string[] = [];

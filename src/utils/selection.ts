@@ -1,3 +1,4 @@
+import { FIRST_REGION_ID } from '../constants/map';
 import { FLOOR_PARAM, ITEM_PARAM, MARKER_PARAM, REGION_PARAM } from '../constants/url';
 import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
@@ -16,13 +17,14 @@ export interface IndoorSpot {
   itemId?: string;
 }
 
-/** The region that the address points to. Without a known one, the first. Undefined only without regions. */
+/** The region that the address points to. Without a known one, the map to open first. Undefined only without regions. */
 export function findRegion<R extends { id: string }>(
   search: string,
   regions: readonly R[],
 ): R | undefined {
   const linkedId = new URLSearchParams(search).get(REGION_PARAM);
-  return regions.find(({ id }) => id === linkedId) ?? regions[0];
+  const withId = (wanted: string | null) => regions.find(({ id }) => id === wanted);
+  return withId(linkedId) ?? withId(FIRST_REGION_ID) ?? regions[0];
 }
 
 /**

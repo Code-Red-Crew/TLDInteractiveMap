@@ -1,0 +1,469 @@
+{
+  "id": "milton-house-f1",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "loft",
+      "kind": "loft",
+      "plan": {
+        "src": "interiors/milton-house-f1/loft.svg",
+        "width": 599,
+        "height": 414
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 428,
+          "y": 173
+        }
+      ],
+      "markers": [
+        {
+          "id": "clothing-m31-m16",
+          "type": "clothing",
+          "name": "Thermal Underwear",
+          "chance": {
+            "pilgrim": 55,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 130,
+          "y": 289
+        },
+        {
+          "id": "clothing-m41-16",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Down Vest, Light Shell, Simple Parka, Sport Vest, Windbreaker.",
+          "chance": 70,
+          "x": 77,
+          "y": 127
+        },
+        {
+          "id": "container-8-m20",
+          "type": "container",
+          "name": "Plastic Container",
+          "loot": "plastic-box-501c29",
+          "x": 322,
+          "y": 306
+        },
+        {
+          "id": "fire-and-light-18-m14",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 376,
+          "y": 277
+        },
+        {
+          "id": "medicine-m38-7",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ab3d0420",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 93,
+          "y": 173
+        },
+        {
+          "id": "supplies-m15-m22",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 210,
+          "y": 315
+        },
+        {
+          "id": "supplies-13-m2",
+          "type": "supplies",
+          "name": "Cloth",
+          "x": 350,
+          "y": 216
+        },
+        {
+          "id": "supplies-16-22",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint.",
+          "x": 364,
+          "y": 99
+        },
+        {
+          "id": "tool-m11-m3",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 228,
+          "y": 223
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/milton-house-f1/ground.svg",
+        "width": 599,
+        "height": 414
+      },
+      "stairs": [
+        {
+          "to": "loft",
+          "x": 548,
+          "y": 327
+        }
+      ],
+      "markers": [
+        {
+          "id": "clothing-51-m34",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 537,
+          "y": 378
+        },
+        {
+          "id": "clothing-11-m24",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Leather Shoes, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "chance": 80,
+          "x": 337,
+          "y": 326
+        },
+        {
+          "id": "clothing-m11-32",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 229,
+          "y": 47
+        },
+        {
+          "id": "container-m38-m34",
+          "type": "container",
+          "name": "Cabinet",
+          "description": "2 of them here. Always holds: Tin of Sardines.",
+          "loot": "kitchen-cupboard-ba8165",
+          "x": 95,
+          "y": 375
+        },
+        {
+          "id": "container-m32-m34",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-38d66e",
+          "x": 126,
+          "y": 375
+        },
+        {
+          "id": "container-m28-m29",
+          "type": "container",
+          "name": "Cabinet",
+          "description": "Always holds: Tin of Coffee.",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 145,
+          "y": 350
+        },
+        {
+          "id": "container-m43-m26",
+          "type": "container",
+          "name": "Cabinet",
+          "description": "Always holds: Dog Food.",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 69,
+          "y": 336
+        },
+        {
+          "id": "container-m43-m20",
+          "type": "container",
+          "name": "Cabinet",
+          "description": "Always holds: Cloth, Wood Matches.",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 69,
+          "y": 306
+        },
+        {
+          "id": "container-m43-m8",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 69,
+          "y": 245
+        },
+        {
+          "id": "container-m31-m6",
+          "type": "container",
+          "name": "Oven",
+          "loot": "oven-54e493",
+          "x": 128,
+          "y": 238
+        },
+        {
+          "id": "container-m2-m6",
+          "type": "container",
+          "name": "Fridge",
+          "description": "Always holds: Rabbit (Cooked).",
+          "loot": "fridge-f5f7e2",
+          "x": 275,
+          "y": 236
+        },
+        {
+          "id": "container-m2-m6-2",
+          "type": "container",
+          "name": "Freezer",
+          "loot": "freezer-eeb4ee",
+          "x": 275,
+          "y": 236
+        },
+        {
+          "id": "container-m38-1",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-38d66e",
+          "x": 93,
+          "y": 204
+        },
+        {
+          "id": "container-m32-1",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-469561",
+          "x": 124,
+          "y": 204
+        },
+        {
+          "id": "container-m32-33",
+          "type": "container",
+          "name": "Briefcase",
+          "loot": "briefcase-9075ce",
+          "x": 126,
+          "y": 43
+        },
+        {
+          "id": "container-m23-37",
+          "type": "container",
+          "name": "Medicine Shelf",
+          "loot": "first-aid-kit-bebea2",
+          "x": 168,
+          "y": 21
+        },
+        {
+          "id": "door-58-26",
+          "type": "door",
+          "name": "Way out",
+          "x": 576,
+          "y": 79
+        },
+        {
+          "id": "fire-and-light-m50-26",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 36,
+          "y": 77
+        },
+        {
+          "id": "food-m38-m35",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "x": 96,
+          "y": 383
+        },
+        {
+          "id": "food-m47-m32",
+          "type": "food",
+          "name": "Hot drink",
+          "description": "1 of: Cup of Coffee, Cup of Herbal Tea.",
+          "chance": 25,
+          "x": 50,
+          "y": 369
+        },
+        {
+          "id": "food-m30-m32",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 135,
+          "y": 365
+        },
+        {
+          "id": "food-m44-m8",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 64,
+          "y": 247
+        },
+        {
+          "id": "food-m49-14",
+          "type": "food",
+          "name": "Rabbit  (Raw)",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 39,
+          "y": 136
+        },
+        {
+          "id": "medicine-m45-1",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ab3d0420",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 60,
+          "y": 202
+        },
+        {
+          "id": "medicine-m49-23",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 37,
+          "y": 93
+        },
+        {
+          "id": "medicine-m21-34",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ab3d0420",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 179,
+          "y": 36
+        },
+        {
+          "id": "supplies-13-m32",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 350,
+          "y": 367
+        },
+        {
+          "id": "supplies-39-m16",
+          "type": "supplies",
+          "name": "Book",
+          "x": 480,
+          "y": 289
+        },
+        {
+          "id": "supplies-28-m4",
+          "type": "supplies",
+          "name": "Book",
+          "x": 422,
+          "y": 229
+        },
+        {
+          "id": "supplies-m22-12",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 176,
+          "y": 148
+        },
+        {
+          "id": "supplies-42-20",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 493,
+          "y": 105
+        },
+        {
+          "id": "tool-m33-2",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 117,
+          "y": 199
+        }
+      ]
+    }
+  ]
+}
