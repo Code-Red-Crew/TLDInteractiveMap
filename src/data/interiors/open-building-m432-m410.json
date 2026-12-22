@@ -1,0 +1,62 @@
+{
+  "id": "open-building-m432-m410",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m432-m410/ground.svg",
+        "width": 210,
+        "height": 222
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "fire-and-light-m4303-m4109",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "random": {
+            "kind": "spots",
+            "group": "1d7443e9",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 170,
+          "y": 173
+        },
+        {
+          "id": "medicine-m4307-m4085",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 143,
+          "y": 54
+        },
+        {
+          "id": "supplies-m4312-m4087",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 122,
+          "y": 65
+        }
+      ]
+    }
+  ]
+}

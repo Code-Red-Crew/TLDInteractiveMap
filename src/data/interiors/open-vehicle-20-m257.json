@@ -1,0 +1,67 @@
+{
+  "id": "open-vehicle-20-m257",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-20-m257/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-192-m2579",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 55,
+          "y": 220
+        },
+        {
+          "id": "food-195-m2580",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 70,
+          "y": 219
+        },
+        {
+          "id": "supplies-202-m2589",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 101,
+          "y": 268
+        },
+        {
+          "id": "tool-197-m2581",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "a2b255b4",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 81,
+          "y": 222
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "wood-cabin-c",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/wood-cabin-c/ground.svg",
+        "width": 468,
+        "height": 440
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m20-m27",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 231,
+          "y": 354
+        },
+        {
+          "id": "ammunition-m13-23",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "5 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 263,
+          "y": 106
+        },
+        {
+          "id": "bed-m52-4",
+          "type": "bed",
+          "name": "Bed",
+          "x": 70,
+          "y": 202
+        },
+        {
+          "id": "clothing-17-6",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 416,
+          "y": 189
+        },
+        {
+          "id": "clothing-m26-10",
+          "type": "clothing",
+          "name": "Sweater",
+          "description": "1 of: Cowichan Sweater, Fisherman's Sweater, Hoodie, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "x": 198,
+          "y": 168
+        },
+        {
+          "id": "container-m48-m5",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-00fbee",
+          "x": 90,
+          "y": 243
+        },
+        {
+          "id": "container-m38-14",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "end-table-b75e07",
+          "x": 141,
+          "y": 148
+        },
+        {
+          "id": "container-18-15",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "wardrobeouter-fac30f",
+          "x": 418,
+          "y": 146
+        },
+        {
+          "id": "door-11-39",
+          "type": "door",
+          "name": "Way out",
+          "x": 386,
+          "y": 25
+        },
+        {
+          "id": "fire-and-light-20-m22",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "291e134b",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 430,
+          "y": 331
+        },
+        {
+          "id": "fire-and-light-m58-m16",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches. Up to 2 of them here.",
+          "chance": 94,
+          "x": 38,
+          "y": 301
+        },
+        {
+          "id": "fire-and-light-m59-m15",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "291e134b",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 37,
+          "y": 295
+        },
+        {
+          "id": "fire-and-light-m8-35",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "291e134b",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 289,
+          "y": 44
+        },
+        {
+          "id": "food-m19-m37",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Can Opener, Herbal Tea, Magnifying Lens, Sewing Kit, Spray Paint, Tin of Coffee.",
+          "chance": 75,
+          "x": 236,
+          "y": 405
+        },
+        {
+          "id": "food-m14-m36",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 75,
+          "x": 262,
+          "y": 398
+        },
+        {
+          "id": "food-m58-m17",
+          "type": "food",
+          "name": "Dog Food",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 38,
+          "y": 304
+        },
+        {
+          "id": "food-m17-9",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Summit Soda.",
+          "x": 243,
+          "y": 174
+        },
+        {
+          "id": "food-m36-15",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 148,
+          "y": 145
+        },
+        {
+          "id": "medicine-m38-18",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Painkillers.",
+          "chance": 75,
+          "x": 141,
+          "y": 132
+        },
+        {
+          "id": "stove-0-m36",
+          "type": "stove",
+          "name": "Rim Grill",
+          "x": 330,
+          "y": 402
+        },
+        {
+          "id": "tool-m18-m35",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ecf06552",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 241,
+          "y": 397
+        },
+        {
+          "id": "tool-m3-m32",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ecf06552",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 317,
+          "y": 381
+        },
+        {
+          "id": "tool-17-m18",
+          "type": "tool",
+          "name": "Fishing Tackle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18
+          },
+          "x": 417,
+          "y": 310
+        },
+        {
+          "id": "wood-14-m37",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 400,
+          "y": 407
+        },
+        {
+          "id": "wood-19-29",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 425,
+          "y": 73
+        },
+        {
+          "id": "wood-18-38",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 422,
+          "y": 29
+        }
+      ]
+    }
+  ]
+}

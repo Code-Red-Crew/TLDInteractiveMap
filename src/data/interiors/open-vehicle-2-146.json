@@ -1,0 +1,72 @@
+{
+  "id": "open-vehicle-2-146",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-2-146/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-23-1456",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "collectible-22-1464",
+          "type": "collectible",
+          "name": "Note",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 105,
+          "y": 128
+        },
+        {
+          "id": "collectible-21-1463",
+          "type": "collectible",
+          "name": "Memento Key",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 100,
+          "y": 128
+        },
+        {
+          "id": "container-19-1467",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-17-1465",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 50,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "supplies-6-1468",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

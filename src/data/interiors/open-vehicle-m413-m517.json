@@ -1,0 +1,109 @@
+{
+  "id": "open-vehicle-m413-m517",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m413-m517/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m4126-m5173",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "container-m4131-m5162",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 108,
+          "y": 55
+        },
+        {
+          "id": "food-m4113-m5191",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "random": {
+            "kind": "spots",
+            "group": "184fb709",
+            "of": 33,
+            "counts": {
+              "pilgrim": 20,
+              "voyageur": 16,
+              "stalker": 12,
+              "interloper": 10,
+              "misery": 10
+            }
+          },
+          "chance": {
+            "pilgrim": 27,
+            "voyageur": 21,
+            "stalker": 16,
+            "interloper": 13,
+            "misery": 13
+          },
+          "x": 269,
+          "y": 105
+        },
+        {
+          "id": "food-m4119-m5183",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "description": "3 of them here.",
+          "random": {
+            "kind": "spots",
+            "group": "184fb709",
+            "of": 33,
+            "counts": {
+              "pilgrim": 20,
+              "voyageur": 16,
+              "stalker": 12,
+              "interloper": 10,
+              "misery": 10
+            }
+          },
+          "chance": {
+            "pilgrim": 53,
+            "voyageur": 43,
+            "stalker": 32,
+            "interloper": 27,
+            "misery": 27
+          },
+          "x": 223,
+          "y": 94
+        },
+        {
+          "id": "food-m4132-m5164",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 50,
+          "x": 109,
+          "y": 70
+        },
+        {
+          "id": "supplies-m4144-m5162",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 101
+        }
+      ]
+    }
+  ]
+}

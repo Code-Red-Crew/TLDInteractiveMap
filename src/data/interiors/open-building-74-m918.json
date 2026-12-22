@@ -1,0 +1,121 @@
+{
+  "id": "open-building-74-m918",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-74-m918/ground.svg",
+        "width": 436,
+        "height": 438
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-748-m9175",
+          "type": "bed",
+          "name": "Bed",
+          "x": 273,
+          "y": 255
+        },
+        {
+          "id": "bed-757-m9150",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "ac33359d",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 368,
+          "y": 161
+        },
+        {
+          "id": "container-729-m9175",
+          "type": "container",
+          "name": "Plastic Container",
+          "loot": "plastic-box-501c29",
+          "x": 187,
+          "y": 210
+        },
+        {
+          "id": "medicine-738-m9203",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 166,
+          "y": 358
+        },
+        {
+          "id": "stove-762-m9188",
+          "type": "stove",
+          "name": "Wood Stove",
+          "x": 307,
+          "y": 342
+        },
+        {
+          "id": "supplies-748-m9201",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 218,
+          "y": 368
+        },
+        {
+          "id": "supplies-747-m9200",
+          "type": "supplies",
+          "name": "Dusting Sulfur",
+          "random": {
+            "kind": "spots",
+            "group": "0f796f1f",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "x": 215,
+          "y": 365
+        },
+        {
+          "id": "tool-758-m9194",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 70,
+          "x": 279,
+          "y": 361
+        },
+        {
+          "id": "wood-713-m9177",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 113,
+          "y": 186
+        },
+        {
+          "id": "wood-728-m9155",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 229,
+          "y": 117
+        }
+      ]
+    }
+  ]
+}
