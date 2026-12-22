@@ -29,7 +29,7 @@ The browser tests need a one-time download: `npx playwright install chromium`.
 ## Project structure
 
 ```
-design/               Source of the link preview image
+design/               Source of the link preview image and the vehicle drawings
 e2e/                  Browser tests
 public/maps/          Map images
 public/interiors/     Plans of the floors of buildings
