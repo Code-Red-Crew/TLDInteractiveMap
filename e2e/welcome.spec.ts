@@ -9,6 +9,7 @@ const welcome = (page: Page) => page.getByRole('dialog', { name: text.welcome.ti
 
 test('says on the first visit that the site is in progress, and only then', async ({ page }) => {
   await expect(welcome(page)).toContainText(text.welcome.message);
+  await expect(welcome(page)).toContainText(text.app.dataUse);
   await expect(welcome(page)).toBeInViewport({ ratio: 1 });
   await welcome(page).getByRole('button', { name: text.welcome.close }).click();
   await expect(welcome(page)).toBeHidden();

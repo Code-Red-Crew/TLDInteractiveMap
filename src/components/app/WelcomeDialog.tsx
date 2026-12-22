@@ -1,6 +1,7 @@
 import { useWelcome } from '../../hooks/useWelcome';
 import { text } from '../../text_resources';
 import { Dialog } from '../ui/Dialog';
+import { DataUse } from './DataUse';
 
 /** Tells players on their first visit that the site is not finished. */
 export function WelcomeDialog() {
@@ -14,6 +15,7 @@ export function WelcomeDialog() {
       onClose={dismissWelcome}
     >
       <p>{text.welcome.message}</p>
+      <DataUse />
     </Dialog>
   );
 }

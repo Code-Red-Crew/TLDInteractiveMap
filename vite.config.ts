@@ -45,7 +45,8 @@ export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
           'social-preview.jpg',
           'maps/**',
           'interiors/**',
-          '*/index.html',
+          // The privacy notice is kept, or the map would open in its place too.
+          '!(privacy)/index.html',
           'google*.html',
         ],
         navigateFallbackDenylist: [/\/(?:sitemap\.xml|indexnow\.txt)$/],

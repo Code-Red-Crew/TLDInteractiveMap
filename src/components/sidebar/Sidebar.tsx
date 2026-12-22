@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { useVerticalSwipe } from '../../hooks/useVerticalSwipe';
 import { text } from '../../text_resources';
+import { DataUse } from '../app/DataUse';
 
 interface SidebarProps {
   /** Main heading of the page, for screen readers and search engines. */
@@ -37,7 +38,7 @@ export function Sidebar({ heading, open, onOpenChange, summary, children }: Side
         <footer className="legal">
           <p>{text.app.disclaimer}</p>
           <p>{text.app.trademark}</p>
-          <p>{text.app.analytics}</p>
+          <DataUse />
         </footer>
       </div>
     </aside>

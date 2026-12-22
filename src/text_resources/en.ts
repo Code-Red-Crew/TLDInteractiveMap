@@ -10,6 +10,7 @@ import { OfflineState } from '../enums/OfflineState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { legalText } from './legal';
 
 /** A number from the game, for the modes listed (none: every mode). */
 interface RandomCountText {
@@ -31,12 +32,11 @@ const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 export const en = {
   app: {
-    disclaimer:
-      'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',
-    trademark:
-      'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
-    analytics:
-      'Visits are counted with Cloudflare Web Analytics. It does not collect personal data.',
+    disclaimer: legalText.disclaimer,
+    trademark: legalText.trademark,
+    dataUse:
+      'This site counts visits with Cloudflare Web Analytics, without cookies. What you add to the map is saved only in your browser.',
+    legalNotice: legalText.title,
     noRegions: 'No regions available.',
   },
   welcome: {

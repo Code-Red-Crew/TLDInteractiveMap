@@ -5,8 +5,8 @@ import { openSidebar } from './sidebar';
 
 test('says that visits are counted', async ({ page }) => {
   await openSidebar(page);
-  await page.getByText(text.app.analytics).scrollIntoViewIfNeeded();
-  await expect(page.getByText(text.app.analytics)).toBeInViewport();
+  await page.getByText(text.app.dataUse).scrollIntoViewIfNeeded();
+  await expect(page.getByText(text.app.dataUse)).toBeInViewport();
 });
 
 test('counts nothing outside the live site', async ({ page }) => {
