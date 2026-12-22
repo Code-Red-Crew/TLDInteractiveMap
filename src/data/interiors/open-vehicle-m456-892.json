@@ -1,0 +1,141 @@
+{
+  "id": "open-vehicle-m456-892",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m456-892/ground.svg",
+        "width": 319,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "clothing-m4565-8923",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Baseball Cap, Cardboard Matches, Cotton Scarf, Cotton Toque, Driving Gloves, Fishing Tackle, Fleece Mittens, Wool Toque.",
+          "chance": 35,
+          "x": 119,
+          "y": 78
+        },
+        {
+          "id": "container-m4549-8911",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4e01f7",
+          "x": 212,
+          "y": 107
+        },
+        {
+          "id": "fire-and-light-m4549-8910",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare.",
+          "chance": 20,
+          "x": 214,
+          "y": 114
+        },
+        {
+          "id": "food-m4549-8908",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Accelerant, Antibiotics, Antiseptic, Go! Energy Drink, Lantern Fuel, Orange Soda, Painkillers, Recycled Can, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 35,
+          "x": 216,
+          "y": 123
+        },
+        {
+          "id": "food-m4548-8918",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 209,
+          "y": 76
+        },
+        {
+          "id": "medicine-m4548-8914",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "spots",
+            "group": "799bd934",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 214,
+          "y": 95
+        },
+        {
+          "id": "supplies-m4550-8914",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "x": 202,
+          "y": 98
+        },
+        {
+          "id": "tool-m4549-8912",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 1,
+          "x": 212,
+          "y": 105
+        },
+        {
+          "id": "tool-m4562-8919",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "group": "661360d5",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 140,
+          "y": 91
+        },
+        {
+          "id": "tool-m4559-8919",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 1,
+          "x": 151,
+          "y": 89
+        },
+        {
+          "id": "tool-m4548-8916",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "c635afe5",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 209,
+          "y": 86
+        }
+      ]
+    }
+  ]
+}

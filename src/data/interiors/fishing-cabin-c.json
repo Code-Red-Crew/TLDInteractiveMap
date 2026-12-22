@@ -1,0 +1,206 @@
+{
+  "id": "fishing-cabin-c",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/fishing-cabin-c/ground.svg",
+        "width": 289,
+        "height": 391
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-5-m22",
+          "type": "bed",
+          "name": "Bed",
+          "x": 166,
+          "y": 303
+        },
+        {
+          "id": "bed-11-29",
+          "type": "bed",
+          "name": "Bed",
+          "x": 199,
+          "y": 50
+        },
+        {
+          "id": "clothing-m10-m33",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Insulated Boots, Leather Shoes, Running Shoes, Trail Boots, Work Boots.",
+          "chance": 50,
+          "x": 93,
+          "y": 359
+        },
+        {
+          "id": "clothing-m22-m10",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "chance": 40,
+          "x": 32,
+          "y": 242
+        },
+        {
+          "id": "container-23-m2",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 40,
+          "loot": "plastic-box-501c29",
+          "x": 257,
+          "y": 206
+        },
+        {
+          "id": "container-m24-24",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 40,
+          "loot": "first-aid-kit-9c0e6b",
+          "x": 22,
+          "y": 73
+        },
+        {
+          "id": "container-14-28",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 40,
+          "loot": "metal-box-00fbee",
+          "x": 212,
+          "y": 53
+        },
+        {
+          "id": "container-m17-32",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 40,
+          "loot": "plastic-box-501c29",
+          "x": 59,
+          "y": 32
+        },
+        {
+          "id": "door-m24-14",
+          "type": "door",
+          "name": "Way out",
+          "x": 22,
+          "y": 124
+        },
+        {
+          "id": "fire-and-light-23-3",
+          "type": "fire-and-light",
+          "name": "Flashlight",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15
+          },
+          "x": 260,
+          "y": 179
+        },
+        {
+          "id": "fire-and-light-m7-33",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 70,
+          "x": 109,
+          "y": 30
+        },
+        {
+          "id": "food-3-m34",
+          "type": "food",
+          "name": "Candy Bar",
+          "modes": ["interloper", "misery"],
+          "chance": 33,
+          "x": 160,
+          "y": 366
+        },
+        {
+          "id": "food-24-27",
+          "type": "food",
+          "name": "Summit Soda",
+          "modes": ["interloper", "misery"],
+          "chance": 33,
+          "x": 262,
+          "y": 57
+        },
+        {
+          "id": "food-m8-31",
+          "type": "food",
+          "name": "Granola Bar",
+          "modes": ["interloper", "misery"],
+          "chance": 33,
+          "x": 102,
+          "y": 38
+        },
+        {
+          "id": "food-m8-33",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 75,
+          "x": 102,
+          "y": 31
+        },
+        {
+          "id": "medicine-23-m5",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 60,
+          "x": 260,
+          "y": 218
+        },
+        {
+          "id": "supplies-7-m11",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 60,
+          "x": 178,
+          "y": 251
+        },
+        {
+          "id": "supplies-22-18",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 70,
+          "x": 251,
+          "y": 104
+        },
+        {
+          "id": "tool-m20-33",
+          "type": "tool",
+          "name": "Line",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18
+          },
+          "x": 45,
+          "y": 31
+        },
+        {
+          "id": "wood-m15-m9",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 69,
+          "y": 237
+        }
+      ]
+    }
+  ]
+}

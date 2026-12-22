@@ -1,0 +1,360 @@
+{
+  "id": "open-fishing-hut-m690-402",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-fishing-hut-m690-402/ground.svg",
+        "width": 221,
+        "height": 197
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m6910-4006",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 38,
+          "y": 162
+        },
+        {
+          "id": "ammunition-m6888-4019",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "description": "5-8 of: Flare Shell.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "826b56ce",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 165,
+          "y": 159
+        },
+        {
+          "id": "ammunition-m6906-4013",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 69,
+          "y": 141
+        },
+        {
+          "id": "ammunition-m6913-4009",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 33,
+          "y": 140
+        },
+        {
+          "id": "container-m6904-4012",
+          "type": "container",
+          "name": "Drawer",
+          "description": "15 of them here.",
+          "loot": "fishing-drawer-b26ce2",
+          "x": 80,
+          "y": 150
+        },
+        {
+          "id": "container-m6904-4012-2",
+          "type": "container",
+          "name": "Drawer",
+          "description": "3 of them here.",
+          "loot": "fishing-drawer-e703c2",
+          "x": 80,
+          "y": 150
+        },
+        {
+          "id": "container-m6890-4023",
+          "type": "container",
+          "name": "Cupboard",
+          "description": "7 of them here.",
+          "loot": "fishing-drawer-2c2bd2",
+          "x": 166,
+          "y": 138
+        },
+        {
+          "id": "container-m6890-4023-2",
+          "type": "container",
+          "name": "Cupboard",
+          "loot": "fishing-drawer-5e31b6",
+          "x": 166,
+          "y": 138
+        },
+        {
+          "id": "fire-and-light-m6912-4005",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "description": "1-3 of: Flare. Up to 7 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 18,
+          "x": 25,
+          "y": 162
+        },
+        {
+          "id": "fire-and-light-m6912-4005-2",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "description": "1-3 of: Flare.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 3,
+          "x": 25,
+          "y": 162
+        },
+        {
+          "id": "firearm-m6889-4018",
+          "type": "firearm",
+          "name": "Distress Pistol",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "826b56ce",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 158,
+          "y": 163
+        },
+        {
+          "id": "food-m6908-4007",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Cup of Coffee, Cup of Herbal Tea, Go! Energy Drink, Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle. Up to 7 of them here.",
+          "chance": 97,
+          "x": 48,
+          "y": 164
+        },
+        {
+          "id": "food-m6908-4007-2",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Cup of Coffee, Cup of Herbal Tea, Go! Energy Drink, Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 40,
+          "x": 48,
+          "y": 164
+        },
+        {
+          "id": "food-m6908-4008",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Beef Jerky, Candy Bar, Energy Bar, Granola Bar, Ketchup Chips, Pinnacle Peaches, Tin of Sardines, Tomato Soup. Up to 7 of them here.",
+          "chance": 97,
+          "x": 51,
+          "y": 157
+        },
+        {
+          "id": "food-m6908-4008-2",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Beef Jerky, Candy Bar, Energy Bar, Granola Bar, Ketchup Chips, Pinnacle Peaches, Tin of Sardines, Tomato Soup.",
+          "chance": 40,
+          "x": 51,
+          "y": 157
+        },
+        {
+          "id": "food-m6887-4024",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Salty Crackers, Tin of Coffee, Tin of Sardines, Tomato Soup. Up to 7 of them here.",
+          "chance": 97,
+          "x": 181,
+          "y": 138
+        },
+        {
+          "id": "food-m6887-4024-2",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Salty Crackers, Tin of Coffee, Tin of Sardines, Tomato Soup.",
+          "chance": 40,
+          "x": 181,
+          "y": 138
+        },
+        {
+          "id": "stove-m6897-4038",
+          "type": "stove",
+          "name": "Pot Belly Stove",
+          "x": 172,
+          "y": 51
+        },
+        {
+          "id": "stove-m6897-4039",
+          "type": "stove",
+          "name": "Pot Belly Stove",
+          "description": "7 of them here.",
+          "x": 174,
+          "y": 48
+        },
+        {
+          "id": "supplies-m6904-4010",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "description": "1-3 of: Newsprint Roll. Up to 7 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 83,
+          "x": 74,
+          "y": 161
+        },
+        {
+          "id": "supplies-m6904-4010-2",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "description": "1-3 of: Newsprint Roll.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 22,
+          "x": 74,
+          "y": 161
+        },
+        {
+          "id": "supplies-m6899-4013",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1-3 of: Cardboard Matches, Newsprint. Up to 7 of them here.",
+          "chance": 96,
+          "x": 103,
+          "y": 158
+        },
+        {
+          "id": "supplies-m6899-4013-2",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1-3 of: Cardboard Matches, Newsprint.",
+          "chance": 36,
+          "x": 103,
+          "y": 158
+        },
+        {
+          "id": "supplies-m6896-4037",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "description": "1-3 of: Tinder Plug. Up to 7 of them here.",
+          "chance": 65,
+          "x": 172,
+          "y": 62
+        },
+        {
+          "id": "supplies-m6896-4037-2",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "description": "1-3 of: Tinder Plug.",
+          "chance": 14,
+          "x": 172,
+          "y": 62
+        },
+        {
+          "id": "supplies-m6917-4032",
+          "type": "supplies",
+          "name": "Mixed items",
+          "description": "1 of: Book, Flare Shell, Fleece Mittens, Marine Flare, Newsprint Roll, Revolver Cartridge, Tinder Plug, Work Gloves. Up to 7 of them here.",
+          "chance": 97,
+          "x": 71,
+          "y": 32
+        },
+        {
+          "id": "supplies-m6917-4032-2",
+          "type": "supplies",
+          "name": "Mixed items",
+          "description": "1 of: Book, Flare Shell, Fleece Mittens, Marine Flare, Newsprint Roll, Revolver Cartridge, Tinder Plug, Work Gloves.",
+          "chance": 40,
+          "x": 71,
+          "y": 32
+        },
+        {
+          "id": "tool-m6893-4016",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "c635afe5",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 136,
+          "y": 159
+        },
+        {
+          "id": "tool-m6896-4021",
+          "type": "tool",
+          "name": "Tool",
+          "description": "1-3 of: Cloth, Fishing Tackle, Hook, Line, Rifle Cartridge. Up to 7 of them here.",
+          "x": 135,
+          "y": 129
+        },
+        {
+          "id": "tool-m6896-4021-2",
+          "type": "tool",
+          "name": "Tool",
+          "description": "1-3 of: Cloth, Fishing Tackle, Hook, Line, Rifle Cartridge.",
+          "chance": 64,
+          "x": 135,
+          "y": 129
+        },
+        {
+          "id": "wood-m6892-4037",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "1-3 of: Cedar Firewood. Up to 7 of them here.",
+          "chance": 98,
+          "x": 189,
+          "y": 69
+        },
+        {
+          "id": "wood-m6892-4037-2",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "1-3 of: Cedar Firewood.",
+          "chance": 43,
+          "x": 189,
+          "y": 69
+        }
+      ]
+    }
+  ]
+}

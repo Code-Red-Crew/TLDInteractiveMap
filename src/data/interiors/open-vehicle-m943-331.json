@@ -1,0 +1,173 @@
+{
+  "id": "open-vehicle-m943-331",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m943-331/ground.svg",
+        "width": 161,
+        "height": 319
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m9431-3309",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 152
+        },
+        {
+          "id": "clothing-m9431-3315",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Baseball Cap, Cardboard Matches, Cotton Scarf, Cotton Toque, Driving Gloves, Fishing Tackle, Fleece Mittens, Wool Toque.",
+          "chance": 35,
+          "x": 83,
+          "y": 119
+        },
+        {
+          "id": "collectible-m9428-3303",
+          "type": "collectible",
+          "name": "Note",
+          "x": 100,
+          "y": 177
+        },
+        {
+          "id": "collectible-m9429-3315",
+          "type": "collectible",
+          "name": "Note",
+          "x": 90,
+          "y": 122
+        },
+        {
+          "id": "container-m9437-3297",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4e01f7",
+          "x": 54,
+          "y": 212
+        },
+        {
+          "id": "fire-and-light-m9435-3296",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "584e668c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 66,
+          "y": 215
+        },
+        {
+          "id": "fire-and-light-m9439-3297",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare.",
+          "chance": 20,
+          "x": 47,
+          "y": 214
+        },
+        {
+          "id": "fire-and-light-m9435-3297",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "1dd75923",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 64,
+          "y": 211
+        },
+        {
+          "id": "food-m9433-3295",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "chance": 35,
+          "x": 78,
+          "y": 220
+        },
+        {
+          "id": "food-m9440-3296",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Accelerant, Antibiotics, Antiseptic, Go! Energy Drink, Lantern Fuel, Orange Soda, Painkillers, Recycled Can, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 35,
+          "x": 38,
+          "y": 216
+        },
+        {
+          "id": "food-m9431-3297",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 85,
+          "y": 209
+        },
+        {
+          "id": "supplies-m9428-3283",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 104,
+          "y": 278
+        },
+        {
+          "id": "supplies-m9437-3305",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "x": 53,
+          "y": 174
+        },
+        {
+          "id": "supplies-m9430-3310",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1 of: Book, Cloth, Cured Leather, Firelog, Flare, Newsprint, Newsprint Roll, Scrap Metal, Water Purification Tablets.",
+          "chance": 35,
+          "x": 86,
+          "y": 145
+        },
+        {
+          "id": "tool-m9437-3297",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 56,
+          "y": 212
+        },
+        {
+          "id": "tool-m9433-3309",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 72,
+          "y": 151
+        }
+      ]
+    }
+  ]
+}
