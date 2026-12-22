@@ -100,26 +100,9 @@ A marker with an `interior` can be opened: its value is the id of a file in `src
 
 An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. The plans of vehicles come from the drawings in `design/vehicles/`.
 
-## Contributing
-
-Keep changes simple, avoid duplication, build reusable pieces where it makes sense, and give each component or function one job.
-
-Branch from `develop` and open a pull request back into it. CI checks formatting, linting, types, unit tests, browser tests and the build.
-
-| Branch                                           | Purpose                                    | Merges into            |
-| ------------------------------------------------ | ------------------------------------------ | ---------------------- |
-| `main`                                           | The live site, deployed on every merge     |                        |
-| `develop`                                        | Finished work waiting for the next release | `main`                 |
-| `feat/*`, `fix/*`, `data/*`, `docs/*`, `chore/*` | Everyday work                              | `develop`              |
-| `hotfix/*`                                       | Urgent fixes for the live site             | `main`, then `develop` |
-
-Everyday branches are squashed. Releases and hotfixes use a merge commit.
-
-Only add map images and data that you made yourself or have permission to use. Do not commit files extracted from the game.
-
 ## License
 
-The code is available under the [MIT License](LICENSE). It does not cover The Long Dark itself, or map images and data credited to other authors.
+Copyright (c) 2026 Code Red Crew. All rights reserved. The code is public for viewing only: you may not use, copy, change or distribute it without written permission. See [LICENSE](LICENSE). This does not cover The Long Dark itself, or map images and data credited to other authors.
 
 ## Disclaimer
 
