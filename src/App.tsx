@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { FeedbackDialog } from './components/app/FeedbackDialog';
+import { WorldOverview } from './components/app/WorldOverview';
 import { DrawingEditor } from './components/editor/DrawingEditor';
 import { MapToolbar } from './components/editor/MapToolbar';
 import { MarkerEditor } from './components/editor/MarkerEditor';
@@ -20,6 +21,7 @@ import { ReceivedShareDialog } from './components/share/ReceivedShareDialog';
 import { ShareForm } from './components/share/ShareForm';
 import { AboutMap } from './components/sidebar/AboutMap';
 import { BuildingTitle } from './components/sidebar/BuildingTitle';
+import { ConnectionsLine } from './components/sidebar/ConnectionsLine';
 import { DrawingList } from './components/sidebar/DrawingList';
 import { FeedbackLine } from './components/sidebar/FeedbackLine';
 import { FoundProgress } from './components/sidebar/FoundProgress';
@@ -42,7 +44,7 @@ import { ROUTE_DEFAULT_COLOR } from './constants/routes';
 import { TOOL_ICONS } from './constants/toolIcons';
 import type { Floor } from './data/interiorSchema';
 import { regions } from './data/regions';
-import type { Marker, Place, Region } from './data/schema';
+import type { Connection, Marker, Place, Region } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
 import { LoadState } from './enums/LoadState';
 import { OfflineState } from './enums/OfflineState';
@@ -60,6 +62,7 @@ import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
 import { pagesText } from './text_resources/pages';
 import type { Editor } from './types/editor';
+import { arrivalExit } from './utils/connections';
 import { containersInMode, containersWith, idsToHighlight } from './utils/containers';
 import { isInside } from './utils/coordinates';
 import { feedbackPlace } from './utils/feedback';
@@ -80,6 +83,14 @@ const PlacementTool = import.meta.env.DEV
   : null;
 
 const { select, clearMarker, leaveBuilding, clearItem } = selectionActions;
+
+/** Opens the region behind an exit, where the player comes out. */
+function followExit(fromRegionId: string, connection: Connection) {
+  const exits = regions.find(({ id }) => id === connection.region)?.exits ?? [];
+  select(connection.region, arrivalExit(fromRegionId, connection, exits)?.id);
+}
+// Always the same object; see `MarkerPopup`.
+const exitLinks = { openRegionIds: new Set(regions.map(({ id }) => id)), onFollow: followExit };
 
 export function App() {
   const progress = useProgress();
@@ -105,6 +116,7 @@ export function App() {
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [overviewOpen, setOverviewOpen] = useState(false);
   const [offlineOpen, setOfflineOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Always the same function; see `MarkerPopup`.
@@ -201,6 +213,13 @@ export function App() {
     setSidebarOpen(false);
   };
 
+  const leaveOverview = (go: () => void) => {
+    setOverviewOpen(false);
+    // On small screens the panel would cover the map.
+    setSidebarOpen(false);
+    go();
+  };
+
   const search = {
     searchable: {
       regions: (searchIndex.index?.regions ?? []).map((indexed) => ({
@@ -290,6 +309,9 @@ export function App() {
               select(id);
             }}
           />
+        )}
+        {!inside && summary.exits.length > 0 && (
+          <ConnectionsLine exitCount={summary.exits.length} onOpen={() => setOverviewOpen(true)} />
         )}
         <RunSelect
           runs={runs}
@@ -393,6 +415,7 @@ export function App() {
           selected?.interior === undefined ? undefined : regionData.interiors.get(selected.interior)
         }
         onLookInside={select}
+        exitLinks={exitLinks}
         isCovered={inside !== undefined}
         foundIds={foundIds}
         iconSize={settings.iconSize}
@@ -544,6 +567,19 @@ export function App() {
         onClose={() => setBackupOpen(false)}
       >
         <RunsBackup onExport={progress.exportRuns} onImport={progress.importRuns} />
+      </Dialog>
+      <Dialog
+        title={text.connections.title}
+        open={overviewOpen}
+        closeLabel={text.editor.close}
+        onClose={() => setOverviewOpen(false)}
+      >
+        <WorldOverview
+          regions={regions}
+          onOpenRegion={(regionId) => leaveOverview(() => select(regionId))}
+          onOpenExit={(regionId, markerId) => leaveOverview(() => select(regionId, markerId))}
+          onFollow={(from, connection) => leaveOverview(() => followExit(from, connection))}
+        />
       </Dialog>
       <Dialog
         title={text.offline.title}

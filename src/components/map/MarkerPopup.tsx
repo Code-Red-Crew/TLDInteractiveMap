@@ -4,7 +4,7 @@ import { Popup, useMap, useMapEvents } from 'react-leaflet';
 import { ICON_PIXELS } from '../../constants/markers';
 import type { Interior } from '../../data/interiorSchema';
 import type { LootList } from '../../data/lootSchema';
-import type { Marker } from '../../data/schema';
+import type { Connection, Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
 import type { MarkerType } from '../../enums/MarkerType';
@@ -15,12 +15,20 @@ import { toLatLng } from '../../utils/coordinates';
 import { entranceFloor } from '../../utils/interiors';
 import { isOwnMarker } from '../../utils/ownMarkers';
 import { InteriorPeek } from '../interior/InteriorPeek';
+import { LeadsTo } from './LeadsTo';
 import { LootTable } from './LootTable';
 import { MarkerDetails } from './MarkerDetails';
 import { turnPopupPan } from './turnPopupPan';
 
 /** Opens a building on a floor. */
 export type LookInside = (regionId: string, markerId: string, spot: { floorId: string }) => void;
+
+/** What the card of an exit needs to open the region behind it. */
+export interface ExitLinks {
+  /** Ids of the regions that have a map. */
+  openRegionIds: ReadonlySet<string>;
+  onFollow: (fromRegionId: string, connection: Connection) => void;
+}
 
 interface MarkerPopupProps {
   regionId: string;
@@ -44,6 +52,7 @@ interface MarkerPopupProps {
   /** The inside of the marker's building, if it is known. */
   interior?: Interior;
   onLookInside?: LookInside;
+  exitLinks?: ExitLinks;
   onClose: () => void;
 }
 
@@ -71,6 +80,7 @@ export const MarkerPopup = memo(function MarkerPopup({
   onReport,
   interior,
   onLookInside,
+  exitLinks,
   onClose,
 }: MarkerPopupProps) {
   const isOwn = isOwnMarker(marker);
@@ -121,6 +131,13 @@ export const MarkerPopup = memo(function MarkerPopup({
         onClose={onClose}
         loot={loot && <LootTable loot={loot} modes={marker.modes} mode={mode} />}
       >
+        {marker.leadsTo && exitLinks && (
+          <LeadsTo
+            connections={marker.leadsTo}
+            openRegionIds={exitLinks.openRegionIds}
+            onOpen={(connection) => exitLinks.onFollow(regionId, connection)}
+          />
+        )}
         {interior && onLookInside && (
           <InteriorPeek
             interior={interior}

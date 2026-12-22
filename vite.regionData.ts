@@ -110,6 +110,9 @@ function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion 
       dataSrc: `data/${region.id}.json?v=${version}`,
       version,
       bytes: imageBytes + Buffer.byteLength(json),
+      exits: region.markers.flatMap(({ id, name, leadsTo }) =>
+        leadsTo ? [{ id, name, leadsTo }] : [],
+      ),
     },
     json,
     region,

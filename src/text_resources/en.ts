@@ -102,6 +102,16 @@ export const en = {
     mode: 'Difficulty',
     allModes: 'All modes',
   },
+  connections: {
+    title: 'Regions and exits',
+    exits: (count: number) => `${count} ${count === 1 ? 'exit' : 'exits'} to other regions`,
+    show: 'show all',
+    hint: 'Choose an exit to see it on the map, or a region to go there.',
+    leadsTo: 'Leads to',
+    open: (region: string) => `Go to ${region}`,
+    noMap: (region: string) => `Leads to ${region} (no map here yet)`,
+    through: (passages: readonly string[]) => `Through ${passages.join(', ')}`,
+  },
   search: {
     label: 'Search the map',
     /** Shown instead of results. */

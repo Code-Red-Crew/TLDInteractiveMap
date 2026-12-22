@@ -2,6 +2,7 @@ import regionList from 'virtual:regions';
 import * as z from 'zod';
 import { interiorSchema } from './interiorSchema';
 import { lootListsSchema } from './lootSchema';
+import type { RegionExit } from '../utils/connections';
 import { regionSchema, type Region } from './schema';
 
 /** What is known of a region before it is opened. */
@@ -12,6 +13,7 @@ export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
   version: string;
   /** Size of all its files together. */
   bytes: number;
+  exits: readonly RegionExit[];
 }
 
 const regionDataSchema = z.strictObject({
