@@ -1,0 +1,67 @@
+{
+  "id": "open-fishing-hut-654-m419",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-fishing-hut-654-m419/ground.svg",
+        "width": 217,
+        "height": 192
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "collectible-6550-m4181",
+          "type": "collectible",
+          "name": "Note",
+          "x": 195,
+          "y": 71
+        },
+        {
+          "id": "fire-and-light-6548-m4204",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 124,
+          "y": 161
+        },
+        {
+          "id": "fire-and-light-6531-m4211",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["interloper", "misery"],
+          "x": 35,
+          "y": 144
+        },
+        {
+          "id": "hatchet-6556-m4184",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "57179d65",
+            "of": 8,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 212,
+          "y": 102
+        },
+        {
+          "id": "stove-6543-m4179",
+          "type": "stove",
+          "name": "Pot Belly Stove",
+          "x": 172,
+          "y": 44
+        }
+      ]
+    }
+  ]
+}

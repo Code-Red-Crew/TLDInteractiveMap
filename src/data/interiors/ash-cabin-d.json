@@ -1,0 +1,301 @@
+{
+  "id": "ash-cabin-d",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/ash-cabin-d/ground.svg",
+        "width": 290,
+        "height": 390
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m4-m22",
+          "type": "bed",
+          "name": "Bed",
+          "x": 122,
+          "y": 304
+        },
+        {
+          "id": "clothing-m9-m31",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 97,
+          "y": 352
+        },
+        {
+          "id": "clothing-m17-m30",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Mukluks, Trail Boots, Work Boots.",
+          "chance": 70,
+          "x": 60,
+          "y": 346
+        },
+        {
+          "id": "clothing-m2-m17",
+          "type": "clothing",
+          "name": "Trousers",
+          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Work Pants.",
+          "x": 134,
+          "y": 279
+        },
+        {
+          "id": "collectible-m19-31",
+          "type": "collectible",
+          "name": "Note",
+          "x": 46,
+          "y": 40
+        },
+        {
+          "id": "container-19-m30",
+          "type": "container",
+          "name": "Locker",
+          "loot": "wardrobeouter-b86138",
+          "x": 239,
+          "y": 346
+        },
+        {
+          "id": "container-m19-28",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-ecca9a",
+          "x": 48,
+          "y": 57
+        },
+        {
+          "id": "door-m25-0",
+          "type": "door",
+          "name": "Way out",
+          "x": 19,
+          "y": 197
+        },
+        {
+          "id": "fire-and-light-10-m33",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 195,
+          "y": 359
+        },
+        {
+          "id": "food-23-m10",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 260,
+          "y": 243
+        },
+        {
+          "id": "food-21-2",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 75,
+          "x": 247,
+          "y": 187
+        },
+        {
+          "id": "food-23-5",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "x": 256,
+          "y": 169
+        },
+        {
+          "id": "food-15-8",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Tin of Sardines.",
+          "chance": 75,
+          "x": 217,
+          "y": 156
+        },
+        {
+          "id": "food-m22-26",
+          "type": "food",
+          "name": "Cup of Coffee",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 33,
+          "y": 64
+        },
+        {
+          "id": "hatchet-m24-m28",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "029ae0d9",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 23,
+          "y": 336
+        },
+        {
+          "id": "knife-m8-26",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "029ae0d9",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 105,
+          "y": 63
+        },
+        {
+          "id": "medicine-14-m28",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 50,
+          "x": 213,
+          "y": 334
+        },
+        {
+          "id": "medicine-9-m28",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Bandage, Painkillers.",
+          "chance": 50,
+          "x": 189,
+          "y": 333
+        },
+        {
+          "id": "supplies-4-m33",
+          "type": "supplies",
+          "name": "Book",
+          "description": "2 of them here.",
+          "x": 161,
+          "y": 357
+        },
+        {
+          "id": "supplies-6-m32",
+          "type": "supplies",
+          "name": "Advanced Guns Guns Guns!",
+          "x": 174,
+          "y": 356
+        },
+        {
+          "id": "supplies-20-m26",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint.",
+          "chance": 65,
+          "x": 245,
+          "y": 326
+        },
+        {
+          "id": "supplies-21-m15",
+          "type": "supplies",
+          "name": "Book",
+          "x": 246,
+          "y": 270
+        },
+        {
+          "id": "supplies-8-m10",
+          "type": "supplies",
+          "name": "Book",
+          "x": 184,
+          "y": 246
+        },
+        {
+          "id": "supplies-22-m9",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 255,
+          "y": 238
+        },
+        {
+          "id": "supplies-20-27",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint.",
+          "chance": 65,
+          "x": 244,
+          "y": 61
+        },
+        {
+          "id": "tool-12-m31",
+          "type": "tool",
+          "name": "Spray Paint",
+          "x": 203,
+          "y": 351
+        },
+        {
+          "id": "tool-m20-m31",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "029ae0d9",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 44,
+          "y": 348
+        },
+        {
+          "id": "tool-18-5",
+          "type": "tool",
+          "name": "Can Opener",
+          "random": {
+            "kind": "layouts",
+            "group": "029ae0d9",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 235,
+          "y": 169
+        }
+      ]
+    }
+  ]
+}
