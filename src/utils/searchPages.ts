@@ -5,9 +5,10 @@ import type { Region } from '../data/schema.ts';
 import { pagesText } from '../text_resources/pages.ts';
 
 type NamedRegion = Pick<Region, 'id' | 'name'>;
+type MappedRegion = Pick<Region, 'id' | 'image'>;
 
 /** Full address of the page that search engines list for a region. */
-const regionUrl = ({ id }: NamedRegion) => `${SITE_URL}${id}/`;
+const regionUrl = ({ id }: Pick<Region, 'id'>) => `${SITE_URL}${id}/`;
 
 function replaceText(html: string, from: string, to: string): string {
   if (!html.includes(from)) throw new Error(`index.html does not contain: ${from}`);
@@ -23,24 +24,30 @@ export function withSiteSummary(html: string, regions: readonly NamedRegion[]): 
   return replaceText(html, SITE_SUMMARY_SLOT, summary);
 }
 
-/** The home page with the title, description and address of a region. */
-export function regionPage(html: string, region: NamedRegion): string {
+/** The home page with the title, description, address and place names of a region. */
+export function regionPage(html: string, region: NamedRegion & Pick<Region, 'places'>): string {
   const { home } = pagesText;
   const page = pagesText.region(region.name);
+  const summary = `<p>${page.description}</p>`;
+  const places = pagesText.places(region.places.map(({ name }) => name));
   return [
     [home.title, page.title] as const,
     [home.description, page.description] as const,
     [`"${SITE_URL}"`, `"${regionUrl(region)}"`] as const,
+    ...(region.places.length > 0 ? [[summary, `${summary}<p>${places}</p>`] as const] : []),
   ].reduce((result, [from, to]) => replaceText(result, from, to), html);
 }
 
-/** The list of pages for search engines. */
-export function sitemap(regions: readonly NamedRegion[]): string {
-  const urls = [SITE_URL, ...regions.map(regionUrl)];
+/** The list of pages for search engines, with the map images for image search. */
+export function sitemap(regions: readonly MappedRegion[]): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((url) => `  <url><loc>${url}</loc></url>`),
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    `  <url><loc>${SITE_URL}</loc></url>`,
+    ...regions.map(
+      (region) =>
+        `  <url><loc>${regionUrl(region)}</loc><image:image><image:loc>${SITE_URL}${region.image.src}</image:loc></image:image></url>`,
+    ),
     '</urlset>',
     '',
   ].join('\n');

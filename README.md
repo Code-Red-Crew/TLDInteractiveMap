@@ -86,7 +86,7 @@ A large map can also have `image.tiles`, a square grid of SVG files shown when z
 
 `vite.regionData.ts` splits the data when the site is built. The page starts with a short list of the regions; the markers and interiors of a region are loaded when it is opened, and the search has an index of its own. Files of a map get a version in their address, so a changed one is always loaded again.
 
-The build also gives every region a page of its own, such as `mystery-lake/`, with a title and description for search engines, and lists the pages in `sitemap.xml`. New regions are added by themselves. The code is in `vite.searchPages.ts` and the text in `src/text_resources/pages.ts`.
+The build also gives every region a page of its own, such as `mystery-lake/`, with a title and description for search engines, and lists the pages and map images in `sitemap.xml`. New regions are added by themselves. The code is in `vite.searchPages.ts` and the text in `src/text_resources/pages.ts`. After each deployment the pages are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/); `public/indexnow.txt` is its public key. Google does not use it.
 
 To add markers by hand to a new region, use the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
 

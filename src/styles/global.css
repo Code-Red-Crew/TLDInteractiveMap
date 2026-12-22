@@ -1054,9 +1054,41 @@ input[type='checkbox']:checked {
   opacity: 0.65;
 }
 
+.about-map,
+.legal {
+  font: 0.7rem/1.5 var(--font-mono);
+}
+
+.about-map {
+  color: var(--muted);
+}
+
+.about-map p {
+  margin: 0;
+}
+
+.about-map ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* High enough to tap. */
+.about-map a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  color: var(--flare);
+}
+
+.about-map a:hover {
+  color: var(--text);
+}
+
 .legal {
   margin-top: auto;
-  font: 0.7rem/1.5 var(--font-mono);
 }
 
 .legal p {
