@@ -17,6 +17,7 @@ const region = (id: string, markers: Marker[]): Region => ({
   id,
   name: id,
   image: { src: 'maps/test.webp', width: 100, height: 100 },
+  places: [],
   markers,
 });
 const regions = [

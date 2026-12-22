@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
 import type { Interior } from '../data/interiorSchema';
+import type { LootLists } from '../data/lootSchema';
 import { readRegionData, type RegionSummary } from '../data/regions';
-import type { Marker } from '../data/schema';
+import type { Marker, Place } from '../data/schema';
 import { LoadState } from '../enums/LoadState';
 import { fetchFile } from '../utils/fetchFile';
 
 interface LoadedRegion {
   markers: readonly Marker[];
+  places: readonly Place[];
   interiors: ReadonlyMap<string, Interior>;
+  loot: LootLists;
 }
 
-const nothingYet: LoadedRegion = { markers: [], interiors: new Map() };
+const nothingYet: LoadedRegion = { markers: [], places: [], interiors: new Map(), loot: {} };
 
-/** The markers and interiors of the open region. Those of regions opened before are kept. */
+/** The markers, place names, interiors and loot of the open region. Those of regions opened before are kept. */
 export function useRegionData(region: RegionSummary | undefined) {
   const [loaded, setLoaded] = useState<ReadonlyMap<string, LoadedRegion>>(new Map());
   const [failedSrc, setFailedSrc] = useState<string>();
@@ -25,8 +28,13 @@ export function useRegionData(region: RegionSummary | undefined) {
     let isCurrent = true;
     fetchFile(src)
       .then(readRegionData)
-      .then(({ region: { markers }, interiors }) => {
-        const added = { markers, interiors: new Map(interiors.map((one) => [one.id, one])) };
+      .then(({ region: { markers, places }, interiors, loot }) => {
+        const added = {
+          markers,
+          places,
+          interiors: new Map(interiors.map((one) => [one.id, one])),
+          loot,
+        };
         setLoaded((before) => new Map(before).set(src, added));
       })
       .catch((error: unknown) => {

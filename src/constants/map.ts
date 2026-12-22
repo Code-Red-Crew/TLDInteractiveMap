@@ -31,6 +31,8 @@ export const TILES_MIN_ZOOM = -0.5;
  * need this room, or markers near an edge could not be seen in full.
  */
 export const PAN_MARGIN = 0.5;
+/** The least of that room while a popup is open, in screen pixels: zoomed out, a map can be smaller than its card. */
+export const POPUP_ROOM_PIXELS = 700;
 
 /** Darker settings dim only the map image, for playing at night. Values are in global.css. */
 export const MAP_BRIGHTNESSES = Object.values(MapBrightness);
@@ -41,8 +43,10 @@ export const MAP_BRIGHTNESSES = Object.values(MapBrightness);
  */
 export const POPUP_PAN_PADDING_TOP_LEFT: Point = { x: 16, y: 130 };
 export const POPUP_PAN_PADDING_BOTTOM_RIGHT: Point = { x: 72, y: 16 };
+/** The right side of a plan with a list of floors over its corner. */
+export const FLOORS_PAN_PADDING_RIGHT = 184;
 
 /** Degrees the map turns for each press of a turn button. */
-export const ROTATION_STEP = 15;
+export const ROTATION_STEP = 45;
 
 export const FULL_TURN = 360;

@@ -111,7 +111,7 @@ export const en = {
   runs: {
     label: 'Run',
     firstName: 'My run',
-    mode: (mode: string) => `, ${mode}`,
+    mode: (mode: string) => `/ ${mode}`,
     manage: 'Manage runs',
     dialogTitle: 'Your runs',
     close: 'Close',
@@ -208,11 +208,14 @@ export const en = {
       [IconSize.Medium]: 'Medium',
       [IconSize.Large]: 'Large',
     } satisfies Record<IconSize, string>,
+    mapDetails: 'On the map',
+    placeNames: 'Place names',
+    paperGrain: 'Paper texture',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {
       [MapBrightness.Normal]: 'Normal',
       [MapBrightness.Dim]: 'Dim',
-      [MapBrightness.Dark]: 'Dark, for night',
+      [MapBrightness.Dark]: 'Dark',
     } satisfies Record<MapBrightness, string>,
   },
   offline: {
@@ -302,6 +305,18 @@ export const en = {
     ) =>
       `Random layout: the game builds ${countList(counts)} of ${of} layouts of this place, and this marker is in ${within} of them.${unknownModes(unknown)}`,
   },
+  loot: {
+    title: 'Can hold, by chance',
+    /** Percent, the lowest and the highest. */
+    percent: (min: number, max: number) => {
+      const short = (value: number) => (value > 0 && value < 1 ? '<1' : String(Math.round(value)));
+      return short(min) === short(max) ? `${short(max)}%` : `${short(min)}–${short(max)}%`;
+    },
+    empty: (percent: string) => `None of these: ${percent}`,
+    hint: 'Estimated from the game files, without items of the expansion.',
+    rangeHint:
+      'Estimated from the game files, without items of the expansion. Choose a difficulty for its own numbers.',
+  },
   interior: {
     lookInside: 'Look inside',
     contents: (things: number, floors: number) =>
@@ -311,6 +326,9 @@ export const en = {
     close: 'Back to the map',
     floors: 'Floors',
     stairsTo: (floor: string) => `Stairs: ${floor}`,
+    planUpright: 'Turn plan upright',
+    turnLeft: 'Turn plan left',
+    turnRight: 'Turn plan right',
     metres: (length: number) => `${length} m`,
     list: 'On this floor',
     empty: 'Nothing to show on this floor. Check the legend.',

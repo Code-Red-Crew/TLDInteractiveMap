@@ -38,7 +38,7 @@ test('says so while the page itself loads', async ({ page }) => {
 test('says so until the map image is there', async ({ page }) => {
   const start = await holdBack(page, image);
   await page.goto(selectionSearch(mysteryLake.id), { waitUntil: 'commit' });
-  await expect(page.locator('.map').getByText(text.map.loading)).toBeVisible();
+  await expect(page.locator('.map-frame').getByText(text.map.loading)).toBeVisible();
   start();
   await expect(loading(page)).toHaveCount(0);
 });

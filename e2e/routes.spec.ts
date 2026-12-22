@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
-import { ALL_MODES } from '../src/constants/modes';
 import { EditorKind } from '../src/enums/EditorKind';
 import { DrawingColor } from '../src/enums/DrawingColor';
 import { DRAWING_COLOR_VALUES } from '../src/constants/drawings';
 import { en as text } from '../src/text_resources/en';
+import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
 import { clickMarker } from './markers';
@@ -25,7 +25,7 @@ async function drawRoute(page: Page, name: string, { inAllRuns = false } = {}) {
 
   const form = dialog(page, EditorKind.NewRoute);
   await form.getByLabel(text.editor.name, { exact: true }).fill(name);
-  await form.getByRole('combobox').selectOption(DrawingColor.Blue);
+  await choose(form.getByRole('combobox'), text.drawings.colors[DrawingColor.Blue]);
   if (inAllRuns) await form.getByRole('checkbox', { name: text.editor.inAllRuns }).check();
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(form).toBeHidden();
@@ -36,7 +36,7 @@ async function startNewRun(page: Page) {
   await page.getByRole('button', { name: text.runs.manage }).click();
   const form = page.getByRole('group', { name: text.runs.newRun });
   await form.getByLabel(text.runs.name).fill('Second');
-  await form.getByLabel(text.sidebar.mode).selectOption(ALL_MODES);
+  await choose(form.getByLabel(text.sidebar.mode), text.sidebar.allModes);
   await form.getByRole('button', { name: text.runs.create }).click();
 }
 
@@ -80,7 +80,7 @@ test('a tap on a route opens it, to change or delete it', async ({ page }) => {
   await clickMap(page, 0.25, 0.9);
   const form = dialog(page, EditorKind.Route);
   await expect(form.getByLabel(text.editor.name, { exact: true })).toHaveValue('To the lake');
-  await form.getByRole('combobox').selectOption(DrawingColor.Green);
+  await choose(form.getByRole('combobox'), text.drawings.colors[DrawingColor.Green]);
   await form.getByRole('button', { name: text.editor.save }).click();
   await expect(routes(page)).toHaveAttribute('stroke', DRAWING_COLOR_VALUES[DrawingColor.Green]);
 

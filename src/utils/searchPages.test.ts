@@ -18,7 +18,7 @@ test('gives a region its own title, description and address', () => {
   expect(page).not.toContain(pagesText.home.title);
   expect(page).not.toContain(pagesText.home.description);
   // The preview image is shared by all pages.
-  expect(page).toContain(`${SITE_URL}social-preview.png`);
+  expect(page).toContain(`${SITE_URL}social-preview.jpg`);
 });
 
 test('links to every region', () => {

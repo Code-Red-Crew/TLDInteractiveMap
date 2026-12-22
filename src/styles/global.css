@@ -25,6 +25,11 @@
   --card-ink: #1c1915;
   --card-muted: #5a5247;
   --flare: #e2642f;
+  /* Height of every button, field and tab, and the side of every square map button. */
+  --control: 2.5rem;
+  /* Between controls and the edge of the map, and between groups of them. */
+  --map-gap: 0.75rem;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a49c8e' stroke-width='2'/%3E%3C/svg%3E");
   --hard-shadow: 3px 3px 0 rgb(13 18 21 / 35%);
   --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
@@ -115,15 +120,17 @@ body {
   margin-left: auto;
 }
 
-/*
- * The region's name in large type. An invisible list lies over it, so the name can wrap
- * while a click still opens the list of regions.
- */
-.region-select {
-  position: relative;
+/* The region's name in large type, which is also the button that opens the list of regions. */
+.region-select > .select-menu {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
   gap: 0.75rem;
 }
 
@@ -137,34 +144,17 @@ body {
 .region-change {
   flex-shrink: 0;
   margin-bottom: 0.2rem;
-  color: var(--muted);
+  color: var(--flare);
   font: 0.75rem var(--font-mono);
-  letter-spacing: 0.08em;
-  text-decoration: underline;
-  text-transform: uppercase;
-  text-underline-offset: 4px;
+  text-transform: lowercase;
 }
 
-.region-select:hover .region-change {
+.region-select > .select-menu:hover .region-change {
   color: var(--text);
 }
 
-.region-select select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.region-select:has(select:focus-visible) {
-  outline: 2px solid var(--flare);
+.region-select > .select-menu:focus-visible {
   outline-offset: 4px;
-}
-
-.region-select option {
-  background: var(--ink);
-  color: var(--text);
 }
 
 /* Small actions that read as typed links. */
@@ -180,7 +170,16 @@ body {
   cursor: pointer;
 }
 
-.text-button:hover:not(:disabled) {
+/* In the sidebar all of them look the same: flare, at the right end of their line. */
+.sidebar .text-button {
+  color: var(--flare);
+  text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.text-button:hover:not(:disabled),
+.sidebar .text-button:hover:not(:disabled) {
   color: var(--text);
 }
 
@@ -199,11 +198,6 @@ body {
   font: 0.8rem var(--font-mono);
 }
 
-.sidebar-line .text-button {
-  color: var(--flare);
-  text-decoration: none;
-}
-
 /* The current run on one line, with the link to all runs. */
 .run-select {
   display: flex;
@@ -214,43 +208,27 @@ body {
 
 .run-select .select-field {
   display: flex;
-  flex: 1;
+  flex: 0 1 auto;
   align-items: center;
   gap: 0.6rem;
   min-width: 0;
 }
 
-.run-select .select-field select {
-  flex: 0 0 auto;
-  field-sizing: content;
+.run-select .select-field > .select-menu {
+  flex: 0 1 auto;
   min-width: 0;
-  min-height: 2.25rem;
   padding: 0 1.25rem 0 0;
   border: 0;
-  background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a49c8e' stroke-width='2'/%3E%3C/svg%3E")
-    right center / 1rem no-repeat;
+  background: transparent var(--chevron) right center / 1rem no-repeat;
   color: var(--muted);
   font: 0.8rem var(--font-mono);
-  appearance: none;
 }
 
 .run-mode {
   flex: 1;
-  margin-left: -0.75rem;
+  margin-left: -0.25rem;
   color: var(--muted);
   font: 0.8rem var(--font-mono);
-  white-space: nowrap;
-}
-
-.run-select option {
-  background: var(--ink);
-}
-
-.run-select .text-button {
-  color: var(--flare);
-  text-decoration: none;
-  text-transform: lowercase;
   white-space: nowrap;
 }
 
@@ -288,12 +266,12 @@ legend {
   gap: 0.4rem;
 }
 
-.select-field select,
+.select-field > .select-menu,
 .text-field input,
 .text-field textarea {
   box-sizing: border-box;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.6rem;
+  min-height: var(--control);
+  padding: 0.4rem 0.6rem;
   border: 0;
   border-bottom: 1px solid var(--line-strong);
   border-radius: 0;
@@ -302,6 +280,71 @@ legend {
   font: 1rem var(--font-body);
   letter-spacing: normal;
   text-transform: none;
+}
+
+/* The open list, in the look of the search results. A popover, so the browser puts it over everything. */
+.select-list {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-deep);
+  box-shadow: var(--hard-shadow);
+  color: var(--text);
+  font: 1rem var(--font-body);
+  letter-spacing: normal;
+  list-style: none;
+  text-transform: none;
+  scrollbar-width: thin;
+}
+
+.select-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: var(--control);
+  padding: 0.4rem 0.6rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* The tick stands at the right end, so the names line up with the field. All rows keep room for it. */
+.select-list > li::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+.select-list > li[aria-selected='true']::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5' fill='none' stroke='%23e2642f' stroke-width='3'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Fields have a width of their own, which would push out what stands beside them on a phone. */
+.text-field input {
+  width: 100%;
+}
+
+/* The arrow is part of the background, so a long name ends before it. */
+.select-field > .select-menu {
+  display: flex;
+  align-items: center;
+  padding-right: 2rem;
+  background: var(--ink-deep) var(--chevron) right 0.6rem center / 1rem no-repeat;
+  text-align: left;
+  cursor: pointer;
+}
+
+.select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .search-field input {
@@ -331,6 +374,7 @@ legend {
   cursor: pointer;
 }
 
+.select-list > li[data-active='true'],
 .search-field li[aria-selected='true'],
 .search-field li:hover {
   background: var(--ink-raised);
@@ -366,14 +410,40 @@ legend {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.5rem;
+  min-height: var(--control);
   cursor: pointer;
 }
 
-.checkbox-field input {
-  width: 1rem;
-  height: 1rem;
+/* A square like the other controls, ticked in ink on flare. */
+input[type='checkbox'] {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
   margin: 0;
+  border: 1.5px solid var(--muted);
+  border-radius: 0;
+  background: var(--ink-deep);
+  cursor: pointer;
+  appearance: none;
+}
+
+input[type='checkbox']:hover {
+  border-color: var(--text);
+}
+
+input[type='checkbox']:checked {
+  border-color: var(--flare);
+  background: var(--flare)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5' fill='none' stroke='%23161d22' stroke-width='4'/%3E%3C/svg%3E")
+    center / 0.9rem no-repeat;
+}
+
+/* High contrast settings replace our colours, so the browser draws its own there. */
+@media (forced-colors: active) {
+  input[type='checkbox'] {
+    appearance: auto;
+  }
 }
 
 .collapsible {
@@ -389,28 +459,35 @@ legend {
   flex: 1;
 }
 
+/* The arrow stands at the right edge, in line with everything else that ends there. */
 .collapsible-header > button {
-  width: 2.5rem;
-  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--control);
+  height: var(--control);
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
-  font-size: 1rem;
   cursor: pointer;
 }
 
 .collapsible-header > button::before {
-  content: '▸';
-  display: inline-block;
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  /* The drawing has empty space around the arrow. */
+  margin-right: -0.25rem;
+  rotate: -90deg;
+  background: var(--chevron) center / contain no-repeat;
 }
 
 .collapsible-header > button[aria-expanded='true']::before {
-  rotate: 90deg;
+  rotate: 0deg;
 }
 
 .collapsible-content {
-  padding: 0 2.5rem 0.5rem 1.6rem;
+  padding: 0 var(--control) 0.5rem 1.6rem;
 }
 
 .collapsible-content .checkbox-field {
@@ -504,6 +581,47 @@ legend {
   font: 1.25rem/1.2 var(--font-hand);
 }
 
+/* What a container can hold: a list that scrolls, so the card keeps its size. */
+.loot {
+  margin-top: 0.6rem;
+  border-top: 1px dashed #9c9282;
+  padding-top: 0.5rem;
+}
+
+.loot h3 {
+  margin: 0;
+  color: var(--card-muted);
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.loot ul {
+  max-height: 8.5rem;
+  margin: 0.3rem 0 0;
+  padding: 0 0.5rem 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.loot li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.loot .count {
+  color: var(--card-ink);
+  font: 0.75rem var(--font-mono);
+  white-space: nowrap;
+}
+
+.loot p {
+  color: var(--card-muted);
+  font-size: 0.75rem;
+}
+
 /* Pencil line for the player's note. */
 .note-button {
   display: block;
@@ -533,7 +651,7 @@ legend {
 .found-row .checkbox-field {
   flex: 1;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: var(--control);
   padding: 0 1rem;
   background: var(--card-ink);
   color: var(--card);
@@ -554,14 +672,17 @@ legend {
 }
 
 .marker-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  align-items: start;
+  justify-items: start;
+  gap: 0 1.5rem;
   margin-top: 0.5rem;
 }
 
 .marker-links .text-button,
 .marker-links .button {
+  min-width: 0;
   min-height: 2rem;
   padding: 0;
   border: 0;
@@ -574,13 +695,17 @@ legend {
   text-underline-offset: 3px;
 }
 
-.marker-links .text-button:hover:not(:disabled) {
+.marker-links .text-button:hover:not(:disabled),
+.marker-links .button:hover:not(:disabled) {
   color: #c24e1e;
 }
 
 .copy-button {
   display: grid;
-  gap: 0.25rem;
+}
+
+.copy-button > [role='status']:not(:empty) {
+  margin-top: 0.25rem;
 }
 
 .drawing-list ul {
@@ -633,15 +758,10 @@ legend {
   font: 800 2.75rem/1 var(--font-display);
 }
 
-.found-progress .text-button {
-  text-decoration: none;
-  text-transform: lowercase;
-}
-
 /* Progress as tally marks: one tick per marker, the found ones in flare. */
 .tally {
   display: flex;
-  gap: 4px;
+  justify-content: space-between;
   height: 1.15rem;
 }
 
@@ -697,8 +817,55 @@ legend {
 /* While the map glides to another zoom, the image and tiles are only stretched; drawing them sharply at
    every size on the way takes most of the graphics card's time. They are drawn again when it stops. */
 .map.is-gliding .leaflet-image-layer,
+.map.is-gliding .paper-grain,
 .map.is-gliding .leaflet-tile-container {
   will-change: transform;
+}
+
+/* A drawing of ours that repeats: see design/render-grain.mjs. */
+.paper-grain {
+  position: absolute;
+  background: url('/paper-grain.webp');
+  pointer-events: none;
+}
+
+/* Text on the map, centred on its point by the inner element. */
+.map-label > span {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: calc(-1 * var(--map-rotation, 0deg));
+  transition: rotate var(--map-turn-time);
+  white-space: nowrap;
+}
+
+/* Pencil on paper: the paper shows around the letters, so they can be read over trees and slopes. */
+.place-name {
+  color: #33291f;
+  font: 500 var(--place-name-size, 1rem) / 1 var(--font-hand);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px rgb(206 195 170 / 85%);
+}
+
+/* Around the map, on the bare paper. */
+.grid-label {
+  color: #4a443a;
+  font: 500 0.85rem/1 var(--font-mono);
+}
+
+.grid-label.is-top > span {
+  translate: -50% calc(-50% - 1rem);
+}
+
+.grid-label.is-bottom > span {
+  translate: -50% calc(-50% + 1rem);
+}
+
+.grid-label.is-left > span {
+  translate: calc(-50% - 1rem) -50%;
+}
+
+.grid-label.is-right > span {
+  translate: calc(-50% + 1rem) -50%;
 }
 
 /* Leaflet adds up the colours of tiles where they overlap, which hides gaps when nothing lies below them. Here
@@ -804,14 +971,6 @@ legend {
   flex: 1;
 }
 
-.marker-filter-header .text-button {
-  text-decoration: none;
-}
-
-.marker-filter-header .text-button:nth-child(2) {
-  color: var(--flare);
-}
-
 .random-filter {
   margin-top: 0.5rem;
   border-top: 1px dashed var(--line);
@@ -860,6 +1019,11 @@ legend {
   gap: 0.75rem;
 }
 
+/* This row has no arrow; its count stays in line with those of the groups. */
+.random-filter > .checkbox-field {
+  margin-right: var(--control);
+}
+
 /* Drawn invisible over the whole row, so the row is what gets clicked. */
 .marker-filter .checkbox-field input {
   position: absolute;
@@ -899,29 +1063,41 @@ legend {
   margin: 0.5rem 0 0;
 }
 
+/* The least width fits the short labels (Save, Close, Delete), so those are all the same size. */
 .button {
-  min-height: 2.5rem;
-  padding: 0.5rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 6rem;
+  min-height: var(--control);
+  padding: 0.4rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: 0;
   background: var(--ink-raised);
   color: var(--text);
   font: 500 0.75rem var(--font-mono);
   letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-a.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  text-decoration: none;
-}
-
 .button:hover:not(:disabled) {
   border-color: var(--line-strong);
+}
+
+/* The action that a dialog is for. */
+.button.is-primary {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--ink);
+}
+
+.button.is-primary:hover:not(:disabled) {
+  border-color: #fff;
+  background: #fff;
 }
 
 .button:disabled {
@@ -971,7 +1147,7 @@ dialog h2 {
 
 .run-list li {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.25rem 0.75rem;
   align-items: end;
 }
@@ -993,6 +1169,11 @@ dialog h2 {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+/* An empty line for messages takes no room. */
+.dialog-form > p:empty {
+  margin-top: -0.75rem;
 }
 
 .received-group h3 {
@@ -1023,9 +1204,10 @@ dialog h2 {
   font-size: 0.9rem;
 }
 
+/* Buttons that share the row equally; one alone fills it. */
 .button-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: 0.5rem;
 }
 
@@ -1035,12 +1217,12 @@ dialog h2 {
 
 .map-panel {
   position: absolute;
-  top: 0.75rem;
+  top: var(--map-gap);
   /* Beside the tool buttons. */
-  right: 4.5rem;
+  right: calc(var(--control) + 2 * var(--map-gap));
   z-index: 1000;
   box-sizing: border-box;
-  width: min(18rem, 100% - 4.5rem);
+  width: min(18rem, 100% - var(--control) - 3 * var(--map-gap));
   max-height: calc(100% - 1.5rem);
   padding: 0.75rem;
   overflow-y: auto;
@@ -1054,24 +1236,22 @@ dialog h2 {
 /* Difficulty, as tabs along the top of the map. */
 .mode-tabs {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
+  top: var(--map-gap);
+  left: var(--map-gap);
   z-index: 1000;
-  max-width: calc(100% - 5.25rem);
+  max-width: calc(100% - var(--control) - 3 * var(--map-gap));
+  display: flex;
   overflow-x: auto;
   background: var(--ink);
   box-shadow: var(--hard-shadow);
   cursor: auto;
-}
-
-.mode-tabs {
-  display: flex;
+  scrollbar-width: thin;
 }
 
 /* Brings back the hidden sidebar, at the start of the difficulty tabs. Looks like "Hide". */
 .sidebar-show {
   flex-shrink: 0;
-  height: 2.5rem;
+  height: var(--control);
   padding: 0 0.9rem;
   border: 0;
   border-right: 1px solid var(--line);
@@ -1110,7 +1290,7 @@ dialog h2 {
 .segmented-field span {
   display: flex;
   align-items: center;
-  height: 2.5rem;
+  height: var(--control);
   padding: 0 0.9rem;
   color: var(--muted);
   font: 500 0.75rem var(--font-mono);
@@ -1138,8 +1318,8 @@ dialog h2 {
 /* Square tool buttons down the right edge of the map. */
 .map-tools {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: var(--map-gap);
+  right: var(--map-gap);
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -1150,8 +1330,8 @@ dialog h2 {
 .icon-button {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: var(--control);
+  height: var(--control);
   padding: 0;
   border: 0;
   background: var(--ink);
@@ -1194,7 +1374,7 @@ dialog h2 {
 }
 
 .sidebar .segmented-field label {
-  flex: 1;
+  flex: 1 1 0;
   border: 1px solid var(--line);
 }
 
@@ -1203,8 +1383,10 @@ dialog h2 {
 }
 
 .sidebar .segmented-field span {
+  box-sizing: border-box;
   justify-content: center;
-  height: 2.25rem;
+  /* Without the lines of the frame. */
+  height: calc(var(--control) - 2px);
   padding: 0 0.5rem;
 }
 
@@ -1312,6 +1494,8 @@ dialog h2 {
   /* Not hidden: that can still be scrolled, such as when something inside gets focus. */
   overflow: clip;
   container-type: size;
+  /* What lies over the map stays below what lies over the whole frame, such as the sheet of a building. */
+  isolation: isolate;
 }
 
 /*
@@ -1333,18 +1517,24 @@ dialog h2 {
   background: var(--paper);
 }
 
-/* Controls and panels: turned back and the size of the frame, so they sit where they always do. */
+/* On the way it passes other angles. The diagonal covers the frame at all of them. */
+.map.is-turning {
+  width: hypot(100cqw, 100cqh);
+  height: hypot(100cqw, 100cqh);
+}
+
+/* Controls and panels lie beside the map on the page, so they do not turn; see `MapOverlay`. */
 .map-overlay,
-.map > .leaflet-control-container {
+.map-frame > .leaflet-control-container {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   z-index: 1000;
-  width: 100cqw;
-  height: 100cqh;
-  translate: -50% -50%;
-  rotate: calc(-1 * var(--map-rotation, 0deg));
-  transition: rotate var(--map-turn-time);
+  /* The map's own text style (leaflet.css), which they are outside of. */
+  font:
+    0.75rem/1.5 'Helvetica Neue',
+    Arial,
+    Helvetica,
+    sans-serif;
   pointer-events: none;
 }
 
@@ -1509,21 +1699,12 @@ dialog h2 {
   box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
 }
 
-/* Turn buttons, above the zoom buttons and the same size. */
+/* Turn buttons, above the zoom buttons. */
 .map-rotation {
   display: flex;
   flex-direction: column;
   gap: 2px;
   box-shadow: var(--hard-shadow);
-}
-
-.map-rotation .icon-button {
-  width: 30px;
-  height: 30px;
-}
-
-.map-rotation .icon-button svg {
-  width: 18px;
 }
 
 /* The needle of the first button points north. */
@@ -1556,8 +1737,28 @@ dialog h2 {
   background: #7a7365;
 }
 
+/* Leaflet keeps its controls 10px from the edges; ours are a little further. */
+.map-frame .leaflet-right .leaflet-control {
+  margin-right: var(--map-gap);
+}
+
+.map-frame .leaflet-bottom .leaflet-control {
+  margin-bottom: var(--map-gap);
+}
+
+/* A low map, such as a plan on a phone, has less room for the column of turn and zoom buttons. */
+@container (max-height: 17rem) {
+  .leaflet-control-container {
+    --control: 2.25rem;
+    --map-gap: 0.5rem;
+  }
+}
+
 /* Zoom buttons in the same ink squares as the other map controls. */
 .leaflet-touch .leaflet-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   border: 0;
   border-radius: 0;
   box-shadow: var(--hard-shadow);
@@ -1566,7 +1767,11 @@ dialog h2 {
 .leaflet-touch .leaflet-bar a,
 .leaflet-touch .leaflet-bar a:first-child,
 .leaflet-touch .leaflet-bar a:last-child {
-  border-color: var(--line);
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border: 0;
   border-radius: 0;
   background: var(--ink);
   color: var(--text);
@@ -1611,8 +1816,17 @@ dialog h2 {
     display: none;
   }
 
+  /* Large enough for a thumb. */
+  :root {
+    --control: 2.75rem;
+  }
+
   .region-name {
     font-size: 2.5rem;
+  }
+
+  .loot ul {
+    max-height: 6rem;
   }
 
   .app {
@@ -1629,9 +1843,9 @@ dialog h2 {
   /* Search along the top of the map, with the button that opens the panel. */
   .phone-search {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    left: 0.75rem;
+    top: var(--map-gap);
+    right: var(--map-gap);
+    left: var(--map-gap);
     /* Its results open over the tabs and tools below it. */
     z-index: 1001;
     display: flex;
@@ -1649,7 +1863,6 @@ dialog h2 {
 
   .phone-search .search-field input {
     width: 100%;
-    min-height: 3rem;
     padding-left: 2.5rem;
     border-bottom: 0;
     background-position: 0.85rem center;
@@ -1672,13 +1885,16 @@ dialog h2 {
     background: var(--ink);
   }
 
+  /* Below the search, then the tools below these. */
   .mode-tabs {
-    top: 4.5rem;
-    max-width: calc(100% - 1.5rem);
+    top: calc(var(--control) + 2 * var(--map-gap));
+    max-width: calc(100% - 2 * var(--map-gap));
+    /* The cut-off name shows that there is more; a bar would hide the line under the chosen one. */
+    scrollbar-width: none;
   }
 
   .map-tools {
-    top: 8.25rem;
+    top: calc(2 * var(--control) + 3 * var(--map-gap));
   }
 
   /* Developer tools only: kept clear of the controls above. */
@@ -1731,7 +1947,7 @@ dialog h2 {
   .sidebar-summary {
     display: flex;
     flex: 1;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     min-width: 0;
@@ -1770,12 +1986,15 @@ dialog h2 {
   }
 
   .sidebar-toggle::after {
-    content: '▴';
-    font-size: 1.25rem;
+    content: '';
+    width: 1.5rem;
+    height: 1.5rem;
+    rotate: 180deg;
+    background: var(--chevron) center / contain no-repeat;
   }
 
   .sidebar-toggle[aria-expanded='true']::after {
-    rotate: 180deg;
+    rotate: 0deg;
   }
 
   .sidebar[data-open='false'] .sidebar-content {
@@ -1785,8 +2004,10 @@ dialog h2 {
   .sidebar-content {
     padding-top: 0.25rem;
   }
+}
 
-  /* The legend in two columns, as on a folded map. */
+/* Wide enough for the legend in two columns, as on a folded map. */
+@media (min-width: 521px) and (max-width: 700px) {
   .marker-filter {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1803,10 +2024,6 @@ dialog h2 {
 
   .marker-filter .count {
     margin-left: auto;
-  }
-
-  .marker-filter .collapsible-header > button {
-    width: 1.75rem;
   }
 
   .marker-filter .collapsible-content {

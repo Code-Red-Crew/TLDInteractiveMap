@@ -52,6 +52,11 @@ describe('regionSchema', () => {
     expect(regionSchema.safeParse({ ...region, markers }).success).toBe(false);
   });
 
+  test('rejects a place name outside the image', () => {
+    const places = [{ name: 'Far away', x: 101, y: 10 }];
+    expect(regionSchema.safeParse({ ...region, places, markers: [] }).success).toBe(false);
+  });
+
   const withTiles = (tiles: object) => ({
     ...region,
     image: { ...region.image, tiles },

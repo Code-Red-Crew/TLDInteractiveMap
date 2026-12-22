@@ -74,7 +74,7 @@ test('turns the map with markers upright, and back to north', async ({ page }) =
 });
 
 test('puts a new marker where the turned map is tapped', async ({ page }) => {
-  await turnRight(page, 60);
+  await turnRight(page, 135);
   const image = await mapImageBox(page);
   const spot = { x: image.x + image.width / 2 + 30, y: image.y + image.height / 2 + 20 };
 
@@ -118,4 +118,48 @@ test('moves the turned map the way the arrow keys point', async ({ page }) => {
     expect(after.x).toBeLessThan(before.x - 20);
     expect(after.y).toBeCloseTo(before.y, -1);
   }).toPass();
+});
+
+test.describe('while the map turns', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('it covers its whole frame at every angle', async ({ page }) => {
+    await expect(page.locator('img.leaflet-image-layer')).toBeVisible();
+    /** Counts the frames of a turn in which a corner of the frame is not covered. */
+    const bareFrames = (name: string) =>
+      page.evaluate(async (label) => {
+        const frame = document.querySelector('.map-frame');
+        const map = document.querySelector('.map');
+        const control = document.querySelector<HTMLElement>(`[aria-label="${label}"]`);
+        if (!frame || !map || !control) throw new Error('The map is not ready');
+        const { left, right, top, bottom } = frame.getBoundingClientRect();
+        const inset = 3;
+        const corners = [left + inset, right - inset].flatMap((x) =>
+          [top + inset, bottom - inset].map((y) => [x, y] as const),
+        );
+        control.click();
+        const start = performance.now();
+        const angles = new Set<string>();
+        let bare = 0;
+        while (performance.now() - start < 500) {
+          await new Promise(requestAnimationFrame);
+          angles.add(getComputedStyle(map).rotate);
+          // Where the map does not reach, the frame itself lies under the point.
+          if (corners.some(([x, y]) => document.elementFromPoint(x, y) === frame)) bare++;
+        }
+        return { bare, isAnimated: angles.size > 2, isSettled: !map.matches('.is-turning') };
+      }, name);
+
+    const covered = { bare: 0, isAnimated: true, isSettled: true };
+    expect(await bareFrames(text.map.turnRight)).toEqual(covered);
+    expect(await bareFrames(text.map.northUp)).toEqual(covered);
+  });
+});
+
+test('buttons and panels are not part of what turns', async ({ page }) => {
+  await expect(button(page, text.map.turnRight)).toBeVisible();
+  const turning = page.locator('.map');
+  await expect(turning.getByRole('button', { name: text.map.turnRight })).toHaveCount(0);
+  await expect(turning.getByRole('button', { name: text.editor.add })).toHaveCount(0);
+  await expect(turning.locator('.leaflet-control-zoom, .mode-tabs')).toHaveCount(0);
 });

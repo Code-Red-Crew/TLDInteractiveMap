@@ -7,8 +7,8 @@ import { findRegion, findSelection, regionPageSearch, selectionSearch } from './
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
 const image = { src: 'maps/test.webp', width: 100, height: 100 };
-const first: Region = { id: 'first', name: 'First', image, markers: [cave] };
-const second: Region = { id: 'second', name: 'Second', image, markers: [cave] };
+const first: Region = { id: 'first', name: 'First', image, places: [], markers: [cave] };
+const second: Region = { id: 'second', name: 'Second', image, places: [], markers: [cave] };
 const regions = [first, second];
 const interiors = new Map<string, Interior>();
 

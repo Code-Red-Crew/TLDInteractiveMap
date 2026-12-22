@@ -20,16 +20,17 @@ export function RunsBackup({ onExport, onImport }: RunsBackupProps) {
   };
 
   return (
-    <fieldset className="dialog-section">
-      <legend>{text.backup.title}</legend>
+    <div className="dialog-form">
       <p>{text.backup.hint}</p>
       <div className="button-row">
-        <Button onClick={onExport}>{text.backup.export}</Button>
+        <Button isPrimary onClick={onExport}>
+          {text.backup.export}
+        </Button>
         <FileButton accept=".json" onSelect={importFile}>
           {text.backup.import}
         </FileButton>
       </div>
       <p role="status">{message}</p>
-    </fieldset>
+    </div>
   );
 }
