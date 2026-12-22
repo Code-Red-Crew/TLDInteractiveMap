@@ -1,3 +1,7 @@
+import region from './regions/sample-region.json' with { type: 'json' };
+import { SITE_URL } from '../src/constants/url';
+import { pagesText } from '../src/text_resources/pages';
+import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 
 /** Loads an image of the tested site in the page and returns its size. */
@@ -19,6 +23,7 @@ test('the tab icons load', async ({ page }) => {
 });
 
 test('shared links have a preview with an image of the stated size', async ({ page }) => {
+  await page.goto('./');
   const meta = async (property: string) =>
     (await page.locator(`meta[property="og:${property}"]`).getAttribute('content')) ?? '';
 
@@ -30,4 +35,43 @@ test('shared links have a preview with an image of the stated size', async ({ pa
   // The address is that of the live site; load the same path from the tested one.
   const size = await page.evaluate(imageSize, image.pathname);
   expect(size).toEqual([Number(await meta('image:width')), Number(await meta('image:height'))]);
+});
+
+test('every region has a page for search engines, which opens its map', async ({ page }) => {
+  const response = await page.goto(`${region.id}/`);
+  const html = await response?.text();
+  const { title, description } = pagesText.region(region.name);
+  expect(html).toContain(`<title>${title}</title>`);
+  expect(html).toContain(description);
+  expect(html).toContain(`<link rel="canonical" href="${SITE_URL}${region.id}/"`);
+
+  await expect(page).toHaveURL(new RegExp(`/TLDInteractiveMap/\\${selectionSearch(region.id)}$`));
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('img.leaflet-image-layer').first()).toBeVisible();
+});
+
+test('the title follows the open region', async ({ page }) => {
+  await expect(page).toHaveTitle(pagesText.region(region.name).title);
+  await page.goto('./');
+  await expect(page).toHaveTitle(pagesText.home.title);
+});
+
+test('the sitemap lists pages that exist', async ({ page, baseURL }) => {
+  const sitemap = await (await page.request.get('sitemap.xml')).text();
+  const urls = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].flatMap(([, url]) => url ?? []);
+  expect(urls).toContain(`${SITE_URL}${region.id}/`);
+  for (const url of urls) {
+    const html = await (await page.request.get(url.replace(SITE_URL, baseURL ?? ''))).text();
+    expect(html).toContain(`<link rel="canonical" href="${url}"`);
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('says what the site is and links to the regions', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(pagesText.home.title);
+    await expect(page.getByRole('link', { name: region.name })).toBeVisible();
+  });
 });

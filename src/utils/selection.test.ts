@@ -3,7 +3,7 @@ import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
 import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
-import { findRegion, findSelection, selectionSearch } from './selection';
+import { findRegion, findSelection, regionPageSearch, selectionSearch } from './selection';
 
 const cave: Marker = { id: 'cave', type: MarkerType.Cave, name: 'Cave', x: 0, y: 0 };
 const image = { src: 'maps/test.webp', width: 100, height: 100 };
@@ -32,6 +32,16 @@ test.each([
 
 test('finds nothing when there are no regions', () => {
   expect(findRegion('', [])).toBeUndefined();
+});
+
+test.each([
+  ['the page of a region', '/map/second/', '', '?region=second'],
+  ['the page of a region without a slash', '/map/second', '', '?region=second'],
+  ['the home page', '/map/', '', undefined],
+  ['an unknown page', '/map/nope/', '', undefined],
+  ['a page with a region in its address', '/map/second/', '?region=first', undefined],
+])('reads the region of %s', (_, pathname, search, expected) => {
+  expect(regionPageSearch({ pathname, search }, regions)).toBe(expected);
 });
 
 describe('inside a building', () => {

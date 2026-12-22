@@ -25,6 +25,24 @@ export function findRegion<R extends { id: string }>(
   return regions.find(({ id }) => id === linkedId) ?? regions[0];
 }
 
+/**
+ * The query string for a visit to a region's own page, `<region id>/`, which search engines list.
+ * Undefined for any other page, and when the address already names a region.
+ */
+export function regionPageSearch(
+  { pathname, search }: Pick<Location, 'pathname' | 'search'>,
+  regions: readonly { id: string }[],
+): string | undefined {
+  if (new URLSearchParams(search).has(REGION_PARAM)) return undefined;
+  const lastPart = pathname.split('/').findLast((part) => part !== '');
+  const region = regions.find(({ id }) => id === lastPart);
+  return region && selectionSearch(region.id);
+}
+
+/** Whether the address names this region, and not only shows it because it is the first. */
+export const isRegionLinked = (search: string, { id }: { id: string }) =>
+  new URLSearchParams(search).get(REGION_PARAM) === id;
+
 /** Finds what the address points to in the region that `findRegion` gives. Unknown ids are ignored. */
 export function findSelection(
   search: string,
@@ -32,8 +50,7 @@ export function findSelection(
   interiors: ReadonlyMap<string, Interior>,
 ): Selection {
   const params = new URLSearchParams(search);
-  const isLinked = params.get(REGION_PARAM) === region.id;
-  const marker = isLinked
+  const marker = isRegionLinked(search, region)
     ? region.markers.find(({ id }) => id === params.get(MARKER_PARAM))
     : undefined;
   const interior = marker?.interior === undefined ? undefined : interiors.get(marker.interior);

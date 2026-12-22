@@ -3,6 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig, type ViteUserConfig } from 'vitest/config';
 // With the extension: Vite's planned native config loader needs it.
 import { regionData, type DataFolder } from './vite.regionData.ts';
+import { searchPages } from './vite.searchPages.ts';
 
 /** The site with the map data of some folders. The browser tests add their own. */
 export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
@@ -13,6 +14,7 @@ export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
   plugins: [
     react(),
     regionData(folders),
+    searchPages(folders),
     // Makes the site installable and stores it for use without internet.
     VitePWA({
       // Ask before updating, see UpdateNotice. Never reload while a player is typing.
@@ -38,7 +40,9 @@ export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
         // Maps are stored only when the player chooses them, see src/data/offlineMaps.ts.
-        globIgnores: ['social-preview.png', 'maps/**', 'interiors/**'],
+        // The pages of the regions are not needed either: without internet, index.html opens in their place.
+        globIgnores: ['social-preview.png', 'maps/**', 'interiors/**', '*/index.html'],
+        navigateFallbackDenylist: [/\/sitemap\.xml$/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
