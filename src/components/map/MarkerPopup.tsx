@@ -47,6 +47,8 @@ interface MarkerPopupProps {
   roomRight: number;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  /** Left out when the marker has no random group with others. */
+  onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
   /** The inside of the marker's building, if it is known. */
@@ -76,6 +78,7 @@ export const MarkerPopup = memo(function MarkerPopup({
   roomRight,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
   interior,
@@ -121,6 +124,14 @@ export const MarkerPopup = memo(function MarkerPopup({
         onToggleFound={() => onToggleFound(regionId, marker.id)}
         onEdit={() =>
           onEdit({ kind: isOwn ? EditorKind.OwnMarker : EditorKind.Note, markerId: marker.id })
+        }
+        onShowGroup={
+          onShowGroup &&
+          (() => {
+            // The card would cover them.
+            onClose();
+            onShowGroup(regionId, marker.id);
+          })
         }
         onHideType={() => {
           // An open marker is always shown, so close it first.
