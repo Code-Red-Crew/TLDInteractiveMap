@@ -43,6 +43,7 @@ interface MapViewProps {
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
   onHideType: (type: MarkerType) => void;
+  onReport: () => void;
   /** The inside of the open marker's building. */
   interior?: Interior;
   onLookInside?: LookInside;
@@ -75,6 +76,7 @@ export function MapView({
   onToggleFound,
   onEdit,
   onHideType,
+  onReport,
   interior,
   onLookInside,
   isCovered = false,
@@ -143,6 +145,7 @@ export function MapView({
             rotation={rotation}
             onEdit={onEdit}
             onHideType={onHideType}
+            onReport={onReport}
             interior={interior}
             onLookInside={onLookInside}
             onClose={onClose}

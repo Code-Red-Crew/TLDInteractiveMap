@@ -18,6 +18,8 @@ interface MarkerDetailsProps {
   onToggleFound: () => void;
   onEdit: () => void;
   onHideType: () => void;
+  /** Tells the makers of the map that the marker is wrong. */
+  onReport: () => void;
   onClose: () => void;
   /** More about the marker, shown under its texts. */
   children?: ReactNode;
@@ -32,6 +34,7 @@ export function MarkerDetails({
   onToggleFound,
   onEdit,
   onHideType,
+  onReport,
   onClose,
   children,
 }: MarkerDetailsProps) {
@@ -90,6 +93,11 @@ export function MarkerDetails({
         <button type="button" className="text-button" onClick={onHideType}>
           {text.marker.hideType}
         </button>
+        {!isOwn && (
+          <button type="button" className="text-button" onClick={onReport}>
+            {text.feedback.report}
+          </button>
+        )}
       </div>
     </div>
   );

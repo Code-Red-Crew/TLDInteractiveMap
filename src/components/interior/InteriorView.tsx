@@ -34,6 +34,7 @@ interface InteriorViewProps {
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
   onHideType: (type: MarkerType) => void;
+  onReport: () => void;
   onLeave: () => void;
   /** Controls along the top. */
   children: ReactNode;
@@ -53,6 +54,7 @@ export function InteriorView({
   onToggleFound,
   onEdit,
   onHideType,
+  onReport,
   onLeave,
   children,
 }: InteriorViewProps) {
@@ -101,6 +103,7 @@ export function InteriorView({
           onToggleFound={onToggleFound}
           onEdit={onEdit}
           onHideType={onHideType}
+          onReport={onReport}
         >
           {floor.stairs.map(({ to, x, y }) => (
             <StairsButton
@@ -145,6 +148,7 @@ export function InteriorView({
                   onCloseItem();
                   onHideType(item.type);
                 }}
+                onReport={onReport}
                 onClose={onCloseItem}
               />
             ) : (

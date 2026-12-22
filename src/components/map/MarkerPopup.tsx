@@ -31,6 +31,7 @@ interface MarkerPopupProps {
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
   onHideType: (type: MarkerType) => void;
+  onReport: () => void;
   /** The inside of the marker's building, if it is known. */
   interior?: Interior;
   onLookInside?: LookInside;
@@ -55,6 +56,7 @@ export const MarkerPopup = memo(function MarkerPopup({
   onToggleFound,
   onEdit,
   onHideType,
+  onReport,
   interior,
   onLookInside,
   onClose,
@@ -103,6 +105,7 @@ export const MarkerPopup = memo(function MarkerPopup({
           onClose();
           onHideType(marker.type);
         }}
+        onReport={onReport}
         onClose={onClose}
       >
         {interior && onLookInside && (
