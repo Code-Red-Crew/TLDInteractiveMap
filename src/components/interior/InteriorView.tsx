@@ -47,6 +47,8 @@ interface InteriorViewProps {
   onCloseItem: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  /** Left out when the open marker has no random group with others. */
+  onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
   onLeave: () => void;
@@ -71,6 +73,7 @@ export function InteriorView({
   onCloseItem,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
   onLeave,
@@ -135,6 +138,7 @@ export function InteriorView({
           onClose={onCloseItem}
           onToggleFound={onToggleFound}
           onEdit={onEdit}
+          onShowGroup={onShowGroup}
           onHideType={onHideType}
           onReport={onReport}
         >
@@ -179,6 +183,13 @@ export function InteriorView({
                 isFound={foundIds.has(item.id)}
                 onToggleFound={() => onToggleFound(regionId, item.id)}
                 onEdit={() => onEdit({ kind: EditorKind.Note, markerId: item.id })}
+                onShowGroup={
+                  onShowGroup &&
+                  (() => {
+                    onCloseItem();
+                    onShowGroup(regionId, item.id);
+                  })
+                }
                 onHideType={() => {
                   onCloseItem();
                   onHideType(item.type);

@@ -59,6 +59,8 @@ interface MapViewProps {
   onClose: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  /** Left out when the open marker has no random group with others. */
+  onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
   /** The inside of the open marker's building. */
@@ -101,6 +103,7 @@ export function MapView({
   onClose,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
   interior,
@@ -187,6 +190,7 @@ export function MapView({
             rotation={rotation}
             roomRight={popupRoomRight}
             onEdit={onEdit}
+            onShowGroup={onShowGroup}
             onHideType={onHideType}
             onReport={onReport}
             interior={interior}

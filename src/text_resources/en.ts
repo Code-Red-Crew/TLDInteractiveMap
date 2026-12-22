@@ -137,6 +137,9 @@ export const en = {
       containers === 0
         ? `${item}: no containers on this map`
         : `${item}: ${containers} ${containers === 1 ? 'container' : 'containers'} can hold it`,
+    /** `spots` are those that the game picks from. One can have several markers, or none on the map. */
+    group: (name: string, markers: number, spots: number) =>
+      `${name}: ${markers} markers in ${spots} possible spots`,
     clear: 'Show all markers again',
   },
   runs: {
@@ -308,6 +311,7 @@ export const en = {
   marker: {
     edit: 'Edit',
     hideType: 'Hide this type',
+    showGroup: 'Show all possible spots',
     addNote: 'Add note',
     editNote: 'Edit note',
     note: (note: string) => `Your note: ${note}`,

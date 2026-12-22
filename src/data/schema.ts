@@ -11,18 +11,26 @@ export const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be ke
  */
 const randomCounts = z.partialRecord(z.enum(SurvivalMode), z.number().int().min(1));
 
+/**
+ * Id that the markers of one random group share, also when some of them are inside a building. It can change with a
+ * game update: do not save it. Left out when the group is not known.
+ */
+const randomGroup = idSchema.optional();
+
 /** The game turns this marker on by chance. */
 const randomSchema = z
   .discriminatedUnion('kind', [
     /** One of `of` spots like it, of which the game turns on `counts`. */
     z.strictObject({
       kind: z.literal(RandomKind.Spots),
+      group: randomGroup,
       of: z.number().int().min(2),
       counts: randomCounts,
     }),
     /** The game builds `counts` of `of` layouts of this place; the marker is in `in` of them. */
     z.strictObject({
       kind: z.literal(RandomKind.Layouts),
+      group: randomGroup,
       of: z.number().int().min(2),
       counts: randomCounts,
       in: z.number().int().min(1),

@@ -18,14 +18,17 @@ const group = (page: Page, name: MarkerGroup) =>
   page.getByRole('checkbox', { name: new RegExp(`^${text.groups[name]}`) });
 
 test('remembers what the legend hides', async ({ page }) => {
+  const left = region.markers.filter(
+    (marker) => !('random' in marker) && marker.type !== MarkerType.Deer,
+  ).length;
   await openSidebar(page);
   await group(page, MarkerGroup.Wildlife).uncheck();
   await page.getByRole('checkbox', { name: new RegExp(`^${text.sidebar.showRandom}`) }).uncheck();
   await page.getByRole('checkbox', { name: text.found.hide }).check();
-  await expectMarkers(page, region.markers.length - 2);
+  await expectMarkers(page, left);
 
   await page.reload();
-  await expectMarkers(page, region.markers.length - 2);
+  await expectMarkers(page, left);
   await openSidebar(page);
   await expect(group(page, MarkerGroup.Wildlife)).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: text.found.hide })).toBeChecked();

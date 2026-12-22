@@ -47,7 +47,8 @@ test('hides random spots from the legend', async ({ page }) => {
     .getByRole('group', { name: text.sidebar.markers })
     .getByRole('checkbox', { name: new RegExp(`^${text.sidebar.showRandom}`) })
     .uncheck();
-  await expectMarkers(page, region.markers.length - 1);
+  const certain = region.markers.filter((marker) => !('random' in marker));
+  await expectMarkers(page, certain.length);
 });
 
 test('draws the bottom of a rope climb and opens the climb from it', async ({ page }) => {

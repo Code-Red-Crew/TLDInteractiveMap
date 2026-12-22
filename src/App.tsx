@@ -46,6 +46,7 @@ import type { Floor } from './data/interiorSchema';
 import { regions } from './data/regions';
 import type { Connection, Marker, Place, Region } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
+import { HighlightKind } from './enums/HighlightKind';
 import { LoadState } from './enums/LoadState';
 import { OfflineState } from './enums/OfflineState';
 import { SearchResultKind } from './enums/SearchResultKind';
@@ -62,6 +63,7 @@ import { useUrlSearch } from './hooks/useUrlSearch';
 import { text } from './text_resources';
 import { pagesText } from './text_resources/pages';
 import type { Editor } from './types/editor';
+import type { Highlight } from './types/highlight';
 import { arrivalExit } from './utils/connections';
 import { containersInMode, containersWith, idsToHighlight } from './utils/containers';
 import { isInside } from './utils/coordinates';
@@ -72,6 +74,7 @@ import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
 import { placedId, placedMarkers } from './utils/placedMarkers';
+import { randomGroupOf } from './utils/randomGroup';
 import type { SearchResult } from './utils/searchMap';
 import { findRegion, findSelection, isRegionLinked } from './utils/selection';
 
@@ -110,8 +113,13 @@ export function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
-  /** Containers that can hold it stand out. */
-  const [searchedItem, setSearchedItem] = useState<string>();
+  const [highlight, setHighlight] = useState<Highlight>();
+  // Always the same function; see `MarkerPopup`.
+  const showGroup = useCallback(
+    (regionId: string, markerId: string) =>
+      setHighlight({ kind: HighlightKind.Group, regionId, markerId }),
+    [],
+  );
   const [searchedPlace, setSearchedPlace] = useState<{ regionId: string; place: Place }>();
   const [runsOpen, setRunsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -143,16 +151,9 @@ export function App() {
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const isWanted = (marker: Marker) =>
     !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
-  const holding =
-    searchedItem === undefined
-      ? undefined
-      : containersWith(
-          searchedItem,
-          containersInMode(placedMarkers(region.markers, regionData.interiors), run.mode),
-          regionData.loot,
-          run.mode,
-        ).filter((container) => !(hideFound && foundIds.has(placedId(container))));
-  const highlightedIds = holding && idsToHighlight(holding);
+  const placed = placedMarkers(region.markers, regionData.interiors);
+  const highlighted = highlightedMarkers();
+  const highlightedIds = highlighted && idsToHighlight(highlighted.markers);
   const shownPlace = searchedPlace?.regionId === region.id ? searchedPlace.place : undefined;
   const foundCount = mapMarkers.filter(isFound).length;
   const filtered = new Set(markersOfTypes(markers, outdoorTypes.selected).filter(isWanted));
@@ -185,6 +186,34 @@ export function App() {
   const routes = ownRoutes.inRegion(progress.progress, region.id);
   const areas = ownAreas.inRegion(progress.progress, region.id);
 
+  /** The markers that stand out, and what to say about them. Undefined: none does. */
+  function highlightedMarkers() {
+    if (!highlight || regionData.state !== LoadState.Ready) return undefined;
+    if (highlight.kind === HighlightKind.Item) {
+      const holding = containersWith(
+        highlight.item,
+        containersInMode(placed, run.mode),
+        regionData.loot,
+        run.mode,
+      ).filter((container) => !(hideFound && foundIds.has(placedId(container))));
+      return {
+        markers: holding,
+        message: text.highlight.containers(highlight.item, holding.length),
+      };
+    }
+    if (highlight.regionId !== region.id) return undefined;
+    const group = randomGroupOf(highlight.markerId, placed, run.mode);
+    const origin = group.find((one) => placedId(one) === highlight.markerId)?.marker;
+    return (
+      origin?.random && {
+        markers: group,
+        message: text.highlight.group(origin.name, group.length, origin.random.of),
+      }
+    );
+  }
+  const openId = inside ? inside.item?.id : selected?.id;
+  const hasGroup = openId !== undefined && randomGroupOf(openId, placed, run.mode).length > 1;
+
   const changeTool = (next: Editor) => {
     // An open popup would cover part of the map.
     clearMarker();
@@ -195,7 +224,7 @@ export function App() {
   const openFromSearch = (result: SearchResult) => {
     const { region } = result;
     if (result.kind === SearchResultKind.Item) {
-      setSearchedItem(result.item);
+      setHighlight({ kind: HighlightKind.Item, item: result.item });
       select(region.id);
     } else if (result.kind === SearchResultKind.Place) {
       // A new object, so the map also moves when the same place is chosen again.
@@ -255,11 +284,11 @@ export function App() {
           )
         }
       />
-      {searchedItem !== undefined && holding && regionData.state === LoadState.Ready && (
+      {highlighted && (
         <HighlightBar
-          message={text.highlight.containers(searchedItem, holding.length)}
+          message={highlighted.message}
           clearLabel={text.highlight.clear}
-          onClear={() => setSearchedItem(undefined)}
+          onClear={() => setHighlight(undefined)}
         />
       )}
     </>
@@ -438,6 +467,7 @@ export function App() {
         onClose={clearMarker}
         onToggleFound={progress.toggleFound}
         onEdit={setEditor}
+        onShowGroup={hasGroup ? showGroup : undefined}
         onHideType={outdoorTypes.remove}
         onReport={openFeedback}
         labels={
@@ -503,6 +533,7 @@ export function App() {
           onCloseItem={clearItem}
           onToggleFound={progress.toggleFound}
           onEdit={setEditor}
+          onShowGroup={hasGroup ? showGroup : undefined}
           onHideType={indoorTypes.remove}
           onReport={openFeedback}
           onLeave={leaveBuilding}

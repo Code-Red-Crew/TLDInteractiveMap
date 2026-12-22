@@ -34,7 +34,19 @@
       "x": 1250,
       "y": 400
     },
-    { "id": "fallen-timber", "type": "wood", "name": "Fallen timber", "x": 480, "y": 1020 },
+    {
+      "id": "fallen-timber",
+      "type": "wood",
+      "name": "Fallen timber",
+      "random": {
+        "kind": "spots",
+        "group": "sample-group",
+        "of": 3,
+        "counts": { "pilgrim": 1, "voyageur": 1, "stalker": 1, "interloper": 1 }
+      },
+      "x": 480,
+      "y": 1020
+    },
     { "id": "deer-clearing", "type": "deer", "name": "Deer clearing", "x": 1420, "y": 1050 },
     {
       "id": "east-tunnel",
@@ -68,6 +80,7 @@
       "description": "Placeholder marker that the game turns on by chance.",
       "random": {
         "kind": "spots",
+        "group": "sample-group",
         "of": 3,
         "counts": { "pilgrim": 1, "voyageur": 1, "stalker": 1, "interloper": 1 }
       },
