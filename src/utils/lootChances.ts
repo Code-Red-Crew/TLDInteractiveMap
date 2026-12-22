@@ -12,7 +12,11 @@ export interface LootRow extends ChanceRange {
   name: string;
 }
 
-function rangeOf(chance: LootChance | undefined, modes: readonly SurvivalMode[]): ChanceRange {
+/** The lowest and highest chance in these modes (none given: every mode). */
+export function chanceRange(
+  chance: LootChance | undefined,
+  modes: readonly SurvivalMode[] = SURVIVAL_MODES,
+): ChanceRange {
   const values = modes.map((mode) => (typeof chance === 'number' ? chance : (chance?.[mode] ?? 0)));
   return { min: Math.min(...values), max: Math.max(...values) };
 }
@@ -20,12 +24,12 @@ function rangeOf(chance: LootChance | undefined, modes: readonly SurvivalMode[])
 /** What a container can hold in these modes (none given: every mode), the likeliest first. */
 export function lootChances(
   { empty, items }: LootList,
-  modes: readonly SurvivalMode[] = SURVIVAL_MODES,
+  modes?: readonly SurvivalMode[],
 ): { empty: ChanceRange; items: LootRow[] } {
   return {
-    empty: rangeOf(empty, modes),
+    empty: chanceRange(empty, modes),
     items: items
-      .map(({ name, chance }) => ({ name, ...rangeOf(chance, modes) }))
+      .map(({ name, chance }) => ({ name, ...chanceRange(chance, modes) }))
       .filter(({ max }) => max > 0)
       .sort((a, b) => b.max - a.max),
   };

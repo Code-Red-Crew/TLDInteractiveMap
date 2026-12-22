@@ -7,6 +7,7 @@ It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
 - look inside buildings, huts and vehicles, floor by floor
 - see what a container can hold, and how likely, for each difficulty
+- search for a place, or for an item to see which containers can hold it
 - tick off what you have found, separately for each run
 - add your own markers, notes, routes and areas, and share them with a link
 - install the site and save the maps you choose for use without internet

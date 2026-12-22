@@ -34,6 +34,8 @@ interface MapViewProps {
   /** The markers to show. */
   markers: readonly Marker[];
   selected: Marker | undefined;
+  /** The other markers are faded. Undefined: none is. */
+  highlightedIds: ReadonlySet<string> | undefined;
   /** The details of the open marker are shown outside the map. */
   hidePopup?: boolean;
   /** Screen pixels that an open popup keeps free on the right side of the map. */
@@ -82,6 +84,7 @@ export function MapView({
   dataState = LoadState.Ready,
   markers,
   selected,
+  highlightedIds,
   hidePopup = false,
   popupRoomRight = POPUP_PAN_PADDING_BOTTOM_RIGHT.x,
   foundIds,
@@ -163,6 +166,7 @@ export function MapView({
           foundIds={foundIds}
           iconSize={iconSize}
           selectedId={selected?.id}
+          highlightedIds={highlightedIds}
           rotation={rotation}
           onSelect={onSelect}
         />

@@ -33,7 +33,7 @@ test('finds a marker by name and opens it', async ({ page }) => {
 });
 
 test('finds text inside a word', async ({ page }) => {
-  await field(page).fill('earin');
+  await field(page).fill('eer clea');
   await expect(listed(page).first()).toContainText('Deer clearing');
 });
 

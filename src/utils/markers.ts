@@ -18,15 +18,16 @@ export function typesInGroupWithMarkers(
   return typesInGroup(group).filter((type) => present.has(type));
 }
 
-/** Markers that exist in the given mode. A marker without `modes` exists in all of them. */
+/** Whether the marker exists in the given mode. One without `modes` exists in all of them. */
+export const isInMode = ({ modes }: Pick<Marker, 'modes'>, mode: ModeFilter) =>
+  mode === ALL_MODES || !modes || modes.includes(mode);
+
 export function markersInMode(markers: readonly Marker[], mode: ModeFilter): Marker[] {
-  return markers.filter(
-    (marker) => mode === ALL_MODES || !marker.modes || marker.modes.includes(mode),
-  );
+  return markers.filter((marker) => isInMode(marker, mode));
 }
 
 /** Whether a run can be without the marker: the game picks its spot, or rolls a chance for it. */
-export function mayBeMissing({ random, chance }: Marker): boolean {
+export function mayBeMissing({ random, chance }: Pick<Marker, 'random' | 'chance'>): boolean {
   return random !== undefined || chance !== undefined;
 }
 
