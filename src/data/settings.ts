@@ -30,6 +30,8 @@ export const settingsSchema = z.object({
     .catch({ outdoor: [], indoor: [...HIDDEN_INDOORS] }),
   hideFound: z.boolean().catch(false),
   showRandom: z.boolean().catch(true),
+  /** What only players with the expansion have in the regions of the base game. */
+  showExpansion: z.boolean().catch(true),
 });
 
 export type Settings = Readonly<z.infer<typeof settingsSchema>>;

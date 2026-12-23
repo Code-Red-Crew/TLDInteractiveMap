@@ -91,6 +91,8 @@ export const markerSchema = z.strictObject({
     .min(1)
     .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
     .optional(),
+  /** Only a player with the expansion has it, in a region or building of the base game. */
+  expansion: z.literal(true).optional(),
   random: randomSchema.optional(),
   /**
    * Percent chance that it is there in a run, or one for each mode it is in. Leave out when it always is

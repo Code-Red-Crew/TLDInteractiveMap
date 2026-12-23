@@ -1,5 +1,6 @@
 import type { IndexedInterior, IndexedMarker } from '../data/searchIndex';
 import { indoorId } from './interiors';
+import { isInGame } from './markers';
 
 /** A marker and where it is. */
 export interface PlacedMarker {
@@ -8,18 +9,25 @@ export interface PlacedMarker {
   inside?: { building: IndexedMarker; floorId: string };
 }
 
-/** The markers of a region and then those inside its buildings, once for each building that has them. */
+/**
+ * The markers of a region that the player's game has, and then those inside its buildings, once for each building
+ * that has them.
+ */
 export function placedMarkers(
   markers: readonly IndexedMarker[],
   interiors: ReadonlyMap<string, IndexedInterior>,
+  hasExpansion: boolean,
 ): PlacedMarker[] {
+  const inGame = (all: readonly IndexedMarker[]) =>
+    all.filter((marker) => isInGame(marker, hasExpansion));
+  const outside = inGame(markers);
   return [
-    ...markers.map((marker) => ({ marker })),
-    ...markers.flatMap((building) => {
+    ...outside.map((marker) => ({ marker })),
+    ...outside.flatMap((building) => {
       const interior =
         building.interior === undefined ? undefined : interiors.get(building.interior);
       return (interior?.floors ?? []).flatMap(({ id: floorId, markers: indoor }) =>
-        indoor.map((marker) => ({ marker, inside: { building, floorId } })),
+        inGame(indoor).map((marker) => ({ marker, inside: { building, floorId } })),
       );
     }),
   ];

@@ -10,6 +10,8 @@ import { SearchField } from '../ui/SearchField';
 export interface MarkerSearchProps {
   searchable: Searchable;
   mode: ModeFilter;
+  /** Also find what only the expansion has. */
+  hasExpansion: boolean;
   openRegionId: string;
   /** Of what there is to search. */
   state: LoadState;
@@ -59,13 +61,14 @@ function describe(result: SearchResult): { name: string; detail: string } {
 export function MarkerSearch({
   searchable,
   mode,
+  hasExpansion,
   openRegionId,
   state,
   onStart,
   onSelect,
 }: MarkerSearchProps) {
   const [query, setQuery] = useState('');
-  const results = searchMap(searchable, query, { mode, openRegionId });
+  const results = searchMap(searchable, query, { mode, hasExpansion, openRegionId });
 
   return (
     <SearchField

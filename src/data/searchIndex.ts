@@ -5,7 +5,16 @@ import type { Marker, Region } from './schema';
 /** What the search needs to know of a marker. */
 export type IndexedMarker = Pick<
   Marker,
-  'id' | 'type' | 'name' | 'description' | 'interior' | 'loot' | 'modes' | 'random' | 'chance'
+  | 'id'
+  | 'type'
+  | 'name'
+  | 'description'
+  | 'interior'
+  | 'loot'
+  | 'modes'
+  | 'expansion'
+  | 'random'
+  | 'chance'
 >;
 
 export interface IndexedRegion extends Pick<Region, 'id' | 'name' | 'places'> {
