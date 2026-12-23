@@ -133,6 +133,7 @@ export function InteriorView({
           loot={loot}
           mode={mode}
           showGrain={showGrain}
+          showHeights={false}
           rotation={rotation}
           rotationButtons={{
             upright: text.interior.planUpright,

@@ -3,6 +3,10 @@
   "name": "Blackrock Prison",
   "image": {
     "src": "maps/blackrock-prison.webp",
+    "heights": {
+      "src": "maps/blackrock-prison/heights.webp",
+      "plainMap": "maps/blackrock-prison/plain.webp"
+    },
     "width": 860,
     "height": 860,
     "tiles": {
@@ -11,31 +15,6 @@
     }
   },
   "markers": [
-    {
-      "id": "ammunition-m187-7",
-      "type": "ammunition",
-      "name": "Revolver Shell Casing",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "x": 407,
-      "y": 794
-    },
-    {
-      "id": "ammunition-m187-7-2",
-      "type": "ammunition",
-      "name": "Revolver Cartridge",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "x": 407,
-      "y": 794
-    },
-    {
-      "id": "ammunition-m187-7-3",
-      "type": "ammunition",
-      "name": "Flare Shell",
-      "description": "2 of them here.",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "x": 407,
-      "y": 793
-    },
     {
       "id": "ammunition-m230-99",
       "type": "ammunition",
@@ -87,64 +66,6 @@
       "y": 575
     },
     {
-      "id": "breakdown-m192-3",
-      "type": "breakdown",
-      "name": "Crate",
-      "description": "Gives 1 Reclaimed Wood.",
-      "x": 394,
-      "y": 802
-    },
-    {
-      "id": "breakdown-m193-3",
-      "type": "breakdown",
-      "name": "Store Sign",
-      "x": 393,
-      "y": 802
-    },
-    {
-      "id": "breakdown-m190-4",
-      "type": "breakdown",
-      "name": "Shelf",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
-      "x": 401,
-      "y": 801
-    },
-    {
-      "id": "breakdown-m193-4",
-      "type": "breakdown",
-      "name": "Time Card Punch Clock",
-      "x": 392,
-      "y": 800
-    },
-    {
-      "id": "breakdown-m188-4",
-      "type": "breakdown",
-      "name": "Bulletin Board",
-      "x": 405,
-      "y": 800
-    },
-    {
-      "id": "breakdown-m188-4-2",
-      "type": "breakdown",
-      "name": "Calendar Deco",
-      "x": 406,
-      "y": 799
-    },
-    {
-      "id": "breakdown-m190-4-2",
-      "type": "breakdown",
-      "name": "Debris",
-      "x": 401,
-      "y": 799
-    },
-    {
-      "id": "breakdown-m193-5",
-      "type": "breakdown",
-      "name": "Metal Locker",
-      "x": 392,
-      "y": 799
-    },
-    {
       "id": "breakdown-m187-5",
       "type": "breakdown",
       "name": "Coat Rack",
@@ -152,85 +73,11 @@
       "y": 799
     },
     {
-      "id": "breakdown-m192-5",
-      "type": "breakdown",
-      "name": "Rug",
-      "x": 395,
-      "y": 798
-    },
-    {
-      "id": "breakdown-m189-5",
-      "type": "breakdown",
-      "name": "Chair",
-      "description": "Gives 3 Reclaimed Wood. 2 of them here.",
-      "x": 402,
-      "y": 797
-    },
-    {
-      "id": "breakdown-m190-5",
-      "type": "breakdown",
-      "name": "Clip Board",
-      "x": 401,
-      "y": 796
-    },
-    {
-      "id": "breakdown-m190-6",
-      "type": "breakdown",
-      "name": "Lab_Desk Lamp",
-      "x": 400,
-      "y": 796
-    },
-    {
-      "id": "breakdown-m190-6-2",
-      "type": "breakdown",
-      "name": "Table Wood",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
-      "x": 401,
-      "y": 796
-    },
-    {
-      "id": "breakdown-m190-6-3",
-      "type": "breakdown",
-      "name": "Table",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
-      "x": 401,
-      "y": 796
-    },
-    {
-      "id": "breakdown-m190-6-4",
-      "type": "breakdown",
-      "name": "Cup",
-      "x": 400,
-      "y": 796
-    },
-    {
-      "id": "breakdown-m191-6",
-      "type": "breakdown",
-      "name": "Metal Pail",
-      "description": "Gives 1 Scrap Metal. Needs a tool.",
-      "x": 398,
-      "y": 795
-    },
-    {
-      "id": "breakdown-m189-6",
-      "type": "breakdown",
-      "name": "Bulletin Board",
-      "x": 402,
-      "y": 794
-    },
-    {
       "id": "breakdown-m187-7",
       "type": "breakdown",
       "name": "Storage Gun Locker",
       "x": 407,
       "y": 793
-    },
-    {
-      "id": "breakdown-m189-7",
-      "type": "breakdown",
-      "name": "Prison Surveillance Sign",
-      "x": 403,
-      "y": 792
     },
     {
       "id": "breakdown-m184-8",
@@ -1126,15 +973,6 @@
       "y": 661
     },
     {
-      "id": "container-m193-5",
-      "type": "container",
-      "name": "Locker",
-      "description": "Always holds: Down Vest, Pinnacle Peaches.",
-      "loot": "locker-9c421b",
-      "x": 392,
-      "y": 799
-    },
-    {
       "id": "container-m126-64",
       "type": "container",
       "name": "Glove Box",
@@ -1161,185 +999,12 @@
       "y": 572
     },
     {
-      "id": "fire-and-light-m190-3",
-      "type": "fire-and-light",
-      "name": "Fire Starters",
-      "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
-      "chance": 75,
-      "x": 400,
-      "y": 802
-    },
-    {
       "id": "fire-and-light-m228-97",
       "type": "fire-and-light",
       "name": "Cardboard Matches",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "x": 304,
       "y": 566
-    },
-    {
-      "id": "food-m190-3",
-      "type": "food",
-      "name": "Herbal Tea",
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
-      "x": 400,
-      "y": 802
-    },
-    {
-      "id": "food-m190-3-2",
-      "type": "food",
-      "name": "Low Quality Foods",
-      "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
-      "x": 401,
-      "y": 802
-    },
-    {
-      "id": "food-m190-3-3",
-      "type": "food",
-      "name": "Tin of Sardines",
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
-      "x": 401,
-      "y": 801
-    },
-    {
-      "id": "food-m189-4",
-      "type": "food",
-      "name": "Water Bottle",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        },
-        "in": 1
-      },
-      "x": 402,
-      "y": 801
-    },
-    {
-      "id": "food-m189-4-2",
-      "type": "food",
-      "name": "Peanut Butter",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        },
-        "in": 1
-      },
-      "x": 402,
-      "y": 801
-    },
-    {
-      "id": "food-m193-4",
-      "type": "food",
-      "name": "Orange Soda",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        },
-        "in": 1
-      },
-      "x": 392,
-      "y": 799
-    },
-    {
-      "id": "food-m191-6",
-      "type": "food",
-      "name": "Beef Jerky",
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
-      "x": 398,
-      "y": 796
-    },
-    {
-      "id": "food-m190-6",
-      "type": "food",
-      "name": "Go! Energy Drink",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        },
-        "in": 1
-      },
-      "x": 400,
-      "y": 795
-    },
-    {
-      "id": "food-m190-6-2",
-      "type": "food",
-      "name": "Cup of Coffee",
-      "random": {
-        "kind": "layouts",
-        "group": "3a8b9ca6",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
-      "x": 401,
-      "y": 795
     },
     {
       "id": "moose-m235-68",
@@ -1566,54 +1231,6 @@
       "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
       "x": 573,
       "y": 275
-    },
-    {
-      "id": "stove-m192-3",
-      "type": "stove",
-      "name": "Pot Belly Stove",
-      "x": 395,
-      "y": 804
-    },
-    {
-      "id": "supplies-m192-3",
-      "type": "supplies",
-      "name": "Newsprint Roll",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "x": 396,
-      "y": 803
-    },
-    {
-      "id": "supplies-m190-3",
-      "type": "supplies",
-      "name": "Practical Gunsmithing",
-      "x": 401,
-      "y": 801
-    },
-    {
-      "id": "supplies-m189-4",
-      "type": "supplies",
-      "name": "Book",
-      "description": "2 of them here.",
-      "x": 402,
-      "y": 801
-    },
-    {
-      "id": "supplies-m189-6",
-      "type": "supplies",
-      "name": "Reading",
-      "description": "1 of: Book, Newsprint.",
-      "chance": 75,
-      "x": 402,
-      "y": 795
-    },
-    {
-      "id": "supplies-m189-6-2",
-      "type": "supplies",
-      "name": "Materials",
-      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
-      "chance": 65,
-      "x": 403,
-      "y": 794
     },
     {
       "id": "supplies-m126-64",
@@ -2085,6 +1702,14 @@
       "interior": "open-building-m116-55",
       "x": 585,
       "y": 672
+    },
+    {
+      "id": "building-m183-8",
+      "type": "building",
+      "name": "Front Gate",
+      "interior": "open-building-m183-8",
+      "x": 416,
+      "y": 790
     },
     {
       "id": "building-m143-109",

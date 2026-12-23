@@ -4,9 +4,11 @@
 <pattern id="stipple" width="14" height="14" patternUnits="userSpaceOnUse"><g fill="#2b2721" fill-opacity="0.45"><circle cx="2" cy="3" r="0.8"/><circle cx="9" cy="6" r="0.7"/><circle cx="5" cy="11" r="0.8"/><circle cx="12" cy="12" r="0.6"/></g></pattern>
 <radialGradient id="edge" r="75%"><stop offset="60%" stop-color="#3a2e1e" stop-opacity="0"/><stop offset="100%" stop-color="#3a2e1e" stop-opacity="0.22"/></radialGradient>
 <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#8a7f6c"/><line x1="0" y1="0" x2="0" y2="4" stroke="#2b2721" stroke-width="1.4"/></pattern>
+<pattern id="cracks" width="46" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#3e5d6b" stroke-opacity="0.75" stroke-width="1.1"><path d="M4 9l8 4 4 -5 9 3M12 13l2 8 -5 5M30 28l7 -4 6 4M37 24l-1 -7M30 28l-3 7"/></g></pattern>
+<pattern id="waves" width="30" height="18" patternUnits="userSpaceOnUse"><g fill="none" stroke="#b4d0dc" stroke-opacity="0.7" stroke-width="1.2"><path d="M2 5q3.5 -4 7 0t7 0M17 14q3.5 -4 7 0t4 0"/></g></pattern>
+<pattern id="planks" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#b5834f"/><path d="M0 2h4" stroke="#2b2721" stroke-opacity="0.45" stroke-width="0.9"/></pattern>
 <path id="rock" d="" fill-rule="evenodd"/>
 </defs>
-<rect width="2700" height="2700" fill="#cec3aa"/>
 <image x="2430" y="2430" width="270" height="270" preserveAspectRatio="none" href="data:image/png;base64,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"/>
 <path d="" fill="#56654f" fill-opacity="0.1" fill-rule="evenodd"/>
 <use href="#rock" fill="#8c816f" fill-opacity="0.2"/>
@@ -15,22 +17,22 @@
 <path d="M2700 2452.3L2651.8 2449.1L2592 2445.8L2556 2441.7L2535.4 2437.3L2520.8 2432.8L2505.7 2425.2L2493.6 2416M2700.4 2670.5L2635.6 2673.7L2611.8 2672.8L2601.1 2671.6L2590.6 2670L2571.5 2664.9L2561.9 2660.7L2547.5 2652.1L2535.1 2639.9L2530.1 2632.9L2509 2597.5L2493.5 2574.9L2486.1 2562.3L2484.2 2556.3L2481.3 2550.3L2479.9 2538.1L2482.1 2524.7L2489.7 2517L2496.2 2512.2L2509.3 2507.2L2533.1 2499.7L2563.9 2492.3L2576.4 2490.1L2602.2 2487.5L2626.5 2487.2L2674.5 2489.3L2698.9 2491.7M2418.7 2508.8L2425.4 2507.1L2434.8 2499.8L2438.3 2493.6L2439.3 2486.3L2437.6 2467.7L2432.2 2435.4L2428.2 2415.8M2699.2 2602.7L2674.2 2605.5L2662.3 2606.1L2649.4 2605.8L2638.6 2604L2631.8 2602.1L2624.1 2599.4L2618.2 2596.5L2610.6 2589.6L2606.2 2583.7L2603.8 2573L2607.1 2560.4L2614.7 2550.9L2617.2 2548.7L2626.5 2544.1L2639.1 2540.6L2650.8 2539L2674 2539.3L2698.5 2542.1" fill="none" stroke="#2b2721" stroke-opacity="0.22" stroke-width="1" stroke-linejoin="round"/>
 <path d="" fill="none" stroke="#2b2721" stroke-opacity="0.5" stroke-width="2" stroke-linejoin="round"/>
 <path d="" fill="none" stroke="#56654f" stroke-opacity="0.9" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="" fill="#b3b8ad" fill-rule="evenodd" stroke="#2b2721" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round"/>
-<path d="" fill="none" stroke="#2b2721" stroke-opacity="0.35" stroke-width="1.3"/>
-<path d="" fill="none" stroke="#2b2721" stroke-opacity="0.2" stroke-width="1.3"/>
-<path d="" fill="#3e5d6b" fill-opacity="0.9" fill-rule="evenodd"/>
-<path d="" fill="#cec3aa" fill-rule="evenodd" stroke="#2b2721" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="" fill="#b4d0dc" fill-rule="evenodd"/>
+<path d="" fill="none" stroke="#3e5d6b" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="" fill="none" stroke="#3e5d6b" stroke-opacity="0.35" stroke-width="1.2"/>
+<path d="" fill="#3e5d6b" fill-opacity="0.85" fill-rule="evenodd"/>
+<path d="" fill="#bfa57d" fill-rule="evenodd" stroke="#2b2721" stroke-width="2" stroke-linejoin="round"/>
 <path d="" fill="none" stroke="#2b2721" stroke-opacity="0.8" stroke-width="1.4"/>
 <path d="" fill="#2b2721"/>
+<path d="" fill="#bfa57d" fill-rule="evenodd" stroke="#2b2721" stroke-width="6" stroke-linejoin="miter"/>
+<path d="" fill="none" stroke="#cec3aa" stroke-width="2" stroke-linejoin="miter"/>
 <path d="" fill="none" stroke="#2b2721" stroke-width="2.2" stroke-linecap="round"/>
 <path d="" fill="none" stroke="#2b2721" stroke-width="8" stroke-dasharray="1.4 6"/>
 <path d="" fill="#2b2721" fill-opacity="0.55" fill-rule="evenodd"/>
 <path d="" fill="#8b6f4e" fill-rule="evenodd" stroke="#2b2721" stroke-opacity="0.8" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="" fill="#7d7466" fill-rule="evenodd" stroke="#2b2721" stroke-opacity="0.8" stroke-width="1" stroke-linejoin="round"/>
 <path d="" fill="url(#hatch)" fill-rule="evenodd" stroke="#2b2721" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="" fill="#d9ccaa" fill-rule="evenodd" stroke="#2b2721" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="" fill="#cec3aa" fill-rule="evenodd" stroke="#2b2721" stroke-width="5" stroke-linejoin="round"/>
-<path d="" fill="none" stroke="#cec3aa" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="" fill="url(#planks)" fill-rule="evenodd" stroke="#2b2721" stroke-width="1.4" stroke-linejoin="round"/>
 <rect width="2700" height="2700" fill="url(#edge)"/>
 <path d="M0 0H2700V2700H0Z M18 18V2682H2682V18Z" fill="#cec3aa" fill-rule="evenodd"/>
 <rect x="20.5" y="20.5" width="2659" height="2659" fill="none" stroke="#2b2721" stroke-width="5"/>

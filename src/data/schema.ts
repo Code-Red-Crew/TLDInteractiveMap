@@ -126,6 +126,16 @@ export const regionSchema = z
       width: z.number().int().positive(),
       height: z.number().int().positive(),
       /**
+       * The image has colours for the height of the land. `src` is only those colours: the tiles are see-through
+       * where there is only land, and it lies behind them. `plainMap` is the image without them.
+       */
+      heights: z
+        .strictObject({
+          src: z.string().regex(/^maps\//, 'must start with maps/'),
+          plainMap: z.string().regex(/^maps\//, 'must start with maps/'),
+        })
+        .optional(),
+      /**
        * The same map cut into a square grid of tiles, shown when zoomed in: a large SVG is slow to redraw.
        * `src` has `{column}` and `{row}`, counted from the top-left; `count` is tiles per side.
        */

@@ -2,11 +2,16 @@ import type { Settings } from '../../data/settings';
 import { text } from '../../text_resources';
 import { CheckboxField } from '../ui/CheckboxField';
 
-type MapDetails = Pick<Settings, 'showPlaceNames' | 'showPaperGrain' | 'groupMarkers'>;
+type MapDetails = Pick<
+  Settings,
+  'showPlaceNames' | 'showPaperGrain' | 'showHeights' | 'groupMarkers'
+>;
 
 interface MapDetailsFieldProps extends MapDetails {
   /** The open map has names of places. */
   hasPlaceNames: boolean;
+  /** The open map can colour the land by its height. */
+  hasHeights: boolean;
   onChange: (changes: Partial<MapDetails>) => void;
 }
 
@@ -14,8 +19,10 @@ interface MapDetailsFieldProps extends MapDetails {
 export function MapDetailsField({
   showPlaceNames,
   showPaperGrain,
+  showHeights,
   groupMarkers,
   hasPlaceNames,
+  hasHeights,
   onChange,
 }: MapDetailsFieldProps) {
   return (
@@ -27,6 +34,14 @@ export function MapDetailsField({
           onChange={() => onChange({ showPlaceNames: !showPlaceNames })}
         >
           {text.settings.placeNames}
+        </CheckboxField>
+      )}
+      {hasHeights && (
+        <CheckboxField
+          checked={showHeights}
+          onChange={() => onChange({ showHeights: !showHeights })}
+        >
+          {text.settings.heights}
         </CheckboxField>
       )}
       <CheckboxField

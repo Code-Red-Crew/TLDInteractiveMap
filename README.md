@@ -86,7 +86,7 @@ If a marker is missing or wrong, open an issue with the "Marker correction" form
 
 `image.width` and `image.height` set the size that marker positions are measured in. A marker's `x` and `y` are pixels from the top-left corner at that size. Do not change the size or the crop of a published map: the markers, routes and areas that players added would move.
 
-A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB.
+A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. With `image.heights`, players can switch off the colours for the height of the land: `src` is a picture of only those colours, shown behind see-through tiles, and `plainMap` is the whole map without them. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB.
 
 `vite.regionData.ts` splits the data when the site is built. The page starts with a short list of the regions; the markers and interiors of a region are loaded when it is opened, and the search has an index of its own. Files of a map get a version in their address, so a changed one is always loaded again.
 
