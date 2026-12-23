@@ -85,7 +85,7 @@ const PlacementTool = import.meta.env.DEV
     }))
   : null;
 
-const { select, clearMarker, leaveBuilding, clearItem } = selectionActions;
+const { select, clearMarker, leaveBuilding, clearItem, goThrough } = selectionActions;
 
 /** Opens the region behind an exit, where the player comes out. */
 function followExit(fromRegionId: string, connection: Connection) {
@@ -536,6 +536,7 @@ export function App() {
           onShowGroup={hasGroup ? showGroup : undefined}
           onHideType={indoorTypes.remove}
           onReport={openFeedback}
+          onGoThrough={goThrough}
           onLeave={leaveBuilding}
         >
           {topControls}

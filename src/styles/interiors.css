@@ -230,6 +230,8 @@
   max-height: 100%;
 }
 
+/* What opens a place from a card: a building, or what is behind a door. */
+.door-link,
 .interior-peek-label {
   display: flex;
   align-items: center;
@@ -242,13 +244,24 @@
   text-transform: uppercase;
 }
 
+.door-link::after,
 .interior-peek-label::after {
   content: '→' / '';
   font-size: 1.1rem;
 }
 
+.door-link:hover,
 .interior-peek:hover .interior-peek-label {
   background: #ee7440;
+}
+
+.door-link {
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 1px solid var(--card-ink);
+  color: var(--card-ink);
+  text-align: left;
+  cursor: pointer;
 }
 
 .interior-peek > small {

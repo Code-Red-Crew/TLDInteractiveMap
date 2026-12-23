@@ -20,7 +20,7 @@ import { MapLoading } from './MapLoading';
 import { MapOverlay } from './MapOverlay';
 import { MapRotation } from './MapRotation';
 import { MarkerCanvas } from './MarkerCanvas';
-import { MarkerPopup, type ExitLinks, type LookInside } from './MarkerPopup';
+import { MarkerPopup, type ExitLinks, type GoThrough, type LookInside } from './MarkerPopup';
 import { PanLimits } from './PanLimits';
 import { PaperGrain } from './PaperGrain';
 import { RegionImage } from './RegionImage';
@@ -68,6 +68,7 @@ interface MapViewProps {
   interior?: Interior;
   onLookInside?: LookInside;
   exitLinks?: ExitLinks;
+  onGoThrough?: GoThrough;
   /** Something lies over the whole map: it cannot be used or focused. */
   isCovered?: boolean;
   /** What is written on the map, under the markers. */
@@ -110,6 +111,7 @@ export function MapView({
   interior,
   onLookInside,
   exitLinks,
+  onGoThrough,
   isCovered = false,
   labels,
   children,
@@ -202,6 +204,7 @@ export function MapView({
             interior={interior}
             onLookInside={onLookInside}
             exitLinks={exitLinks}
+            onGoThrough={onGoThrough}
             onClose={onClose}
           />
         )}

@@ -1,4 +1,6 @@
+import type { Marker } from '../data/schema';
 import { FLOOR_PARAM, ITEM_PARAM, MARKER_PARAM } from '../constants/url';
+import { buildingIdOf } from '../utils/interiors';
 import { selectionSearch, type IndoorSpot } from '../utils/selection';
 import { setUrlSearch } from './useUrlSearch';
 
@@ -21,4 +23,11 @@ const leaveBuilding = () => clearFrom(FLOOR_PARAM, ITEM_PARAM);
 const clearItem = () => clearFrom(ITEM_PARAM);
 
 /** Functions to change what the address points to. They are always the same ones. */
-export const selectionActions = { select, clearMarker, leaveBuilding, clearItem };
+/** Goes through a door on a plan, to where it comes out. */
+function goThrough(regionId: string, door: Marker) {
+  if (!door.opens) return leaveBuilding();
+  const { place, spot } = door.opens;
+  select(place?.region ?? regionId, place?.marker ?? buildingIdOf(door.id), spot);
+}
+
+export const selectionActions = { select, clearMarker, leaveBuilding, clearItem, goThrough };

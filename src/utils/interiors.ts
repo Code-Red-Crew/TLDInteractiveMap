@@ -23,6 +23,11 @@ export function idInInterior(id: string): string {
   return id.slice(id.indexOf('/') + 1);
 }
 
+/** Id of the building that an indoor marker is in. */
+export function buildingIdOf(id: string): string {
+  return id.slice(0, id.indexOf('/'));
+}
+
 /** The interior's floors with the ids that its markers have in this building. */
 export function indoorFloors(interior: Interior, buildingId: string): Floor[] {
   return interior.floors.map((floor) => ({

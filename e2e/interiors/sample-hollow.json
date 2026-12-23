@@ -18,6 +18,29 @@
           "name": "Hollow bedroll",
           "x": 200,
           "y": 200
+        },
+        {
+          "id": "crawlway",
+          "type": "door",
+          "name": "Crawlway",
+          "opens": {
+            "name": "Lakeside cabin",
+            "place": { "region": "sample-region", "marker": "lakeside-cabin" },
+            "spot": { "floorId": "ground", "itemId": "front-door" }
+          },
+          "x": 60,
+          "y": 340
+        },
+        {
+          "id": "far-mouth",
+          "type": "door",
+          "name": "Far mouth",
+          "opens": {
+            "name": "Mystery Lake",
+            "place": { "region": "mystery-lake", "marker": "building-1452-m50" }
+          },
+          "x": 340,
+          "y": 60
         }
       ]
     }

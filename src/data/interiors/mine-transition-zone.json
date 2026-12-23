@@ -1344,35 +1344,68 @@
           "type": "door",
           "name": "To Pleasant Valley",
           "x": 1547,
-          "y": 3960
+          "y": 3960,
+          "opens": {
+            "name": "Pleasant Valley",
+            "place": {
+              "region": "pleasant-valley",
+              "marker": "region-transition-2650-2768"
+            }
+          }
         },
         {
           "id": "door-426-754",
           "type": "door",
           "name": "To Coastal Highway",
           "x": 2891,
-          "y": 2563
+          "y": 2563,
+          "opens": {
+            "name": "Coastal Highway",
+            "place": {
+              "region": "coastal-highway",
+              "marker": "region-transition-m37-1343"
+            }
+          }
         },
         {
           "id": "door-m1081-2207",
           "type": "door",
           "name": "To another part",
           "x": 1384,
-          "y": 1110
+          "y": 1110,
+          "opens": {
+            "spot": {
+              "floorId": "ground",
+              "itemId": "door-m1258-2251"
+            }
+          }
         },
         {
           "id": "door-m1258-2251",
           "type": "door",
           "name": "To another part",
           "x": 1207,
-          "y": 1067
+          "y": 1067,
+          "opens": {
+            "spot": {
+              "floorId": "ground",
+              "itemId": "door-m1081-2207"
+            }
+          }
         },
         {
           "id": "door-m1450-3286",
           "type": "door",
           "name": "To Coastal Highway",
           "x": 1015,
-          "y": 32
+          "y": 32,
+          "opens": {
+            "name": "Coastal Highway",
+            "place": {
+              "region": "coastal-highway",
+              "marker": "region-transition-58-985"
+            }
+          }
         },
         {
           "id": "fire-and-light-m950-m631",

@@ -48,9 +48,16 @@ export const readRegions = (folders: readonly DataFolder[]) =>
     )
     .sort((a, b) => a.region.name.localeCompare(b.region.name));
 
+const readLoot = ({ data }: DataFolder): LootLists =>
+  JSON.parse(readFileSync(`${data}/loot.json`, 'utf8'));
+
 /** The loot lists that the markers of a region and its buildings name. */
-function usedLoot(folder: string, region: Region, interiors: readonly Interior[]): LootLists {
-  const all: LootLists = JSON.parse(readFileSync(`${folder}/loot.json`, 'utf8'));
+function usedLoot(
+  folder: string,
+  all: LootLists,
+  region: Region,
+  interiors: readonly Interior[],
+): LootLists {
   const markers = [
     ...region.markers,
     ...interiors.flatMap(({ floors }) => floors.flatMap((floor) => floor.markers)),
@@ -65,7 +72,11 @@ function usedLoot(folder: string, region: Region, interiors: readonly Interior[]
   );
 }
 
-function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion {
+function buildRegion(
+  { data, images }: DataFolder,
+  region: Region,
+  allLoot: LootLists,
+): BuiltRegion {
   const interiorIds = new Set(region.markers.flatMap(({ interior }) => interior ?? []));
   const interiors = [...interiorIds].map((id): Interior =>
     JSON.parse(readFileSync(`${data}/interiors/${id}.json`, 'utf8')),
@@ -94,7 +105,7 @@ function buildRegion({ data, images }: DataFolder, region: Region): BuiltRegion 
     })),
   }));
 
-  const loot = usedLoot(data, region, interiors);
+  const loot = usedLoot(data, allLoot, region, interiors);
   const json = JSON.stringify({
     region: { ...region, image },
     interiors: versionedInteriors,
@@ -169,12 +180,17 @@ function searchIndex(built: readonly BuiltRegion[]): SearchIndex {
  * - `virtual:search-index` has what the search needs of all of them
  */
 export function regionData(folders: readonly DataFolder[]): Plugin {
-  const buildAll = () =>
-    readRegions(folders).map(({ folder, region }) => buildRegion(folder, region));
+  /** Builds the regions, or only the one with the id: it takes a while to read the images of all. */
+  const build = (wantedId?: string) => {
+    const loot = new Map(folders.map((folder) => [folder, readLoot(folder)]));
+    return readRegions(folders)
+      .filter(({ region }) => wantedId === undefined || region.id === wantedId)
+      .map(({ folder, region }) => buildRegion(folder, region, loot.get(folder) ?? {}));
+  };
 
   const modules: Record<string, () => unknown> = {
-    [`\0${VIRTUAL_REGIONS}`]: () => buildAll().map(({ summary }) => summary),
-    [`\0${VIRTUAL_SEARCH_INDEX}`]: () => searchIndex(buildAll()),
+    [`\0${VIRTUAL_REGIONS}`]: () => build().map(({ summary }) => summary),
+    [`\0${VIRTUAL_SEARCH_INDEX}`]: () => searchIndex(build()),
   };
 
   return {
@@ -196,14 +212,14 @@ export function regionData(folders: readonly DataFolder[]): Plugin {
       return `export default JSON.parse(${JSON.stringify(JSON.stringify(content()))});`;
     },
     generateBundle() {
-      for (const { region, json } of buildAll()) {
+      for (const { region, json } of build()) {
         this.emitFile({ type: 'asset', fileName: `data/${region.id}.json`, source: json });
       }
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const id = /^\/data\/([a-z0-9-]+)\.json(?:\?|$)/.exec(request.url ?? '')?.[1];
-        const built = id && buildAll().find(({ region }) => region.id === id);
+        const [built] = id ? build(id) : [];
         if (!built) return next();
         response.setHeader('Content-Type', 'application/json');
         response.end(built.json);
