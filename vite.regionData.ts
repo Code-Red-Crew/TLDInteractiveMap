@@ -111,16 +111,12 @@ function buildRegion(
     interiors: versionedInteriors,
     loot,
   });
-  const version = versionOf(json);
-  const imageBytes = [...contents.values()].reduce((sum, content) => sum + content.length, 0);
   return {
     summary: {
       id: region.id,
       name: region.name,
       image,
-      dataSrc: `data/${region.id}.json?v=${version}`,
-      version,
-      bytes: imageBytes + Buffer.byteLength(json),
+      dataSrc: `data/${region.id}.json?v=${versionOf(json)}`,
       exits: region.markers.flatMap(({ id, name, leadsTo }) =>
         leadsTo ? [{ id, name, leadsTo }] : [],
       ),

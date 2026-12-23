@@ -5,7 +5,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { ANALYTICS_SCRIPT_URL, ANALYTICS_TOKEN } from './constants/analytics';
-import { UpdateNotice } from './components/app/UpdateNotice';
 import { WelcomeDialog } from './components/app/WelcomeDialog';
 import { regions } from './data/regions';
 import { analyticsSettings } from './utils/analytics';
@@ -33,7 +32,6 @@ if (analytics) {
 createRoot(root).render(
   <StrictMode>
     <App />
-    <UpdateNotice />
     <WelcomeDialog />
   </StrictMode>,
 );

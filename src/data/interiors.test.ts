@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { MAX_IMAGE_FILE_BYTES } from '../constants/offline';
+import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
 import { interiorSchema } from './interiorSchema';
 import { allInteriors as all, allLoot, allRegions as regions } from './allFiles';
 
