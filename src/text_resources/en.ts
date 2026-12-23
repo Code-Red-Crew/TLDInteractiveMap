@@ -87,7 +87,7 @@ export const en = {
       [FilterPreset.Gathering]: 'Gathering',
     } satisfies Record<FilterPreset, string>,
     showRandom: 'Random spots',
-    ropeKey: 'Rope climbs: the rope joins the top and the bottom',
+    ropeKey: 'Rope climbs: the arrow at the bottom points up the cliff',
     ropeInPlace: 'Rope in place',
     bringRope: 'Bring your own rope',
     randomHint: 'May not be there: the game leaves some of them out of each run.',

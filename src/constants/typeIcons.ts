@@ -80,7 +80,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.PlayerSpawn]:
     'M12 2.5a2.5 2.5 0 1 0 .01 0M8 14v-3q0-2 2-2h4q2 0 2 2v3M10 9v10M14 9v10M7 17c-6 1.5-4 4.5 5 4.5s11-3 5-4.5',
   [MarkerType.RegionTransition]: 'M12 4h7v16h-7M3 12h11M10 8l4 4-4 4',
-  [MarkerType.RopeClimb]: 'M8 3c4 3-4 6 0 9s-4 6 0 9M16.5 20V5M12.5 9l4-4 4 4',
+  [MarkerType.RopeClimb]:
+    'M8.6 8.2a4.6 7 32 1 0 .01 0M12 6.6a4.6 7 32 1 0 .01 0M15.4 5a4.6 7 32 1 0 .01 0M7 18.5q5 3.6 9 1t6-1.2',
   [MarkerType.CliffClimb]: 'M3 21h5v-6h5V9h5V3h3M7 9V3M4 6l3-3 3 3',
   [MarkerType.WeakIce]: 'M2 9h6l2 4 2-7 2 7 2-4h6M3 19q2.25-2 4.5 0t4.5 0 4.5 0 4.5 0',
   [MarkerType.Door]: 'M6 21V3h12v18M3 21h18M14.5 12h.01',
@@ -94,5 +95,5 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
     'M12 9v12M8 21h8M12 7a1 1 0 1 0 .01 0M8.5 11.5a5 5 0 0 1 0-7M15.5 11.5a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-13M18.5 14.5a9 9 0 0 0 0-13',
 };
 
-/** The bottom end of a rope climb: the rope ending on the ground. */
-export const CLIMB_BOTTOM_ICON = 'M12 3c4 3-4 6 0 9s-4 6 0 6M4 20h16';
+/** The bottom end of a rope climb: an arrow, turned to point at the top. */
+export const CLIMB_BOTTOM_ICON = 'M12 20V5M5.5 11L12 4.5l6.5 6.5';

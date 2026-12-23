@@ -102,12 +102,12 @@ export const RANDOM_KEY_ICON = 'M5 5h14v14H5ZM9 9h.01M15 15h.01M12 12h.01';
 export const RANDOM_KEY_COLOR = '#5a5247';
 
 /**
- * Rope climbs grow with the zoom: on the whole map a full rope would seem to cross half a valley. They have
- * the `far` size up to one zoom level, the `near` size from another, and glide from one to the other between.
+ * The bottom of a rope climb grows with the zoom: on the whole map two full badges would hide too much. It has
+ * the `far` size up to one zoom level, the `near` size from another, and glides from one to the other between.
  * `length` is the least distance between top and bottom, in icon widths; `bottom` is the size of the bottom's
- * badge as a part of the top's, and `rope` the thickness of the rope as a part of its full one.
+ * badge as a part of the top's.
  */
-export const CLIMB_FAR = { zoom: -2.25, length: 0.95, bottom: 0.5, rope: 0.55 };
-export const CLIMB_NEAR = { zoom: 0, length: 2.3, bottom: 0.75, rope: 1 };
+export const CLIMB_FAR = { zoom: -2.25, length: 0.85, bottom: 0.5 };
+export const CLIMB_NEAR = { zoom: 0, length: 1.05, bottom: 0.7 };
 /** Ends of a climb closer than this many image pixels lie on one spot and give no direction. */
 export const CLIMB_MIN_DIRECTION_PIXELS = 0.5;

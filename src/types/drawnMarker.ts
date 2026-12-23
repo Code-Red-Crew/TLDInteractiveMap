@@ -1,3 +1,4 @@
+import type { BadgeShape } from '../enums/BadgeShape';
 import type { Marker } from '../data/schema';
 import type { Point } from './geometry';
 
@@ -5,6 +6,7 @@ import type { Point } from './geometry';
 export interface MarkerLook {
   /** SVG path on a 24 by 24 grid. */
   icon: string;
+  shape: BadgeShape;
   color: string;
   /** Width and height on the screen, in pixels. */
   size: number;
@@ -29,9 +31,6 @@ export interface DrawnMarker {
   isFound: boolean;
   /** Other markers are highlighted. */
   isFaded: boolean;
-  /** For the bottom of a rope climb: the rope goes up from it to `top`, in image pixels. */
-  rope?: {
-    top: Point;
-    isMissing: boolean;
-  };
+  /** For the bottom of a rope climb: the spot of its top, in image pixels. */
+  climbTop?: Point;
 }

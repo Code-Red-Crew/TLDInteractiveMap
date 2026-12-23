@@ -1,49 +1,36 @@
-import { ANCHOR_RING, ROPE_IN_PLACE, ROPE_MISSING, ROPE_TWIST } from '../../constants/ropes';
+import { MarkerType } from '../../enums/MarkerType';
+import { ROPE_COLORS, ROPE_OUTLINES, ROPE_WIDTH } from '../../constants/ropes';
+import { TYPE_ICONS } from '../../constants/typeIcons';
 import { text } from '../../text_resources';
-import { ropeShape } from '../../utils/ropeShape';
 
 /** The same drawing as on the map, for the legend. */
-function RopeSample({ isMissing }: { isMissing: boolean }) {
-  const { curve, twist, middle } = ropeShape({ x: 40, y: 0 });
+function RopeSample({ color }: { color: string }) {
   return (
-    <svg viewBox="-6 -6 52 20" aria-hidden="true">
-      {(isMissing ? ROPE_MISSING : ROPE_IN_PLACE).map(({ color, width, dash }) => (
+    <svg viewBox="-1 0 27 25" aria-hidden="true">
+      {[...ROPE_OUTLINES, { color, width: ROPE_WIDTH }].map((line) => (
         <path
-          key={width}
-          d={curve}
-          stroke={color}
-          strokeWidth={width}
-          strokeDasharray={dash?.join(' ')}
+          key={line.width}
+          d={TYPE_ICONS[MarkerType.RopeClimb]}
+          stroke={line.color}
+          strokeWidth={line.width}
         />
       ))}
-      {isMissing ? (
-        <circle
-          cx={middle.x}
-          cy={middle.y}
-          r={ANCHOR_RING.radius}
-          fill={ANCHOR_RING.fill}
-          stroke={ANCHOR_RING.color}
-          strokeWidth={ANCHOR_RING.width}
-        />
-      ) : (
-        <path d={twist} stroke={ROPE_TWIST.color} strokeWidth={ROPE_TWIST.width} />
-      )}
     </svg>
   );
 }
 
-/** Legend key of the rope drawn between the top and the bottom of a climb. */
+/** Legend key of the coils that mark rope climbs. */
 export function RopeKey() {
   return (
     <div className="legend-key">
       <p>{text.sidebar.ropeKey}</p>
       <ul>
         <li>
-          <RopeSample isMissing={false} />
+          <RopeSample color={ROPE_COLORS.inPlace} />
           {text.sidebar.ropeInPlace}
         </li>
         <li>
-          <RopeSample isMissing />
+          <RopeSample color={ROPE_COLORS.missing} />
           {text.sidebar.bringRope}
         </li>
       </ul>

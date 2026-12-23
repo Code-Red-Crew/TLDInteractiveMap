@@ -13,12 +13,13 @@ import {
   RANDOM_TAG,
 } from '../../constants/markerCanvas';
 import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
-import { ANCHOR_RING, ROPE_IN_PLACE, ROPE_MISSING, ROPE_TWIST } from '../../constants/ropes';
+import { ROPE_OUTLINES, ROPE_SCALE, ROPE_WIDTH } from '../../constants/ropes';
 import { COUNT_TAG, SPREAD_LINE } from '../../constants/markerGroups';
+import { BadgeShape } from '../../enums/BadgeShape';
 import type { DrawnMarker, MarkerLook } from '../../types/drawnMarker';
 import type { Point } from '../../types/geometry';
 import type { Badge } from '../../utils/markerPicking';
-import { ropeShape } from '../../utils/ropeShape';
+import { turnTowards } from '../../utils/rotation';
 
 function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const context = canvas.getContext('2d');
@@ -48,15 +49,9 @@ function strokeOnGrid(
   context.restore();
 }
 
-interface Rope {
-  /** Its other end, from the middle of the badge. */
-  end: Point;
-  /** Its thickness as a part of the full one. */
-  scale: number;
-}
-
 interface Placement extends Badge {
-  rope?: Rope;
+  /** For the bottom of a climb: where its top is, from the middle of the badge. */
+  climbTop?: Point;
 }
 
 /** Draws markers on a canvas. Each look is drawn once and then copied, which is what makes it fast. */
@@ -80,8 +75,8 @@ export class MarkerPainter {
   /** Draws a marker, upright on a map that is turned by `rotation` degrees. */
   paint(
     context: CanvasRenderingContext2D,
-    { look, isFound, isFaded, rope: kind }: DrawnMarker,
-    { center, size, rope }: Placement,
+    { look, isFound, isFaded }: DrawnMarker,
+    { center, size, climbTop }: Placement,
     rotation: number,
   ) {
     const side = size * (1 + 2 * BADGE_MARGIN);
@@ -89,8 +84,8 @@ export class MarkerPainter {
     context.translate(center.x, center.y);
     if (isFaded) context.globalAlpha = FADED_OPACITY;
     else if (isFound) context.globalAlpha = FOUND_OPACITY;
-    if (rope && kind) this.paintRope(context, rope, kind.isMissing);
-    context.rotate((-rotation * Math.PI) / 180);
+    // An arrow turns with the map, so that it keeps pointing at the top of its climb.
+    context.rotate(((climbTop ? turnTowards(climbTop) : -rotation) * Math.PI) / 180);
     context.drawImage(this.badge(look), -side / 2, -side / 2, side, side);
     context.restore();
   }
@@ -111,36 +106,6 @@ export class MarkerPainter {
     context.fill();
   }
 
-  /** From the badge at the origin to the badge at `end`, which is drawn over it. */
-  private paintRope(context: CanvasRenderingContext2D, { end, scale }: Rope, isMissing: boolean) {
-    const { curve, twist, middle } = ropeShape({ x: end.x / scale, y: end.y / scale });
-    const rope = new Path2D(curve);
-    context.save();
-    context.scale(scale, scale);
-    context.lineCap = 'round';
-    for (const { color, width, dash = [] } of isMissing ? ROPE_MISSING : ROPE_IN_PLACE) {
-      context.setLineDash(dash);
-      context.strokeStyle = color;
-      context.lineWidth = width;
-      context.stroke(rope);
-    }
-    context.setLineDash([]);
-    if (isMissing) {
-      context.beginPath();
-      context.arc(middle.x, middle.y, ANCHOR_RING.radius, 0, 2 * Math.PI);
-      context.fillStyle = ANCHOR_RING.fill;
-      context.fill();
-      context.strokeStyle = ANCHOR_RING.color;
-      context.lineWidth = ANCHOR_RING.width;
-      context.stroke();
-    } else {
-      context.strokeStyle = ROPE_TWIST.color;
-      context.lineWidth = ROPE_TWIST.width;
-      context.stroke(new Path2D(twist));
-    }
-    context.restore();
-  }
-
   private badge(look: MarkerLook): HTMLCanvasElement {
     const key = Object.values(look).join('|');
     const existing = this.badges.get(key);
@@ -150,7 +115,7 @@ export class MarkerPainter {
     return canvas;
   }
 
-  private drawBadge({ icon, color, size, isOwn, isRandom, isSelected, count }: MarkerLook) {
+  private drawBadge({ icon, shape, color, size, isOwn, isRandom, isSelected, count }: MarkerLook) {
     const { card, ink, flare } = this.colors;
     const canvas = document.createElement('canvas');
     const side = Math.ceil(size * (1 + 2 * BADGE_MARGIN) * this.pixelRatio);
@@ -172,25 +137,48 @@ export class MarkerPainter {
       );
     };
 
-    context.save();
-    context.translate(BADGE_SHADOW.offset, BADGE_SHADOW.offset);
-    context.fillStyle = BADGE_SHADOW.color;
-    square(0);
-    context.fill();
-    context.restore();
-
-    context.fillStyle = ink;
-    square(0);
-    context.fill();
-    context.fillStyle = color;
-    square(BADGE_BORDER_WIDTH);
-    context.fill();
-    strokeOnGrid(context, icon, {
-      grid: ICON_GRID,
-      size: size * BADGE_ICON_SCALE,
-      lineWidth: BADGE_ICON_LINE_WIDTH,
-      color: card,
-    });
+    const circle = (inset: number) => {
+      context.beginPath();
+      context.arc(0, 0, half - inset, 0, 2 * Math.PI);
+    };
+    const badge = (outline: (inset: number) => void, fill: string, line: string) => {
+      context.fillStyle = ink;
+      outline(0);
+      context.fill();
+      context.fillStyle = fill;
+      outline(BADGE_BORDER_WIDTH);
+      context.fill();
+      strokeOnGrid(context, icon, {
+        grid: ICON_GRID,
+        size: size * BADGE_ICON_SCALE,
+        lineWidth: BADGE_ICON_LINE_WIDTH,
+        color: line,
+      });
+    };
+    const draw: Record<BadgeShape, () => void> = {
+      [BadgeShape.Square]: () => {
+        context.save();
+        context.translate(BADGE_SHADOW.offset, BADGE_SHADOW.offset);
+        context.fillStyle = BADGE_SHADOW.color;
+        square(0);
+        context.fill();
+        context.restore();
+        badge(square, color, card);
+      },
+      // Without a shadow, which would fall to another side with every turn.
+      [BadgeShape.Compass]: () => badge(circle, card, ink),
+      [BadgeShape.Rope]: () => {
+        for (const line of [...ROPE_OUTLINES, { color, width: ROPE_WIDTH }]) {
+          strokeOnGrid(context, icon, {
+            grid: ICON_GRID,
+            size: size * ROPE_SCALE,
+            lineWidth: line.width,
+            color: line.color,
+          });
+        }
+      },
+    };
+    draw[shape]();
 
     if (isOwn) {
       context.save();

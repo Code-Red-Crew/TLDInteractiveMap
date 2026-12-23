@@ -20,9 +20,8 @@ export function climbOffset(top: Point, bottom: Point, scale: number, minDistanc
 interface ClimbSize {
   /** Least distance between the two badges, in screen pixels. */
   minLength: number;
-  /** Parts of the full size. */
+  /** Size of the bottom's badge, as a part of the full size. */
   bottom: number;
-  rope: number;
 }
 
 /** How big a climb is drawn at a zoom level, next to icons of `iconPixels`. */
@@ -33,6 +32,5 @@ export function climbSize(zoom: number, iconPixels: number): ClimbSize {
   return {
     minLength: between(CLIMB_FAR.length, CLIMB_NEAR.length) * iconPixels,
     bottom: between(CLIMB_FAR.bottom, CLIMB_NEAR.bottom),
-    rope: between(CLIMB_FAR.rope, CLIMB_NEAR.rope),
   };
 }
