@@ -170,7 +170,7 @@ test('a door opens the building behind it, at the door there', async ({ page }) 
   await page.goto(
     selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'crawlway' }),
   );
-  await page.getByRole('button', { name: text.interior.goTo('Lakeside cabin') }).click();
+  await page.getByRole('button', { name: text.connections.open('Lakeside cabin') }).click();
   await expect(inside(page)).toBeVisible();
   await expect(page).toHaveURL(/marker=lakeside-cabin&floor=ground&item=front-door$/);
 });
@@ -179,7 +179,7 @@ test('a door to another region opens its map', async ({ page }) => {
   await page.goto(
     selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'far-mouth' }),
   );
-  await page.getByRole('button', { name: text.interior.goTo('Mystery Lake') }).click();
+  await page.getByRole('button', { name: text.connections.open('Mystery Lake') }).click();
   await expect(page).toHaveURL(/region=mystery-lake&marker=building-1452-m50$/);
 });
 

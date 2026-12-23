@@ -1,5 +1,6 @@
 import type { Marker } from '../../data/schema';
 import { text } from '../../text_resources';
+import { GoButton } from '../ui/GoButton';
 
 interface DoorLinkProps {
   opens: Marker['opens'];
@@ -9,13 +10,9 @@ interface DoorLinkProps {
 /** Goes through a door: to the map outside, or to the region or building behind it. */
 export function DoorLink({ opens, onOpen }: DoorLinkProps) {
   const label = () => {
-    if (opens?.name) return text.interior.goTo(opens.name);
+    if (opens?.name) return text.connections.open(opens.name);
     return opens && !opens.place ? text.interior.goThrough : text.interior.goOutside;
   };
 
-  return (
-    <button type="button" className="door-link" onClick={onOpen}>
-      {label()}
-    </button>
-  );
+  return <GoButton label={label()} onClick={onOpen} />;
 }
