@@ -1,0 +1,64 @@
+{
+  "id": "open-vehicle-m55-m333",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m55-m333/ground.svg",
+        "width": 297,
+        "height": 919
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-m529-m3346",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "spots",
+            "group": "33935a97",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "loot": "back-pack-dce8fc",
+          "x": 232,
+          "y": 544
+        },
+        {
+          "id": "corpse-m539-m3332",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-f5834d",
+          "x": 187,
+          "y": 469
+        },
+        {
+          "id": "fire-and-light-m535-m3345",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "5edc66ed",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 204,
+          "y": 534
+        }
+      ]
+    }
+  ]
+}
