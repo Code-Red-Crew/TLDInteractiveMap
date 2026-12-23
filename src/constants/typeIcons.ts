@@ -95,5 +95,5 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
     'M12 9v12M8 21h8M12 7a1 1 0 1 0 .01 0M8.5 11.5a5 5 0 0 1 0-7M15.5 11.5a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-13M18.5 14.5a9 9 0 0 0 0-13',
 };
 
-/** The bottom end of a rope climb: an arrow, turned to point at the top. */
-export const CLIMB_BOTTOM_ICON = 'M12 20V5M5.5 11L12 4.5l6.5 6.5';
+/** On the bottom end of a rope climb: an arrow, turned to point at the top. */
+export const CLIMB_ARROW_ICON = 'M12 20V5M5.5 11L12 4.5l6.5 6.5';

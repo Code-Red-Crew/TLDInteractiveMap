@@ -1,8 +1,7 @@
 import { GROUP_COLORS, ICON_PIXELS, TYPE_GROUPS } from '../constants/markers';
 import { ROPE_COLORS } from '../constants/ropes';
-import { CLIMB_BOTTOM_ICON, TYPE_ICONS } from '../constants/typeIcons';
+import { TYPE_ICONS } from '../constants/typeIcons';
 import type { Marker } from '../data/schema';
-import { BadgeShape } from '../enums/BadgeShape';
 import type { IconSize } from '../enums/IconSize';
 import { text } from '../text_resources';
 import type { DrawnMarker } from '../types/drawnMarker';
@@ -39,7 +38,6 @@ export function drawnMarkers(
         spot: { x: marker.x, y: marker.y },
         look: {
           icon: TYPE_ICONS[marker.type],
-          shape: BadgeShape.Square,
           color,
           size,
           isOwn: isOwnMarker(marker),
@@ -59,9 +57,8 @@ export function drawnMarkers(
           name: text.marker.climbBottom(marker.name),
           spot: bottom,
           look: {
-            icon: CLIMB_BOTTOM_ICON,
-            shape: BadgeShape.Compass,
-            color,
+            icon: '',
+            color: ropeColor,
             // `MarkerLayer` draws it smaller, by the zoom.
             size,
             isOwn: false,
@@ -72,7 +69,7 @@ export function drawnMarkers(
           isFaded,
           climbTop: top.spot,
         },
-        { ...top, look: { ...top.look, shape: BadgeShape.Rope, color: ropeColor } },
+        { ...top, look: { ...top.look, color: ropeColor } },
       ];
     })
     .sort(

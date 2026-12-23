@@ -13,9 +13,8 @@ import {
   RANDOM_TAG,
 } from '../../constants/markerCanvas';
 import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
-import { ROPE_OUTLINES, ROPE_SCALE, ROPE_WIDTH } from '../../constants/ropes';
+import { CLIMB_ARROW_ICON } from '../../constants/typeIcons';
 import { COUNT_TAG, SPREAD_LINE } from '../../constants/markerGroups';
-import { BadgeShape } from '../../enums/BadgeShape';
 import type { DrawnMarker, MarkerLook } from '../../types/drawnMarker';
 import type { Point } from '../../types/geometry';
 import type { Badge } from '../../utils/markerPicking';
@@ -84,9 +83,18 @@ export class MarkerPainter {
     context.translate(center.x, center.y);
     if (isFaded) context.globalAlpha = FADED_OPACITY;
     else if (isFound) context.globalAlpha = FOUND_OPACITY;
-    // An arrow turns with the map, so that it keeps pointing at the top of its climb.
-    context.rotate(((climbTop ? turnTowards(climbTop) : -rotation) * Math.PI) / 180);
+    context.rotate((-rotation * Math.PI) / 180);
     context.drawImage(this.badge(look), -side / 2, -side / 2, side, side);
+    if (climbTop) {
+      // The badge is upright, but its arrow turns with the map to keep pointing at the top.
+      context.rotate(((rotation + turnTowards(climbTop)) * Math.PI) / 180);
+      strokeOnGrid(context, CLIMB_ARROW_ICON, {
+        grid: ICON_GRID,
+        size: size * BADGE_ICON_SCALE,
+        lineWidth: BADGE_ICON_LINE_WIDTH,
+        color: this.colors.card,
+      });
+    }
     context.restore();
   }
 
@@ -115,7 +123,7 @@ export class MarkerPainter {
     return canvas;
   }
 
-  private drawBadge({ icon, shape, color, size, isOwn, isRandom, isSelected, count }: MarkerLook) {
+  private drawBadge({ icon, color, size, isOwn, isRandom, isSelected, count }: MarkerLook) {
     const { card, ink, flare } = this.colors;
     const canvas = document.createElement('canvas');
     const side = Math.ceil(size * (1 + 2 * BADGE_MARGIN) * this.pixelRatio);
@@ -137,48 +145,25 @@ export class MarkerPainter {
       );
     };
 
-    const circle = (inset: number) => {
-      context.beginPath();
-      context.arc(0, 0, half - inset, 0, 2 * Math.PI);
-    };
-    const badge = (outline: (inset: number) => void, fill: string, line: string) => {
-      context.fillStyle = ink;
-      outline(0);
-      context.fill();
-      context.fillStyle = fill;
-      outline(BADGE_BORDER_WIDTH);
-      context.fill();
-      strokeOnGrid(context, icon, {
-        grid: ICON_GRID,
-        size: size * BADGE_ICON_SCALE,
-        lineWidth: BADGE_ICON_LINE_WIDTH,
-        color: line,
-      });
-    };
-    const draw: Record<BadgeShape, () => void> = {
-      [BadgeShape.Square]: () => {
-        context.save();
-        context.translate(BADGE_SHADOW.offset, BADGE_SHADOW.offset);
-        context.fillStyle = BADGE_SHADOW.color;
-        square(0);
-        context.fill();
-        context.restore();
-        badge(square, color, card);
-      },
-      // Without a shadow, which would fall to another side with every turn.
-      [BadgeShape.Compass]: () => badge(circle, card, ink),
-      [BadgeShape.Rope]: () => {
-        for (const line of [...ROPE_OUTLINES, { color, width: ROPE_WIDTH }]) {
-          strokeOnGrid(context, icon, {
-            grid: ICON_GRID,
-            size: size * ROPE_SCALE,
-            lineWidth: line.width,
-            color: line.color,
-          });
-        }
-      },
-    };
-    draw[shape]();
+    context.save();
+    context.translate(BADGE_SHADOW.offset, BADGE_SHADOW.offset);
+    context.fillStyle = BADGE_SHADOW.color;
+    square(0);
+    context.fill();
+    context.restore();
+
+    context.fillStyle = ink;
+    square(0);
+    context.fill();
+    context.fillStyle = color;
+    square(BADGE_BORDER_WIDTH);
+    context.fill();
+    strokeOnGrid(context, icon, {
+      grid: ICON_GRID,
+      size: size * BADGE_ICON_SCALE,
+      lineWidth: BADGE_ICON_LINE_WIDTH,
+      color: card,
+    });
 
     if (isOwn) {
       context.save();

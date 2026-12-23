@@ -1,36 +1,22 @@
-import { MarkerType } from '../../enums/MarkerType';
-import { ROPE_COLORS, ROPE_OUTLINES, ROPE_WIDTH } from '../../constants/ropes';
+import { ROPE_COLORS } from '../../constants/ropes';
 import { TYPE_ICONS } from '../../constants/typeIcons';
+import { MarkerType } from '../../enums/MarkerType';
 import { text } from '../../text_resources';
+import { LineIcon } from '../ui/LineIcon';
 
-/** The same drawing as on the map, for the legend. */
-function RopeSample({ color }: { color: string }) {
-  return (
-    <svg viewBox="-1 0 27 25" aria-hidden="true">
-      {[...ROPE_OUTLINES, { color, width: ROPE_WIDTH }].map((line) => (
-        <path
-          key={line.width}
-          d={TYPE_ICONS[MarkerType.RopeClimb]}
-          stroke={line.color}
-          strokeWidth={line.width}
-        />
-      ))}
-    </svg>
-  );
-}
-
-/** Legend key of the coils that mark rope climbs. */
+/** Legend key of the colours of rope climbs. */
 export function RopeKey() {
+  const icon = TYPE_ICONS[MarkerType.RopeClimb];
   return (
     <div className="legend-key">
       <p>{text.sidebar.ropeKey}</p>
       <ul>
         <li>
-          <RopeSample color={ROPE_COLORS.inPlace} />
+          <LineIcon path={icon} color={ROPE_COLORS.inPlace} />
           {text.sidebar.ropeInPlace}
         </li>
         <li>
-          <RopeSample color={ROPE_COLORS.missing} />
+          <LineIcon path={icon} color={ROPE_COLORS.missing} />
           {text.sidebar.bringRope}
         </li>
       </ul>

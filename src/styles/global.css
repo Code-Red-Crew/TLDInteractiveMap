@@ -1099,7 +1099,9 @@ input[type='checkbox']:checked {
 }
 
 .legend-key ul {
-  margin: 0.2rem 0 0;
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1108,13 +1110,6 @@ input[type='checkbox']:checked {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-}
-
-.legend-key svg {
-  flex-shrink: 0;
-  width: 1.75rem;
-  fill: none;
-  stroke-linecap: round;
 }
 
 .marker-filter .checkbox-field {

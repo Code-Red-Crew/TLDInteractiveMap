@@ -1,12 +1,10 @@
-import type { BadgeShape } from '../enums/BadgeShape';
 import type { Marker } from '../data/schema';
 import type { Point } from './geometry';
 
 /** Everything that decides how a marker looks. Markers with equal looks share one drawing. */
 export interface MarkerLook {
-  /** SVG path on a 24 by 24 grid. */
+  /** SVG path on a 24 by 24 grid. Empty for the bottom of a climb, whose arrow turns. */
   icon: string;
-  shape: BadgeShape;
   color: string;
   /** Width and height on the screen, in pixels. */
   size: number;

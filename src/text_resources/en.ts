@@ -89,7 +89,7 @@ export const en = {
     showRandom: 'Random spots',
     ropeKey: 'Rope climbs: the arrow at the bottom points up the cliff',
     ropeInPlace: 'Rope in place',
-    bringRope: 'Bring your own rope',
+    bringRope: 'No rope: bring your own',
     randomHint: 'May not be there: the game leaves some of them out of each run.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',

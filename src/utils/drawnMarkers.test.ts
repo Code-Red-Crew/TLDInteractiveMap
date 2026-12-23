@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Marker } from '../data/schema';
 import { ROPE_COLORS } from '../constants/ropes';
-import { BadgeShape } from '../enums/BadgeShape';
 import { IconSize } from '../enums/IconSize';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
@@ -36,10 +35,10 @@ test('a rope climb gets a second badge at its bottom, which knows where its top 
 test.each([
   [true, ROPE_COLORS.inPlace],
   [false, ROPE_COLORS.missing],
-])('the colour of a coil says whether a rope is there: %s', (hasRope, color) => {
+])('the colour of both badges says whether a rope is there: %s', (hasRope, color) => {
   const climb = { bottom: { x: 10, y: 30 }, height: 50, hasRope };
-  const top = drawnMarkers([{ ...rope, climb }], state).find((drawn) => !drawn.climbTop);
-  expect(top?.look).toMatchObject({ shape: BadgeShape.Rope, color });
+  const drawn = drawnMarkers([{ ...rope, climb }], state);
+  expect(drawn.map(({ look }) => look.color)).toEqual([color, color]);
 });
 
 test('carries what changes the look of a marker', () => {
