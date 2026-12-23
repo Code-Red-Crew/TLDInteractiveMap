@@ -1,0 +1,56 @@
+{
+  "id": "open-vehicle-121-395",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-121-395/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-1208-3952",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "container-1213-3941",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-02543b",
+          "x": 220,
+          "y": 106
+        },
+        {
+          "id": "food-1215-3943",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 219,
+          "y": 91
+        },
+        {
+          "id": "supplies-1226-3942",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 268,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}
