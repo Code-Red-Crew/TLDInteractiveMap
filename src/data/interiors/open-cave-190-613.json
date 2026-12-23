@@ -1,0 +1,78 @@
+{
+  "id": "open-cave-190-613",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-190-613/ground.svg",
+        "width": 1294,
+        "height": 1144
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "door-1664-5934",
+          "type": "door",
+          "name": "Way out",
+          "x": 159,
+          "y": 953
+        },
+        {
+          "id": "fire-and-light-1800-6003",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "00bcf599",
+            "of": 8,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3
+            }
+          },
+          "x": 499,
+          "y": 781
+        },
+        {
+          "id": "wood-1849-6099",
+          "type": "wood",
+          "name": "Stick",
+          "x": 623,
+          "y": 540
+        },
+        {
+          "id": "wood-1855-6107",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 637,
+          "y": 520
+        },
+        {
+          "id": "wood-1887-6122",
+          "type": "wood",
+          "name": "Stick",
+          "x": 718,
+          "y": 482
+        },
+        {
+          "id": "wood-1853-6123",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 632,
+          "y": 479
+        }
+      ]
+    }
+  ]
+}
