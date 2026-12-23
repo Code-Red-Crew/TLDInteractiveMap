@@ -29,8 +29,6 @@ import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
 import { MapDetailsField } from './components/sidebar/MapDetailsField';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
-import { OfflineMapList } from './components/sidebar/OfflineMapList';
-import { OfflineSummary } from './components/sidebar/OfflineSummary';
 import { RandomFilter } from './components/sidebar/RandomFilter';
 import { RopeKey } from './components/sidebar/RopeKey';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
@@ -48,10 +46,8 @@ import type { Connection, Marker, Place, Region } from './data/schema';
 import { EditorKind } from './enums/EditorKind';
 import { HighlightKind } from './enums/HighlightKind';
 import { LoadState } from './enums/LoadState';
-import { OfflineState } from './enums/OfflineState';
 import { SearchResultKind } from './enums/SearchResultKind';
 import { useEditor } from './hooks/useEditor';
-import { useOfflineMaps } from './hooks/useOfflineMaps';
 import { useProgress } from './hooks/useProgress';
 import { useRegionData } from './hooks/useRegionData';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
@@ -104,7 +100,6 @@ export function App() {
   useDocumentTitle(page.title);
   const regionData = useRegionData(summary);
   const searchIndex = useSearchIndex();
-  const offline = useOfflineMaps(regions);
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const { settings, changeSettings } = useSettings();
   const { hideFound, showRandom } = settings;
@@ -125,7 +120,6 @@ export function App() {
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
-  const [offlineOpen, setOfflineOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Always the same function; see `MarkerPopup`.
   const openFeedback = useCallback(() => setFeedbackOpen(true), []);
@@ -415,15 +409,6 @@ export function App() {
           value={settings.mapBrightness}
           onChange={(mapBrightness) => changeSettings({ mapBrightness })}
         />
-        {offline.maps.size > 0 && (
-          <OfflineSummary
-            savedCount={
-              [...offline.maps.values()].filter(({ state }) => state === OfflineState.Saved).length
-            }
-            totalCount={regions.length}
-            onChoose={() => setOfflineOpen(true)}
-          />
-        )}
         <FeedbackLine onOpen={openFeedback} />
         <AboutMap
           description={page.description}
@@ -614,19 +599,6 @@ export function App() {
           onOpenRegion={(regionId) => leaveOverview(() => select(regionId))}
           onOpenExit={(regionId, markerId) => leaveOverview(() => select(regionId, markerId))}
           onFollow={(from, connection) => leaveOverview(() => followExit(from, connection))}
-        />
-      </Dialog>
-      <Dialog
-        title={text.offline.title}
-        open={offlineOpen}
-        closeLabel={text.editor.close}
-        onClose={() => setOfflineOpen(false)}
-      >
-        <OfflineMapList
-          regions={regions}
-          maps={offline.maps}
-          onSave={offline.save}
-          onRemove={offline.remove}
         />
       </Dialog>
       <FeedbackDialog

@@ -1,6 +1,6 @@
 import { existsSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { MAX_IMAGE_FILE_BYTES } from '../constants/offline';
+import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
 import { allTileSrcs } from '../utils/tiles';
 import { allRegions as regions } from './allFiles';
 import { regionSchema } from './schema';

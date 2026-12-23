@@ -12,20 +12,18 @@ const contentTypes: Record<string, string> = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
-  '.webmanifest': 'application/manifest+json',
 };
 
-/** Serves the built site for one test, which can publish a new version or go offline. */
-export async function startSiteServer() {
-  let version = 1;
-
+/**
+ * Serves the built site for one test at an address of its own. `replaced` are files with other content than in
+ * the build, by name; take one out to serve the real file from then on.
+ */
+export async function startSiteServer(replaced: Map<string, string>) {
   const server = createServer(async (request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
     const name = pathname.replace(basePath, '') || 'index.html';
     try {
-      let body: Buffer | string = await readFile(join(siteFolder, name));
-      // Browsers look for an update by comparing this file.
-      if (name === 'sw.js') body = `${body.toString()}\n// version ${version}`;
+      const body = replaced.get(name) ?? (await readFile(join(siteFolder, name)));
       response.setHeader('Content-Type', contentTypes[extname(name)] ?? 'text/plain');
       response.end(body);
     } catch {
@@ -39,9 +37,6 @@ export async function startSiteServer() {
 
   return {
     url: `http://localhost:${port}${basePath}`,
-    publishNewVersion: () => {
-      version++;
-    },
     stop: async () => {
       server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));

@@ -9,10 +9,6 @@ import { regionSchema, type Region } from './schema';
 export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
   /** Path of the file with its markers, interiors and loot. */
   dataSrc: string;
-  /** Changes with anything in the region. */
-  version: string;
-  /** Size of all its files together. */
-  bytes: number;
   exits: readonly RegionExit[];
 }
 

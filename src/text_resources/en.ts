@@ -7,7 +7,6 @@ import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
-import { OfflineState } from '../enums/OfflineState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -29,8 +28,6 @@ const countList = (counts: readonly RandomCountText[]) =>
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
 
-const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
-
 export const en = {
   app: {
     disclaimer: legalText.disclaimer,
@@ -45,11 +42,6 @@ export const en = {
     message:
       'This map is still being made. You may run into bugs, slow moments or missing details. Thank you for your patience!',
     close: 'Got it',
-  },
-  update: {
-    ready: 'A new version is ready.',
-    reload: 'Reload',
-    later: 'Later',
   },
   nav: {
     label: 'Sections',
@@ -253,25 +245,6 @@ export const en = {
       [MapBrightness.Dim]: 'Dim',
       [MapBrightness.Dark]: 'Dark',
     } satisfies Record<MapBrightness, string>,
-  },
-  offline: {
-    title: 'Offline maps',
-    summary: (saved: number, total: number) => `Offline maps: ${saved} of ${total}`,
-    choose: 'choose',
-    chooseMaps: 'Choose offline maps',
-    hint: 'Saved maps open without internet, with their buildings. They are kept in this browser.',
-    save: 'Save',
-    saveNamed: (region: string) => `Save ${region}`,
-    remove: 'Remove',
-    removeNamed: (region: string) => `Remove ${region}`,
-    states: {
-      [OfflineState.NotSaved]: (bytes) => megabytes(bytes),
-      [OfflineState.Saving]: (bytes, part) =>
-        `Saving: ${Math.floor(part * 100)}% of ${megabytes(bytes)}`,
-      [OfflineState.Saved]: (bytes) => `Saved, ${megabytes(bytes)}`,
-      [OfflineState.Failed]: () =>
-        'Could not be saved. Check your connection and the free space, then try again.',
-    } satisfies Record<OfflineState, (bytes: number, part: number) => string>,
   },
   feedback: {
     question: 'Found a mistake?',

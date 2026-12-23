@@ -65,7 +65,7 @@ src/utils/            Pure helper functions
 
 ESLint reports hardcoded text, enums and constants that are outside their folders.
 
-The site can be installed and works without internet. A service worker stores the site itself; maps are stored when the player chooses them under "Offline maps". There is no service worker in `npm run dev`; use `npm run build` and `npm run preview` to try that.
+The site can be put on the home screen of a phone like an app (`public/manifest.webmanifest`), but it needs internet. It once stored itself with a service worker; `public/sw.js` removes that copy from the browsers that still have it, so do not delete the file.
 
 ## Map data
 
