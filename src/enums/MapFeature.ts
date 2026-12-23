@@ -4,6 +4,7 @@ export enum MapFeature {
   Ice = 'ice',
   WeakIce = 'weak-ice',
   OpenWater = 'open-water',
+  ToxicWater = 'toxic-water',
   FootBridge = 'foot-bridge',
   LogBridge = 'log-bridge',
   Waterfall = 'waterfall',

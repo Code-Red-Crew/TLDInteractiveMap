@@ -36,6 +36,7 @@ export const MAP_SAMPLES: Record<MapFeature, readonly SampleShape[]> = {
     { path: 'M4 9l8 4 4-5 9 3M12 13l2 7M24 20l6-4 5 3', stroke: WATER_INK, width: 1.2 },
   ],
   [MapFeature.OpenWater]: [{ path: AREA, fill: '#5688a3' }],
+  [MapFeature.ToxicWater]: [{ path: AREA, fill: '#c67a45' }],
   [MapFeature.FootBridge]: [
     ground,
     { path: CROSSING, stroke: INK, width: 9 },
