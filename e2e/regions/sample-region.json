@@ -34,12 +34,37 @@
       "x": 1250,
       "y": 400
     },
-    { "id": "fallen-timber", "type": "wood", "name": "Fallen timber", "x": 480, "y": 1020 },
-    { "id": "deer-clearing", "type": "deer", "name": "Deer clearing", "x": 1420, "y": 1050 },
+    {
+      "id": "fallen-timber",
+      "type": "wood",
+      "name": "Fallen timber",
+      "random": {
+        "kind": "spots",
+        "group": "sample-group",
+        "of": 3,
+        "counts": { "pilgrim": 1, "voyageur": 1, "stalker": 1, "interloper": 1 }
+      },
+      "x": 480,
+      "y": 1020
+    },
+    { "id": "lost-lamp", "type": "fire-and-light", "name": "Lost lamp", "x": 240, "y": 1200 },
+    { "id": "lost-mitten", "type": "clothing", "name": "Lost mitten", "x": 240, "y": 1200 },
+    { "id": "flat-stones", "type": "stone", "name": "Flat stones", "x": 1000, "y": 1200 },
+    { "id": "round-stones", "type": "stone", "name": "Round stones", "x": 1024, "y": 1200 },
+    { "id": "deer-clearing", "type": "deer", "name": "Deer hollow", "x": 1420, "y": 1050 },
     {
       "id": "east-tunnel",
       "type": "region-transition",
       "name": "East tunnel",
+      "leadsTo": [
+        {
+          "region": "mystery-lake",
+          "name": "Mystery Lake",
+          "through": ["Sample Mine", "Sample Pass"]
+        },
+        { "region": "sample-coast", "name": "Sample Coast", "through": [] }
+      ],
+      "interior": "sample-hollow",
       "x": 1880,
       "y": 640
     },
@@ -60,6 +85,7 @@
       "description": "Placeholder marker that the game turns on by chance.",
       "random": {
         "kind": "spots",
+        "group": "sample-group",
         "of": 3,
         "counts": { "pilgrim": 1, "voyageur": 1, "stalker": 1, "interloper": 1 }
       },

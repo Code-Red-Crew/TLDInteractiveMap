@@ -1,0 +1,48 @@
+{
+  "id": "open-vehicle-m76-m328",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m76-m328/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m764-m3281",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-m753-m3274",
+          "type": "container",
+          "name": "Glove Box",
+          "description": "Always holds: Cloth.",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "supplies-m756-m3261",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "open-cave-659-1706",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-659-1706/ground.svg",
+        "width": 1412,
+        "height": 4325
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "door-6671-16594",
+          "type": "door",
+          "name": "Way out",
+          "x": 1031,
+          "y": 4156
+        },
+        {
+          "id": "door-6686-16700",
+          "type": "door",
+          "name": "To Forlorn Muskeg",
+          "x": 1105,
+          "y": 3624,
+          "opens": {
+            "name": "Forlorn Muskeg",
+            "place": {
+              "region": "forlorn-muskeg",
+              "marker": "region-transition-m89-844"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

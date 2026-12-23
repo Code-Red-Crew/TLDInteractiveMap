@@ -1,0 +1,68 @@
+{
+  "id": "open-cave-486-m561",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-486-m561/ground.svg",
+        "width": 1294,
+        "height": 738
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-4828-m5614",
+          "type": "bed",
+          "name": "Bed",
+          "x": 670,
+          "y": 336
+        },
+        {
+          "id": "clothing-4820-m5622",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 651,
+          "y": 355
+        },
+        {
+          "id": "coal-4952-m5645",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 980,
+          "y": 411
+        },
+        {
+          "id": "food-4817-m5606",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "x": 641,
+          "y": 316
+        },
+        {
+          "id": "hatchet-4816-m5621",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "605efa79",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 640,
+          "y": 352
+        }
+      ]
+    }
+  ]
+}

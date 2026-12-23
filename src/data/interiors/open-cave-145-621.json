@@ -1,0 +1,87 @@
+{
+  "id": "open-cave-145-621",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-145-621/ground.svg",
+        "width": 1312,
+        "height": 769
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-1395-6310",
+          "type": "container",
+          "name": "Backpack",
+          "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker).",
+          "random": {
+            "kind": "spots",
+            "group": "e7744c4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "back-pack-42947c",
+          "x": 412,
+          "y": 200
+        },
+        {
+          "id": "corpse-1403-6312",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "e7744c4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-rare-bed0d4",
+          "x": 433,
+          "y": 196
+        },
+        {
+          "id": "supplies-1403-6312",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "e7744c4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 433,
+          "y": 196
+        },
+        {
+          "id": "wood-1386-6283",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "3 of them here.",
+          "x": 390,
+          "y": 268
+        }
+      ]
+    }
+  ]
+}

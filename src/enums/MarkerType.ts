@@ -7,6 +7,8 @@ export enum MarkerType {
   Bed = 'bed',
   Campfire = 'campfire',
   Stove = 'stove',
+  SnowShelter = 'snow-shelter',
+  RecoveryCamp = 'recovery-camp',
 
   Workbench = 'workbench',
   Forge = 'forge',
@@ -44,6 +46,8 @@ export enum MarkerType {
   Coal = 'coal',
   Stone = 'stone',
   FishingSpot = 'fishing-spot',
+  Beachcombing = 'beachcombing',
+  Water = 'water',
 
   Deer = 'deer',
   Rabbit = 'rabbit',
@@ -56,10 +60,13 @@ export enum MarkerType {
   PlayerSpawn = 'player-spawn',
   RegionTransition = 'region-transition',
   RopeClimb = 'rope-climb',
+  CliffClimb = 'cliff-climb',
+  WeakIce = 'weak-ice',
   Door = 'door',
 
   Landmark = 'landmark',
   Cairn = 'cairn',
   Collectible = 'collectible',
+  Machine = 'machine',
   Transmitter = 'transmitter',
 }

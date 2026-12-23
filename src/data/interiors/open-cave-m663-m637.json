@@ -1,0 +1,99 @@
+{
+  "id": "open-cave-m663-m637",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m663-m637/ground.svg",
+        "width": 1188,
+        "height": 1188
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-m6749-m6402",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 227,
+          "y": 785
+        },
+        {
+          "id": "container-m6688-m6280",
+          "type": "container",
+          "name": "Backpack",
+          "chance": 50,
+          "loot": "back-pack-42947c",
+          "x": 380,
+          "y": 481
+        },
+        {
+          "id": "door-m6414-m6146",
+          "type": "door",
+          "name": "Way out",
+          "x": 1066,
+          "y": 147
+        },
+        {
+          "id": "fire-and-light-m6684-m6282",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "265ff656",
+            "of": 6,
+            "counts": {
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "x": 389,
+          "y": 486
+        },
+        {
+          "id": "hatchet-m6682-m6295",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "605efa79",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 395,
+          "y": 518
+        },
+        {
+          "id": "wood-m6684-m6303",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 390,
+          "y": 540
+        },
+        {
+          "id": "wood-m6681-m6302",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 397,
+          "y": 536
+        }
+      ]
+    }
+  ]
+}

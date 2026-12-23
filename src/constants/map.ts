@@ -1,8 +1,13 @@
 import { MapBrightness } from '../enums/MapBrightness';
 import type { Point } from '../types/geometry';
 
+/** Id of the map that opens when the address names none. The list of regions itself is sorted by name. */
+export const FIRST_REGION_ID = 'mystery-lake';
+
 export const MIN_ZOOM = -3;
 export const MAX_ZOOM = 3;
+/** A place that was searched for is shown at least this close. */
+export const PLACE_ZOOM = -0.5;
 export const ZOOM_SNAP = 0.25;
 
 /** Zoom levels for each pixel of the wheel: half a level for the usual notch of 100 pixels. */

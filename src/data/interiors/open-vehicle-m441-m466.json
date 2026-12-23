@@ -1,0 +1,88 @@
+{
+  "id": "open-vehicle-m441-m466",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m441-m466/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m4413-m4656",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "clothing-m4414-m4644",
+          "type": "clothing",
+          "name": "Driving Gloves",
+          "description": "1-2 of: Driving Gloves.",
+          "chance": 5,
+          "x": 89,
+          "y": 108
+        },
+        {
+          "id": "container-m4411-m4644",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-m4412-m4642",
+          "type": "food",
+          "name": "Pinnacle Peaches",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 105,
+          "y": 98
+        },
+        {
+          "id": "medicine-m4408-m4642",
+          "type": "medicine",
+          "name": "Medicine",
+          "description": "1-2 of: Antiseptic, Bandage, Cloth, Newsprint Roll.",
+          "chance": 50,
+          "x": 121,
+          "y": 104
+        },
+        {
+          "id": "supplies-m4423-m4637",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        },
+        {
+          "id": "wood-m4414-m4651",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "1-2 of: Cedar Firewood.",
+          "chance": 19,
+          "x": 84,
+          "y": 138
+        }
+      ]
+    }
+  ]
+}

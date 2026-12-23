@@ -1,0 +1,68 @@
+{
+  "id": "open-vehicle-790-692",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-790-692/ground.svg",
+        "width": 319,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-7892-6919",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 107,
+          "y": 79
+        },
+        {
+          "id": "food-7892-6918",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 110,
+          "y": 85
+        },
+        {
+          "id": "food-7890-6920",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "chance": 35,
+          "x": 99,
+          "y": 78
+        },
+        {
+          "id": "supplies-7878-6917",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 41,
+          "y": 104
+        }
+      ]
+    }
+  ]
+}

@@ -4,23 +4,35 @@ import { Popup, useMap, useMapEvents } from 'react-leaflet';
 import { ICON_PIXELS } from '../../constants/markers';
 import type { Interior } from '../../data/interiorSchema';
 import type { LootList } from '../../data/lootSchema';
-import type { Marker } from '../../data/schema';
+import type { Connection, Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
-import type { MarkerType } from '../../enums/MarkerType';
+import { MarkerType } from '../../enums/MarkerType';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
 import type { Editor } from '../../types/editor';
 import type { Size } from '../../types/geometry';
 import { toLatLng } from '../../utils/coordinates';
 import { entranceFloor } from '../../utils/interiors';
 import { isOwnMarker } from '../../utils/ownMarkers';
+import { DoorLink } from '../interior/DoorLink';
 import { InteriorPeek } from '../interior/InteriorPeek';
+import { LeadsTo } from './LeadsTo';
 import { LootTable } from './LootTable';
 import { MarkerDetails } from './MarkerDetails';
 import { turnPopupPan } from './turnPopupPan';
 
 /** Opens a building on a floor. */
 export type LookInside = (regionId: string, markerId: string, spot: { floorId: string }) => void;
+
+/** Goes through a door on a plan. */
+export type GoThrough = (regionId: string, door: Marker) => void;
+
+/** What the card of an exit needs to open the region behind it. */
+export interface ExitLinks {
+  /** Ids of the regions that have a map. */
+  openRegionIds: ReadonlySet<string>;
+  onFollow: (fromRegionId: string, connection: Connection) => void;
+}
 
 interface MarkerPopupProps {
   regionId: string;
@@ -39,11 +51,16 @@ interface MarkerPopupProps {
   roomRight: number;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  /** Left out when the marker has no random group with others. */
+  onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
   /** The inside of the marker's building, if it is known. */
   interior?: Interior;
   onLookInside?: LookInside;
+  exitLinks?: ExitLinks;
+  /** Goes through the marker, if it is a door. */
+  onGoThrough?: GoThrough;
   onClose: () => void;
 }
 
@@ -67,10 +84,13 @@ export const MarkerPopup = memo(function MarkerPopup({
   roomRight,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
   interior,
   onLookInside,
+  exitLinks,
+  onGoThrough,
   onClose,
 }: MarkerPopupProps) {
   const isOwn = isOwnMarker(marker);
@@ -112,6 +132,14 @@ export const MarkerPopup = memo(function MarkerPopup({
         onEdit={() =>
           onEdit({ kind: isOwn ? EditorKind.OwnMarker : EditorKind.Note, markerId: marker.id })
         }
+        onShowGroup={
+          onShowGroup &&
+          (() => {
+            // The card would cover them.
+            onClose();
+            onShowGroup(regionId, marker.id);
+          })
+        }
         onHideType={() => {
           // An open marker is always shown, so close it first.
           onClose();
@@ -121,6 +149,16 @@ export const MarkerPopup = memo(function MarkerPopup({
         onClose={onClose}
         loot={loot && <LootTable loot={loot} modes={marker.modes} mode={mode} />}
       >
+        {marker.leadsTo && exitLinks && (
+          <LeadsTo
+            connections={marker.leadsTo}
+            openRegionIds={exitLinks.openRegionIds}
+            onOpen={(connection) => exitLinks.onFollow(regionId, connection)}
+          />
+        )}
+        {marker.type === MarkerType.Door && onGoThrough && (
+          <DoorLink opens={marker.opens} onOpen={() => onGoThrough(regionId, marker)} />
+        )}
         {interior && onLookInside && (
           <InteriorPeek
             interior={interior}

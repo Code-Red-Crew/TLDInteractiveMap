@@ -1,0 +1,84 @@
+{
+  "id": "open-vehicle-808-1032",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-808-1032/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "collectible-8080-10328",
+          "type": "collectible",
+          "name": "Note",
+          "x": 63,
+          "y": 129
+        },
+        {
+          "id": "container-8087-10329",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "supplies-8092-10316",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 135,
+          "y": 162
+        },
+        {
+          "id": "tool-8079-10308",
+          "type": "tool",
+          "name": "Firearm Cleaning Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "8d1650fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 56,
+          "y": 212
+        },
+        {
+          "id": "tool-8087-10309",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "spots",
+            "group": "ad9a2064",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 99,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

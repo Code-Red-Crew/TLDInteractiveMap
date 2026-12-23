@@ -12,8 +12,12 @@ interface MarkerCanvasProps {
   markers: readonly Marker[];
   foundIds: ReadonlySet<string>;
   iconSize: IconSize;
+  /** Markers of one type that lie close together are one, until the map is zoomed in. */
+  isGrouped: boolean;
   /** The marker whose popup is open. */
   selectedId: string | undefined;
+  /** The other markers are faded. Undefined: none is. */
+  highlightedIds: ReadonlySet<string> | undefined;
   /** Degrees the map is turned clockwise. The markers stay upright. */
   rotation: number;
   onSelect: (marker: Marker) => void;
@@ -25,7 +29,9 @@ export function MarkerCanvas({
   markers,
   foundIds,
   iconSize,
+  isGrouped,
   selectedId,
+  highlightedIds,
   rotation,
   onSelect,
 }: MarkerCanvasProps) {
@@ -38,8 +44,8 @@ export function MarkerCanvas({
       }),
   );
   const drawn = useMemo(
-    () => drawnMarkers(markers, { iconSize, foundIds, selectedId }),
-    [markers, iconSize, foundIds, selectedId],
+    () => drawnMarkers(markers, { iconSize, foundIds, selectedId, highlightedIds }),
+    [markers, iconSize, foundIds, selectedId, highlightedIds],
   );
 
   useEffect(() => layer.setRotation(rotation), [layer, rotation]);
@@ -49,7 +55,7 @@ export function MarkerCanvas({
       layer.remove();
     };
   }, [layer, map]);
-  useEffect(() => layer.setMarkers(drawn), [layer, drawn]);
+  useEffect(() => layer.setMarkers(drawn, isGrouped), [layer, drawn, isGrouped]);
   useEffect(() => layer.setSelectHandler(onSelect), [layer, onSelect]);
 
   return null;

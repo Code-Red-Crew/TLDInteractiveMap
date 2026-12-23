@@ -1,13 +1,29 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
+import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
+import { gameRegions, otherRegions } from './gameRegions';
 import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
 const addressOf = (src: string) => new RegExp(`${src}\\?v=\\w+$`);
+/** The words of a text that are split over two lines. */
+const brokenWords = (element: Locator) =>
+  element.evaluate((node) => {
+    const content = node.firstChild;
+    if (!content?.textContent) throw new Error('The element has no text');
+    return [...content.textContent.matchAll(/\S+/g)]
+      .filter(({ 0: word, index }) => {
+        const range = document.createRange();
+        range.setStart(content, index);
+        range.setEnd(content, index + word.length);
+        return range.getClientRects().length > 1;
+      })
+      .map(([word]) => word);
+  });
 const mapImage = (page: Page) => page.locator('img.leaflet-image-layer');
 
 test('opens a game region first, with its whole map', async ({ page }) => {
@@ -44,16 +60,52 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
   await expect(mapImage(page)).toBeVisible();
 });
 
-test('switches between the game regions', async ({ page }) => {
-  await page.goto('./');
-  await openSidebar(page);
-  await choose(
-    page.getByRole('combobox', { name: text.sidebar.region, exact: true }),
-    pleasantValley.name,
-  );
-  await expect(mapImage(page)).toHaveAttribute('src', addressOf(pleasantValley.image.src));
-  await expect(mapImage(page)).toHaveJSProperty('naturalWidth', pleasantValley.image.width / 2);
+test('puts the tiles of a map that is not square in the right place', async ({ page }) => {
+  const wide = gameRegions.find(({ image }) => image.width !== image.height);
+  if (!wide) throw new Error('Every map is square');
+  await page.goto(selectionSearch(wide.id));
+  const tiles = page.locator('img.leaflet-tile');
+  await expect
+    .poll(async () => {
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      return tiles.count();
+    })
+    .toBeGreaterThan(0);
+
+  // How far the worst tile is from its place in the whole image, in pixels, once the map stands still.
+  await expect
+    .poll(() =>
+      tiles.evaluateAll((images, count) => {
+        const whole = document.querySelector('img.leaflet-image-layer')?.getBoundingClientRect();
+        if (!whole) return Infinity;
+        return Math.max(
+          ...images.map((image) => {
+            const [, column, row] = /(\d+)_(\d+)\.svg/.exec(image.getAttribute('src') ?? '') ?? [];
+            const { x, y } = image.getBoundingClientRect();
+            return Math.max(
+              Math.abs(x - whole.x - (Number(column) * whole.width) / count),
+              Math.abs(y - whole.y - (Number(row) * whole.height) / count),
+            );
+          }),
+        );
+      }, wide.image.tiles?.count ?? 1),
+    )
+    .toBeLessThan(2);
 });
+
+for (const region of otherRegions) {
+  test(`switches to ${region.name}`, async ({ page }) => {
+    await page.goto('./');
+    await openSidebar(page);
+    await choose(
+      page.getByRole('combobox', { name: text.sidebar.region, exact: true }),
+      region.name,
+    );
+    await expect(mapImage(page)).toHaveAttribute('src', addressOf(region.image.src));
+    await expect(mapImage(page)).toHaveJSProperty('naturalWidth', region.image.width / 2);
+    expect(await brokenWords(page.locator('.region-name'))).toEqual([]);
+  });
+}
 
 test('downloads a region when it is opened, and the search when it is used', async ({ page }) => {
   const requested: string[] = [];

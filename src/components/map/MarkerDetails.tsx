@@ -17,6 +17,8 @@ interface MarkerDetailsProps {
   isFound: boolean;
   onToggleFound: () => void;
   onEdit: () => void;
+  /** Makes the other markers of its random group stand out. Left out when there are none. */
+  onShowGroup?: () => void;
   onHideType: () => void;
   /** Tells the makers of the map that the marker is wrong. */
   onReport: () => void;
@@ -35,6 +37,7 @@ export function MarkerDetails({
   isFound,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
   onClose,
@@ -66,6 +69,11 @@ export function MarkerDetails({
             ? text.marker.randomLayouts(counts, random.of, random.in, modeNames(group.unknown))
             : text.marker.randomSpots(counts, random.of, modeNames(group.unknown))}
         </p>
+      )}
+      {onShowGroup && (
+        <button type="button" className="text-button group-button" onClick={onShowGroup}>
+          {text.marker.showGroup}
+        </button>
       )}
       {children}
       {note && <p className="marker-text marker-note">{text.marker.note(note)}</p>}

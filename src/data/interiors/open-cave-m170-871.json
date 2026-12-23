@@ -1,0 +1,80 @@
+{
+  "id": "open-cave-m170-871",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m170-871/ground.svg",
+        "width": 981,
+        "height": 1156
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "corpse-m1742-8760",
+          "type": "corpse",
+          "name": "Corpse",
+          "chance": 50,
+          "loot": "human-corpse-rare-06bea9",
+          "x": 213,
+          "y": 262
+        },
+        {
+          "id": "door-m1526-8489",
+          "type": "door",
+          "name": "Way out",
+          "x": 753,
+          "y": 941
+        },
+        {
+          "id": "fire-and-light-m1733-8762",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "05c03a4b",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 236,
+          "y": 258
+        },
+        {
+          "id": "supplies-m1742-8760",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "x": 213,
+          "y": 262
+        },
+        {
+          "id": "wood-m1730-8741",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "x": 243,
+          "y": 309
+        },
+        {
+          "id": "wood-m1738-8745",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "x": 224,
+          "y": 300
+        },
+        {
+          "id": "wood-m1746-8745",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "x": 203,
+          "y": 299
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "id": "mountain-town-cave-b",
+  "pixelsPerMetre": 10,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/mountain-town-cave-b/ground.svg",
+        "width": 2282,
+        "height": 1165
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "breakdown-m191-476",
+          "type": "breakdown",
+          "name": "Branch",
+          "description": "Gives 3 Stick.",
+          "x": 1101,
+          "y": 894
+        },
+        {
+          "id": "breakdown-m531-699",
+          "type": "breakdown",
+          "name": "Branch",
+          "description": "Gives 3 Stick.",
+          "x": 762,
+          "y": 671
+        },
+        {
+          "id": "campfire-481-770",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 1773,
+          "y": 600
+        },
+        {
+          "id": "carcass-m214-489",
+          "type": "carcass",
+          "name": "Rabbit Carcass",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 1079,
+          "y": 881
+        },
+        {
+          "id": "coal-m253-417",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-1 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1039,
+          "y": 953
+        },
+        {
+          "id": "coal-m485-417",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 808,
+          "y": 953
+        },
+        {
+          "id": "coal-m499-423",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 793,
+          "y": 947
+        },
+        {
+          "id": "coal-m510-439",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 782,
+          "y": 931
+        },
+        {
+          "id": "coal-m161-448",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-1 within 2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1131,
+          "y": 922
+        },
+        {
+          "id": "coal-m766-673",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-1 within 2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 527,
+          "y": 697
+        },
+        {
+          "id": "coal-504-764",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 4-5 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1797,
+          "y": 606
+        },
+        {
+          "id": "corpse-453-622",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-a1bb61",
+          "x": 1745,
+          "y": 748
+        },
+        {
+          "id": "door-m1140-767",
+          "type": "door",
+          "name": "To Mountain Town",
+          "x": 152,
+          "y": 603,
+          "opens": {
+            "name": "Mountain Town",
+            "place": {
+              "region": "mountain-town",
+              "marker": "region-transition-1785-994"
+            }
+          }
+        },
+        {
+          "id": "door-928-1265",
+          "type": "door",
+          "name": "To Mystery Lake",
+          "x": 2221,
+          "y": 105,
+          "opens": {
+            "name": "Mystery Lake",
+            "place": {
+              "region": "mystery-lake",
+              "marker": "region-transition-139-m96"
+            }
+          }
+        },
+        {
+          "id": "fire-and-light-448-946",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 1741,
+          "y": 424
+        },
+        {
+          "id": "food-487-783",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Tin of Sardines.",
+          "chance": 60,
+          "x": 1780,
+          "y": 587
+        },
+        {
+          "id": "food-486-785",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 70,
+          "x": 1778,
+          "y": 585
+        },
+        {
+          "id": "supplies-468-772",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "x": 1760,
+          "y": 598
+        },
+        {
+          "id": "wood-m221-399",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 1072,
+          "y": 971
+        },
+        {
+          "id": "wood-m216-402",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 1077,
+          "y": 968
+        },
+        {
+          "id": "wood-m199-462",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 1093,
+          "y": 908
+        },
+        {
+          "id": "wood-m209-495",
+          "type": "wood",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1084,
+          "y": 875
+        },
+        {
+          "id": "wood-420-549",
+          "type": "wood",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1713,
+          "y": 821
+        },
+        {
+          "id": "wood-466-605",
+          "type": "wood",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1759,
+          "y": 765
+        },
+        {
+          "id": "wood-438-617",
+          "type": "wood",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1730,
+          "y": 753
+        },
+        {
+          "id": "wood-m512-692",
+          "type": "wood",
+          "name": "Stick",
+          "x": 781,
+          "y": 678
+        },
+        {
+          "id": "wood-m1050-787",
+          "type": "wood",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 243,
+          "y": 583
+        },
+        {
+          "id": "wood-m1050-793",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 243,
+          "y": 577
+        },
+        {
+          "id": "wood-m1033-801",
+          "type": "wood",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 260,
+          "y": 569
+        },
+        {
+          "id": "wood-442-951",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 1734,
+          "y": 419
+        }
+      ]
+    }
+  ]
+}

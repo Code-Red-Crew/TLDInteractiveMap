@@ -1,0 +1,143 @@
+{
+  "id": "open-cave-m62-272",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m62-272/ground.svg",
+        "width": 974,
+        "height": 1156
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m553-2652",
+          "type": "bed",
+          "name": "Bed",
+          "x": 830,
+          "y": 926
+        },
+        {
+          "id": "coal-m684-2759",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 504,
+          "y": 659
+        },
+        {
+          "id": "container-m544-2623",
+          "type": "container",
+          "name": "Backpack",
+          "loot": "back-pack-coastal-7923fa",
+          "x": 852,
+          "y": 999
+        },
+        {
+          "id": "door-m829-2936",
+          "type": "door",
+          "name": "Way out",
+          "x": 141,
+          "y": 216
+        },
+        {
+          "id": "fire-and-light-m546-2623",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "c4653d21",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3
+            }
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 50,
+            "stalker": 30
+          },
+          "x": 848,
+          "y": 999
+        },
+        {
+          "id": "fire-and-light-m602-2763",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 707,
+          "y": 649
+        },
+        {
+          "id": "fire-and-light-m783-2777",
+          "type": "fire-and-light",
+          "name": "Accelerant",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 256,
+          "y": 615
+        },
+        {
+          "id": "medicine-m525-2609",
+          "type": "medicine",
+          "name": "Painkillers",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 899,
+          "y": 1034
+        },
+        {
+          "id": "supplies-m548-2619",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 843,
+          "y": 1009
+        },
+        {
+          "id": "wood-m595-2605",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 724,
+          "y": 1043
+        }
+      ]
+    }
+  ]
+}

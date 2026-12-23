@@ -1,0 +1,462 @@
+{
+  "id": "milton-house-f3",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "loft",
+      "kind": "loft",
+      "plan": {
+        "src": "interiors/milton-house-f3/loft.svg",
+        "width": 599,
+        "height": 414
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 428,
+          "y": 173
+        }
+      ],
+      "markers": [
+        {
+          "id": "breakdown-9-m28",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 330,
+          "y": 346
+        },
+        {
+          "id": "breakdown-m52-2",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 2 Cloth.",
+          "x": 26,
+          "y": 195
+        },
+        {
+          "id": "breakdown-m49-12",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 38,
+          "y": 146
+        },
+        {
+          "id": "clothing-m29-m5",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 137,
+          "y": 233
+        },
+        {
+          "id": "clothing-8-20",
+          "type": "clothing",
+          "name": "Shirt",
+          "description": "1 of: Dress Shirt, Plaid Shirt, T-Shirt, Wool Shirt.",
+          "chance": 60,
+          "x": 326,
+          "y": 106
+        },
+        {
+          "id": "container-m46-1",
+          "type": "container",
+          "name": "Plastic Container",
+          "loot": "plastic-box-501c29",
+          "x": 54,
+          "y": 204
+        },
+        {
+          "id": "medicine-m29-1",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 141,
+          "y": 202
+        },
+        {
+          "id": "supplies-16-m19",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 362,
+          "y": 303
+        },
+        {
+          "id": "supplies-m48-11",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 43,
+          "y": 153
+        },
+        {
+          "id": "tool-m49-16",
+          "type": "tool",
+          "name": "Spray Paint",
+          "x": 39,
+          "y": 129
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/milton-house-f3/ground.svg",
+        "width": 599,
+        "height": 414
+      },
+      "stairs": [
+        {
+          "to": "loft",
+          "x": 548,
+          "y": 327
+        }
+      ],
+      "markers": [
+        {
+          "id": "breakdown-m11-m34",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood.",
+          "x": 227,
+          "y": 379
+        },
+        {
+          "id": "breakdown-m4-m32",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 264,
+          "y": 366
+        },
+        {
+          "id": "breakdown-10-m30",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug.",
+          "x": 332,
+          "y": 357
+        },
+        {
+          "id": "breakdown-m18-m30",
+          "type": "breakdown",
+          "name": "Cutting Board",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 194,
+          "y": 357
+        },
+        {
+          "id": "breakdown-43-m15",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 498,
+          "y": 284
+        },
+        {
+          "id": "breakdown-40-m7",
+          "type": "breakdown",
+          "name": "Metal Lamp",
+          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "x": 483,
+          "y": 240
+        },
+        {
+          "id": "breakdown-m41-m3",
+          "type": "breakdown",
+          "name": "Toaster",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 77,
+          "y": 220
+        },
+        {
+          "id": "breakdown-m1-9",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug.",
+          "x": 281,
+          "y": 161
+        },
+        {
+          "id": "breakdown-m47-37",
+          "type": "breakdown",
+          "name": "Towel",
+          "description": "Gives 2 Cloth.",
+          "x": 48,
+          "y": 24
+        },
+        {
+          "id": "clothing-m46-22",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 55,
+          "y": 99
+        },
+        {
+          "id": "container-m44-m34",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-469561",
+          "x": 65,
+          "y": 375
+        },
+        {
+          "id": "container-m40-m29",
+          "type": "container",
+          "name": "Cabinet",
+          "description": "2 of them here. Always holds: Granola Bar. Always holds: Water Purification Tablets.",
+          "loot": "kitchen-cupboard-19cb7b",
+          "x": 84,
+          "y": 350
+        },
+        {
+          "id": "container-m28-m29",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 145,
+          "y": 350
+        },
+        {
+          "id": "container-m43-m20",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 69,
+          "y": 306
+        },
+        {
+          "id": "container-m43-m8",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-bb9631",
+          "x": 69,
+          "y": 245
+        },
+        {
+          "id": "container-m31-m6",
+          "type": "container",
+          "name": "Oven",
+          "loot": "oven-54e493",
+          "x": 128,
+          "y": 237
+        },
+        {
+          "id": "container-m2-m5",
+          "type": "container",
+          "name": "Freezer",
+          "loot": "freezer-eeb4ee",
+          "x": 274,
+          "y": 233
+        },
+        {
+          "id": "container-m26-1",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-469561",
+          "x": 154,
+          "y": 204
+        },
+        {
+          "id": "door-58-26",
+          "type": "door",
+          "name": "Way out",
+          "x": 576,
+          "y": 79
+        },
+        {
+          "id": "fire-and-light-m39-m35",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 90,
+          "y": 383
+        },
+        {
+          "id": "food-m36-m35",
+          "type": "food",
+          "name": "Hot drink",
+          "description": "1 of: Cup of Coffee, Cup of Herbal Tea.",
+          "chance": 1,
+          "x": 106,
+          "y": 384
+        },
+        {
+          "id": "food-m50-m23",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 35,
+          "y": 324
+        },
+        {
+          "id": "food-m23-1",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 169,
+          "y": 204
+        },
+        {
+          "id": "medicine-m51-16",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 31,
+          "y": 128
+        },
+        {
+          "id": "supplies-33-m3",
+          "type": "supplies",
+          "name": "Cloth",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51,
+            "interloper": 10,
+            "misery": 10
+          },
+          "x": 447,
+          "y": 223
+        },
+        {
+          "id": "supplies-m35-12",
+          "type": "supplies",
+          "name": "Newsprint",
+          "x": 110,
+          "y": 146
+        },
+        {
+          "id": "supplies-33-18",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 447,
+          "y": 118
+        },
+        {
+          "id": "supplies-m22-34",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 176,
+          "y": 39
+        },
+        {
+          "id": "tool-2-m27",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 296,
+          "y": 340
+        },
+        {
+          "id": "tool-m39-2",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 90,
+          "y": 198
+        },
+        {
+          "id": "tool-0-9",
+          "type": "tool",
+          "name": "Can Opener",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 282,
+          "y": 161
+        },
+        {
+          "id": "water-m29-11",
+          "type": "water",
+          "name": "Gravity Toilet",
+          "description": "Holds water that has to be boiled or purified.",
+          "x": 140,
+          "y": 154
+        },
+        {
+          "id": "wood-40-15",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 485,
+          "y": 130
+        },
+        {
+          "id": "wood-8-26",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 326,
+          "y": 77
+        }
+      ]
+    }
+  ]
+}

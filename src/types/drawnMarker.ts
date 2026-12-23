@@ -11,17 +11,24 @@ export interface MarkerLook {
   isOwn: boolean;
   isRandom: boolean;
   isSelected: boolean;
+  /** How many markers a group stands for. */
+  count?: number;
 }
 
-/** One badge on the marker canvas. */
+/** One badge on the marker canvas: a marker, or a group of them that lie close together. */
 export interface DrawnMarker {
+  /** The first one of a group. */
   marker: Marker;
+  /** The markers of a group. */
+  members?: readonly DrawnMarker[];
   /** Shown when the pointer rests on it. */
   name: string;
   /** Its spot on the map, in image pixels. */
   spot: Point;
   look: MarkerLook;
   isFound: boolean;
+  /** Other markers are highlighted. */
+  isFaded: boolean;
   /** For the bottom of a rope climb: the rope goes up from it to `top`, in image pixels. */
   rope?: {
     top: Point;

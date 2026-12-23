@@ -1,0 +1,74 @@
+{
+  "id": "open-cave-m485-m221",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m485-m221/ground.svg",
+        "width": 1288,
+        "height": 2275
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m4850-m2272",
+          "type": "bed",
+          "name": "Bed",
+          "x": 749,
+          "y": 1783
+        },
+        {
+          "id": "coal-m4901-m2238",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-2 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 494,
+          "y": 1612
+        },
+        {
+          "id": "container-m4851-m2170",
+          "type": "container",
+          "name": "Backpack",
+          "description": "Always holds: Survive the Outdoors!.",
+          "loot": "back-pack-42947c",
+          "x": 743,
+          "y": 1277
+        },
+        {
+          "id": "tool-m4848-m2184",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "0492a3e3",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 762,
+          "y": 1347
+        },
+        {
+          "id": "wood-m4852-m2186",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 741,
+          "y": 1354
+        },
+        {
+          "id": "wood-m4872-m2014",
+          "type": "wood",
+          "name": "Fir Limb",
+          "x": 641,
+          "y": 496
+        }
+      ]
+    }
+  ]
+}

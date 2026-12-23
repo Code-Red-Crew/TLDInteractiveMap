@@ -11,18 +11,26 @@ export const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be ke
  */
 const randomCounts = z.partialRecord(z.enum(SurvivalMode), z.number().int().min(1));
 
+/**
+ * Id that the markers of one random group share, also when some of them are inside a building. It can change with a
+ * game update: do not save it. Left out when the group is not known.
+ */
+const randomGroup = idSchema.optional();
+
 /** The game turns this marker on by chance. */
 const randomSchema = z
   .discriminatedUnion('kind', [
     /** One of `of` spots like it, of which the game turns on `counts`. */
     z.strictObject({
       kind: z.literal(RandomKind.Spots),
+      group: randomGroup,
       of: z.number().int().min(2),
       counts: randomCounts,
     }),
     /** The game builds `counts` of `of` layouts of this place; the marker is in `in` of them. */
     z.strictObject({
       kind: z.literal(RandomKind.Layouts),
+      group: randomGroup,
       of: z.number().int().min(2),
       counts: randomCounts,
       in: z.number().int().min(1),
@@ -51,6 +59,27 @@ const climbSchema = z.strictObject({
   hasRope: z.boolean(),
 });
 
+/** Another region that an exit leads to. */
+const connectionSchema = z.strictObject({
+  /** Id that the region has, or will have, on this site. */
+  region: idSchema,
+  name: z.string().min(1),
+  /** Names of the caves, mines and passes between the two, in the order that the player comes through. */
+  through: z.array(z.string().min(1)),
+});
+
+/** Where a door comes out, on a map or in a building. */
+const doorTargetSchema = z
+  .strictObject({
+    /** Of the region or building behind it. Left out when it leads outside, or to another part of the same place. */
+    name: z.string().min(1).optional(),
+    /** A marker of a region. Left out when the door leads to the same building. */
+    place: z.strictObject({ region: idSchema, marker: idSchema }).optional(),
+    /** A door on the plan of that marker's building. Left out when it leads to the map. */
+    spot: z.strictObject({ floorId: idSchema, itemId: idSchema }).optional(),
+  })
+  .refine(({ place, spot }) => place || spot, 'a door must lead somewhere');
+
 export const markerSchema = z.strictObject({
   id: idSchema,
   type: z.enum(MarkerType),
@@ -69,6 +98,9 @@ export const markerSchema = z.strictObject({
    */
   chance: z.union([percent.max(99), z.partialRecord(z.enum(SurvivalMode), percent)]).optional(),
   climb: climbSchema.optional(),
+  leadsTo: z.array(connectionSchema).min(1).optional(),
+  /** Only for doors on a plan. Without it, the door leads out of the building that the player came in by. */
+  opens: doorTargetSchema.optional(),
   /** What it can hold by chance: a list of `lootListsSchema`. */
   loot: idSchema.optional(),
   /** The building's inside, from ./interiors. Several buildings can have the same one. */
@@ -149,4 +181,5 @@ export type Marker = Region['markers'][number];
 export type Place = Region['places'][number];
 export type MarkerRandom = NonNullable<Marker['random']>;
 export type MarkerChance = NonNullable<Marker['chance']>;
+export type Connection = z.infer<typeof connectionSchema>;
 export type MarkerClimb = NonNullable<Marker['climb']>;

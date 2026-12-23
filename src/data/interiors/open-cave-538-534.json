@@ -1,0 +1,118 @@
+{
+  "id": "open-cave-538-534",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-538-534/ground.svg",
+        "width": 1438,
+        "height": 2825
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-5370-5496",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 3-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 527,
+          "y": 532
+        },
+        {
+          "id": "container-5419-5438",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 75,
+          "loot": "first-aid-kit-35e2f6",
+          "x": 772,
+          "y": 823
+        },
+        {
+          "id": "corpse-5424-5438",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "c4914573",
+            "of": 15,
+            "counts": {
+              "pilgrim": 10,
+              "voyageur": 8,
+              "stalker": 6,
+              "interloper": 4,
+              "misery": 4
+            }
+          },
+          "chance": {
+            "pilgrim": 62,
+            "voyageur": 50,
+            "stalker": 38,
+            "interloper": 25,
+            "misery": 25
+          },
+          "loot": "human-corpse-rare-2e3101",
+          "x": 794,
+          "y": 820
+        },
+        {
+          "id": "door-5439-5244",
+          "type": "door",
+          "name": "Way out",
+          "x": 869,
+          "y": 1794
+        },
+        {
+          "id": "supplies-5424-5438",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "c4914573",
+            "of": 15,
+            "counts": {
+              "pilgrim": 10,
+              "voyageur": 8,
+              "stalker": 6,
+              "interloper": 4,
+              "misery": 4
+            }
+          },
+          "chance": {
+            "pilgrim": 62,
+            "voyageur": 50,
+            "stalker": 38,
+            "interloper": 25,
+            "misery": 25
+          },
+          "x": 794,
+          "y": 820
+        },
+        {
+          "id": "wood-5438-5446",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "2 of them here.",
+          "x": 867,
+          "y": 785
+        },
+        {
+          "id": "wood-5438-5453",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 865,
+          "y": 748
+        }
+      ]
+    }
+  ]
+}

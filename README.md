@@ -2,18 +2,22 @@
 
 A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
 
-It covers two regions so far, Mystery Lake and Pleasant Valley. You can:
+It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Forlorn Muskeg, Broken Railroad, Desolation Point, Coastal Highway, Timberwolf Mountain, Hushed River Valley, Blackrock, Bleak Inlet and Ash Canyon. It also has these places between them: the Ravine, Winding River, Crumbling Highway, Keeper’s Pass (South and North) and Blackrock Prison. You can:
 
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
+- show only what you need, such as shelter, loot or hunting; the site remembers it
 - look inside buildings, huts and vehicles, floor by floor
 - see what a container can hold, and how likely, for each difficulty
+- search for a place, or for an item to see which containers can hold it
+- follow the exits of a region to the next map
+- see all the spots where the game can put a random item
 - tick off what you have found, separately for each run
 - add your own markers, notes, routes and areas, and share them with a link
 - install the site and save the maps you choose for use without internet
 
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
-Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent.
+Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://code-red-crew.github.io/TLDInteractiveMap/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
 
 ## Getting started
 
@@ -65,7 +69,7 @@ The site can be installed and works without internet. A service worker stores th
 
 ## Map data
 
-The markers of Mystery Lake and Pleasant Valley, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
+The markers of the regions, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
 
 - `markers` and `places` in `src/data/regions/*.json`
 - `src/data/interiors/`

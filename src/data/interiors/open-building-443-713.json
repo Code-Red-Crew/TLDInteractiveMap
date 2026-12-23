@@ -1,0 +1,119 @@
+{
+  "id": "open-building-443-713",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-443-713/ground.svg",
+        "width": 305,
+        "height": 347
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-4464-7158",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 287,
+          "y": 27
+        },
+        {
+          "id": "container-4415-7146",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "spots",
+            "group": "c9e08b13",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "back-pack-d2211d",
+          "x": 53,
+          "y": 116
+        },
+        {
+          "id": "container-4452-7146",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-00fbee",
+          "x": 232,
+          "y": 95
+        },
+        {
+          "id": "container-4445-7159",
+          "type": "container",
+          "name": "Cupboard",
+          "loot": "cabinet-e0f43b",
+          "x": 192,
+          "y": 36
+        },
+        {
+          "id": "food-4417-7153",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 75,
+          "x": 57,
+          "y": 80
+        },
+        {
+          "id": "food-4418-7158",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 75,
+          "x": 60,
+          "y": 56
+        },
+        {
+          "id": "stove-4422-7159",
+          "type": "stove",
+          "name": "Stove Wood",
+          "x": 78,
+          "y": 51
+        },
+        {
+          "id": "tool-4419-7159",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 60,
+          "x": 61,
+          "y": 52
+        },
+        {
+          "id": "tool-4443-7160",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "f81cfd74",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 182,
+          "y": 33
+        }
+      ]
+    }
+  ]
+}

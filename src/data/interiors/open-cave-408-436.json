@@ -1,0 +1,226 @@
+{
+  "id": "open-cave-408-436",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-408-436/ground.svg",
+        "width": 1350,
+        "height": 2362
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-4046-4350",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 430,
+          "y": 985
+        },
+        {
+          "id": "campfire-4081-4348",
+          "type": "campfire",
+          "name": "Campfire",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 606,
+          "y": 1000
+        },
+        {
+          "id": "coal-4136-4421",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-4 within 3.5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 881,
+          "y": 634
+        },
+        {
+          "id": "corpse-4057-4355",
+          "type": "corpse",
+          "name": "Corpse",
+          "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "loot": "human-corpse-rare-1fc440",
+          "x": 485,
+          "y": 964
+        },
+        {
+          "id": "door-4019-4119",
+          "type": "door",
+          "name": "Way out",
+          "x": 294,
+          "y": 2144
+        },
+        {
+          "id": "fire-and-light-4085-4337",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 623,
+          "y": 1053
+        },
+        {
+          "id": "food-4072-4334",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Summit Soda, Tin of Sardines.",
+          "x": 560,
+          "y": 1066
+        },
+        {
+          "id": "food-4074-4335",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "x": 568,
+          "y": 1064
+        },
+        {
+          "id": "medicine-4052-4352",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 461,
+          "y": 976
+        },
+        {
+          "id": "supplies-4077-4331",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 583,
+          "y": 1082
+        },
+        {
+          "id": "supplies-4081-4334",
+          "type": "supplies",
+          "name": "Stay On Target",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 603,
+          "y": 1066
+        },
+        {
+          "id": "supplies-4083-4334",
+          "type": "supplies",
+          "name": "Advanced Guns Guns Guns!",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 613,
+          "y": 1065
+        },
+        {
+          "id": "supplies-4057-4355",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "fe318706",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 485,
+          "y": 964
+        },
+        {
+          "id": "tool-4084-4338",
+          "type": "tool",
+          "name": "Recycled Can",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 621,
+          "y": 1045
+        },
+        {
+          "id": "wood-4106-4320",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 728,
+          "y": 1138
+        },
+        {
+          "id": "wood-4110-4329",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "2 of them here.",
+          "x": 750,
+          "y": 1094
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "open-cave-m334-m1035",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m334-m1035/ground.svg",
+        "width": 1025,
+        "height": 2450
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "door-m3448-m9826",
+          "type": "door",
+          "name": "To Keeper’s Pass North",
+          "x": 243,
+          "y": 152,
+          "opens": {
+            "name": "Keeper’s Pass North",
+            "place": {
+              "region": "keepers-pass-north",
+              "marker": "region-transition-86-m82"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "open-cave-m121-852",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m121-852/ground.svg",
+        "width": 1825,
+        "height": 844
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "door-m887-8438",
+          "type": "door",
+          "name": "To Broken Railroad",
+          "x": 1714,
+          "y": 661,
+          "opens": {
+            "name": "Broken Railroad",
+            "place": {
+              "region": "broken-railroad",
+              "marker": "region-transition-669-1670"
+            }
+          }
+        },
+        {
+          "id": "door-m1521-8631",
+          "type": "door",
+          "name": "Way out",
+          "x": 128,
+          "y": 178
+        }
+      ]
+    }
+  ]
+}

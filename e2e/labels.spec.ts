@@ -65,5 +65,5 @@ test('a name stays on its spot of the map when it zooms', async ({ page }) => {
 test('the grain and the names do not catch clicks', async ({ page }) => {
   await expect(page.locator('.paper-grain')).toHaveCount(1);
   await clickMarker(page, 'deer-clearing');
-  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
+  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer hollow');
 });

@@ -1,0 +1,782 @@
+{
+  "id": "ash-cabin-f",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/ash-cabin-f/ground.svg",
+        "width": 289,
+        "height": 391
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-22-m19",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15
+          },
+          "x": 254,
+          "y": 291
+        },
+        {
+          "id": "ammunition-22-m5",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "description": "Up to 4 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 76,
+            "voyageur": 72,
+            "stalker": 55
+          },
+          "x": 255,
+          "y": 217
+        },
+        {
+          "id": "bed-m18-19",
+          "type": "bed",
+          "name": "Bed",
+          "x": 53,
+          "y": 99
+        },
+        {
+          "id": "breakdown-m18-m22",
+          "type": "breakdown",
+          "name": "Work Bench",
+          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "x": 54,
+          "y": 306
+        },
+        {
+          "id": "breakdown-22-m19",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood. 2 of them here.",
+          "x": 251,
+          "y": 288
+        },
+        {
+          "id": "breakdown-20-m13",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 243,
+          "y": 257
+        },
+        {
+          "id": "breakdown-m10-m9",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 91,
+          "y": 240
+        },
+        {
+          "id": "breakdown-m25-m2",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "x": 17,
+          "y": 204
+        },
+        {
+          "id": "breakdown-23-0",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 259,
+          "y": 196
+        },
+        {
+          "id": "breakdown-m18-11",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 52,
+          "y": 139
+        },
+        {
+          "id": "breakdown-19-18",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 240,
+          "y": 104
+        },
+        {
+          "id": "breakdown-13-20",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood.",
+          "x": 209,
+          "y": 93
+        },
+        {
+          "id": "breakdown-m18-20",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 53,
+          "y": 92
+        },
+        {
+          "id": "breakdown-m25-21",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 17,
+          "y": 88
+        },
+        {
+          "id": "breakdown-m18-22",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 53,
+          "y": 83
+        },
+        {
+          "id": "breakdown-16-22",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 224,
+          "y": 82
+        },
+        {
+          "id": "breakdown-m17-25",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "breakdown-2-31",
+          "type": "breakdown",
+          "name": "Bench",
+          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "x": 152,
+          "y": 38
+        },
+        {
+          "id": "breakdown-7-32",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood. 2 of them here.",
+          "x": 175,
+          "y": 36
+        },
+        {
+          "id": "clothing-3-29",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 70,
+          "x": 157,
+          "y": 50
+        },
+        {
+          "id": "coal-20-m13",
+          "type": "coal",
+          "name": "Coal",
+          "random": {
+            "kind": "layouts",
+            "group": "2c6a8883",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 241,
+          "y": 259
+        },
+        {
+          "id": "collectible-23-m3",
+          "type": "collectible",
+          "name": "Note",
+          "x": 259,
+          "y": 211
+        },
+        {
+          "id": "container-m17-m17",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: 2 Arrowhead.",
+          "loot": "workbench-b82044",
+          "x": 58,
+          "y": 280
+        },
+        {
+          "id": "container-m20-m2",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "wardrobeouter-b3ba49",
+          "x": 43,
+          "y": 205
+        },
+        {
+          "id": "container-m15-16",
+          "type": "container",
+          "name": "Metal Container",
+          "description": "Always holds: Water Bottle (only in Pilgrim, Voyageur, Stalker), Survive the Outdoors!.",
+          "loot": "metal-box-2a8424",
+          "x": 68,
+          "y": 115
+        },
+        {
+          "id": "door-0-m35",
+          "type": "door",
+          "name": "Way out",
+          "x": 140,
+          "y": 371
+        },
+        {
+          "id": "fire-and-light-22-m17",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "d158ccd4",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 252,
+          "y": 281
+        },
+        {
+          "id": "fire-and-light-m17-m14",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 57,
+          "y": 264
+        },
+        {
+          "id": "fire-and-light-m10-m8",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "d158ccd4",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 92,
+          "y": 233
+        },
+        {
+          "id": "fire-and-light-23-m5",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "d158ccd4",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 257,
+          "y": 219
+        },
+        {
+          "id": "fire-and-light-23-m3",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 257,
+          "y": 207
+        },
+        {
+          "id": "fire-and-light-23-21",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "8a0404f1",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2
+            },
+            "in": 1
+          },
+          "x": 255,
+          "y": 88
+        },
+        {
+          "id": "fire-and-light-14-27",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 211,
+          "y": 57
+        },
+        {
+          "id": "fire-and-light-12-31",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "x": 202,
+          "y": 41
+        },
+        {
+          "id": "food-24-3",
+          "type": "food",
+          "name": "Dog Food",
+          "description": "2 of them here.",
+          "x": 263,
+          "y": 181
+        },
+        {
+          "id": "food-m18-6",
+          "type": "food",
+          "name": "Summit Soda",
+          "chance": 17,
+          "x": 53,
+          "y": 162
+        },
+        {
+          "id": "food-23-9",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Dog Food, Granola Bar, Tin of Sardines.",
+          "chance": 50,
+          "x": 255,
+          "y": 149
+        },
+        {
+          "id": "food-16-25",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "chance": 17,
+          "x": 224,
+          "y": 69
+        },
+        {
+          "id": "food-m4-32",
+          "type": "food",
+          "name": "Candy Bar",
+          "chance": 17,
+          "x": 122,
+          "y": 35
+        },
+        {
+          "id": "hatchet-17-m35",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "8a0404f1",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2
+            },
+            "in": 1
+          },
+          "x": 229,
+          "y": 369
+        },
+        {
+          "id": "knife-m11-m9",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "8a0404f1",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2
+            },
+            "in": 1
+          },
+          "x": 86,
+          "y": 240
+        },
+        {
+          "id": "medicine-m4-32",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "layouts",
+            "group": "8a0404f1",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 124,
+          "y": 33
+        },
+        {
+          "id": "stove-20-m30",
+          "type": "stove",
+          "name": "Pot Belly Stove",
+          "x": 241,
+          "y": 345
+        },
+        {
+          "id": "supplies-m20-m28",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Fresh Leather, Scrap Metal.",
+          "x": 43,
+          "y": 335
+        },
+        {
+          "id": "supplies-22-13",
+          "type": "supplies",
+          "name": "Stack of Papers",
+          "x": 255,
+          "y": 131
+        },
+        {
+          "id": "supplies-6-15",
+          "type": "supplies",
+          "name": "Book",
+          "x": 171,
+          "y": 119
+        },
+        {
+          "id": "supplies-20-16",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 244,
+          "y": 115
+        },
+        {
+          "id": "supplies-23-21",
+          "type": "supplies",
+          "name": "Frontier Shooting Guide",
+          "x": 255,
+          "y": 87
+        },
+        {
+          "id": "supplies-8-22",
+          "type": "supplies",
+          "name": "Book",
+          "x": 183,
+          "y": 86
+        },
+        {
+          "id": "supplies-m11-29",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 88,
+          "y": 49
+        },
+        {
+          "id": "supplies-m6-32",
+          "type": "supplies",
+          "name": "Book",
+          "x": 111,
+          "y": 36
+        },
+        {
+          "id": "tool-m19-m31",
+          "type": "tool",
+          "name": "Tools",
+          "description": "1 of: Firearm Cleaning Kit, Quality Tools.",
+          "chance": 60,
+          "x": 48,
+          "y": 349
+        },
+        {
+          "id": "tool-24-m28",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "random": {
+            "kind": "layouts",
+            "group": "7a36b28b",
+            "of": 2,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 260,
+          "y": 334
+        },
+        {
+          "id": "tool-m18-m24",
+          "type": "tool",
+          "name": "Snare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "8a0404f1",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2
+            },
+            "in": 1
+          },
+          "x": 53,
+          "y": 315
+        },
+        {
+          "id": "tool-23-m18",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "group": "58437773",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 258,
+          "y": 283
+        },
+        {
+          "id": "tool-m22-m15",
+          "type": "tool",
+          "name": "Simple Tools",
+          "chance": 40,
+          "x": 35,
+          "y": 267
+        },
+        {
+          "id": "tool-m10-m11",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "group": "58437773",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 90,
+          "y": 251
+        },
+        {
+          "id": "tool-23-m1",
+          "type": "tool",
+          "name": "Fishing Tackle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 257,
+          "y": 199
+        },
+        {
+          "id": "tool-15-4",
+          "type": "tool",
+          "name": "Recycled Can",
+          "random": {
+            "kind": "layouts",
+            "group": "7a36b28b",
+            "of": 2,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 218,
+          "y": 176
+        },
+        {
+          "id": "tool-m16-24",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "layouts",
+            "group": "8a0404f1",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 64,
+          "y": 73
+        },
+        {
+          "id": "tool-16-29",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "layouts",
+            "group": "58437773",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 224,
+          "y": 49
+        },
+        {
+          "id": "wood-m9-m31",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "2c6a8883",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 100,
+          "y": 350
+        },
+        {
+          "id": "wood-14-m30",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "2c6a8883",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 211,
+          "y": 346
+        },
+        {
+          "id": "wood-m18-m17",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "2c6a8883",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 53,
+          "y": 280
+        },
+        {
+          "id": "wood-15-m5",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "2c6a8883",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 216,
+          "y": 220
+        },
+        {
+          "id": "workbench-m18-m22",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 54,
+          "y": 306
+        }
+      ]
+    }
+  ]
+}

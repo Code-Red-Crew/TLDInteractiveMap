@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import cabin from './interiors/sample-cabin.json' with { type: 'json' };
 import region from './regions/sample-region.json' with { type: 'json' };
-import { ROTATION_STEP } from '../src/constants/map';
+import { POPUP_PAN_PADDING_TOP_LEFT, ROTATION_STEP } from '../src/constants/map';
 import { FloorKind } from '../src/enums/FloorKind';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
@@ -48,6 +48,20 @@ test('the card of a building opens its inside, and closing it returns to the car
   await expect(progress(page, 0, region.markers.length)).toBeAttached();
 });
 
+test('the card of a linked building stays below the search and the difficulties', async ({
+  page,
+}) => {
+  await page.goto(selectionSearch(region.id, building.id));
+  const card = page.locator('.leaflet-popup-content-wrapper');
+  const top = async () => (await card.boundingBox())?.y;
+  // Slightly askew, so its corner reaches a little further.
+  const highest = POPUP_PAN_PADDING_TOP_LEFT.y - 5;
+  await expect.poll(top).toBeGreaterThanOrEqual(highest);
+  // The limits of the map could pull it back up again after it had arrived.
+  await page.waitForTimeout(600);
+  expect(await top()).toBeGreaterThanOrEqual(highest);
+});
+
 test('stairs lead to the other floors and back', async ({ page }) => {
   await goInside(page, { floorId: 'ground' });
   for (const kind of [FloorKind.Loft, FloorKind.Basement]) {
@@ -65,11 +79,11 @@ test('floors are listed from the top down, and the plan stays in place between t
   page,
 }) => {
   await goInside(page, { floorId: 'ground' });
-  const names = await inside(page)
-    .getByRole('group', { name: text.interior.floors })
-    .getByRole('radio')
-    .evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value')));
-  expect(names).toEqual(['loft', 'ground', 'basement']);
+  const floors = inside(page).getByRole('group', { name: text.interior.floors }).getByRole('radio');
+  // The building can take a while to open.
+  await expect
+    .poll(() => floors.evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value'))))
+    .toEqual(['loft', 'ground', 'basement']);
 
   await expect(plan(page)).toBeVisible();
   await inside(page).getByRole('button', { name: 'Zoom in' }).click();
@@ -132,6 +146,41 @@ test('difficulty and legend filter every floor', async ({ page }) => {
   });
   await expect(ground).toContainText('0');
   await expect(floorTab(page, FloorKind.Basement).locator('xpath=..')).toContainText('1');
+});
+
+test('what can be broken down is hidden inside until the legend shows it', async ({ page }) => {
+  await goInside(page, { floorId: 'basement' });
+  const basement = floorTab(page, FloorKind.Basement).locator('xpath=..');
+  await expect(basement).toContainText('1');
+  await inSidebar(page, async () => {
+    const resources = new RegExp(`^${text.groups[MarkerGroup.Resources]}`);
+    await page.getByRole('checkbox', { name: resources }).check();
+  });
+  await expect(basement).toContainText('2');
+});
+
+test('the way out of a building leads back to its card on the map', async ({ page }) => {
+  await goInside(page, { floorId: 'ground', itemId: 'front-door' });
+  await inside(page).getByRole('button', { name: text.interior.goOutside }).click();
+  await expect(inside(page)).toHaveCount(0);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(building.name);
+});
+
+test('a door opens the building behind it, at the door there', async ({ page }) => {
+  await page.goto(
+    selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'crawlway' }),
+  );
+  await page.getByRole('button', { name: text.connections.open('Lakeside cabin') }).click();
+  await expect(inside(page)).toBeVisible();
+  await expect(page).toHaveURL(/marker=lakeside-cabin&floor=ground&item=front-door$/);
+});
+
+test('a door to another region opens its map', async ({ page }) => {
+  await page.goto(
+    selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'far-mouth' }),
+  );
+  await page.getByRole('button', { name: text.connections.open('Mystery Lake') }).click();
+  await expect(page).toHaveURL(/region=mystery-lake&marker=building-1452-m50$/);
 });
 
 test('search opens things inside buildings', async ({ page, isMobile }) => {
@@ -224,6 +273,18 @@ test('a place with one floor has no floor list, and its plan takes the whole she
   expect(button.y + button.height / 2).toBeGreaterThan(map.y);
   await close.click();
   await expect(view).toHaveCount(0);
+});
+
+test('an exit through a cave shows the regions behind it and the inside of the cave', async ({
+  page,
+}) => {
+  const exit = sampleMarker('east-tunnel');
+  await page.goto(selectionSearch(region.id, exit.id));
+  const card = page.locator('.leaflet-popup-content');
+  await expect(card.getByRole('list', { name: text.connections.leadsTo })).toBeVisible();
+  await card.getByRole('button', { name: text.interior.lookInside }).click();
+  const view = page.getByRole('region', { name: text.interior.label(exit.name) });
+  await expect(view.locator('img.leaflet-image-layer')).toBeVisible();
 });
 
 test('says how likely a thing is, and hides it with the other random ones', async ({ page }) => {

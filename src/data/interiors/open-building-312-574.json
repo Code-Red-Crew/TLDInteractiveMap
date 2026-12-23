@@ -1,0 +1,136 @@
+{
+  "id": "open-building-312-574",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-312-574/ground.svg",
+        "width": 463,
+        "height": 825
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-3098-5779",
+          "type": "container",
+          "name": "First Aid Kit",
+          "description": "Always holds: Emergency Stim (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "first-aid-kit-35e2f6",
+          "x": 29,
+          "y": 302
+        },
+        {
+          "id": "corpse-3087-5675",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "c4914573",
+            "of": 15,
+            "counts": {
+              "pilgrim": 10,
+              "voyageur": 8,
+              "stalker": 6,
+              "interloper": 4,
+              "misery": 4
+            }
+          },
+          "chance": {
+            "pilgrim": 62,
+            "voyageur": 50,
+            "stalker": 38,
+            "interloper": 25,
+            "misery": 25
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 234,
+          "y": 782
+        },
+        {
+          "id": "food-3096-5674",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "modes": ["interloper", "misery"],
+          "x": 276,
+          "y": 768
+        },
+        {
+          "id": "stove-3142-5748",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 296,
+          "y": 331
+        },
+        {
+          "id": "supplies-3109-5725",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 206,
+          "y": 515
+        },
+        {
+          "id": "supplies-3149-5705",
+          "type": "supplies",
+          "name": "Stump Remover",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 433,
+          "y": 502
+        },
+        {
+          "id": "tool-3084-5680",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "21c92582",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 208,
+          "y": 770
+        },
+        {
+          "id": "tool-3144-5710",
+          "type": "tool",
+          "name": "Woodworking Tools",
+          "x": 396,
+          "y": 491
+        },
+        {
+          "id": "wood-3154-5709",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "spots",
+            "group": "8e89e4b3",
+            "of": 11,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 446,
+          "y": 474
+        }
+      ]
+    }
+  ]
+}

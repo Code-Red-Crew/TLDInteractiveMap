@@ -136,7 +136,7 @@ body {
 
 .region-name {
   color: var(--text);
-  font: 800 4rem/0.86 var(--font-display);
+  font: 800 3.9rem/0.86 var(--font-display);
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -147,6 +147,11 @@ body {
   color: var(--flare);
   font: 0.75rem var(--font-mono);
   text-transform: lowercase;
+}
+
+/* Smaller for a long word, such as "Desolation", which would be broken over two lines otherwise. */
+.region-select .region-name {
+  font-size: min(3.9rem, 33.5rem / var(--longest-word));
 }
 
 .region-select > .select-menu:hover .region-change {
@@ -581,6 +586,70 @@ input[type='checkbox']:checked {
   font: 1.25rem/1.2 var(--font-hand);
 }
 
+.group-button {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* The regions behind an exit. */
+.leads-to {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leads-to li + li {
+  margin-top: 0.4rem;
+}
+
+.leads-to small {
+  display: block;
+}
+
+.leads-to .text-button {
+  color: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+.world-overview > p {
+  margin: 1rem 0;
+  color: var(--muted);
+}
+
+.world-overview h3 {
+  margin: 0;
+}
+
+.world-overview h3 .text-button {
+  color: var(--text);
+  font: 800 1.4rem/1 var(--font-display);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.world-overview ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.world-overview .dialog-section > ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.world-overview .text-button {
+  color: var(--flare);
+  text-align: left;
+}
+
+.world-overview .leads-to {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
 /* What a container can hold: a list that scrolls, so the card keeps its size. */
 .loot {
   margin-top: 0.6rem;
@@ -846,6 +915,12 @@ input[type='checkbox']:checked {
   -webkit-text-stroke: 4px rgb(206 195 170 / 85%);
 }
 
+/* The place that was searched for. */
+.place-name.is-highlighted {
+  color: #a8340f;
+  font-weight: 700;
+}
+
 /* Around the map, on the bare paper. */
 .grid-label {
   color: #4a443a;
@@ -971,6 +1046,34 @@ input[type='checkbox']:checked {
   flex: 1;
 }
 
+.preset-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.preset-buttons button {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: 0.8rem var(--font-body);
+  cursor: pointer;
+}
+
+.preset-buttons button:hover {
+  color: var(--text);
+}
+
+.preset-buttons button[aria-pressed='true'] {
+  border-color: var(--flare);
+  background: var(--ink-raised);
+  color: var(--text);
+}
+
 .random-filter {
   margin-top: 0.5rem;
   border-top: 1px dashed var(--line);
@@ -1089,6 +1192,14 @@ input[type='checkbox']:checked {
 
 .legal {
   margin-top: auto;
+}
+
+.data-use a {
+  color: var(--flare);
+}
+
+.data-use a:hover {
+  color: var(--text);
 }
 
 .legal p {
@@ -1278,6 +1389,38 @@ dialog h2 {
   box-shadow: var(--hard-shadow);
   cursor: auto;
   scrollbar-width: thin;
+}
+
+/* What the highlighted markers are, under the difficulty tabs. */
+.highlight-bar {
+  position: absolute;
+  top: calc(var(--control) + 2 * var(--map-gap));
+  left: var(--map-gap);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  max-width: calc(100% - var(--control) - 3 * var(--map-gap));
+  padding-left: 0.9rem;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  color: var(--text);
+  font: 0.9rem var(--font-body);
+  cursor: auto;
+}
+
+/* On the sheet, clear of its edge. */
+.interior .highlight-bar {
+  top: calc(var(--control) + 3 * var(--map-gap));
+  left: calc(2 * var(--map-gap));
+}
+
+.highlight-bar .close-button {
+  width: var(--control);
+  height: var(--control);
+  margin: 0;
+  color: inherit;
 }
 
 /* Brings back the hidden sidebar, at the start of the difficulty tabs. Looks like "Hide". */
@@ -1853,7 +1996,8 @@ dialog h2 {
     --control: 2.75rem;
   }
 
-  .region-name {
+  .region-name,
+  .region-select .region-name {
     font-size: 2.5rem;
   }
 
@@ -1923,6 +2067,21 @@ dialog h2 {
     max-width: calc(100% - 2 * var(--map-gap));
     /* The cut-off name shows that there is more; a bar would hide the line under the chosen one. */
     scrollbar-width: none;
+  }
+
+  .highlight-bar {
+    top: calc(2 * var(--control) + 3 * var(--map-gap));
+  }
+
+  /* Under the list of floors: the search is not there. */
+  .interior .highlight-bar {
+    top: calc(var(--control) + 2 * var(--map-gap));
+    left: var(--map-gap);
+  }
+
+  /* A card needs the room. */
+  .map-frame:has(.leaflet-popup) .highlight-bar {
+    display: none;
   }
 
   .map-tools {

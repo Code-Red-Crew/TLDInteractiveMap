@@ -8,7 +8,7 @@ import type { LootLists } from '../../data/lootSchema';
 import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
-import type { MarkerType } from '../../enums/MarkerType';
+import { MarkerType } from '../../enums/MarkerType';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
@@ -18,8 +18,10 @@ import { KeepWhole } from '../map/KeepWhole';
 import { LootTable } from '../map/LootTable';
 import { MapView } from '../map/MapView';
 import { MarkerDetails } from '../map/MarkerDetails';
+import type { GoThrough } from '../map/MarkerPopup';
 import { CloseButton } from '../ui/CloseButton';
 import { SegmentedField } from '../ui/SegmentedField';
+import { DoorLink } from './DoorLink';
 import { IndoorList } from './IndoorList';
 import { ScaleBar } from './ScaleBar';
 import { StairsButton } from './StairsButton';
@@ -30,6 +32,8 @@ interface InteriorViewProps {
   /** The markers to show, of a floor. The open marker is always among them. */
   shownOn: (floor: Floor) => readonly Marker[];
   foundIds: ReadonlySet<string>;
+  /** The other markers are faded. Undefined: none is. */
+  highlightedIds: ReadonlySet<string> | undefined;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
   /** What containers can hold. */
@@ -37,6 +41,7 @@ interface InteriorViewProps {
   /** The player's difficulty, if they chose one. */
   mode: SurvivalMode | undefined;
   iconSize: IconSize;
+  groupMarkers: boolean;
   /** The texture of the paper. */
   showGrain: boolean;
   onFloorChange: (floorId: string) => void;
@@ -45,8 +50,11 @@ interface InteriorViewProps {
   onCloseItem: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  /** Left out when the open marker has no random group with others. */
+  onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
+  onGoThrough: GoThrough;
   onLeave: () => void;
   /** Controls along the top. */
   children: ReactNode;
@@ -58,18 +66,22 @@ export function InteriorView({
   inside: { building, interior, floors, floor, item },
   shownOn,
   foundIds,
+  highlightedIds,
   notes,
   loot,
   mode,
   iconSize,
+  groupMarkers,
   showGrain,
   onFloorChange,
   onSelect,
   onCloseItem,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
+  onGoThrough,
   onLeave,
   children,
 }: InteriorViewProps) {
@@ -111,10 +123,12 @@ export function InteriorView({
           region={{ id: regionId, image: plan }}
           markers={markers}
           selected={item}
+          highlightedIds={highlightedIds}
           hidePopup={isPhone}
           popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
           foundIds={foundIds}
           iconSize={INDOOR_ICON_SIZE[iconSize]}
+          groupMarkers={groupMarkers}
           notes={notes}
           loot={loot}
           mode={mode}
@@ -131,8 +145,10 @@ export function InteriorView({
           onClose={onCloseItem}
           onToggleFound={onToggleFound}
           onEdit={onEdit}
+          onShowGroup={onShowGroup}
           onHideType={onHideType}
           onReport={onReport}
+          onGoThrough={onGoThrough}
         >
           <KeepWhole image={plan} rotation={rotation} />
           {floor.stairs.map(({ to, x, y }) => (
@@ -175,6 +191,13 @@ export function InteriorView({
                 isFound={foundIds.has(item.id)}
                 onToggleFound={() => onToggleFound(regionId, item.id)}
                 onEdit={() => onEdit({ kind: EditorKind.Note, markerId: item.id })}
+                onShowGroup={
+                  onShowGroup &&
+                  (() => {
+                    onCloseItem();
+                    onShowGroup(regionId, item.id);
+                  })
+                }
                 onHideType={() => {
                   onCloseItem();
                   onHideType(item.type);
@@ -182,7 +205,11 @@ export function InteriorView({
                 onReport={onReport}
                 onClose={onCloseItem}
                 loot={itemLoot && <LootTable loot={itemLoot} modes={item.modes} mode={mode} />}
-              />
+              >
+                {item.type === MarkerType.Door && (
+                  <DoorLink opens={item.opens} onOpen={() => onGoThrough(regionId, item)} />
+                )}
+              </MarkerDetails>
             ) : (
               <IndoorList
                 markers={markers}

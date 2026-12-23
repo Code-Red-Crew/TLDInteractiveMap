@@ -1,0 +1,2830 @@
+{
+  "id": "hunting-lodge-a",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "upstairs",
+      "kind": "upstairs",
+      "plan": {
+        "src": "interiors/hunting-lodge-a/upstairs.svg",
+        "width": 1420,
+        "height": 1028
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 853,
+          "y": 568
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-m21-m88",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 610,
+          "y": 957
+        },
+        {
+          "id": "ammunition-8-m44",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 754,
+          "y": 741
+        },
+        {
+          "id": "ammunition-10-m37",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 767,
+          "y": 703
+        },
+        {
+          "id": "ammunition-8-m30",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 755,
+          "y": 671
+        },
+        {
+          "id": "ammunition-m98-m16",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 227,
+          "y": 596
+        },
+        {
+          "id": "ammunition-17-48",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 799,
+          "y": 278
+        },
+        {
+          "id": "ammunition-m30-49",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "3 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 564,
+          "y": 276
+        },
+        {
+          "id": "bed-m47-m71",
+          "type": "bed",
+          "name": "Bed",
+          "x": 481,
+          "y": 874
+        },
+        {
+          "id": "bed-m109-m38",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "aa675163",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 171,
+          "y": 707
+        },
+        {
+          "id": "bed-m84-m24",
+          "type": "bed",
+          "name": "Bed",
+          "x": 293,
+          "y": 640
+        },
+        {
+          "id": "bed-129-16",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "aa675163",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1361,
+          "y": 437
+        },
+        {
+          "id": "bed-27-76",
+          "type": "bed",
+          "name": "Bed",
+          "x": 852,
+          "y": 140
+        },
+        {
+          "id": "breakdown-m10-m96",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 666,
+          "y": 1001
+        },
+        {
+          "id": "breakdown-m21-m96",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 610,
+          "y": 1001
+        },
+        {
+          "id": "breakdown-m1-m96",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 710,
+          "y": 1001
+        },
+        {
+          "id": "breakdown-m47-m90",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 483,
+          "y": 969
+        },
+        {
+          "id": "breakdown-11-m87",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 772,
+          "y": 954
+        },
+        {
+          "id": "breakdown-m13-m84",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "x": 651,
+          "y": 941
+        },
+        {
+          "id": "breakdown-m47-m75",
+          "type": "breakdown",
+          "name": "Planks",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 483,
+          "y": 892
+        },
+        {
+          "id": "breakdown-17-m62",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 799,
+          "y": 829
+        },
+        {
+          "id": "breakdown-32-m62",
+          "type": "breakdown",
+          "name": "Planks",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 876,
+          "y": 829
+        },
+        {
+          "id": "breakdown-11-m44",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 771,
+          "y": 739
+        },
+        {
+          "id": "breakdown-m100-m42",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 215,
+          "y": 727
+        },
+        {
+          "id": "breakdown-13-m38",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "x": 778,
+          "y": 709
+        },
+        {
+          "id": "breakdown-35-m32",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "x": 888,
+          "y": 681
+        },
+        {
+          "id": "breakdown-m35-m31",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 540,
+          "y": 673
+        },
+        {
+          "id": "breakdown-m34-m29",
+          "type": "breakdown",
+          "name": "Planks",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 548,
+          "y": 664
+        },
+        {
+          "id": "breakdown-m85-m23",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 290,
+          "y": 635
+        },
+        {
+          "id": "breakdown-m55-m21",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 440,
+          "y": 624
+        },
+        {
+          "id": "breakdown-m33-m16",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 549,
+          "y": 600
+        },
+        {
+          "id": "breakdown-96-m16",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool. 3 of them here.",
+          "x": 1195,
+          "y": 598
+        },
+        {
+          "id": "breakdown-87-m13",
+          "type": "breakdown",
+          "name": "Large Cabinet Door Right",
+          "description": "Gives 2 Reclaimed Wood. 3 of them here.",
+          "x": 1148,
+          "y": 585
+        },
+        {
+          "id": "breakdown-125-m12",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 1342,
+          "y": 577
+        },
+        {
+          "id": "breakdown-m136-0",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 34,
+          "y": 520
+        },
+        {
+          "id": "breakdown-134-6",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 1385,
+          "y": 490
+        },
+        {
+          "id": "breakdown-m136-6",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 33,
+          "y": 490
+        },
+        {
+          "id": "breakdown-m14-12",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 648,
+          "y": 459
+        },
+        {
+          "id": "breakdown-m86-24",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 284,
+          "y": 401
+        },
+        {
+          "id": "breakdown-m112-32",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 158,
+          "y": 359
+        },
+        {
+          "id": "breakdown-m48-34",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 478,
+          "y": 348
+        },
+        {
+          "id": "breakdown-20-35",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "x": 813,
+          "y": 343
+        },
+        {
+          "id": "breakdown-m22-38",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 607,
+          "y": 330
+        },
+        {
+          "id": "breakdown-m52-60",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "x": 454,
+          "y": 221
+        },
+        {
+          "id": "breakdown-m10-77",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 663,
+          "y": 135
+        },
+        {
+          "id": "breakdown-m58-82",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 424,
+          "y": 111
+        },
+        {
+          "id": "breakdown-m22-98",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 608,
+          "y": 29
+        },
+        {
+          "id": "breakdown-m1-98",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 710,
+          "y": 29
+        },
+        {
+          "id": "clothing-m44-m82",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Cowichan Sweater, Fisherman's Sweater.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 33,
+          "x": 495,
+          "y": 931
+        },
+        {
+          "id": "clothing-m35-m75",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 540,
+          "y": 894
+        },
+        {
+          "id": "clothing-m27-m47",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "group": "441dbe6c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 578,
+          "y": 752
+        },
+        {
+          "id": "clothing-128-m19",
+          "type": "clothing",
+          "name": "Wool Longjohns",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15
+          },
+          "x": 1356,
+          "y": 611
+        },
+        {
+          "id": "clothing-m86-m18",
+          "type": "clothing",
+          "name": "Trousers",
+          "description": "1 of: Cargo Pants, Combat Pants, Snow Pants, Work Pants.",
+          "chance": 75,
+          "x": 284,
+          "y": 607
+        },
+        {
+          "id": "clothing-m76-m15",
+          "type": "clothing",
+          "name": "Urban Parka",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 17,
+          "x": 338,
+          "y": 595
+        },
+        {
+          "id": "clothing-40-46",
+          "type": "clothing",
+          "name": "Mukluks",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 17,
+          "x": 917,
+          "y": 287
+        },
+        {
+          "id": "clothing-m30-47",
+          "type": "clothing",
+          "name": "Mackinaw Jacket",
+          "chance": 17,
+          "x": 565,
+          "y": 284
+        },
+        {
+          "id": "clothing-19-78",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "chance": 70,
+          "x": 812,
+          "y": 127
+        },
+        {
+          "id": "clothing-23-92",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "group": "441dbe6c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 832,
+          "y": 58
+        },
+        {
+          "id": "container-m7-m93",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "back-pack-42947c",
+          "x": 682,
+          "y": 984
+        },
+        {
+          "id": "container-4-m66",
+          "type": "container",
+          "name": "Trunk",
+          "description": "Always holds: Cargo Pants (only in Pilgrim, Voyageur, Stalker), Hoodie.",
+          "loot": "wardrobeouter-e068eb",
+          "x": 734,
+          "y": 847
+        },
+        {
+          "id": "container-m29-m46",
+          "type": "container",
+          "name": "Cabinet Door",
+          "description": "Always holds: Windbreaker.",
+          "loot": "wardroberegular-3dd472",
+          "x": 570,
+          "y": 747
+        },
+        {
+          "id": "container-10-m43",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 50,
+          "loot": "first-aid-kit-35e2f6",
+          "x": 767,
+          "y": 732
+        },
+        {
+          "id": "container-17-m38",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-501c29",
+          "x": 799,
+          "y": 707
+        },
+        {
+          "id": "container-m132-m32",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "metal-box-00fbee",
+          "x": 57,
+          "y": 680
+        },
+        {
+          "id": "container-111-m16",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-501c29",
+          "x": 1270,
+          "y": 597
+        },
+        {
+          "id": "container-102-21",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "cabinet-7de40b",
+          "x": 1225,
+          "y": 414
+        },
+        {
+          "id": "container-m32-49",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: Sewing Kit.",
+          "loot": "end-table-b75e07",
+          "x": 557,
+          "y": 274
+        },
+        {
+          "id": "container-m38-90",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "metal-box-00fbee",
+          "x": 524,
+          "y": 66
+        },
+        {
+          "id": "fire-and-light-6-m37",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24
+          },
+          "x": 744,
+          "y": 702
+        },
+        {
+          "id": "fire-and-light-m57-55",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "a651265a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 32,
+          "x": 430,
+          "y": 242
+        },
+        {
+          "id": "firearm-17-m46",
+          "type": "firearm",
+          "name": "Hunting Rifle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d57a90fb",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 803,
+          "y": 748
+        },
+        {
+          "id": "firearm-m53-58",
+          "type": "firearm",
+          "name": "Hunting Rifle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d57a90fb",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 453,
+          "y": 230
+        },
+        {
+          "id": "food-m11-m85",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 661,
+          "y": 943
+        },
+        {
+          "id": "medicine-m32-m46",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "4f1b1b4d",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 556,
+          "y": 750
+        },
+        {
+          "id": "medicine-99-19",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 1210,
+          "y": 422
+        },
+        {
+          "id": "medicine-113-21",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "4f1b1b4d",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1279,
+          "y": 415
+        },
+        {
+          "id": "supplies-m11-m82",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "x": 658,
+          "y": 928
+        },
+        {
+          "id": "supplies-18-m39",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 806,
+          "y": 712
+        },
+        {
+          "id": "supplies-5-m37",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 741,
+          "y": 704
+        },
+        {
+          "id": "supplies-m45-m10",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 488,
+          "y": 566
+        },
+        {
+          "id": "supplies-m30-48",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 567,
+          "y": 279
+        },
+        {
+          "id": "supplies-27-67",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 850,
+          "y": 185
+        },
+        {
+          "id": "supplies-0-79",
+          "type": "supplies",
+          "name": "Newsprint",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 716,
+          "y": 125
+        },
+        {
+          "id": "tool-117-m6",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "layouts",
+            "group": "170fad4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1301,
+          "y": 548
+        },
+        {
+          "id": "tool-m76-26",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "layouts",
+            "group": "170fad4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 334,
+          "y": 388
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/hunting-lodge-a/ground.svg",
+        "width": 1420,
+        "height": 1028
+      },
+      "stairs": [
+        {
+          "to": "basement",
+          "x": 1129,
+          "y": 600
+        },
+        {
+          "to": "upstairs",
+          "x": 973,
+          "y": 326
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-m22-m47",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 604,
+          "y": 753
+        },
+        {
+          "id": "ammunition-31-m45",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 869,
+          "y": 744
+        },
+        {
+          "id": "ammunition-m57-m37",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 431,
+          "y": 705
+        },
+        {
+          "id": "ammunition-22-m2",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "3 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 824,
+          "y": 530
+        },
+        {
+          "id": "ammunition-69-7",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 1059,
+          "y": 483
+        },
+        {
+          "id": "ammunition-m104-30",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 44,
+            "voyageur": 40,
+            "stalker": 28
+          },
+          "x": 193,
+          "y": 366
+        },
+        {
+          "id": "breakdown-m19-m49",
+          "type": "breakdown",
+          "name": "Cloth",
+          "description": "Gives 1 Cloth.",
+          "x": 618,
+          "y": 763
+        },
+        {
+          "id": "breakdown-m74-m49",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 345,
+          "y": 763
+        },
+        {
+          "id": "breakdown-51-m49",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 969,
+          "y": 763
+        },
+        {
+          "id": "breakdown-71-m49",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 1069,
+          "y": 763
+        },
+        {
+          "id": "breakdown-32-m49",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 876,
+          "y": 762
+        },
+        {
+          "id": "breakdown-m27-m47",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 580,
+          "y": 754
+        },
+        {
+          "id": "breakdown-m21-m46",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 610,
+          "y": 750
+        },
+        {
+          "id": "breakdown-29-m46",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "x": 861,
+          "y": 750
+        },
+        {
+          "id": "breakdown-m45-m44",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "x": 490,
+          "y": 738
+        },
+        {
+          "id": "breakdown-92-m40",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 1173,
+          "y": 720
+        },
+        {
+          "id": "breakdown-m89-m37",
+          "type": "breakdown",
+          "name": "Planks",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 270,
+          "y": 703
+        },
+        {
+          "id": "breakdown-16-m34",
+          "type": "breakdown",
+          "name": "Broken Metal Light Fixture",
+          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "x": 794,
+          "y": 691
+        },
+        {
+          "id": "breakdown-m108-m24",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 178,
+          "y": 638
+        },
+        {
+          "id": "breakdown-m29-m11",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood.",
+          "x": 572,
+          "y": 572
+        },
+        {
+          "id": "breakdown-m105-m10",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 189,
+          "y": 570
+        },
+        {
+          "id": "breakdown-m50-m5",
+          "type": "breakdown",
+          "name": "Bench",
+          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "x": 465,
+          "y": 545
+        },
+        {
+          "id": "breakdown-m1-0",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood. 4 of them here.",
+          "x": 712,
+          "y": 519
+        },
+        {
+          "id": "breakdown-8-1",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 6 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "x": 756,
+          "y": 513
+        },
+        {
+          "id": "breakdown-30-1",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 6 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "x": 864,
+          "y": 513
+        },
+        {
+          "id": "breakdown-m29-4",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 570,
+          "y": 500
+        },
+        {
+          "id": "breakdown-27-6",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood. 3 of them here.",
+          "x": 852,
+          "y": 489
+        },
+        {
+          "id": "breakdown-m40-8",
+          "type": "breakdown",
+          "name": "Planks",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 513,
+          "y": 477
+        },
+        {
+          "id": "breakdown-69-11",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug.",
+          "x": 1062,
+          "y": 461
+        },
+        {
+          "id": "breakdown-m109-12",
+          "type": "breakdown",
+          "name": "Wheel",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 172,
+          "y": 457
+        },
+        {
+          "id": "breakdown-m24-13",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool. 3 of them here.",
+          "x": 596,
+          "y": 453
+        },
+        {
+          "id": "breakdown-m106-14",
+          "type": "breakdown",
+          "name": "Table",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 186,
+          "y": 448
+        },
+        {
+          "id": "breakdown-69-15",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 1060,
+          "y": 443
+        },
+        {
+          "id": "breakdown-m28-21",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 575,
+          "y": 412
+        },
+        {
+          "id": "breakdown-m105-22",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 189,
+          "y": 407
+        },
+        {
+          "id": "breakdown-m17-23",
+          "type": "breakdown",
+          "name": "Planks",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 629,
+          "y": 401
+        },
+        {
+          "id": "breakdown-m68-36",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood.",
+          "x": 377,
+          "y": 341
+        },
+        {
+          "id": "breakdown-m108-36",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 2 Cloth.",
+          "x": 177,
+          "y": 339
+        },
+        {
+          "id": "breakdown-m35-38",
+          "type": "breakdown",
+          "name": "Broken Metal Light Fixture",
+          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "x": 540,
+          "y": 330
+        },
+        {
+          "id": "breakdown-92-41",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 1173,
+          "y": 314
+        },
+        {
+          "id": "breakdown-72-41",
+          "type": "breakdown",
+          "name": "Broken Metal Light Fixture",
+          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "x": 1074,
+          "y": 313
+        },
+        {
+          "id": "breakdown-m38-42",
+          "type": "breakdown",
+          "name": "Large Cabinet Door Right",
+          "description": "Gives 2 Reclaimed Wood. 2 of them here.",
+          "x": 524,
+          "y": 309
+        },
+        {
+          "id": "breakdown-m75-44",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug. 2 of them here.",
+          "x": 343,
+          "y": 300
+        },
+        {
+          "id": "breakdown-m103-46",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood. 2 of them here.",
+          "x": 198,
+          "y": 288
+        },
+        {
+          "id": "breakdown-15-47",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 789,
+          "y": 283
+        },
+        {
+          "id": "breakdown-m44-50",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood.",
+          "x": 497,
+          "y": 269
+        },
+        {
+          "id": "breakdown-m94-50",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 2 Cloth.",
+          "x": 247,
+          "y": 267
+        },
+        {
+          "id": "breakdown-m74-50",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 2 Cloth.",
+          "x": 348,
+          "y": 267
+        },
+        {
+          "id": "breakdown-55-50",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 992,
+          "y": 266
+        },
+        {
+          "id": "breakdown-m40-50",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth. 2 of them here.",
+          "x": 516,
+          "y": 266
+        },
+        {
+          "id": "breakdown-34-50",
+          "type": "breakdown",
+          "name": "Curtain",
+          "description": "Gives 3 Cloth.",
+          "x": 886,
+          "y": 266
+        },
+        {
+          "id": "clothing-m56-m3",
+          "type": "clothing",
+          "name": "Scarf",
+          "description": "1 of: Cotton Scarf, Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "chance": 60,
+          "x": 434,
+          "y": 532
+        },
+        {
+          "id": "clothing-30-49",
+          "type": "clothing",
+          "name": "Ski Boots",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 17,
+          "x": 867,
+          "y": 273
+        },
+        {
+          "id": "container-35-m3",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-501c29",
+          "x": 889,
+          "y": 532
+        },
+        {
+          "id": "container-m60-8",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "metal-box-00fbee",
+          "x": 416,
+          "y": 478
+        },
+        {
+          "id": "container-20-47",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "back-pack-42947c",
+          "x": 816,
+          "y": 285
+        },
+        {
+          "id": "door-m2-m52",
+          "type": "door",
+          "name": "Way out",
+          "x": 705,
+          "y": 779
+        },
+        {
+          "id": "door-m3-53",
+          "type": "door",
+          "name": "Way out",
+          "x": 699,
+          "y": 253
+        },
+        {
+          "id": "fire-and-light-m27-m48",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "60044d07",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 581,
+          "y": 758
+        },
+        {
+          "id": "fire-and-light-m42-m43",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 503,
+          "y": 732
+        },
+        {
+          "id": "fire-and-light-m1-m2",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "a651265a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 32,
+          "x": 712,
+          "y": 531
+        },
+        {
+          "id": "fire-and-light-32-3",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "60044d07",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 876,
+          "y": 503
+        },
+        {
+          "id": "fire-and-light-m106-11",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "60044d07",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 186,
+          "y": 466
+        },
+        {
+          "id": "fire-and-light-m104-41",
+          "type": "fire-and-light",
+          "name": "Accelerant",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 196,
+          "y": 313
+        },
+        {
+          "id": "firearm-m45-m43",
+          "type": "firearm",
+          "name": "Hunting Rifle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d57a90fb",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 493,
+          "y": 734
+        },
+        {
+          "id": "food-21-m46",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 820,
+          "y": 750
+        },
+        {
+          "id": "food-31-m44",
+          "type": "food",
+          "name": "Maple Syrup",
+          "random": {
+            "kind": "layouts",
+            "group": "785ee5f2",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 872,
+          "y": 740
+        },
+        {
+          "id": "food-m55-m43",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 441,
+          "y": 734
+        },
+        {
+          "id": "food-69-m12",
+          "type": "food",
+          "name": "Salty Crackers",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 1060,
+          "y": 580
+        },
+        {
+          "id": "food-4-m7",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 737,
+          "y": 556
+        },
+        {
+          "id": "food-m107-m6",
+          "type": "food",
+          "name": "Pinnacle Peaches",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 183,
+          "y": 547
+        },
+        {
+          "id": "food-13-m1",
+          "type": "food",
+          "name": "Maple Syrup",
+          "random": {
+            "kind": "layouts",
+            "group": "785ee5f2",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 783,
+          "y": 525
+        },
+        {
+          "id": "food-m35-3",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 539,
+          "y": 501
+        },
+        {
+          "id": "food-m37-4",
+          "type": "food",
+          "name": "Salty Crackers",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 529,
+          "y": 497
+        },
+        {
+          "id": "food-m107-11",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 182,
+          "y": 462
+        },
+        {
+          "id": "food-m105-12",
+          "type": "food",
+          "name": "Cup of Coffee",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 189,
+          "y": 459
+        },
+        {
+          "id": "food-69-15",
+          "type": "food",
+          "name": "Maple Syrup",
+          "random": {
+            "kind": "layouts",
+            "group": "785ee5f2",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1059,
+          "y": 445
+        },
+        {
+          "id": "food-m105-16",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 192,
+          "y": 438
+        },
+        {
+          "id": "food-m106-16",
+          "type": "food",
+          "name": "Maple Syrup",
+          "random": {
+            "kind": "layouts",
+            "group": "785ee5f2",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 187,
+          "y": 436
+        },
+        {
+          "id": "food-m81-42",
+          "type": "food",
+          "name": "Peanut Butter",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15
+          },
+          "x": 308,
+          "y": 307
+        },
+        {
+          "id": "food-m85-43",
+          "type": "food",
+          "name": "Rabbit (Cooked)",
+          "chance": {
+            "pilgrim": 25,
+            "voyageur": 22,
+            "stalker": 15,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 289,
+          "y": 302
+        },
+        {
+          "id": "stove-m45-m48",
+          "type": "stove",
+          "name": "Fire Place",
+          "x": 492,
+          "y": 759
+        },
+        {
+          "id": "stove-m103-1",
+          "type": "stove",
+          "name": "Stove Metal",
+          "x": 200,
+          "y": 511
+        },
+        {
+          "id": "supplies-31-m46",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 869,
+          "y": 750
+        },
+        {
+          "id": "supplies-m35-m43",
+          "type": "supplies",
+          "name": "Wilderness Kitchen",
+          "x": 540,
+          "y": 735
+        },
+        {
+          "id": "supplies-69-m4",
+          "type": "supplies",
+          "name": "Book",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 1060,
+          "y": 538
+        },
+        {
+          "id": "supplies-19-2",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint.",
+          "chance": 75,
+          "x": 813,
+          "y": 506
+        },
+        {
+          "id": "supplies-69-18",
+          "type": "supplies",
+          "name": "Wilderness Kitchen",
+          "x": 1061,
+          "y": 431
+        },
+        {
+          "id": "tool-m104-8",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "description": "1 of: Cooking Pot, Recycled Can.",
+          "chance": 70,
+          "x": 198,
+          "y": 478
+        },
+        {
+          "id": "tool-m65-44",
+          "type": "tool",
+          "name": "Can Opener",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 391,
+          "y": 296
+        },
+        {
+          "id": "wood-m32-m48",
+          "type": "wood",
+          "name": "Firelog",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 55,
+            "voyageur": 50,
+            "stalker": 35,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 554,
+          "y": 757
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "kind": "basement",
+      "plan": {
+        "src": "interiors/hunting-lodge-a/basement.svg",
+        "width": 1420,
+        "height": 1028
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 1098,
+          "y": 312
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-m12-m34",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 653,
+          "y": 689
+        },
+        {
+          "id": "ammunition-m100-11",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 217,
+          "y": 462
+        },
+        {
+          "id": "ammunition-m106-30",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51
+          },
+          "x": 187,
+          "y": 367
+        },
+        {
+          "id": "ammunition-m39-37",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e5e34fa",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 520,
+          "y": 333
+        },
+        {
+          "id": "ammunition-37-41",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 903,
+          "y": 315
+        },
+        {
+          "id": "ammunition-40-48",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dd03fc72",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 913,
+          "y": 278
+        },
+        {
+          "id": "bed-m6-18",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "aa675163",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 687,
+          "y": 430
+        },
+        {
+          "id": "breakdown-57-m52",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 999,
+          "y": 780
+        },
+        {
+          "id": "breakdown-m31-m49",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 559,
+          "y": 765
+        },
+        {
+          "id": "breakdown-m31-m48",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug. 2 of them here.",
+          "x": 559,
+          "y": 760
+        },
+        {
+          "id": "breakdown-m85-m48",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood.",
+          "x": 291,
+          "y": 760
+        },
+        {
+          "id": "breakdown-31-m45",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 868,
+          "y": 743
+        },
+        {
+          "id": "breakdown-5-m41",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 741,
+          "y": 723
+        },
+        {
+          "id": "breakdown-30-m38",
+          "type": "breakdown",
+          "name": "Metal Table",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 868,
+          "y": 710
+        },
+        {
+          "id": "breakdown-m46-m36",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 485,
+          "y": 699
+        },
+        {
+          "id": "breakdown-70-m35",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 1066,
+          "y": 694
+        },
+        {
+          "id": "breakdown-m12-m35",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 658,
+          "y": 693
+        },
+        {
+          "id": "breakdown-m35-m34",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 539,
+          "y": 691
+        },
+        {
+          "id": "breakdown-m12-m30",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug.",
+          "x": 656,
+          "y": 670
+        },
+        {
+          "id": "breakdown-32-m30",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood.",
+          "x": 876,
+          "y": 669
+        },
+        {
+          "id": "breakdown-69-m27",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 1060,
+          "y": 651
+        },
+        {
+          "id": "breakdown-m102-m25",
+          "type": "breakdown",
+          "name": "Work Bench",
+          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "x": 203,
+          "y": 645
+        },
+        {
+          "id": "breakdown-63-m8",
+          "type": "breakdown",
+          "name": "Wheel",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "x": 1028,
+          "y": 556
+        },
+        {
+          "id": "breakdown-67-m7",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "x": 1049,
+          "y": 554
+        },
+        {
+          "id": "breakdown-m92-1",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood.",
+          "x": 256,
+          "y": 514
+        },
+        {
+          "id": "breakdown-9-1",
+          "type": "breakdown",
+          "name": "Crate",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 758,
+          "y": 514
+        },
+        {
+          "id": "breakdown-m62-2",
+          "type": "breakdown",
+          "name": "Metal Table",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 407,
+          "y": 508
+        },
+        {
+          "id": "breakdown-65-5",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "x": 1040,
+          "y": 495
+        },
+        {
+          "id": "breakdown-8-5",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 756,
+          "y": 492
+        },
+        {
+          "id": "breakdown-8-7",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool. 4 of them here.",
+          "x": 756,
+          "y": 484
+        },
+        {
+          "id": "breakdown-66-15",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood.",
+          "x": 1047,
+          "y": 445
+        },
+        {
+          "id": "breakdown-54-17",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 984,
+          "y": 433
+        },
+        {
+          "id": "breakdown-m22-17",
+          "type": "breakdown",
+          "name": "Broken Metal Bed Frame",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 605,
+          "y": 431
+        },
+        {
+          "id": "breakdown-m105-26",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 193,
+          "y": 390
+        },
+        {
+          "id": "breakdown-m106-30",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug.",
+          "x": 185,
+          "y": 368
+        },
+        {
+          "id": "breakdown-m106-33",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "x": 187,
+          "y": 352
+        },
+        {
+          "id": "breakdown-m9-40",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "x": 670,
+          "y": 316
+        },
+        {
+          "id": "breakdown-m58-43",
+          "type": "breakdown",
+          "name": "Ladder",
+          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "x": 425,
+          "y": 303
+        },
+        {
+          "id": "breakdown-m70-49",
+          "type": "breakdown",
+          "name": "Plank",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 365,
+          "y": 276
+        },
+        {
+          "id": "breakdown-m32-49",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 555,
+          "y": 275
+        },
+        {
+          "id": "breakdown-11-51",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 769,
+          "y": 264
+        },
+        {
+          "id": "clothing-64-m23",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "group": "441dbe6c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1036,
+          "y": 631
+        },
+        {
+          "id": "clothing-m64-6",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 75,
+          "x": 396,
+          "y": 490
+        },
+        {
+          "id": "clothing-m105-25",
+          "type": "clothing",
+          "name": "Festive Sweater",
+          "random": {
+            "kind": "layouts",
+            "group": "441dbe6c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 191,
+          "y": 395
+        },
+        {
+          "id": "container-62-m30",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "metal-box-00fbee",
+          "x": 1028,
+          "y": 667
+        },
+        {
+          "id": "container-m102-m20",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "workbench-72531d",
+          "x": 207,
+          "y": 619
+        },
+        {
+          "id": "container-m103-m7",
+          "type": "container",
+          "name": "Drawer",
+          "description": "Always holds: 2 Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "file-cabinet-582b82",
+          "x": 200,
+          "y": 554
+        },
+        {
+          "id": "container-m104-m5",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "metal-box-00fbee",
+          "x": 197,
+          "y": 543
+        },
+        {
+          "id": "container-m103-2",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "file-cabinet-582b82",
+          "x": 199,
+          "y": 510
+        },
+        {
+          "id": "container-m103-9",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here. Always holds: Stack of Papers.",
+          "loot": "file-cabinet-c48c5e",
+          "x": 200,
+          "y": 471
+        },
+        {
+          "id": "container-m106-39",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "layouts",
+            "group": "aeaec0d6",
+            "of": 11,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-501c29",
+          "x": 187,
+          "y": 326
+        },
+        {
+          "id": "container-28-47",
+          "type": "container",
+          "name": "Firewood Bin",
+          "loot": "firewood-bin-9559fa",
+          "x": 857,
+          "y": 282
+        },
+        {
+          "id": "fire-and-light-m62-2",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "a651265a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 18,
+          "x": 404,
+          "y": 510
+        },
+        {
+          "id": "fire-and-light-m103-4",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "a651265a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 18,
+          "x": 200,
+          "y": 498
+        },
+        {
+          "id": "fire-and-light-21-50",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 819,
+          "y": 266
+        },
+        {
+          "id": "firearm-m38-37",
+          "type": "firearm",
+          "name": "Hunting Rifle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d57a90fb",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 523,
+          "y": 332
+        },
+        {
+          "id": "food-m108-m24",
+          "type": "food",
+          "name": "Lantern Fuel",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 177,
+          "y": 639
+        },
+        {
+          "id": "medicine-m104-m11",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "4f1b1b4d",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 194,
+          "y": 571
+        },
+        {
+          "id": "supplies-37-m38",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 900,
+          "y": 708
+        },
+        {
+          "id": "supplies-m15-m30",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 643,
+          "y": 668
+        },
+        {
+          "id": "supplies-m34-37",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 547,
+          "y": 333
+        },
+        {
+          "id": "supplies-m46-39",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "x": 484,
+          "y": 325
+        },
+        {
+          "id": "tool-27-m34",
+          "type": "tool",
+          "name": "Tools",
+          "description": "1 of: Quality Tools, Simple Tools.",
+          "chance": 60,
+          "x": 850,
+          "y": 688
+        },
+        {
+          "id": "tool-m106-m33",
+          "type": "tool",
+          "name": "Whetstone",
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18,
+            "interloper": 3,
+            "misery": 3
+          },
+          "x": 183,
+          "y": 684
+        },
+        {
+          "id": "tool-65-m5",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "layouts",
+            "group": "170fad4a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1040,
+          "y": 546
+        },
+        {
+          "id": "tool-m63-4",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18
+          },
+          "x": 402,
+          "y": 501
+        },
+        {
+          "id": "wood-m85-37",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 40,
+            "voyageur": 36,
+            "stalker": 24,
+            "interloper": 4,
+            "misery": 4
+          },
+          "x": 289,
+          "y": 334
+        },
+        {
+          "id": "workbench-m102-m25",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 203,
+          "y": 645
+        }
+      ]
+    }
+  ]
+}

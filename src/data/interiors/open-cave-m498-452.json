@@ -1,0 +1,215 @@
+{
+  "id": "open-cave-m498-452",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m498-452/ground.svg",
+        "width": 1094,
+        "height": 1150
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-m4913-4393",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 693,
+          "y": 891
+        },
+        {
+          "id": "door-m5096-4376",
+          "type": "door",
+          "name": "Way out",
+          "x": 234,
+          "y": 934
+        },
+        {
+          "id": "fire-and-light-m4997-4381",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70
+          },
+          "x": 482,
+          "y": 924
+        },
+        {
+          "id": "fire-and-light-m4999-4383",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 477,
+          "y": 918
+        },
+        {
+          "id": "tool-m5081-4415",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "spots",
+            "group": "9d523a19",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 274,
+          "y": 836
+        },
+        {
+          "id": "wood-m5032-4389",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "15137b13",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 34,
+            "stalker": 15,
+            "interloper": 1,
+            "misery": 1
+          },
+          "x": 394,
+          "y": 903
+        },
+        {
+          "id": "wood-m5038-4393",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "15137b13",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 34,
+            "stalker": 15,
+            "interloper": 1,
+            "misery": 1
+          },
+          "x": 380,
+          "y": 892
+        },
+        {
+          "id": "wood-m5088-4419",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "15137b13",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 67,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 255,
+          "y": 829
+        },
+        {
+          "id": "wood-m5086-4428",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "15137b13",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 100,
+            "voyageur": 100,
+            "stalker": 67,
+            "interloper": 33,
+            "misery": 33
+          },
+          "x": 260,
+          "y": 806
+        },
+        {
+          "id": "wood-m5086-4434",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "15137b13",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 67,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 260,
+          "y": 789
+        }
+      ]
+    }
+  ]
+}

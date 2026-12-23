@@ -1,0 +1,140 @@
+{
+  "id": "open-cave-802-697",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-802-697/ground.svg",
+        "width": 1288,
+        "height": 675
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-8014-7053",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "882cb7e4",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 573,
+          "y": 149
+        },
+        {
+          "id": "campfire-8028-7030",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 608,
+          "y": 207
+        },
+        {
+          "id": "coal-7909-7006",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 309,
+          "y": 266
+        },
+        {
+          "id": "corpse-8020-7045",
+          "type": "corpse",
+          "name": "Corpse",
+          "description": "Always holds: Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "random": {
+            "kind": "spots",
+            "group": "a9391db7",
+            "of": 6,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-9fb0fd",
+          "x": 589,
+          "y": 168
+        },
+        {
+          "id": "door-8074-6884",
+          "type": "door",
+          "name": "Way out",
+          "x": 722,
+          "y": 572
+        },
+        {
+          "id": "door-7854-7039",
+          "type": "door",
+          "name": "Way out",
+          "x": 172,
+          "y": 184
+        },
+        {
+          "id": "firearm-8025-7041",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "a9391db7",
+            "of": 6,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 599,
+          "y": 179
+        },
+        {
+          "id": "supplies-8020-7045",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "a9391db7",
+            "of": 6,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 589,
+          "y": 168
+        },
+        {
+          "id": "wood-8010-7020",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 562,
+          "y": 230
+        },
+        {
+          "id": "wood-8036-7039",
+          "type": "wood",
+          "name": "Stick",
+          "description": "2 of them here.",
+          "x": 627,
+          "y": 184
+        }
+      ]
+    }
+  ]
+}

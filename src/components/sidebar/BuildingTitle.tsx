@@ -1,5 +1,6 @@
 import { TOOL_ICONS } from '../../constants/toolIcons';
 import { text } from '../../text_resources';
+import { longestWord } from '../../utils/longestWord';
 
 interface BuildingTitleProps {
   name: string;
@@ -17,7 +18,9 @@ export function BuildingTitle({ name, regionName, onBack }: BuildingTitleProps) 
         </svg>
         {regionName}
       </button>
-      <h2 className="region-name">{name}</h2>
+      <h2 className="region-name" style={{ '--longest-word': longestWord(name) }}>
+        {name}
+      </h2>
     </div>
   );
 }

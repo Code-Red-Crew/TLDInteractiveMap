@@ -39,13 +39,16 @@ export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+        // The search index of all regions is a few MB of text, about a tenth of that when sent. The default limit is 2 MiB.
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         // Maps are stored only when the player chooses them, see src/data/offlineMaps.ts.
         // The pages of the regions are not needed either: without internet, index.html opens in their place.
         globIgnores: [
           'social-preview.jpg',
           'maps/**',
           'interiors/**',
-          '*/index.html',
+          // The privacy notice is kept, or the map would open in its place too.
+          '!(privacy)/index.html',
           'google*.html',
         ],
         navigateFallbackDenylist: [/\/(?:sitemap\.xml|indexnow\.txt)$/],

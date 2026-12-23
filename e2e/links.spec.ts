@@ -40,17 +40,17 @@ test('a link with unknown ids shows the first region without a popup', async ({ 
 
 test('back and forward move between opened markers', async ({ page }) => {
   await clickMarker(page, 'deer-clearing');
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
   await clickMarker(page, 'fallen-timber');
   await expect(popup(page)).toContainText('Fallen timber');
   await expect(popup(page)).toHaveCount(1);
 
   await page.goBack();
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
   await page.goBack();
   await expect(popup(page)).toHaveCount(0);
   await page.goForward();
-  await expect(popup(page)).toContainText('Deer clearing');
+  await expect(popup(page)).toContainText('Deer hollow');
 });
 
 test('the popup closes with its button, Escape and a click on the map', async ({ page }) => {
@@ -78,7 +78,7 @@ test('copies a link that opens the same marker', async ({ page, context }) => {
   const link = await page.evaluate(() => navigator.clipboard.readText());
   const newTab = await context.newPage();
   await newTab.goto(link);
-  await expect(popup(newTab)).toContainText('Deer clearing');
+  await expect(popup(newTab)).toContainText('Deer hollow');
 });
 
 test('an open marker stays visible when its group is switched off', async ({ page }) => {
@@ -98,8 +98,14 @@ test('changing a filter does not move the map back to the open popup', async ({ 
   await zoomIn.click();
   await page.waitForTimeout(500);
   await zoomIn.click();
-  await page.waitForTimeout(500);
-  const before = await mapImageBox(page);
+  // The map glides back inside its limits, further when the card is tall.
+  let before = await mapImageBox(page);
+  await expect(async () => {
+    const last = before;
+    await page.waitForTimeout(200);
+    before = await mapImageBox(page);
+    expect(before).toEqual(last);
+  }).toPass();
 
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
@@ -110,6 +116,8 @@ test('changing a filter does not move the map back to the open popup', async ({ 
 test('markers can be opened and closed with the keyboard', async ({ page }) => {
   const markers = page.locator('.marker-focus');
   await markers.focus();
+  // The markers can come after the focus.
+  await expect(markers).not.toHaveAccessibleName(text.map.markerKeys);
   const name = (await markers.getAttribute('aria-label')) ?? '';
   expect(region.markers.map((marker) => marker.name)).toContain(name);
   for (const key of ['Enter', 'Space']) {

@@ -1,0 +1,82 @@
+{
+  "id": "open-building-1203-1351",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-1203-1351/ground.svg",
+        "width": 204,
+        "height": 232
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "supplies-12026-13503",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 68,
+          "y": 136
+        },
+        {
+          "id": "supplies-12041-13518",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 149,
+          "y": 68
+        },
+        {
+          "id": "tool-12041-13498",
+          "type": "tool",
+          "name": "Spray Paint",
+          "random": {
+            "kind": "spots",
+            "group": "0115ff6c",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 141,
+          "y": 168
+        },
+        {
+          "id": "tool-12025-13499",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "f81cfd74",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 63,
+          "y": 156
+        }
+      ]
+    }
+  ]
+}

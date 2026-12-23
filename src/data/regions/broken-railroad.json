@@ -1,0 +1,7917 @@
+{
+  "id": "broken-railroad",
+  "name": "Broken Railroad",
+  "image": {
+    "src": "maps/broken-railroad.webp",
+    "width": 2700,
+    "height": 2700,
+    "tiles": {
+      "src": "maps/broken-railroad/{column}_{row}.svg",
+      "count": 10
+    }
+  },
+  "markers": [
+    {
+      "id": "acorns-m4-412",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 514,
+      "y": 2213
+    },
+    {
+      "id": "acorns-19-413",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 551,
+      "y": 2211
+    },
+    {
+      "id": "acorns-55-446",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 612,
+      "y": 2157
+    },
+    {
+      "id": "acorns-46-525",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 596,
+      "y": 2025
+    },
+    {
+      "id": "acorns-498-829",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1356,
+      "y": 1515
+    },
+    {
+      "id": "acorns-465-844",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1300,
+      "y": 1490
+    },
+    {
+      "id": "acorns-416-851",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1218,
+      "y": 1477
+    },
+    {
+      "id": "acorns-478-866",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1321,
+      "y": 1452
+    },
+    {
+      "id": "acorns-540-880",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1425,
+      "y": 1429
+    },
+    {
+      "id": "acorns-499-914",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1356,
+      "y": 1373
+    },
+    {
+      "id": "acorns-496-1210",
+      "type": "acorns",
+      "name": "Acorns",
+      "x": 1351,
+      "y": 875
+    },
+    {
+      "id": "ammunition-558-262",
+      "type": "ammunition",
+      "name": "Rifle Cartridge",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1455,
+      "y": 2466
+    },
+    {
+      "id": "ammunition-582-566",
+      "type": "ammunition",
+      "name": "Rifle Ammunition",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "chance": {
+        "pilgrim": 25,
+        "voyageur": 22,
+        "stalker": 15
+      },
+      "x": 1496,
+      "y": 1955
+    },
+    {
+      "id": "archery-m86-471",
+      "type": "archery",
+      "name": "Broken Arrow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 376,
+      "y": 2114
+    },
+    {
+      "id": "archery-m79-480",
+      "type": "archery",
+      "name": "Survival Bow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 387,
+      "y": 2100
+    },
+    {
+      "id": "archery-m77-481",
+      "type": "archery",
+      "name": "Simple Arrow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 390,
+      "y": 2098
+    },
+    {
+      "id": "archery-m142-668",
+      "type": "archery",
+      "name": "Broken Arrow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 281,
+      "y": 1784
+    },
+    {
+      "id": "archery-m153-681",
+      "type": "archery",
+      "name": "Survival Bow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 264,
+      "y": 1763
+    },
+    {
+      "id": "archery-m153-683",
+      "type": "archery",
+      "name": "Simple Arrow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 264,
+      "y": 1759
+    },
+    {
+      "id": "archery-813-1032",
+      "type": "archery",
+      "name": "Broken Arrow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1884,
+      "y": 1174
+    },
+    {
+      "id": "archery-829-1038",
+      "type": "archery",
+      "name": "Simple Arrow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1910,
+      "y": 1164
+    },
+    {
+      "id": "archery-826-1038",
+      "type": "archery",
+      "name": "Survival Bow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1906,
+      "y": 1164
+    },
+    {
+      "id": "bear-167-313",
+      "type": "bear",
+      "name": "Bear den",
+      "description": "Spawn point. Up to 1 at once.",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 75,
+        "stalker": 100,
+        "interloper": 100,
+        "misery": 100
+      },
+      "x": 800,
+      "y": 2380
+    },
+    {
+      "id": "bed-578-563",
+      "type": "bed",
+      "name": "Bed",
+      "x": 1490,
+      "y": 1961
+    },
+    {
+      "id": "breakdown-70-440",
+      "type": "breakdown",
+      "name": "Wheel Barrow",
+      "x": 637,
+      "y": 2167
+    },
+    {
+      "id": "breakdown-67-442",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "2 of them here.",
+      "x": 632,
+      "y": 2163
+    },
+    {
+      "id": "breakdown-69-443",
+      "type": "breakdown",
+      "name": "Bone Stag Skull",
+      "x": 636,
+      "y": 2161
+    },
+    {
+      "id": "breakdown-80-466",
+      "type": "breakdown",
+      "name": "Bench",
+      "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+      "x": 654,
+      "y": 2124
+    },
+    {
+      "id": "breakdown-72-467",
+      "type": "breakdown",
+      "name": "Bench",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "x": 641,
+      "y": 2122
+    },
+    {
+      "id": "breakdown-45-474",
+      "type": "breakdown",
+      "name": "Bench",
+      "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+      "x": 595,
+      "y": 2110
+    },
+    {
+      "id": "breakdown-47-477",
+      "type": "breakdown",
+      "name": "Bench",
+      "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+      "x": 598,
+      "y": 2105
+    },
+    {
+      "id": "breakdown-547-483",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1437,
+      "y": 2094
+    },
+    {
+      "id": "breakdown-557-484",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1454,
+      "y": 2094
+    },
+    {
+      "id": "breakdown-548-485",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1440,
+      "y": 2091
+    },
+    {
+      "id": "breakdown-556-485",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1452,
+      "y": 2091
+    },
+    {
+      "id": "breakdown-550-486",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool. 3 of them here.",
+      "x": 1443,
+      "y": 2090
+    },
+    {
+      "id": "breakdown-558-486",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1455,
+      "y": 2089
+    },
+    {
+      "id": "breakdown-531-487",
+      "type": "breakdown",
+      "name": "Planks",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "x": 1411,
+      "y": 2088
+    },
+    {
+      "id": "breakdown-559-488",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1458,
+      "y": 2087
+    },
+    {
+      "id": "breakdown-526-488",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "2 of them here.",
+      "x": 1403,
+      "y": 2086
+    },
+    {
+      "id": "breakdown-529-489",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1408,
+      "y": 2085
+    },
+    {
+      "id": "breakdown-540-537",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "x": 1426,
+      "y": 2004
+    },
+    {
+      "id": "breakdown-595-538",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1518,
+      "y": 2003
+    },
+    {
+      "id": "breakdown-597-539",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1521,
+      "y": 2000
+    },
+    {
+      "id": "breakdown-599-540",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1524,
+      "y": 1999
+    },
+    {
+      "id": "breakdown-537-541",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "x": 1420,
+      "y": 1998
+    },
+    {
+      "id": "breakdown-598-542",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool. 2 of them here.",
+      "x": 1523,
+      "y": 1996
+    },
+    {
+      "id": "breakdown-581-556",
+      "type": "breakdown",
+      "name": "Sign Deco",
+      "x": 1494,
+      "y": 1972
+    },
+    {
+      "id": "breakdown-585-556",
+      "type": "breakdown",
+      "name": "Bulletin Board",
+      "x": 1501,
+      "y": 1972
+    },
+    {
+      "id": "breakdown-581-556-2",
+      "type": "breakdown",
+      "name": "Rug",
+      "x": 1494,
+      "y": 1972
+    },
+    {
+      "id": "breakdown-585-557",
+      "type": "breakdown",
+      "name": "Metal Desk",
+      "x": 1500,
+      "y": 1971
+    },
+    {
+      "id": "breakdown-579-557",
+      "type": "breakdown",
+      "name": "Store Shelf",
+      "x": 1490,
+      "y": 1970
+    },
+    {
+      "id": "breakdown-585-558",
+      "type": "breakdown",
+      "name": "Chair",
+      "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+      "x": 1500,
+      "y": 1969
+    },
+    {
+      "id": "breakdown-538-558",
+      "type": "breakdown",
+      "name": "Planks",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "x": 1422,
+      "y": 1968
+    },
+    {
+      "id": "breakdown-566-559",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool. 2 of them here.",
+      "x": 1470,
+      "y": 1968
+    },
+    {
+      "id": "breakdown-569-559",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1473,
+      "y": 1968
+    },
+    {
+      "id": "breakdown-564-559",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1466,
+      "y": 1968
+    },
+    {
+      "id": "breakdown-586-559",
+      "type": "breakdown",
+      "name": "Metal Shelf",
+      "description": "Gives 4 Scrap Metal. Needs a tool.",
+      "x": 1503,
+      "y": 1967
+    },
+    {
+      "id": "breakdown-585-559",
+      "type": "breakdown",
+      "name": "Broken Metal Door",
+      "description": "Gives 2 Scrap Metal. Needs a tool.",
+      "x": 1500,
+      "y": 1966
+    },
+    {
+      "id": "breakdown-586-560",
+      "type": "breakdown",
+      "name": "Store Shelf",
+      "x": 1503,
+      "y": 1965
+    },
+    {
+      "id": "breakdown-542-561",
+      "type": "breakdown",
+      "name": "Planks",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "x": 1429,
+      "y": 1963
+    },
+    {
+      "id": "breakdown-581-561",
+      "type": "breakdown",
+      "name": "Sign Deco",
+      "x": 1494,
+      "y": 1963
+    },
+    {
+      "id": "breakdown-565-561",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "x": 1467,
+      "y": 1963
+    },
+    {
+      "id": "breakdown-580-562",
+      "type": "breakdown",
+      "name": "Shower Curtain",
+      "x": 1493,
+      "y": 1963
+    },
+    {
+      "id": "breakdown-583-562",
+      "type": "breakdown",
+      "name": "Metal Chair",
+      "description": "Gives 4 Scrap Metal, 2 Cloth. Needs a tool.",
+      "x": 1497,
+      "y": 1962
+    },
+    {
+      "id": "breakdown-578-563",
+      "type": "breakdown",
+      "name": "Twin Bed",
+      "x": 1490,
+      "y": 1961
+    },
+    {
+      "id": "breakdown-579-563",
+      "type": "breakdown",
+      "name": "Shower Curtain Bar",
+      "x": 1491,
+      "y": 1961
+    },
+    {
+      "id": "breakdown-545-563",
+      "type": "breakdown",
+      "name": "Planks",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "x": 1433,
+      "y": 1960
+    },
+    {
+      "id": "breakdown-580-563",
+      "type": "breakdown",
+      "name": "Rug",
+      "x": 1493,
+      "y": 1960
+    },
+    {
+      "id": "breakdown-582-564",
+      "type": "breakdown",
+      "name": "Plank",
+      "description": "Gives 2 Reclaimed Wood. Needs a tool. 3 of them here.",
+      "x": 1495,
+      "y": 1959
+    },
+    {
+      "id": "breakdown-583-564",
+      "type": "breakdown",
+      "name": "Chair",
+      "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+      "x": 1497,
+      "y": 1959
+    },
+    {
+      "id": "breakdown-581-564",
+      "type": "breakdown",
+      "name": "Computer Mouse",
+      "x": 1494,
+      "y": 1958
+    },
+    {
+      "id": "breakdown-578-564",
+      "type": "breakdown",
+      "name": "Shower Curtain",
+      "x": 1489,
+      "y": 1958
+    },
+    {
+      "id": "breakdown-578-565",
+      "type": "breakdown",
+      "name": "Metal Shelf",
+      "description": "Gives 6 Scrap Metal. Needs a tool.",
+      "x": 1489,
+      "y": 1957
+    },
+    {
+      "id": "breakdown-581-565",
+      "type": "breakdown",
+      "name": "Computer Keyboard",
+      "x": 1494,
+      "y": 1957
+    },
+    {
+      "id": "breakdown-581-565-2",
+      "type": "breakdown",
+      "name": "Metal Chair",
+      "description": "Gives 4 Scrap Metal, 2 Cloth. Needs a tool.",
+      "x": 1494,
+      "y": 1957
+    },
+    {
+      "id": "breakdown-586-565",
+      "type": "breakdown",
+      "name": "Sign Deco",
+      "x": 1503,
+      "y": 1957
+    },
+    {
+      "id": "breakdown-581-565-3",
+      "type": "breakdown",
+      "name": "Metal Desk",
+      "x": 1494,
+      "y": 1956
+    },
+    {
+      "id": "breakdown-581-566",
+      "type": "breakdown",
+      "name": "Computer Tower",
+      "x": 1495,
+      "y": 1956
+    },
+    {
+      "id": "breakdown-581-566-2",
+      "type": "breakdown",
+      "name": "Computer Floppy",
+      "x": 1494,
+      "y": 1956
+    },
+    {
+      "id": "breakdown-613-566",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1548,
+      "y": 1955
+    },
+    {
+      "id": "breakdown-582-566",
+      "type": "breakdown",
+      "name": "Potted Plant",
+      "x": 1496,
+      "y": 1955
+    },
+    {
+      "id": "breakdown-579-566",
+      "type": "breakdown",
+      "name": "Metal Locker",
+      "x": 1490,
+      "y": 1955
+    },
+    {
+      "id": "breakdown-579-566-2",
+      "type": "breakdown",
+      "name": "Clip Board",
+      "x": 1491,
+      "y": 1955
+    },
+    {
+      "id": "breakdown-617-567",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "4 of them here.",
+      "x": 1554,
+      "y": 1954
+    },
+    {
+      "id": "breakdown-581-567",
+      "type": "breakdown",
+      "name": "Vista Calendar",
+      "x": 1494,
+      "y": 1954
+    },
+    {
+      "id": "breakdown-585-567",
+      "type": "breakdown",
+      "name": "Metal Shelf",
+      "description": "Gives 4 Scrap Metal. Needs a tool.",
+      "x": 1500,
+      "y": 1954
+    },
+    {
+      "id": "breakdown-570-568",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 6 Reclaimed Wood. 3 of them here.",
+      "x": 1476,
+      "y": 1952
+    },
+    {
+      "id": "breakdown-575-568",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 6 Reclaimed Wood.",
+      "x": 1484,
+      "y": 1952
+    },
+    {
+      "id": "breakdown-572-570",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 6 Reclaimed Wood. 3 of them here.",
+      "x": 1479,
+      "y": 1949
+    },
+    {
+      "id": "breakdown-535-578",
+      "type": "breakdown",
+      "name": "Planks",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+      "x": 1417,
+      "y": 1935
+    },
+    {
+      "id": "breakdown-639-579",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool. 2 of them here.",
+      "x": 1592,
+      "y": 1934
+    },
+    {
+      "id": "breakdown-538-579",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "x": 1423,
+      "y": 1934
+    },
+    {
+      "id": "breakdown-634-580",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1584,
+      "y": 1933
+    },
+    {
+      "id": "breakdown-636-580",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1587,
+      "y": 1932
+    },
+    {
+      "id": "breakdown-547-585",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "x": 1438,
+      "y": 1924
+    },
+    {
+      "id": "breakdown-544-585",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1432,
+      "y": 1924
+    },
+    {
+      "id": "breakdown-537-585",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "x": 1420,
+      "y": 1923
+    },
+    {
+      "id": "building-68-461",
+      "type": "building",
+      "name": "Hunting Lodge",
+      "interior": "hunting-lodge-a",
+      "x": 635,
+      "y": 2132
+    },
+    {
+      "id": "building-581-556",
+      "type": "building",
+      "name": "Maintenance Shed",
+      "interior": "maintenance-shed-a",
+      "x": 1494,
+      "y": 1973
+    },
+    {
+      "id": "burdock-727-397",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1738,
+      "y": 2239
+    },
+    {
+      "id": "burdock-723-398",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1732,
+      "y": 2238
+    },
+    {
+      "id": "burdock-724-400",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1734,
+      "y": 2233
+    },
+    {
+      "id": "burdock-727-403",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1740,
+      "y": 2229
+    },
+    {
+      "id": "burdock-733-406",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1749,
+      "y": 2224
+    },
+    {
+      "id": "burdock-275-436",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 981,
+      "y": 2174
+    },
+    {
+      "id": "burdock-m56-443",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 425,
+      "y": 2162
+    },
+    {
+      "id": "burdock-m57-446",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 424,
+      "y": 2156
+    },
+    {
+      "id": "burdock-m63-447",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 414,
+      "y": 2155
+    },
+    {
+      "id": "burdock-m61-451",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 418,
+      "y": 2149
+    },
+    {
+      "id": "burdock-571-530",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 1478,
+      "y": 2016
+    },
+    {
+      "id": "burdock-609-589",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 1541,
+      "y": 1916
+    },
+    {
+      "id": "burdock-183-627",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 827,
+      "y": 1853
+    },
+    {
+      "id": "burdock-819-634",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 1894,
+      "y": 1842
+    },
+    {
+      "id": "burdock-552-685",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 1446,
+      "y": 1757
+    },
+    {
+      "id": "burdock-m65-696",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 410,
+      "y": 1738
+    },
+    {
+      "id": "burdock-318-899",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1053,
+      "y": 1396
+    },
+    {
+      "id": "burdock-313-901",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1045,
+      "y": 1394
+    },
+    {
+      "id": "burdock-318-903",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1053,
+      "y": 1391
+    },
+    {
+      "id": "burdock-827-1053",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1907,
+      "y": 1138
+    },
+    {
+      "id": "burdock-824-1055",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1902,
+      "y": 1135
+    },
+    {
+      "id": "burdock-820-1057",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1895,
+      "y": 1132
+    },
+    {
+      "id": "burdock-827-1059",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1906,
+      "y": 1129
+    },
+    {
+      "id": "burdock-824-1060",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1901,
+      "y": 1127
+    },
+    {
+      "id": "burdock-430-1244",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1241,
+      "y": 818
+    },
+    {
+      "id": "burdock-432-1248",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1245,
+      "y": 812
+    },
+    {
+      "id": "burdock-428-1249",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1238,
+      "y": 811
+    },
+    {
+      "id": "burdock-428-1253",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "478c63d7",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1237,
+      "y": 804
+    },
+    {
+      "id": "burdock-452-1317",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 1278,
+      "y": 696
+    },
+    {
+      "id": "burdock-720-1407",
+      "type": "burdock",
+      "name": "Burdock Root",
+      "random": {
+        "kind": "spots",
+        "group": "ac1dfe66",
+        "of": 9,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 1727,
+      "y": 546
+    },
+    {
+      "id": "cairn-433-185",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 1246,
+      "y": 2594
+    },
+    {
+      "id": "cairn-129-338",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 736,
+      "y": 2338
+    },
+    {
+      "id": "cairn-m76-366",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 392,
+      "y": 2290
+    },
+    {
+      "id": "cairn-89-386",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 669,
+      "y": 2256
+    },
+    {
+      "id": "cairn-691-517",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 1678,
+      "y": 2038
+    },
+    {
+      "id": "cairn-30-561",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 570,
+      "y": 1964
+    },
+    {
+      "id": "cairn-254-686",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 946,
+      "y": 1755
+    },
+    {
+      "id": "cairn-470-689",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 1309,
+      "y": 1750
+    },
+    {
+      "id": "cairn-m62-699",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 415,
+      "y": 1732
+    },
+    {
+      "id": "cairn-m100-799",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 353,
+      "y": 1565
+    },
+    {
+      "id": "cairn-235-899",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 913,
+      "y": 1398
+    },
+    {
+      "id": "cairn-286-933",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 1000,
+      "y": 1340
+    },
+    {
+      "id": "cairn-123-1056",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 726,
+      "y": 1133
+    },
+    {
+      "id": "cairn-570-1147",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 1476,
+      "y": 981
+    },
+    {
+      "id": "cairn-646-1479",
+      "type": "cairn",
+      "name": "Cairn",
+      "x": 1603,
+      "y": 424
+    },
+    {
+      "id": "campfire-416-305",
+      "type": "campfire",
+      "name": "Campfire",
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1217,
+      "y": 2394
+    },
+    {
+      "id": "campfire-398-504",
+      "type": "campfire",
+      "name": "Campfire",
+      "x": 1187,
+      "y": 2060
+    },
+    {
+      "id": "campfire-452-815",
+      "type": "campfire",
+      "name": "Campfire",
+      "x": 1278,
+      "y": 1538
+    },
+    {
+      "id": "campfire-678-947",
+      "type": "campfire",
+      "name": "Campfire",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1656,
+      "y": 1316
+    },
+    {
+      "id": "campfire-788-1036",
+      "type": "campfire",
+      "name": "Campfire",
+      "x": 1841,
+      "y": 1168
+    },
+    {
+      "id": "campfire-497-1178",
+      "type": "campfire",
+      "name": "Campfire",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1354,
+      "y": 929
+    },
+    {
+      "id": "campfire-721-1386",
+      "type": "campfire",
+      "name": "Campfire",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1730,
+      "y": 581
+    },
+    {
+      "id": "carcass-550-220",
+      "type": "carcass",
+      "name": "Wolf Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1443,
+      "y": 2536
+    },
+    {
+      "id": "carcass-527-227",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1404,
+      "y": 2524
+    },
+    {
+      "id": "carcass-628-269",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1574,
+      "y": 2453
+    },
+    {
+      "id": "carcass-455-398",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "c7b22f01",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1283,
+      "y": 2237
+    },
+    {
+      "id": "carcass-m86-472",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 375,
+      "y": 2113
+    },
+    {
+      "id": "carcass-251-525",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "c7b22f01",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 941,
+      "y": 2024
+    },
+    {
+      "id": "carcass-m142-667",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 281,
+      "y": 1786
+    },
+    {
+      "id": "carcass-438-691",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "c7b22f01",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1254,
+      "y": 1746
+    },
+    {
+      "id": "carcass-520-727",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "x": 1391,
+      "y": 1686
+    },
+    {
+      "id": "carcass-559-783",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "f9a38a06",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1457,
+      "y": 1591
+    },
+    {
+      "id": "carcass-m137-844",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "x": 290,
+      "y": 1489
+    },
+    {
+      "id": "carcass-285-869",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "f9a38a06",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 998,
+      "y": 1447
+    },
+    {
+      "id": "carcass-225-972",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "f9a38a06",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 897,
+      "y": 1275
+    },
+    {
+      "id": "carcass-813-1033",
+      "type": "carcass",
+      "name": "Deer Carcass",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1883,
+      "y": 1172
+    },
+    {
+      "id": "cattail-560-228",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1460,
+      "y": 2522
+    },
+    {
+      "id": "cattail-564-232",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1466,
+      "y": 2515
+    },
+    {
+      "id": "cattail-538-240",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1422,
+      "y": 2502
+    },
+    {
+      "id": "cattail-539-243",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1424,
+      "y": 2497
+    },
+    {
+      "id": "cattail-540-244",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1426,
+      "y": 2496
+    },
+    {
+      "id": "cattail-579-245",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1491,
+      "y": 2494
+    },
+    {
+      "id": "cattail-540-245",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1426,
+      "y": 2494
+    },
+    {
+      "id": "cattail-581-246",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1494,
+      "y": 2491
+    },
+    {
+      "id": "cattail-568-248",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1473,
+      "y": 2488
+    },
+    {
+      "id": "cattail-567-249",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1471,
+      "y": 2488
+    },
+    {
+      "id": "cattail-562-249",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1462,
+      "y": 2487
+    },
+    {
+      "id": "cattail-546-250",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1435,
+      "y": 2485
+    },
+    {
+      "id": "cattail-567-251",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1471,
+      "y": 2484
+    },
+    {
+      "id": "cattail-547-252",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1438,
+      "y": 2483
+    },
+    {
+      "id": "cattail-624-254",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1566,
+      "y": 2479
+    },
+    {
+      "id": "cattail-624-255",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1566,
+      "y": 2477
+    },
+    {
+      "id": "cattail-624-257",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1566,
+      "y": 2474
+    },
+    {
+      "id": "cattail-627-259",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1572,
+      "y": 2471
+    },
+    {
+      "id": "cattail-626-260",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1570,
+      "y": 2469
+    },
+    {
+      "id": "cattail-627-262",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1572,
+      "y": 2465
+    },
+    {
+      "id": "cattail-600-267",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1526,
+      "y": 2458
+    },
+    {
+      "id": "cattail-599-267",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1525,
+      "y": 2458
+    },
+    {
+      "id": "cattail-599-268",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1524,
+      "y": 2454
+    },
+    {
+      "id": "cattail-608-271",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1539,
+      "y": 2450
+    },
+    {
+      "id": "cattail-609-273",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1541,
+      "y": 2447
+    },
+    {
+      "id": "cattail-608-274",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1539,
+      "y": 2445
+    },
+    {
+      "id": "cattail-677-286",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1655,
+      "y": 2424
+    },
+    {
+      "id": "cattail-676-287",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1653,
+      "y": 2423
+    },
+    {
+      "id": "cattail-676-288",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1653,
+      "y": 2421
+    },
+    {
+      "id": "cattail-687-295",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1672,
+      "y": 2410
+    },
+    {
+      "id": "cattail-690-295",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1677,
+      "y": 2409
+    },
+    {
+      "id": "cattail-688-296",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1674,
+      "y": 2409
+    },
+    {
+      "id": "cattail-675-297",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1652,
+      "y": 2407
+    },
+    {
+      "id": "cattail-675-298",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1652,
+      "y": 2405
+    },
+    {
+      "id": "cattail-673-318",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1648,
+      "y": 2371
+    },
+    {
+      "id": "cattail-676-318",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1654,
+      "y": 2371
+    },
+    {
+      "id": "cattail-674-319",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1651,
+      "y": 2370
+    },
+    {
+      "id": "cattail-775-353",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1820,
+      "y": 2313
+    },
+    {
+      "id": "cattail-774-353",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1819,
+      "y": 2312
+    },
+    {
+      "id": "cattail-768-355",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1808,
+      "y": 2309
+    },
+    {
+      "id": "cattail-784-358",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1835,
+      "y": 2304
+    },
+    {
+      "id": "cattail-782-360",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1832,
+      "y": 2301
+    },
+    {
+      "id": "cattail-784-361",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1834,
+      "y": 2299
+    },
+    {
+      "id": "cattail-358-438",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1120,
+      "y": 2171
+    },
+    {
+      "id": "cattail-355-443",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1115,
+      "y": 2162
+    },
+    {
+      "id": "cattail-344-444",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1096,
+      "y": 2159
+    },
+    {
+      "id": "cattail-353-444",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1112,
+      "y": 2159
+    },
+    {
+      "id": "cattail-354-445",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1114,
+      "y": 2158
+    },
+    {
+      "id": "cattail-346-446",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1100,
+      "y": 2157
+    },
+    {
+      "id": "cattail-302-454",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1027,
+      "y": 2144
+    },
+    {
+      "id": "cattail-300-454",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1023,
+      "y": 2144
+    },
+    {
+      "id": "cattail-308-455",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1037,
+      "y": 2142
+    },
+    {
+      "id": "cattail-335-457",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1082,
+      "y": 2138
+    },
+    {
+      "id": "cattail-328-457",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1070,
+      "y": 2138
+    },
+    {
+      "id": "cattail-337-458",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1086,
+      "y": 2137
+    },
+    {
+      "id": "cattail-326-459",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1067,
+      "y": 2136
+    },
+    {
+      "id": "cattail-327-459",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1068,
+      "y": 2134
+    },
+    {
+      "id": "cattail-329-459",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1071,
+      "y": 2134
+    },
+    {
+      "id": "cattail-333-463",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1078,
+      "y": 2128
+    },
+    {
+      "id": "cattail-331-470",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1075,
+      "y": 2116
+    },
+    {
+      "id": "cattail-331-473",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1075,
+      "y": 2112
+    },
+    {
+      "id": "cattail-372-491",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1144,
+      "y": 2080
+    },
+    {
+      "id": "cattail-353-499",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1112,
+      "y": 2068
+    },
+    {
+      "id": "cattail-376-503",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1151,
+      "y": 2061
+    },
+    {
+      "id": "cattail-380-507",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1156,
+      "y": 2055
+    },
+    {
+      "id": "cattail-381-507",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1159,
+      "y": 2054
+    },
+    {
+      "id": "cattail-354-508",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1114,
+      "y": 2052
+    },
+    {
+      "id": "cattail-359-511",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1123,
+      "y": 2047
+    },
+    {
+      "id": "cattail-363-513",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1129,
+      "y": 2045
+    },
+    {
+      "id": "cattail-377-514",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1152,
+      "y": 2043
+    },
+    {
+      "id": "cattail-362-515",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1127,
+      "y": 2040
+    },
+    {
+      "id": "cattail-364-516",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1131,
+      "y": 2038
+    },
+    {
+      "id": "cattail-361-517",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1126,
+      "y": 2038
+    },
+    {
+      "id": "cattail-384-521",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1163,
+      "y": 2031
+    },
+    {
+      "id": "cattail-386-523",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1166,
+      "y": 2027
+    },
+    {
+      "id": "cattail-381-529",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1159,
+      "y": 2017
+    },
+    {
+      "id": "cattail-384-529",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1164,
+      "y": 2017
+    },
+    {
+      "id": "cattail-275-573",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 980,
+      "y": 1944
+    },
+    {
+      "id": "cattail-276-574",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 983,
+      "y": 1942
+    },
+    {
+      "id": "cattail-276-575",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 983,
+      "y": 1940
+    },
+    {
+      "id": "cattail-278-576",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 985,
+      "y": 1938
+    },
+    {
+      "id": "cattail-276-578",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 983,
+      "y": 1935
+    },
+    {
+      "id": "cattail-277-579",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 984,
+      "y": 1933
+    },
+    {
+      "id": "cattail-307-637",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1035,
+      "y": 1836
+    },
+    {
+      "id": "cattail-303-644",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1028,
+      "y": 1825
+    },
+    {
+      "id": "cattail-308-647",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1037,
+      "y": 1820
+    },
+    {
+      "id": "cattail-311-657",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1042,
+      "y": 1804
+    },
+    {
+      "id": "cattail-311-659",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1041,
+      "y": 1800
+    },
+    {
+      "id": "cattail-305-660",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1031,
+      "y": 1798
+    },
+    {
+      "id": "cattail-308-662",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1037,
+      "y": 1794
+    },
+    {
+      "id": "cattail-310-663",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1040,
+      "y": 1793
+    },
+    {
+      "id": "cattail-309-664",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1039,
+      "y": 1791
+    },
+    {
+      "id": "cattail-454-1245",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1281,
+      "y": 816
+    },
+    {
+      "id": "cattail-477-1255",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1321,
+      "y": 800
+    },
+    {
+      "id": "cattail-477-1256",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1320,
+      "y": 798
+    },
+    {
+      "id": "cattail-444-1257",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1265,
+      "y": 797
+    },
+    {
+      "id": "cattail-445-1257",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1266,
+      "y": 796
+    },
+    {
+      "id": "cattail-513-1260",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1381,
+      "y": 792
+    },
+    {
+      "id": "cattail-440-1263",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1258,
+      "y": 786
+    },
+    {
+      "id": "cattail-441-1264",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1260,
+      "y": 785
+    },
+    {
+      "id": "cattail-516-1266",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1386,
+      "y": 782
+    },
+    {
+      "id": "cattail-517-1266",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1387,
+      "y": 781
+    },
+    {
+      "id": "cattail-516-1266-2",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1385,
+      "y": 781
+    },
+    {
+      "id": "cattail-514-1269",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1381,
+      "y": 777
+    },
+    {
+      "id": "cattail-514-1269-2",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1382,
+      "y": 776
+    },
+    {
+      "id": "cattail-513-1269",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1380,
+      "y": 776
+    },
+    {
+      "id": "cattail-512-1270",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1378,
+      "y": 775
+    },
+    {
+      "id": "cattail-530-1313",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1408,
+      "y": 702
+    },
+    {
+      "id": "cattail-527-1317",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1403,
+      "y": 695
+    },
+    {
+      "id": "cattail-530-1319",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1408,
+      "y": 693
+    },
+    {
+      "id": "cattail-529-1319",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1408,
+      "y": 692
+    },
+    {
+      "id": "cattail-526-1320",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1403,
+      "y": 690
+    },
+    {
+      "id": "cattail-528-1321",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1405,
+      "y": 690
+    },
+    {
+      "id": "cattail-527-1321",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1403,
+      "y": 689
+    },
+    {
+      "id": "cattail-531-1326",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1410,
+      "y": 680
+    },
+    {
+      "id": "cattail-530-1327",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1409,
+      "y": 679
+    },
+    {
+      "id": "cattail-556-1338",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1453,
+      "y": 660
+    },
+    {
+      "id": "cattail-557-1339",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1454,
+      "y": 659
+    },
+    {
+      "id": "cattail-557-1339-2",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1453,
+      "y": 659
+    },
+    {
+      "id": "cattail-534-1357",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1415,
+      "y": 629
+    },
+    {
+      "id": "cattail-549-1357",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1441,
+      "y": 628
+    },
+    {
+      "id": "cattail-536-1358",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1419,
+      "y": 628
+    },
+    {
+      "id": "cattail-550-1359",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1442,
+      "y": 625
+    },
+    {
+      "id": "cattail-551-1359",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1444,
+      "y": 625
+    },
+    {
+      "id": "cattail-549-1360",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1440,
+      "y": 624
+    },
+    {
+      "id": "cattail-549-1366",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1441,
+      "y": 614
+    },
+    {
+      "id": "cattail-552-1366",
+      "type": "cattail",
+      "name": "Cat Tail Plant",
+      "x": 1445,
+      "y": 614
+    },
+    {
+      "id": "cave-137-291",
+      "type": "cave",
+      "name": "Cave",
+      "interior": "open-cave-136-293",
+      "x": 750,
+      "y": 2416
+    },
+    {
+      "id": "cave-147-618",
+      "type": "cave",
+      "name": "Cave",
+      "interior": "open-cave-145-621",
+      "x": 766,
+      "y": 1868
+    },
+    {
+      "id": "cave-m171-869",
+      "type": "cave",
+      "name": "Cave",
+      "interior": "open-cave-m170-871",
+      "x": 232,
+      "y": 1447
+    },
+    {
+      "id": "clothing-579-562",
+      "type": "clothing",
+      "name": "Coats",
+      "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+      "chance": 60,
+      "x": 1490,
+      "y": 1961
+    },
+    {
+      "id": "clothing-578-565",
+      "type": "clothing",
+      "name": "Hat Gloves",
+      "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+      "modes": ["interloper", "misery"],
+      "x": 1489,
+      "y": 1957
+    },
+    {
+      "id": "clothing-677-946",
+      "type": "clothing",
+      "name": "Hat Gloves",
+      "description": "1 of: Cotton Toque, Fleece Mittens, Wool Mittens, Wool Toque.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 75,
+      "x": 1655,
+      "y": 1318
+    },
+    {
+      "id": "clothing-498-1177",
+      "type": "clothing",
+      "name": "Hat Gloves",
+      "description": "1 of: Cotton Toque, Fleece Mittens, Wool Mittens, Wool Toque.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 75,
+      "x": 1355,
+      "y": 931
+    },
+    {
+      "id": "clothing-722-1387",
+      "type": "clothing",
+      "name": "Hat Gloves",
+      "description": "1 of: Cotton Toque, Fleece Mittens, Wool Mittens, Wool Toque.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 75,
+      "x": 1730,
+      "y": 579
+    },
+    {
+      "id": "coal-535-567",
+      "type": "coal",
+      "name": "Coal",
+      "chance": {
+        "pilgrim": 98,
+        "voyageur": 97,
+        "stalker": 88,
+        "interloper": 26,
+        "misery": 26
+      },
+      "x": 1418,
+      "y": 1953
+    },
+    {
+      "id": "container-563-261",
+      "type": "container",
+      "name": "Backpack",
+      "description": "Always holds: Frontier Shooting Guide.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "food-box-2285d1",
+      "x": 1464,
+      "y": 2466
+    },
+    {
+      "id": "container-609-266",
+      "type": "container",
+      "name": "Backpack",
+      "description": "Always holds: Stay On Target.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "food-box-2285d1",
+      "x": 1542,
+      "y": 2459
+    },
+    {
+      "id": "container-590-268",
+      "type": "container",
+      "name": "Backpack",
+      "description": "Always holds: A Sewing Primer.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "food-box-2285d1",
+      "x": 1509,
+      "y": 2455
+    },
+    {
+      "id": "container-415-306",
+      "type": "container",
+      "name": "Backpack",
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "back-pack-42947c",
+      "x": 1215,
+      "y": 2392
+    },
+    {
+      "id": "container-808-353",
+      "type": "container",
+      "name": "Backpack",
+      "loot": "back-pack-42947c",
+      "x": 1875,
+      "y": 2313
+    },
+    {
+      "id": "container-785-360",
+      "type": "container",
+      "name": "Supply Bin",
+      "description": "Always holds: Tin of Coffee.",
+      "loot": "forestry-crate-395a07",
+      "x": 1836,
+      "y": 2300
+    },
+    {
+      "id": "container-396-502",
+      "type": "container",
+      "name": "Recovery Backpack",
+      "x": 1183,
+      "y": 2062
+    },
+    {
+      "id": "container-597-540",
+      "type": "container",
+      "name": "Metal Container",
+      "chance": 50,
+      "loot": "metal-box-00fbee",
+      "x": 1521,
+      "y": 1998
+    },
+    {
+      "id": "container-584-557",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1499,
+      "y": 1971
+    },
+    {
+      "id": "container-584-557-2",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1499,
+      "y": 1971
+    },
+    {
+      "id": "container-585-557",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1500,
+      "y": 1971
+    },
+    {
+      "id": "container-585-557-2",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1502,
+      "y": 1970
+    },
+    {
+      "id": "container-586-560",
+      "type": "container",
+      "name": "Metal Container",
+      "chance": 75,
+      "loot": "metal-box-00fbee",
+      "x": 1503,
+      "y": 1965
+    },
+    {
+      "id": "container-582-563",
+      "type": "container",
+      "name": "Trash Can",
+      "loot": "trash-94e45c",
+      "x": 1496,
+      "y": 1961
+    },
+    {
+      "id": "container-583-564",
+      "type": "container",
+      "name": "Plastic Container",
+      "chance": 50,
+      "loot": "plastic-box-501c29",
+      "x": 1497,
+      "y": 1960
+    },
+    {
+      "id": "container-581-564",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1495,
+      "y": 1958
+    },
+    {
+      "id": "container-581-564-2",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1495,
+      "y": 1958
+    },
+    {
+      "id": "container-581-565",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1494,
+      "y": 1957
+    },
+    {
+      "id": "container-578-566",
+      "type": "container",
+      "name": "Locker",
+      "loot": "locker-2c293c",
+      "x": 1489,
+      "y": 1955
+    },
+    {
+      "id": "container-579-566",
+      "type": "container",
+      "name": "Locker",
+      "loot": "locker-e9df3d",
+      "x": 1490,
+      "y": 1955
+    },
+    {
+      "id": "container-579-566-2",
+      "type": "container",
+      "name": "Locker",
+      "loot": "locker-a0332f",
+      "x": 1491,
+      "y": 1955
+    },
+    {
+      "id": "container-581-566",
+      "type": "container",
+      "name": "Drawer",
+      "loot": "file-cabinet-582b82",
+      "x": 1494,
+      "y": 1955
+    },
+    {
+      "id": "container-572-570",
+      "type": "container",
+      "name": "Metal Container",
+      "chance": 50,
+      "loot": "metal-box-00fbee",
+      "x": 1480,
+      "y": 1949
+    },
+    {
+      "id": "container-399-746",
+      "type": "container",
+      "name": "Backpack",
+      "chance": 50,
+      "loot": "back-pack-42947c",
+      "x": 1190,
+      "y": 1653
+    },
+    {
+      "id": "container-822-808",
+      "type": "container",
+      "name": "Metal Container",
+      "chance": 70,
+      "loot": "metal-box-00fbee",
+      "x": 1899,
+      "y": 1550
+    },
+    {
+      "id": "container-453-813",
+      "type": "container",
+      "name": "Recovery Backpack",
+      "x": 1279,
+      "y": 1541
+    },
+    {
+      "id": "container-766-835",
+      "type": "container",
+      "name": "Backpack",
+      "chance": 50,
+      "loot": "back-pack-42947c",
+      "x": 1805,
+      "y": 1504
+    },
+    {
+      "id": "container-595-870",
+      "type": "container",
+      "name": "Lock Box",
+      "description": "Always holds: Green Birch Sapling, 2 Cured Birch Sapling.",
+      "x": 1517,
+      "y": 1446
+    },
+    {
+      "id": "container-786-1035",
+      "type": "container",
+      "name": "Recovery Backpack",
+      "x": 1838,
+      "y": 1169
+    },
+    {
+      "id": "container-392-1298",
+      "type": "container",
+      "name": "Backpack",
+      "chance": 60,
+      "loot": "back-pack-42947c",
+      "x": 1177,
+      "y": 729
+    },
+    {
+      "id": "corpse-557-260",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Rifle Cartridge (only in Pilgrim, Voyageur, Stalker).",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-rare-2e3101",
+      "x": 1455,
+      "y": 2468
+    },
+    {
+      "id": "corpse-606-264",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Simple Arrow (only in Pilgrim, Voyageur, Stalker).",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-rare-2e3101",
+      "x": 1536,
+      "y": 2462
+    },
+    {
+      "id": "corpse-591-270",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-rare-2e3101",
+      "x": 1511,
+      "y": 2452
+    },
+    {
+      "id": "corpse-434-274",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1248,
+      "y": 2445
+    },
+    {
+      "id": "corpse-414-305",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: 2 Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-bf24f8",
+      "x": 1214,
+      "y": 2393
+    },
+    {
+      "id": "corpse-807-352",
+      "type": "corpse",
+      "name": "Corpse",
+      "loot": "human-corpse-a1bb61",
+      "x": 1873,
+      "y": 2314
+    },
+    {
+      "id": "corpse-m25-407",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 478,
+      "y": 2221
+    },
+    {
+      "id": "corpse-m79-481",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 388,
+      "y": 2098
+    },
+    {
+      "id": "corpse-361-505",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1126,
+      "y": 2057
+    },
+    {
+      "id": "corpse-742-522",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1765,
+      "y": 2029
+    },
+    {
+      "id": "corpse-m154-682",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 262,
+      "y": 1762
+    },
+    {
+      "id": "corpse-397-745",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1185,
+      "y": 1655
+    },
+    {
+      "id": "corpse-450-819",
+      "type": "corpse",
+      "name": "Corpse",
+      "chance": 50,
+      "loot": "human-corpse-9fb0fd",
+      "x": 1274,
+      "y": 1532
+    },
+    {
+      "id": "corpse-768-835",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Wool Mittens (only in Pilgrim, Voyageur, Stalker).",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1807,
+      "y": 1505
+    },
+    {
+      "id": "corpse-828-1039",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1908,
+      "y": 1162
+    },
+    {
+      "id": "corpse-389-1296",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1172,
+      "y": 731
+    },
+    {
+      "id": "corpse-765-1313",
+      "type": "corpse",
+      "name": "Corpse",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "loot": "human-corpse-a1bb61",
+      "x": 1802,
+      "y": 703
+    },
+    {
+      "id": "deer-424-342",
+      "type": "deer",
+      "name": "Deer",
+      "description": "Spawn area, 60 m radius. Most at once: 1 in Voyageur, Stalker, Interloper, Misery; 2 in Pilgrim.",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 75,
+        "stalker": 100,
+        "interloper": 100,
+        "misery": 100
+      },
+      "x": 1231,
+      "y": 2330
+    },
+    {
+      "id": "deer-457-857",
+      "type": "deer",
+      "name": "Deer",
+      "description": "Spawn area, 20 m radius. Most at once: 1 in Voyageur, Stalker, Interloper, Misery; 2 in Pilgrim.",
+      "x": 1286,
+      "y": 1468
+    },
+    {
+      "id": "deer-539-1214",
+      "type": "deer",
+      "name": "Deer",
+      "description": "Spawn area, 20 m radius. Up to 1 at once.",
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 1424,
+      "y": 868
+    },
+    {
+      "id": "fire-and-light-606-265",
+      "type": "fire-and-light",
+      "name": "Flashlight",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1536,
+      "y": 2460
+    },
+    {
+      "id": "fire-and-light-786-361",
+      "type": "fire-and-light",
+      "name": "Firestriker",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "05c03a4b",
+        "of": 4,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1837,
+      "y": 2299
+    },
+    {
+      "id": "fire-and-light-70-440",
+      "type": "fire-and-light",
+      "name": "Firestriker",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "05c03a4b",
+        "of": 4,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 637,
+      "y": 2166
+    },
+    {
+      "id": "firearm-558-260",
+      "type": "firearm",
+      "name": "Hunting Rifle",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1456,
+      "y": 2469
+    },
+    {
+      "id": "firearm-582-566",
+      "type": "firearm",
+      "name": "Revolver",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 1497,
+      "y": 1955
+    },
+    {
+      "id": "fishing-spot-302-501",
+      "type": "fishing-spot",
+      "name": "Place to cut a fishing hole",
+      "x": 1027,
+      "y": 2064
+    },
+    {
+      "id": "fishing-spot-302-534",
+      "type": "fishing-spot",
+      "name": "Place to cut a fishing hole",
+      "x": 1026,
+      "y": 2009
+    },
+    {
+      "id": "fishing-spot-339-557",
+      "type": "fishing-spot",
+      "name": "Place to cut a fishing hole",
+      "x": 1089,
+      "y": 1970
+    },
+    {
+      "id": "fishing-spot-321-587",
+      "type": "fishing-spot",
+      "name": "Place to cut a fishing hole",
+      "x": 1059,
+      "y": 1920
+    },
+    {
+      "id": "food-579-558",
+      "type": "food",
+      "name": "Sodas",
+      "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+      "chance": 75,
+      "x": 1491,
+      "y": 1969
+    },
+    {
+      "id": "food-580-565",
+      "type": "food",
+      "name": "Bars",
+      "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+      "chance": 50,
+      "x": 1493,
+      "y": 1957
+    },
+    {
+      "id": "food-585-567",
+      "type": "food",
+      "name": "Salty Crackers",
+      "chance": {
+        "pilgrim": 30,
+        "voyageur": 27,
+        "stalker": 18,
+        "interloper": 3,
+        "misery": 3
+      },
+      "x": 1500,
+      "y": 1954
+    },
+    {
+      "id": "food-678-946",
+      "type": "food",
+      "name": "Low Quality Foods",
+      "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1657,
+      "y": 1317
+    },
+    {
+      "id": "food-498-1177",
+      "type": "food",
+      "name": "Low Quality Foods",
+      "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1355,
+      "y": 931
+    },
+    {
+      "id": "food-723-1387",
+      "type": "food",
+      "name": "Low Quality Foods",
+      "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1732,
+      "y": 579
+    },
+    {
+      "id": "hatchet-591-268",
+      "type": "hatchet",
+      "name": "Hatchet",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1512,
+      "y": 2455
+    },
+    {
+      "id": "hatchet-677-946",
+      "type": "hatchet",
+      "name": "Hatchet",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1655,
+      "y": 1318
+    },
+    {
+      "id": "hatchet-495-1178",
+      "type": "hatchet",
+      "name": "Hatchet",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1351,
+      "y": 929
+    },
+    {
+      "id": "hatchet-723-1387",
+      "type": "hatchet",
+      "name": "Hatchet",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1733,
+      "y": 579
+    },
+    {
+      "id": "knife-415-306",
+      "type": "knife",
+      "name": "Hunting Knife",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1215,
+      "y": 2392
+    },
+    {
+      "id": "knife-194-616",
+      "type": "knife",
+      "name": "Hunting Knife",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 845,
+      "y": 1871
+    },
+    {
+      "id": "landmark-302-314",
+      "type": "landmark",
+      "name": "Destroyed Cabin",
+      "x": 1027,
+      "y": 2377
+    },
+    {
+      "id": "landmark-814-368",
+      "type": "landmark",
+      "name": "Broken Bridge",
+      "x": 1885,
+      "y": 2287
+    },
+    {
+      "id": "landmark-254-575",
+      "type": "landmark",
+      "name": "Hunter's Blind",
+      "x": 946,
+      "y": 1941
+    },
+    {
+      "id": "landmark-823-816",
+      "type": "landmark",
+      "name": "Locomotive Engine",
+      "x": 1900,
+      "y": 1537
+    },
+    {
+      "id": "machine-581-566",
+      "type": "machine",
+      "name": "Computer",
+      "description": "Its screen works during an aurora.",
+      "x": 1495,
+      "y": 1956
+    },
+    {
+      "id": "medicine-558-262",
+      "type": "medicine",
+      "name": "Emergency Stim",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1455,
+      "y": 2466
+    },
+    {
+      "id": "medicine-609-266",
+      "type": "medicine",
+      "name": "Emergency Stim",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1541,
+      "y": 2458
+    },
+    {
+      "id": "medicine-591-268",
+      "type": "medicine",
+      "name": "Emergency Stim",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1511,
+      "y": 2455
+    },
+    {
+      "id": "moose-515-698",
+      "type": "moose",
+      "name": "Moose",
+      "description": "Spawn area, 20 m radius. Up to 1 at once.",
+      "chance": {
+        "pilgrim": 25,
+        "voyageur": 25,
+        "stalker": 38,
+        "interloper": 38,
+        "misery": 38
+      },
+      "x": 1384,
+      "y": 1735
+    },
+    {
+      "id": "moose-342-759",
+      "type": "moose",
+      "name": "Moose",
+      "description": "Spawn area, 20 m radius. Up to 1 at once.",
+      "chance": {
+        "pilgrim": 25,
+        "voyageur": 25,
+        "stalker": 38,
+        "interloper": 38,
+        "misery": 38
+      },
+      "x": 1094,
+      "y": 1632
+    },
+    {
+      "id": "old-mans-beard-m34-423",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 464,
+      "y": 2196
+    },
+    {
+      "id": "old-mans-beard-m49-434",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 438,
+      "y": 2176
+    },
+    {
+      "id": "old-mans-beard-m51-454",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 435,
+      "y": 2143
+    },
+    {
+      "id": "old-mans-beard-211-565",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 874,
+      "y": 1956
+    },
+    {
+      "id": "old-mans-beard-192-616",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 842,
+      "y": 1871
+    },
+    {
+      "id": "old-mans-beard-m98-642",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 356,
+      "y": 1829
+    },
+    {
+      "id": "old-mans-beard-m121-650",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 317,
+      "y": 1815
+    },
+    {
+      "id": "old-mans-beard-m149-689",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 271,
+      "y": 1749
+    },
+    {
+      "id": "old-mans-beard-m160-693",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 251,
+      "y": 1742
+    },
+    {
+      "id": "old-mans-beard-291-697",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1007,
+      "y": 1735
+    },
+    {
+      "id": "old-mans-beard-m115-705",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 327,
+      "y": 1722
+    },
+    {
+      "id": "old-mans-beard-238-789",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 919,
+      "y": 1582
+    },
+    {
+      "id": "old-mans-beard-464-820",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1298,
+      "y": 1529
+    },
+    {
+      "id": "old-mans-beard-439-831",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1256,
+      "y": 1511
+    },
+    {
+      "id": "old-mans-beard-437-833",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1253,
+      "y": 1508
+    },
+    {
+      "id": "old-mans-beard-475-840",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1317,
+      "y": 1495
+    },
+    {
+      "id": "old-mans-beard-303-879",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1029,
+      "y": 1430
+    },
+    {
+      "id": "old-mans-beard-484-898",
+      "type": "old-mans-beard",
+      "name": "Old Man's Beard Lichen",
+      "x": 1332,
+      "y": 1399
+    },
+    {
+      "id": "player-spawn-526-310",
+      "type": "player-spawn",
+      "name": "Player spawn",
+      "description": "One of 5 outdoor spots where a new game in this region can start.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 1402,
+      "y": 2384
+    },
+    {
+      "id": "player-spawn-172-619",
+      "type": "player-spawn",
+      "name": "Player spawn",
+      "description": "One of 5 outdoor spots where a new game in this region can start.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 809,
+      "y": 1867
+    },
+    {
+      "id": "player-spawn-403-781",
+      "type": "player-spawn",
+      "name": "Player spawn",
+      "description": "One of 5 outdoor spots where a new game in this region can start.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 1196,
+      "y": 1595
+    },
+    {
+      "id": "player-spawn-848-1060",
+      "type": "player-spawn",
+      "name": "Player spawn",
+      "description": "One of 5 outdoor spots where a new game in this region can start.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 1942,
+      "y": 1127
+    },
+    {
+      "id": "player-spawn-667-1652",
+      "type": "player-spawn",
+      "name": "Player spawn",
+      "description": "One of 5 outdoor spots where a new game in this region can start.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 1639,
+      "y": 134
+    },
+    {
+      "id": "rabbit-269-291",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 20 m radius. Most at once: 2 in Voyageur, Stalker, Interloper, Misery; 3 in Pilgrim.",
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 971,
+      "y": 2416
+    },
+    {
+      "id": "rabbit-786-450",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 20 m radius. Most at once: 2 in Stalker, Interloper, Misery; 3 in Voyageur; 4 in Pilgrim.",
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 1839,
+      "y": 2150
+    },
+    {
+      "id": "rabbit-56-521",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 20 m radius. Most at once: 2 in Interloper, Misery; 3 in Stalker; 4 in Voyageur; 5 in Pilgrim.",
+      "x": 614,
+      "y": 2031
+    },
+    {
+      "id": "rabbit-573-759",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 10 m radius. Up to 2 at once.",
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 1480,
+      "y": 1631
+    },
+    {
+      "id": "rabbit-317-792",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 40 m radius. Most at once: 2 in Interloper, Misery; 3 in Stalker; 4 in Voyageur; 5 in Pilgrim.",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 75,
+        "stalker": 100,
+        "interloper": 100,
+        "misery": 100
+      },
+      "x": 1051,
+      "y": 1577
+    },
+    {
+      "id": "rabbit-m163-813",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 10 m radius. Most at once: 2 in Stalker, Interloper, Misery; 3 in Voyageur; 4 in Pilgrim.",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 75,
+        "stalker": 100,
+        "interloper": 100,
+        "misery": 100
+      },
+      "x": 247,
+      "y": 1541
+    },
+    {
+      "id": "rabbit-796-1039",
+      "type": "rabbit",
+      "name": "Rabbits",
+      "description": "Spawn area, 12 m radius. Most at once: 2 in Stalker, Interloper, Misery; 3 in Pilgrim, Voyageur.",
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 1855,
+      "y": 1162
+    },
+    {
+      "id": "recovery-camp-398-504",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 1187,
+      "y": 2060
+    },
+    {
+      "id": "recovery-camp-452-815",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 1278,
+      "y": 1538
+    },
+    {
+      "id": "recovery-camp-788-1036",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 1841,
+      "y": 1168
+    },
+    {
+      "id": "region-transition-669-1670",
+      "type": "region-transition",
+      "name": "To Forlorn Muskeg",
+      "leadsTo": [
+        {
+          "region": "forlorn-muskeg",
+          "name": "Forlorn Muskeg",
+          "through": []
+        }
+      ],
+      "interior": "open-cave-659-1706",
+      "x": 1641,
+      "y": 104
+    },
+    {
+      "id": "reishi-272-424",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 976,
+      "y": 2193
+    },
+    {
+      "id": "reishi-247-445",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 934,
+      "y": 2158
+    },
+    {
+      "id": "reishi-250-448",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 939,
+      "y": 2153
+    },
+    {
+      "id": "reishi-68-513",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 634,
+      "y": 2044
+    },
+    {
+      "id": "reishi-64-520",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 627,
+      "y": 2033
+    },
+    {
+      "id": "reishi-64-532",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 626,
+      "y": 2012
+    },
+    {
+      "id": "reishi-29-577",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 569,
+      "y": 1936
+    },
+    {
+      "id": "reishi-36-582",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 579,
+      "y": 1928
+    },
+    {
+      "id": "reishi-33-589",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 575,
+      "y": 1917
+    },
+    {
+      "id": "reishi-m133-676",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 296,
+      "y": 1770
+    },
+    {
+      "id": "reishi-m140-689",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 286,
+      "y": 1749
+    },
+    {
+      "id": "reishi-m142-698",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 282,
+      "y": 1733
+    },
+    {
+      "id": "reishi-775-784",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 1820,
+      "y": 1590
+    },
+    {
+      "id": "reishi-729-899",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 1743,
+      "y": 1397
+    },
+    {
+      "id": "reishi-722-902",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 1731,
+      "y": 1391
+    },
+    {
+      "id": "reishi-773-962",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 1816,
+      "y": 1291
+    },
+    {
+      "id": "reishi-792-968",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 1848,
+      "y": 1281
+    },
+    {
+      "id": "reishi-763-970",
+      "type": "reishi",
+      "name": "Reishi Mushroom",
+      "x": 1800,
+      "y": 1277
+    },
+    {
+      "id": "rope-climb-432-230",
+      "type": "rope-climb",
+      "name": "Rope climb",
+      "climb": {
+        "bottom": {
+          "x": 1246,
+          "y": 2520
+        },
+        "ledges": 1,
+        "height": 83,
+        "hasRope": false
+      },
+      "x": 1245,
+      "y": 2519
+    },
+    {
+      "id": "rope-climb-85-407",
+      "type": "rope-climb",
+      "name": "Rope climb",
+      "climb": {
+        "bottom": {
+          "x": 669,
+          "y": 2222
+        },
+        "height": 52,
+        "hasRope": false
+      },
+      "x": 662,
+      "y": 2222
+    },
+    {
+      "id": "rope-climb-536-742",
+      "type": "rope-climb",
+      "name": "Rope climb",
+      "climb": {
+        "bottom": {
+          "x": 1413,
+          "y": 1664
+        },
+        "height": 36,
+        "hasRope": false
+      },
+      "x": 1418,
+      "y": 1660
+    },
+    {
+      "id": "rose-hip-796-245",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1854,
+      "y": 2494
+    },
+    {
+      "id": "rose-hip-806-258",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1872,
+      "y": 2472
+    },
+    {
+      "id": "rose-hip-807-260",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1873,
+      "y": 2469
+    },
+    {
+      "id": "rose-hip-72-442",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 641,
+      "y": 2163
+    },
+    {
+      "id": "rose-hip-39-471",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 586,
+      "y": 2115
+    },
+    {
+      "id": "rose-hip-50-478",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 603,
+      "y": 2103
+    },
+    {
+      "id": "rose-hip-61-482",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 622,
+      "y": 2096
+    },
+    {
+      "id": "rose-hip-62-483",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 624,
+      "y": 2095
+    },
+    {
+      "id": "rose-hip-261-665",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 958,
+      "y": 1789
+    },
+    {
+      "id": "rose-hip-260-671",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 956,
+      "y": 1780
+    },
+    {
+      "id": "rose-hip-260-671-2",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 955,
+      "y": 1779
+    },
+    {
+      "id": "rose-hip-270-699",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 972,
+      "y": 1732
+    },
+    {
+      "id": "rose-hip-242-699",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 925,
+      "y": 1732
+    },
+    {
+      "id": "rose-hip-270-700",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 972,
+      "y": 1731
+    },
+    {
+      "id": "rose-hip-430-701",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1241,
+      "y": 1729
+    },
+    {
+      "id": "rose-hip-429-702",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1239,
+      "y": 1728
+    },
+    {
+      "id": "rose-hip-424-713",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1231,
+      "y": 1710
+    },
+    {
+      "id": "rose-hip-429-714",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1239,
+      "y": 1708
+    },
+    {
+      "id": "rose-hip-428-715",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1238,
+      "y": 1706
+    },
+    {
+      "id": "rose-hip-273-724",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 978,
+      "y": 1691
+    },
+    {
+      "id": "rose-hip-306-905",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1033,
+      "y": 1387
+    },
+    {
+      "id": "rose-hip-306-910",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1033,
+      "y": 1378
+    },
+    {
+      "id": "rose-hip-770-1310",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1811,
+      "y": 707
+    },
+    {
+      "id": "rose-hip-767-1310",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1806,
+      "y": 707
+    },
+    {
+      "id": "rose-hip-769-1311",
+      "type": "rose-hip",
+      "name": "Rose Hips",
+      "x": 1810,
+      "y": 707
+    },
+    {
+      "id": "sapling-m46-378",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "c0606f62",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 444,
+      "y": 2271
+    },
+    {
+      "id": "sapling-m50-382",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "c0606f62",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 436,
+      "y": 2264
+    },
+    {
+      "id": "sapling-722-511",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "736129f8",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1730,
+      "y": 2048
+    },
+    {
+      "id": "sapling-723-512",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "736129f8",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1732,
+      "y": 2045
+    },
+    {
+      "id": "sapling-m50-698",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "c0606f62",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 435,
+      "y": 1734
+    },
+    {
+      "id": "sapling-577-765",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 1488,
+      "y": 1622
+    },
+    {
+      "id": "sapling-570-766",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 1477,
+      "y": 1620
+    },
+    {
+      "id": "sapling-579-767",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 1490,
+      "y": 1619
+    },
+    {
+      "id": "sapling-578-767",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 1488,
+      "y": 1619
+    },
+    {
+      "id": "sapling-775-802",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "736129f8",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1820,
+      "y": 1559
+    },
+    {
+      "id": "sapling-m172-805",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "c0606f62",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 231,
+      "y": 1554
+    },
+    {
+      "id": "sapling-m171-806",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "c0606f62",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 234,
+      "y": 1553
+    },
+    {
+      "id": "sapling-297-891",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 1018,
+      "y": 1410
+    },
+    {
+      "id": "sapling-147-1024",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 766,
+      "y": 1187
+    },
+    {
+      "id": "sapling-148-1029",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 769,
+      "y": 1179
+    },
+    {
+      "id": "sapling-146-1031",
+      "type": "sapling",
+      "name": "Green Birch Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "55a4dded",
+        "of": 8,
+        "counts": {
+          "pilgrim": 6,
+          "voyageur": 5,
+          "stalker": 4,
+          "interloper": 5,
+          "misery": 5
+        }
+      },
+      "x": 765,
+      "y": 1176
+    },
+    {
+      "id": "sapling-779-1313",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "736129f8",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1826,
+      "y": 702
+    },
+    {
+      "id": "sapling-780-1314",
+      "type": "sapling",
+      "name": "Green Maple Sapling",
+      "random": {
+        "kind": "spots",
+        "group": "736129f8",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 3,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1828,
+      "y": 701
+    },
+    {
+      "id": "stone-801-208",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1864,
+      "y": 2556
+    },
+    {
+      "id": "stone-801-231",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1864,
+      "y": 2517
+    },
+    {
+      "id": "stone-798-255",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1858,
+      "y": 2478
+    },
+    {
+      "id": "stone-501-327",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1360,
+      "y": 2356
+    },
+    {
+      "id": "stone-500-349",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1358,
+      "y": 2319
+    },
+    {
+      "id": "stone-502-370",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1361,
+      "y": 2284
+    },
+    {
+      "id": "stone-382-420",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "x": 1160,
+      "y": 2199
+    },
+    {
+      "id": "stone-340-444",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "x": 1090,
+      "y": 2160
+    },
+    {
+      "id": "stone-295-453",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1015,
+      "y": 2145
+    },
+    {
+      "id": "stone-331-463",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1075,
+      "y": 2128
+    },
+    {
+      "id": "stone-368-475",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "x": 1138,
+      "y": 2108
+    },
+    {
+      "id": "stone-m88-480",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 372,
+      "y": 2100
+    },
+    {
+      "id": "stone-m17-484",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 492,
+      "y": 2093
+    },
+    {
+      "id": "stone-360-495",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1124,
+      "y": 2074
+    },
+    {
+      "id": "stone-m29-501",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 471,
+      "y": 2064
+    },
+    {
+      "id": "stone-m69-515",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 404,
+      "y": 2041
+    },
+    {
+      "id": "stone-m43-522",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 447,
+      "y": 2029
+    },
+    {
+      "id": "stone-382-523",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1161,
+      "y": 2027
+    },
+    {
+      "id": "stone-254-536",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 947,
+      "y": 2006
+    },
+    {
+      "id": "stone-m8-538",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 507,
+      "y": 2002
+    },
+    {
+      "id": "stone-26-543",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 563,
+      "y": 1993
+    },
+    {
+      "id": "stone-277-585",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 985,
+      "y": 1923
+    },
+    {
+      "id": "stone-375-592",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1149,
+      "y": 1912
+    },
+    {
+      "id": "stone-613-597",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1547,
+      "y": 1903
+    },
+    {
+      "id": "stone-666-599",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1637,
+      "y": 1900
+    },
+    {
+      "id": "stone-639-602",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1592,
+      "y": 1894
+    },
+    {
+      "id": "stone-336-642",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1083,
+      "y": 1829
+    },
+    {
+      "id": "stone-850-651",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1945,
+      "y": 1813
+    },
+    {
+      "id": "stone-310-664",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1040,
+      "y": 1792
+    },
+    {
+      "id": "stone-288-671",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "x": 1002,
+      "y": 1780
+    },
+    {
+      "id": "stone-263-685",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 961,
+      "y": 1756
+    },
+    {
+      "id": "stone-m119-787",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 5-8 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 319,
+      "y": 1585
+    },
+    {
+      "id": "stone-809-822",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1877,
+      "y": 1526
+    },
+    {
+      "id": "stone-479-839",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1322,
+      "y": 1497
+    },
+    {
+      "id": "stone-412-871",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1211,
+      "y": 1443
+    },
+    {
+      "id": "stone-297-874",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1018,
+      "y": 1438
+    },
+    {
+      "id": "stone-m120-877",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 319,
+      "y": 1433
+    },
+    {
+      "id": "stone-306-899",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1034,
+      "y": 1397
+    },
+    {
+      "id": "stone-722-967",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1731,
+      "y": 1284
+    },
+    {
+      "id": "stone-38-1035",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 584,
+      "y": 1169
+    },
+    {
+      "id": "stone-536-1175",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1419,
+      "y": 934
+    },
+    {
+      "id": "stone-520-1203",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1392,
+      "y": 888
+    },
+    {
+      "id": "stone-555-1211",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1450,
+      "y": 874
+    },
+    {
+      "id": "stone-474-1250",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1315,
+      "y": 809
+    },
+    {
+      "id": "stone-426-1260",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1235,
+      "y": 791
+    },
+    {
+      "id": "stone-385-1303",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1165,
+      "y": 720
+    },
+    {
+      "id": "stone-529-1320",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1406,
+      "y": 691
+    },
+    {
+      "id": "stone-550-1330",
+      "type": "stone",
+      "name": "Stone",
+      "description": "Scatter spot: 3-5 within 7 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "x": 1443,
+      "y": 675
+    },
+    {
+      "id": "supplies-550-220",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 6 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1442,
+      "y": 2536
+    },
+    {
+      "id": "supplies-527-227",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1404,
+      "y": 2524
+    },
+    {
+      "id": "supplies-557-260",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1455,
+      "y": 2468
+    },
+    {
+      "id": "supplies-628-269",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1574,
+      "y": 2453
+    },
+    {
+      "id": "supplies-591-270",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "random": {
+        "kind": "spots",
+        "group": "4a7af7a6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1511,
+      "y": 2452
+    },
+    {
+      "id": "supplies-434-274",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1248,
+      "y": 2445
+    },
+    {
+      "id": "supplies-414-305",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1214,
+      "y": 2393
+    },
+    {
+      "id": "supplies-807-352",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "x": 1873,
+      "y": 2314
+    },
+    {
+      "id": "supplies-455-398",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "c7b22f01",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1283,
+      "y": 2237
+    },
+    {
+      "id": "supplies-m25-407",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 478,
+      "y": 2221
+    },
+    {
+      "id": "supplies-m86-472",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 375,
+      "y": 2113
+    },
+    {
+      "id": "supplies-361-505",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1126,
+      "y": 2057
+    },
+    {
+      "id": "supplies-552-506",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30,
+        "interloper": 5,
+        "misery": 5
+      },
+      "x": 1446,
+      "y": 2056
+    },
+    {
+      "id": "supplies-742-522",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1765,
+      "y": 2029
+    },
+    {
+      "id": "supplies-251-525",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "c7b22f01",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 941,
+      "y": 2024
+    },
+    {
+      "id": "supplies-546-553",
+      "type": "supplies",
+      "name": "Materials",
+      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+      "chance": 65,
+      "x": 1435,
+      "y": 1977
+    },
+    {
+      "id": "supplies-620-556",
+      "type": "supplies",
+      "name": "Car Battery",
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 54,
+        "stalker": 36,
+        "interloper": 6,
+        "misery": 6
+      },
+      "x": 1560,
+      "y": 1972
+    },
+    {
+      "id": "supplies-585-557",
+      "type": "supplies",
+      "name": "Reading",
+      "description": "1 of: Book, Newsprint. Up to 2 of them here.",
+      "chance": 94,
+      "x": 1500,
+      "y": 1970
+    },
+    {
+      "id": "supplies-578-563",
+      "type": "supplies",
+      "name": "Small Arms Handbook",
+      "x": 1490,
+      "y": 1961
+    },
+    {
+      "id": "supplies-612-563",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30,
+        "interloper": 5,
+        "misery": 5
+      },
+      "x": 1546,
+      "y": 1961
+    },
+    {
+      "id": "supplies-581-565",
+      "type": "supplies",
+      "name": "Newsprint Roll",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30
+      },
+      "x": 1494,
+      "y": 1958
+    },
+    {
+      "id": "supplies-581-565-2",
+      "type": "supplies",
+      "name": "Reading",
+      "description": "1 of: Book, Newsprint.",
+      "chance": 75,
+      "x": 1495,
+      "y": 1957
+    },
+    {
+      "id": "supplies-543-567",
+      "type": "supplies",
+      "name": "Materials",
+      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+      "chance": 65,
+      "x": 1430,
+      "y": 1954
+    },
+    {
+      "id": "supplies-253-574",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "e7744c4a",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 944,
+      "y": 1942
+    },
+    {
+      "id": "supplies-546-582",
+      "type": "supplies",
+      "name": "Materials",
+      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+      "chance": 65,
+      "x": 1435,
+      "y": 1928
+    },
+    {
+      "id": "supplies-m142-667",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 281,
+      "y": 1786
+    },
+    {
+      "id": "supplies-438-691",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "c7b22f01",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1254,
+      "y": 1746
+    },
+    {
+      "id": "supplies-520-727",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "x": 1391,
+      "y": 1686
+    },
+    {
+      "id": "supplies-397-745",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1185,
+      "y": 1655
+    },
+    {
+      "id": "supplies-559-783",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "f9a38a06",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1457,
+      "y": 1591
+    },
+    {
+      "id": "supplies-450-819",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "x": 1274,
+      "y": 1532
+    },
+    {
+      "id": "supplies-768-835",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1807,
+      "y": 1505
+    },
+    {
+      "id": "supplies-m137-844",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "x": 290,
+      "y": 1489
+    },
+    {
+      "id": "supplies-285-869",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "f9a38a06",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 998,
+      "y": 1447
+    },
+    {
+      "id": "supplies-225-972",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "f9a38a06",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 897,
+      "y": 1275
+    },
+    {
+      "id": "supplies-813-1033",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "random": {
+        "kind": "spots",
+        "group": "0ccb7e9f",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1883,
+      "y": 1172
+    },
+    {
+      "id": "supplies-389-1296",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1172,
+      "y": 731
+    },
+    {
+      "id": "supplies-765-1313",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "d00f3c77",
+        "of": 9,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1802,
+      "y": 703
+    },
+    {
+      "id": "timberwolf-m85-499",
+      "type": "timberwolf",
+      "name": "Timberwolves",
+      "description": "Spawn area, 40 m radius. Most at once: 4 in Pilgrim, Voyageur, Interloper; 5 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "9b29efed",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 11,
+      "x": 378,
+      "y": 2067
+    },
+    {
+      "id": "tool-585-567",
+      "type": "tool",
+      "name": "Prybar",
+      "random": {
+        "kind": "spots",
+        "group": "3320421f",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1500,
+      "y": 1954
+    },
+    {
+      "id": "tool-825-820",
+      "type": "tool",
+      "name": "Prybar",
+      "random": {
+        "kind": "spots",
+        "group": "3320421f",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1904,
+      "y": 1529
+    },
+    {
+      "id": "vehicle-825-448",
+      "type": "vehicle",
+      "name": "Rail Speeder",
+      "interior": "open-vehicle-825-448",
+      "x": 1904,
+      "y": 2152
+    },
+    {
+      "id": "vehicle-38-456",
+      "type": "vehicle",
+      "name": "Truck",
+      "interior": "open-vehicle-30-459",
+      "x": 583,
+      "y": 2140
+    },
+    {
+      "id": "vehicle-640-530",
+      "type": "vehicle",
+      "name": "Truck",
+      "interior": "open-vehicle-640-530",
+      "x": 1593,
+      "y": 2016
+    },
+    {
+      "id": "vehicle-620-554",
+      "type": "vehicle",
+      "name": "Truck",
+      "interior": "open-vehicle-620-554",
+      "x": 1560,
+      "y": 1975
+    },
+    {
+      "id": "vehicle-600-559",
+      "type": "vehicle",
+      "name": "Truck",
+      "interior": "open-vehicle-600-559",
+      "x": 1527,
+      "y": 1968
+    },
+    {
+      "id": "vehicle-839-653",
+      "type": "vehicle",
+      "name": "Truck",
+      "interior": "open-vehicle-839-653",
+      "x": 1928,
+      "y": 1809
+    },
+    {
+      "id": "wolf-802-263",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 5 m radius. Up to 1 at once.",
+      "chance": {
+        "pilgrim": 25,
+        "voyageur": 25,
+        "stalker": 38,
+        "interloper": 38,
+        "misery": 38
+      },
+      "x": 1865,
+      "y": 2463
+    },
+    {
+      "id": "wolf-223-350",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 60 m radius. Most at once: 2 in Pilgrim; 3 in Voyageur, Interloper; 4 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 895,
+      "y": 2317
+    },
+    {
+      "id": "wolf-806-464",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 20 m radius. Most at once: 1 in Pilgrim, Voyageur, Interloper; 2 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1872,
+      "y": 2127
+    },
+    {
+      "id": "wolf-m38-487",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 50 m radius. Most at once: 2 in Pilgrim, Voyageur, Interloper; 3 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "9b29efed",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 89,
+      "x": 456,
+      "y": 2087
+    },
+    {
+      "id": "wolf-286-542",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 40 m radius. Most at once: 1 in Pilgrim, Voyageur, Interloper; 2 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1000,
+      "y": 1995
+    },
+    {
+      "id": "wolf-505-550",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 30 m radius. Most at once: 2 in Pilgrim; 3 in Voyageur, Interloper; 4 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1367,
+      "y": 1983
+    },
+    {
+      "id": "wolf-632-562",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 30 m radius. Most at once: 2 in Pilgrim; 3 in Voyageur, Interloper; 4 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1580,
+      "y": 1961
+    },
+    {
+      "id": "wolf-656-567",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 40 m radius. Most at once: 1 in Pilgrim, Voyageur, Interloper; 2 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1621,
+      "y": 1954
+    },
+    {
+      "id": "wolf-330-598",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 40 m radius. Most at once: 1 in Pilgrim, Voyageur, Interloper; 2 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1073,
+      "y": 1901
+    },
+    {
+      "id": "wolf-839-657",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 30 m radius. Most at once: 1 in Pilgrim; 2 in Voyageur, Stalker, Interloper, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "77d880c1",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1927,
+      "y": 1804
+    },
+    {
+      "id": "wolf-298-663",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 30 m radius. Most at once: 2 in Pilgrim; 3 in Voyageur, Interloper; 4 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "42c1bc24",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1020,
+      "y": 1793
+    },
+    {
+      "id": "wolf-570-787",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 15 m radius. Up to 1 at once.",
+      "random": {
+        "kind": "spots",
+        "group": "77d880c1",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1476,
+      "y": 1585
+    },
+    {
+      "id": "wolf-745-947",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 40 m radius. Most at once: 1 in Pilgrim, Voyageur, Interloper; 2 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "77d880c1",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1770,
+      "y": 1316
+    },
+    {
+      "id": "wolf-162-1016",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 15 m radius. Up to 1 at once.",
+      "chance": {
+        "pilgrim": 40,
+        "voyageur": 40,
+        "stalker": 60,
+        "interloper": 60,
+        "misery": 60
+      },
+      "x": 791,
+      "y": 1202
+    },
+    {
+      "id": "wolf-547-1194",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 20 m radius. Up to 1 at once.",
+      "random": {
+        "kind": "spots",
+        "group": "77d880c1",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1437,
+      "y": 903
+    },
+    {
+      "id": "wolf-784-1319",
+      "type": "wolf",
+      "name": "Wolves",
+      "description": "Spawn area, 20 m radius. Most at once: 1 in Pilgrim, Voyageur, Interloper; 2 in Stalker, Misery.",
+      "random": {
+        "kind": "spots",
+        "group": "77d880c1",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1835,
+      "y": 692
+    },
+    {
+      "id": "wood-543-208",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1431,
+      "y": 2555
+    },
+    {
+      "id": "wood-536-211",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1419,
+      "y": 2551
+    },
+    {
+      "id": "wood-795-216",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-4 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1853,
+      "y": 2543
+    },
+    {
+      "id": "wood-549-218",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "x": 1441,
+      "y": 2538
+    },
+    {
+      "id": "wood-426-222",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1235,
+      "y": 2532
+    },
+    {
+      "id": "wood-429-223",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1240,
+      "y": 2531
+    },
+    {
+      "id": "wood-528-225",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "x": 1406,
+      "y": 2528
+    },
+    {
+      "id": "wood-428-225",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "description": "2 of them here.",
+      "x": 1238,
+      "y": 2528
+    },
+    {
+      "id": "wood-558-230",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1456,
+      "y": 2520
+    },
+    {
+      "id": "wood-805-235",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-3 within 5 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1870,
+      "y": 2510
+    },
+    {
+      "id": "wood-555-249",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1451,
+      "y": 2487
+    },
+    {
+      "id": "wood-544-250",
+      "type": "wood",
+      "name": "Stick",
+      "description": "2 of them here.",
+      "x": 1433,
+      "y": 2486
+    },
+    {
+      "id": "wood-805-251",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 5 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1870,
+      "y": 2483
+    },
+    {
+      "id": "wood-570-253",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1476,
+      "y": 2480
+    },
+    {
+      "id": "wood-596-255",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "x": 1520,
+      "y": 2477
+    },
+    {
+      "id": "wood-598-256",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "x": 1522,
+      "y": 2475
+    },
+    {
+      "id": "wood-597-264",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1522,
+      "y": 2461
+    },
+    {
+      "id": "wood-551-265",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "x": 1444,
+      "y": 2461
+    },
+    {
+      "id": "wood-797-267",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-3 within 5 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1856,
+      "y": 2456
+    },
+    {
+      "id": "wood-601-271",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "x": 1527,
+      "y": 2450
+    },
+    {
+      "id": "wood-240-289",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 923,
+      "y": 2420
+    },
+    {
+      "id": "wood-463-294",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 13 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1296,
+      "y": 2411
+    },
+    {
+      "id": "wood-379-314",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1156,
+      "y": 2379
+    },
+    {
+      "id": "wood-384-319",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 15-20 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1164,
+      "y": 2370
+    },
+    {
+      "id": "wood-713-325",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1716,
+      "y": 2359
+    },
+    {
+      "id": "wood-742-336",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1763,
+      "y": 2341
+    },
+    {
+      "id": "wood-759-345",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1792,
+      "y": 2326
+    },
+    {
+      "id": "wood-303-346",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 8-10 within 70 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1028,
+      "y": 2324
+    },
+    {
+      "id": "wood-447-349",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1269,
+      "y": 2319
+    },
+    {
+      "id": "wood-765-352",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1803,
+      "y": 2315
+    },
+    {
+      "id": "wood-777-355",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "x": 1823,
+      "y": 2309
+    },
+    {
+      "id": "wood-786-357",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "x": 1838,
+      "y": 2306
+    },
+    {
+      "id": "wood-809-357",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "x": 1877,
+      "y": 2306
+    },
+    {
+      "id": "wood-807-359",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "x": 1873,
+      "y": 2303
+    },
+    {
+      "id": "wood-568-359",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1472,
+      "y": 2303
+    },
+    {
+      "id": "wood-256-370",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 949,
+      "y": 2284
+    },
+    {
+      "id": "wood-m47-375",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 1-1 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 441,
+      "y": 2276
+    },
+    {
+      "id": "wood-245-379",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 15-20 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 931,
+      "y": 2269
+    },
+    {
+      "id": "wood-172-379",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 808,
+      "y": 2269
+    },
+    {
+      "id": "wood-43-404",
+      "type": "wood",
+      "name": "Branch and Cedar Limb",
+      "description": "Branch: Scatter spot: 3-5 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 591,
+      "y": 2227
+    },
+    {
+      "id": "wood-805-430",
+      "type": "wood",
+      "name": "Fir Limb and Stick",
+      "description": "Fir Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1870,
+      "y": 2183
+    },
+    {
+      "id": "wood-m41-448",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 3-4 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 451,
+      "y": 2153
+    },
+    {
+      "id": "wood-m45-451",
+      "type": "wood",
+      "name": "Branch and Fir Limb",
+      "description": "Branch: Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-1 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 445,
+      "y": 2149
+    },
+    {
+      "id": "wood-m46-455",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 6-9 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 443,
+      "y": 2141
+    },
+    {
+      "id": "wood-451-455",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1277,
+      "y": 2141
+    },
+    {
+      "id": "wood-559-457",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1458,
+      "y": 2138
+    },
+    {
+      "id": "wood-558-460",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1456,
+      "y": 2133
+    },
+    {
+      "id": "wood-459-463",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 6-9 within 50 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1290,
+      "y": 2127
+    },
+    {
+      "id": "wood-463-472",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 15-20 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1296,
+      "y": 2114
+    },
+    {
+      "id": "wood-457-473",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1286,
+      "y": 2111
+    },
+    {
+      "id": "wood-592-488",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 9 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-3 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1513,
+      "y": 2085
+    },
+    {
+      "id": "wood-796-489",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1854,
+      "y": 2085
+    },
+    {
+      "id": "wood-192-492",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 8-10 within 70 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 15-20 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 842,
+      "y": 2079
+    },
+    {
+      "id": "wood-190-496",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 8-12 within 70 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 838,
+      "y": 2073
+    },
+    {
+      "id": "wood-617-496",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 9 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1554,
+      "y": 2072
+    },
+    {
+      "id": "wood-817-497",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 9 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1891,
+      "y": 2071
+    },
+    {
+      "id": "wood-620-501",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 7 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1559,
+      "y": 2065
+    },
+    {
+      "id": "wood-68-501",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 3-5 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 634,
+      "y": 2064
+    },
+    {
+      "id": "wood-194-502",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 846,
+      "y": 2063
+    },
+    {
+      "id": "wood-65-503",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 18 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 628,
+      "y": 2061
+    },
+    {
+      "id": "wood-700-511",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-3 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1694,
+      "y": 2048
+    },
+    {
+      "id": "wood-588-516",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "description": "3 of them here.",
+      "x": 1505,
+      "y": 2040
+    },
+    {
+      "id": "wood-504-521",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 1-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1365,
+      "y": 2032
+    },
+    {
+      "id": "wood-744-524",
+      "type": "wood",
+      "name": "Fir Limb and Stick",
+      "description": "Fir Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-3 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1767,
+      "y": 2025
+    },
+    {
+      "id": "wood-656-528",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1621,
+      "y": 2019
+    },
+    {
+      "id": "wood-67-536",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 4-6 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 632,
+      "y": 2005
+    },
+    {
+      "id": "wood-47-555",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 4-6 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 599,
+      "y": 1974
+    },
+    {
+      "id": "wood-680-560",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1660,
+      "y": 1966
+    },
+    {
+      "id": "wood-m20-567",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-2 within 11 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 486,
+      "y": 1954
+    },
+    {
+      "id": "wood-664-570",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "description": "Up to 2 of them here.",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 70,
+        "stalker": 51,
+        "interloper": 10,
+        "misery": 10
+      },
+      "x": 1634,
+      "y": 1949
+    },
+    {
+      "id": "wood-26-574",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 564,
+      "y": 1942
+    },
+    {
+      "id": "wood-626-580",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-1 within 9 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1570,
+      "y": 1932
+    },
+    {
+      "id": "wood-831-587",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1914,
+      "y": 1920
+    },
+    {
+      "id": "wood-599-592",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-1 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1525,
+      "y": 1911
+    },
+    {
+      "id": "wood-759-598",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1792,
+      "y": 1902
+    },
+    {
+      "id": "wood-650-600",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-3 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1610,
+      "y": 1899
+    },
+    {
+      "id": "wood-687-600",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1671,
+      "y": 1899
+    },
+    {
+      "id": "wood-446-602",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1267,
+      "y": 1894
+    },
+    {
+      "id": "wood-m16-604",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 4-6 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 492,
+      "y": 1891
+    },
+    {
+      "id": "wood-453-606",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 20-25 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1279,
+      "y": 1888
+    },
+    {
+      "id": "wood-548-612",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1438,
+      "y": 1879
+    },
+    {
+      "id": "wood-208-623",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 6-9 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 868,
+      "y": 1860
+    },
+    {
+      "id": "wood-834-634",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1918,
+      "y": 1841
+    },
+    {
+      "id": "wood-212-635",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 15-20 within 45 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 876,
+      "y": 1840
+    },
+    {
+      "id": "wood-570-636",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1476,
+      "y": 1837
+    },
+    {
+      "id": "wood-868-647",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 9 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1976,
+      "y": 1819
+    },
+    {
+      "id": "wood-m39-665",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 455,
+      "y": 1789
+    },
+    {
+      "id": "wood-m92-682",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 6-9 within 55 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 366,
+      "y": 1761
+    },
+    {
+      "id": "wood-444-685",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 9-12 within 110 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1265,
+      "y": 1756
+    },
+    {
+      "id": "wood-m104-686",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 20-25 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 345,
+      "y": 1754
+    },
+    {
+      "id": "wood-441-686",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 10-15 within 110 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1260,
+      "y": 1753
+    },
+    {
+      "id": "wood-m84-687",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 3-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 380,
+      "y": 1753
+    },
+    {
+      "id": "wood-386-691",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1168,
+      "y": 1745
+    },
+    {
+      "id": "wood-m96-702",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-4 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 359,
+      "y": 1728
+    },
+    {
+      "id": "wood-822-709",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 2-3 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1898,
+      "y": 1715
+    },
+    {
+      "id": "wood-396-739",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 15-20 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1184,
+      "y": 1666
+    },
+    {
+      "id": "wood-573-745",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1481,
+      "y": 1656
+    },
+    {
+      "id": "wood-571-749",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1478,
+      "y": 1649
+    },
+    {
+      "id": "wood-m59-758",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 421,
+      "y": 1633
+    },
+    {
+      "id": "wood-542-765",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1429,
+      "y": 1622
+    },
+    {
+      "id": "wood-779-789",
+      "type": "wood",
+      "name": "Branch, Fir Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-2 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1825,
+      "y": 1581
+    },
+    {
+      "id": "wood-288-794",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 10-15 within 45 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1002,
+      "y": 1573
+    },
+    {
+      "id": "wood-282-796",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 3-5 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 992,
+      "y": 1570
+    },
+    {
+      "id": "wood-288-798",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 6-9 within 40 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1003,
+      "y": 1566
+    },
+    {
+      "id": "wood-m168-805",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 1-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 237,
+      "y": 1554
+    },
+    {
+      "id": "wood-795-806",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1853,
+      "y": 1553
+    },
+    {
+      "id": "wood-m144-812",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 2-3 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 278,
+      "y": 1543
+    },
+    {
+      "id": "wood-m159-815",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 10-15 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 253,
+      "y": 1538
+    },
+    {
+      "id": "wood-466-829",
+      "type": "wood",
+      "name": "Fir Limb and Stick",
+      "description": "Fir Limb: Scatter spot: 1-1 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1302,
+      "y": 1515
+    },
+    {
+      "id": "wood-427-841",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 13 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1237,
+      "y": 1494
+    },
+    {
+      "id": "wood-758-853",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1791,
+      "y": 1474
+    },
+    {
+      "id": "wood-571-865",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1477,
+      "y": 1453
+    },
+    {
+      "id": "wood-m106-871",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 342,
+      "y": 1444
+    },
+    {
+      "id": "wood-387-876",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1169,
+      "y": 1435
+    },
+    {
+      "id": "wood-m100-891",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 2-2 within 11 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 353,
+      "y": 1411
+    },
+    {
+      "id": "wood-744-892",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1767,
+      "y": 1408
+    },
+    {
+      "id": "wood-m97-898",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 357,
+      "y": 1399
+    },
+    {
+      "id": "wood-732-899",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1747,
+      "y": 1397
+    },
+    {
+      "id": "wood-301-903",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1024,
+      "y": 1391
+    },
+    {
+      "id": "wood-760-909",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 9 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 2-2 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 6 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1794,
+      "y": 1379
+    },
+    {
+      "id": "wood-305-910",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1031,
+      "y": 1379
+    },
+    {
+      "id": "wood-798-915",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1858,
+      "y": 1370
+    },
+    {
+      "id": "wood-780-946",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-2 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1828,
+      "y": 1318
+    },
+    {
+      "id": "wood-783-948",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-3 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "x": 1833,
+      "y": 1315
+    },
+    {
+      "id": "wood-677-949",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "description": "2 of them here.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1655,
+      "y": 1313
+    },
+    {
+      "id": "wood-796-970",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1854,
+      "y": 1279
+    },
+    {
+      "id": "wood-800-971",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1861,
+      "y": 1276
+    },
+    {
+      "id": "wood-683-985",
+      "type": "wood",
+      "name": "Branch, Fir Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-3 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1665,
+      "y": 1253
+    },
+    {
+      "id": "wood-733-999",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 2-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here. Stick: Scatter spot: 1-3 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1749,
+      "y": 1229
+    },
+    {
+      "id": "wood-696-1023",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1688,
+      "y": 1190
+    },
+    {
+      "id": "wood-742-1025",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1765,
+      "y": 1186
+    },
+    {
+      "id": "wood-187-1027",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 833,
+      "y": 1182
+    },
+    {
+      "id": "wood-33-1034",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 574,
+      "y": 1170
+    },
+    {
+      "id": "wood-37-1036",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-1 within 13 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 582,
+      "y": 1167
+    },
+    {
+      "id": "wood-805-1039",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1871,
+      "y": 1163
+    },
+    {
+      "id": "wood-795-1044",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1854,
+      "y": 1153
+    },
+    {
+      "id": "wood-51-1045",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 11 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 605,
+      "y": 1152
+    },
+    {
+      "id": "wood-807-1047",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-1 within 17 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1873,
+      "y": 1149
+    },
+    {
+      "id": "wood-844-1050",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 9 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1936,
+      "y": 1144
+    },
+    {
+      "id": "wood-656-1051",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1620,
+      "y": 1142
+    },
+    {
+      "id": "wood-828-1055",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 1-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1909,
+      "y": 1135
+    },
+    {
+      "id": "wood-639-1106",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1592,
+      "y": 1049
+    },
+    {
+      "id": "wood-678-1135",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1657,
+      "y": 1002
+    },
+    {
+      "id": "wood-678-1138",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1657,
+      "y": 996
+    },
+    {
+      "id": "wood-663-1157",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1631,
+      "y": 964
+    },
+    {
+      "id": "wood-496-1168",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1351,
+      "y": 946
+    },
+    {
+      "id": "wood-495-1178",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "description": "2 of them here.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1350,
+      "y": 929
+    },
+    {
+      "id": "wood-513-1194",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1380,
+      "y": 903
+    },
+    {
+      "id": "wood-568-1195",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1473,
+      "y": 901
+    },
+    {
+      "id": "wood-443-1203",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1263,
+      "y": 887
+    },
+    {
+      "id": "wood-440-1207",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1259,
+      "y": 880
+    },
+    {
+      "id": "wood-660-1216",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 2-3 within 8 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1627,
+      "y": 865
+    },
+    {
+      "id": "wood-561-1253",
+      "type": "wood",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1461,
+      "y": 804
+    },
+    {
+      "id": "wood-498-1261",
+      "type": "wood",
+      "name": "Fir Limb and Stick",
+      "description": "Fir Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1355,
+      "y": 790
+    },
+    {
+      "id": "wood-510-1281",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1375,
+      "y": 757
+    },
+    {
+      "id": "wood-743-1281",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1766,
+      "y": 756
+    },
+    {
+      "id": "wood-509-1284",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1373,
+      "y": 751
+    },
+    {
+      "id": "wood-678-1289",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 13 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1658,
+      "y": 743
+    },
+    {
+      "id": "wood-774-1302",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-3 within 35 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1818,
+      "y": 721
+    },
+    {
+      "id": "wood-468-1303",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1304,
+      "y": 720
+    },
+    {
+      "id": "wood-770-1303",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1812,
+      "y": 720
+    },
+    {
+      "id": "wood-398-1304",
+      "type": "wood",
+      "name": "Fir Limb",
+      "description": "Scatter spot: 2-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1188,
+      "y": 718
+    },
+    {
+      "id": "wood-520-1319",
+      "type": "wood",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 2-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1393,
+      "y": 692
+    },
+    {
+      "id": "wood-565-1339",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1468,
+      "y": 660
+    },
+    {
+      "id": "wood-652-1360",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1614,
+      "y": 623
+    },
+    {
+      "id": "wood-561-1366",
+      "type": "wood",
+      "name": "Branch, Fir Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1460,
+      "y": 614
+    },
+    {
+      "id": "wood-723-1386",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1732,
+      "y": 580
+    },
+    {
+      "id": "wood-724-1387",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "description": "2 of them here.",
+      "random": {
+        "kind": "spots",
+        "group": "08a4552d",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1734,
+      "y": 579
+    },
+    {
+      "id": "wood-747-1420",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-3 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1772,
+      "y": 524
+    },
+    {
+      "id": "wood-744-1424",
+      "type": "wood",
+      "name": "Cedar Limb",
+      "description": "Scatter spot: 2-3 within 35 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "x": 1768,
+      "y": 517
+    },
+    {
+      "id": "wood-697-1426",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1689,
+      "y": 514
+    },
+    {
+      "id": "wood-700-1428",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1694,
+      "y": 511
+    },
+    {
+      "id": "wood-702-1481",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 1-3 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1697,
+      "y": 422
+    },
+    {
+      "id": "wood-649-1482",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1609,
+      "y": 420
+    },
+    {
+      "id": "wood-651-1579",
+      "type": "wood",
+      "name": "Branch",
+      "description": "Scatter spot: 1-1 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "x": 1611,
+      "y": 257
+    },
+    {
+      "id": "wood-643-1581",
+      "type": "wood",
+      "name": "Stick",
+      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1598,
+      "y": 253
+    },
+    {
+      "id": "wood-685-1620",
+      "type": "wood",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "x": 1668,
+      "y": 187
+    },
+    {
+      "id": "building-253-575",
+      "type": "building",
+      "name": "Hunter's Blind",
+      "interior": "open-building-253-575",
+      "x": 944,
+      "y": 1941
+    },
+    {
+      "id": "building-667-567",
+      "type": "building",
+      "name": "Security Hut",
+      "interior": "open-building-667-567",
+      "x": 1639,
+      "y": 1953
+    },
+    {
+      "id": "vehicle-822-458",
+      "type": "vehicle",
+      "name": "Truck",
+      "interior": "open-vehicle-822-458",
+      "x": 1899,
+      "y": 2137
+    },
+    {
+      "id": "vehicle-38-456-2",
+      "type": "vehicle",
+      "name": "Car",
+      "interior": "open-vehicle-38-456",
+      "x": 583,
+      "y": 2140
+    },
+    {
+      "id": "cave-796-174",
+      "type": "cave",
+      "name": "Tunnel",
+      "interior": "open-cave-796-174",
+      "x": 1855,
+      "y": 2613
+    }
+  ],
+  "places": [
+    {
+      "name": "Maintenance Yard",
+      "x": 1499,
+      "y": 1996
+    },
+    {
+      "name": "Hunting Lodge",
+      "x": 572,
+      "y": 2126
+    },
+    {
+      "name": "Landslide",
+      "x": 1640,
+      "y": 907
+    },
+    {
+      "name": "Broken Bridge",
+      "x": 1889,
+      "y": 2265
+    },
+    {
+      "name": "Locomotive Engine",
+      "x": 1895,
+      "y": 1532
+    },
+    {
+      "name": "Hunter's Blind",
+      "x": 945,
+      "y": 1941
+    },
+    {
+      "name": "Rickety Foot Bridge",
+      "x": 978,
+      "y": 1316
+    }
+  ]
+}

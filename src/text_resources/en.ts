@@ -1,6 +1,7 @@
 import { FloorKind } from '../enums/FloorKind';
 import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
+import { FilterPreset } from '../enums/FilterPreset';
 import { ImportProblem } from '../enums/ImportProblem';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
@@ -10,6 +11,7 @@ import { OfflineState } from '../enums/OfflineState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { legalText } from './legal';
 
 /** A number from the game, for the modes listed (none: every mode). */
 interface RandomCountText {
@@ -31,12 +33,11 @@ const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 export const en = {
   app: {
-    disclaimer:
-      'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',
-    trademark:
-      'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
-    analytics:
-      'Visits are counted with Cloudflare Web Analytics. It does not collect personal data.',
+    disclaimer: legalText.disclaimer,
+    trademark: legalText.trademark,
+    dataUse:
+      'This site counts visits with Cloudflare Web Analytics, without cookies. What you add to the map is saved only in your browser.',
+    legalNotice: legalText.title,
     noRegions: 'No regions available.',
   },
   welcome: {
@@ -68,6 +69,7 @@ export const en = {
       'The map could not be loaded. Check your connection, then reload the page. Without internet, only saved maps open.',
     markerCount: (markers: number) =>
       `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
+    markerGroup: (type: string, markers: number) => `${type}: ${markers} here, zoom in`,
     markerKeys: 'Markers. Move between them with the arrow keys.',
   },
   sidebar: {
@@ -85,6 +87,13 @@ export const en = {
     count: (found: number, total: number) => (total === 0 ? '0' : `${found}/${total}`),
     region: 'Region',
     markers: 'Legend',
+    presets: 'Show only',
+    presetNames: {
+      [FilterPreset.ShelterAndTravel]: 'Shelter and travel',
+      [FilterPreset.Loot]: 'Loot',
+      [FilterPreset.Hunting]: 'Hunting',
+      [FilterPreset.Gathering]: 'Gathering',
+    } satisfies Record<FilterPreset, string>,
     showRandom: 'Random spots',
     ropeKey: 'Rope climbs: the rope joins the top and the bottom',
     ropeInPlace: 'Rope in place',
@@ -94,8 +103,18 @@ export const en = {
     mode: 'Difficulty',
     allModes: 'All modes',
   },
+  connections: {
+    title: 'Regions and exits',
+    exits: (count: number) => `${count} ${count === 1 ? 'exit' : 'exits'} to other regions`,
+    show: 'show all',
+    hint: 'Choose an exit to see it on the map, or a region to go there.',
+    leadsTo: 'Leads to',
+    open: (region: string) => `Go to ${region}`,
+    noMap: (region: string) => `Leads to ${region} (no map here yet)`,
+    through: (passages: readonly string[]) => `Through ${passages.join(', ')}`,
+  },
   search: {
-    label: 'Search markers',
+    label: 'Search the map',
     /** Shown instead of results. */
     empty: {
       [LoadState.Loading]: 'Getting the search ready…',
@@ -104,8 +123,25 @@ export const en = {
         'The search could not be loaded. Check your connection, then reload the page.',
     } satisfies Record<LoadState, string>,
     resultDetail: (type: string, region: string) => `${type}, ${region}`,
+    place: 'Place',
+    itemDetail: (containers: number, region: string) =>
+      `Show on the map: ${containers} ${containers === 1 ? 'container' : 'containers'}, ${region}`,
+    /** `item` is what was searched for, `where` the building and region. */
+    containerDetail: (item: string, chance: string, where: readonly string[], isMaybe: boolean) =>
+      [`${item} ${chance}`, ...where, ...(isMaybe ? ['may not be there'] : [])].join(', '),
+    inside: (building: string) => `inside ${building}`,
     indoorDetail: (type: string, building: string, region: string) =>
       `${type}, inside ${building}, ${region}`,
+  },
+  highlight: {
+    containers: (item: string, containers: number) =>
+      containers === 0
+        ? `${item}: no containers on this map`
+        : `${item}: ${containers} ${containers === 1 ? 'container' : 'containers'} can hold it`,
+    /** `spots` are those that the game picks from. One can have several markers, or none on the map. */
+    group: (name: string, markers: number, spots: number) =>
+      `${name}: ${markers} markers in ${spots} possible spots`,
+    clear: 'Show all markers again',
   },
   runs: {
     label: 'Run',
@@ -210,6 +246,7 @@ export const en = {
     mapDetails: 'On the map',
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
+    groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {
       [MapBrightness.Normal]: 'Normal',
@@ -276,6 +313,7 @@ export const en = {
   marker: {
     edit: 'Edit',
     hideType: 'Hide this type',
+    showGroup: 'Show all possible spots',
     addNote: 'Add note',
     editNote: 'Edit note',
     note: (note: string) => `Your note: ${note}`,
@@ -318,6 +356,8 @@ export const en = {
   },
   interior: {
     lookInside: 'Look inside',
+    goOutside: 'Go outside',
+    goThrough: 'Go through',
     contents: (things: number, floors: number) =>
       `Markers inside: ${things}${floors > 1 ? `, on ${floors} floors` : ''}`,
     label: (building: string) => `Inside: ${building}`,
@@ -380,6 +420,8 @@ export const en = {
     [MarkerType.Supplies]: 'Crafting supplies',
     [MarkerType.Campfire]: 'Campfire',
     [MarkerType.Stove]: 'Stove',
+    [MarkerType.SnowShelter]: 'Snow shelter',
+    [MarkerType.RecoveryCamp]: 'Recovery camp',
     [MarkerType.Acorns]: 'Acorns',
     [MarkerType.Breakdown]: 'Break down',
     [MarkerType.Stone]: 'Stones',
@@ -393,6 +435,8 @@ export const en = {
     [MarkerType.Wood]: 'Wood',
     [MarkerType.Coal]: 'Coal',
     [MarkerType.FishingSpot]: 'Fishing spot',
+    [MarkerType.Beachcombing]: 'Beachcombing',
+    [MarkerType.Water]: 'Water',
     [MarkerType.Deer]: 'Deer',
     [MarkerType.Rabbit]: 'Rabbit',
     [MarkerType.Wolf]: 'Wolf',
@@ -403,10 +447,13 @@ export const en = {
     [MarkerType.PlayerSpawn]: 'Player spawn',
     [MarkerType.RegionTransition]: 'Region transition',
     [MarkerType.RopeClimb]: 'Rope climb',
+    [MarkerType.CliffClimb]: 'Cliff climb',
+    [MarkerType.WeakIce]: 'Weak ice',
     [MarkerType.Door]: 'Door',
     [MarkerType.Landmark]: 'Landmark',
     [MarkerType.Cairn]: 'Cairn',
     [MarkerType.Collectible]: 'Collectible',
+    [MarkerType.Machine]: 'Machine',
     [MarkerType.Transmitter]: 'Transmitter',
   } satisfies Record<MarkerType, string>,
   modes: {

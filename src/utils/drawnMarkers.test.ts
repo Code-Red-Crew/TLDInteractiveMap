@@ -41,3 +41,18 @@ test('carries what changes the look of a marker', () => {
   expect(drawn?.isFound).toBe(true);
   expect(drawn?.look).toMatchObject({ size: 38, isRandom: true, isSelected: true, isOwn: false });
 });
+
+test('markers that are not highlighted are faded and lie below, but not the open one', () => {
+  const lower: Marker = { ...cave, id: 'lower', name: 'Lower cave', y: 90 };
+  const drawn = drawnMarkers([cave, lower, rope], {
+    ...state,
+    selectedId: 'rope',
+    highlightedIds: new Set(['cave']),
+  });
+  expect(drawn.map(({ name, isFaded }) => [name, isFaded])).toEqual([
+    ['Lower cave', true],
+    ['Cave', false],
+    ['Rope, bottom', false],
+    ['Rope', false],
+  ]);
+});

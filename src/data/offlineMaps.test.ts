@@ -11,6 +11,7 @@ const summary = (version: string): RegionSummary => ({
   dataSrc: `data/lake.json?v=${version}`,
   version,
   bytes: 1,
+  exits: [],
 });
 const ignore = () => {};
 

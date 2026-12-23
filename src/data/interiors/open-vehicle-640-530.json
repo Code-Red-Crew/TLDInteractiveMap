@@ -1,0 +1,109 @@
+{
+  "id": "open-vehicle-640-530",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-640-530/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-6398-5301",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "clothing-6392-5305",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 60,
+          "x": 55,
+          "y": 141
+        },
+        {
+          "id": "collectible-6402-5310",
+          "type": "collectible",
+          "name": "Memento Key",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "id": "collectible-6400-5309",
+          "type": "collectible",
+          "name": "Note",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 100,
+          "y": 128
+        },
+        {
+          "id": "container-6401-5283",
+          "type": "container",
+          "name": "Plastic Container",
+          "chance": 50,
+          "loot": "plastic-box-501c29",
+          "x": 78,
+          "y": 254
+        },
+        {
+          "id": "container-6401-5313",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4a1b78",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-6398-5312",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 50,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "supplies-6390-5321",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        },
+        {
+          "id": "tool-6404-5274",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "group": "3320421f",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 82,
+          "y": 303
+        }
+      ]
+    }
+  ]
+}

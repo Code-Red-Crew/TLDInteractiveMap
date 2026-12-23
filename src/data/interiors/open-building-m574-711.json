@@ -1,0 +1,92 @@
+{
+  "id": "open-building-m574-711",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m574-711/ground.svg",
+        "width": 188,
+        "height": 176
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m5728-7097",
+          "type": "ammunition",
+          "name": "Rifle Shell Casing",
+          "description": "Up to 5 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 100,
+            "voyageur": 99,
+            "stalker": 93
+          },
+          "x": 150,
+          "y": 78
+        },
+        {
+          "id": "container-m5743-7092",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 75,
+          "loot": "first-aid-kit-35e2f6",
+          "x": 112,
+          "y": 143
+        },
+        {
+          "id": "fire-and-light-m5730-7113",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "random": {
+            "kind": "spots",
+            "group": "1d7443e9",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "x": 88,
+          "y": 27
+        },
+        {
+          "id": "food-m5749-7110",
+          "type": "food",
+          "name": "Tin of Coffee",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 27,
+          "y": 99
+        },
+        {
+          "id": "hatchet-m5734-7114",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "27e0a2ac",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 69,
+          "y": 32
+        }
+      ]
+    }
+  ]
+}

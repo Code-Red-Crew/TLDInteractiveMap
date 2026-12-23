@@ -1,0 +1,39 @@
+{
+  "id": "open-cave-64-m90",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-64-m90/ground.svg",
+        "width": 1562,
+        "height": 1231
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "door-466-m1156",
+          "type": "door",
+          "name": "Way out",
+          "x": 197,
+          "y": 1084
+        },
+        {
+          "id": "door-864-m822",
+          "type": "door",
+          "name": "To Blackrock",
+          "x": 1192,
+          "y": 248,
+          "opens": {
+            "name": "Blackrock",
+            "place": {
+              "region": "blackrock",
+              "marker": "region-transition-m345-m983"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

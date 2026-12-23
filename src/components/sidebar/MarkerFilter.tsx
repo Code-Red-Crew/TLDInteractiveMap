@@ -5,6 +5,7 @@ import type { MarkerType } from '../../enums/MarkerType';
 import { text } from '../../text_resources';
 import { typesInGroupWithMarkers } from '../../utils/markers';
 import { MarkerGroupFilter } from './MarkerGroupFilter';
+import { PresetButtons } from './PresetButtons';
 
 interface MarkerFilterProps {
   markers: readonly Marker[];
@@ -51,6 +52,11 @@ export function MarkerFilter({
           {text.sidebar.hideAllShort}
         </button>
       </div>
+      <PresetButtons
+        listed={groups.flatMap(({ types }) => types)}
+        visible={visible}
+        onReplace={onReplace}
+      />
       {groups.map(({ group, types }) => (
         <MarkerGroupFilter
           key={group}

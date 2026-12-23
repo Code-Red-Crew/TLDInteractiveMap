@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
+import { LEGAL_PATH } from '../src/constants/url';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { REGION_COUNT } from './gameRegions';
 import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 import { startSiteServer } from './siteServer';
@@ -59,9 +61,9 @@ test('opens a saved map without internet, with search and saved progress', async
   await page.goto(site.url + selectionSearch(region.id, 'east-tunnel'));
   await expect(page.locator('.leaflet-popup-content')).toContainText('East tunnel');
   await openSidebar(page);
-  await page.getByRole('combobox', { name: text.search.label }).fill('deer clearing');
+  await page.getByRole('combobox', { name: text.search.label }).fill('deer hollow');
   await page.getByRole('listbox', { name: text.search.label }).getByRole('option').click();
-  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer clearing');
+  await expect(page.locator('.leaflet-popup-content')).toContainText('Deer hollow');
 
   // So does the page of the region that search engines list.
   await page.goto(`${site.url}${region.id}/`);
@@ -105,6 +107,13 @@ test('offers a new version and reloads only when asked', async ({ page }) => {
   await expect(notice(page)).toHaveCount(0);
 });
 
+test('the stored site opens the legal notice, not the map in its place', async ({ page }) => {
+  await openAndStore(page, site.url + selectionSearch(region.id));
+  await site.stop();
+  await page.goto(site.url + LEGAL_PATH);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.app.legalNotice);
+});
+
 test('can be installed', async ({ page }) => {
   await page.goto(site.url);
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
@@ -123,7 +132,7 @@ test('can be installed', async ({ page }) => {
 test('stores only the maps that the player chooses, until they are removed', async ({ page }) => {
   await openAndStore(page, site.url + selectionSearch(region.id));
   await saveMap(page, region.name);
-  const summary = page.getByText(offline.summary(1, 3));
+  const summary = page.getByText(offline.summary(1, REGION_COUNT));
   await expect(summary).toBeVisible();
 
   // The choice is still there on the next visit, and another map was never stored.

@@ -1,5 +1,5 @@
 import { CRS } from 'leaflet';
-import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MapContainer, Pane, ZoomControl } from 'react-leaflet';
 import { LABEL_PANE } from '../../constants/labels';
 import { MAX_ZOOM, MIN_ZOOM, POPUP_PAN_PADDING_BOTTOM_RIGHT, ZOOM_SNAP } from '../../constants/map';
@@ -20,12 +20,13 @@ import { MapLoading } from './MapLoading';
 import { MapOverlay } from './MapOverlay';
 import { MapRotation } from './MapRotation';
 import { MarkerCanvas } from './MarkerCanvas';
-import { MarkerPopup, type LookInside } from './MarkerPopup';
+import { MarkerPopup, type ExitLinks, type GoThrough, type LookInside } from './MarkerPopup';
 import { PanLimits } from './PanLimits';
 import { PaperGrain } from './PaperGrain';
 import { RegionImage } from './RegionImage';
 import { RotationControls, type RotationButtons } from './RotationControls';
 import { SmoothZoom } from './SmoothZoom';
+import { StartView } from './StartView';
 
 interface MapViewProps {
   region: Pick<Region, 'id' | 'image'>;
@@ -34,12 +35,15 @@ interface MapViewProps {
   /** The markers to show. */
   markers: readonly Marker[];
   selected: Marker | undefined;
+  /** The other markers are faded. Undefined: none is. */
+  highlightedIds: ReadonlySet<string> | undefined;
   /** The details of the open marker are shown outside the map. */
   hidePopup?: boolean;
   /** Screen pixels that an open popup keeps free on the right side of the map. */
   popupRoomRight?: number;
   foundIds: ReadonlySet<string>;
   iconSize: IconSize;
+  groupMarkers: boolean;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
   /** What containers can hold. */
@@ -57,11 +61,15 @@ interface MapViewProps {
   onClose: () => void;
   onToggleFound: (regionId: string, markerId: string) => void;
   onEdit: (editor: Editor) => void;
+  /** Left out when the open marker has no random group with others. */
+  onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
   /** The inside of the open marker's building. */
   interior?: Interior;
   onLookInside?: LookInside;
+  exitLinks?: ExitLinks;
+  onGoThrough?: GoThrough;
   /** Something lies over the whole map: it cannot be used or focused. */
   isCovered?: boolean;
   /** What is written on the map, under the markers. */
@@ -82,10 +90,12 @@ export function MapView({
   dataState = LoadState.Ready,
   markers,
   selected,
+  highlightedIds,
   hidePopup = false,
   popupRoomRight = POPUP_PAN_PADDING_BOTTOM_RIGHT.x,
   foundIds,
   iconSize,
+  groupMarkers,
   notes,
   loot,
   mode,
@@ -97,10 +107,13 @@ export function MapView({
   onClose,
   onToggleFound,
   onEdit,
+  onShowGroup,
   onHideType,
   onReport,
   interior,
   onLookInside,
+  exitLinks,
+  onGoThrough,
   isCovered = false,
   labels,
   children,
@@ -111,15 +124,19 @@ export function MapView({
   const [imageState, setImageState] = useState(LoadState.Loading);
   const [areTilesLoading, setTilesLoading] = useState(false);
 
-  // Read by the CSS that turns the map and keeps its markers and popups upright.
-  useLayoutEffect(() => {
-    frame?.style.setProperty('--map-rotation', `${rotation}deg`);
-    frame?.style.setProperty('--marker-icon-pixels', `${ICON_PIXELS[iconSize]}px`);
-  }, [frame, rotation, iconSize]);
-
   return (
     // Leaflet's styles for its controls look for the second class, which it only gives the map itself.
-    <div ref={setFrame} className="map-frame leaflet-touch" inert={isCovered}>
+    <div
+      ref={setFrame}
+      className="map-frame leaflet-touch"
+      inert={isCovered}
+      // Read by the CSS that turns the map and keeps its markers and popups upright. Here, and not in an effect, so
+      // a new map starts turned instead of swinging round from north.
+      style={{
+        '--map-rotation': `${rotation}deg`,
+        '--marker-icon-pixels': `${ICON_PIXELS[iconSize]}px`,
+      }}
+    >
       <MapContainer
         className="map"
         crs={CRS.Simple}
@@ -135,6 +152,7 @@ export function MapView({
         // Otherwise a closed popup stays on screen as an empty bubble while it fades.
         fadeAnimation={false}
       >
+        <StartView image={image} />
         <FitToContainer />
         <PanLimits
           width={image.width}
@@ -162,7 +180,9 @@ export function MapView({
           markers={markers}
           foundIds={foundIds}
           iconSize={iconSize}
+          isGrouped={groupMarkers}
           selectedId={selected?.id}
+          highlightedIds={highlightedIds}
           rotation={rotation}
           onSelect={onSelect}
         />
@@ -181,10 +201,13 @@ export function MapView({
             rotation={rotation}
             roomRight={popupRoomRight}
             onEdit={onEdit}
+            onShowGroup={onShowGroup}
             onHideType={onHideType}
             onReport={onReport}
             interior={interior}
             onLookInside={onLookInside}
+            exitLinks={exitLinks}
+            onGoThrough={onGoThrough}
             onClose={onClose}
           />
         )}
