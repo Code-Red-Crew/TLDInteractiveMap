@@ -12,22 +12,6 @@
   },
   "markers": [
     {
-      "id": "ammunition-444-m147",
-      "type": "ammunition",
-      "name": "Flare Shell",
-      "description": "5-8 of: Flare Shell.",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "x": 700,
-      "y": 1411
-    },
-    {
-      "id": "bed-442-m150",
-      "type": "bed",
-      "name": "Bed",
-      "x": 696,
-      "y": 1416
-    },
-    {
       "id": "bed-106-m79",
       "type": "bed",
       "name": "Bed in a vehicle",
@@ -40,13 +24,6 @@
       "name": "Bed Natural",
       "x": 696,
       "y": 1416
-    },
-    {
-      "id": "campfire-438-m147",
-      "type": "campfire",
-      "name": "Campfire",
-      "x": 689,
-      "y": 1410
     },
     {
       "id": "carcass-711-m182",
@@ -480,6 +457,7 @@
       "id": "cave-443-m149",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-440-m146",
       "x": 698,
       "y": 1415
     },
@@ -532,48 +510,6 @@
       "y": 1424
     },
     {
-      "id": "corpse-440-m148",
-      "type": "corpse",
-      "name": "Corpse",
-      "description": "Always holds: Can Opener.",
-      "random": {
-        "kind": "spots",
-        "group": "0d434096",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "loot": "human-corpse-9fb0fd",
-      "x": 692,
-      "y": 1412
-    },
-    {
-      "id": "corpse-444-m147",
-      "type": "corpse",
-      "name": "Corpse",
-      "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
-      "random": {
-        "kind": "spots",
-        "group": "0d434096",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "loot": "human-corpse-9fb0fd",
-      "x": 701,
-      "y": 1411
-    },
-    {
       "id": "corpse-430-10",
       "type": "corpse",
       "name": "Corpse",
@@ -593,52 +529,6 @@
       "loot": "human-corpse-851e48",
       "x": 675,
       "y": 1126
-    },
-    {
-      "id": "firearm-444-m147",
-      "type": "firearm",
-      "name": "Distress Pistol",
-      "x": 700,
-      "y": 1411
-    },
-    {
-      "id": "food-442-m149",
-      "type": "food",
-      "name": "Ketchup Chips",
-      "random": {
-        "kind": "spots",
-        "group": "0d434096",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 697,
-      "y": 1415
-    },
-    {
-      "id": "food-439-m148",
-      "type": "food",
-      "name": "Pinnacle Peaches",
-      "description": "2 of them here.",
-      "random": {
-        "kind": "spots",
-        "group": "0d434096",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 690,
-      "y": 1412
     },
     {
       "id": "food-107-m79",
@@ -743,6 +633,7 @@
           "through": []
         }
       ],
+      "interior": "open-cave-64-m90",
       "x": 50,
       "y": 1293
     },
@@ -762,6 +653,7 @@
           "through": ["Cave", "Keeper’s Pass South"]
         }
       ],
+      "interior": "canyon-road-cave",
       "x": 1243,
       "y": 396
     },
@@ -1436,7 +1328,7 @@
       "id": "supplies-427-m141",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
       "random": {
         "kind": "spots",
         "group": "870a1cb6",
@@ -1596,26 +1488,6 @@
       "y": 1425
     },
     {
-      "id": "tool-439-m146",
-      "type": "tool",
-      "name": "Cooking Pot",
-      "description": "2 of them here.",
-      "random": {
-        "kind": "spots",
-        "group": "0d434096",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 690,
-      "y": 1408
-    },
-    {
       "id": "tool-108-m79",
       "type": "tool",
       "name": "Spray Paint",
@@ -1749,34 +1621,12 @@
       "y": 1421
     },
     {
-      "id": "wood-444-m150",
-      "type": "wood",
-      "name": "Cedar Firewood",
-      "description": "2 of them here.",
-      "x": 699,
-      "y": 1416
-    },
-    {
       "id": "wood-764-m150",
       "type": "wood",
       "name": "Stick",
       "description": "Scatter spot: 2-3 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1281,
       "y": 1416
-    },
-    {
-      "id": "wood-438-m148",
-      "type": "wood",
-      "name": "Cedar Firewood",
-      "chance": {
-        "pilgrim": 60,
-        "voyageur": 54,
-        "stalker": 36,
-        "interloper": 6,
-        "misery": 6
-      },
-      "x": 689,
-      "y": 1413
     },
     {
       "id": "wood-332-m145",

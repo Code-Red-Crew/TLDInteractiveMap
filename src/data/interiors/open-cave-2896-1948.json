@@ -1,0 +1,170 @@
+{
+  "id": "open-cave-2896-1948",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-2896-1948/ground.svg",
+        "width": 1256,
+        "height": 769
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "archery-29081-19465",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "7693ce20",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 1002,
+          "y": 337
+        },
+        {
+          "id": "archery-29079-19466",
+          "type": "archery",
+          "name": "Simple Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "7693ce20",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 997,
+          "y": 335
+        },
+        {
+          "id": "bed-29144-19470",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "56b5fbea",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 1161,
+          "y": 326
+        },
+        {
+          "id": "clothing-29090-19474",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "chance": 65,
+          "x": 1026,
+          "y": 315
+        },
+        {
+          "id": "container-29086-19473",
+          "type": "container",
+          "name": "Plastic Container",
+          "loot": "plastic-box-501c29",
+          "x": 1015,
+          "y": 317
+        },
+        {
+          "id": "corpse-29109-19483",
+          "type": "corpse",
+          "name": "Corpse",
+          "chance": 50,
+          "loot": "human-corpse-a1bb61",
+          "x": 1073,
+          "y": 294
+        },
+        {
+          "id": "fire-and-light-29136-19478",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "642d5702",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 1140,
+          "y": 305
+        },
+        {
+          "id": "food-29083-19474",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 55,
+          "x": 1009,
+          "y": 315
+        },
+        {
+          "id": "food-29103-19496",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 1058,
+          "y": 260
+        },
+        {
+          "id": "stone-28900-19499",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 3-5 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 550,
+          "y": 252
+        },
+        {
+          "id": "supplies-29109-19483",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "x": 1073,
+          "y": 294
+        },
+        {
+          "id": "supplies-29106-19493",
+          "type": "supplies",
+          "name": "Field Dressing Your Kill, Vol. I",
+          "x": 1065,
+          "y": 267
+        },
+        {
+          "id": "wood-29095-19480",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 3 of them here.",
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 90,
+            "stalker": 73,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 1037,
+          "y": 300
+        }
+      ]
+    }
+  ]
+}

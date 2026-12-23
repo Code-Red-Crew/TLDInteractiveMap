@@ -1,0 +1,266 @@
+{
+  "id": "open-cave-m646-36",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m646-36/ground.svg",
+        "width": 993,
+        "height": 1131
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m6267-218",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51
+          },
+          "x": 819,
+          "y": 725
+        },
+        {
+          "id": "archery-m6228-196",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "717182d3",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 918,
+          "y": 779
+        },
+        {
+          "id": "campfire-m6252-203",
+          "type": "campfire",
+          "name": "Campfire",
+          "random": {
+            "kind": "spots",
+            "group": "494e02bf",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 858,
+          "y": 762
+        },
+        {
+          "id": "clothing-m6338-311",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 50,
+          "x": 641,
+          "y": 491
+        },
+        {
+          "id": "coal-m6491-425",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-2 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 261,
+          "y": 206
+        },
+        {
+          "id": "container-m6340-309",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "spots",
+            "group": "89672d2d",
+            "of": 6,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "loot": "back-pack-42947c",
+          "x": 638,
+          "y": 497
+        },
+        {
+          "id": "door-m6244-131",
+          "type": "door",
+          "name": "Way out",
+          "x": 878,
+          "y": 941
+        },
+        {
+          "id": "fire-and-light-m6261-220",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "random": {
+            "kind": "spots",
+            "group": "494e02bf",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 835,
+          "y": 718
+        },
+        {
+          "id": "food-m6239-207",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Beef Jerky, Candy Bar, Granola Bar, Ketchup Chips, Summit Soda.",
+          "random": {
+            "kind": "spots",
+            "group": "494e02bf",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 890,
+          "y": 750
+        },
+        {
+          "id": "food-m6244-208",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "random": {
+            "kind": "spots",
+            "group": "494e02bf",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 70,
+          "x": 878,
+          "y": 749
+        },
+        {
+          "id": "food-m6243-210",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "random": {
+            "kind": "spots",
+            "group": "494e02bf",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 879,
+          "y": 745
+        },
+        {
+          "id": "stone-m6230-144",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 4-5 within 5 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 913,
+          "y": 909
+        },
+        {
+          "id": "tool-m6343-311",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "0492a3e3",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 629,
+          "y": 490
+        },
+        {
+          "id": "tool-m6340-318",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "random": {
+            "kind": "spots",
+            "group": "dbd49077",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 30,
+          "x": 637,
+          "y": 474
+        },
+        {
+          "id": "wood-m6264-224",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 827,
+          "y": 708
+        },
+        {
+          "id": "wood-m6268-225",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 818,
+          "y": 705
+        }
+      ]
+    }
+  ]
+}

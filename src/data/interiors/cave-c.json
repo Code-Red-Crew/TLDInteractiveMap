@@ -1,0 +1,640 @@
+{
+  "id": "cave-c",
+  "pixelsPerMetre": 10,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/cave-c/ground.svg",
+        "width": 1042,
+        "height": 865
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m437-m419",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "description": "2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 88,
+          "y": 682
+        },
+        {
+          "id": "ammunition-m453-m418",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 72,
+          "y": 681
+        },
+        {
+          "id": "ammunition-m408-m408",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 117,
+          "y": 670
+        },
+        {
+          "id": "ammunition-m401-m399",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 124,
+          "y": 662
+        },
+        {
+          "id": "ammunition-m377-m394",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 148,
+          "y": 656
+        },
+        {
+          "id": "bed-m456-m412",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "x": 69,
+          "y": 674
+        },
+        {
+          "id": "campfire-m449-m394",
+          "type": "campfire",
+          "name": "Campfire",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 76,
+          "y": 656
+        },
+        {
+          "id": "carcass-m169-m455",
+          "type": "carcass",
+          "name": "Deer Carcass",
+          "random": {
+            "kind": "spots",
+            "group": "5b982d15",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 356,
+          "y": 718
+        },
+        {
+          "id": "carcass-m274-m368",
+          "type": "carcass",
+          "name": "Deer Carcass",
+          "x": 251,
+          "y": 630
+        },
+        {
+          "id": "carcass-m323-m225",
+          "type": "carcass",
+          "name": "Deer Carcass",
+          "random": {
+            "kind": "spots",
+            "group": "5b982d15",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 202,
+          "y": 487
+        },
+        {
+          "id": "carcass-m57-39",
+          "type": "carcass",
+          "name": "Deer Carcass",
+          "random": {
+            "kind": "spots",
+            "group": "5b982d15",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 468,
+          "y": 224
+        },
+        {
+          "id": "clothing-m373-m370",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 152,
+          "y": 633
+        },
+        {
+          "id": "coal-m310-m494",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 215,
+          "y": 757
+        },
+        {
+          "id": "coal-m325-m315",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 200,
+          "y": 578
+        },
+        {
+          "id": "coal-m125-74",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-4 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 400,
+          "y": 189
+        },
+        {
+          "id": "container-m439-m422",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "back-pack-4adde4",
+          "x": 86,
+          "y": 685
+        },
+        {
+          "id": "container-m383-m409",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "back-pack-4adde4",
+          "x": 142,
+          "y": 672
+        },
+        {
+          "id": "corpse-m444-m423",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 81,
+          "y": 685
+        },
+        {
+          "id": "corpse-m382-m388",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 143,
+          "y": 650
+        },
+        {
+          "id": "door-333-202",
+          "type": "door",
+          "name": "Way out",
+          "x": 858,
+          "y": 61
+        },
+        {
+          "id": "fire-and-light-m373-m402",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 152,
+          "y": 665
+        },
+        {
+          "id": "food-m441-m422",
+          "type": "food",
+          "name": "Military-Grade MRE",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 84,
+          "y": 685
+        },
+        {
+          "id": "food-m450-m420",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 75,
+          "y": 683
+        },
+        {
+          "id": "food-m439-m400",
+          "type": "food",
+          "name": "Coho Salmon (Raw)",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 86,
+          "y": 663
+        },
+        {
+          "id": "food-m259-m375",
+          "type": "food",
+          "name": "Venison (Raw)",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 70,
+            "stalker": 51,
+            "interloper": 10,
+            "misery": 10
+          },
+          "x": 266,
+          "y": 637
+        },
+        {
+          "id": "food-m165-m359",
+          "type": "food",
+          "name": "Rabbit  (Raw)",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 360,
+          "y": 622
+        },
+        {
+          "id": "medicine-m365-m376",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 160,
+          "y": 638
+        },
+        {
+          "id": "stone-m213-m497",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 312,
+          "y": 759
+        },
+        {
+          "id": "stone-m335-m406",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 190,
+          "y": 668
+        },
+        {
+          "id": "stone-m138-m271",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 387,
+          "y": 533
+        },
+        {
+          "id": "stone-m460-m53",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 65,
+          "y": 316
+        },
+        {
+          "id": "stone-m30-13",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 495,
+          "y": 250
+        },
+        {
+          "id": "stone-m25-112",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-4 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 500,
+          "y": 151
+        },
+        {
+          "id": "stone-248-197",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-4 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 773,
+          "y": 65
+        },
+        {
+          "id": "stone-150-198",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-4 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 674,
+          "y": 64
+        },
+        {
+          "id": "supplies-m434-m417",
+          "type": "supplies",
+          "name": "Charcoal",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 91,
+          "y": 680
+        },
+        {
+          "id": "supplies-m451-m404",
+          "type": "supplies",
+          "name": "Charcoal",
+          "random": {
+            "kind": "layouts",
+            "group": "d3a735fe",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 74,
+          "y": 667
+        },
+        {
+          "id": "wolf-m319-m421",
+          "type": "wolf",
+          "name": "Wolves",
+          "description": "Spawn area, 5 m radius. Up to 1 at once.",
+          "modes": ["voyageur", "stalker", "interloper", "misery"],
+          "chance": {
+            "voyageur": 60,
+            "stalker": 90,
+            "interloper": 90,
+            "misery": 90
+          },
+          "x": 206,
+          "y": 684
+        },
+        {
+          "id": "wood-m249-m446",
+          "type": "wood",
+          "name": "Stick",
+          "description": "Scatter spot: 1-2 within 2.5 m, back 2-2.67 days after you take them, later the longer a run lasts.",
+          "x": 276,
+          "y": 708
+        },
+        {
+          "id": "wood-m201-m355",
+          "type": "wood",
+          "name": "Fir Limb",
+          "x": 324,
+          "y": 617
+        },
+        {
+          "id": "wood-m202-m339",
+          "type": "wood",
+          "name": "Stick",
+          "description": "Scatter spot: 1-2 within 2.5 m, back 2-2.67 days after you take them, later the longer a run lasts.",
+          "x": 323,
+          "y": 601
+        },
+        {
+          "id": "wood-m338-m193",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 188,
+          "y": 456
+        },
+        {
+          "id": "wood-m35-87",
+          "type": "wood",
+          "name": "Stick",
+          "description": "Scatter spot: 1-2 within 2 m, back 2-2.67 days after you take them, later the longer a run lasts.",
+          "x": 490,
+          "y": 175
+        }
+      ]
+    }
+  ]
+}

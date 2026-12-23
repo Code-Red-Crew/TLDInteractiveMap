@@ -1,0 +1,231 @@
+{
+  "id": "open-cave-489-512",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-489-512/ground.svg",
+        "width": 988,
+        "height": 1125
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "clothing-4892-5188",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 17,
+          "x": 312,
+          "y": 198
+        },
+        {
+          "id": "container-5011-5050",
+          "type": "container",
+          "name": "Backpack",
+          "description": "Always holds: Field Dressing Your Kill, Vol. I.",
+          "loot": "back-pack-coastal-7923fa",
+          "x": 608,
+          "y": 543
+        },
+        {
+          "id": "corpse-5112-4933",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 21,
+          "loot": "human-corpse-a1bb61",
+          "x": 862,
+          "y": 837
+        },
+        {
+          "id": "corpse-4912-5165",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 21,
+          "loot": "human-corpse-a1bb61",
+          "x": 360,
+          "y": 256
+        },
+        {
+          "id": "door-5104-4916",
+          "type": "door",
+          "name": "Way out",
+          "x": 841,
+          "y": 878
+        },
+        {
+          "id": "fire-and-light-4904-5177",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "chance": {
+            "pilgrim": 16,
+            "voyageur": 14,
+            "stalker": 10
+          },
+          "x": 342,
+          "y": 226
+        },
+        {
+          "id": "food-5108-4926",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 17,
+          "x": 850,
+          "y": 853
+        },
+        {
+          "id": "supplies-5112-4933",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 21,
+          "x": 862,
+          "y": 837
+        },
+        {
+          "id": "supplies-4912-5165",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 21,
+          "x": 360,
+          "y": 256
+        },
+        {
+          "id": "tool-5113-4940",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "spots",
+            "group": "d623ae87",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": {
+            "pilgrim": 16,
+            "voyageur": 14,
+            "stalker": 10,
+            "interloper": 2,
+            "misery": 2
+          },
+          "x": 864,
+          "y": 820
+        },
+        {
+          "id": "wood-4920-5148",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 382,
+          "y": 298
+        },
+        {
+          "id": "wood-4919-5150",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 379,
+          "y": 294
+        }
+      ]
+    }
+  ]
+}

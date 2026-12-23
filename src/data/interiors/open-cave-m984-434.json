@@ -1,0 +1,98 @@
+{
+  "id": "open-cave-m984-434",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m984-434/ground.svg",
+        "width": 1094,
+        "height": 731
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m9874-4351",
+          "type": "bed",
+          "name": "Bed",
+          "x": 315,
+          "y": 342
+        },
+        {
+          "id": "coal-m9789-4293",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 528,
+          "y": 487
+        },
+        {
+          "id": "fire-and-light-m9874-4390",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "c4653d21",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3
+            }
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 50,
+            "stalker": 30
+          },
+          "x": 316,
+          "y": 243
+        },
+        {
+          "id": "food-m9873-4388",
+          "type": "food",
+          "name": "Lantern Fuel",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 317,
+          "y": 249
+        },
+        {
+          "id": "wood-m9733-4309",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 667,
+          "y": 446
+        },
+        {
+          "id": "wood-m9755-4348",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 613,
+          "y": 350
+        }
+      ]
+    }
+  ]
+}

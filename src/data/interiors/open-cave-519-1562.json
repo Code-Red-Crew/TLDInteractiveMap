@@ -1,0 +1,113 @@
+{
+  "id": "open-cave-519-1562",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-519-1562/ground.svg",
+        "width": 1300,
+        "height": 1056
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-5129-15720",
+          "type": "bed",
+          "name": "Bed",
+          "x": 429,
+          "y": 339
+        },
+        {
+          "id": "collectible-5185-15740",
+          "type": "collectible",
+          "name": "Postcard",
+          "x": 570,
+          "y": 287
+        },
+        {
+          "id": "container-5187-15741",
+          "type": "container",
+          "name": "Backpack",
+          "chance": 50,
+          "loot": "back-pack-42947c",
+          "x": 574,
+          "y": 285
+        },
+        {
+          "id": "corpse-5204-15746",
+          "type": "corpse",
+          "name": "Corpse",
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "spots",
+            "group": "74b39428",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            }
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 617,
+          "y": 272
+        },
+        {
+          "id": "door-5401-15799",
+          "type": "door",
+          "name": "Way out",
+          "x": 1109,
+          "y": 141
+        },
+        {
+          "id": "food-5200-15740",
+          "type": "food",
+          "name": "Summit Soda",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 607,
+          "y": 288
+        },
+        {
+          "id": "supplies-5204-15746",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "spots",
+            "group": "74b39428",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            }
+          },
+          "x": 617,
+          "y": 272
+        },
+        {
+          "id": "wood-5172-15731",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 88,
+            "voyageur": 82,
+            "stalker": 62,
+            "interloper": 12,
+            "misery": 12
+          },
+          "x": 536,
+          "y": 309
+        }
+      ]
+    }
+  ]
+}

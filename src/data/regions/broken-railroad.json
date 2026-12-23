@@ -2454,6 +2454,7 @@
       "id": "cave-137-291",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-136-293",
       "x": 750,
       "y": 2416
     },
@@ -2461,6 +2462,7 @@
       "id": "cave-147-618",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-145-621",
       "x": 766,
       "y": 1868
     },
@@ -2468,6 +2470,7 @@
       "id": "cave-m171-869",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-m170-871",
       "x": 232,
       "y": 1447
     },
@@ -2618,14 +2621,6 @@
       "loot": "food-box-2285d1",
       "x": 1509,
       "y": 2455
-    },
-    {
-      "id": "container-122-299",
-      "type": "container",
-      "name": "Lock Box",
-      "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker), Revolver (only in Pilgrim, Voyageur, Stalker), Mackinaw Jacket.",
-      "x": 725,
-      "y": 2404
     },
     {
       "id": "container-415-306",
@@ -2802,27 +2797,6 @@
       "loot": "metal-box-00fbee",
       "x": 1480,
       "y": 1949
-    },
-    {
-      "id": "container-139-631",
-      "type": "container",
-      "name": "Backpack",
-      "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker).",
-      "random": {
-        "kind": "spots",
-        "group": "e7744c4a",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "loot": "back-pack-42947c",
-      "x": 754,
-      "y": 1846
     },
     {
       "id": "container-399-746",
@@ -3075,26 +3049,6 @@
       "y": 2029
     },
     {
-      "id": "corpse-140-631",
-      "type": "corpse",
-      "name": "Corpse",
-      "random": {
-        "kind": "spots",
-        "group": "e7744c4a",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "loot": "human-corpse-rare-bed0d4",
-      "x": 755,
-      "y": 1846
-    },
-    {
       "id": "corpse-m154-682",
       "type": "corpse",
       "name": "Corpse",
@@ -3163,15 +3117,6 @@
       "loot": "human-corpse-a1bb61",
       "x": 1807,
       "y": 1505
-    },
-    {
-      "id": "corpse-m174-876",
-      "type": "corpse",
-      "name": "Corpse",
-      "chance": 50,
-      "loot": "human-corpse-rare-06bea9",
-      "x": 228,
-      "y": 1436
     },
     {
       "id": "corpse-828-1039",
@@ -3322,23 +3267,6 @@
       },
       "x": 637,
       "y": 2166
-    },
-    {
-      "id": "fire-and-light-m173-876",
-      "type": "fire-and-light",
-      "name": "Firestriker",
-      "modes": ["interloper", "misery"],
-      "random": {
-        "kind": "spots",
-        "group": "05c03a4b",
-        "of": 4,
-        "counts": {
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 229,
-      "y": 1435
     },
     {
       "id": "firearm-558-260",
@@ -3983,6 +3911,7 @@
           "through": []
         }
       ],
+      "interior": "open-cave-659-1706",
       "x": 1641,
       "y": 104
     },
@@ -5428,26 +5357,6 @@
       "y": 1928
     },
     {
-      "id": "supplies-140-631",
-      "type": "supplies",
-      "name": "Crow Feather",
-      "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
-      "random": {
-        "kind": "spots",
-        "group": "e7744c4a",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 755,
-      "y": 1846
-    },
-    {
       "id": "supplies-m142-667",
       "type": "supplies",
       "name": "Crow Feather",
@@ -5590,14 +5499,6 @@
       },
       "x": 998,
       "y": 1447
-    },
-    {
-      "id": "supplies-m174-876",
-      "type": "supplies",
-      "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
-      "x": 228,
-      "y": 1436
     },
     {
       "id": "supplies-225-972",
@@ -6726,14 +6627,6 @@
       "y": 1860
     },
     {
-      "id": "wood-139-628",
-      "type": "wood",
-      "name": "Cedar Firewood",
-      "description": "3 of them here.",
-      "x": 752,
-      "y": 1851
-    },
-    {
       "id": "wood-834-634",
       "type": "wood",
       "name": "Stick",
@@ -6980,14 +6873,6 @@
       "description": "Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 342,
       "y": 1444
-    },
-    {
-      "id": "wood-m174-874",
-      "type": "wood",
-      "name": "Fir Firewood",
-      "description": "3 of them here.",
-      "x": 228,
-      "y": 1438
     },
     {
       "id": "wood-387-876",
@@ -7568,6 +7453,14 @@
       "interior": "open-vehicle-38-456",
       "x": 583,
       "y": 2140
+    },
+    {
+      "id": "cave-796-174",
+      "type": "cave",
+      "name": "Tunnel",
+      "interior": "open-cave-796-174",
+      "x": 1855,
+      "y": 2613
     }
   ],
   "places": [

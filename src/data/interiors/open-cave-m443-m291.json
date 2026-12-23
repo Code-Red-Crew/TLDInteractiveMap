@@ -1,0 +1,146 @@
+{
+  "id": "open-cave-m443-m291",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m443-m291/ground.svg",
+        "width": 1425,
+        "height": 2550
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-m4435-m2968",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 476,
+          "y": 1490
+        },
+        {
+          "id": "coal-m4347-m2804",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 915,
+          "y": 670
+        },
+        {
+          "id": "corpse-m4418-m2899",
+          "type": "corpse",
+          "name": "Corpse",
+          "chance": 60,
+          "loot": "human-corpse-a1bb61",
+          "x": 559,
+          "y": 1145
+        },
+        {
+          "id": "door-m4314-m2974",
+          "type": "door",
+          "name": "Way out",
+          "x": 1081,
+          "y": 1519
+        },
+        {
+          "id": "door-m4309-m2751",
+          "type": "door",
+          "name": "Way out",
+          "x": 1106,
+          "y": 406
+        },
+        {
+          "id": "knife-m4423-m2906",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "63ad3e31",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 534,
+          "y": 1181
+        },
+        {
+          "id": "stone-m4466-m3148",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 318,
+          "y": 2390
+        },
+        {
+          "id": "supplies-m4418-m2899",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "x": 559,
+          "y": 1145
+        },
+        {
+          "id": "wood-m4427-m2942",
+          "type": "wood",
+          "name": "Stick",
+          "description": "2 of them here.",
+          "x": 516,
+          "y": 1362
+        },
+        {
+          "id": "wood-m4428-m2916",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 510,
+          "y": 1229
+        },
+        {
+          "id": "wood-m4431-m2909",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 494,
+          "y": 1194
+        },
+        {
+          "id": "wood-m4428-m2897",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "x": 512,
+          "y": 1133
+        }
+      ]
+    }
+  ]
+}

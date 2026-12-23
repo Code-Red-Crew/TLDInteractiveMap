@@ -98,8 +98,14 @@ test('changing a filter does not move the map back to the open popup', async ({ 
   await zoomIn.click();
   await page.waitForTimeout(500);
   await zoomIn.click();
-  await page.waitForTimeout(500);
-  const before = await mapImageBox(page);
+  // The map glides back inside its limits, further when the card is tall.
+  let before = await mapImageBox(page);
+  await expect(async () => {
+    const last = before;
+    await page.waitForTimeout(200);
+    before = await mapImageBox(page);
+    expect(before).toEqual(last);
+  }).toPass();
 
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());

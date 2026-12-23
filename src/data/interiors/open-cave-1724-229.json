@@ -1,0 +1,57 @@
+{
+  "id": "open-cave-1724-229",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-1724-229/ground.svg",
+        "width": 1125,
+        "height": 625
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "fire-and-light-17162-2267",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "95a53ded",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 543,
+          "y": 307
+        },
+        {
+          "id": "wood-17158-2271",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 533,
+          "y": 298
+        },
+        {
+          "id": "wood-17162-2273",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 541,
+          "y": 291
+        }
+      ]
+    }
+  ]
+}

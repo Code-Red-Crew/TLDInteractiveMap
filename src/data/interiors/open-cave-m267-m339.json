@@ -1,0 +1,115 @@
+{
+  "id": "open-cave-m267-m339",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m267-m339/ground.svg",
+        "width": 1438,
+        "height": 2812
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "door-m2686-m3649",
+          "type": "door",
+          "name": "Way out",
+          "x": 506,
+          "y": 2631
+        },
+        {
+          "id": "fire-and-light-m2683-m3167",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "chance": 75,
+          "x": 522,
+          "y": 222
+        },
+        {
+          "id": "wood-m2641-m3609",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "0168cb29",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 67,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 731,
+          "y": 2433
+        },
+        {
+          "id": "wood-m2641-m3602",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "0168cb29",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 100,
+            "voyageur": 100,
+            "stalker": 67,
+            "interloper": 33,
+            "misery": 33
+          },
+          "x": 732,
+          "y": 2399
+        },
+        {
+          "id": "wood-m2639-m3595",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "0168cb29",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 67,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 743,
+          "y": 2361
+        }
+      ]
+    }
+  ]
+}
