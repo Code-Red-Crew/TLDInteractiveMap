@@ -1,4 +1,5 @@
 import { MapFeature } from '../enums/MapFeature';
+import { PASSAGE_STYLE } from './passages';
 
 /** One line or shape of a sample. Lines without a fill have a stroke. */
 interface SampleShape {
@@ -7,6 +8,8 @@ interface SampleShape {
   stroke?: string;
   width?: number;
   dash?: string;
+  /** Dashes with round ends: very short ones are dots. */
+  isRound?: boolean;
 }
 
 /** The land from low to high, each a fifth of the sample. */
@@ -24,7 +27,7 @@ const AREA = 'M0 0h36v24H0Z';
 const CROSSING = 'M3 19L33 5';
 const ground: SampleShape = { path: AREA, fill: PAPER };
 
-/** Small copies of what the map images show, on a grid of 36 by 24. The colours are those of the map export. */
+/** Small copies of what is drawn on the maps, on a grid of 36 by 24. The colours are those of the map export. */
 export const MAP_SAMPLES: Record<MapFeature, readonly SampleShape[]> = {
   [MapFeature.Height]: HEIGHTS.map((fill, step) => ({
     path: `M${step * HEIGHT_WIDTH} 0h${HEIGHT_WIDTH}v24h${-HEIGHT_WIDTH}Z`,
@@ -56,5 +59,14 @@ export const MAP_SAMPLES: Record<MapFeature, readonly SampleShape[]> = {
       stroke: '#1f4f86',
       width: 2,
     },
+  ],
+  [MapFeature.WornTrail]: [ground, { path: CROSSING, stroke: '#5e2a16', width: 2.6, dash: '8 4' }],
+  [MapFeature.FaintTrail]: [
+    ground,
+    { path: CROSSING, stroke: '#96603c', width: 1.8, dash: '6 4.5' },
+  ],
+  [MapFeature.Passage]: [
+    ground,
+    { path: CROSSING, stroke: PASSAGE_STYLE.color, width: 3.5, dash: '0.1 7.5', isRound: true },
   ],
 };
