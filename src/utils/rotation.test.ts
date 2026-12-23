@@ -6,6 +6,7 @@ import {
   pointInTurnedBox,
   rotatePoint,
   turnedSize,
+  turnTowards,
   wholeImageZoom,
 } from './rotation';
 
@@ -81,4 +82,13 @@ test('finds the zoom that shows a whole image, also when it is turned', () => {
   expect(wholeImageZoom({ width: 400, height: 400 }, frame, 45)).toBe(-0.5);
   // Never past the limits of the map.
   expect(wholeImageZoom({ width: 1, height: 1 }, frame, 0)).toBe(3);
+});
+
+test.each([
+  ['up', { x: 0, y: -5 }, 0],
+  ['right', { x: 5, y: 0 }, 90],
+  ['down', { x: 0, y: 5 }, 180],
+  ['left', { x: -5, y: 0 }, -90],
+])('an arrow turns to point %s', (_, target, degrees) => {
+  expect(turnTowards(target)).toBeCloseTo(degrees);
 });

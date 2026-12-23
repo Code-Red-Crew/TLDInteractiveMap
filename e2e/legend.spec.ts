@@ -8,7 +8,6 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { climbOffset, climbSize } from '../src/utils/climbOffset';
 import { typesInGroup } from '../src/utils/markers';
-import { ropeShape } from '../src/utils/ropeShape';
 import { expect, test } from './fixtures';
 import { mapImageBox, modeTab } from './mapActions';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
@@ -109,23 +108,23 @@ test('filters the starts of a new game by type and by difficulty', async ({ page
   await expect(row).toHaveCount(0);
 });
 
-test('the rope joins both ends of a climb, zoomed out and all the way in', async ({ page }) => {
+test('the bottom of a climb stays beside its top, zoomed out and all the way in', async ({
+  page,
+}) => {
   const { climb, ...top } = sampleMarker('ridge-rope');
   if (!climb) throw new Error('The rope has no bottom');
 
-  const expectJoined = async () => {
+  const expectBottom = async () => {
     const start = await onScreen(page, top);
     const scale = (await mapImageBox(page)).width / region.image.width;
     const { minLength } = climbSize(Math.log2(scale), ICON_PIXELS[IconSize.Medium]);
     const offset = climbOffset(top, climb.bottom, scale, minLength);
-    // From the bottom's badge to the top's: the middle of a rope between exactly those two is drawn.
-    const { middle } = ropeShape({ x: -offset.x, y: -offset.y });
-    const spot = { x: start.x + offset.x + middle.x, y: start.y + offset.y + middle.y };
+    const spot = { x: start.x + offset.x, y: start.y + offset.y };
     expect(await opacityAt(page, spot)).toBe(1);
     return { offset, scale, minLength };
   };
 
-  const far = await expectJoined();
+  const far = await expectBottom();
   expect(Math.hypot(far.offset.x, far.offset.y)).toBeCloseTo(far.minLength);
 
   const { x, y } = await onScreen(page, top);
@@ -134,7 +133,7 @@ test('the rope joins both ends of a climb, zoomed out and all the way in', async
   for (let turn = 0; turn < 14; turn++) await page.mouse.wheel(0, -300);
   const closest = region.image.width * 2 ** MAX_ZOOM;
   await expect.poll(async () => (await mapImageBox(page)).width).toBeCloseTo(closest);
-  const near = await expectJoined();
+  const near = await expectBottom();
   // Now the bottom is on its true spot.
   expect(near.offset.y).toBeCloseTo((climb.bottom.y - top.y) * near.scale);
 });

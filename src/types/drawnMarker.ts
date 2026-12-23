@@ -3,7 +3,7 @@ import type { Point } from './geometry';
 
 /** Everything that decides how a marker looks. Markers with equal looks share one drawing. */
 export interface MarkerLook {
-  /** SVG path on a 24 by 24 grid. */
+  /** SVG path on a 24 by 24 grid. Empty for the bottom of a climb, whose arrow turns. */
   icon: string;
   color: string;
   /** Width and height on the screen, in pixels. */
@@ -29,9 +29,6 @@ export interface DrawnMarker {
   isFound: boolean;
   /** Other markers are highlighted. */
   isFaded: boolean;
-  /** For the bottom of a rope climb: the rope goes up from it to `top`, in image pixels. */
-  rope?: {
-    top: Point;
-    isMissing: boolean;
-  };
+  /** For the bottom of a rope climb: the spot of its top, in image pixels. */
+  climbTop?: Point;
 }

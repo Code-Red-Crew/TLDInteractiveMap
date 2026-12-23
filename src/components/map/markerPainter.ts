@@ -13,12 +13,12 @@ import {
   RANDOM_TAG,
 } from '../../constants/markerCanvas';
 import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
-import { ANCHOR_RING, ROPE_IN_PLACE, ROPE_MISSING, ROPE_TWIST } from '../../constants/ropes';
+import { CLIMB_ARROW_ICON } from '../../constants/typeIcons';
 import { COUNT_TAG, SPREAD_LINE } from '../../constants/markerGroups';
 import type { DrawnMarker, MarkerLook } from '../../types/drawnMarker';
 import type { Point } from '../../types/geometry';
 import type { Badge } from '../../utils/markerPicking';
-import { ropeShape } from '../../utils/ropeShape';
+import { turnTowards } from '../../utils/rotation';
 
 function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const context = canvas.getContext('2d');
@@ -48,15 +48,9 @@ function strokeOnGrid(
   context.restore();
 }
 
-interface Rope {
-  /** Its other end, from the middle of the badge. */
-  end: Point;
-  /** Its thickness as a part of the full one. */
-  scale: number;
-}
-
 interface Placement extends Badge {
-  rope?: Rope;
+  /** For the bottom of a climb: where its top is, from the middle of the badge. */
+  climbTop?: Point;
 }
 
 /** Draws markers on a canvas. Each look is drawn once and then copied, which is what makes it fast. */
@@ -80,8 +74,8 @@ export class MarkerPainter {
   /** Draws a marker, upright on a map that is turned by `rotation` degrees. */
   paint(
     context: CanvasRenderingContext2D,
-    { look, isFound, isFaded, rope: kind }: DrawnMarker,
-    { center, size, rope }: Placement,
+    { look, isFound, isFaded }: DrawnMarker,
+    { center, size, climbTop }: Placement,
     rotation: number,
   ) {
     const side = size * (1 + 2 * BADGE_MARGIN);
@@ -89,9 +83,18 @@ export class MarkerPainter {
     context.translate(center.x, center.y);
     if (isFaded) context.globalAlpha = FADED_OPACITY;
     else if (isFound) context.globalAlpha = FOUND_OPACITY;
-    if (rope && kind) this.paintRope(context, rope, kind.isMissing);
     context.rotate((-rotation * Math.PI) / 180);
     context.drawImage(this.badge(look), -side / 2, -side / 2, side, side);
+    if (climbTop) {
+      // The badge is upright, but its arrow turns with the map to keep pointing at the top.
+      context.rotate(((rotation + turnTowards(climbTop)) * Math.PI) / 180);
+      strokeOnGrid(context, CLIMB_ARROW_ICON, {
+        grid: ICON_GRID,
+        size: size * BADGE_ICON_SCALE,
+        lineWidth: BADGE_ICON_LINE_WIDTH,
+        color: this.colors.card,
+      });
+    }
     context.restore();
   }
 
@@ -109,36 +112,6 @@ export class MarkerPainter {
     context.beginPath();
     context.arc(end.x, end.y, SPREAD_LINE.dot, 0, 2 * Math.PI);
     context.fill();
-  }
-
-  /** From the badge at the origin to the badge at `end`, which is drawn over it. */
-  private paintRope(context: CanvasRenderingContext2D, { end, scale }: Rope, isMissing: boolean) {
-    const { curve, twist, middle } = ropeShape({ x: end.x / scale, y: end.y / scale });
-    const rope = new Path2D(curve);
-    context.save();
-    context.scale(scale, scale);
-    context.lineCap = 'round';
-    for (const { color, width, dash = [] } of isMissing ? ROPE_MISSING : ROPE_IN_PLACE) {
-      context.setLineDash(dash);
-      context.strokeStyle = color;
-      context.lineWidth = width;
-      context.stroke(rope);
-    }
-    context.setLineDash([]);
-    if (isMissing) {
-      context.beginPath();
-      context.arc(middle.x, middle.y, ANCHOR_RING.radius, 0, 2 * Math.PI);
-      context.fillStyle = ANCHOR_RING.fill;
-      context.fill();
-      context.strokeStyle = ANCHOR_RING.color;
-      context.lineWidth = ANCHOR_RING.width;
-      context.stroke();
-    } else {
-      context.strokeStyle = ROPE_TWIST.color;
-      context.lineWidth = ROPE_TWIST.width;
-      context.stroke(new Path2D(twist));
-    }
-    context.restore();
   }
 
   private badge(look: MarkerLook): HTMLCanvasElement {

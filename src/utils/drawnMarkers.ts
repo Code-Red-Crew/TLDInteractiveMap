@@ -1,5 +1,6 @@
 import { GROUP_COLORS, ICON_PIXELS, TYPE_GROUPS } from '../constants/markers';
-import { CLIMB_BOTTOM_ICON, TYPE_ICONS } from '../constants/typeIcons';
+import { ROPE_COLORS } from '../constants/ropes';
+import { TYPE_ICONS } from '../constants/typeIcons';
 import type { Marker } from '../data/schema';
 import type { IconSize } from '../enums/IconSize';
 import { text } from '../text_resources';
@@ -17,8 +18,8 @@ interface DrawingState {
 
 /**
  * The badges to draw for the markers, in drawing order: lower on the map lies on top, rope climbs above
- * that, because a rope is easily buried, then highlighted ones, and the open marker on top of all. A rope climb has two badges, its
- * bottom with the rope and then its top.
+ * that, because they are easily buried, then highlighted ones, and the open marker on top of all. A rope climb
+ * has two badges: its bottom, with an arrow up the cliff, and then its top.
  */
 export function drawnMarkers(
   markers: readonly Marker[],
@@ -49,14 +50,15 @@ export function drawnMarkers(
       if (!marker.climb) return [top];
 
       const { bottom, hasRope } = marker.climb;
+      const ropeColor = hasRope ? ROPE_COLORS.inPlace : ROPE_COLORS.missing;
       return [
         {
           marker,
           name: text.marker.climbBottom(marker.name),
           spot: bottom,
           look: {
-            icon: CLIMB_BOTTOM_ICON,
-            color,
+            icon: '',
+            color: ropeColor,
             // `MarkerLayer` draws it smaller, by the zoom.
             size,
             isOwn: false,
@@ -65,9 +67,9 @@ export function drawnMarkers(
           },
           isFound,
           isFaded,
-          rope: { top: top.spot, isMissing: !hasRope },
+          climbTop: top.spot,
         },
-        top,
+        { ...top, look: { ...top.look, color: ropeColor } },
       ];
     })
     .sort(
@@ -75,7 +77,7 @@ export function drawnMarkers(
         Number(a.look.isSelected) - Number(b.look.isSelected) ||
         Number(b.isFaded) - Number(a.isFaded) ||
         Number(a.marker.climb !== undefined) - Number(b.marker.climb !== undefined) ||
-        // Not the badge's own place: the top of a climb must lie on the end of its rope.
+        // Not the badge's own place: the top of a climb must lie over its bottom.
         a.marker.y - b.marker.y,
     );
 }
