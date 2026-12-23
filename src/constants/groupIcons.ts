@@ -2,7 +2,7 @@ import { MarkerGroup } from '../enums/MarkerGroup';
 
 /**
  * Simple shape for each group, used in the legend. Drawn for this project on a 24 by 24 grid,
- * like `TYPE_ICONS`; the map itself shows the icon of each type.
+ * like `TYPE_ICONS`. The map shows them only on badges that stand for several types; see `groupedMarkers`.
  */
 export const GROUP_ICONS: Record<MarkerGroup, string> = {
   [MarkerGroup.Shelter]: 'M4 11l8-6 8 6v9H4Z',

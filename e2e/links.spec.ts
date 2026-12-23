@@ -116,6 +116,8 @@ test('changing a filter does not move the map back to the open popup', async ({ 
 test('markers can be opened and closed with the keyboard', async ({ page }) => {
   const markers = page.locator('.marker-focus');
   await markers.focus();
+  // The markers can come after the focus.
+  await expect(markers).not.toHaveAccessibleName(text.map.markerKeys);
   const name = (await markers.getAttribute('aria-label')) ?? '';
   expect(region.markers.map((marker) => marker.name)).toContain(name);
   for (const key of ['Enter', 'Space']) {

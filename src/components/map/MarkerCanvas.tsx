@@ -12,6 +12,8 @@ interface MarkerCanvasProps {
   markers: readonly Marker[];
   foundIds: ReadonlySet<string>;
   iconSize: IconSize;
+  /** Markers of one type that lie close together are one, until the map is zoomed in. */
+  isGrouped: boolean;
   /** The marker whose popup is open. */
   selectedId: string | undefined;
   /** The other markers are faded. Undefined: none is. */
@@ -27,6 +29,7 @@ export function MarkerCanvas({
   markers,
   foundIds,
   iconSize,
+  isGrouped,
   selectedId,
   highlightedIds,
   rotation,
@@ -52,7 +55,7 @@ export function MarkerCanvas({
       layer.remove();
     };
   }, [layer, map]);
-  useEffect(() => layer.setMarkers(drawn), [layer, drawn]);
+  useEffect(() => layer.setMarkers(drawn, isGrouped), [layer, drawn, isGrouped]);
   useEffect(() => layer.setSelectHandler(onSelect), [layer, onSelect]);
 
   return null;

@@ -14,14 +14,24 @@ import {
   CANVAS_MARGIN,
   KEYBOARD_PAN_PADDING,
 } from '../../constants/markerCanvas';
+import { GROUP_ZOOM_STEP, UNGROUPED_ZOOM } from '../../constants/markerGroups';
 import type { Marker } from '../../data/schema';
 import type { DrawnMarker } from '../../types/drawnMarker';
 import type { Point as Position, Size } from '../../types/geometry';
 import { climbOffset, climbSize } from '../../utils/climbOffset';
 import { toLatLng } from '../../utils/coordinates';
+import { groupedMarkers, zoomToSplit } from '../../utils/markerGroups';
 import { badgeAt, badgeTowards, nearestBadge, type Badge } from '../../utils/markerPicking';
 import { rotatePoint } from '../../utils/rotation';
+import { spreadMarkers } from '../../utils/spreadMarkers';
 import { MarkerPainter } from './markerPainter';
+
+/** What to draw at a zoom level, so that badges do not hide each other. */
+interface Arrangement {
+  markers: readonly DrawnMarker[];
+  /** How far some are moved, in screen pixels. */
+  offsets: ReadonlyMap<DrawnMarker, Position>;
+}
 
 /** What Leaflet measures positions from: they change when the map zooms, not when it moves. */
 interface View {
@@ -34,6 +44,8 @@ interface PlacedMarker extends Badge {
   drawn: DrawnMarker;
   /** The other end of its rope, from `center`, and its thickness as a part of the full one. */
   rope?: { end: Point; scale: number };
+  /** Its real spot, from `center`, when it was moved to make room. */
+  home?: Position;
 }
 
 interface MarkerLayerTexts {
@@ -58,6 +70,9 @@ export class MarkerLayer extends Layer {
   private painter = new MarkerPainter(window.devicePixelRatio);
   private pixelRatio = window.devicePixelRatio;
   private markers: readonly DrawnMarker[] = [];
+  private isGrouped = false;
+  /** By zoom level, as zooming goes back and forth. */
+  private readonly arrangements = new Map<number, Arrangement>();
   private placed: PlacedMarker[] = [];
   private view: View | undefined;
   /** The part of the map that is drawn, in pane pixels. */
@@ -81,14 +96,16 @@ export class MarkerLayer extends Layer {
     this.keyboardButton.setAttribute('aria-label', texts.keyboardHint);
   }
 
-  setMarkers(markers: readonly DrawnMarker[]) {
+  setMarkers(markers: readonly DrawnMarker[], isGrouped: boolean) {
     this.markers = markers;
+    this.isGrouped = isGrouped;
+    this.arrangements.clear();
     // A climb has two badges but is one marker.
     const count = markers.filter(({ rope }) => !rope).length;
     this.canvas.setAttribute('aria-label', this.texts.count(count));
-    const { marker, name } = this.focused ?? {};
-    this.focused = markers.find((next) => next.marker.id === marker?.id && next.name === name);
     this.redraw();
+    // The keyboard can be here before the markers are.
+    if (document.activeElement === this.keyboardButton) this.handleFocus();
   }
 
   setSelectHandler(onSelect: (marker: Marker) => void) {
@@ -192,7 +209,9 @@ export class MarkerLayer extends Layer {
     const area = this.visibleArea(CANVAS_MARGIN);
     this.view = view;
     this.area = area;
-    this.placed = this.markers.map((drawn) => this.place(drawn, view));
+    const { markers, offsets } = this.arrangementAt(view.zoom);
+    this.placed = markers.map((drawn) => this.place(drawn, view, offsets.get(drawn)));
+    this.focused = this.sameAgain(this.focused);
     // The pointer is over something else now; its next move finds out what.
     if (isNewView) this.setHovered(undefined);
 
@@ -220,16 +239,66 @@ export class MarkerLayer extends Layer {
       if (x < -reach || y < -reach || x > size.x + reach || y > size.y + reach) return;
       this.painter.paint(context, drawn, { center: { x, y }, size: side, rope }, this.rotation);
     };
+    // Under all badges, or a line would cross those beside it.
+    for (const { center, home } of this.placed) {
+      if (home) this.painter.paintLine(context, { x: center.x - min.x, y: center.y - min.y }, home);
+    }
     this.placed.forEach(paint);
     // The marker under the pointer comes to the top.
     if (this.hovered) paint(this.hovered);
     this.placeKeyboardButton();
   }
 
-  private place(drawn: DrawnMarker, view: View): PlacedMarker {
+  /** Markers that would lie over each other are groups, or zoomed in, moved apart. */
+  private arrangementAt(zoom: number): Arrangement {
+    const step = Math.floor(zoom / GROUP_ZOOM_STEP) * GROUP_ZOOM_STEP;
+    let arrangement = this.arrangements.get(step);
+    if (!arrangement) {
+      const isSpread = this.isGrouped && step >= UNGROUPED_ZOOM;
+      arrangement = {
+        markers: this.isGrouped ? groupedMarkers(this.markers, step) : this.markers,
+        offsets: isSpread ? spreadMarkers(this.markers, step) : new Map(),
+      };
+      this.arrangements.set(step, arrangement);
+    }
+    return arrangement;
+  }
+
+  /** The badge that stands for the same marker now, which can be in another group than before. */
+  private sameAgain(before: DrawnMarker | undefined): DrawnMarker | undefined {
+    if (!before) return undefined;
+    const isSame = ({ marker, rope }: DrawnMarker) =>
+      marker.id === before.marker.id && !rope === !before.rope;
+    return this.placed.find(({ drawn }) => isSame(drawn) || drawn.members?.some(isSame))?.drawn;
+  }
+
+  /** Opens a marker, or zooms in on a group until it comes apart. */
+  private open({ marker, members, spot }: DrawnMarker) {
+    if (!members) {
+      this.onSelect(marker);
+      return;
+    }
+    const { width, height } = this.frameOf(this._map).getBoundingClientRect();
+    this._map.setView(
+      toLatLng(spot, this.image),
+      zoomToSplit(members, { width, height }, this._map.getZoom()),
+    );
+  }
+
+  private place(drawn: DrawnMarker, view: View, offset?: Position): PlacedMarker {
     const { spot, rope, look } = drawn;
     const inPane = (point: Position) =>
       this._map.project(toLatLng(point, this.image), view.zoom).subtract(view.origin).round();
+    if (!rope && offset) {
+      // Moved on the screen, while the panes are turned with the map.
+      const { x, y } = rotatePoint(offset, -this.rotation);
+      return {
+        drawn,
+        center: inPane(spot).add([x, y]),
+        size: look.size,
+        home: { x: -x, y: -y },
+      };
+    }
     if (!rope) return { drawn, center: inPane(spot), size: look.size };
 
     // Placed from the top's badge, so the rope joins the two at every zoom.
@@ -324,7 +393,7 @@ export class MarkerLayer extends Layer {
     const marker = this.markerUnder(event);
     if (!marker) return;
     event.stopPropagation();
-    this.onSelect(marker.drawn.marker);
+    this.open(marker.drawn);
   };
 
   private readonly handleDoubleClick = (event: MouseEvent) => {
@@ -333,11 +402,11 @@ export class MarkerLayer extends Layer {
 
   private readonly handleKeyboardClick = (event: MouseEvent) => {
     event.stopPropagation();
-    if (this.focused) this.onSelect(this.focused.marker);
+    if (this.focused) this.open(this.focused);
   };
 
   private readonly handleFocus = () => {
-    if (this.focused) return;
+    if (this.focused || !this._map) return;
     const middle = this._map.containerPointToLayerPoint(this._map.getSize().divideBy(2));
     this.focusMarker(nearestBadge(this.placed, middle));
   };
@@ -359,7 +428,6 @@ export class MarkerLayer extends Layer {
   private focusMarker(marker: PlacedMarker | undefined) {
     if (!marker) return;
     this.focused = marker.drawn;
-    this.keyboardButton.setAttribute('aria-label', marker.drawn.name);
     this.placeKeyboardButton();
     this._map.panInside(this.latLngOf(marker.drawn), {
       padding: [KEYBOARD_PAN_PADDING, KEYBOARD_PAN_PADDING],
@@ -374,6 +442,8 @@ export class MarkerLayer extends Layer {
       button.setAttribute('aria-label', this.texts.keyboardHint);
       return;
     }
+    // A group that came apart is another marker now.
+    button.setAttribute('aria-label', place.drawn.name);
     const { center, size } = place;
     button.style.width = `${size}px`;
     button.style.height = `${size}px`;

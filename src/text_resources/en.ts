@@ -69,6 +69,7 @@ export const en = {
       'The map could not be loaded. Check your connection, then reload the page. Without internet, only saved maps open.',
     markerCount: (markers: number) =>
       `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
+    markerGroup: (type: string, markers: number) => `${type}: ${markers} here, zoom in`,
     markerKeys: 'Markers. Move between them with the arrow keys.',
   },
   sidebar: {
@@ -245,6 +246,7 @@ export const en = {
     mapDetails: 'On the map',
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
+    groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {
       [MapBrightness.Normal]: 'Normal',

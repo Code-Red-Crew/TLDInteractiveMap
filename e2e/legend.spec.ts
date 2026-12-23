@@ -7,6 +7,7 @@ import { MarkerType } from '../src/enums/MarkerType';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { climbOffset, climbSize } from '../src/utils/climbOffset';
+import { typesInGroup } from '../src/utils/markers';
 import { ropeShape } from '../src/utils/ropeShape';
 import { expect, test } from './fixtures';
 import { mapImageBox, modeTab } from './mapActions';
@@ -77,7 +78,9 @@ test('lists items lying in the world in their own group', async ({ page }) => {
   await expect(page.locator('.leaflet-popup-content')).toContainText(kind);
 
   await openSidebar(page);
-  const items = `${text.groups[MarkerGroup.Items]} ${text.sidebar.count(0, 1)}`;
+  const itemTypes: readonly string[] = typesInGroup(MarkerGroup.Items);
+  const count = region.markers.filter(({ type }) => itemTypes.includes(type)).length;
+  const items = `${text.groups[MarkerGroup.Items]} ${text.sidebar.count(0, count)}`;
   await expect(page.getByRole('checkbox', { name: items })).toBeVisible();
 });
 

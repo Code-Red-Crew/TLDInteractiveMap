@@ -41,6 +41,7 @@ interface InteriorViewProps {
   /** The player's difficulty, if they chose one. */
   mode: SurvivalMode | undefined;
   iconSize: IconSize;
+  groupMarkers: boolean;
   /** The texture of the paper. */
   showGrain: boolean;
   onFloorChange: (floorId: string) => void;
@@ -70,6 +71,7 @@ export function InteriorView({
   loot,
   mode,
   iconSize,
+  groupMarkers,
   showGrain,
   onFloorChange,
   onSelect,
@@ -126,6 +128,7 @@ export function InteriorView({
           popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
           foundIds={foundIds}
           iconSize={INDOOR_ICON_SIZE[iconSize]}
+          groupMarkers={groupMarkers}
           notes={notes}
           loot={loot}
           mode={mode}

@@ -2,7 +2,7 @@ import type { Settings } from '../../data/settings';
 import { text } from '../../text_resources';
 import { CheckboxField } from '../ui/CheckboxField';
 
-type MapDetails = Pick<Settings, 'showPlaceNames' | 'showPaperGrain'>;
+type MapDetails = Pick<Settings, 'showPlaceNames' | 'showPaperGrain' | 'groupMarkers'>;
 
 interface MapDetailsFieldProps extends MapDetails {
   /** The open map has names of places. */
@@ -10,10 +10,11 @@ interface MapDetailsFieldProps extends MapDetails {
   onChange: (changes: Partial<MapDetails>) => void;
 }
 
-/** Switches for what is drawn on the map besides markers. */
+/** Switches for how the map is drawn. */
 export function MapDetailsField({
   showPlaceNames,
   showPaperGrain,
+  groupMarkers,
   hasPlaceNames,
   onChange,
 }: MapDetailsFieldProps) {
@@ -33,6 +34,12 @@ export function MapDetailsField({
         onChange={() => onChange({ showPaperGrain: !showPaperGrain })}
       >
         {text.settings.paperGrain}
+      </CheckboxField>
+      <CheckboxField
+        checked={groupMarkers}
+        onChange={() => onChange({ groupMarkers: !groupMarkers })}
+      >
+        {text.settings.groupMarkers}
       </CheckboxField>
     </fieldset>
   );
