@@ -1,0 +1,92 @@
+{
+  "id": "open-vehicle-m246-m86",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m246-m86/ground.svg",
+        "width": 320,
+        "height": 467
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m2464-m864",
+          "type": "bed",
+          "name": "Bed",
+          "x": 145,
+          "y": 240
+        },
+        {
+          "id": "clothing-m2449-m886",
+          "type": "clothing",
+          "name": "Miner's Jacket",
+          "random": {
+            "kind": "spots",
+            "group": "99abd06d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 174,
+          "y": 369
+        },
+        {
+          "id": "container-m2435-m898",
+          "type": "container",
+          "name": "First Aid Kit",
+          "random": {
+            "kind": "spots",
+            "group": "764f2fb1",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": 75,
+          "loot": "first-aid-kit-990feb",
+          "x": 219,
+          "y": 450
+        },
+        {
+          "id": "food-m2455-m887",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 146,
+          "y": 361
+        },
+        {
+          "id": "tool-m2430-m893",
+          "type": "tool",
+          "name": "Prybar",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "13726abf",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 253,
+          "y": 435
+        }
+      ]
+    }
+  ]
+}

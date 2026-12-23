@@ -1,0 +1,82 @@
+{
+  "id": "open-vehicle-483-157",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-483-157/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "supplies-4809-1571",
+          "type": "supplies",
+          "name": "Car Battery",
+          "random": {
+            "kind": "layouts",
+            "group": "b630696a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 42,
+          "y": 98
+        },
+        {
+          "id": "supplies-4812-1579",
+          "type": "supplies",
+          "name": "Replacement Fuse",
+          "random": {
+            "kind": "layouts",
+            "group": "b630696a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 51,
+          "y": 58
+        },
+        {
+          "id": "tool-4839-1575",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "spots",
+            "group": "49f1d4f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            }
+          },
+          "x": 188,
+          "y": 52
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "open-building-445-171",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-445-171/ground.svg",
+        "width": 203,
+        "height": 234
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-4458-1709",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "spots",
+            "group": "c651a795",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "plastic-box-3fbae3",
+          "x": 135,
+          "y": 78
+        },
+        {
+          "id": "corpse-4446-1696",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "ad272563",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-80406f",
+          "x": 123,
+          "y": 167
+        },
+        {
+          "id": "food-4454-1695",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "chance": 75,
+          "x": 158,
+          "y": 147
+        },
+        {
+          "id": "knife-4439-1699",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "536b4424",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 87,
+          "y": 173
+        }
+      ]
+    }
+  ]
+}
