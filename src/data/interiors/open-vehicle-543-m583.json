@@ -1,0 +1,69 @@
+{
+  "id": "open-vehicle-543-m583",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-543-m583/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-5434-m5825",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-5428-m5832",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 75,
+          "loot": "metal-box-7a6ab9",
+          "x": 74,
+          "y": 214
+        },
+        {
+          "id": "container-5445-m5819",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-02543b",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "firearm-5423-m5843",
+          "type": "firearm",
+          "name": "Hunting Rifle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "8187ef8d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 84,
+          "y": 272
+        },
+        {
+          "id": "food-5442-m5817",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 91,
+          "y": 109
+        }
+      ]
+    }
+  ]
+}
