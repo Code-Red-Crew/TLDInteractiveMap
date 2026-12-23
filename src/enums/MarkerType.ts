@@ -18,6 +18,7 @@ export enum MarkerType {
   Container = 'container',
   Safe = 'safe',
   HiddenCache = 'hidden-cache',
+  SupplyCache = 'supply-cache',
   Bunker = 'bunker',
   Corpse = 'corpse',
 
@@ -45,16 +46,19 @@ export enum MarkerType {
   Breakdown = 'breakdown',
   Coal = 'coal',
   Stone = 'stone',
+  Salt = 'salt',
   FishingSpot = 'fishing-spot',
   Beachcombing = 'beachcombing',
   Water = 'water',
 
   Deer = 'deer',
   Rabbit = 'rabbit',
+  Ptarmigan = 'ptarmigan',
   Wolf = 'wolf',
   Timberwolf = 'timberwolf',
   Bear = 'bear',
   Moose = 'moose',
+  Cougar = 'cougar',
   Carcass = 'carcass',
 
   PlayerSpawn = 'player-spawn',
@@ -69,4 +73,5 @@ export enum MarkerType {
   Collectible = 'collectible',
   Machine = 'machine',
   Transmitter = 'transmitter',
+  Trader = 'trader',
 }

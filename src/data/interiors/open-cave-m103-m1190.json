@@ -1,0 +1,124 @@
+{
+  "id": "open-cave-m103-m1190",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m103-m1190/ground.svg",
+        "width": 1219,
+        "height": 1006
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "campfire-m877-m11872",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 938,
+          "y": 473
+        },
+        {
+          "id": "clothing-m898-m11837",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dfc93b59",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 887,
+          "y": 385
+        },
+        {
+          "id": "container-m903-m11846",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "spots",
+            "group": "1b8e2bc2",
+            "of": 8,
+            "counts": {
+              "pilgrim": 7,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "back-pack-dce8fc",
+          "x": 875,
+          "y": 408
+        },
+        {
+          "id": "corpse-m889-m11842",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-80406f",
+          "x": 910,
+          "y": 399
+        },
+        {
+          "id": "fire-and-light-m874-m11850",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dfc93b59",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 947,
+          "y": 419
+        },
+        {
+          "id": "food-m889-m11871",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "dfc93b59",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 908,
+          "y": 472
+        },
+        {
+          "id": "supplies-m889-m11842",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "x": 910,
+          "y": 399
+        }
+      ]
+    }
+  ]
+}

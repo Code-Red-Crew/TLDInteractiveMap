@@ -7,7 +7,7 @@ import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
-import { expectMarkers } from './markers';
+import { countInGroup, expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 
 const preset = (page: Page, name: FilterPreset) =>
@@ -18,9 +18,8 @@ const group = (page: Page, name: MarkerGroup) =>
   page.getByRole('checkbox', { name: new RegExp(`^${text.groups[name]}`) });
 
 test('remembers what the legend hides', async ({ page }) => {
-  const left = region.markers.filter(
-    (marker) => !('random' in marker) && marker.type !== MarkerType.Deer,
-  ).length;
+  const certain = region.markers.filter((marker) => !('random' in marker));
+  const left = certain.length - countInGroup(MarkerGroup.Wildlife);
   await openSidebar(page);
   await group(page, MarkerGroup.Wildlife).uncheck();
   await page.getByRole('checkbox', { name: new RegExp(`^${text.sidebar.showRandom}`) }).uncheck();

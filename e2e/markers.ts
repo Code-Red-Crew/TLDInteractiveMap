@@ -1,7 +1,9 @@
 import { expect, type Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
+import type { MarkerGroup } from '../src/enums/MarkerGroup';
 import { en as text } from '../src/text_resources/en';
 import type { Point } from '../src/types/geometry';
+import { typesInGroup } from '../src/utils/markers';
 import { mapImageBox } from './mapActions';
 
 /** The markers are drawn on one canvas, above the routes and areas. It says how many it shows. */
@@ -21,6 +23,12 @@ async function settledImageBox(page: Page) {
     expect(box).toEqual(before);
   }).toPass();
   return box;
+}
+
+/** How many markers of the sample map belong to a group of the legend. */
+export function countInGroup(group: MarkerGroup) {
+  const types: readonly string[] = typesInGroup(group);
+  return region.markers.filter(({ type }) => types.includes(type)).length;
 }
 
 export function sampleMarker(id: string) {

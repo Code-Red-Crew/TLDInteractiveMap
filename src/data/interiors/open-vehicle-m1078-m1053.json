@@ -1,0 +1,83 @@
+{
+  "id": "open-vehicle-m1078-m1053",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m1078-m1053/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m10780-m10527",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "collectible-m10787-m10530",
+          "type": "collectible",
+          "name": "Postcard",
+          "x": 129,
+          "y": 96
+        },
+        {
+          "id": "container-m10756-m10530",
+          "type": "container",
+          "name": "Plastic Container",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "48b65e12",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-3fbae3",
+          "x": 284,
+          "y": 89
+        },
+        {
+          "id": "container-m10790-m10521",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-02543b",
+          "x": 108,
+          "y": 55
+        },
+        {
+          "id": "food-m10790-m10524",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "chance": 40,
+          "x": 109,
+          "y": 70
+        },
+        {
+          "id": "supplies-m10801-m10530",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 101
+        }
+      ]
+    }
+  ]
+}

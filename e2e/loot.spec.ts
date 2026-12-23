@@ -30,7 +30,13 @@ test('items that a difficulty does not have are left out', async ({ page }) => {
 test('without a difficulty the chances are ranges', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'dropped-backpack'));
   await expect(loot(page)).toContainText(text.loot.percent(0, 40));
-  await expect(loot(page)).toContainText(text.loot.rangeHint);
+  await expect(loot(page)).toContainText(text.loot.chooseMode);
+  await expect(loot(page)).toContainText(text.loot.hint(false));
+});
+
+test('says when the chances count the items of the expansion', async ({ page }) => {
+  await page.goto(selectionSearch(region.id, 'supply-crate'));
+  await expect(loot(page)).toContainText(text.loot.hint(true));
 });
 
 test('a container inside a building shows it too', async ({ page }) => {
