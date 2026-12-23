@@ -3471,7 +3471,18 @@
           "type": "door",
           "name": "Way out",
           "x": 1200,
-          "y": 1286
+          "y": 1286,
+          "opens": {
+            "name": "Lower Dam",
+            "place": {
+              "region": "winding-river",
+              "marker": "region-transition-508-233"
+            },
+            "spot": {
+              "floorId": "upstairs",
+              "itemId": "door-m544-m28"
+            }
+          }
         },
         {
           "id": "fire-and-light-74-m387",

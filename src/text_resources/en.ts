@@ -354,6 +354,8 @@ export const en = {
   },
   interior: {
     lookInside: 'Look inside',
+    goOutside: 'Go outside',
+    goThrough: 'Go through',
     contents: (things: number, floors: number) =>
       `Markers inside: ${things}${floors > 1 ? `, on ${floors} floors` : ''}`,
     label: (building: string) => `Inside: ${building}`,

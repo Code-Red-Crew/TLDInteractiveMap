@@ -37,6 +37,7 @@ export function WorldOverview({ regions, onOpenRegion, onOpenExit, onFollow }: W
                 <LeadsTo
                   connections={exit.leadsTo}
                   openRegionIds={openRegionIds}
+                  isCompact
                   onOpen={(connection) => onFollow(id, connection)}
                 />
               </li>

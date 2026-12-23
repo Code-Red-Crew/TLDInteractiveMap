@@ -68,6 +68,18 @@ const connectionSchema = z.strictObject({
   through: z.array(z.string().min(1)),
 });
 
+/** Where a door comes out, on a map or in a building. */
+const doorTargetSchema = z
+  .strictObject({
+    /** Of the region or building behind it. Left out when it leads outside, or to another part of the same place. */
+    name: z.string().min(1).optional(),
+    /** A marker of a region. Left out when the door leads to the same building. */
+    place: z.strictObject({ region: idSchema, marker: idSchema }).optional(),
+    /** A door on the plan of that marker's building. Left out when it leads to the map. */
+    spot: z.strictObject({ floorId: idSchema, itemId: idSchema }).optional(),
+  })
+  .refine(({ place, spot }) => place || spot, 'a door must lead somewhere');
+
 export const markerSchema = z.strictObject({
   id: idSchema,
   type: z.enum(MarkerType),
@@ -87,6 +99,8 @@ export const markerSchema = z.strictObject({
   chance: z.union([percent.max(99), z.partialRecord(z.enum(SurvivalMode), percent)]).optional(),
   climb: climbSchema.optional(),
   leadsTo: z.array(connectionSchema).min(1).optional(),
+  /** Only for doors on a plan. Without it, the door leads out of the building that the player came in by. */
+  opens: doorTargetSchema.optional(),
   /** What it can hold by chance: a list of `lootListsSchema`. */
   loot: idSchema.optional(),
   /** The building's inside, from ./interiors. Several buildings can have the same one. */

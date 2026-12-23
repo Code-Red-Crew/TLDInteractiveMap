@@ -159,6 +159,30 @@ test('what can be broken down is hidden inside until the legend shows it', async
   await expect(basement).toContainText('2');
 });
 
+test('the way out of a building leads back to its card on the map', async ({ page }) => {
+  await goInside(page, { floorId: 'ground', itemId: 'front-door' });
+  await inside(page).getByRole('button', { name: text.interior.goOutside }).click();
+  await expect(inside(page)).toHaveCount(0);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(building.name);
+});
+
+test('a door opens the building behind it, at the door there', async ({ page }) => {
+  await page.goto(
+    selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'crawlway' }),
+  );
+  await page.getByRole('button', { name: text.connections.open('Lakeside cabin') }).click();
+  await expect(inside(page)).toBeVisible();
+  await expect(page).toHaveURL(/marker=lakeside-cabin&floor=ground&item=front-door$/);
+});
+
+test('a door to another region opens its map', async ({ page }) => {
+  await page.goto(
+    selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'far-mouth' }),
+  );
+  await page.getByRole('button', { name: text.connections.open('Mystery Lake') }).click();
+  await expect(page).toHaveURL(/region=mystery-lake&marker=building-1452-m50$/);
+});
+
 test('search opens things inside buildings', async ({ page, isMobile }) => {
   const search = page.getByRole('combobox', { name: text.search.label });
   await search.fill('loft bed');

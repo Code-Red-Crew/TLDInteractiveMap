@@ -566,7 +566,18 @@
           "type": "door",
           "name": "To Upper Dam",
           "x": 898,
-          "y": 325
+          "y": 325,
+          "opens": {
+            "name": "Carter Hydro Dam",
+            "place": {
+              "region": "mystery-lake",
+              "marker": "building-1677-1386"
+            },
+            "spot": {
+              "floorId": "lower",
+              "itemId": "door-212-m473"
+            }
+          }
         },
         {
           "id": "fire-and-light-m55-m95",
@@ -1467,7 +1478,14 @@
           "type": "door",
           "name": "To Winding River",
           "x": 394,
-          "y": 684
+          "y": 684,
+          "opens": {
+            "name": "Winding River",
+            "place": {
+              "region": "winding-river",
+              "marker": "region-transition-508-233"
+            }
+          }
         },
         {
           "id": "fire-and-light-m548-m129",

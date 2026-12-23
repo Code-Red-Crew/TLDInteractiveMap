@@ -41,6 +41,27 @@ test.each(all.filter(({ floors }) => floors.length > 1))(
   },
 );
 
+const doors = all.flatMap(({ id, floors }) =>
+  floors.flatMap(({ markers }) =>
+    markers.flatMap(({ id: door, opens }) =>
+      opens ? [{ name: `${id}: ${door}`, id, opens }] : [],
+    ),
+  ),
+);
+
+test.each(doors)('$name leads to a place that exists', ({ id, opens: { place, spot } }) => {
+  const entrance =
+    place &&
+    regions
+      .find(({ id: region }) => region === place.region)
+      ?.markers.find(({ id: marker }) => marker === place.marker);
+  if (place) expect(entrance, place.marker).toBeDefined();
+  if (!spot) return;
+  const behind = all.find((interior) => interior.id === (place ? entrance?.interior : id));
+  const floor = behind?.floors.find(({ id: floorId }) => floorId === spot.floorId);
+  expect(floor?.markers.some(({ id: item }) => item === spot.itemId)).toBe(true);
+});
+
 test('every container has its loot list, and every list is used', () => {
   const markers = [...regions, ...all.flatMap(({ floors }) => floors)].flatMap(
     (place) => place.markers,

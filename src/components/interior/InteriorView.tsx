@@ -8,7 +8,7 @@ import type { LootLists } from '../../data/lootSchema';
 import type { Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
-import type { MarkerType } from '../../enums/MarkerType';
+import { MarkerType } from '../../enums/MarkerType';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
@@ -18,8 +18,10 @@ import { KeepWhole } from '../map/KeepWhole';
 import { LootTable } from '../map/LootTable';
 import { MapView } from '../map/MapView';
 import { MarkerDetails } from '../map/MarkerDetails';
+import type { GoThrough } from '../map/MarkerPopup';
 import { CloseButton } from '../ui/CloseButton';
 import { SegmentedField } from '../ui/SegmentedField';
+import { DoorLink } from './DoorLink';
 import { IndoorList } from './IndoorList';
 import { ScaleBar } from './ScaleBar';
 import { StairsButton } from './StairsButton';
@@ -51,6 +53,7 @@ interface InteriorViewProps {
   onShowGroup?: (regionId: string, markerId: string) => void;
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
+  onGoThrough: GoThrough;
   onLeave: () => void;
   /** Controls along the top. */
   children: ReactNode;
@@ -76,6 +79,7 @@ export function InteriorView({
   onShowGroup,
   onHideType,
   onReport,
+  onGoThrough,
   onLeave,
   children,
 }: InteriorViewProps) {
@@ -141,6 +145,7 @@ export function InteriorView({
           onShowGroup={onShowGroup}
           onHideType={onHideType}
           onReport={onReport}
+          onGoThrough={onGoThrough}
         >
           <KeepWhole image={plan} rotation={rotation} />
           {floor.stairs.map(({ to, x, y }) => (
@@ -197,7 +202,11 @@ export function InteriorView({
                 onReport={onReport}
                 onClose={onCloseItem}
                 loot={itemLoot && <LootTable loot={itemLoot} modes={item.modes} mode={mode} />}
-              />
+              >
+                {item.type === MarkerType.Door && (
+                  <DoorLink opens={item.opens} onOpen={() => onGoThrough(regionId, item)} />
+                )}
+              </MarkerDetails>
             ) : (
               <IndoorList
                 markers={markers}
