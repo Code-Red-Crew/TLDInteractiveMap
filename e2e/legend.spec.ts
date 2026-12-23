@@ -26,6 +26,18 @@ test('lists only the types that have markers on the map', async ({ page }) => {
   await expect(legend.getByRole('checkbox', { name: forge })).toHaveCount(0);
 });
 
+test('has a row and a marker for the animals of the expansion', async ({ page }) => {
+  await clickMarker(page, 'north-prowler');
+  await expect(page.locator('.leaflet-popup-content')).toContainText(text.types[MarkerType.Cougar]);
+  await openSidebar(page);
+  await page
+    .getByRole('button', { name: text.sidebar.showTypes(text.groups[MarkerGroup.Wildlife]) })
+    .click();
+  const legend = page.getByRole('group', { name: text.sidebar.markers });
+  const cougar = `${text.types[MarkerType.Cougar]} ${text.sidebar.count(0, 1)}`;
+  await expect(legend.getByRole('checkbox', { name: cougar })).toBeVisible();
+});
+
 test('marks random spots and says how the game picks them', async ({ page }) => {
   // The "?" tag sticks out of the top right corner, where other markers have nothing.
   const tagOpacity = async (id: string) => {

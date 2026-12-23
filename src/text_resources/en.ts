@@ -335,9 +335,9 @@ export const en = {
       return short(min) === short(max) ? `${short(max)}%` : `${short(min)}–${short(max)}%`;
     },
     empty: (percent: string) => `None of these: ${percent}`,
-    hint: 'Estimated from the game files, without items of the expansion.',
-    rangeHint:
-      'Estimated from the game files, without items of the expansion. Choose a difficulty for its own numbers.',
+    hint: (withExpansion: boolean) =>
+      `Estimated from the game files, ${withExpansion ? 'with' : 'without'} items of the expansion.`,
+    chooseMode: 'Choose a difficulty for its own numbers.',
   },
   interior: {
     lookInside: 'Look inside',
@@ -390,6 +390,7 @@ export const en = {
     [MarkerType.Container]: 'Container',
     [MarkerType.Safe]: 'Safe',
     [MarkerType.HiddenCache]: 'Rock cache',
+    [MarkerType.SupplyCache]: 'Supply cache',
     [MarkerType.Bunker]: 'Prepper cache',
     [MarkerType.Corpse]: 'Corpse',
     [MarkerType.Firearm]: 'Firearm',
@@ -410,6 +411,7 @@ export const en = {
     [MarkerType.Acorns]: 'Acorns',
     [MarkerType.Breakdown]: 'Break down',
     [MarkerType.Stone]: 'Stones',
+    [MarkerType.Salt]: 'Salt',
     [MarkerType.Cattail]: 'Cattail',
     [MarkerType.Sapling]: 'Sapling',
     [MarkerType.RoseHip]: 'Rose hip',
@@ -424,10 +426,12 @@ export const en = {
     [MarkerType.Water]: 'Water',
     [MarkerType.Deer]: 'Deer',
     [MarkerType.Rabbit]: 'Rabbit',
+    [MarkerType.Ptarmigan]: 'Ptarmigan',
     [MarkerType.Wolf]: 'Wolf',
     [MarkerType.Timberwolf]: 'Timberwolf',
     [MarkerType.Bear]: 'Bear',
     [MarkerType.Moose]: 'Moose',
+    [MarkerType.Cougar]: 'Cougar',
     [MarkerType.Carcass]: 'Carcass',
     [MarkerType.PlayerSpawn]: 'Player spawn',
     [MarkerType.RegionTransition]: 'Region transition',
@@ -440,6 +444,7 @@ export const en = {
     [MarkerType.Collectible]: 'Collectible',
     [MarkerType.Machine]: 'Machine',
     [MarkerType.Transmitter]: 'Transmitter',
+    [MarkerType.Trader]: 'Trader',
   } satisfies Record<MarkerType, string>,
   modes: {
     [SurvivalMode.Pilgrim]: 'Pilgrim',

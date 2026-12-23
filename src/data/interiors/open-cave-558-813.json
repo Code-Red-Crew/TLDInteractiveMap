@@ -1,0 +1,159 @@
+{
+  "id": "open-cave-558-813",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-558-813/ground.svg",
+        "width": 969,
+        "height": 1212
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "archery-5477-8266",
+          "type": "archery",
+          "name": "Survival Bow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "b130a70a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42
+          },
+          "x": 260,
+          "y": 329
+        },
+        {
+          "id": "campfire-5488-8299",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 290,
+          "y": 246
+        },
+        {
+          "id": "carcass-5467-8292",
+          "type": "carcass",
+          "name": "Wolf Carcass",
+          "x": 237,
+          "y": 263
+        },
+        {
+          "id": "clothing-5493-8275",
+          "type": "clothing",
+          "name": "Sweater",
+          "description": "1 of: Hoodie, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "b130a70a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 60,
+          "x": 302,
+          "y": 305
+        },
+        {
+          "id": "coal-5598-8185",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 563,
+          "y": 532
+        },
+        {
+          "id": "container-5516-8287",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "spots",
+            "group": "da1c45cd",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "back-pack-dce8fc",
+          "x": 360,
+          "y": 276
+        },
+        {
+          "id": "corpse-5504-8279",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-80406f",
+          "x": 328,
+          "y": 296
+        },
+        {
+          "id": "door-5514-7949",
+          "type": "door",
+          "name": "Way out",
+          "x": 353,
+          "y": 1122
+        },
+        {
+          "id": "hatchet-5491-8314",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "7331fc67",
+            "of": 8,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 296,
+          "y": 210
+        },
+        {
+          "id": "medicine-5504-8299",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "b130a70a",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 329,
+          "y": 247
+        }
+      ]
+    }
+  ]
+}

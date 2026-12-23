@@ -1,0 +1,154 @@
+{
+  "id": "open-building-566-m381",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-566-m381/ground.svg",
+        "width": 176,
+        "height": 188
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-5650-m3810",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 41,
+          "y": 49
+        },
+        {
+          "id": "bed-5649-m3825",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "2c66e18b",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 50,
+          "y": 123
+        },
+        {
+          "id": "clothing-5660-m3830",
+          "type": "clothing",
+          "name": "Trousers",
+          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Snow Pants, Work Pants.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "01d289be",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 60,
+          "x": 108,
+          "y": 143
+        },
+        {
+          "id": "clothing-5657-m3813",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "01d289be",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 81,
+          "y": 59
+        },
+        {
+          "id": "container-5648-m3815",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "spots",
+            "group": "da1c45cd",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "plastic-box-3fbae3",
+          "x": 37,
+          "y": 74
+        },
+        {
+          "id": "fire-and-light-5654-m3807",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "cb0b01b8",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 60,
+          "y": 31
+        },
+        {
+          "id": "food-5649-m3807",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "cb0b01b8",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 37,
+          "y": 33
+        },
+        {
+          "id": "supplies-5656-m3821",
+          "type": "supplies",
+          "name": "Survive the Outdoors!",
+          "x": 83,
+          "y": 100
+        }
+      ]
+    }
+  ]
+}

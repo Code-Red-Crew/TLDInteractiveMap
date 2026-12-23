@@ -29,7 +29,10 @@ export function LootTable({ loot, modes, mode }: LootTableProps) {
         ))}
       </ul>
       {empty.max > 0 && <p>{text.loot.empty(text.loot.percent(empty.min, empty.max))}</p>}
-      <p>{mode ? text.loot.hint : text.loot.rangeHint}</p>
+      <p>
+        {text.loot.hint(loot.withExpansion ?? false)}
+        {!mode && ` ${text.loot.chooseMode}`}
+      </p>
     </section>
   );
 }

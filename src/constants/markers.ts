@@ -19,6 +19,7 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Container]: MarkerGroup.Loot,
   [MarkerType.Safe]: MarkerGroup.Loot,
   [MarkerType.HiddenCache]: MarkerGroup.Loot,
+  [MarkerType.SupplyCache]: MarkerGroup.Loot,
   [MarkerType.Bunker]: MarkerGroup.Loot,
   [MarkerType.Corpse]: MarkerGroup.Loot,
   [MarkerType.Firearm]: MarkerGroup.Items,
@@ -39,6 +40,7 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Acorns]: MarkerGroup.Resources,
   [MarkerType.Breakdown]: MarkerGroup.Resources,
   [MarkerType.Stone]: MarkerGroup.Resources,
+  [MarkerType.Salt]: MarkerGroup.Resources,
   [MarkerType.Cattail]: MarkerGroup.Resources,
   [MarkerType.Sapling]: MarkerGroup.Resources,
   [MarkerType.RoseHip]: MarkerGroup.Resources,
@@ -53,10 +55,12 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Water]: MarkerGroup.Resources,
   [MarkerType.Deer]: MarkerGroup.Wildlife,
   [MarkerType.Rabbit]: MarkerGroup.Wildlife,
+  [MarkerType.Ptarmigan]: MarkerGroup.Wildlife,
   [MarkerType.Wolf]: MarkerGroup.Wildlife,
   [MarkerType.Timberwolf]: MarkerGroup.Wildlife,
   [MarkerType.Bear]: MarkerGroup.Wildlife,
   [MarkerType.Moose]: MarkerGroup.Wildlife,
+  [MarkerType.Cougar]: MarkerGroup.Wildlife,
   [MarkerType.Carcass]: MarkerGroup.Wildlife,
   [MarkerType.PlayerSpawn]: MarkerGroup.Travel,
   [MarkerType.RegionTransition]: MarkerGroup.Travel,
@@ -69,6 +73,7 @@ export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Collectible]: MarkerGroup.Discovery,
   [MarkerType.Machine]: MarkerGroup.Discovery,
   [MarkerType.Transmitter]: MarkerGroup.Discovery,
+  [MarkerType.Trader]: MarkerGroup.Discovery,
 };
 
 /** Dark inks, so the light icon on top stays readable. Each group also has its own icons. */

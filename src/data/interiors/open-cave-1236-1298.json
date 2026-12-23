@@ -1,0 +1,155 @@
+{
+  "id": "open-cave-1236-1298",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-1236-1298/ground.svg",
+        "width": 1181,
+        "height": 1225
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-12479-13004",
+          "type": "bed",
+          "name": "Bed",
+          "x": 986,
+          "y": 452
+        },
+        {
+          "id": "clothing-12467-12999",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Expedition Parka, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Ski Jacket.",
+          "x": 956,
+          "y": 465
+        },
+        {
+          "id": "coal-12391-12954",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 3-5 within 10.9 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 765,
+          "y": 577
+        },
+        {
+          "id": "container-12488-13016",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "spots",
+            "group": "da1c45cd",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "plastic-box-3fbae3",
+          "x": 1007,
+          "y": 421
+        },
+        {
+          "id": "door-12149-12746",
+          "type": "door",
+          "name": "Way out",
+          "x": 159,
+          "y": 1097
+        },
+        {
+          "id": "fire-and-light-12398-12968",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "x": 782,
+          "y": 543
+        },
+        {
+          "id": "fire-and-light-12477-12980",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 981,
+          "y": 513
+        },
+        {
+          "id": "fire-and-light-12457-12998",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 929,
+          "y": 467
+        },
+        {
+          "id": "fire-and-light-12458-13001",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 932,
+          "y": 459
+        },
+        {
+          "id": "food-12466-12989",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Military-Grade MRE, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "x": 954,
+          "y": 490
+        },
+        {
+          "id": "food-12468-12990",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "x": 957,
+          "y": 487
+        },
+        {
+          "id": "food-12486-12996",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 1003,
+          "y": 472
+        },
+        {
+          "id": "supplies-12478-12992",
+          "type": "supplies",
+          "name": "Book",
+          "x": 982,
+          "y": 484
+        },
+        {
+          "id": "tool-12473-12994",
+          "type": "tool",
+          "name": "Mixed items",
+          "description": "1 of: Firestriker, Hunting Knife, Prybar, Sewing Kit, Whetstone.",
+          "x": 971,
+          "y": 477
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "open-cave-938-m811",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-938-m811/ground.svg",
+        "width": 1181,
+        "height": 1206
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-9406-m8251",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 746,
+          "y": 1033
+        },
+        {
+          "id": "campfire-9386-m8241",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 696,
+          "y": 1008
+        },
+        {
+          "id": "coal-9343-m8090",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 589,
+          "y": 632
+        },
+        {
+          "id": "container-9403-m8246",
+          "type": "container",
+          "name": "Plastic Container",
+          "random": {
+            "kind": "spots",
+            "group": "da1c45cd",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "plastic-box-3fbae3",
+          "x": 739,
+          "y": 1021
+        },
+        {
+          "id": "corpse-9366-m8240",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-80406f",
+          "x": 647,
+          "y": 1006
+        },
+        {
+          "id": "door-9169-m7894",
+          "type": "door",
+          "name": "Way out",
+          "x": 153,
+          "y": 141
+        },
+        {
+          "id": "medicine-9400-m8251",
+          "type": "medicine",
+          "name": "Antiseptic",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 730,
+          "y": 1034
+        },
+        {
+          "id": "medicine-9399-m8250",
+          "type": "medicine",
+          "name": "Bandage",
+          "x": 729,
+          "y": 1032
+        },
+        {
+          "id": "medicine-9369-m8238",
+          "type": "medicine",
+          "name": "Painkillers",
+          "x": 653,
+          "y": 1002
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "id": "open-building-m736-1134",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "loft",
+      "kind": "loft",
+      "plan": {
+        "src": "interiors/open-building-m736-1134/loft.svg",
+        "width": 891,
+        "height": 454
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m7348-11316",
+          "type": "bed",
+          "name": "Bed",
+          "x": 560,
+          "y": 235
+        },
+        {
+          "id": "bed-m7320-11330",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "2c66e18b",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 613,
+          "y": 85
+        },
+        {
+          "id": "breakdown-m7373-11334",
+          "type": "breakdown",
+          "name": "Cloth",
+          "description": "Gives 2 Cloth. 2 of them here.",
+          "x": 406,
+          "y": 253
+        },
+        {
+          "id": "breakdown-m7366-11331",
+          "type": "breakdown",
+          "name": "Cloth",
+          "description": "Gives 3 Cloth.",
+          "x": 440,
+          "y": 241
+        },
+        {
+          "id": "breakdown-m7351-11334",
+          "type": "breakdown",
+          "name": "Cloth",
+          "description": "Gives 2 Cloth.",
+          "x": 484,
+          "y": 177
+        },
+        {
+          "id": "breakdown-m7351-11334-2",
+          "type": "breakdown",
+          "name": "Cloth",
+          "description": "Gives 4 Cloth.",
+          "x": 484,
+          "y": 177
+        },
+        {
+          "id": "clothing-m7343-11320",
+          "type": "clothing",
+          "name": "Sweater",
+          "description": "1 of: Cowichan Sweater, Fisherman's Sweater, Hoodie, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "chance": 60,
+          "x": 561,
+          "y": 202
+        },
+        {
+          "id": "clothing-m7337-11324",
+          "type": "clothing",
+          "name": "Wool Socks",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 570,
+          "y": 167
+        },
+        {
+          "id": "clothing-m7325-11329",
+          "type": "clothing",
+          "name": "Mukluks",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 55,
+            "voyageur": 50,
+            "stalker": 33
+          },
+          "x": 596,
+          "y": 108
+        },
+        {
+          "id": "fire-and-light-m7339-11308",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "21d790b1",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 619,
+          "y": 230
+        },
+        {
+          "id": "food-m7362-11313",
+          "type": "food",
+          "name": "Salty Crackers",
+          "random": {
+            "kind": "layouts",
+            "group": "cd0c9f8e",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 517,
+          "y": 295
+        },
+        {
+          "id": "supplies-m7358-11320",
+          "type": "supplies",
+          "name": "FastFilm-500SPA",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 508,
+          "y": 256
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m736-1134/ground.svg",
+        "width": 891,
+        "height": 454
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "breakdown-m7423-11362",
+          "type": "breakdown",
+          "name": "Barrel",
+          "description": "Gives 3 Reclaimed Wood, 1 Scrap Metal. Needs a tool.",
+          "x": 129,
+          "y": 322
+        },
+        {
+          "id": "breakdown-m7362-11311",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "x": 525,
+          "y": 302
+        },
+        {
+          "id": "breakdown-m7363-11312",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 1 Tinder Plug.",
+          "x": 518,
+          "y": 301
+        },
+        {
+          "id": "breakdown-m7367-11322",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 470,
+          "y": 278
+        },
+        {
+          "id": "breakdown-m7380-11338",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 367,
+          "y": 261
+        },
+        {
+          "id": "breakdown-m7386-11346",
+          "type": "breakdown",
+          "name": "Towel",
+          "description": "Gives 2 Cloth.",
+          "x": 320,
+          "y": 253
+        },
+        {
+          "id": "breakdown-m7414-11373",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 4 Reclaimed Wood, 4 Cloth, 1 Tinder Plug. Needs a tool.",
+          "x": 122,
+          "y": 252
+        },
+        {
+          "id": "breakdown-m7393-11360",
+          "type": "breakdown",
+          "name": "Chair",
+          "description": "Gives 3 Reclaimed Wood.",
+          "x": 246,
+          "y": 225
+        },
+        {
+          "id": "breakdown-m7341-11312",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "x": 599,
+          "y": 223
+        },
+        {
+          "id": "breakdown-m7326-11337",
+          "type": "breakdown",
+          "name": "Cutting Board",
+          "description": "Gives 1 Reclaimed Wood.",
+          "x": 570,
+          "y": 82
+        },
+        {
+          "id": "breakdown-m7327-11339",
+          "type": "breakdown",
+          "name": "Shelf",
+          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "x": 555,
+          "y": 76
+        },
+        {
+          "id": "breakdown-m7322-11335",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "x": 587,
+          "y": 75
+        },
+        {
+          "id": "breakdown-m7334-11350",
+          "type": "breakdown",
+          "name": "Broom",
+          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "x": 492,
+          "y": 64
+        },
+        {
+          "id": "breakdown-m7386-11399",
+          "type": "breakdown",
+          "name": "Cloth",
+          "description": "Gives 1 Cloth.",
+          "x": 136,
+          "y": 63
+        },
+        {
+          "id": "clothing-m7414-11369",
+          "type": "clothing",
+          "name": "Trousers",
+          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Snow Pants, Work Pants.",
+          "chance": 60,
+          "x": 133,
+          "y": 264
+        },
+        {
+          "id": "clothing-m7409-11382",
+          "type": "clothing",
+          "name": "Leather Shoes",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 112,
+          "y": 200
+        },
+        {
+          "id": "clothing-m7406-11385",
+          "type": "clothing",
+          "name": "Combat Boots",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 109,
+          "y": 180
+        },
+        {
+          "id": "container-m7361-11318",
+          "type": "container",
+          "name": "Drawer",
+          "description": "3 of them here.",
+          "loot": "kitchen-drawer-0fd68f",
+          "x": 505,
+          "y": 269
+        },
+        {
+          "id": "container-m7355-11315",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "kitchen-cupboard-2c47d2",
+          "x": 535,
+          "y": 261
+        },
+        {
+          "id": "container-m7405-11363",
+          "type": "container",
+          "name": "Trunk",
+          "loot": "wardrobeouter-884058",
+          "x": 191,
+          "y": 255
+        },
+        {
+          "id": "container-m7336-11321",
+          "type": "container",
+          "name": "Drawer",
+          "description": "5 of them here.",
+          "loot": "kitchen-drawer-500376",
+          "x": 588,
+          "y": 175
+        },
+        {
+          "id": "container-m7355-11358",
+          "type": "container",
+          "name": "Loose Boards",
+          "description": "Always holds: Faded Paper.",
+          "modes": ["interloper", "misery"],
+          "x": 389,
+          "y": 106
+        },
+        {
+          "id": "container-m7355-11358-2",
+          "type": "container",
+          "name": "Loose Boards",
+          "description": "Always holds: Revolver (only in Pilgrim, Voyageur, Stalker), Revolver Ammunition (only in Pilgrim, Voyageur, Stalker), Faded Paper, Wood Matches.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 389,
+          "y": 106
+        },
+        {
+          "id": "fire-and-light-m7394-11361",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "21d790b1",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 237,
+          "y": 223
+        },
+        {
+          "id": "fire-and-light-m7355-11353",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "21d790b1",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 408,
+          "y": 122
+        },
+        {
+          "id": "food-m7359-11308",
+          "type": "food",
+          "name": "Food or drink",
+          "description": "1 of: Broth, Cooking Oil, Salt.",
+          "x": 546,
+          "y": 303
+        },
+        {
+          "id": "food-m7365-11315",
+          "type": "food",
+          "name": "Pork and Beans",
+          "random": {
+            "kind": "layouts",
+            "group": "cd0c9f8e",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 500,
+          "y": 292
+        },
+        {
+          "id": "food-m7353-11311",
+          "type": "food",
+          "name": "Old Mill Flour",
+          "x": 557,
+          "y": 272
+        },
+        {
+          "id": "food-m7351-11310",
+          "type": "food",
+          "name": "Maple Syrup",
+          "random": {
+            "kind": "layouts",
+            "group": "cd0c9f8e",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 565,
+          "y": 266
+        },
+        {
+          "id": "food-m7343-11305",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "random": {
+            "kind": "layouts",
+            "group": "cd0c9f8e",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 612,
+          "y": 257
+        },
+        {
+          "id": "food-m7393-11360",
+          "type": "food",
+          "name": "Water Bottle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 243,
+          "y": 229
+        },
+        {
+          "id": "food-m7339-11316",
+          "type": "food",
+          "name": "Dog Food",
+          "random": {
+            "kind": "layouts",
+            "group": "cd0c9f8e",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 593,
+          "y": 203
+        },
+        {
+          "id": "food-m7329-11342",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "random": {
+            "kind": "layouts",
+            "group": "cd0c9f8e",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 537,
+          "y": 74
+        },
+        {
+          "id": "stove-m7375-11326",
+          "type": "stove",
+          "name": "Pot Belly Stove",
+          "x": 423,
+          "y": 289
+        },
+        {
+          "id": "supplies-m7361-11310",
+          "type": "supplies",
+          "name": "FastFilm-500BW",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 533,
+          "y": 300
+        },
+        {
+          "id": "supplies-m7413-11369",
+          "type": "supplies",
+          "name": "FastFilm-500",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 140,
+          "y": 262
+        },
+        {
+          "id": "supplies-m7351-11352",
+          "type": "supplies",
+          "name": "Book",
+          "description": "5 of them here.",
+          "x": 427,
+          "y": 112
+        },
+        {
+          "id": "supplies-m7344-11346",
+          "type": "supplies",
+          "name": "Insulated Flask",
+          "random": {
+            "kind": "spots",
+            "group": "ffaf8848",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 473,
+          "y": 111
+        },
+        {
+          "id": "supplies-m7344-11346-2",
+          "type": "supplies",
+          "name": "Book",
+          "description": "9 of them here.",
+          "x": 470,
+          "y": 110
+        },
+        {
+          "id": "tool-m7355-11310",
+          "type": "tool",
+          "name": "Can Opener",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 551,
+          "y": 280
+        },
+        {
+          "id": "tool-m7342-11310",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "x": 600,
+          "y": 235
+        },
+        {
+          "id": "tool-m7350-11351",
+          "type": "tool",
+          "name": "Spray Paint",
+          "x": 430,
+          "y": 114
+        },
+        {
+          "id": "tool-m7322-11333",
+          "type": "tool",
+          "name": "Cooking Skillet",
+          "x": 593,
+          "y": 82
+        },
+        {
+          "id": "water-m7344-11309",
+          "type": "water",
+          "name": "Water",
+          "description": "Holds water that has to be boiled or purified.",
+          "x": 598,
+          "y": 246
+        },
+        {
+          "id": "wood-m7367-11321",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 3 of them here.",
+          "chance": {
+            "pilgrim": 98,
+            "voyageur": 97,
+            "stalker": 83,
+            "interloper": 21,
+            "misery": 21
+          },
+          "x": 470,
+          "y": 281
+        }
+      ]
+    }
+  ]
+}

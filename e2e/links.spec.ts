@@ -6,7 +6,7 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { clickMap, mapImageBox } from './mapActions';
-import { clickMarker, expectMarkers } from './markers';
+import { clickMarker, countInGroup, expectMarkers } from './markers';
 import { inSidebar } from './sidebar';
 
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
@@ -86,9 +86,10 @@ test('an open marker stays visible when its group is switched off', async ({ pag
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
 
-  await expectMarkers(page, region.markers.length);
+  const others = region.markers.length - countInGroup(MarkerGroup.Wildlife);
+  await expectMarkers(page, others + 1);
   await popup(page).getByRole('button', { name: text.marker.close }).click();
-  await expectMarkers(page, region.markers.length - 1);
+  await expectMarkers(page, others);
 });
 
 test('changing a filter does not move the map back to the open popup', async ({ page }) => {
