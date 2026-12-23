@@ -29,7 +29,7 @@ import { IconSizeSelect } from './components/sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
 import { MapDetailsField } from './components/sidebar/MapDetailsField';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
-import { RandomFilter } from './components/sidebar/RandomFilter';
+import { LegendSwitch } from './components/sidebar/LegendSwitch';
 import { MapKey } from './components/sidebar/MapKey';
 import { RopeKey } from './components/sidebar/RopeKey';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
@@ -37,7 +37,14 @@ import { RegionSelect } from './components/sidebar/RegionSelect';
 import { SidebarNav } from './components/sidebar/SidebarNav';
 import { Sidebar } from './components/sidebar/Sidebar';
 import { Dialog } from './components/ui/Dialog';
+import { LineIcon } from './components/ui/LineIcon';
 import { AREA_DEFAULT_COLOR } from './constants/areas';
+import {
+  EXPANSION_KEY_COLOR,
+  EXPANSION_KEY_ICON,
+  RANDOM_KEY_COLOR,
+  RANDOM_KEY_ICON,
+} from './constants/markers';
 import { ALL_MODES } from './constants/modes';
 import { ROUTE_DEFAULT_COLOR } from './constants/routes';
 import { TOOL_ICONS } from './constants/toolIcons';
@@ -67,7 +74,7 @@ import { isInside } from './utils/coordinates';
 import { feedbackPlace } from './utils/feedback';
 import { idInInterior } from './utils/interiors';
 import { ownAreas, ownRoutes } from './utils/drawings';
-import { markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
+import { isInGame, markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
 import { placedId, placedMarkers } from './utils/placedMarkers';
@@ -99,11 +106,11 @@ export function App() {
   const page =
     summary && isRegionLinked(address, summary) ? pagesText.region(summary.name) : pagesText.home;
   useDocumentTitle(page.title);
-  const regionData = useRegionData(summary);
+  const { settings, changeSettings } = useSettings();
+  const { hideFound, showRandom, showExpansion } = settings;
+  const regionData = useRegionData(summary, showExpansion);
   const searchIndex = useSearchIndex();
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
-  const { settings, changeSettings } = useSettings();
-  const { hideFound, showRandom } = settings;
   const [showRoutes, setShowRoutes] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -140,14 +147,17 @@ export function App() {
   const types = inside ? indoorTypes : outdoorTypes;
   const { runs, run } = progress;
   const mode = run.mode === ALL_MODES ? undefined : run.mode;
-  const markers = markersInMode(region.markers, run.mode);
+  const inGame = (all: readonly Marker[]) =>
+    all.filter((marker) => isInGame(marker, showExpansion));
+  const allMarkers = markersInMode(region.markers, run.mode);
+  const markers = inGame(allMarkers);
   const notes = run.notes[region.id] ?? {};
   const foundIds = new Set(run.found[region.id]);
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const isWanted = (marker: Marker) =>
     !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
-  const placed = placedMarkers(region.markers, regionData.interiors);
+  const placed = placedMarkers(region.markers, regionData.interiors, showExpansion);
   const highlighted = highlightedMarkers();
   const highlightedIds = highlighted && idsToHighlight(highlighted.markers);
   const shownPlace = searchedPlace?.regionId === region.id ? searchedPlace.place : undefined;
@@ -158,10 +168,11 @@ export function App() {
     (marker) => marker === selected || filtered.has(marker) || highlightedIds?.has(marker.id),
   );
 
-  const indoorMarkers = markersInMode(
+  const allIndoorMarkers = markersInMode(
     inside?.floors.flatMap((floor) => floor.markers) ?? [],
     run.mode,
   );
+  const indoorMarkers = inGame(allIndoorMarkers);
   const shownOn = (floor: Floor) =>
     floor.markers.filter(
       (marker) =>
@@ -177,6 +188,10 @@ export function App() {
   const place = inside?.building ?? region;
   const placeFound = inside ? indoorMarkers.filter(isFound).length : foundCount;
   const randomMarkers = counted.filter(mayBeMissing);
+  // Also while they are hidden, or the switch would be gone.
+  const expansionMarkers = (inside ? allIndoorMarkers : allMarkers).filter(
+    ({ expansion }) => expansion,
+  );
 
   const own = ownMarkers.inRegion(progress.progress, region.id);
   const routes = ownRoutes.inRegion(progress.progress, region.id);
@@ -255,6 +270,7 @@ export function App() {
       loot: searchIndex.loot,
     },
     mode: run.mode,
+    hasExpansion: showExpansion,
     openRegionId: region.id,
     state: searchIndex.state,
     onStart: searchIndex.load,
@@ -367,11 +383,29 @@ export function App() {
           onReplace={types.replace}
         >
           {randomMarkers.length > 0 && (
-            <RandomFilter
+            <LegendSwitch
+              icon={
+                <span className="random-badge">
+                  <LineIcon path={RANDOM_KEY_ICON} color={RANDOM_KEY_COLOR} />
+                </span>
+              }
+              label={text.sidebar.showRandom}
+              hint={text.sidebar.randomHint}
               checked={showRandom}
               foundCount={randomMarkers.filter(isFound).length}
               totalCount={randomMarkers.length}
               onChange={() => changeSettings({ showRandom: !showRandom })}
+            />
+          )}
+          {expansionMarkers.length > 0 && (
+            <LegendSwitch
+              icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}
+              label={text.sidebar.showExpansion}
+              hint={text.sidebar.expansionHint}
+              checked={showExpansion}
+              foundCount={expansionMarkers.filter(isFound).length}
+              totalCount={expansionMarkers.length}
+              onChange={() => changeSettings({ showExpansion: !showExpansion })}
             />
           )}
           {counted.some((marker) => marker.climb) && <RopeKey />}

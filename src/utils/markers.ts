@@ -33,6 +33,19 @@ export function markersInMode(markers: readonly Marker[], mode: ModeFilter): Mar
   return markers.filter((marker) => isInMode(marker, mode));
 }
 
+/** Whether the player's game has the marker: some are only there with the expansion. */
+export const isInGame = ({ expansion }: Pick<Marker, 'expansion'>, hasExpansion: boolean) =>
+  hasExpansion || !expansion;
+
+/** The markers, each called after what the player's game has there. */
+export const namedForGame = <T extends Pick<Marker, 'name' | 'expansionName'>>(
+  markers: readonly T[],
+  hasExpansion: boolean,
+): T[] =>
+  markers.map((marker) =>
+    hasExpansion && marker.expansionName ? { ...marker, name: marker.expansionName } : marker,
+  );
+
 /** Whether a run can be without the marker: the game picks its spot, or rolls a chance for it. */
 export function mayBeMissing({ random, chance }: Pick<Marker, 'random' | 'chance'>): boolean {
   return random !== undefined || chance !== undefined;

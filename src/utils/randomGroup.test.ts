@@ -38,6 +38,7 @@ const placed = placedMarkers(
     interior('hut', [thing('hammer', 'tools')]),
     interior('cabin', [thing('bed-1', 'beds'), thing('bed-2', 'beds')]),
   ]),
+  true,
 );
 const idsOf = (id: string, mode: SurvivalMode | typeof ALL_MODES = ALL_MODES) =>
   randomGroupOf(id, placed, mode).map(placedId);
@@ -62,7 +63,11 @@ test('is empty for a marker without a group, and for an unknown one', () => {
 
 test('gives only markers of the same name when there are others', () => {
   const rifle = (id: string) => ({ ...thing(id, 'guns'), name: 'Rifle' });
-  const spots = placedMarkers([rifle('one'), thing('ammunition', 'guns'), rifle('two')], new Map());
+  const spots = placedMarkers(
+    [rifle('one'), thing('ammunition', 'guns'), rifle('two')],
+    new Map(),
+    true,
+  );
   const idsFrom = (id: string) => randomGroupOf(id, spots, ALL_MODES).map(placedId);
   expect(idsFrom('one')).toEqual(['one', 'two']);
   expect(idsFrom('ammunition')).toEqual(['one', 'ammunition', 'two']);

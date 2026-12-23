@@ -35,6 +35,7 @@ const cabin: IndexedInterior = {
 const placed = placedMarkers(
   [crate, building('north'), building('south', [Pilgrim])],
   new Map([[cabin.id, cabin]]),
+  true,
 );
 const idsWith = (item: string, mode: SurvivalMode | typeof ALL_MODES) => [
   ...idsToHighlight(containersWith(item, containersInMode(placed, mode), loot, mode)),

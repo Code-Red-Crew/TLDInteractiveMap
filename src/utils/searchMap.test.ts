@@ -44,6 +44,7 @@ const searchMarkers = (
 ) =>
   searchMap({ regions, interiors, loot: {} }, query, {
     mode: ALL_MODES,
+    hasExpansion: true,
     openRegionId: '',
   }).filter((result) => result.kind === SearchResultKind.Marker);
 const find = (query: string) =>
@@ -190,6 +191,7 @@ const valley = region('valley', [
 const findIds = (query: string, mode: ModeFilter = ALL_MODES, openRegionId = 'lake') =>
   searchMap({ regions: [lake, valley], interiors: new Map([[hut.id, hut]]), loot }, query, {
     mode,
+    hasExpansion: true,
     openRegionId,
   }).map(resultId);
 
@@ -208,7 +210,7 @@ test('shows an item in the open region, or in the one with the most containers',
     const [first] = searchMap(
       { regions: [lake, valley], interiors: new Map([[hut.id, hut]]), loot },
       item,
-      { mode: ALL_MODES, openRegionId },
+      { mode: ALL_MODES, hasExpansion: true, openRegionId },
     );
     return first?.kind === SearchResultKind.Item
       ? [first.region.id, first.containerCount]
