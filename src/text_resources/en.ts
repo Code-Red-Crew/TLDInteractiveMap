@@ -3,6 +3,7 @@ import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { FilterPreset } from '../enums/FilterPreset';
 import { ImportProblem } from '../enums/ImportProblem';
+import { MapFeature } from '../enums/MapFeature';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
@@ -87,6 +88,16 @@ export const en = {
       [FilterPreset.Gathering]: 'Gathering',
     } satisfies Record<FilterPreset, string>,
     showRandom: 'Random spots',
+    mapKey: 'Drawn on the map',
+    mapKeySamples: {
+      [MapFeature.Height]: 'Land, from low to high',
+      [MapFeature.Ice]: 'Ice that holds',
+      [MapFeature.WeakIce]: 'Weak ice: breaks after a few seconds',
+      [MapFeature.OpenWater]: 'Open water: stay off',
+      [MapFeature.FootBridge]: 'Foot bridge or walkway',
+      [MapFeature.LogBridge]: 'Tree trunk to cross on',
+      [MapFeature.Waterfall]: 'Waterfall',
+    } satisfies Record<MapFeature, string>,
     ropeKey: 'Rope climbs: the arrow at the bottom points up the cliff',
     ropeInPlace: 'Rope in place',
     bringRope: 'No rope: bring your own',
@@ -238,6 +249,7 @@ export const en = {
     mapDetails: 'On the map',
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
+    heights: 'Height colours',
     groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {

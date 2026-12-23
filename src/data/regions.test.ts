@@ -18,6 +18,12 @@ test.each(regions)('$name: map image is small enough to load on a phone', ({ ima
   expect(statSync(`public/${image.src}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
 });
 
+test.each(regions)('$name: the heights and the map without them exist', ({ image }) => {
+  for (const src of [image.heights?.src, image.heights?.plainMap]) {
+    expect(existsSync(`public/${src}`), src).toBe(true);
+  }
+});
+
 test.each(regions.filter(({ image }) => image.tiles))(
   '$name: every tile exists and is small enough',
   ({ image }) => {

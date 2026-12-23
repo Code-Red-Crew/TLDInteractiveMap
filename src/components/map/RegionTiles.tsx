@@ -1,10 +1,10 @@
-import { Point, TileLayer, type Coords, type TileLayerOptions } from 'leaflet';
+import { Point, TileLayer, type Coords, type DoneCallback, type TileLayerOptions } from 'leaflet';
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import { TILES_MIN_ZOOM } from '../../constants/map';
 import type { Size } from '../../types/geometry';
 import { imageBounds } from '../../utils/coordinates';
-import { tileSrc, type TileGrid } from '../../utils/tiles';
+import { tileBackground, tileSrc, type TileGrid } from '../../utils/tiles';
 
 /** Leaflet's tile layer, with the tile files named by column and row from the top-left. */
 class GridTileLayer extends TileLayer {
@@ -19,6 +19,12 @@ class GridTileLayer extends TileLayer {
 
   override getTileUrl(coords: Coords): string {
     return this.baseUrl + tileSrc(this.grid, coords);
+  }
+
+  override createTile(coords: Coords, done: DoneCallback): HTMLElement {
+    const tile = super.createTile(coords, done);
+    Object.assign(tile.style, tileBackground(this.grid, coords));
+    return tile;
   }
 }
 
@@ -45,8 +51,8 @@ export function RegionTiles({ grid, width, height, onLoadingChange }: RegionTile
       maxNativeZoom: 0,
       // Redraw the tiles when a zoom ends, not at every step of it: each redraw rasterizes the SVG again.
       updateWhenZooming: false,
-      // Above the whole image, which shares the tile pane.
-      zIndex: 1,
+      // Above the whole image, which shares the tile pane, also when that is replaced while the tiles are there.
+      zIndex: 2,
       bounds: imageBounds({ width, height }),
       noWrap: true,
       // Styled like the whole image, so the map brightness setting dims the tiles too.

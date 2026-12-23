@@ -52,6 +52,7 @@ interface MapViewProps {
   mode: SurvivalMode | undefined;
   /** The texture of the paper. */
   showGrain: boolean;
+  showHeights: boolean;
   /** Degrees the map is turned clockwise. */
   rotation: number;
   rotationButtons: RotationButtons;
@@ -100,6 +101,7 @@ export function MapView({
   loot,
   mode,
   showGrain,
+  showHeights,
   rotation,
   rotationButtons,
   onRotate,
@@ -166,6 +168,7 @@ export function MapView({
         <RotationControls rotation={rotation} buttons={rotationButtons} onChange={onRotate} />
         <RegionImage
           image={image}
+          showHeights={showHeights}
           onStateChange={setImageState}
           onTilesLoadingChange={setTilesLoading}
         />

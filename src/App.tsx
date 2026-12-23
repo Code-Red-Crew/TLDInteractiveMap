@@ -30,6 +30,7 @@ import { MapBrightnessSelect } from './components/sidebar/MapBrightnessSelect';
 import { MapDetailsField } from './components/sidebar/MapDetailsField';
 import { MarkerFilter } from './components/sidebar/MarkerFilter';
 import { RandomFilter } from './components/sidebar/RandomFilter';
+import { MapKey } from './components/sidebar/MapKey';
 import { RopeKey } from './components/sidebar/RopeKey';
 import { MarkerSearch } from './components/sidebar/MarkerSearch';
 import { RegionSelect } from './components/sidebar/RegionSelect';
@@ -129,6 +130,7 @@ export function App() {
   if (!summary) return <p>{text.app.noRegions}</p>;
 
   const { id, name, image } = summary;
+  const hasHeights = image.heights !== undefined;
   // The map and the player's own markers are shown while the rest loads.
   const region: Region = withOwnMarkers(
     { id, name, image, places: [...regionData.places], markers: [...regionData.markers] },
@@ -373,6 +375,7 @@ export function App() {
             />
           )}
           {counted.some((marker) => marker.climb) && <RopeKey />}
+          {!inside && <MapKey showHeights={hasHeights && settings.showHeights} />}
         </MarkerFilter>
         {!inside && (
           <>
@@ -397,8 +400,10 @@ export function App() {
         <MapDetailsField
           showPlaceNames={settings.showPlaceNames}
           showPaperGrain={settings.showPaperGrain}
+          showHeights={settings.showHeights}
           groupMarkers={settings.groupMarkers}
           hasPlaceNames={!inside && region.places.length > 0}
+          hasHeights={!inside && hasHeights}
           onChange={changeSettings}
         />
         <IconSizeSelect
@@ -439,6 +444,7 @@ export function App() {
         loot={regionData.loot}
         mode={mode}
         showGrain={settings.showPaperGrain}
+        showHeights={settings.showHeights}
         rotation={rotation}
         rotationButtons={{
           upright: text.map.northUp,

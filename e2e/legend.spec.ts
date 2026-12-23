@@ -2,6 +2,7 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { MAX_ZOOM } from '../src/constants/map';
 import { ICON_PIXELS } from '../src/constants/markers';
 import { IconSize } from '../src/enums/IconSize';
+import { MapFeature } from '../src/enums/MapFeature';
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
@@ -136,4 +137,16 @@ test('the bottom of a climb stays beside its top, zoomed out and all the way in'
   const near = await expectBottom();
   // Now the bottom is on its true spot.
   expect(near.offset.y).toBeCloseTo((climb.bottom.y - top.y) * near.scale);
+});
+
+test('explains what is drawn on the map', async ({ page }) => {
+  await openSidebar(page);
+  const key = page.getByText(text.sidebar.mapKey);
+  await expect(key).toBeVisible();
+  // The sample region does not colour the land by its height.
+  const { [MapFeature.Height]: heights, ...others } = text.sidebar.mapKeySamples;
+  for (const label of Object.values(others)) {
+    await expect(page.getByText(label)).toBeVisible();
+  }
+  await expect(page.getByText(heights)).toHaveCount(0);
 });

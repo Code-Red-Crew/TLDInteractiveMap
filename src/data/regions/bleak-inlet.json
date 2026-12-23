@@ -3,6 +3,10 @@
   "name": "Bleak Inlet",
   "image": {
     "src": "maps/bleak-inlet.webp",
+    "heights": {
+      "src": "maps/bleak-inlet/heights.webp",
+      "plainMap": "maps/bleak-inlet/plain.webp"
+    },
     "width": 3600,
     "height": 3600,
     "tiles": {
@@ -469,6 +473,14 @@
       "description": "Gives 6 Reclaimed Wood. 2 of them here.",
       "x": 1399,
       "y": 2632
+    },
+    {
+      "id": "breakdown-m394-m544",
+      "type": "breakdown",
+      "name": "Pallet",
+      "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+      "x": 1438,
+      "y": 2628
     },
     {
       "id": "breakdown-m383-m542",
@@ -5124,6 +5136,33 @@
       "description": "10 of them here.",
       "x": 1399,
       "y": 2634
+    },
+    {
+      "id": "food-m394-m544",
+      "type": "food",
+      "name": "Tin of Sardines",
+      "description": "6 of them here.",
+      "random": {
+        "kind": "spots",
+        "group": "184fb709",
+        "of": 33,
+        "counts": {
+          "pilgrim": 20,
+          "voyageur": 16,
+          "stalker": 12,
+          "interloper": 10,
+          "misery": 10
+        }
+      },
+      "chance": {
+        "pilgrim": 100,
+        "voyageur": 100,
+        "stalker": 96,
+        "interloper": 80,
+        "misery": 80
+      },
+      "x": 1438,
+      "y": 2627
     },
     {
       "id": "food-m439-m502",
@@ -10084,6 +10123,13 @@
       "name": "Reclaimed Wood",
       "x": 1397,
       "y": 2633
+    },
+    {
+      "id": "wood-m357-m538",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "x": 1499,
+      "y": 2618
     },
     {
       "id": "wood-m513-m524",

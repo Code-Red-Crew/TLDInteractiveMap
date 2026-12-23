@@ -19,7 +19,7 @@ export function OverviewImage({ url, width, height, onStateChange }: OverviewIma
   useEffect(() => {
     const bounds: LatLngBoundsLiteral = imageBounds({ width, height });
     // In the tile pane, under the tiles: Leaflet puts image overlays above tiles otherwise.
-    const overlay = new StretchedImageOverlay(url, bounds, { pane: 'tilePane' });
+    const overlay = new StretchedImageOverlay(url, bounds, { pane: 'tilePane', zIndex: 1 });
     onStateChange(LoadState.Loading);
     overlay.on('load', () => onStateChange(LoadState.Ready));
     overlay.on('error', () => onStateChange(LoadState.Failed));

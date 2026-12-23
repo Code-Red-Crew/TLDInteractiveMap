@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
+import { MapFeature } from '../src/enums/MapFeature';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
@@ -127,4 +128,34 @@ test('downloads a region when it is opened, and the search when it is used', asy
   await expect(page).toHaveURL(new RegExp(`region=${pleasantValley.id}&marker=`));
   await expect(page.locator('.leaflet-popup-content')).toBeVisible();
   expect(wasRequested(`data/${pleasantValley.id}.json`)).toBe(true);
+});
+
+test('colours the land by its height, on the whole map and its tiles, until that is switched off', async ({
+  page,
+}) => {
+  const { src, heights } = mysteryLake.image;
+  await page.goto('./');
+  await expect(mapImage(page)).toHaveAttribute('src', addressOf(src));
+  const tiles = page.locator('img.leaflet-tile');
+  await expect
+    .poll(async () => {
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      return tiles.count();
+    })
+    .toBeGreaterThan(0);
+  await expect(tiles.first()).toHaveCSS('background-image', new RegExp(`${heights.src}\\?v=`));
+
+  await openSidebar(page);
+  const key = page.getByText(text.sidebar.mapKeySamples[MapFeature.Height]);
+  await expect(key).toBeVisible();
+  await page.getByRole('checkbox', { name: text.settings.heights }).uncheck();
+  await expect(mapImage(page)).toHaveAttribute('src', addressOf(heights.plainMap));
+  await expect(tiles.first()).toHaveCSS('background-image', 'none');
+  // The new image must not cover the sharp tiles.
+  await expect(mapImage(page)).toHaveCSS('z-index', '1');
+  await expect(page.locator('.region-tiles')).toHaveCSS('z-index', '2');
+  await expect(key).toHaveCount(0);
+
+  await page.reload();
+  await expect(mapImage(page)).toHaveAttribute('src', addressOf(heights.plainMap));
 });
