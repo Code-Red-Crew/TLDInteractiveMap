@@ -13,6 +13,7 @@ export type IndexedMarker = Pick<
   | 'loot'
   | 'modes'
   | 'expansion'
+  | 'expansionName'
   | 'random'
   | 'chance'
 >;

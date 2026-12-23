@@ -93,6 +93,8 @@ export const markerSchema = z.strictObject({
     .optional(),
   /** Only a player with the expansion has it, in a region or building of the base game. */
   expansion: z.literal(true).optional(),
+  /** What a player with the expansion finds here instead of `name`: a special rifle for a plain one. */
+  expansionName: z.string().min(1).optional(),
   random: randomSchema.optional(),
   /**
    * Percent chance that it is there in a run, or one for each mode it is in. Leave out when it always is

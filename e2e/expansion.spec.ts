@@ -56,3 +56,18 @@ test('hides them inside buildings too', async ({ page }) => {
   await expansionSwitch(page).uncheck();
   await expect(floorCount).toContainText(String(onFloor - 1));
 });
+
+test('a spot with a special item of the expansion has the plain one without it', async ({
+  page,
+}) => {
+  const card = page.locator('.leaflet-popup-content');
+  await page.goto(selectionSearch(region.id, 'old-rifle'));
+  await expect(card).toContainText("Guard's rifle");
+  await openSidebar(page);
+  await expansionSwitch(page).uncheck();
+  await expect(card).toContainText('Old rifle');
+  await expect(card).not.toContainText("Guard's rifle");
+  const search = page.getByRole('combobox', { name: text.search.label });
+  await search.fill('guard');
+  await expect(page.getByRole('option')).toHaveCount(0);
+});

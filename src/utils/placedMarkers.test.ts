@@ -40,6 +40,14 @@ test('without the expansion, leaves out what it adds and what is in its building
   expect(names(false)).toEqual(['/cabin', 'cabin/lamp']);
 });
 
+test('calls a marker after what the game has there', () => {
+  const rifle = { ...lamp, name: 'Plain rifle', expansionName: 'Special rifle' };
+  const nameIn = (hasExpansion: boolean) =>
+    placedMarkers([rifle], new Map(), hasExpansion).map(({ marker }) => marker.name);
+  expect(nameIn(true)).toEqual(['Special rifle']);
+  expect(nameIn(false)).toEqual(['Plain rifle']);
+});
+
 test('gives markers in buildings an id of their own', () => {
   const ids = placedMarkers([cabin, bunker], interiors, true).map(placedId);
   expect(new Set(ids).size).toBe(ids.length);

@@ -141,6 +141,7 @@ const indexed = ({
   loot,
   modes,
   expansion,
+  expansionName,
   random,
   chance,
 }: Marker): IndexedMarker => ({
@@ -152,6 +153,7 @@ const indexed = ({
   loot,
   modes,
   expansion,
+  expansionName,
   random,
   chance,
 });

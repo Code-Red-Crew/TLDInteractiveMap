@@ -106,11 +106,11 @@ export function App() {
   const page =
     summary && isRegionLinked(address, summary) ? pagesText.region(summary.name) : pagesText.home;
   useDocumentTitle(page.title);
-  const regionData = useRegionData(summary);
-  const searchIndex = useSearchIndex();
-  const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const { settings, changeSettings } = useSettings();
   const { hideFound, showRandom, showExpansion } = settings;
+  const regionData = useRegionData(summary, showExpansion);
+  const searchIndex = useSearchIndex();
+  const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const [showRoutes, setShowRoutes] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
