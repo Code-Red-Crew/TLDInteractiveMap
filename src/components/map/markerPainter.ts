@@ -14,6 +14,7 @@ import {
 } from '../../constants/markerCanvas';
 import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
 import { ANCHOR_RING, ROPE_IN_PLACE, ROPE_MISSING, ROPE_TWIST } from '../../constants/ropes';
+import { COUNT_TAG } from '../../constants/markerGroups';
 import type { DrawnMarker, MarkerLook } from '../../types/drawnMarker';
 import type { Point } from '../../types/geometry';
 import type { Badge } from '../../utils/markerPicking';
@@ -62,11 +63,13 @@ interface Placement extends Badge {
 export class MarkerPainter {
   private readonly badges = new Map<string, HTMLCanvasElement>();
   private readonly colors: { card: string; ink: string; flare: string };
+  private readonly font: string;
   private readonly pixelRatio: number;
 
   constructor(pixelRatio: number) {
     this.pixelRatio = pixelRatio;
     const style = getComputedStyle(document.documentElement);
+    this.font = style.getPropertyValue('--font-body');
     this.colors = {
       card: style.getPropertyValue('--card'),
       ink: style.getPropertyValue('--card-ink'),
@@ -131,7 +134,7 @@ export class MarkerPainter {
     return canvas;
   }
 
-  private drawBadge({ icon, color, size, isOwn, isRandom, isSelected }: MarkerLook) {
+  private drawBadge({ icon, color, size, isOwn, isRandom, isSelected, count }: MarkerLook) {
     const { card, ink, flare } = this.colors;
     const canvas = document.createElement('canvas');
     const side = Math.ceil(size * (1 + 2 * BADGE_MARGIN) * this.pixelRatio);
@@ -204,6 +207,8 @@ export class MarkerPainter {
       context.restore();
     }
 
+    if (count) this.drawCount(context, String(count), size);
+
     if (isSelected) {
       strokeOnGrid(context, PENCIL_CIRCLE.path, {
         grid: PENCIL_CIRCLE.grid,
@@ -213,5 +218,28 @@ export class MarkerPainter {
       });
     }
     return canvas;
+  }
+
+  /** The number of markers in a group, on the bottom right corner of a badge around the origin. */
+  private drawCount(context: CanvasRenderingContext2D, count: string, size: number) {
+    const { card, ink } = this.colors;
+    const height = size * COUNT_TAG.height;
+    context.save();
+    context.font = `600 ${size * COUNT_TAG.text}px ${this.font}`;
+    const width = Math.max(context.measureText(count).width + 2 * size * COUNT_TAG.padding, height);
+    const right = size / 2 + size * COUNT_TAG.overhang;
+    context.translate(right - width / 2, right - height / 2);
+    context.beginPath();
+    context.roundRect(-width / 2, -height / 2, width, height, BADGE_CORNER_RADIUS);
+    context.fillStyle = card;
+    context.fill();
+    context.strokeStyle = ink;
+    context.lineWidth = COUNT_TAG.borderWidth;
+    context.stroke();
+    context.fillStyle = ink;
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(count, 0, size * 0.02);
+    context.restore();
   }
 }

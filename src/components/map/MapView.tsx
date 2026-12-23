@@ -43,6 +43,7 @@ interface MapViewProps {
   popupRoomRight?: number;
   foundIds: ReadonlySet<string>;
   iconSize: IconSize;
+  groupMarkers: boolean;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
   /** What containers can hold. */
@@ -94,6 +95,7 @@ export function MapView({
   popupRoomRight = POPUP_PAN_PADDING_BOTTOM_RIGHT.x,
   foundIds,
   iconSize,
+  groupMarkers,
   notes,
   loot,
   mode,
@@ -178,6 +180,7 @@ export function MapView({
           markers={markers}
           foundIds={foundIds}
           iconSize={iconSize}
+          isGrouped={groupMarkers}
           selectedId={selected?.id}
           highlightedIds={highlightedIds}
           rotation={rotation}

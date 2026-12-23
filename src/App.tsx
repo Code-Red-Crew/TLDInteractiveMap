@@ -403,6 +403,7 @@ export function App() {
         <MapDetailsField
           showPlaceNames={settings.showPlaceNames}
           showPaperGrain={settings.showPaperGrain}
+          groupMarkers={settings.groupMarkers}
           hasPlaceNames={!inside && region.places.length > 0}
           onChange={changeSettings}
         />
@@ -448,6 +449,7 @@ export function App() {
         isCovered={inside !== undefined}
         foundIds={foundIds}
         iconSize={settings.iconSize}
+        groupMarkers={settings.groupMarkers}
         notes={notes}
         loot={regionData.loot}
         mode={mode}
@@ -522,6 +524,7 @@ export function App() {
           loot={regionData.loot}
           mode={mode}
           iconSize={settings.iconSize}
+          groupMarkers={settings.groupMarkers}
           showGrain={settings.showPaperGrain}
           onFloorChange={(floorId) => select(region.id, inside.building.id, { floorId })}
           onSelect={({ id }) =>
