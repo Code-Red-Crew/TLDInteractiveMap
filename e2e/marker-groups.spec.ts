@@ -1,8 +1,13 @@
 import type { Page } from '@playwright/test';
+import { UNGROUPED_ZOOM } from '../src/constants/markerGroups';
+import { ICON_PIXELS } from '../src/constants/markers';
+import region from './regions/sample-region.json' with { type: 'json' };
+import { IconSize } from '../src/enums/IconSize';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { clickMarker, clickMarkerAt, expectNameAt, onScreen, sampleMarker } from './markers';
+import { mapImageBox } from './mapActions';
 import { inSidebar } from './sidebar';
 
 const [left, right] = ['flat-stones', 'round-stones'].map(sampleMarker);
@@ -52,4 +57,40 @@ test('the keyboard opens a group as well', async ({ page }) => {
   await expect(markers).toHaveAccessibleName(group);
   await page.keyboard.press('Enter');
   await expect(markers).toHaveAccessibleName(new RegExp(`${left.name}|${right.name}`));
+});
+
+test('markers on one spot are moved apart when the map is zoomed in, and each can be opened', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Phones have no pointer that rests on a marker');
+  const [lamp, mitten] = ['lost-lamp', 'lost-mitten'].map(sampleMarker);
+  if (!lamp || !mitten) throw new Error('The sample region has no two markers on one spot');
+  const spot = await onScreen(page, lamp);
+  await page.mouse.move(spot.x, spot.y);
+  await expect(async () => {
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(200);
+    const { width } = await mapImageBox(page);
+    expect(width / region.image.width).toBeGreaterThanOrEqual(2 ** UNGROUPED_ZOOM);
+  }).toPass();
+
+  const { x, y } = await onScreen(page, lamp);
+  const near = ICON_PIXELS[IconSize.Medium];
+  const found = new Map<string, { x: number; y: number }>();
+  for (const across of [-1, -0.5, 0, 0.5, 1]) {
+    for (const down of [-1, -0.5, 0, 0.5, 1]) {
+      const at = { x: x + across * near, y: y + down * near };
+      await page.mouse.move(at.x, at.y);
+      const name = await page.locator('.map').getAttribute('title');
+      if (name) found.set(name, at);
+    }
+  }
+  expect([...found.keys()].sort()).toEqual([lamp.name, mitten.name]);
+  for (const [name, at] of found) {
+    await page.mouse.click(at.x, at.y);
+    await expect(popup(page)).toContainText(name);
+    await popup(page).getByRole('button', { name: text.marker.close }).click();
+    await expect(popup(page)).toHaveCount(0);
+  }
 });

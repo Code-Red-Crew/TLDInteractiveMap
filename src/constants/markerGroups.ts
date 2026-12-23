@@ -22,3 +22,18 @@ export const COUNT_TAG = {
   borderWidth: 1,
   text: 0.42,
 };
+
+/** Badges that still overlap without groups are moved apart to this distance, as a part of their size. */
+export const SPREAD_GAP = 1.3;
+/** Tries at that. A pile that needs more is spread as far as it got. */
+export const SPREAD_ROUNDS = 60;
+
+/** The line from a badge that was moved to its real spot, with a dot there. In screen pixels. */
+export const SPREAD_LINE = { width: 1.5, dot: 2.5, shortest: 6 };
+/** Turns each marker of a pile on one spot to another side, so that they have a way to go. */
+export const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+
+/** The square itself and the eight around it. */
+export const NEIGHBOURS = [-1, 0, 1].flatMap((across) =>
+  [-1, 0, 1].map((down) => [across, down] as const),
+);

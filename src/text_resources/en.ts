@@ -246,7 +246,7 @@ export const en = {
     mapDetails: 'On the map',
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
-    groupMarkers: 'Group close markers',
+    groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {
       [MapBrightness.Normal]: 'Normal',

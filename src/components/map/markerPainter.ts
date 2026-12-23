@@ -14,7 +14,7 @@ import {
 } from '../../constants/markerCanvas';
 import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
 import { ANCHOR_RING, ROPE_IN_PLACE, ROPE_MISSING, ROPE_TWIST } from '../../constants/ropes';
-import { COUNT_TAG } from '../../constants/markerGroups';
+import { COUNT_TAG, SPREAD_LINE } from '../../constants/markerGroups';
 import type { DrawnMarker, MarkerLook } from '../../types/drawnMarker';
 import type { Point } from '../../types/geometry';
 import type { Badge } from '../../utils/markerPicking';
@@ -93,6 +93,22 @@ export class MarkerPainter {
     context.rotate((-rotation * Math.PI) / 180);
     context.drawImage(this.badge(look), -side / 2, -side / 2, side, side);
     context.restore();
+  }
+
+  /** From a badge that was moved to its real spot, `home` from there. */
+  paintLine(context: CanvasRenderingContext2D, center: Point, home: Point) {
+    if (Math.hypot(home.x, home.y) < SPREAD_LINE.shortest) return;
+    const end = { x: center.x + home.x, y: center.y + home.y };
+    context.strokeStyle = this.colors.ink;
+    context.fillStyle = this.colors.ink;
+    context.lineWidth = SPREAD_LINE.width;
+    context.beginPath();
+    context.moveTo(center.x, center.y);
+    context.lineTo(end.x, end.y);
+    context.stroke();
+    context.beginPath();
+    context.arc(end.x, end.y, SPREAD_LINE.dot, 0, 2 * Math.PI);
+    context.fill();
   }
 
   /** From the badge at the origin to the badge at `end`, which is drawn over it. */
