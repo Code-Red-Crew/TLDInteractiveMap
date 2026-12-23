@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { HIDDEN_INDOORS } from '../constants/interiors';
 import { IconSize } from '../enums/IconSize';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerType } from '../enums/MarkerType';
@@ -24,7 +25,7 @@ export const settingsSchema = z.object({
    */
   hiddenTypes: z
     .object({ outdoor: markerTypes, indoor: markerTypes })
-    .catch({ outdoor: [], indoor: [] }),
+    .catch({ outdoor: [], indoor: [...HIDDEN_INDOORS] }),
   hideFound: z.boolean().catch(false),
   showRandom: z.boolean().catch(true),
 });
