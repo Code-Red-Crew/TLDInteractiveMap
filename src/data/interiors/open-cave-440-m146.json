@@ -1,0 +1,215 @@
+{
+  "id": "open-cave-440-m146",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-440-m146/ground.svg",
+        "width": 875,
+        "height": 862
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-4439-m1469",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "description": "5-8 of: Flare Shell.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 632,
+          "y": 484
+        },
+        {
+          "id": "bed-4421-m1500",
+          "type": "bed",
+          "name": "Bed",
+          "x": 540,
+          "y": 639
+        },
+        {
+          "id": "campfire-4381-m1466",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 342,
+          "y": 469
+        },
+        {
+          "id": "corpse-4396-m1478",
+          "type": "corpse",
+          "name": "Corpse",
+          "description": "Always holds: Can Opener.",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-9fb0fd",
+          "x": 417,
+          "y": 529
+        },
+        {
+          "id": "corpse-4444-m1471",
+          "type": "corpse",
+          "name": "Corpse",
+          "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-9fb0fd",
+          "x": 656,
+          "y": 494
+        },
+        {
+          "id": "door-4361-m1431",
+          "type": "door",
+          "name": "Way out",
+          "x": 244,
+          "y": 294
+        },
+        {
+          "id": "firearm-4440-m1470",
+          "type": "firearm",
+          "name": "Distress Pistol",
+          "x": 636,
+          "y": 489
+        },
+        {
+          "id": "food-4425-m1490",
+          "type": "food",
+          "name": "Ketchup Chips",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 561,
+          "y": 588
+        },
+        {
+          "id": "food-4387-m1476",
+          "type": "food",
+          "name": "Pinnacle Peaches",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 374,
+          "y": 516
+        },
+        {
+          "id": "food-4389-m1458",
+          "type": "food",
+          "name": "Pork and Beans",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 381,
+          "y": 427
+        },
+        {
+          "id": "supplies-4396-m1478",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 417,
+          "y": 529
+        },
+        {
+          "id": "tool-4386-m1456",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "random": {
+            "kind": "spots",
+            "group": "0d434096",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 366,
+          "y": 419
+        },
+        {
+          "id": "wood-4437-m1499",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 620,
+          "y": 632
+        },
+        {
+          "id": "wood-4380-m1480",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 336,
+          "y": 536
+        }
+      ]
+    }
+  ]
+}

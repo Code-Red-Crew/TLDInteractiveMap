@@ -1,0 +1,282 @@
+{
+  "id": "open-cave-m974-m750",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m974-m750/ground.svg",
+        "width": 1112,
+        "height": 650
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m9629-m7485",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "ac33359d",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 659,
+          "y": 332
+        },
+        {
+          "id": "campfire-m9597-m7499",
+          "type": "campfire",
+          "name": "Campfire",
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 739,
+          "y": 367
+        },
+        {
+          "id": "clothing-m9660-m7468",
+          "type": "clothing",
+          "name": "Climbing Socks",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 580,
+          "y": 289
+        },
+        {
+          "id": "clothing-m9658-m7466",
+          "type": "clothing",
+          "name": "Ski Gloves",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 586,
+          "y": 284
+        },
+        {
+          "id": "corpse-m9668-m7463",
+          "type": "corpse",
+          "name": "Corpse",
+          "description": "Always holds: Emergency Stim (only in Pilgrim, Voyageur, Stalker).",
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-e72580",
+          "x": 561,
+          "y": 276
+        },
+        {
+          "id": "fire-and-light-m9618-m7488",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "modes": ["interloper", "misery"],
+          "x": 686,
+          "y": 338
+        },
+        {
+          "id": "fire-and-light-m9649-m7476",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "random": {
+            "kind": "spots",
+            "group": "1d7443e9",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "x": 608,
+          "y": 308
+        },
+        {
+          "id": "fire-and-light-m9654-m7474",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 597,
+          "y": 305
+        },
+        {
+          "id": "fire-and-light-m9657-m7464",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 589,
+          "y": 279
+        },
+        {
+          "id": "fire-and-light-m9674-m7463",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 547,
+          "y": 276
+        },
+        {
+          "id": "food-m9603-m7510",
+          "type": "food",
+          "name": "Tomato Soup",
+          "description": "2 of them here.",
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 725,
+          "y": 393
+        },
+        {
+          "id": "food-m9618-m7486",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "modes": ["interloper", "misery"],
+          "x": 686,
+          "y": 333
+        },
+        {
+          "id": "food-m9650-m7475",
+          "type": "food",
+          "name": "Lantern Fuel",
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 606,
+          "y": 305
+        },
+        {
+          "id": "medicine-m9653-m7478",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "x": 598,
+          "y": 314
+        },
+        {
+          "id": "supplies-m9661-m7463",
+          "type": "supplies",
+          "name": "A Sewing Primer",
+          "x": 579,
+          "y": 276
+        },
+        {
+          "id": "supplies-m9668-m7463",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "938999f5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 561,
+          "y": 276
+        },
+        {
+          "id": "tool-m9655-m7480",
+          "type": "tool",
+          "name": "Line",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 594,
+          "y": 318
+        }
+      ]
+    }
+  ]
+}

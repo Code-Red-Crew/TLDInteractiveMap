@@ -1,0 +1,215 @@
+{
+  "id": "open-cave-729-156",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-729-156/ground.svg",
+        "width": 1294,
+        "height": 1000
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-7282-1566",
+          "type": "container",
+          "name": "Metal Container",
+          "chance": 60,
+          "loot": "metal-box-00fbee",
+          "x": 605,
+          "y": 416
+        },
+        {
+          "id": "door-7434-1599",
+          "type": "door",
+          "name": "Way out",
+          "x": 984,
+          "y": 334
+        },
+        {
+          "id": "fire-and-light-7493-1542",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "description": "Up to 2 of them here.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70
+          },
+          "x": 1133,
+          "y": 476
+        },
+        {
+          "id": "fire-and-light-7491-1544",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 1128,
+          "y": 470
+        },
+        {
+          "id": "hatchet-7283-1560",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "57179d65",
+            "of": 8,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 4,
+              "stalker": 3
+            }
+          },
+          "x": 608,
+          "y": 432
+        },
+        {
+          "id": "wood-7380-1433",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "aa1f1702",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 67,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 849,
+          "y": 749
+        },
+        {
+          "id": "wood-7382-1438",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "aa1f1702",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 100,
+            "voyageur": 100,
+            "stalker": 67,
+            "interloper": 33,
+            "misery": 33
+          },
+          "x": 855,
+          "y": 735
+        },
+        {
+          "id": "wood-7394-1439",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "aa1f1702",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 67,
+            "voyageur": 50,
+            "stalker": 33,
+            "interloper": 17,
+            "misery": 17
+          },
+          "x": 885,
+          "y": 734
+        },
+        {
+          "id": "wood-7330-1568",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "aa1f1702",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 34,
+            "stalker": 15,
+            "interloper": 1,
+            "misery": 1
+          },
+          "x": 726,
+          "y": 410
+        },
+        {
+          "id": "wood-7330-1576",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "aa1f1702",
+            "of": 5,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 34,
+            "stalker": 15,
+            "interloper": 1,
+            "misery": 1
+          },
+          "x": 725,
+          "y": 391
+        }
+      ]
+    }
+  ]
+}

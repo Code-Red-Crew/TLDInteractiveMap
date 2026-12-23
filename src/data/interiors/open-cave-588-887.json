@@ -1,0 +1,81 @@
+{
+  "id": "open-cave-588-887",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-588-887/ground.svg",
+        "width": 1219,
+        "height": 781
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "clothing-5778-8764",
+          "type": "clothing",
+          "name": "Boots",
+          "description": "1 of: Combat Boots, Insulated Boots, Trail Boots, Work Boots.",
+          "chance": 80,
+          "x": 401,
+          "y": 628
+        },
+        {
+          "id": "clothing-5781-8768",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Old Fashioned Parka, Simple Parka, Ski Jacket, Urban Parka.",
+          "x": 410,
+          "y": 618
+        },
+        {
+          "id": "coal-5810-8846",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-4 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 481,
+          "y": 423
+        },
+        {
+          "id": "door-5649-8776",
+          "type": "door",
+          "name": "Way out",
+          "x": 78,
+          "y": 597
+        },
+        {
+          "id": "fire-and-light-5742-8803",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 310,
+          "y": 531
+        },
+        {
+          "id": "hatchet-5770-8768",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ab5ffc64",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            }
+          },
+          "x": 381,
+          "y": 617
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "open-cave-107-221",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-107-221/ground.svg",
+        "width": 1388,
+        "height": 2617
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-1063-2200",
+          "type": "bed",
+          "name": "Bed",
+          "x": 502,
+          "y": 1137
+        },
+        {
+          "id": "corpse-1036-2179",
+          "type": "corpse",
+          "name": "Corpse",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "4f05cd1b",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "loot": "human-corpse-9fb0fd",
+          "x": 368,
+          "y": 1243
+        },
+        {
+          "id": "fire-and-light-1043-2182",
+          "type": "fire-and-light",
+          "name": "Firestriker",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "4f05cd1b",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 400,
+          "y": 1228
+        },
+        {
+          "id": "stone-1067-1934",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 524,
+          "y": 2467
+        },
+        {
+          "id": "supplies-1036-2179",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "4f05cd1b",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 368,
+          "y": 1243
+        }
+      ]
+    }
+  ]
+}

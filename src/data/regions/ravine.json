@@ -12,20 +12,6 @@
   },
   "markers": [
     {
-      "id": "ammunition-m627-22",
-      "type": "ammunition",
-      "name": "Revolver Cartridge",
-      "description": "Up to 2 of them here.",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "chance": {
-        "pilgrim": 75,
-        "voyageur": 70,
-        "stalker": 51
-      },
-      "x": 1073,
-      "y": 230
-    },
-    {
       "id": "archery-m727-m243",
       "type": "archery",
       "name": "Broken Arrow",
@@ -79,31 +65,6 @@
       },
       "x": 122,
       "y": 283
-    },
-    {
-      "id": "archery-m623-20",
-      "type": "archery",
-      "name": "Broken Arrow",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "spots",
-        "group": "717182d3",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        }
-      },
-      "x": 1080,
-      "y": 234
-    },
-    {
-      "id": "bed-m485-m227",
-      "type": "bed",
-      "name": "Bed",
-      "x": 1331,
-      "y": 682
     },
     {
       "id": "breakdown-m485-m227",
@@ -189,44 +150,6 @@
       "name": "Cairn",
       "x": 1012,
       "y": 329
-    },
-    {
-      "id": "campfire-m1036-m290",
-      "type": "campfire",
-      "name": "Campfire",
-      "random": {
-        "kind": "spots",
-        "group": "494e02bf",
-        "of": 2,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 329,
-      "y": 796
-    },
-    {
-      "id": "campfire-m625-20",
-      "type": "campfire",
-      "name": "Campfire",
-      "random": {
-        "kind": "spots",
-        "group": "494e02bf",
-        "of": 2,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 1076,
-      "y": 232
     },
     {
       "id": "carcass-m1060-m268",
@@ -489,6 +412,7 @@
       "id": "cave-m1052-m275",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-m1028-m293",
       "x": 300,
       "y": 769
     },
@@ -496,6 +420,7 @@
       "id": "cave-m483-m220",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-m485-m221",
       "x": 1334,
       "y": 670
     },
@@ -503,34 +428,9 @@
       "id": "cave-m649-34",
       "type": "cave",
       "name": "Cave",
+      "interior": "open-cave-m646-36",
       "x": 1033,
       "y": 207
-    },
-    {
-      "id": "clothing-m1043-m287",
-      "type": "clothing",
-      "name": "Scarf",
-      "description": "1 of: Cotton Scarf, Wool Scarf.",
-      "chance": 50,
-      "x": 316,
-      "y": 792
-    },
-    {
-      "id": "clothing-m634-31",
-      "type": "clothing",
-      "name": "Hat Gloves",
-      "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
-      "chance": 50,
-      "x": 1060,
-      "y": 213
-    },
-    {
-      "id": "coal-m490-m224",
-      "type": "coal",
-      "name": "Coal",
-      "description": "Scatter spot: 2-2 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
-      "x": 1322,
-      "y": 676
     },
     {
       "id": "coal-m776-m122",
@@ -587,43 +487,6 @@
       },
       "x": 764,
       "y": 478
-    },
-    {
-      "id": "coal-m649-43",
-      "type": "coal",
-      "name": "Coal",
-      "description": "Scatter spot: 2-2 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
-      "x": 1033,
-      "y": 192
-    },
-    {
-      "id": "container-m1043-m286",
-      "type": "container",
-      "name": "Backpack",
-      "random": {
-        "kind": "spots",
-        "group": "89672d2d",
-        "of": 6,
-        "counts": {
-          "pilgrim": 5,
-          "voyageur": 4,
-          "stalker": 3,
-          "interloper": 3,
-          "misery": 3
-        }
-      },
-      "loot": "back-pack-42947c",
-      "x": 316,
-      "y": 790
-    },
-    {
-      "id": "container-m485-m217",
-      "type": "container",
-      "name": "Backpack",
-      "description": "Always holds: Survive the Outdoors!.",
-      "loot": "back-pack-42947c",
-      "x": 1331,
-      "y": 664
     },
     {
       "id": "container-m764-m184",
@@ -706,26 +569,6 @@
       "y": 227
     },
     {
-      "id": "container-m634-31",
-      "type": "container",
-      "name": "Backpack",
-      "random": {
-        "kind": "spots",
-        "group": "89672d2d",
-        "of": 6,
-        "counts": {
-          "pilgrim": 5,
-          "voyageur": 4,
-          "stalker": 3,
-          "interloper": 3,
-          "misery": 3
-        }
-      },
-      "loot": "back-pack-42947c",
-      "x": 1060,
-      "y": 213
-    },
-    {
       "id": "corpse-m764-m186",
       "type": "corpse",
       "name": "Corpse",
@@ -803,32 +646,6 @@
       "y": 580
     },
     {
-      "id": "fire-and-light-m1035-m290",
-      "type": "fire-and-light",
-      "name": "Wood Matches",
-      "random": {
-        "kind": "spots",
-        "group": "494e02bf",
-        "of": 2,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "chance": {
-        "pilgrim": 50,
-        "voyageur": 45,
-        "stalker": 30,
-        "interloper": 5,
-        "misery": 5
-      },
-      "x": 331,
-      "y": 796
-    },
-    {
       "id": "fire-and-light-m767-m128",
       "type": "fire-and-light",
       "name": "Flare",
@@ -837,78 +654,12 @@
       "y": 501
     },
     {
-      "id": "fire-and-light-m626-22",
-      "type": "fire-and-light",
-      "name": "Wood Matches",
-      "random": {
-        "kind": "spots",
-        "group": "494e02bf",
-        "of": 2,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "chance": {
-        "pilgrim": 50,
-        "voyageur": 45,
-        "stalker": 30,
-        "interloper": 5,
-        "misery": 5
-      },
-      "x": 1074,
-      "y": 229
-    },
-    {
       "id": "fire-and-light-m1072-22",
       "type": "fire-and-light",
       "name": "Flare",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "x": 264,
       "y": 229
-    },
-    {
-      "id": "food-m1034-m290",
-      "type": "food",
-      "name": "Canned Foods",
-      "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup. 3 of them here.",
-      "random": {
-        "kind": "spots",
-        "group": "494e02bf",
-        "of": 2,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 332,
-      "y": 796
-    },
-    {
-      "id": "food-m624-21",
-      "type": "food",
-      "name": "Canned Foods",
-      "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup. 3 of them here.",
-      "random": {
-        "kind": "spots",
-        "group": "494e02bf",
-        "of": 2,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 1077,
-      "y": 231
     },
     {
       "id": "hatchet-m1068-25",
@@ -1090,6 +841,7 @@
           "through": []
         }
       ],
+      "interior": "open-cave-203-m123",
       "x": 2546,
       "y": 466
     },
@@ -1666,14 +1418,6 @@
       "y": 276
     },
     {
-      "id": "stone-m623-14",
-      "type": "stone",
-      "name": "Stone",
-      "description": "Scatter spot: 4-5 within 5 m, back 7-10 days after you take them, later the longer a run lasts.",
-      "x": 1080,
-      "y": 243
-    },
-    {
       "id": "stone-m250-16",
       "type": "stone",
       "name": "Stone",
@@ -1903,72 +1647,6 @@
       "y": 223
     },
     {
-      "id": "tool-m1043-m288",
-      "type": "tool",
-      "name": "Mountaineering Rope",
-      "random": {
-        "kind": "spots",
-        "group": "dbd49077",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "chance": 40,
-      "x": 316,
-      "y": 792
-    },
-    {
-      "id": "tool-m485-m218",
-      "type": "tool",
-      "name": "Heavy Hammer",
-      "modes": ["interloper", "misery"],
-      "random": {
-        "kind": "spots",
-        "group": "0492a3e3",
-        "of": 4,
-        "counts": {
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 1331,
-      "y": 666
-    },
-    {
-      "id": "tool-m634-32",
-      "type": "tool",
-      "name": "Mountaineering Rope",
-      "description": "2 of them here.",
-      "random": {
-        "kind": "spots",
-        "group": "dbd49077",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "chance": 30,
-      "x": 1060,
-      "y": 211
-    },
-    {
-      "id": "wood-m1035-m292",
-      "type": "wood",
-      "name": "Cedar Firewood",
-      "description": "2 of them here.",
-      "x": 330,
-      "y": 801
-    },
-    {
       "id": "wood-m743-m268",
       "type": "wood",
       "name": "Fir Limb",
@@ -1999,14 +1677,6 @@
       "description": "Scatter spot: 5-8 within 30 m, back 1-2.5 days after you take them, later the longer a run lasts. 2 such spots here.",
       "x": 303,
       "y": 724
-    },
-    {
-      "id": "wood-m485-m219",
-      "type": "wood",
-      "name": "Cedar Firewood",
-      "description": "2 of them here.",
-      "x": 1331,
-      "y": 667
     },
     {
       "id": "wood-m881-m213",
@@ -2047,14 +1717,6 @@
       "description": "Scatter spot: 2-3 within 21 m, back 2.5-4 days after you take them, later the longer a run lasts.",
       "x": 191,
       "y": 638
-    },
-    {
-      "id": "wood-m487-m201",
-      "type": "wood",
-      "name": "Fir Limb",
-      "description": "Gives 4 Fir Firewood, 1 Tinder Plug. Needs a tool. 2 of them here.",
-      "x": 1327,
-      "y": 635
     },
     {
       "id": "wood-m906-m198",
@@ -2305,14 +1967,6 @@
       "y": 245
     },
     {
-      "id": "wood-m626-22",
-      "type": "wood",
-      "name": "Fir Firewood",
-      "description": "2 of them here.",
-      "x": 1074,
-      "y": 228
-    },
-    {
       "id": "wood-m1082-36",
       "type": "wood",
       "name": "Stick",
@@ -2343,6 +1997,22 @@
       "interior": "open-vehicle-m770-m131",
       "x": 812,
       "y": 507
+    },
+    {
+      "id": "cave-m232-m12",
+      "type": "cave",
+      "name": "Tunnel",
+      "interior": "open-cave-m232-m12",
+      "x": 1791,
+      "y": 290
+    },
+    {
+      "id": "cave-m359-7",
+      "type": "cave",
+      "name": "Tunnel",
+      "interior": "open-cave-m359-7",
+      "x": 1561,
+      "y": 256
     }
   ],
   "places": [

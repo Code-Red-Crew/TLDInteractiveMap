@@ -1,0 +1,72 @@
+{
+  "id": "open-cave-511-m519",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-511-m519/ground.svg",
+        "width": 1125,
+        "height": 619
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "fire-and-light-5073-m5141",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "c4653d21",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3
+            }
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 50,
+            "stalker": 30
+          },
+          "x": 659,
+          "y": 128
+        },
+        {
+          "id": "fire-and-light-5059-m5141",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "c4653d21",
+            "of": 9,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3
+            }
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 50,
+            "stalker": 30
+          },
+          "x": 624,
+          "y": 128
+        },
+        {
+          "id": "supplies-5175-m5254",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "x": 912,
+          "y": 409
+        }
+      ]
+    }
+  ]
+}

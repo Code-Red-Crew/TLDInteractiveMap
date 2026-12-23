@@ -1,0 +1,126 @@
+{
+  "id": "open-cave-1976-1417",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-1976-1417/ground.svg",
+        "width": 1088,
+        "height": 1100
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-19803-14165",
+          "type": "bed",
+          "name": "Bed",
+          "x": 317,
+          "y": 738
+        },
+        {
+          "id": "campfire-19823-14187",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 416,
+          "y": 629
+        },
+        {
+          "id": "container-19800-14150",
+          "type": "container",
+          "name": "Briefcase",
+          "description": "Always holds: Polaroid.",
+          "x": 301,
+          "y": 813
+        },
+        {
+          "id": "container-19816-14178",
+          "type": "container",
+          "name": "Backpack",
+          "description": "Always holds: Revolver (only in Pilgrim, Voyageur, Stalker), 2 Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "loot": "back-pack-42947c",
+          "x": 380,
+          "y": 673
+        },
+        {
+          "id": "door-19891-14246",
+          "type": "door",
+          "name": "Way out",
+          "x": 756,
+          "y": 331
+        },
+        {
+          "id": "supplies-19818-14178",
+          "type": "supplies",
+          "name": "Insulated Flask",
+          "random": {
+            "kind": "spots",
+            "group": "fe1b6af4",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 391,
+          "y": 674
+        },
+        {
+          "id": "supplies-19813-14183",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 363,
+          "y": 649
+        },
+        {
+          "id": "wood-19807-14179",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 337,
+          "y": 666
+        },
+        {
+          "id": "wood-19838-14186",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 488,
+          "y": 631
+        },
+        {
+          "id": "wood-19878-14219",
+          "type": "wood",
+          "name": "Fir Limb",
+          "x": 690,
+          "y": 468
+        },
+        {
+          "id": "wood-19884-14278",
+          "type": "wood",
+          "name": "Stick",
+          "x": 718,
+          "y": 173
+        }
+      ]
+    }
+  ]
+}

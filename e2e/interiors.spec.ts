@@ -79,11 +79,11 @@ test('floors are listed from the top down, and the plan stays in place between t
   page,
 }) => {
   await goInside(page, { floorId: 'ground' });
-  const names = await inside(page)
-    .getByRole('group', { name: text.interior.floors })
-    .getByRole('radio')
-    .evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value')));
-  expect(names).toEqual(['loft', 'ground', 'basement']);
+  const floors = inside(page).getByRole('group', { name: text.interior.floors }).getByRole('radio');
+  // The building can take a while to open.
+  await expect
+    .poll(() => floors.evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value'))))
+    .toEqual(['loft', 'ground', 'basement']);
 
   await expect(plan(page)).toBeVisible();
   await inside(page).getByRole('button', { name: 'Zoom in' }).click();
@@ -238,6 +238,18 @@ test('a place with one floor has no floor list, and its plan takes the whole she
   expect(button.y + button.height / 2).toBeGreaterThan(map.y);
   await close.click();
   await expect(view).toHaveCount(0);
+});
+
+test('an exit through a cave shows the regions behind it and the inside of the cave', async ({
+  page,
+}) => {
+  const exit = sampleMarker('east-tunnel');
+  await page.goto(selectionSearch(region.id, exit.id));
+  const card = page.locator('.leaflet-popup-content');
+  await expect(card.getByRole('list', { name: text.connections.leadsTo })).toBeVisible();
+  await card.getByRole('button', { name: text.interior.lookInside }).click();
+  const view = page.getByRole('region', { name: text.interior.label(exit.name) });
+  await expect(view.locator('img.leaflet-image-layer')).toBeVisible();
 });
 
 test('says how likely a thing is, and hides it with the other random ones', async ({ page }) => {

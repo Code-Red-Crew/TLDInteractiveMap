@@ -1,0 +1,133 @@
+{
+  "id": "open-cave-1482-1538",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-1482-1538/ground.svg",
+        "width": 1256,
+        "height": 750
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-14804-15325",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "6e523544",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 665,
+          "y": 425
+        },
+        {
+          "id": "coal-14738-15399",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 5-6 within 6.5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 502,
+          "y": 239
+        },
+        {
+          "id": "container-14803-15320",
+          "type": "container",
+          "name": "Backpack",
+          "loot": "back-pack-42947c",
+          "x": 663,
+          "y": 438
+        },
+        {
+          "id": "corpse-14785-15306",
+          "type": "corpse",
+          "name": "Corpse",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "81516e9a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 619,
+          "y": 472
+        },
+        {
+          "id": "firearm-14800-15323",
+          "type": "firearm",
+          "name": "Revolver",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "6e523544",
+            "of": 5,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 657,
+          "y": 431
+        },
+        {
+          "id": "hatchet-14797-15315",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "81516e9a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 648,
+          "y": 450
+        },
+        {
+          "id": "supplies-14785-15306",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "81516e9a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 619,
+          "y": 472
+        },
+        {
+          "id": "supplies-14810-15321",
+          "type": "supplies",
+          "name": "Practical Gunsmithing",
+          "x": 681,
+          "y": 436
+        }
+      ]
+    }
+  ]
+}

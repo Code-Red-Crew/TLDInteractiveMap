@@ -1,0 +1,959 @@
+{
+  "id": "blackrock-mine-a",
+  "pixelsPerMetre": 10,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/blackrock-mine-a/ground.svg",
+        "width": 2212,
+        "height": 2210
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "archery-m2890-2319",
+          "type": "archery",
+          "name": "Arrow Shaft",
+          "x": 140,
+          "y": 588
+        },
+        {
+          "id": "bed-m2886-2319",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "x": 144,
+          "y": 589
+        },
+        {
+          "id": "bed-m879-2404",
+          "type": "bed",
+          "name": "Bed",
+          "x": 2151,
+          "y": 503
+        },
+        {
+          "id": "clothing-m2603-1060",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Combat Pants, Cowichan Sweater, Expedition Parka, Mackinaw Jacket, Military Coat, Old Fashioned Parka, Snow Pants, Wool Longjohns.",
+          "x": 427,
+          "y": 1847
+        },
+        {
+          "id": "clothing-m890-2394",
+          "type": "clothing",
+          "name": "Old Fashioned Parka",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 56,
+            "voyageur": 44,
+            "stalker": 33
+          },
+          "x": 2140,
+          "y": 514
+        },
+        {
+          "id": "clothing-m870-2405",
+          "type": "clothing",
+          "name": "Combat Boots",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 56,
+            "voyageur": 44,
+            "stalker": 33
+          },
+          "x": 2160,
+          "y": 502
+        },
+        {
+          "id": "clothing-m886-2407",
+          "type": "clothing",
+          "name": "Climbing Socks",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 56,
+            "voyageur": 44,
+            "stalker": 33
+          },
+          "x": 2144,
+          "y": 500
+        },
+        {
+          "id": "coal-m2136-1265",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-5 within 4.32 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 894,
+          "y": 1643
+        },
+        {
+          "id": "coal-m2118-1321",
+          "type": "coal",
+          "name": "Coal",
+          "description": "2 of them here.",
+          "x": 912,
+          "y": 1586
+        },
+        {
+          "id": "coal-m2001-1916",
+          "type": "coal",
+          "name": "Coal",
+          "description": "2 of them here.",
+          "x": 1029,
+          "y": 992
+        },
+        {
+          "id": "coal-m2115-1916",
+          "type": "coal",
+          "name": "Coal",
+          "random": {
+            "kind": "layouts",
+            "group": "a4fc30c3",
+            "of": 9,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 5,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "x": 915,
+          "y": 992
+        },
+        {
+          "id": "coal-m2109-1916",
+          "type": "coal",
+          "name": "Coal",
+          "random": {
+            "kind": "layouts",
+            "group": "a4fc30c3",
+            "of": 9,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 5,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "x": 921,
+          "y": 992
+        },
+        {
+          "id": "coal-m2123-1928",
+          "type": "coal",
+          "name": "Coal",
+          "description": "3 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "a4fc30c3",
+            "of": 9,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 5,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 3
+          },
+          "x": 907,
+          "y": 980
+        },
+        {
+          "id": "coal-m2095-1929",
+          "type": "coal",
+          "name": "Coal",
+          "description": "2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "a4fc30c3",
+            "of": 9,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 5,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 2
+          },
+          "x": 935,
+          "y": 978
+        },
+        {
+          "id": "coal-m2074-1933",
+          "type": "coal",
+          "name": "Coal",
+          "random": {
+            "kind": "layouts",
+            "group": "a4fc30c3",
+            "of": 9,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 5,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "x": 956,
+          "y": 974
+        },
+        {
+          "id": "coal-m2060-1943",
+          "type": "coal",
+          "name": "Coal",
+          "random": {
+            "kind": "layouts",
+            "group": "a4fc30c3",
+            "of": 9,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 5,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "x": 970,
+          "y": 964
+        },
+        {
+          "id": "coal-m1808-1974",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-5 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1222,
+          "y": 933
+        },
+        {
+          "id": "coal-m1758-2073",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 1-3 within 2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1272,
+          "y": 834
+        },
+        {
+          "id": "coal-m1109-2388",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1921,
+          "y": 519
+        },
+        {
+          "id": "coal-m1138-2420",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-5 within 4.32 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1891,
+          "y": 488
+        },
+        {
+          "id": "coal-m1088-2524",
+          "type": "coal",
+          "name": "Coal",
+          "x": 1942,
+          "y": 384
+        },
+        {
+          "id": "coal-m2811-2668",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 219,
+          "y": 240
+        },
+        {
+          "id": "coal-m1842-2803",
+          "type": "coal",
+          "name": "Coal",
+          "x": 1187,
+          "y": 105
+        },
+        {
+          "id": "coal-m1849-2806",
+          "type": "coal",
+          "name": "Coal",
+          "x": 1181,
+          "y": 101
+        },
+        {
+          "id": "coal-m1869-2808",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-3 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 1161,
+          "y": 100
+        },
+        {
+          "id": "coal-m1844-2816",
+          "type": "coal",
+          "name": "Coal",
+          "x": 1186,
+          "y": 92
+        },
+        {
+          "id": "collectible-m907-2403",
+          "type": "collectible",
+          "name": "Note",
+          "x": 2123,
+          "y": 505
+        },
+        {
+          "id": "container-m2490-930",
+          "type": "container",
+          "name": "Backpack",
+          "loot": "human-corpse-rare-b25635",
+          "x": 540,
+          "y": 1978
+        },
+        {
+          "id": "container-m1797-1738",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here. Always holds: Water Bottle (only in Pilgrim, Voyageur, Stalker). Always holds: Military-Grade MRE (only in Pilgrim, Voyageur, Stalker), Go! Energy Drink (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "locker-6bb106",
+          "x": 1233,
+          "y": 1170
+        },
+        {
+          "id": "container-m1800-1744",
+          "type": "container",
+          "name": "Locker",
+          "loot": "locker-4cff4c",
+          "x": 1230,
+          "y": 1164
+        },
+        {
+          "id": "container-m946-2217",
+          "type": "container",
+          "name": "Drawer",
+          "description": "2 of them here.",
+          "loot": "tool-chest-drawer-202803",
+          "x": 2084,
+          "y": 691
+        },
+        {
+          "id": "container-m893-2372",
+          "type": "container",
+          "name": "First Aid Kit",
+          "loot": "first-aid-kit-35e2f6",
+          "x": 2137,
+          "y": 535
+        },
+        {
+          "id": "container-m897-2397",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-2a8424",
+          "x": 2132,
+          "y": 511
+        },
+        {
+          "id": "container-m903-2405",
+          "type": "container",
+          "name": "Locker",
+          "loot": "locker-4cff4c",
+          "x": 2127,
+          "y": 502
+        },
+        {
+          "id": "container-m913-2409",
+          "type": "container",
+          "name": "Locker",
+          "description": "2 of them here. Always holds: Water Bottle (only in Pilgrim, Voyageur, Stalker).",
+          "loot": "locker-6bb106",
+          "x": 2116,
+          "y": 498
+        },
+        {
+          "id": "door-m3000-2349",
+          "type": "door",
+          "name": "Way out",
+          "x": 30,
+          "y": 558
+        },
+        {
+          "id": "door-m2981-2800",
+          "type": "door",
+          "name": "Way out",
+          "x": 49,
+          "y": 107
+        },
+        {
+          "id": "fire-and-light-m2615-1062",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 414,
+          "y": 1846
+        },
+        {
+          "id": "fire-and-light-m1812-1701",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "a23f6b44",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 1218,
+          "y": 1206
+        },
+        {
+          "id": "fire-and-light-m1585-1841",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 1445,
+          "y": 1067
+        },
+        {
+          "id": "fire-and-light-m1925-1948",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 1105,
+          "y": 959
+        },
+        {
+          "id": "fire-and-light-m1903-1956",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "a23f6b44",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 1127,
+          "y": 951
+        },
+        {
+          "id": "fire-and-light-m943-2215",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "a23f6b44",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 2087,
+          "y": 692
+        },
+        {
+          "id": "fire-and-light-m876-2414",
+          "type": "fire-and-light",
+          "name": "Torch",
+          "x": 2154,
+          "y": 493
+        },
+        {
+          "id": "fire-and-light-m2850-2578",
+          "type": "fire-and-light",
+          "name": "Torch",
+          "x": 179,
+          "y": 329
+        },
+        {
+          "id": "fire-and-light-m2891-2657",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "x": 139,
+          "y": 251
+        },
+        {
+          "id": "fire-and-light-m2892-2659",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 138,
+          "y": 248
+        },
+        {
+          "id": "fire-and-light-m2900-2677",
+          "type": "fire-and-light",
+          "name": "Noisemaker",
+          "description": "4 of them here.",
+          "x": 130,
+          "y": 230
+        },
+        {
+          "id": "food-m2492-928",
+          "type": "food",
+          "name": "Go! Energy Drink",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 538,
+          "y": 1980
+        },
+        {
+          "id": "food-m2147-1216",
+          "type": "food",
+          "name": "Beef Jerky",
+          "x": 883,
+          "y": 1691
+        },
+        {
+          "id": "food-m1796-1743",
+          "type": "food",
+          "name": "Lantern Fuel",
+          "x": 1234,
+          "y": 1165
+        },
+        {
+          "id": "food-m1796-1743-2",
+          "type": "food",
+          "name": "Food",
+          "description": "0-1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "chance": 40,
+          "x": 1233,
+          "y": 1164
+        },
+        {
+          "id": "food-m1649-1829",
+          "type": "food",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel.",
+          "x": 1381,
+          "y": 1079
+        },
+        {
+          "id": "food-m1442-2109",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "chance": 80,
+          "x": 1587,
+          "y": 798
+        },
+        {
+          "id": "food-m1441-2115",
+          "type": "food",
+          "name": "Condensed Milk",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 1589,
+          "y": 793
+        },
+        {
+          "id": "food-m1441-2121",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "x": 1589,
+          "y": 786
+        },
+        {
+          "id": "food-m922-2316",
+          "type": "food",
+          "name": "Military-Grade MRE",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 56,
+            "voyageur": 44,
+            "stalker": 33
+          },
+          "x": 2108,
+          "y": 591
+        },
+        {
+          "id": "food-m2972-2383",
+          "type": "food",
+          "name": "Water Bottle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 58,
+          "y": 524
+        },
+        {
+          "id": "food-m2963-2385",
+          "type": "food",
+          "name": "Fire starter",
+          "description": "1 of: Accelerant, Lantern Fuel.",
+          "x": 67,
+          "y": 522
+        },
+        {
+          "id": "food-m903-2401",
+          "type": "food",
+          "name": "Jerry Can",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 2127,
+          "y": 507
+        },
+        {
+          "id": "food-m906-2401",
+          "type": "food",
+          "name": "Maple Syrup",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 56,
+            "voyageur": 44,
+            "stalker": 33
+          },
+          "x": 2124,
+          "y": 506
+        },
+        {
+          "id": "food-m916-2409",
+          "type": "food",
+          "name": "Go! Energy Drink",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "x": 2114,
+          "y": 498
+        },
+        {
+          "id": "food-m2875-2653",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 75,
+          "x": 155,
+          "y": 255
+        },
+        {
+          "id": "hatchet-m2884-2317",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 146,
+          "y": 590
+        },
+        {
+          "id": "medicine-m892-2368",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "ebbfadd9",
+            "of": 7,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 56,
+            "voyageur": 44,
+            "stalker": 33
+          },
+          "x": 2138,
+          "y": 539
+        },
+        {
+          "id": "medicine-m908-2402",
+          "type": "medicine",
+          "name": "Antibiotics",
+          "x": 2122,
+          "y": 505
+        },
+        {
+          "id": "medicine-m2891-2660",
+          "type": "medicine",
+          "name": "Emergency Stim",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 139,
+          "y": 248
+        },
+        {
+          "id": "stone-m2396-1089",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 3-6 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 634,
+          "y": 1819
+        },
+        {
+          "id": "stone-m1827-1946",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 1203,
+          "y": 961
+        },
+        {
+          "id": "stone-m2265-2245",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-4 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 765,
+          "y": 663
+        },
+        {
+          "id": "stone-m1030-2263",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-6 within 5.67 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 2000,
+          "y": 644
+        },
+        {
+          "id": "stone-m1162-2444",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 1868,
+          "y": 464
+        },
+        {
+          "id": "stone-m2840-2570",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 189,
+          "y": 338
+        },
+        {
+          "id": "stone-m2669-2572",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 2-6 within 3.45 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 361,
+          "y": 335
+        },
+        {
+          "id": "stove-m899-2463",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 2131,
+          "y": 445
+        },
+        {
+          "id": "supplies-m1798-1742",
+          "type": "supplies",
+          "name": "Cloth",
+          "x": 1232,
+          "y": 1166
+        },
+        {
+          "id": "supplies-m1440-2119",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "x": 1590,
+          "y": 789
+        },
+        {
+          "id": "supplies-m950-2217",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Fresh Leather, Newsprint.",
+          "chance": 65,
+          "x": 2080,
+          "y": 691
+        },
+        {
+          "id": "supplies-m2893-2320",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "x": 137,
+          "y": 587
+        },
+        {
+          "id": "supplies-m989-2346",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 2040,
+          "y": 562
+        },
+        {
+          "id": "supplies-m899-2359",
+          "type": "supplies",
+          "name": "Can of Gunpowder",
+          "x": 2131,
+          "y": 548
+        },
+        {
+          "id": "supplies-m2949-2390",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Fresh Leather, Newsprint.",
+          "chance": 65,
+          "x": 81,
+          "y": 518
+        },
+        {
+          "id": "supplies-m878-2396",
+          "type": "supplies",
+          "name": "Advanced Guns Guns Guns!",
+          "x": 2152,
+          "y": 512
+        },
+        {
+          "id": "supplies-m907-2407",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 2123,
+          "y": 501
+        },
+        {
+          "id": "tool-m2492-922",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "x": 538,
+          "y": 1985
+        },
+        {
+          "id": "tool-m1814-1820",
+          "type": "tool",
+          "name": "Elevator Crank",
+          "x": 1215,
+          "y": 1087
+        },
+        {
+          "id": "tool-m931-2234",
+          "type": "tool",
+          "name": "Tool",
+          "description": "1 of: Hacksaw, Heavy Hammer, Prybar, Quality Tools, Whetstone.",
+          "x": 2099,
+          "y": 674
+        },
+        {
+          "id": "tool-m2963-2385",
+          "type": "tool",
+          "name": "Spray Paint",
+          "x": 66,
+          "y": 523
+        },
+        {
+          "id": "tool-m2872-2655",
+          "type": "tool",
+          "name": "Tools",
+          "description": "1 of: Quality Tools, Simple Tools.",
+          "chance": 60,
+          "x": 158,
+          "y": 253
+        },
+        {
+          "id": "wood-m2116-1322",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 914,
+          "y": 1585
+        },
+        {
+          "id": "wood-m2126-2121",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 904,
+          "y": 786
+        },
+        {
+          "id": "wood-m891-2452",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "2 of them here.",
+          "x": 2139,
+          "y": 456
+        },
+        {
+          "id": "wood-m2563-2492",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 466,
+          "y": 415
+        }
+      ]
+    }
+  ]
+}

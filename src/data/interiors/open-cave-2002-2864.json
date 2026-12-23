@@ -1,0 +1,68 @@
+{
+  "id": "open-cave-2002-2864",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-2002-2864/ground.svg",
+        "width": 1350,
+        "height": 2300
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-20043-28671",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 3-4 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 626,
+          "y": 621
+        },
+        {
+          "id": "door-20131-28369",
+          "type": "door",
+          "name": "Way out",
+          "x": 1069,
+          "y": 2131
+        },
+        {
+          "id": "food-20052-28524",
+          "type": "food",
+          "name": "Stacy's Grape Soda",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30
+          },
+          "x": 672,
+          "y": 1353
+        },
+        {
+          "id": "food-20053-28526",
+          "type": "food",
+          "name": "Granola Bar",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 676,
+          "y": 1346
+        },
+        {
+          "id": "stone-20094-28481",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 881,
+          "y": 1569
+        }
+      ]
+    }
+  ]
+}

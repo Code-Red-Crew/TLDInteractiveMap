@@ -1,0 +1,108 @@
+{
+  "id": "open-cave-2386-1385",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-2386-1385/ground.svg",
+        "width": 1069,
+        "height": 1006
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-23863-13851",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "d0272d69",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 702,
+          "y": 604
+        },
+        {
+          "id": "campfire-23865-13833",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 706,
+          "y": 649
+        },
+        {
+          "id": "corpse-23867-13847",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-a1bb61",
+          "x": 710,
+          "y": 613
+        },
+        {
+          "id": "door-23626-13996",
+          "type": "door",
+          "name": "Way out",
+          "x": 109,
+          "y": 241
+        },
+        {
+          "id": "food-23856-13839",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 684,
+          "y": 633
+        },
+        {
+          "id": "food-23876-13839",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "chance": 65,
+          "x": 733,
+          "y": 633
+        },
+        {
+          "id": "supplies-23855-13843",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "description": "1 of: Book, Newsprint, Newsprint Roll.",
+          "chance": 75,
+          "x": 680,
+          "y": 624
+        },
+        {
+          "id": "supplies-23867-13847",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "x": 710,
+          "y": 613
+        },
+        {
+          "id": "wood-23866-13805",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "description": "Up to 2 of them here.",
+          "chance": {
+            "pilgrim": 84,
+            "voyageur": 79,
+            "stalker": 59,
+            "interloper": 12,
+            "misery": 12
+          },
+          "x": 708,
+          "y": 719
+        }
+      ]
+    }
+  ]
+}
