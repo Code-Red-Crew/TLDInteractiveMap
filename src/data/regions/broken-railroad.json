@@ -4279,6 +4279,22 @@
       "y": 1168
     },
     {
+      "id": "region-transition-798-196",
+      "type": "region-transition",
+      "name": "To Far Range Branch Line",
+      "description": "This way is only there with the expansion.",
+      "leadsTo": [
+        {
+          "region": "transfer-pass",
+          "name": "Transfer Pass",
+          "through": ["Far Range Branch Line"]
+        }
+      ],
+      "interior": "open-cave-796-174",
+      "x": 1859,
+      "y": 2577
+    },
+    {
       "id": "region-transition-669-1670",
       "type": "region-transition",
       "name": "To Forlorn Muskeg",
@@ -7871,14 +7887,6 @@
       "interior": "open-vehicle-38-456",
       "x": 583,
       "y": 2140
-    },
-    {
-      "id": "cave-796-174",
-      "type": "cave",
-      "name": "Tunnel",
-      "interior": "open-cave-796-174",
-      "x": 1855,
-      "y": 2613
     }
   ],
   "places": [
