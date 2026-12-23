@@ -148,6 +148,17 @@ test('difficulty and legend filter every floor', async ({ page }) => {
   await expect(floorTab(page, FloorKind.Basement).locator('xpath=..')).toContainText('1');
 });
 
+test('what can be broken down is hidden inside until the legend shows it', async ({ page }) => {
+  await goInside(page, { floorId: 'basement' });
+  const basement = floorTab(page, FloorKind.Basement).locator('xpath=..');
+  await expect(basement).toContainText('1');
+  await inSidebar(page, async () => {
+    const resources = new RegExp(`^${text.groups[MarkerGroup.Resources]}`);
+    await page.getByRole('checkbox', { name: resources }).check();
+  });
+  await expect(basement).toContainText('2');
+});
+
 test('search opens things inside buildings', async ({ page, isMobile }) => {
   const search = page.getByRole('combobox', { name: text.search.label });
   await search.fill('loft bed');

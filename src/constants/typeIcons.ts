@@ -12,6 +12,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.FishingHut]: 'M4 10l8-7 8 7M7 8v8h10V8M3 20q2.25-2 4.5 0t4.5 0 4.5 0 4.5 0',
   [MarkerType.Bed]:
     'M3 6v14M21 13v7M3 17h18M3 13h18M5 13v-1.5A1.5 1.5 0 0 1 6.5 10h3a1.5 1.5 0 0 1 1.5 1.5V13',
+  [MarkerType.SnowShelter]: 'M3 20v-3a9 9 0 0 1 18 0v3ZM9 20v-3a3 3 0 0 1 6 0v3M12 8v2.5',
+  [MarkerType.RecoveryCamp]: 'M3 20L12 5l9 15ZM12 11v5M9.5 13.5h5',
   [MarkerType.Workbench]: 'M14 3l7 7-3 3-7-7ZM13 9L4 18l2.5 2.5 9-9',
   [MarkerType.Forge]:
     'M8 6h13v3c-4 0-6 1.5-6 4H9c0-2-1-3-3-3.5S3 8 3 6h5M12 13v4M7 20c0-2 2-3 5-3s5 1 5 3Z',
@@ -62,6 +64,7 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.FishingSpot]: 'M2.5 12c4-6.5 10-6.5 14 0-4 6.5-10 6.5-14 0ZM16.5 12l5-4v8ZM7 11h.01',
   [MarkerType.Beachcombing]:
     'M3 20q2.25-2 4.5 0t4.5 0 4.5 0 4.5 0M12 16L4 9q1.5-4.5 8-5 6.5.5 8 5ZM12 16V4M12 16L8 5M12 16l4-11',
+  [MarkerType.Water]: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11ZM9 14.5a3 3 0 0 0 3 3',
   [MarkerType.Deer]:
     'M12 21c-2 0-3-3-3-6 0-2 1-3 3-3s3 1 3 3c0 3-1 6-3 6ZM10 12C8 10 6 9 6 3M7 7.5L3 6M14 12c2-2 4-3 4-9M17 7.5L21 6',
   [MarkerType.Rabbit]:
@@ -78,12 +81,15 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
     'M12 2.5a2.5 2.5 0 1 0 .01 0M8 14v-3q0-2 2-2h4q2 0 2 2v3M10 9v10M14 9v10M7 17c-6 1.5-4 4.5 5 4.5s11-3 5-4.5',
   [MarkerType.RegionTransition]: 'M12 4h7v16h-7M3 12h11M10 8l4 4-4 4',
   [MarkerType.RopeClimb]: 'M8 3c4 3-4 6 0 9s-4 6 0 9M16.5 20V5M12.5 9l4-4 4 4',
+  [MarkerType.CliffClimb]: 'M3 21h5v-6h5V9h5V3h3M7 9V3M4 6l3-3 3 3',
+  [MarkerType.WeakIce]: 'M2 9h6l2 4 2-7 2 7 2-4h6M3 19q2.25-2 4.5 0t4.5 0 4.5 0 4.5 0',
   [MarkerType.Door]: 'M6 21V3h12v18M3 21h18M14.5 12h.01',
   [MarkerType.Landmark]: 'M6 21V4h12l-3 4.5 3 4.5H6',
   [MarkerType.Cairn]:
     'M5 16h14a2 2 0 0 1 0 4H5a2 2 0 0 1 0-4ZM7 11h10a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4ZM9.5 6h5a2 2 0 0 1 0 4h-5a2 2 0 0 1 0-4Z',
   [MarkerType.Collectible]:
     'M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8Z',
+  [MarkerType.Machine]: 'M4 4h16v12H4ZM8 20h8M12 16v4M7.5 8h.01M7.5 12h.01M11 8h6M11 12h6',
   [MarkerType.Transmitter]:
     'M12 9v12M8 21h8M12 7a1 1 0 1 0 .01 0M8.5 11.5a5 5 0 0 1 0-7M15.5 11.5a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-13M18.5 14.5a9 9 0 0 0 0-13',
 };

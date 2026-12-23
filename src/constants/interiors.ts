@@ -1,4 +1,8 @@
 import { IconSize } from '../enums/IconSize';
+import { MarkerType } from '../enums/MarkerType';
+
+/** Hidden until the legend shows them: furniture and rubble would bury the rest of a building's plan. */
+export const HIDDEN_INDOORS: readonly MarkerType[] = [MarkerType.Breakdown];
 
 /** Things lie closer together inside than on the map, so their icons are a size smaller. */
 export const INDOOR_ICON_SIZE: Record<IconSize, IconSize> = {

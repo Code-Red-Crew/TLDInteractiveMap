@@ -249,7 +249,7 @@
     {
       "id": "bear-1382-730",
       "type": "bear",
-      "name": "Bear",
+      "name": "Bear den",
       "description": "Spawn area, 4 m radius. Up to 1 at once.",
       "x": 2267,
       "y": 1973
@@ -257,7 +257,7 @@
     {
       "id": "bear-836-846",
       "type": "bear",
-      "name": "Bear",
+      "name": "Bear den",
       "description": "Spawn area, 4 m radius. Up to 1 at once.",
       "x": 1362,
       "y": 1780
@@ -265,10 +265,17 @@
     {
       "id": "bear-1158-1783",
       "type": "bear",
-      "name": "Bear",
+      "name": "Bear den",
       "description": "Spawn area, 4 m radius. Up to 1 at once.",
       "x": 1895,
       "y": 227
+    },
+    {
+      "id": "breakdown-890-342",
+      "type": "breakdown",
+      "name": "Bed Mattress",
+      "x": 1451,
+      "y": 2617
     },
     {
       "id": "breakdown-1574-424",
@@ -295,10 +302,32 @@
       "y": 2441
     },
     {
+      "id": "breakdown-970-466",
+      "type": "breakdown",
+      "name": "Fishing Cabin Cupboard",
+      "x": 1584,
+      "y": 2411
+    },
+    {
+      "id": "breakdown-970-468",
+      "type": "breakdown",
+      "name": "Fishing Cabin Dresser",
+      "x": 1583,
+      "y": 2408
+    },
+    {
+      "id": "breakdown-896-706",
+      "type": "breakdown",
+      "name": "Cardboard Box",
+      "description": "Gives 3 Tinder Plug.",
+      "x": 1460,
+      "y": 2012
+    },
+    {
       "id": "breakdown-894-708",
       "type": "breakdown",
       "name": "Crate",
-      "description": "Gives 4 Reclaimed Wood. 2 of them here.",
+      "description": "Gives 4 Reclaimed Wood.",
       "x": 1457,
       "y": 2010
     },
@@ -344,9 +373,17 @@
       "id": "breakdown-1135-944",
       "type": "breakdown",
       "name": "Cardboard Box",
-      "description": "Gives 3 Tinder Plug. 2 of them here.",
+      "description": "Gives 3 Tinder Plug.",
       "x": 1856,
       "y": 1618
+    },
+    {
+      "id": "breakdown-1134-945",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 4 Reclaimed Wood.",
+      "x": 1855,
+      "y": 1616
     },
     {
       "id": "breakdown-933-1162",
@@ -381,10 +418,18 @@
       "y": 1247
     },
     {
+      "id": "breakdown-928-1169",
+      "type": "breakdown",
+      "name": "Cardboard Box",
+      "description": "Gives 3 Tinder Plug.",
+      "x": 1513,
+      "y": 1246
+    },
+    {
       "id": "breakdown-930-1171",
       "type": "breakdown",
       "name": "Crate",
-      "description": "Gives 4 Reclaimed Wood. 2 of them here.",
+      "description": "Gives 4 Reclaimed Wood.",
       "x": 1517,
       "y": 1242
     },
@@ -448,9 +493,17 @@
       "id": "breakdown-433-1534",
       "type": "breakdown",
       "name": "Crate",
-      "description": "Gives 4 Reclaimed Wood. 2 of them here.",
+      "description": "Gives 4 Reclaimed Wood.",
       "x": 693,
       "y": 639
+    },
+    {
+      "id": "breakdown-432-1537",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 4 Reclaimed Wood.",
+      "x": 692,
+      "y": 636
     },
     {
       "id": "breakdown-1496-1607",
@@ -2789,6 +2842,24 @@
       "y": 2049
     },
     {
+      "id": "clothing-1343-870",
+      "type": "clothing",
+      "name": "Bedroll",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "3d162c60",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 2201,
+      "y": 1741
+    },
+    {
       "id": "clothing-860-936",
       "type": "clothing",
       "name": "Wool Scarf",
@@ -2828,6 +2899,24 @@
       "y": 1568
     },
     {
+      "id": "clothing-1832-1080",
+      "type": "clothing",
+      "name": "Bedroll",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "3d162c60",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 3012,
+      "y": 1393
+    },
+    {
       "id": "clothing-1560-1293",
       "type": "clothing",
       "name": "Wool Scarf",
@@ -2844,6 +2933,24 @@
       },
       "x": 2562,
       "y": 1039
+    },
+    {
+      "id": "clothing-1746-1764",
+      "type": "clothing",
+      "name": "Bedroll",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "3d162c60",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 2870,
+      "y": 259
     },
     {
       "id": "container-426-349",
@@ -3973,8 +4080,29 @@
     {
       "id": "fire-and-light-932-1163",
       "type": "fire-and-light",
+      "name": "Accelerant",
+      "description": "3 of them here.",
+      "random": {
+        "kind": "layouts",
+        "group": "393d3f34",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        },
+        "in": 1
+      },
+      "x": 1520,
+      "y": 1256
+    },
+    {
+      "id": "fire-and-light-932-1163-2",
+      "type": "fire-and-light",
       "name": "Wood Matches",
-      "description": "6 of them here.",
+      "description": "3 of them here.",
       "random": {
         "kind": "layouts",
         "group": "393d3f34",
@@ -4003,7 +4131,7 @@
       "id": "fire-and-light-924-1178",
       "type": "fire-and-light",
       "name": "Accelerant",
-      "description": "5 of them here.",
+      "description": "3 of them here.",
       "random": {
         "kind": "layouts",
         "group": "393d3f34",
@@ -4021,10 +4149,56 @@
       "y": 1230
     },
     {
+      "id": "fire-and-light-924-1178-2",
+      "type": "fire-and-light",
+      "name": "Wood Matches",
+      "description": "2 of them here.",
+      "random": {
+        "kind": "layouts",
+        "group": "393d3f34",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        },
+        "in": 1
+      },
+      "x": 1506,
+      "y": 1230
+    },
+    {
+      "id": "fire-and-light-1379-1208",
+      "type": "fire-and-light",
+      "name": "Torch",
+      "x": 2262,
+      "y": 1181
+    },
+    {
+      "id": "fire-and-light-1379-1208-2",
+      "type": "fire-and-light",
+      "name": "Fire Starters",
+      "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+      "chance": 75,
+      "x": 2262,
+      "y": 1181
+    },
+    {
       "id": "fire-and-light-1380-1208",
       "type": "fire-and-light",
       "name": "Wood Matches",
-      "description": "3 of them here.",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "95a53ded",
+        "of": 3,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
       "x": 2263,
       "y": 1180
     },
@@ -4182,10 +4356,10 @@
       "y": 2403
     },
     {
-      "id": "food-1486-22",
+      "id": "food-1487-22",
       "type": "food",
-      "name": "Bars",
-      "description": "1 of: Candy Bar, Energy Bar, Granola Bar. Up to 2 of them here.",
+      "name": "Canned Foods",
+      "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans.",
       "random": {
         "kind": "spots",
         "group": "053fd9bd",
@@ -4198,7 +4372,28 @@
           "misery": 1
         }
       },
-      "chance": 94,
+      "chance": 75,
+      "x": 2440,
+      "y": 3147
+    },
+    {
+      "id": "food-1486-22",
+      "type": "food",
+      "name": "Bars",
+      "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+      "random": {
+        "kind": "spots",
+        "group": "053fd9bd",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 75,
       "x": 2439,
       "y": 3146
     },
@@ -4267,8 +4462,17 @@
       "id": "food-770-1692",
       "type": "food",
       "name": "Bars",
-      "description": "1 of: Candy Bar, Energy Bar, Granola Bar. Up to 2 of them here.",
-      "chance": 88,
+      "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+      "chance": 75,
+      "x": 1252,
+      "y": 378
+    },
+    {
+      "id": "food-770-1692-2",
+      "type": "food",
+      "name": "Canned Foods",
+      "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+      "chance": 50,
       "x": 1252,
       "y": 378
     },
@@ -5239,6 +5443,30 @@
       },
       "x": 960,
       "y": 266
+    },
+    {
+      "id": "recovery-camp-427-351",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 684,
+      "y": 2602
+    },
+    {
+      "id": "recovery-camp-1543-966",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 2534,
+      "y": 1582
+    },
+    {
+      "id": "recovery-camp-654-1646",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 1060,
+      "y": 455
     },
     {
       "id": "region-transition-191-306",
@@ -8971,10 +9199,28 @@
       "y": 1257
     },
     {
+      "id": "supplies-929-1167",
+      "type": "supplies",
+      "name": "Insulated Flask",
+      "random": {
+        "kind": "spots",
+        "group": "fb2d1938",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1516,
+      "y": 1249
+    },
+    {
       "id": "supplies-929-1168",
       "type": "supplies",
       "name": "Newsprint",
-      "description": "2 of them here.",
       "x": 1516,
       "y": 1247
     },
@@ -9005,6 +9251,25 @@
       "y": 1242
     },
     {
+      "id": "supplies-924-1178",
+      "type": "supplies",
+      "name": "Insulated Flask",
+      "random": {
+        "kind": "spots",
+        "group": "fb2d1938",
+        "of": 5,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1508,
+      "y": 1231
+    },
+    {
       "id": "supplies-1181-1178",
       "type": "supplies",
       "name": "Crow Feather",
@@ -9028,15 +9293,32 @@
       "id": "supplies-926-1179",
       "type": "supplies",
       "name": "Newsprint",
-      "description": "2 of them here.",
       "x": 1510,
       "y": 1229
+    },
+    {
+      "id": "supplies-932-1181",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "random": {
+        "kind": "spots",
+        "group": "4cc0f431",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1520,
+      "y": 1225
     },
     {
       "id": "supplies-931-1182",
       "type": "supplies",
       "name": "Wilderness Kitchen",
-      "description": "2 of them here.",
       "x": 1518,
       "y": 1223
     },
@@ -9190,9 +9472,15 @@
       "id": "supplies-770-1691",
       "type": "supplies",
       "name": "Practical Gunsmithing",
-      "description": "2 of them here.",
       "x": 1252,
       "y": 380
+    },
+    {
+      "id": "supplies-770-1691-2",
+      "type": "supplies",
+      "name": "Survive the Outdoors!",
+      "x": 1252,
+      "y": 379
     },
     {
       "id": "supplies-312-1694",
@@ -9286,10 +9574,50 @@
       "y": 365
     },
     {
+      "id": "tool-886-397",
+      "type": "tool",
+      "name": "Whetstone",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "1e663f43",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 1445,
+      "y": 2525
+    },
+    {
+      "id": "tool-890-398",
+      "type": "tool",
+      "name": "Heavy Hammer",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "6759d3f4",
+        "of": 5,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1450,
+      "y": 2524
+    },
+    {
       "id": "tool-888-398",
       "type": "tool",
       "name": "Fishing Tackle",
-      "description": "3 of them here.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 54,
+        "stalker": 36
+      },
       "x": 1447,
       "y": 2523
     },
@@ -9330,10 +9658,27 @@
       "y": 2002
     },
     {
+      "id": "tool-1177-869",
+      "type": "tool",
+      "name": "Heavy Hammer",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "6759d3f4",
+        "of": 5,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1926,
+      "y": 1742
+    },
+    {
       "id": "tool-1177-870",
       "type": "tool",
       "name": "Hacksaw",
-      "description": "3 of them here.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
         "group": "5cf3993a",
@@ -9346,6 +9691,25 @@
       },
       "x": 1926,
       "y": 1741
+    },
+    {
+      "id": "tool-1177-873",
+      "type": "tool",
+      "name": "Spray Paint",
+      "random": {
+        "kind": "spots",
+        "group": "858031c0",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1927,
+      "y": 1737
     },
     {
       "id": "tool-934-1162",
@@ -9386,10 +9750,27 @@
       "y": 1254
     },
     {
+      "id": "tool-942-1166",
+      "type": "tool",
+      "name": "Heavy Hammer",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "6759d3f4",
+        "of": 5,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1537,
+      "y": 1250
+    },
+    {
       "id": "tool-942-1167",
       "type": "tool",
       "name": "Can Opener",
-      "description": "2 of them here.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "layouts",
         "group": "4e1e2ae4",
@@ -9400,6 +9781,11 @@
           "stalker": 1
         },
         "in": 1
+      },
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30
       },
       "x": 1537,
       "y": 1249
@@ -9438,8 +9824,7 @@
     {
       "id": "tool-930-1171",
       "type": "tool",
-      "name": "Mountaineering Rope",
-      "description": "3 of them here.",
+      "name": "Quality Tools",
       "random": {
         "kind": "spots",
         "group": "4cc0f431",
@@ -9448,6 +9833,49 @@
           "pilgrim": 1,
           "voyageur": 1,
           "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30,
+        "interloper": 5,
+        "misery": 5
+      },
+      "x": 1517,
+      "y": 1243
+    },
+    {
+      "id": "tool-930-1171-2",
+      "type": "tool",
+      "name": "Mountaineering Rope",
+      "random": {
+        "kind": "spots",
+        "group": "4cc0f431",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1517,
+      "y": 1242
+    },
+    {
+      "id": "tool-930-1171-3",
+      "type": "tool",
+      "name": "Hacksaw",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "9cacbe4e",
+        "of": 4,
+        "counts": {
           "interloper": 1,
           "misery": 1
         }
@@ -9476,7 +9904,7 @@
       "id": "tool-923-1178",
       "type": "tool",
       "name": "Hacksaw",
-      "description": "2 of them here.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "layouts",
         "group": "620eb8f3",
@@ -9492,10 +9920,28 @@
       "y": 1230
     },
     {
+      "id": "tool-924-1179",
+      "type": "tool",
+      "name": "Spray Paint",
+      "random": {
+        "kind": "spots",
+        "group": "858031c0",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1506,
+      "y": 1229
+    },
+    {
       "id": "tool-932-1181",
       "type": "tool",
       "name": "Quality Tools",
-      "description": "3 of them here.",
       "random": {
         "kind": "spots",
         "group": "4cc0f431",
@@ -9508,8 +9954,51 @@
           "misery": 1
         }
       },
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30,
+        "interloper": 5,
+        "misery": 5
+      },
       "x": 1520,
       "y": 1226
+    },
+    {
+      "id": "tool-932-1181-2",
+      "type": "tool",
+      "name": "Mountaineering Rope",
+      "random": {
+        "kind": "spots",
+        "group": "4cc0f431",
+        "of": 2,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1521,
+      "y": 1225
+    },
+    {
+      "id": "tool-931-1182",
+      "type": "tool",
+      "name": "Heavy Hammer",
+      "modes": ["interloper", "misery"],
+      "random": {
+        "kind": "spots",
+        "group": "6759d3f4",
+        "of": 5,
+        "counts": {
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1519,
+      "y": 1224
     },
     {
       "id": "tool-1380-1209",
@@ -9976,8 +10465,8 @@
     {
       "id": "wood-1214-116",
       "type": "wood",
-      "name": "Cedar Limb",
-      "description": "Scatter spot: 1-3 within 22 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-3 within 22 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 23 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1988,
       "y": 2991
     },
@@ -10048,8 +10537,8 @@
     {
       "id": "wood-541-216",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 872,
       "y": 2826
     },
@@ -10088,8 +10577,8 @@
     {
       "id": "wood-1137-259",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 65 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 65 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 65 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1860,
       "y": 2753
     },
@@ -10104,24 +10593,24 @@
     {
       "id": "wood-661-271",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 9-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1071,
       "y": 2735
     },
     {
       "id": "wood-380-273",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 45 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 45 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 45 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 605,
       "y": 2730
     },
     {
       "id": "wood-1656-276",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2720,
       "y": 2726
     },
@@ -10136,8 +10625,8 @@
     {
       "id": "wood-791-290",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-12 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1287,
       "y": 2702
     },
@@ -10176,24 +10665,24 @@
     {
       "id": "wood-500-319",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 804,
       "y": 2654
     },
     {
       "id": "wood-969-339",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-5 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1582,
       "y": 2621
     },
     {
       "id": "wood-846-352",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 3-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 2-3 within 30 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1378,
       "y": 2600
     },
@@ -10216,16 +10705,16 @@
     {
       "id": "wood-918-362",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-4 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 7-10 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1498,
       "y": 2584
     },
     {
       "id": "wood-612-362",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 990,
       "y": 2582
     },
@@ -10240,8 +10729,8 @@
     {
       "id": "wood-1447-377",
       "type": "wood",
-      "name": "Cedar Limb",
-      "description": "Scatter spot: 14-18 within 150 m, back 2.5-4 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 20-25 within 150 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 14-18 within 150 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 40-50 within 150 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2375,
       "y": 2559
     },
@@ -10272,16 +10761,16 @@
     {
       "id": "wood-458-440",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 5-7 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 735,
       "y": 2454
     },
     {
       "id": "wood-570-445",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-14 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 920,
       "y": 2446
     },
@@ -10296,16 +10785,16 @@
     {
       "id": "wood-241-477",
       "type": "wood",
-      "name": "Fir Limb",
-      "description": "Scatter spot: 2-3 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Fir Limb and Stick",
+      "description": "Fir Limb: Scatter spot: 2-3 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 375,
       "y": 2392
     },
     {
       "id": "wood-1067-480",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1745,
       "y": 2388
     },
@@ -10326,8 +10815,8 @@
     {
       "id": "wood-1689-503",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-12 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2775,
       "y": 2349
     },
@@ -10348,10 +10837,24 @@
       "y": 2321
     },
     {
+      "id": "wood-815-524",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 68,
+        "stalker": 45,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 1327,
+      "y": 2315
+    },
+    {
       "id": "wood-815-525",
       "type": "wood",
       "name": "Cedar Firewood",
-      "description": "4 of them here.",
+      "description": "2 of them here.",
       "x": 1327,
       "y": 2313
     },
@@ -10364,42 +10867,56 @@
       "y": 2309
     },
     {
+      "id": "wood-815-528",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 68,
+        "stalker": 45,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 1326,
+      "y": 2309
+    },
+    {
       "id": "wood-1144-529",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1871,
       "y": 2307
     },
     {
       "id": "wood-334-532",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 529,
       "y": 2301
     },
     {
       "id": "wood-1774-537",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2917,
       "y": 2293
     },
     {
       "id": "wood-1241-543",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2033,
       "y": 2283
     },
     {
       "id": "wood-674-553",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1093,
       "y": 2266
     },
@@ -10430,8 +10947,8 @@
     {
       "id": "wood-1526-562",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2506,
       "y": 2252
     },
@@ -10446,24 +10963,24 @@
     {
       "id": "wood-1728-564",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-14 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-14 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2840,
       "y": 2249
     },
     {
       "id": "wood-1437-569",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-14 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2357,
       "y": 2240
     },
     {
       "id": "wood-1040-589",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 35 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 35 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-12 within 35 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1699,
       "y": 2207
     },
@@ -10478,32 +10995,32 @@
     {
       "id": "wood-1140-607",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1865,
       "y": 2177
     },
     {
       "id": "wood-903-609",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 35 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 35 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 35 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1473,
       "y": 2173
     },
     {
       "id": "wood-396-611",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-14 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 632,
       "y": 2171
     },
     {
       "id": "wood-1814-621",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2983,
       "y": 2153
     },
@@ -10518,8 +11035,8 @@
     {
       "id": "wood-1328-632",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2178,
       "y": 2136
     },
@@ -10542,8 +11059,8 @@
     {
       "id": "wood-494-656",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 9-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 3-4 within 35 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 795,
       "y": 2095
     },
@@ -10564,6 +11081,20 @@
       "y": 2076
     },
     {
+      "id": "wood-1691-669",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "chance": {
+        "pilgrim": 80,
+        "voyageur": 72,
+        "stalker": 48,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 2779,
+      "y": 2074
+    },
+    {
       "id": "wood-1683-670",
       "type": "wood",
       "name": "Cedar Limb",
@@ -10575,13 +11106,12 @@
       "id": "wood-1691-672",
       "type": "wood",
       "name": "Cedar Firewood",
-      "description": "Up to 2 of them here.",
       "chance": {
-        "pilgrim": 96,
-        "voyageur": 92,
-        "stalker": 73,
-        "interloper": 15,
-        "misery": 15
+        "pilgrim": 80,
+        "voyageur": 72,
+        "stalker": 48,
+        "interloper": 8,
+        "misery": 8
       },
       "x": 2779,
       "y": 2070
@@ -10589,8 +11119,8 @@
     {
       "id": "wood-1025-680",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 15-22 within 70 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 6-9 within 70 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 15-22 within 70 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1675,
       "y": 2056
     },
@@ -10605,8 +11135,8 @@
     {
       "id": "wood-1821-711",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 3-4 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-4 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2995,
       "y": 2005
     },
@@ -10629,8 +11159,8 @@
     {
       "id": "wood-366-726",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-4 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 582,
       "y": 1979
     },
@@ -10645,8 +11175,8 @@
     {
       "id": "wood-1292-739",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2118,
       "y": 1958
     },
@@ -10661,8 +11191,8 @@
     {
       "id": "wood-923-753",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1506,
       "y": 1936
     },
@@ -10670,9 +11200,23 @@
       "id": "wood-987-770",
       "type": "wood",
       "name": "Stick",
-      "description": "3 of them here.",
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 54,
+        "stalker": 36,
+        "interloper": 6,
+        "misery": 6
+      },
       "x": 1611,
       "y": 1906
+    },
+    {
+      "id": "wood-984-771",
+      "type": "wood",
+      "name": "Stick",
+      "description": "2 of them here.",
+      "x": 1607,
+      "y": 1904
     },
     {
       "id": "wood-982-773",
@@ -10707,16 +11251,16 @@
     {
       "id": "wood-874-794",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1425,
       "y": 1867
     },
     {
       "id": "wood-723-809",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-16 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1173,
       "y": 1842
     },
@@ -10731,24 +11275,24 @@
     {
       "id": "wood-222-819",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 9-14 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 343,
       "y": 1825
     },
     {
       "id": "wood-1690-823",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2776,
       "y": 1819
     },
     {
       "id": "wood-430-824",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 688,
       "y": 1818
     },
@@ -10769,6 +11313,20 @@
       "y": 1812
     },
     {
+      "id": "wood-1430-833",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 68,
+        "stalker": 45,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 2345,
+      "y": 1802
+    },
+    {
       "id": "wood-747-834",
       "type": "wood",
       "name": "Cedar Limb",
@@ -10780,7 +11338,6 @@
       "id": "wood-1430-834",
       "type": "wood",
       "name": "Cedar Firewood",
-      "description": "2 of them here.",
       "x": 2346,
       "y": 1801
     },
@@ -10795,16 +11352,16 @@
     {
       "id": "wood-1159-843",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1897,
       "y": 1786
     },
     {
       "id": "wood-932-846",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-16 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-7 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-16 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1520,
       "y": 1780
     },
@@ -10843,8 +11400,8 @@
     {
       "id": "wood-1808-871",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-12 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2973,
       "y": 1740
     },
@@ -10875,8 +11432,8 @@
     {
       "id": "wood-1000-899",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1634,
       "y": 1693
     },
@@ -10923,8 +11480,8 @@
     {
       "id": "wood-1213-931",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1986,
       "y": 1640
     },
@@ -10955,24 +11512,24 @@
     {
       "id": "wood-743-952",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1207,
       "y": 1606
     },
     {
       "id": "wood-846-954",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 12-18 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-7 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1378,
       "y": 1602
     },
     {
       "id": "wood-1120-961",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1832,
       "y": 1590
     },
@@ -10987,8 +11544,8 @@
     {
       "id": "wood-515-970",
       "type": "wood",
-      "name": "Cedar Limb",
-      "description": "Scatter spot: 1-1 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-6 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 829,
       "y": 1575
     },
@@ -11003,8 +11560,8 @@
     {
       "id": "wood-265-974",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 415,
       "y": 1569
     },
@@ -11044,9 +11601,22 @@
       "id": "wood-1235-981",
       "type": "wood",
       "name": "Cedar Firewood",
-      "description": "2 of them here.",
+      "chance": {
+        "pilgrim": 80,
+        "voyageur": 72,
+        "stalker": 48,
+        "interloper": 8,
+        "misery": 8
+      },
       "x": 2022,
       "y": 1556
+    },
+    {
+      "id": "wood-1232-982",
+      "type": "wood",
+      "name": "Stick",
+      "x": 2019,
+      "y": 1555
     },
     {
       "id": "wood-571-984",
@@ -11067,16 +11637,16 @@
     {
       "id": "wood-1381-1052",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2265,
       "y": 1439
     },
     {
       "id": "wood-1728-1054",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2840,
       "y": 1436
     },
@@ -11131,24 +11701,24 @@
     {
       "id": "wood-1471-1092",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-8 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2413,
       "y": 1372
     },
     {
       "id": "wood-1758-1101",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-8 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2890,
       "y": 1358
     },
     {
       "id": "wood-625-1102",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 12-18 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-7 within 60 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1011,
       "y": 1356
     },
@@ -11187,8 +11757,8 @@
     {
       "id": "wood-305-1159",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 5-7 within 70 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 70 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 70 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 481,
       "y": 1262
     },
@@ -11243,10 +11813,9 @@
       "y": 1248
     },
     {
-      "id": "wood-936-1175",
+      "id": "wood-934-1173",
       "type": "wood",
       "name": "Reclaimed Wood",
-      "description": "3 of them here.",
       "random": {
         "kind": "layouts",
         "group": "03f3707b",
@@ -11258,7 +11827,28 @@
           "interloper": 3,
           "misery": 3
         },
-        "in": 3
+        "in": 1
+      },
+      "x": 1523,
+      "y": 1239
+    },
+    {
+      "id": "wood-936-1175",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "description": "2 of them here.",
+      "random": {
+        "kind": "layouts",
+        "group": "03f3707b",
+        "of": 8,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        },
+        "in": 2
       },
       "x": 1527,
       "y": 1235
@@ -11322,10 +11912,18 @@
     {
       "id": "wood-541-1205",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 872,
       "y": 1186
+    },
+    {
+      "id": "wood-1376-1206",
+      "type": "wood",
+      "name": "Stick",
+      "description": "4 of them here.",
+      "x": 2257,
+      "y": 1183
     },
     {
       "id": "wood-887-1207",
@@ -11339,7 +11937,14 @@
       "id": "wood-1377-1207",
       "type": "wood",
       "name": "Fir Firewood",
-      "description": "7 of them here.",
+      "description": "2 of them here.",
+      "x": 2258,
+      "y": 1182
+    },
+    {
+      "id": "wood-1377-1207-2",
+      "type": "wood",
+      "name": "Cedar Firewood",
       "x": 2258,
       "y": 1182
     },
@@ -11410,8 +12015,8 @@
     {
       "id": "wood-241-1259",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 5-7 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 12-18 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 374,
       "y": 1096
     },
@@ -11434,8 +12039,8 @@
     {
       "id": "wood-784-1270",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 20-25 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 5-7 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 20-25 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1276,
       "y": 1078
     },
@@ -11498,8 +12103,8 @@
     {
       "id": "wood-1243-1371",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2036,
       "y": 910
     },
@@ -11514,8 +12119,8 @@
     {
       "id": "wood-259-1375",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-6 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-6 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-14 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 405,
       "y": 904
     },
@@ -11538,16 +12143,16 @@
     {
       "id": "wood-445-1382",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 713,
       "y": 892
     },
     {
       "id": "wood-846-1391",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 18-25 within 60 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1378,
       "y": 877
     },
@@ -11578,8 +12183,8 @@
     {
       "id": "wood-1232-1424",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2017,
       "y": 822
     },
@@ -11602,8 +12207,8 @@
     {
       "id": "wood-956-1441",
       "type": "wood",
-      "name": "Cedar Limb",
-      "description": "Scatter spot: 3-5 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 3-5 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1561,
       "y": 794
     },
@@ -11618,8 +12223,8 @@
     {
       "id": "wood-1640-1464",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 50 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 50 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2694,
       "y": 756
     },
@@ -11642,16 +12247,16 @@
     {
       "id": "wood-424-1481",
       "type": "wood",
-      "name": "Fir Limb",
-      "description": "Scatter spot: 1-1 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Fir Limb and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-1 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 679,
       "y": 728
     },
     {
       "id": "wood-1571-1501",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2580,
       "y": 695
     },
@@ -11659,9 +12264,37 @@
       "id": "wood-872-1504",
       "type": "wood",
       "name": "Stick",
-      "description": "3 of them here.",
+      "description": "Up to 2 of them here.",
+      "chance": {
+        "pilgrim": 90,
+        "voyageur": 85,
+        "stalker": 65,
+        "interloper": 13,
+        "misery": 13
+      },
       "x": 1420,
       "y": 690
+    },
+    {
+      "id": "wood-873-1505",
+      "type": "wood",
+      "name": "Stick",
+      "x": 1422,
+      "y": 687
+    },
+    {
+      "id": "wood-887-1506",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "chance": {
+        "pilgrim": 80,
+        "voyageur": 72,
+        "stalker": 48,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 1445,
+      "y": 686
     },
     {
       "id": "wood-883-1506",
@@ -11682,15 +12315,28 @@
       "id": "wood-886-1508",
       "type": "wood",
       "name": "Stick",
-      "description": "2 of them here.",
       "x": 1445,
       "y": 683
+    },
+    {
+      "id": "wood-566-1512",
+      "type": "wood",
+      "name": "Stick",
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 54,
+        "stalker": 36,
+        "interloper": 6,
+        "misery": 6
+      },
+      "x": 913,
+      "y": 676
     },
     {
       "id": "wood-563-1513",
       "type": "wood",
       "name": "Stick",
-      "description": "3 of them here.",
+      "description": "2 of them here.",
       "x": 909,
       "y": 675
     },
@@ -11712,8 +12358,8 @@
     {
       "id": "wood-882-1544",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1438,
       "y": 623
     },
@@ -11736,8 +12382,8 @@
     {
       "id": "wood-587-1568",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 949,
       "y": 584
     },
@@ -11760,8 +12406,8 @@
     {
       "id": "wood-337-1584",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 534,
       "y": 558
     },
@@ -11776,16 +12422,16 @@
     {
       "id": "wood-488-1600",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 784,
       "y": 530
     },
     {
       "id": "wood-1055-1606",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-7 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1725,
       "y": 521
     },
@@ -11824,16 +12470,16 @@
     {
       "id": "wood-1434-1621",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2352,
       "y": 496
     },
     {
       "id": "wood-1575-1624",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2587,
       "y": 492
     },
@@ -11848,24 +12494,24 @@
     {
       "id": "wood-1196-1635",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1959,
       "y": 473
     },
     {
       "id": "wood-279-1636",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 438,
       "y": 470
     },
     {
       "id": "wood-632-1639",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1023,
       "y": 466
     },
@@ -11888,8 +12534,8 @@
     {
       "id": "wood-888-1648",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1447,
       "y": 451
     },
@@ -11928,8 +12574,8 @@
     {
       "id": "wood-1507-1676",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 4-6 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 10-15 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2475,
       "y": 405
     },
@@ -11952,8 +12598,8 @@
     {
       "id": "wood-1084-1681",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 25 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1773,
       "y": 395
     },
@@ -11968,8 +12614,8 @@
     {
       "id": "wood-471-1690",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 755,
       "y": 381
     },
@@ -11984,8 +12630,8 @@
     {
       "id": "wood-344-1701",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 545,
       "y": 362
     },
@@ -12008,16 +12654,16 @@
     {
       "id": "wood-978-1720",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-10 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-4 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-10 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1596,
       "y": 332
     },
     {
       "id": "wood-559-1721",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 902,
       "y": 331
     },
@@ -12040,16 +12686,16 @@
     {
       "id": "wood-1437-1726",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 3-5 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 3-5 within 40 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 40 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2358,
       "y": 322
     },
     {
       "id": "wood-1252-1727",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2050,
       "y": 320
     },
@@ -12072,8 +12718,8 @@
     {
       "id": "wood-1582-1744",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-12 within 45 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-12 within 45 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2598,
       "y": 292
     },
@@ -12096,8 +12742,8 @@
     {
       "id": "wood-633-1779",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1024,
       "y": 234
     },
@@ -12112,8 +12758,8 @@
     {
       "id": "wood-1403-1782",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-7 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2301,
       "y": 228
     },
@@ -12136,16 +12782,16 @@
     {
       "id": "wood-1007-1785",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1645,
       "y": 224
     },
     {
       "id": "wood-513-1788",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 826,
       "y": 220
     },
@@ -12160,8 +12806,8 @@
     {
       "id": "wood-1171-1795",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1916,
       "y": 208
     },
@@ -12176,8 +12822,8 @@
     {
       "id": "wood-770-1826",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 5-7 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1252,
       "y": 156
     },
@@ -12192,8 +12838,8 @@
     {
       "id": "wood-679-1849",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 20 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1101,
       "y": 118
     },
@@ -12208,8 +12854,8 @@
     {
       "id": "wood-1275-1861",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 30 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-10 within 30 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 2089,
       "y": 97
     },

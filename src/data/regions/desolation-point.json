@@ -220,10 +220,17 @@
       "id": "archery-173-965",
       "type": "archery",
       "name": "Simple Arrow",
-      "description": "2 of them here.",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "x": 256,
       "y": 1408
+    },
+    {
+      "id": "archery-173-965-2",
+      "type": "archery",
+      "name": "Survival Bow",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 256,
+      "y": 1407
     },
     {
       "id": "archery-185-973",
@@ -237,7 +244,29 @@
       "id": "archery-1018-1621",
       "type": "archery",
       "name": "Simple Arrow",
-      "description": "2 of them here.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "random": {
+        "kind": "spots",
+        "group": "d3ad72dd",
+        "of": 6,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 2,
+          "stalker": 2
+        }
+      },
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 45,
+        "stalker": 30
+      },
+      "x": 1642,
+      "y": 331
+    },
+    {
+      "id": "archery-1018-1622",
+      "type": "archery",
+      "name": "Broken Arrow",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -250,7 +279,31 @@
         }
       },
       "x": 1642,
-      "y": 331
+      "y": 330
+    },
+    {
+      "id": "beachcombing-743-680",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1192,
+      "y": 1875
+    },
+    {
+      "id": "beachcombing-506-699",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 802,
+      "y": 1843
+    },
+    {
+      "id": "beachcombing-665-701",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1064,
+      "y": 1841
     },
     {
       "id": "beachcombing-447-711",
@@ -262,6 +315,14 @@
       "y": 1824
     },
     {
+      "id": "beachcombing-605-719",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 965,
+      "y": 1811
+    },
+    {
       "id": "beachcombing-953-729",
       "type": "beachcombing",
       "name": "Beachcombing",
@@ -269,6 +330,46 @@
       "loot": "tide-line-cef2df",
       "x": 1535,
       "y": 1795
+    },
+    {
+      "id": "beachcombing-1169-729",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1890,
+      "y": 1795
+    },
+    {
+      "id": "beachcombing-954-736",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1537,
+      "y": 1783
+    },
+    {
+      "id": "beachcombing-424-776",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 668,
+      "y": 1718
+    },
+    {
+      "id": "beachcombing-353-848",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 552,
+      "y": 1600
+    },
+    {
+      "id": "beachcombing-1221-995",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1975,
+      "y": 1358
     },
     {
       "id": "beachcombing-1234-1005",
@@ -280,6 +381,22 @@
       "y": 1342
     },
     {
+      "id": "beachcombing-1187-1129",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1920,
+      "y": 1139
+    },
+    {
+      "id": "beachcombing-1139-1195",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1841,
+      "y": 1031
+    },
+    {
       "id": "beachcombing-1207-1457",
       "type": "beachcombing",
       "name": "Beachcombing",
@@ -289,9 +406,17 @@
       "y": 600
     },
     {
+      "id": "beachcombing-1211-1459",
+      "type": "beachcombing",
+      "name": "Large washed-up object",
+      "description": "A place where the sea can leave something large.",
+      "x": 1959,
+      "y": 597
+    },
+    {
       "id": "bear-926-1583",
       "type": "bear",
-      "name": "Bear",
+      "name": "Bear den",
       "description": "Spawn point. Up to 1 at once.",
       "x": 1491,
       "y": 394
@@ -342,6 +467,21 @@
       "y": 1357
     },
     {
+      "id": "breakdown-1013-997",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "2 of them here.",
+      "x": 1635,
+      "y": 1356
+    },
+    {
+      "id": "breakdown-1017-997",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1640,
+      "y": 1356
+    },
+    {
       "id": "breakdown-1011-997",
       "type": "breakdown",
       "name": "Metal Barrel",
@@ -352,7 +492,7 @@
       "id": "breakdown-1015-997",
       "type": "breakdown",
       "name": "Planks",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool. 4 of them here.",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
       "x": 1637,
       "y": 1355
     },
@@ -360,17 +500,67 @@
       "id": "breakdown-717-1030",
       "type": "breakdown",
       "name": "Scrub Brush",
-      "description": "Gives 7 Stick. 2 of them here.",
+      "description": "Gives 7 Stick.",
       "x": 1149,
       "y": 1301
+    },
+    {
+      "id": "breakdown-716-1031",
+      "type": "breakdown",
+      "name": "Scrub Brush",
+      "description": "Gives 7 Stick.",
+      "x": 1147,
+      "y": 1299
+    },
+    {
+      "id": "breakdown-94-1089",
+      "type": "breakdown",
+      "name": "Tool Cabinet Medium",
+      "x": 126,
+      "y": 1204
     },
     {
       "id": "breakdown-91-1090",
       "type": "breakdown",
       "name": "Crate",
-      "description": "Gives 4 Reclaimed Wood. 2 of them here.",
+      "description": "Gives 4 Reclaimed Wood.",
       "x": 122,
       "y": 1202
+    },
+    {
+      "id": "breakdown-561-1098",
+      "type": "breakdown",
+      "name": "Church Pew",
+      "x": 892,
+      "y": 1189
+    },
+    {
+      "id": "breakdown-561-1100",
+      "type": "breakdown",
+      "name": "Fire Barrel",
+      "x": 893,
+      "y": 1187
+    },
+    {
+      "id": "breakdown-570-1101",
+      "type": "breakdown",
+      "name": "Church Pew",
+      "x": 907,
+      "y": 1185
+    },
+    {
+      "id": "breakdown-563-1101",
+      "type": "breakdown",
+      "name": "Church Pew",
+      "x": 896,
+      "y": 1184
+    },
+    {
+      "id": "breakdown-563-1104",
+      "type": "breakdown",
+      "name": "Church Pew",
+      "x": 896,
+      "y": 1180
     },
     {
       "id": "breakdown-429-1123",
@@ -397,10 +587,17 @@
       "y": 992
     },
     {
+      "id": "breakdown-1047-1221",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1690,
+      "y": 988
+    },
+    {
       "id": "breakdown-1048-1224",
       "type": "breakdown",
       "name": "Pallets",
-      "description": "Gives 12 Reclaimed Wood. Needs a tool. 4 of them here.",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
       "x": 1691,
       "y": 983
     },
@@ -408,7 +605,7 @@
       "id": "breakdown-1035-1224",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "4 of them here.",
+      "description": "2 of them here.",
       "x": 1671,
       "y": 982
     },
@@ -419,6 +616,36 @@
       "description": "Gives 6 Reclaimed Wood. Needs a tool.",
       "x": 1677,
       "y": 982
+    },
+    {
+      "id": "breakdown-1049-1225",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1694,
+      "y": 981
+    },
+    {
+      "id": "breakdown-1047-1226",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1691,
+      "y": 979
+    },
+    {
+      "id": "breakdown-1051-1226",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1696,
+      "y": 979
+    },
+    {
+      "id": "breakdown-1034-1226",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1669,
+      "y": 979
     },
     {
       "id": "breakdown-998-1228",
@@ -432,7 +659,7 @@
       "id": "breakdown-1049-1228",
       "type": "breakdown",
       "name": "Pallets",
-      "description": "Gives 12 Reclaimed Wood. Needs a tool. 2 of them here.",
+      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
       "x": 1694,
       "y": 976
     },
@@ -440,6 +667,7 @@
       "id": "breakdown-1035-1228",
       "type": "breakdown",
       "name": "Metal Barrel",
+      "description": "2 of them here.",
       "x": 1671,
       "y": 976
     },
@@ -455,7 +683,7 @@
       "id": "breakdown-1044-1232",
       "type": "breakdown",
       "name": "Cardboard Box",
-      "description": "Gives 3 Tinder Plug. 2 of them here.",
+      "description": "Gives 3 Tinder Plug.",
       "x": 1685,
       "y": 969
     },
@@ -466,6 +694,14 @@
       "description": "Gives 12 Reclaimed Wood. Needs a tool.",
       "x": 1594,
       "y": 968
+    },
+    {
+      "id": "breakdown-1044-1234",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 6 Reclaimed Wood.",
+      "x": 1685,
+      "y": 966
     },
     {
       "id": "breakdown-1051-1234",
@@ -499,10 +735,18 @@
       "y": 958
     },
     {
+      "id": "breakdown-989-1239",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1594,
+      "y": 957
+    },
+    {
       "id": "breakdown-987-1242",
       "type": "breakdown",
       "name": "Pallets",
-      "description": "Gives 16 Reclaimed Wood. Needs a tool. 3 of them here.",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
       "x": 1591,
       "y": 954
     },
@@ -513,6 +757,14 @@
       "description": "2 of them here.",
       "x": 1692,
       "y": 954
+    },
+    {
+      "id": "breakdown-989-1242",
+      "type": "breakdown",
+      "name": "Pallets",
+      "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+      "x": 1595,
+      "y": 953
     },
     {
       "id": "breakdown-991-1244",
@@ -534,9 +786,23 @@
       "id": "breakdown-991-1249",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "6 of them here.",
+      "description": "4 of them here.",
       "x": 1598,
       "y": 942
+    },
+    {
+      "id": "breakdown-989-1250",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1595,
+      "y": 940
+    },
+    {
+      "id": "breakdown-992-1251",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1599,
+      "y": 938
     },
     {
       "id": "breakdown-1063-1267",
@@ -557,23 +823,45 @@
       "id": "breakdown-1062-1272",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "6 of them here.",
+      "description": "3 of them here.",
       "x": 1714,
       "y": 904
+    },
+    {
+      "id": "breakdown-1065-1272",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "3 of them here.",
+      "x": 1719,
+      "y": 903
+    },
+    {
+      "id": "breakdown-1012-1297",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1632,
+      "y": 863
     },
     {
       "id": "breakdown-1010-1299",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "7 of them here.",
+      "description": "9 of them here.",
       "x": 1629,
       "y": 860
+    },
+    {
+      "id": "breakdown-1009-1301",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1628,
+      "y": 857
     },
     {
       "id": "breakdown-1015-1302",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "7 of them here.",
+      "description": "5 of them here.",
       "x": 1638,
       "y": 855
     },
@@ -588,17 +876,40 @@
       "id": "breakdown-1011-1303",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "20 of them here.",
+      "description": "13 of them here.",
       "x": 1631,
       "y": 854
+    },
+    {
+      "id": "breakdown-1016-1304",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "3 of them here.",
+      "x": 1639,
+      "y": 852
+    },
+    {
+      "id": "breakdown-1014-1304",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "11 of them here.",
+      "x": 1635,
+      "y": 852
     },
     {
       "id": "breakdown-1015-1306",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "22 of them here.",
+      "description": "12 of them here.",
       "x": 1637,
       "y": 849
+    },
+    {
+      "id": "breakdown-1016-1308",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1639,
+      "y": 846
     },
     {
       "id": "breakdown-1082-1312",
@@ -609,18 +920,64 @@
       "y": 839
     },
     {
+      "id": "breakdown-1088-1316",
+      "type": "breakdown",
+      "name": "Pallet",
+      "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+      "x": 1758,
+      "y": 831
+    },
+    {
+      "id": "breakdown-1088-1317",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "2 of them here.",
+      "x": 1757,
+      "y": 831
+    },
+    {
       "id": "breakdown-1088-1318",
       "type": "breakdown",
       "name": "Pallet",
-      "description": "Gives 3 Reclaimed Wood. Needs a tool. 12 of them here.",
+      "description": "Gives 3 Reclaimed Wood. Needs a tool.",
       "x": 1757,
       "y": 828
+    },
+    {
+      "id": "breakdown-891-1318",
+      "type": "breakdown",
+      "name": "Sign Deco",
+      "x": 1434,
+      "y": 828
+    },
+    {
+      "id": "breakdown-1090-1319",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "4 of them here.",
+      "x": 1761,
+      "y": 827
+    },
+    {
+      "id": "breakdown-1088-1320",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "6 of them here.",
+      "x": 1758,
+      "y": 825
+    },
+    {
+      "id": "breakdown-894-1321",
+      "type": "breakdown",
+      "name": "Sign Deco",
+      "x": 1440,
+      "y": 824
     },
     {
       "id": "breakdown-1086-1321",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "6 of them here.",
+      "description": "3 of them here.",
       "x": 1753,
       "y": 824
     },
@@ -628,15 +985,23 @@
       "id": "breakdown-1082-1322",
       "type": "breakdown",
       "name": "Planks",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
       "x": 1747,
       "y": 822
+    },
+    {
+      "id": "breakdown-1087-1323",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "7 of them here.",
+      "x": 1756,
+      "y": 820
     },
     {
       "id": "breakdown-1090-1324",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "14 of them here.",
+      "description": "9 of them here.",
       "x": 1760,
       "y": 819
     },
@@ -652,14 +1017,22 @@
       "id": "breakdown-1026-1326",
       "type": "breakdown",
       "name": "Metal Barrel",
+      "description": "3 of them here.",
       "x": 1656,
       "y": 815
+    },
+    {
+      "id": "breakdown-1020-1328",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "x": 1645,
+      "y": 812
     },
     {
       "id": "breakdown-1023-1328",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "9 of them here.",
+      "description": "7 of them here.",
       "x": 1650,
       "y": 812
     },
@@ -667,7 +1040,7 @@
       "id": "breakdown-1019-1330",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "3 of them here.",
+      "description": "5 of them here.",
       "x": 1644,
       "y": 809
     },
@@ -682,9 +1055,17 @@
       "id": "breakdown-1022-1331",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "19 of them here.",
+      "description": "14 of them here.",
       "x": 1649,
       "y": 807
+    },
+    {
+      "id": "breakdown-1021-1333",
+      "type": "breakdown",
+      "name": "Metal Barrel",
+      "description": "2 of them here.",
+      "x": 1647,
+      "y": 804
     },
     {
       "id": "breakdown-788-1421",
@@ -1557,9 +1938,24 @@
       "y": 1743
     },
     {
+      "id": "clothing-564-1108",
+      "type": "clothing",
+      "name": "Bedroll",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "x": 898,
+      "y": 1173
+    },
+    {
       "id": "collectible-1034-1001",
       "type": "collectible",
       "name": "Note",
+      "x": 1668,
+      "y": 1348
+    },
+    {
+      "id": "collectible-1034-1002",
+      "type": "collectible",
+      "name": "Memento Key",
       "x": 1668,
       "y": 1348
     },
@@ -2088,10 +2484,29 @@
       "y": 1739
     },
     {
+      "id": "fire-and-light-928-1052",
+      "type": "fire-and-light",
+      "name": "Torch",
+      "random": {
+        "kind": "spots",
+        "group": "d3ad72dd",
+        "of": 6,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1495,
+      "y": 1266
+    },
+    {
       "id": "fire-and-light-927-1052",
       "type": "fire-and-light",
       "name": "Magnifying Lens",
-      "description": "2 of them here.",
+      "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
         "group": "d3ad72dd",
@@ -2970,6 +3385,30 @@
       },
       "x": 1615,
       "y": 521
+    },
+    {
+      "id": "recovery-camp-392-1011",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 616,
+      "y": 1333
+    },
+    {
+      "id": "recovery-camp-822-1105",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 1321,
+      "y": 1179
+    },
+    {
+      "id": "recovery-camp-890-1369",
+      "type": "recovery-camp",
+      "name": "Recovery camp",
+      "description": "Belongs to the Cheat Death option of the game.",
+      "x": 1433,
+      "y": 744
     },
     {
       "id": "region-transition-94-1091",
@@ -3998,7 +4437,7 @@
       "id": "stone-575-1128",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 1-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "description": "Scatter spot: 1-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
       "x": 916,
       "y": 1141
     },
@@ -4347,6 +4786,13 @@
       "y": 226
     },
     {
+      "id": "stove-1016-1330",
+      "type": "stove",
+      "name": "Fire Barrel",
+      "x": 1639,
+      "y": 809
+    },
+    {
       "id": "supplies-733-743",
       "type": "supplies",
       "name": "Crow Feather",
@@ -4422,8 +4868,14 @@
     {
       "id": "supplies-174-965",
       "type": "supplies",
+      "name": "Field Dressing Your Kill, Vol. I",
+      "x": 257,
+      "y": 1408
+    },
+    {
+      "id": "supplies-174-965-2",
+      "type": "supplies",
       "name": "Survive the Outdoors!",
-      "description": "2 of them here.",
       "x": 258,
       "y": 1407
     },
@@ -4527,21 +4979,6 @@
       "y": 1330
     },
     {
-      "id": "supplies-810-1031",
-      "type": "supplies",
-      "name": "Scrap Metal",
-      "description": "Up to 2 of them here.",
-      "chance": {
-        "pilgrim": 62,
-        "voyageur": 57,
-        "stalker": 40,
-        "interloper": 7,
-        "misery": 7
-      },
-      "x": 1301,
-      "y": 1299
-    },
-    {
       "id": "supplies-806-1032",
       "type": "supplies",
       "name": "Crow Feather",
@@ -4628,6 +5065,14 @@
       },
       "x": 377,
       "y": 1199
+    },
+    {
+      "id": "supplies-563-1104",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "x": 895,
+      "y": 1180
     },
     {
       "id": "supplies-426-1126",
@@ -4900,7 +5345,6 @@
       "id": "tool-807-1031",
       "type": "tool",
       "name": "Prybar",
-      "description": "3 of them here.",
       "random": {
         "kind": "spots",
         "group": "d3ad72dd",
@@ -4970,6 +5414,238 @@
       "interior": "open-vehicle-1008-1583",
       "x": 1626,
       "y": 394
+    },
+    {
+      "id": "weak-ice-732-633",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1174,
+      "y": 1952
+    },
+    {
+      "id": "weak-ice-801-641",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1285,
+      "y": 1939
+    },
+    {
+      "id": "weak-ice-690-643",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1103,
+      "y": 1935
+    },
+    {
+      "id": "weak-ice-1036-653",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1672,
+      "y": 1920
+    },
+    {
+      "id": "weak-ice-473-655",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 748,
+      "y": 1917
+    },
+    {
+      "id": "weak-ice-641-656",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1023,
+      "y": 1915
+    },
+    {
+      "id": "weak-ice-557-658",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 886,
+      "y": 1911
+    },
+    {
+      "id": "weak-ice-1106-661",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1787,
+      "y": 1906
+    },
+    {
+      "id": "weak-ice-993-674",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1601,
+      "y": 1885
+    },
+    {
+      "id": "weak-ice-1154-675",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1865,
+      "y": 1884
+    },
+    {
+      "id": "weak-ice-848-677",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1363,
+      "y": 1880
+    },
+    {
+      "id": "weak-ice-428-677",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 674,
+      "y": 1880
+    },
+    {
+      "id": "weak-ice-936-691",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1508,
+      "y": 1857
+    },
+    {
+      "id": "weak-ice-1188-708",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1921,
+      "y": 1828
+    },
+    {
+      "id": "weak-ice-358-710",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 559,
+      "y": 1826
+    },
+    {
+      "id": "weak-ice-1241-718",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2008,
+      "y": 1812
+    },
+    {
+      "id": "weak-ice-293-730",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 452,
+      "y": 1794
+    },
+    {
+      "id": "weak-ice-1249-763",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2021,
+      "y": 1739
+    },
+    {
+      "id": "weak-ice-361-783",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 565,
+      "y": 1706
+    },
+    {
+      "id": "weak-ice-1296-796",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2098,
+      "y": 1685
+    },
+    {
+      "id": "weak-ice-1290-1001",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2089,
+      "y": 1348
+    },
+    {
+      "id": "weak-ice-1230-1073",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1990,
+      "y": 1231
+    },
+    {
+      "id": "weak-ice-1240-1122",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2007,
+      "y": 1150
+    },
+    {
+      "id": "weak-ice-1208-1175",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1954,
+      "y": 1063
+    },
+    {
+      "id": "weak-ice-1176-1267",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1902,
+      "y": 913
+    },
+    {
+      "id": "weak-ice-1198-1301",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1937,
+      "y": 857
+    },
+    {
+      "id": "weak-ice-1229-1388",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 1989,
+      "y": 714
+    },
+    {
+      "id": "weak-ice-1249-1430",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2021,
+      "y": 645
+    },
+    {
+      "id": "weak-ice-1268-1550",
+      "type": "weak-ice",
+      "name": "Weak Ice",
+      "description": "The ice here can break under a player.",
+      "x": 2053,
+      "y": 447
     },
     {
       "id": "wolf-586-1018",
@@ -5283,14 +5959,28 @@
     {
       "id": "wood-175-959",
       "type": "wood",
-      "name": "Cedar Firewood",
-      "description": "Up to 3 of them here.",
+      "name": "Fir Firewood",
       "chance": {
-        "pilgrim": 91,
-        "voyageur": 87,
-        "stalker": 68,
-        "interloper": 15,
-        "misery": 15
+        "pilgrim": 75,
+        "voyageur": 68,
+        "stalker": 45,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 259,
+      "y": 1418
+    },
+    {
+      "id": "wood-175-959-2",
+      "type": "wood",
+      "name": "Cedar Firewood",
+      "description": "Up to 2 of them here.",
+      "chance": {
+        "pilgrim": 64,
+        "voyageur": 59,
+        "stalker": 42,
+        "interloper": 8,
+        "misery": 8
       },
       "x": 260,
       "y": 1418
@@ -5298,8 +5988,8 @@
     {
       "id": "wood-343-962",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 17 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 17 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 534,
       "y": 1413
     },
@@ -5329,18 +6019,10 @@
     {
       "id": "wood-362-989",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here. Stick: Scatter spot: 4-6 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 566,
       "y": 1369
-    },
-    {
-      "id": "wood-350-1000",
-      "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-      "x": 546,
-      "y": 1351
     },
     {
       "id": "wood-347-1003",
@@ -5353,8 +6035,8 @@
     {
       "id": "wood-576-1013",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 917,
       "y": 1330
     },
@@ -5377,8 +6059,8 @@
     {
       "id": "wood-406-1021",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 638,
       "y": 1316
     },
@@ -5393,16 +6075,16 @@
     {
       "id": "wood-736-1030",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 22 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 22 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 22 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1179,
       "y": 1301
     },
     {
       "id": "wood-545-1031",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 867,
       "y": 1299
     },
@@ -5417,16 +6099,16 @@
     {
       "id": "wood-277-1035",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 427,
       "y": 1292
     },
     {
       "id": "wood-654-1035",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-11 within 27 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-4 within 27 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-11 within 27 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1045,
       "y": 1292
     },
@@ -5441,16 +6123,16 @@
     {
       "id": "wood-864-1036",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 2-3 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 11 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-3 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1390,
       "y": 1290
     },
     {
       "id": "wood-154-1044",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 225,
       "y": 1278
     },
@@ -5465,8 +6147,8 @@
     {
       "id": "wood-607-1048",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Fir Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 968,
       "y": 1271
     },
@@ -5481,16 +6163,16 @@
     {
       "id": "wood-121-1054",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 170,
       "y": 1261
     },
     {
       "id": "wood-512-1055",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 812,
       "y": 1260
     },
@@ -5537,32 +6219,32 @@
     {
       "id": "wood-264-1069",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 2-4 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 11 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 405,
       "y": 1237
     },
     {
       "id": "wood-621-1075",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 991,
       "y": 1228
     },
     {
       "id": "wood-709-1075",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-11 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-3 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-11 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1135,
       "y": 1228
     },
     {
       "id": "wood-860-1075",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1383,
       "y": 1227
     },
@@ -5601,8 +6283,8 @@
     {
       "id": "wood-645-1082",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1030,
       "y": 1216
     },
@@ -5617,24 +6299,24 @@
     {
       "id": "wood-417-1101",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 10 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 657,
       "y": 1185
     },
     {
       "id": "wood-231-1101",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 351,
       "y": 1184
     },
     {
       "id": "wood-90-1101",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 2-4 within 6 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 5 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 6 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 120,
       "y": 1184
     },
@@ -5657,8 +6339,8 @@
     {
       "id": "wood-819-1105",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 12 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 17 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1315,
       "y": 1178
     },
@@ -5673,8 +6355,8 @@
     {
       "id": "wood-606-1105",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 8-11 within 22 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 22 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 8-11 within 22 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 967,
       "y": 1177
     },
@@ -5689,8 +6371,8 @@
     {
       "id": "wood-125-1113",
       "type": "wood",
-      "name": "Cedar Limb",
-      "description": "Scatter spot: 1-1 within 6 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Cedar Limb and Stick",
+      "description": "Cedar Limb: Scatter spot: 1-1 within 6 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 178,
       "y": 1164
     },
@@ -5725,24 +6407,24 @@
     {
       "id": "wood-334-1127",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-3 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Fir Limb and Stick",
+      "description": "Branch: Scatter spot: 1-3 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. Fir Limb: Scatter spot: 1-2 within 17 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-7 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 520,
       "y": 1142
     },
     {
       "id": "wood-548-1138",
       "type": "wood",
-      "name": "Fir Limb",
-      "description": "Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Fir Limb and Stick",
+      "description": "Fir Limb: Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 5-8 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 872,
       "y": 1124
     },
     {
       "id": "wood-387-1141",
       "type": "wood",
-      "name": "Cedar Limb",
-      "description": "Scatter spot: 1-1 within 6 m, back 2.5-4 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-3 within 7 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 6 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 608,
       "y": 1119
     },
@@ -5757,8 +6439,8 @@
     {
       "id": "wood-223-1156",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 6 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 6 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 6 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 339,
       "y": 1094
     },
@@ -5784,16 +6466,16 @@
     {
       "id": "wood-336-1170",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 7 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 524,
       "y": 1072
     },
     {
       "id": "wood-118-1171",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
       "x": 165,
       "y": 1070
     },
@@ -5808,16 +6490,16 @@
     {
       "id": "wood-85-1174",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 15 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 16 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 4-6 within 15 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 112,
       "y": 1064
     },
     {
       "id": "wood-311-1178",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 7 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 7 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 482,
       "y": 1058
     },
@@ -5836,14 +6518,6 @@
       "description": "Scatter spot: 1-2 within 15 m, back 2.5-4 days after you take them, later the longer a run lasts.",
       "x": 899,
       "y": 1044
-    },
-    {
-      "id": "wood-124-1187",
-      "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-3 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-      "x": 176,
-      "y": 1043
     },
     {
       "id": "wood-1011-1194",
@@ -5875,8 +6549,8 @@
     {
       "id": "wood-140-1211",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 2-3 within 18 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 2-3 within 18 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 6-8 within 18 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 201,
       "y": 1004
     },
@@ -5944,8 +6618,8 @@
     {
       "id": "wood-882-1294",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 5 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 5 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 5 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1420,
       "y": 868
     },
@@ -5967,8 +6641,8 @@
     {
       "id": "wood-890-1341",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 8 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-2 within 20 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1433,
       "y": 791
     },
@@ -5983,16 +6657,16 @@
     {
       "id": "wood-827-1374",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1328,
       "y": 737
     },
     {
       "id": "wood-796-1383",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 3-5 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1279,
       "y": 722
     },
@@ -6024,14 +6698,6 @@
       "y": 711
     },
     {
-      "id": "wood-823-1416",
-      "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-      "x": 1323,
-      "y": 668
-    },
-    {
       "id": "wood-816-1424",
       "type": "wood",
       "name": "Cedar Limb",
@@ -6042,8 +6708,8 @@
     {
       "id": "wood-812-1426",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. 2 such spots here. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
       "x": 1304,
       "y": 652
     },
@@ -6095,8 +6761,8 @@
     {
       "id": "wood-862-1470",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-1 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 1-2 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1386,
       "y": 580
     },
@@ -6153,8 +6819,8 @@
     {
       "id": "wood-986-1553",
       "type": "wood",
-      "name": "Branch",
-      "description": "Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "name": "Branch, Cedar Limb and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 10 m, back 1.5-3 days after you take them, later the longer a run lasts. Cedar Limb: Scatter spot: 1-1 within 11 m, back 2.5-4 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1589,
       "y": 444
     },
@@ -6169,16 +6835,30 @@
     {
       "id": "wood-954-1575",
       "type": "wood",
-      "name": "Stick",
-      "description": "Scatter spot: 2-4 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "name": "Branch and Stick",
+      "description": "Branch: Scatter spot: 1-2 within 11 m, back 1.5-3 days after you take them, later the longer a run lasts. Stick: Scatter spot: 2-4 within 11 m, back 1.5-2 days after you take them, later the longer a run lasts.",
       "x": 1538,
       "y": 407
+    },
+    {
+      "id": "wood-902-1583",
+      "type": "wood",
+      "name": "Fir Firewood",
+      "description": "Up to 2 of them here.",
+      "chance": {
+        "pilgrim": 94,
+        "voyageur": 89,
+        "stalker": 70,
+        "interloper": 14,
+        "misery": 14
+      },
+      "x": 1451,
+      "y": 395
     },
     {
       "id": "wood-901-1583",
       "type": "wood",
       "name": "Cedar Firewood",
-      "description": "3 of them here.",
       "x": 1450,
       "y": 394
     },
