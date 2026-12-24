@@ -88,6 +88,7 @@ describe('containers', () => {
 
 test.each([
   ['lies near its place', { name: 'Rope', x: 11, z: 10 }, SpotState.Here],
+  ['is a numbered copy', { name: 'Rope (2)', x: 10, z: 10 }, SpotState.Here],
   ['is another item', { name: 'Coal', x: 10, z: 10 }, SpotState.Gone],
   ['was dropped by the player', { name: 'Rope', x: 10, z: 10, wasTaken: true }, SpotState.Gone],
   ['lies elsewhere', { name: 'Rope', x: 13, z: 10 }, SpotState.Gone],

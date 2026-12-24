@@ -597,6 +597,11 @@ input[type='checkbox']:checked {
   overflow-wrap: anywhere;
 }
 
+.save-field[data-dropping='true'] {
+  outline: 2px dashed var(--flare);
+  outline-offset: 0.5rem;
+}
+
 .save-field p:empty {
   display: none;
 }

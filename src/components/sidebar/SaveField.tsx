@@ -3,12 +3,17 @@ import { SpotState } from '../../enums/SpotState';
 import { text } from '../../text_resources';
 import type { GameSave, SavedRegion } from '../../types/gameSave';
 import { isMissing } from '../../utils/savedSpots';
+import { Button } from '../ui/Button';
 import { CheckboxField } from '../ui/CheckboxField';
 import { FileButton } from '../ui/FileButton';
 
 interface SaveFieldProps {
   regionName: string;
   save: GameSave | undefined;
+  /** When the game wrote it, in milliseconds. */
+  savedAt: number | undefined;
+  /** A file is being dragged over the page. */
+  isDropping: boolean;
   /** What the save says about the region. Undefined: the player was never there. */
   region: SavedRegion | undefined;
   problem: SaveProblem | undefined;
@@ -17,7 +22,9 @@ interface SaveFieldProps {
   emptyCount: number;
   /** They stand out on the map. */
   markEmpty: boolean;
-  onOpen: (file: File) => void;
+  onChoose: (file: File) => void;
+  /** Reads the same file again. Left out when the browser does not allow it. */
+  onRefresh?: () => void;
   onClose: () => void;
   onToggleHide: () => void;
   onToggleEmpty: () => void;
@@ -27,12 +34,15 @@ interface SaveFieldProps {
 export function SaveField({
   regionName,
   save,
+  savedAt,
+  isDropping,
   region,
   problem,
   hideMissing,
   emptyCount,
   markEmpty,
-  onOpen,
+  onChoose,
+  onRefresh,
   onClose,
   onToggleHide,
   onToggleEmpty,
@@ -45,7 +55,7 @@ export function SaveField({
     : text.save.notVisited(regionName);
 
   return (
-    <fieldset className="save-field">
+    <fieldset className="save-field" data-dropping={isDropping}>
       <legend>{text.save.title}</legend>
       {save ? (
         <p>
@@ -54,7 +64,7 @@ export function SaveField({
           </strong>
         </p>
       ) : (
-        <p>{text.save.hint}</p>
+        <p>{isDropping ? text.save.dropHere : text.save.hint}</p>
       )}
       <p role="status">{problem ? text.save.problems[problem] : save && summary}</p>
       {region && (
@@ -68,8 +78,17 @@ export function SaveField({
           <p>{text.save.onlyVisited}</p>
         </>
       )}
+      {save && savedAt !== undefined && (
+        <p>
+          {text.save.savedAt(new Date(savedAt))}{' '}
+          {onRefresh ? text.save.isLive : text.save.howToFollow}
+        </p>
+      )}
       <div className="button-row">
-        <FileButton onSelect={onOpen}>{save ? text.save.openOther : text.save.open}</FileButton>
+        {onRefresh && <Button onClick={onRefresh}>{text.save.refresh}</Button>}
+        <FileButton onSelect={onChoose}>
+          {!save ? text.save.open : onRefresh ? text.save.openOther : text.save.chooseAgain}
+        </FileButton>
         {save && (
           <button type="button" className="text-button" onClick={onClose}>
             {text.save.close}

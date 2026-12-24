@@ -30,8 +30,12 @@ export interface SavedScene {
   doors: ReadonlyMap<string, string>;
 }
 
+/** Without the number that tells copies in the scene apart: "GEAR_RecycledCan (2)". */
 const itemName = (prefab: string) =>
-  prefab.startsWith(ITEM_PREFIX) ? prefab.slice(ITEM_PREFIX.length) : prefab;
+  (prefab.startsWith(ITEM_PREFIX) ? prefab.slice(ITEM_PREFIX.length) : prefab).replace(
+    / \(\d+\)$/,
+    '',
+  );
 
 function unpackJson<T>(packed: Uint8Array, schema: z.ZodType<T>): T {
   return schema.parse(JSON.parse(new TextDecoder().decode(unpackLzf(packed))));

@@ -56,6 +56,7 @@ import { HighlightKind } from '../../enums/HighlightKind';
 import { LoadState } from '../../enums/LoadState';
 import { SearchResultKind } from '../../enums/SearchResultKind';
 import { useEditor } from '../../hooks/useEditor';
+import { useFileDrop } from '../../hooks/useFileDrop';
 import { useGameSave } from '../../hooks/useGameSave';
 import { useProgress } from '../../hooks/useProgress';
 import { useRegionData } from '../../hooks/useRegionData';
@@ -86,6 +87,7 @@ import { passagesFrom } from '../../utils/passages';
 import { placedId, placedMarkers } from '../../utils/placedMarkers';
 import { randomGroupOf } from '../../utils/randomGroup';
 import { emptyContainers, regionInRun } from '../../utils/savedSpots';
+import { chosenFile, droppedFile } from '../../utils/saveSource';
 import { saveText } from '../../utils/saveText';
 import type { SearchResult } from '../../utils/searchMap';
 import { findSelection } from '../../utils/selection';
@@ -117,6 +119,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const regionData = useRegionData(summary, showExpansion);
   const { saveLinks } = regionData;
   const gameSave = useGameSave(regionData.markers, regionData.interiors, saveLinks);
+  // Also while the region loads: the save is shown as soon as that is done.
+  const takesSave = saveLinks !== undefined || regionData.state === LoadState.Loading;
+  const isDropping = useFileDrop(takesSave, (dropped) => {
+    const source = droppedFile(dropped);
+    if (source) gameSave.open(source);
+  });
   const [hideMissing, setHideMissing] = useState(true);
   const [markEmpty, setMarkEmpty] = useState(false);
   const searchIndex = useSearchIndex();
@@ -416,7 +424,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             emptyCount={emptyIds?.size ?? 0}
             markEmpty={markEmpty}
             onToggleEmpty={() => setMarkEmpty(!markEmpty)}
-            onOpen={gameSave.open}
+            savedAt={gameSave.savedAt}
+            isDropping={isDropping}
+            onChoose={(file) => gameSave.open(chosenFile(file))}
+            onRefresh={gameSave.refresh}
             onClose={gameSave.close}
             onToggleHide={() => setHideMissing(!hideMissing)}
           />

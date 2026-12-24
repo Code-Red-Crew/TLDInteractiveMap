@@ -1,6 +1,9 @@
 /** Larger files are refused. The largest saves seen have about 4 MB. */
 export const MAX_SAVE_BYTES = 10_000_000;
 
+/** How often an open save is checked for changes. */
+export const SAVE_CHECK_MILLISECONDS = 3000;
+
 /** Metres that an item in a save can lie from where the game puts it: some roll or drop a little. */
 export const ITEM_REACH_METRES = 2;
 

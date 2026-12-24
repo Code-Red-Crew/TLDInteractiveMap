@@ -1,5 +1,6 @@
+import { writeFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
-import { MAX_SAVE_BYTES } from '../src/constants/gameSave';
+import { MAX_SAVE_BYTES, SAVE_CHECK_MILLISECONDS } from '../src/constants/gameSave';
 import { FloorKind } from '../src/enums/FloorKind';
 import { LoadState } from '../src/enums/LoadState';
 import { SaveProblem } from '../src/enums/SaveProblem';
@@ -9,10 +10,11 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { sampleSave } from './gameSave';
+import { holdBack } from './holdBack';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import region from './regions/sample-region.json' with { type: 'json' };
 import links from './saveLinks/sample-region.json' with { type: 'json' };
-import { inSidebar } from './sidebar';
+import { inSidebar, openSidebar } from './sidebar';
 
 const panel = (page: Page) => page.getByRole('group', { name: text.save.title });
 
@@ -154,6 +156,49 @@ test('empty containers can be marked', async ({ page }) => {
   await expect.poll(crossOpacity).toBe(1);
   await inSidebar(page, () => mark.uncheck());
   await expect.poll(crossOpacity).toBe(0);
+});
+
+test('a save that is dragged onto the page follows the game', async ({ page }, testInfo) => {
+  const path = testInfo.outputPath('sandbox1');
+  // The region's data comes only after the save.
+  const sendData = await holdBack(page, `**/data/${region.id}.json?*`);
+  await page.reload();
+  await expect(page.locator('.map-frame').getByText(text.map.loading)).toBeVisible();
+  await writeFile(path, visited);
+  const devtools = await page.context().newCDPSession(page);
+  for (const type of ['dragEnter', 'dragOver', 'drop'] as const) {
+    await devtools.send('Input.dispatchDragEvent', {
+      type,
+      x: 200,
+      y: 300,
+      data: { items: [], files: [path], dragOperationsMask: 1 },
+    });
+  }
+  sendData();
+  await openSidebar(page);
+  await expect(panel(page)).toContainText('Long winter');
+  await expect(panel(page)).toContainText(text.save.isLive);
+
+  // The game replaces the file, and is caught halfway at first.
+  const later = sampleSave({ name: 'Spring', scene: links.scene });
+  await writeFile(path, later.subarray(0, 40));
+  await panel(page).getByRole('button', { name: text.save.refresh }).click();
+  await expect(panel(page).getByRole('status')).toHaveText(
+    text.save.problems[SaveProblem.Unreadable],
+  );
+  await expect(panel(page)).toContainText('Long winter');
+  await writeFile(path, later);
+  // By itself.
+  await expect(panel(page)).toContainText('Spring', { timeout: 3 * SAVE_CHECK_MILLISECONDS });
+  await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(0, 2));
+});
+
+test('a chosen file has to be chosen again', async ({ page }) => {
+  await openSidebar(page);
+  await openSave(page, visited);
+  await expect(panel(page)).toContainText(text.save.howToFollow);
+  await expect(panel(page).getByRole('button', { name: text.save.refresh })).toHaveCount(0);
+  await expect(panel(page).getByRole('button', { name: text.save.chooseAgain })).toBeVisible();
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {
