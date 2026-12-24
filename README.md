@@ -9,6 +9,7 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 - look inside buildings, huts and vehicles, floor by floor
 - see what a container can hold, and how likely, for each difficulty
 - search for a place, or for an item to see which containers can hold it
+- start on a world map that shows how the regions are connected
 - follow the exits of a region to the next map
 - see all the spots where the game can put a random item
 - tick off what you have found, separately for each run
@@ -72,6 +73,7 @@ The site can be put on the home screen of a phone like an app (`public/manifest.
 The markers of the regions, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
 
 - `markers` and `places` in `src/data/regions/*.json`
+- `src/data/world.json`, `public/world.webp` and `public/world-small.webp`, the world map
 - `src/data/interiors/`
 - `src/data/loot.json`
 - `public/interiors/`

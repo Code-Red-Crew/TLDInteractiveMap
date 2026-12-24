@@ -77,7 +77,8 @@ test('areas can be hidden and deleted from the sidebar', async ({ page }) => {
 
 test('a tap on the edge also opens the area', async ({ page }) => {
   await markArea(page, 'Bears');
-  await clickMap(page, 0.15, 0.88);
+  // Its right edge: the button to the world map can be over the left one.
+  await clickMap(page, 0.45, 0.88);
   await expect(dialog(page, EditorKind.Area)).toBeVisible();
 });
 

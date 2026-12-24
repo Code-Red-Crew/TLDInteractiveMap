@@ -6,17 +6,12 @@ interface ConnectionsLineProps {
   onOpen: () => void;
 }
 
-/** Opens the overview of the regions and the ways between them. */
+/** Goes to the world map, with the regions and the ways between them. */
 export function ConnectionsLine({ exitCount, onOpen }: ConnectionsLineProps) {
   return (
     <div className="sidebar-line">
       <span>{text.connections.exits(exitCount)}</span>
-      <button
-        type="button"
-        className="text-button"
-        aria-label={text.connections.title}
-        onClick={onOpen}
-      >
+      <button type="button" className="text-button" aria-label={text.world.map} onClick={onOpen}>
         {text.connections.show}
       </button>
     </div>

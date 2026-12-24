@@ -15,7 +15,7 @@ test('the sidebar leads to the legal notice, which leads back to the map', async
   const notice = await opened;
   await expect(notice.getByRole('heading', { level: 1 })).toHaveText(legalText.title);
   await notice.getByRole('link', { name: legalText.back }).click();
-  await expect(notice.locator('.map')).toBeVisible();
+  await expect(notice.locator('.world-map')).toBeVisible();
 });
 
 test('the legal notice counts no visits and fits the screen', async ({ page }) => {
