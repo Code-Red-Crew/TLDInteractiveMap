@@ -467,7 +467,7 @@ input[type='checkbox']:checked {
 }
 
 /* The arrow stands at the right edge, in line with everything else that ends there. */
-.collapsible-header > button {
+.collapsible-toggle {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -479,7 +479,7 @@ input[type='checkbox']:checked {
   cursor: pointer;
 }
 
-.collapsible-header > button::before {
+.collapsible-toggle::before {
   content: '';
   width: 1rem;
   height: 1rem;
@@ -489,7 +489,7 @@ input[type='checkbox']:checked {
   background: var(--chevron) center / contain no-repeat;
 }
 
-.collapsible-header > button[aria-expanded='true']::before {
+.collapsible-toggle[aria-expanded='true']::before {
   rotate: 0deg;
 }
 
@@ -497,27 +497,44 @@ input[type='checkbox']:checked {
   padding: 0 var(--control) 0.5rem 1.6rem;
 }
 
-.collapsible-content .checkbox-field {
+.collapsible-content > .checkbox-field {
   min-height: 2.25rem;
 }
 
-/* The choice of what the sidebar shows: quiet, in the look of the other small headings. */
-.sections-field .collapsible-header > span {
+/* A part of the sidebar under its heading. The whole row of the heading opens and closes it. */
+.sidebar-fold > .collapsible {
+  border-bottom: 0;
+}
+
+.sidebar-fold > .collapsible > .collapsible-header {
+  position: relative;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-fold > .collapsible > .collapsible-content {
+  padding: 0.5rem 0 0;
+}
+
+.sidebar-fold > .collapsible > .collapsible-header > .collapsible-toggle::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.sidebar-fold h3 {
   flex: 1;
+  margin: 0;
   color: var(--muted);
   font: 500 0.75rem var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.sections-field .collapsible-content {
-  padding-left: 0;
-}
-
-.sections-field p {
-  margin: 0 0 0.25rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+/* Above the part of the arrow's button that covers the row. */
+.sidebar-fold .collapsible-header > .text-button {
+  position: relative;
+  z-index: 1;
 }
 
 /* The popup is an index card pinned to the map. */
@@ -1119,22 +1136,6 @@ input[type='checkbox']:checked {
   position: relative;
 }
 
-.marker-filter-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font: 500 0.75rem var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.marker-filter-header > span {
-  flex: 1;
-}
-
 .preset-buttons {
   grid-column: 1 / -1;
   display: flex;
@@ -1643,10 +1644,6 @@ dialog h2 {
 /* Display settings in the sidebar: the same tabs, in a framed row. */
 .sidebar .segmented-field {
   flex-wrap: wrap;
-}
-
-.sidebar .segmented-field > legend {
-  width: 100%;
 }
 
 .sidebar .segmented-field label {
@@ -2298,10 +2295,6 @@ dialog h2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.25rem;
-  }
-
-  .marker-filter-header {
-    grid-column: 1 / -1;
   }
 
   .marker-filter .leader {

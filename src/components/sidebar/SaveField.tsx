@@ -58,7 +58,7 @@ export function SaveField({
 
   return (
     <fieldset className="save-field">
-      <legend>{text.save.title}</legend>
+      <legend className="visually-hidden">{text.save.title}</legend>
       {save ? (
         <p>
           <strong>

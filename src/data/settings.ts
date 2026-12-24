@@ -25,8 +25,8 @@ export const settingsSchema = z.object({
   groupMarkers: z.boolean().catch(true),
   /** Only for larger screens. On small ones the sidebar is a panel that starts closed. */
   isSidebarHidden: z.boolean().catch(false),
-  /** Parts of the sidebar that the player does not want to see. What they do goes on as it was. */
-  hiddenSections: knownValues(SidebarSection),
+  /** Parts of the sidebar that the player folded. What they do goes on as it was. */
+  foldedSections: knownValues(SidebarSection),
   /**
    * What the legend hides, on the map and inside buildings: types hidden to make room on the map are still
    * wanted inside. Saved as what is hidden, so a type that is added later shows.

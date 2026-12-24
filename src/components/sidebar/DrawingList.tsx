@@ -27,11 +27,9 @@ export function DrawingList({
   onToggleVisible,
   onEdit,
 }: DrawingListProps) {
-  if (drawings.length === 0) return null;
-
   return (
     <fieldset className="drawing-list">
-      <legend>{title}</legend>
+      <legend className="visually-hidden">{title}</legend>
       <CheckboxField checked={visible} onChange={onToggleVisible}>
         {showLabel}
       </CheckboxField>

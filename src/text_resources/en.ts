@@ -9,7 +9,6 @@ import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
 import { SaveProblem } from '../enums/SaveProblem';
-import { SidebarSection } from '../enums/SidebarSection';
 import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
@@ -121,21 +120,8 @@ export const en = {
       'Random loot: containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
     expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
-    sections: 'Sections in this panel',
-    chooseSections: 'Choose sections',
-    sectionsHint: 'Only hides them here. Your data and the map stay as they are.',
-    sectionNames: {
-      [SidebarSection.Exits]: 'Exits to other regions',
-      [SidebarSection.Run]: 'Run',
-      [SidebarSection.Found]: 'Found markers',
-      [SidebarSection.GameSave]: 'Your game save',
-      [SidebarSection.Legend]: 'Legend',
-      [SidebarSection.Drawings]: 'Your routes and areas',
-      [SidebarSection.MapDetails]: 'On the map',
-      [SidebarSection.IconSize]: 'Icon size',
-      [SidebarSection.MapBrightness]: 'Map brightness',
-      [SidebarSection.About]: 'About this map',
-    } satisfies Record<SidebarSection, string>,
+    toggleSection: (title: string) => `Show or hide: ${title}`,
+    about: 'About this map',
     mode: 'Difficulty',
     allModes: 'All modes',
   },

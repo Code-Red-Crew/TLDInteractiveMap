@@ -1,11 +1,9 @@
-/** Parts of the sidebar that a player can hide, in their order there. Values are stored in the settings. */
+/** Parts of the sidebar that a player can fold, in their order there. Values are stored in the settings. */
 export enum SidebarSection {
-  Exits = 'exits',
-  Run = 'run',
-  Found = 'found',
   GameSave = 'game-save',
   Legend = 'legend',
-  Drawings = 'drawings',
+  Routes = 'routes',
+  Areas = 'areas',
   MapDetails = 'map-details',
   IconSize = 'icon-size',
   MapBrightness = 'map-brightness',

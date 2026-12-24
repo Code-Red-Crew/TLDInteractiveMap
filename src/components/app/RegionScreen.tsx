@@ -17,7 +17,8 @@ import { ShowPlace } from '../map/ShowPlace';
 import { RunsBackup } from '../runs/RunsBackup';
 import { RunsDialog } from '../runs/RunsDialog';
 import { SidebarSection } from '../../enums/SidebarSection';
-import { SectionsField } from '../sidebar/SectionsField';
+import { ShowTypesButtons } from '../sidebar/ShowTypesButtons';
+import { SidebarFold } from '../sidebar/SidebarFold';
 import { RunSelect } from '../runs/RunSelect';
 import { ShareForm } from '../share/ShareForm';
 import { AboutMap } from '../sidebar/AboutMap';
@@ -281,6 +282,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     clearMarker();
     setEditor(next);
   };
+  const toggleSection = (section: SidebarSection) =>
+    changeSettings(({ foldedSections }) => ({
+      foldedSections: [...toggled(new Set(foldedSections), [section])],
+    }));
   const closeEditor = () => setEditor({ kind: EditorKind.Closed });
 
   const openFromSearch = (result: SearchResult) => {
@@ -328,9 +333,15 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     onSelect: openFromSearch,
   };
 
-  const shows = (section: SidebarSection) => !settings.hiddenSections.includes(section);
-  // A file can still be dropped while it is hidden: then it says what to do, or what went wrong.
-  const showsSave = shows(SidebarSection.GameSave) || isDropping || gameSave.problem !== undefined;
+  const fold = (section: SidebarSection, title: string) => ({
+    section,
+    title,
+    open: !settings.foldedSections.includes(section),
+    onToggle: toggleSection,
+  });
+  // A file can still be dropped while it is folded: then it says what to do, or what went wrong.
+  const saveFold = fold(SidebarSection.GameSave, text.save.title);
+  const isSaveOpen = saveFold.open || isDropping || gameSave.problem !== undefined;
 
   const topControls = (
     <>
@@ -405,53 +416,52 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             }}
           />
         )}
-        {!inside && shows(SidebarSection.Exits) && (
-          <ConnectionsLine exitCount={summary.exits.length} onOpen={openWorld} />
-        )}
-        {shows(SidebarSection.Run) && (
-          <RunSelect
-            runs={runs}
-            selectedId={run.id}
-            modeName={modeOptions().find(({ id }) => id === run.mode)?.name ?? ''}
-            onSelect={progress.selectRun}
-            onManage={() => setRunsOpen(true)}
-          />
-        )}
+        {!inside && <ConnectionsLine exitCount={summary.exits.length} onOpen={openWorld} />}
+        <RunSelect
+          runs={runs}
+          selectedId={run.id}
+          modeName={modeOptions().find(({ id }) => id === run.mode)?.name ?? ''}
+          onSelect={progress.selectRun}
+          onManage={() => setRunsOpen(true)}
+        />
         <MarkerSearch {...search} />
-        {shows(SidebarSection.Found) && (
-          <FoundProgress
-            placeName={place.name}
-            foundCount={placeFound}
-            totalCount={counted.length}
-            isSaved={progress.isSaved}
-            hideFound={hideFound}
-            onToggleHide={() => changeSettings({ hideFound: !hideFound })}
-            onReset={() =>
-              inside
-                ? progress.resetFoundInside(region.id, inside.building.id)
-                : progress.resetFound(region.id)
-            }
-          />
+        <FoundProgress
+          placeName={place.name}
+          foundCount={placeFound}
+          totalCount={counted.length}
+          isSaved={progress.isSaved}
+          hideFound={hideFound}
+          onToggleHide={() => changeSettings({ hideFound: !hideFound })}
+          onReset={() =>
+            inside
+              ? progress.resetFoundInside(region.id, inside.building.id)
+              : progress.resetFound(region.id)
+          }
+        />
+        {canReadSaves && (
+          <SidebarFold {...saveFold} open={isSaveOpen}>
+            <SaveField
+              regionName={region.name}
+              save={gameSave.save}
+              region={gameSave.region}
+              isLoading={gameSave.isLoading || regionData.state === LoadState.Loading}
+              problem={gameSave.problem}
+              hideMissing={hideMissing}
+              emptyCount={emptyIds?.size ?? 0}
+              markEmpty={markEmpty}
+              onToggleEmpty={() => changeSettings({ markEmpty: !markEmpty })}
+              isDropping={isDropping}
+              onChoose={(file) => gameSave.open(chosenFile(file))}
+              onRefresh={gameSave.refresh}
+              onClose={gameSave.close}
+              onToggleHide={() => changeSettings({ hideMissing: !hideMissing })}
+            />
+          </SidebarFold>
         )}
-        {canReadSaves && showsSave && (
-          <SaveField
-            regionName={region.name}
-            save={gameSave.save}
-            region={gameSave.region}
-            isLoading={gameSave.isLoading || regionData.state === LoadState.Loading}
-            problem={gameSave.problem}
-            hideMissing={hideMissing}
-            emptyCount={emptyIds?.size ?? 0}
-            markEmpty={markEmpty}
-            onToggleEmpty={() => changeSettings({ markEmpty: !markEmpty })}
-            isDropping={isDropping}
-            onChoose={(file) => gameSave.open(chosenFile(file))}
-            onRefresh={gameSave.refresh}
-            onClose={gameSave.close}
-            onToggleHide={() => changeSettings({ hideMissing: !hideMissing })}
-          />
-        )}
-        {shows(SidebarSection.Legend) && (
+        <SidebarFold
+          {...fold(SidebarSection.Legend, text.sidebar.markers)}
+          actions={<ShowTypesButtons onReplace={types.replace} />}
+        >
           <MarkerFilter
             markers={listed}
             visible={types.selected}
@@ -485,28 +495,36 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             {counted.some((marker) => marker.climb) && <RopeKey />}
             {!inside && <MapKey showHeights={hasHeights && settings.showHeights} />}
           </MarkerFilter>
-        )}
-        {!inside && shows(SidebarSection.Drawings) && (
+        </SidebarFold>
+        {!inside && (
           <>
-            <DrawingList
-              title={text.routes.title}
-              showLabel={text.routes.show}
-              drawings={routes}
-              visible={showRoutes}
-              onToggleVisible={() => setShowRoutes(!showRoutes)}
-              onEdit={(routeId) => setEditor({ kind: EditorKind.Route, routeId })}
-            />
-            <DrawingList
-              title={text.areas.title}
-              showLabel={text.areas.show}
-              drawings={areas}
-              visible={showAreas}
-              onToggleVisible={() => setShowAreas(!showAreas)}
-              onEdit={(areaId) => setEditor({ kind: EditorKind.Area, areaId })}
-            />
+            {routes.length > 0 && (
+              <SidebarFold {...fold(SidebarSection.Routes, text.routes.title)}>
+                <DrawingList
+                  title={text.routes.title}
+                  showLabel={text.routes.show}
+                  drawings={routes}
+                  visible={showRoutes}
+                  onToggleVisible={() => setShowRoutes(!showRoutes)}
+                  onEdit={(routeId) => setEditor({ kind: EditorKind.Route, routeId })}
+                />
+              </SidebarFold>
+            )}
+            {areas.length > 0 && (
+              <SidebarFold {...fold(SidebarSection.Areas, text.areas.title)}>
+                <DrawingList
+                  title={text.areas.title}
+                  showLabel={text.areas.show}
+                  drawings={areas}
+                  visible={showAreas}
+                  onToggleVisible={() => setShowAreas(!showAreas)}
+                  onEdit={(areaId) => setEditor({ kind: EditorKind.Area, areaId })}
+                />
+              </SidebarFold>
+            )}
           </>
         )}
-        {shows(SidebarSection.MapDetails) && (
+        <SidebarFold {...fold(SidebarSection.MapDetails, text.settings.mapDetails)}>
           <MapDetailsField
             showPlaceNames={settings.showPlaceNames}
             showPaperGrain={settings.showPaperGrain}
@@ -516,29 +534,21 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             hasHeights={!inside && hasHeights}
             onChange={changeSettings}
           />
-        )}
-        {shows(SidebarSection.IconSize) && (
+        </SidebarFold>
+        <SidebarFold {...fold(SidebarSection.IconSize, text.settings.iconSize)}>
           <IconSizeSelect
             value={settings.iconSize}
             onChange={(iconSize) => changeSettings({ iconSize })}
           />
-        )}
-        {shows(SidebarSection.MapBrightness) && (
+        </SidebarFold>
+        <SidebarFold {...fold(SidebarSection.MapBrightness, text.settings.mapBrightness)}>
           <MapBrightnessSelect
             value={settings.mapBrightness}
             onChange={(mapBrightness) => changeSettings({ mapBrightness })}
           />
-        )}
-        <SectionsField
-          hidden={settings.hiddenSections}
-          onToggle={(section) =>
-            changeSettings(({ hiddenSections }) => ({
-              hiddenSections: [...toggled(new Set(hiddenSections), [section])],
-            }))
-          }
-        />
+        </SidebarFold>
         <FeedbackLine onOpen={openFeedback} />
-        {shows(SidebarSection.About) && (
+        <SidebarFold {...fold(SidebarSection.About, text.sidebar.about)}>
           <AboutMap
             description={page.description}
             places={
@@ -551,7 +561,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               label: pagesText.regionLink(region.name),
             }))}
           />
-        )}
+        </SidebarFold>
       </Sidebar>
       <MapView
         key={region.id}

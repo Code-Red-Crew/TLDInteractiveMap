@@ -8,7 +8,7 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 - show only what you need, such as shelter, loot or hunting; the site remembers it
 - look inside buildings, huts and vehicles, floor by floor
 - see every inside that a prepper cache can have, and how likely each is
-- hide the sections of the sidebar that you do not use
+- fold the sections of the sidebar that you do not use
 - see what a container can hold, and how likely, for each difficulty
 - search for a place, or for an item to see which containers can hold it
 - start on a world map that shows how the regions are connected

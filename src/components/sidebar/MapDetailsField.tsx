@@ -27,7 +27,7 @@ export function MapDetailsField({
 }: MapDetailsFieldProps) {
   return (
     <fieldset>
-      <legend>{text.settings.mapDetails}</legend>
+      <legend className="visually-hidden">{text.settings.mapDetails}</legend>
       {hasPlaceNames && (
         <CheckboxField
           checked={showPlaceNames}

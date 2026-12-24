@@ -12,6 +12,7 @@ export function MapBrightnessSelect({ value, onChange }: MapBrightnessSelectProp
   return (
     <SegmentedField
       label={text.settings.mapBrightness}
+      hideLabel
       options={MAP_BRIGHTNESSES.map((id) => ({ id, name: text.settings.mapBrightnesses[id] }))}
       value={value}
       onChange={onChange}
