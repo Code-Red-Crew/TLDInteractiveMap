@@ -1,7 +1,7 @@
 import type { SaveProblem } from '../../enums/SaveProblem';
 import { SpotState } from '../../enums/SpotState';
 import { text } from '../../text_resources';
-import type { GameSave, SavedSpot } from '../../types/gameSave';
+import type { GameSave, SavedRegion } from '../../types/gameSave';
 import { isMissing } from '../../utils/savedSpots';
 import { CheckboxField } from '../ui/CheckboxField';
 import { FileButton } from '../ui/FileButton';
@@ -10,7 +10,7 @@ interface SaveFieldProps {
   regionName: string;
   save: GameSave | undefined;
   /** What the save says about the region. Undefined: the player was never there. */
-  spots: ReadonlyMap<string, SavedSpot> | undefined;
+  region: SavedRegion | undefined;
   problem: SaveProblem | undefined;
   hideMissing: boolean;
   onOpen: (file: File) => void;
@@ -22,16 +22,17 @@ interface SaveFieldProps {
 export function SaveField({
   regionName,
   save,
-  spots,
+  region,
   problem,
   hideMissing,
   onOpen,
   onClose,
   onToggleHide,
 }: SaveFieldProps) {
-  const known = [...(spots?.values() ?? [])];
+  const all = region ? [region.spots, ...region.indoors.values()] : [];
+  const known = all.flatMap((spots) => [...spots.values()]);
   const here = known.filter(({ state }) => state === SpotState.Here).length;
-  const summary = spots
+  const summary = region
     ? text.save.counts(here, known.filter(isMissing).length)
     : text.save.notVisited(regionName);
 
@@ -48,12 +49,12 @@ export function SaveField({
         <p>{text.save.hint}</p>
       )}
       <p role="status">{problem ? text.save.problems[problem] : save && summary}</p>
-      {spots && (
+      {region && (
         <>
           <CheckboxField checked={hideMissing} onChange={onToggleHide}>
             {text.save.hideMissing}
           </CheckboxField>
-          <p>{text.save.onlyOutside}</p>
+          <p>{text.save.notYet}</p>
         </>
       )}
       <div className="button-row">

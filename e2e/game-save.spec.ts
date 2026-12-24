@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { MAX_SAVE_BYTES } from '../src/constants/gameSave';
+import { FloorKind } from '../src/enums/FloorKind';
 import { LoadState } from '../src/enums/LoadState';
 import { SaveProblem } from '../src/enums/SaveProblem';
 import { SpotState } from '../src/enums/SpotState';
@@ -29,6 +30,7 @@ const visited = sampleSave({
   containers: [
     { id: 'backpack-1', items: ['CandyBar', 'CandyBar'] },
     { id: 'crate-1', isSearched: true },
+    { id: 'pantry-1', items: ['CandyBar'] },
   ],
   picks: [{ group: 'group-1', name: 'Backpack' }],
 });
@@ -38,8 +40,8 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
   await inSidebar(page, async () => {
     await openSave(page, visited);
     await expect(panel(page)).toContainText('Long winter');
-    // Left out: the timber, the rifle, and the cache that this difficulty does not have.
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(2, 3));
+    // Left out: the timber, the rifle, the bed in the loft, and the cache and lamp that this difficulty does not have.
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(3, 5));
   });
   await expectMarkers(page, region.markers.length - 3);
   // The counts are about this run too.
@@ -82,6 +84,24 @@ test('what is not in the run also goes when it is open, and from the search', as
     await panel(page).getByRole('checkbox').uncheck();
   });
   await expect(card).toContainText(text.save.states[SpotState.LeftOut]);
+});
+
+test('the save also tells what is in a hut', async ({ page }) => {
+  await page.goto(
+    selectionSearch(region.id, 'lakeside-cabin', { floorId: 'ground', itemId: 'pantry' }),
+  );
+  const hut = page.getByRole('region', { name: text.interior.label('Lakeside cabin') });
+  await expect(hut).toContainText(text.loot.title);
+  const loft = hut
+    .getByRole('radio', { name: new RegExp(`^${text.interior.kinds[FloorKind.Loft]}`) })
+    .locator('xpath=..');
+  await expect(loft).toContainText('1');
+
+  await inSidebar(page, () => openSave(page, visited));
+  await expect(hut).toContainText(text.save.unsearched(['Candy Bar']));
+  await expect(hut).not.toContainText(text.loot.title);
+  // The game did not pick the bed up there.
+  await expect(loft).toContainText('0');
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {

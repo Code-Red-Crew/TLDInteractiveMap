@@ -36,6 +36,8 @@ interface InteriorViewProps {
   highlightedIds: ReadonlySet<string> | undefined;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
+  /** What the player's save says about the open marker. */
+  saveText?: string;
   /** What containers can hold. */
   loot: LootLists;
   /** The player's difficulty, if they chose one. */
@@ -68,6 +70,7 @@ export function InteriorView({
   foundIds,
   highlightedIds,
   notes,
+  saveText,
   loot,
   mode,
   iconSize,
@@ -130,6 +133,7 @@ export function InteriorView({
           iconSize={INDOOR_ICON_SIZE[iconSize]}
           groupMarkers={groupMarkers}
           notes={notes}
+          saveText={saveText}
           loot={loot}
           mode={mode}
           showGrain={showGrain}
@@ -189,6 +193,7 @@ export function InteriorView({
                 marker={item}
                 isOwn={false}
                 note={notes[item.id]}
+                saveText={saveText}
                 isFound={foundIds.has(item.id)}
                 onToggleFound={() => onToggleFound(regionId, item.id)}
                 onEdit={() => onEdit({ kind: EditorKind.Note, markerId: item.id })}

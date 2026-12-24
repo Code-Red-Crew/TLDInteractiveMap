@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { sampleSave } from '../../e2e/gameSave';
-import type { SaveLinks } from '../data/saveLinksSchema';
+import type { MarkerLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
@@ -14,13 +14,13 @@ const pick = (name: string) => ({ group: ['old-id', 'group'], name, x: 3, z: 4 }
 
 function spotsIn(
   content: Parameters<typeof sampleSave>[0],
-  links: SaveLinks['markers'],
+  links: MarkerLinks,
   markers = Object.keys(links).map(marker),
 ) {
   const save = openGameSave(sampleSave({ scene: 'Lake', ...content }));
   const scene = readSavedScene(save, 'Lake');
   if (!scene) throw new Error('The sample save has no scene');
-  return savedSpots(markers, { scene: 'Lake', markers: links, itemNames: {} }, scene, save.mode);
+  return savedSpots(markers, links, scene, save.mode);
 }
 
 test('knows the name and difficulty, and which scenes were visited', () => {
@@ -92,6 +92,15 @@ test.each([
 ])('an item that %s', (_, item, state) => {
   const spots = spotsIn({ items: [item] }, { rope: [{ item: ['Rope', 10, 10] }] });
   expect(spots.get('rope')?.state).toBe(state);
+});
+
+test('a spot of one of several items tells which one lies there', () => {
+  const links = { spot: [{ oneOf: [['Rope', 'Cloth'], 10, 10] }] } satisfies MarkerLinks;
+  const spot = spotsIn({ items: [{ name: 'Cloth', x: 10, z: 11 }] }, links).get('spot');
+  expect(spot).toEqual({ state: SpotState.Here, items: ['Cloth'] });
+  const before: Marker = { ...marker('spot'), description: '1 of: Cloth, Rope.', chance: 50 };
+  expect(markerInRun(before, spot)).toEqual(marker('spot'));
+  expect(spotsIn({}, links).get('spot')?.state).toBe(SpotState.Gone);
 });
 
 test('markers of other difficulties are left out of the run', () => {

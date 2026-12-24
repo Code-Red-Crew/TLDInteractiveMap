@@ -50,6 +50,7 @@ import type { Floor } from '../../data/interiorSchema';
 import { regions, type RegionSummary } from '../../data/regions';
 import { world } from '../../data/world';
 import type { Marker, Place, Region } from '../../data/schema';
+import type { IndexedMarker } from '../../data/searchIndex';
 import { EditorKind } from '../../enums/EditorKind';
 import { HighlightKind } from '../../enums/HighlightKind';
 import { LoadState } from '../../enums/LoadState';
@@ -66,6 +67,7 @@ import { useUrlSearch } from '../../hooks/useUrlSearch';
 import { text } from '../../text_resources';
 import { pagesText } from '../../text_resources/pages';
 import type { Editor } from '../../types/editor';
+import type { SavedSpots } from '../../types/gameSave';
 import type { Highlight } from '../../types/highlight';
 import { containersInMode, containersWith, idsToHighlight } from '../../utils/containers';
 import { isInside } from '../../utils/coordinates';
@@ -84,7 +86,7 @@ import { isOwnMarker, ownMarkers, withOwnMarkers } from '../../utils/ownMarkers'
 import { passagesFrom } from '../../utils/passages';
 import { placedId, placedMarkers } from '../../utils/placedMarkers';
 import { randomGroupOf } from '../../utils/randomGroup';
-import { isMissing, markerInRun } from '../../utils/savedSpots';
+import { interiorsInRun, isMissing, markersInRun } from '../../utils/savedSpots';
 import { saveText } from '../../utils/saveText';
 import type { SearchResult } from '../../utils/searchMap';
 import { findSelection } from '../../utils/selection';
@@ -115,7 +117,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const { hideFound, showRandom, showExpansion } = settings;
   const regionData = useRegionData(summary, showExpansion);
   const { saveLinks } = regionData;
-  const gameSave = useGameSave(regionData.markers, saveLinks);
+  const gameSave = useGameSave(regionData.markers, regionData.interiors, saveLinks);
   const [hideMissing, setHideMissing] = useState(true);
   const searchIndex = useSearchIndex();
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
@@ -143,8 +145,8 @@ export function RegionScreen({ summary }: RegionScreenProps) {
 
   const { id, name, image } = summary;
   const hasHeights = image.heights !== undefined;
-  const isInRun = ({ id }: Pick<Marker, 'id'>) =>
-    !(hideMissing && isMissing(gameSave.spots?.get(id)));
+  const { spots, indoors } = gameSave.region ?? {};
+  const interiors = interiorsInRun(regionData.interiors, indoors, hideMissing);
   // The map and the player's own markers are shown while the rest loads. What is not in the player's save is left out
   // here and not only hidden, so that the open marker, the counts and the highlights follow it too.
   const region: Region = withOwnMarkers(
@@ -153,14 +155,15 @@ export function RegionScreen({ summary }: RegionScreenProps) {
       name,
       image,
       places: [...regionData.places],
-      markers: regionData.markers
-        .filter(isInRun)
-        .map((marker) => markerInRun(marker, gameSave.spots?.get(marker.id))),
+      markers: markersInRun(regionData.markers, spots, hideMissing),
     },
     progress.progress,
   );
-  const { marker: selected, inside } = findSelection(address, region, regionData.interiors);
-  const selectedSpot = selected && gameSave.spots?.get(selected.id);
+  const { marker: selected, inside } = findSelection(address, region, interiors);
+  const openSpot = inside
+    ? inside.item && indoors?.get(inside.interior.id)?.get(idInInterior(inside.item.id))
+    : selected && spots?.get(selected.id);
+  const openSaveText = openSpot && saveLinks && saveText(openSpot, saveLinks.itemNames);
   const types = inside ? indoorTypes : outdoorTypes;
   const { runs, run } = progress;
   const mode = run.mode === ALL_MODES ? undefined : run.mode;
@@ -174,7 +177,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const isWanted = (marker: Marker) =>
     !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
-  const placed = placedMarkers(region.markers, regionData.interiors, showExpansion);
+  const placed = placedMarkers(region.markers, interiors, showExpansion);
   const highlighted = highlightedMarkers();
   const highlightedIds = highlighted && idsToHighlight(highlighted.markers);
   const shownPlace = searchedPlace?.regionId === region.id ? searchedPlace.place : undefined;
@@ -270,16 +273,30 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     setSidebarOpen(false);
   };
 
+  /** What the search finds of a list, without what is not in the player's save. */
+  const findable = (all: readonly IndexedMarker[], known: SavedSpots | undefined) =>
+    all.filter(({ id }) => !(hideMissing && isMissing(known?.get(id))));
   const search = {
     searchable: {
       regions: (searchIndex.index?.regions ?? []).map((indexed) => ({
         ...indexed,
         markers: [
-          ...(indexed.id === region.id ? indexed.markers.filter(isInRun) : indexed.markers),
+          ...findable(indexed.markers, indexed.id === region.id ? spots : undefined),
           ...ownMarkers.inRegion(progress.progress, indexed.id),
         ],
       })),
-      interiors: searchIndex.interiors,
+      interiors: new Map(
+        [...searchIndex.interiors].map(([id, { floors, ...rest }]) => [
+          id,
+          {
+            ...rest,
+            floors: floors.map((floor) => ({
+              ...floor,
+              markers: findable(floor.markers, indoors?.get(id)),
+            })),
+          },
+        ]),
+      ),
       loot: searchIndex.loot,
     },
     mode: run.mode,
@@ -386,11 +403,11 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               : progress.resetFound(region.id)
           }
         />
-        {saveLinks && !inside && (
+        {saveLinks && (
           <SaveField
             regionName={region.name}
             save={gameSave.save}
-            spots={gameSave.spots}
+            region={gameSave.region}
             problem={gameSave.problem}
             hideMissing={hideMissing}
             onOpen={gameSave.open}
@@ -485,9 +502,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         // It opens again when the player comes back out.
         selected={inside ? undefined : selected}
         highlightedIds={highlightedIds}
-        interior={
-          selected?.interior === undefined ? undefined : regionData.interiors.get(selected.interior)
-        }
+        interior={selected?.interior === undefined ? undefined : interiors.get(selected.interior)}
         onLookInside={select}
         exitLinks={exitLinks}
         isCovered={inside !== undefined}
@@ -495,7 +510,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         iconSize={settings.iconSize}
         groupMarkers={settings.groupMarkers}
         notes={notes}
-        saveText={selectedSpot && saveLinks && saveText(selectedSpot, saveLinks.itemNames)}
+        saveText={openSaveText}
         loot={regionData.loot}
         mode={mode}
         showGrain={settings.showPaperGrain}
@@ -570,6 +585,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           foundIds={foundIds}
           highlightedIds={highlightedIds}
           notes={notes}
+          saveText={openSaveText}
           loot={regionData.loot}
           mode={mode}
           iconSize={settings.iconSize}

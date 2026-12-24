@@ -1,9 +1,10 @@
 import { ITEM_REACH_METRES, SAME_SPOT_METRES } from '../constants/gameSave';
-import type { SavedObject, SaveLinks } from '../data/saveLinksSchema';
+import type { Interior } from '../data/interiorSchema';
+import type { MarkerLinks, SavedObject } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
-import type { SavedSpot } from '../types/gameSave';
+import type { SavedRegion, SavedSpot, SavedSpots } from '../types/gameSave';
 import type { SavedPosition, SavedScene } from './gameSave';
 import { isInMode } from './markers';
 
@@ -22,10 +23,10 @@ const firstOf = <T>(ids: readonly string[], values: ReadonlyMap<string, T>): T |
  * the save can be older than the container.
  */
 function savedObject(
-  { container, item, picks }: SavedObject,
+  { container, item, oneOf, picks }: SavedObject,
   saved: SavedScene,
   hasChance: boolean,
-) {
+): SavedSpot | undefined {
   const picked = picks?.map((pick) =>
     firstOf(pick.group, saved.picks)?.some((one) => isNear(one, pick, SAME_SPOT_METRES)),
   );
@@ -34,12 +35,20 @@ function savedObject(
   if (container) {
     const found = firstOf(container, saved.containers);
     if (!found) return hasChance ? { state: SpotState.LeftOut } : undefined;
-    return { ...found, state: found.isActive ? SpotState.Here : SpotState.LeftOut };
+    const { isActive, ...contents } = found;
+    return isActive ? { state: SpotState.Here, contents } : { state: SpotState.LeftOut };
   }
   if (item) {
     const [name, x, z] = item;
     const isThere = saved.items.some((one) => isNear(one, { name, x, z }, ITEM_REACH_METRES));
     return { state: isThere ? SpotState.Here : SpotState.Gone };
+  }
+  if (oneOf) {
+    const [names, x, z] = oneOf;
+    const items = saved.items
+      .filter((one) => names.some((name) => isNear(one, { name, x, z }, ITEM_REACH_METRES)))
+      .map(({ name }) => name);
+    return items.length > 0 ? { state: SpotState.Here, items } : { state: SpotState.Gone };
   }
   if (!picked?.every((isPicked) => isPicked)) return undefined;
   return { state: hasChance ? SpotState.Possible : SpotState.Here };
@@ -54,12 +63,14 @@ function savedSpot(
   const known = objects.map((object) => savedObject(object, saved, hasChance));
   const here = known.filter((one) => one?.state === SpotState.Here);
   if (here.length > 0) {
-    const containers = here.flatMap((one) => (one && 'items' in one ? [one] : []));
+    const containers = here.flatMap((one) => one?.contents ?? []);
+    const items = here.flatMap((one) => one?.items ?? []);
     return {
       state: SpotState.Here,
+      ...(items.length > 0 && { items }),
       ...(containers.length > 0 && {
         contents: {
-          items: containers.flatMap(({ items }) => items),
+          items: containers.flatMap((one) => one.items),
           isSearched: containers.every(({ isSearched }) => isSearched),
         },
       }),
@@ -82,14 +93,14 @@ export const isMissing = (spot: SavedSpot | undefined) =>
 /** What the save says about each marker that it knows, by marker id. */
 export function savedSpots(
   markers: readonly Marker[],
-  links: SaveLinks,
+  links: MarkerLinks,
   saved: SavedScene,
   mode: SurvivalMode | undefined,
-): ReadonlyMap<string, SavedSpot> {
+): SavedSpots {
   return new Map(
     markers.flatMap((marker): [string, SavedSpot][] => {
       if (mode && !isInMode(marker, mode)) return [[marker.id, { state: SpotState.LeftOut }]];
-      const objects = links.markers[marker.id];
+      const objects = links[marker.id];
       const spot = objects && savedSpot(objects, saved, hasChanceIn(marker, mode));
       return spot ? [[marker.id, spot]] : [];
     }),
@@ -101,5 +112,36 @@ export function markerInRun(marker: Marker, spot: SavedSpot | undefined): Marker
   if (spot?.state === SpotState.Possible) return { ...marker, random: undefined };
   if (spot?.state !== SpotState.Here) return marker;
   const loot = spot.contents ? undefined : marker.loot;
-  return { ...marker, random: undefined, chance: undefined, loot };
+  // The text only said what could lie there.
+  const description = spot.items ? undefined : marker.description;
+  return { ...marker, description, random: undefined, chance: undefined, loot };
+}
+
+/** The markers as they are in the player's run. With `hideMissing` without those that are not there. */
+export const markersInRun = (
+  markers: readonly Marker[],
+  spots: SavedSpots | undefined,
+  hideMissing: boolean,
+): Marker[] =>
+  markers
+    .filter(({ id }) => !(hideMissing && isMissing(spots?.get(id))))
+    .map((marker) => markerInRun(marker, spots?.get(marker.id)));
+
+/** The interiors with the markers as they are in the player's run; see `markersInRun`. */
+export function interiorsInRun(
+  interiors: ReadonlyMap<string, Interior>,
+  indoors: SavedRegion['indoors'] | undefined,
+  hideMissing: boolean,
+): ReadonlyMap<string, Interior> {
+  if (!indoors) return interiors;
+  return new Map(
+    [...interiors].map(([id, interior]) => {
+      const spots = indoors.get(id);
+      const floors = interior.floors.map((floor) => ({
+        ...floor,
+        markers: markersInRun(floor.markers, spots, hideMissing),
+      }));
+      return [id, spots ? { ...interior, floors } : interior];
+    }),
+  );
 }

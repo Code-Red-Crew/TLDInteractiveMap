@@ -2,7 +2,7 @@
 export const MAX_SAVE_BYTES = 10_000_000;
 
 /** Metres that an item in a save can lie from where the game puts it: some roll or drop a little. */
-export const ITEM_REACH_METRES = 1.5;
+export const ITEM_REACH_METRES = 2;
 
 /** Metres that two positions of one object can differ by, because the links are rounded. */
 export const SAME_SPOT_METRES = 0.2;

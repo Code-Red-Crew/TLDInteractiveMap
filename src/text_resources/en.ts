@@ -299,7 +299,7 @@ export const en = {
       `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
     notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
     hideMissing: 'Hide what is not there',
-    onlyOutside: 'This is a first version: it does not look inside buildings yet.',
+    notYet: 'Huts, caves and vehicles are included. Buildings with a loading screen are not yet.',
     problems: {
       [SaveProblem.TooLarge]: 'This file is too large for a save.',
       [SaveProblem.Unreadable]:
@@ -312,6 +312,7 @@ export const en = {
       [SpotState.LeftOut]: 'In your save: not in this run.',
       [SpotState.Gone]: 'In your save: not here. You took it, or the game left it out.',
     } satisfies Record<SpotState, string>,
+    lies: (items: readonly string[]) => `In your save: ${items.join(', ')}.`,
     searched: (items: readonly string[]) =>
       items.length > 0
         ? `In your save: searched. Still holds ${items.join(', ')}.`
