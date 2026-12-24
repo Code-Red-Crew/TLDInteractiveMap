@@ -246,9 +246,11 @@ test('a save and its switches are still there after a reload, until it is closed
   await expect(panel(page)).toContainText('Spring');
 
   await panel(page).getByRole('button', { name: text.save.close }).click();
+  const open = panel(page).getByRole('button', { name: text.save.open });
+  await expect(open).toBeVisible();
   await page.reload();
   await openSidebar(page);
-  await expect(panel(page).getByRole('button', { name: text.save.open })).toBeVisible();
+  await expect(open).toBeVisible();
 });
 
 test('says where saves are, and that only dragging keeps the map up to date', async ({

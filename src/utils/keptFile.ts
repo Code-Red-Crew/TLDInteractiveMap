@@ -12,6 +12,16 @@ function answerTo<T>(request: IDBRequest<T>): Promise<T> {
   });
 }
 
+/** What is written only stays once the whole transaction is done, not already when its request is answered. */
+function endOf(transaction: IDBTransaction): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const fail = () => reject(transaction.error ?? new Error('The browser storage failed'));
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = fail;
+    transaction.onabort = fail;
+  });
+}
+
 async function withStore<T>(
   mode: IDBTransactionMode,
   ask: (store: IDBObjectStore) => IDBRequest<T>,
@@ -20,9 +30,12 @@ async function withStore<T>(
   opening.onupgradeneeded = () => opening.result.createObjectStore(KEPT_FILES_STORE);
   const database = await answerTo(opening);
   try {
-    return await answerTo(
-      ask(database.transaction(KEPT_FILES_STORE, mode).objectStore(KEPT_FILES_STORE)),
-    );
+    const transaction = database.transaction(KEPT_FILES_STORE, mode);
+    const [answer] = await Promise.all([
+      answerTo(ask(transaction.objectStore(KEPT_FILES_STORE))),
+      endOf(transaction),
+    ]);
+    return answer;
   } finally {
     database.close();
   }
