@@ -30,14 +30,19 @@ export const saveLinksSchema = z.strictObject({
   scene: z.string().min(1),
   markers: markerLinksSchema,
   /**
-   * By the id of an interior: the huts, caves and vehicles that are built into the region. Each has an interior of its
-   * own. Buildings behind a loading screen are other scenes of the game, and not in here.
+   * By marker id: the buildings and caves behind a loading screen. They are scenes of their own, which a save only has
+   * once the player was inside.
    */
+  buildings: z
+    .record(z.string(), z.strictObject({ scene: z.string().min(1), doors: z.array(z.string()) }))
+    .default({}),
+  /** By the id of an interior. Those of no building in `buildings` are part of the region's own scene. */
   interiors: z.record(z.string(), markerLinksSchema).default({}),
   /** The item's name in the game's files -> what players call it. */
   itemNames: z.record(z.string(), z.string()),
 });
 
 export type SaveLinks = z.infer<typeof saveLinksSchema>;
+export type SavedBuilding = SaveLinks['buildings'][string];
 export type MarkerLinks = SaveLinks['markers'];
 export type SavedObject = z.infer<typeof savedObjectSchema>;

@@ -33,6 +33,9 @@ const visited = sampleSave({
     { id: 'pantry-1', items: ['CandyBar'] },
   ],
   picks: [{ group: 'group-1', name: 'Backpack' }],
+  // Both lead to the same kind of place, but the player was only in the cave, and took its bedroll.
+  doors: { 'cave-door': 'run-1', 'tunnel-door': 'run-2' },
+  buildings: { 'SampleHollow_run-1': {} },
 });
 
 test('a save shows what is really there, until it is closed', async ({ page }) => {
@@ -40,8 +43,8 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
   await inSidebar(page, async () => {
     await openSave(page, visited);
     await expect(panel(page)).toContainText('Long winter');
-    // Left out: the timber, the rifle, the bed in the loft, and the cache and lamp that this difficulty does not have.
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(3, 5));
+    // Left out: the timber, the rifle, the beds in the loft and the cave, and the cache and lamp that this difficulty does not have.
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(3, 6));
   });
   await expectMarkers(page, region.markers.length - 3);
   // The counts are about this run too.
@@ -102,6 +105,25 @@ test('the save also tells what is in a hut', async ({ page }) => {
   await expect(hut).not.toContainText(text.loot.title);
   // The game did not pick the bed up there.
   await expect(loft).toContainText('0');
+});
+
+test('buildings behind a loading screen are known once the player was inside', async ({ page }) => {
+  await inSidebar(page, () => openSave(page, visited));
+  const card = page.locator('.leaflet-popup-content');
+  // The map can still be moving when it is clicked.
+  const openCard = (id: string, content: string) =>
+    expect(async () => {
+      await clickMarker(page, id);
+      await expect(card).toContainText(content, { timeout: 1000 });
+    }).toPass();
+  // The way out and the crawlway stay; the bedroll is gone. The tunnel has the same plan, but another visit.
+  await openCard('hillside-cave', text.interior.contents(2, 1));
+  await expect(card).not.toContainText(text.save.neverInside);
+  await page.keyboard.press('Escape');
+  await openCard('east-tunnel', text.interior.contents(3, 1));
+  await expect(card).toContainText(text.save.neverInside);
+  await card.getByRole('button', { name: text.interior.lookInside }).click();
+  await expect(page.getByText(text.save.neverInsideHere)).toBeVisible();
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {

@@ -6,6 +6,7 @@ import { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 import type { SavedRegion, SavedSpot, SavedSpots } from '../types/gameSave';
 import type { SavedPosition, SavedScene } from './gameSave';
+import { interiorOfBuilding } from './interiors';
 import { isInMode } from './markers';
 
 const isNear = (a: SavedPosition, b: SavedPosition, metres: number) =>
@@ -127,21 +128,33 @@ export const markersInRun = (
     .filter(({ id }) => !(hideMissing && isMissing(spots?.get(id))))
     .map((marker) => markerInRun(marker, spots?.get(marker.id)));
 
-/** The interiors with the markers as they are in the player's run; see `markersInRun`. */
-export function interiorsInRun(
-  interiors: ReadonlyMap<string, Interior>,
-  indoors: SavedRegion['indoors'] | undefined,
+interface RegionContents {
+  markers: readonly Marker[];
+  interiors: ReadonlyMap<string, Interior>;
+}
+
+/**
+ * The region and its buildings as they are in the player's run; see `markersInRun`. Buildings that share an interior can
+ * hold different things, so each that the save knows gets an interior of its own.
+ */
+export function regionInRun(
+  { markers, interiors }: RegionContents,
+  saved: SavedRegion | undefined,
   hideMissing: boolean,
-): ReadonlyMap<string, Interior> {
-  if (!indoors) return interiors;
-  return new Map(
-    [...interiors].map(([id, interior]) => {
-      const spots = indoors.get(id);
-      const floors = interior.floors.map((floor) => ({
-        ...floor,
-        markers: markersInRun(floor.markers, spots, hideMissing),
-      }));
-      return [id, spots ? { ...interior, floors } : interior];
-    }),
-  );
+): RegionContents {
+  if (!saved) return { markers, interiors };
+  const own = new Map(interiors);
+  const inRun = markersInRun(markers, saved.spots, hideMissing).map((marker) => {
+    const spots = saved.indoors.get(marker.id);
+    const interior = marker.interior === undefined ? undefined : interiors.get(marker.interior);
+    if (!spots || !interior) return marker;
+    const ownId = interiorOfBuilding(interior.id, marker.id);
+    const floors = interior.floors.map((floor) => ({
+      ...floor,
+      markers: markersInRun(floor.markers, spots, hideMissing),
+    }));
+    own.set(ownId, { ...interior, floors });
+    return { ...marker, interior: ownId };
+  });
+  return { markers: inRun, interiors: own };
 }

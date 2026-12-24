@@ -28,6 +28,19 @@ export function buildingIdOf(id: string): string {
   return id.slice(0, id.indexOf('/'));
 }
 
+/** Id of an interior that is made for one building, because its things differ from those of others with the same plan. */
+export function interiorOfBuilding(interiorId: string, buildingId: string): string {
+  return `${interiorId}/${buildingId}`;
+}
+
+/** Whether two buildings have the same plan. */
+export function havePlanInCommon(
+  a: Pick<Marker, 'interior'>,
+  b: Pick<Marker, 'interior'>,
+): boolean {
+  return a.interior?.split('/')[0] === b.interior?.split('/')[0];
+}
+
 /** The interior's floors with the ids that its markers have in this building. */
 export function indoorFloors(interior: Interior, buildingId: string): Floor[] {
   return interior.floors.map((floor) => ({

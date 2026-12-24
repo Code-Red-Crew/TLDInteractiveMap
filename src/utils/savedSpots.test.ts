@@ -2,12 +2,13 @@ import { describe, expect, test } from 'vitest';
 import { sampleSave } from '../../e2e/gameSave';
 import type { MarkerLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
+import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SpotState } from '../enums/SpotState';
 import { SurvivalMode } from '../enums/SurvivalMode';
-import { openGameSave, readSavedScene } from './gameSave';
-import { markerInRun, savedSpots } from './savedSpots';
+import { openGameSave, readSavedBuilding, readSavedScene } from './gameSave';
+import { markerInRun, regionInRun, savedSpots } from './savedSpots';
 
 const marker = (id: string): Marker => ({ id, type: MarkerType.Container, name: id, x: 1, y: 1 });
 const pick = (name: string) => ({ group: ['old-id', 'group'], name, x: 3, z: 4 });
@@ -101,6 +102,48 @@ test('a spot of one of several items tells which one lies there', () => {
   const before: Marker = { ...marker('spot'), description: '1 of: Cloth, Rope.', chance: 50 };
   expect(markerInRun(before, spot)).toEqual(marker('spot'));
   expect(spotsIn({}, links).get('spot')?.state).toBe(SpotState.Gone);
+});
+
+test('buildings that share a plan are told apart by their doors', () => {
+  const save = openGameSave(
+    sampleSave({
+      scene: 'Lake',
+      doors: { 'door-1': 'run-1', 'door-2': 'run-2' },
+      buildings: {
+        'Cabin_run-2': { items: [{ name: 'Rope', x: 1, z: 1 }] },
+        Office: { items: [{ name: 'Cloth', x: 1, z: 1 }] },
+      },
+    }),
+  );
+  const lake = readSavedScene(save, 'Lake');
+  if (!lake) throw new Error('The sample save has no scene');
+  const itemsBehind = (scene: string, doors: string[]) =>
+    readSavedBuilding(save, lake, { scene, doors })?.items.map(({ name }) => name);
+  expect(itemsBehind('Cabin', ['door-1'])).toBeUndefined();
+  // One of several doors is enough.
+  expect(itemsBehind('Cabin', ['door-1', 'door-2'])).toEqual(['Rope']);
+  expect(itemsBehind('Office', ['door-1'])).toEqual(['Cloth']);
+});
+
+test('buildings with one plan each get their own things', () => {
+  const [a, b] = ['a', 'b'].map((id): Marker => ({ ...marker(id), interior: 'cabin' }));
+  if (!a || !b) throw new Error('unreachable');
+  const plan = { src: 'interiors/cabin.svg', width: 9, height: 9 };
+  const floor = {
+    id: 'ground',
+    kind: FloorKind.Ground,
+    plan,
+    stairs: [],
+    markers: [marker('box')],
+  };
+  const interiors = new Map([['cabin', { id: 'cabin', pixelsPerMetre: 1, floors: [floor] }]]);
+  const indoors = new Map([['a', new Map([['box', { state: SpotState.Gone }]])]]);
+  const saved = { spots: new Map(), indoors, unvisited: new Set(['b']) };
+  const inRun = regionInRun({ markers: [a, b], interiors }, saved, true);
+  const counts = inRun.markers.map(
+    ({ interior = '' }) => inRun.interiors.get(interior)?.floors[0]?.markers.length,
+  );
+  expect(counts).toEqual([0, 1]);
 });
 
 test('markers of other difficulties are left out of the run', () => {

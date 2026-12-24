@@ -1,6 +1,7 @@
 import type * as z from 'zod';
 import { ITEM_PREFIX, NO_ITEM } from '../constants/gameSave';
 import { savedGlobalSchema, savedSceneSchema, saveFileSchema } from '../data/gameSaveSchema';
+import type { SavedBuilding } from '../data/saveLinksSchema';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import type { GameSave } from '../types/gameSave';
 import { unpackLzf } from './lzf';
@@ -25,6 +26,8 @@ export interface SavedScene {
   items: readonly SavedPosition[];
   /** What the random groups picked, by the id of the group. */
   picks: ReadonlyMap<string, readonly SavedPosition[]>;
+  /** Id of a door -> its id in this run, which names the scene behind it. */
+  doors: ReadonlyMap<string, string>;
 }
 
 const itemName = (prefab: string) =>
@@ -87,5 +90,20 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
       return wasTaken ? [] : [{ name: itemName(item.m_PrefabName), x, z }];
     }),
     picks,
+    doors: new Map(
+      saved.m_LoadSceneTriggersSerialized.strings.map((door) => [door.m_GameGuid, door.m_GUID]),
+    ),
   };
+}
+
+/** What the save knows of the scene behind these doors of a region. Undefined when the player was never inside. */
+export function readSavedBuilding(
+  save: GameSave,
+  { doors }: SavedScene,
+  building: SavedBuilding,
+): SavedScene | undefined {
+  // Scenes that several buildings share have the id of the door in their name; others only their own.
+  const names = building.doors.map((door) => `${building.scene}_${doors.get(door) ?? ''}`);
+  const name = [...names, building.scene].find((one) => save.scenes[one] !== undefined);
+  return name === undefined ? undefined : readSavedScene(save, name);
 }

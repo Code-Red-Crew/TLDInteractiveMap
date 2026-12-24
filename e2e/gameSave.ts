@@ -13,11 +13,7 @@ function pack(value: unknown): Buffer {
   return Buffer.concat(pieces);
 }
 
-interface SampleSave {
-  name?: string;
-  mode?: SurvivalMode | 'Custom';
-  /** Undefined: the player was never there. */
-  scene?: string;
+interface SampleScene {
   containers?: readonly {
     id: string;
     items?: string[];
@@ -26,18 +22,21 @@ interface SampleSave {
   }[];
   items?: readonly { name: string; x: number; z: number; wasTaken?: boolean }[];
   picks?: readonly { group: string; name: string; x?: number; z?: number }[];
+  /** Id of a door -> its id in this run. */
+  doors?: Readonly<Record<string, string>>;
 }
 
-/** A save file as the game writes it, with made-up content. */
-export function sampleSave({
-  name = 'Sandbox',
-  mode = 'Custom',
-  scene,
-  containers = [],
-  items = [],
-  picks = [],
-}: SampleSave): Buffer {
-  const packed = {
+interface SampleSave extends SampleScene {
+  name?: string;
+  mode?: SurvivalMode | 'Custom';
+  /** Undefined: the player was never there. */
+  scene?: string;
+  /** Buildings behind a loading screen that the player was in, by the name of their scene. */
+  buildings?: Readonly<Record<string, SampleScene>>;
+}
+
+function packedScene({ containers = [], items = [], picks = [], doors = {} }: SampleScene): string {
+  return pack({
     m_ContainerManagerSerialized: JSON.stringify({
       m_SerializedContainers: containers.map((one) => ({
         m_Guid: one.id,
@@ -57,6 +56,11 @@ export function sampleSave({
         }),
       })),
     }),
+    m_LoadSceneTriggersSerialized: JSON.stringify({
+      strings: Object.entries(doors).map(([m_GameGuid, m_GUID]) =>
+        JSON.stringify({ m_GameGuid, m_GUID }),
+      ),
+    }),
     m_RandomSpawnObjectManagerSerialized: JSON.stringify({
       m_SaveDataList: picks.map((pick) => ({
         m_PDID: pick.group,
@@ -64,7 +68,17 @@ export function sampleSave({
         ...(pick.x !== undefined && { m_Position: [pick.x, 0, pick.z ?? 0] }),
       })),
     }),
-  };
+  }).toString('base64');
+}
+
+/** A save file as the game writes it, with made-up content. */
+export function sampleSave({
+  name = 'Sandbox',
+  mode = 'Custom',
+  scene,
+  buildings = {},
+  ...outside
+}: SampleSave): Buffer {
   const global = {
     m_ExperienceModeManagerSerialized: JSON.stringify({
       m_CurrentModeType: mode.charAt(0).toUpperCase() + mode.slice(1),
@@ -74,7 +88,10 @@ export function sampleSave({
     m_DisplayName: name,
     m_Dict: {
       global: pack(global).toString('base64'),
-      ...(scene !== undefined && { [scene]: pack(packed).toString('base64') }),
+      ...(scene !== undefined && { [scene]: packedScene(outside) }),
+      ...Object.fromEntries(
+        Object.entries(buildings).map(([building, inside]) => [building, packedScene(inside)]),
+      ),
     },
   });
 }

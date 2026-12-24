@@ -4,8 +4,8 @@ import type { Interior } from '../data/interiorSchema';
 import type { SaveLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import { SaveProblem } from '../enums/SaveProblem';
-import type { GameSave, SavedRegion } from '../types/gameSave';
-import { openGameSave, readSavedScene } from '../utils/gameSave';
+import type { GameSave, SavedRegion, SavedSpots } from '../types/gameSave';
+import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSave';
 import { savedSpots } from '../utils/savedSpots';
 
 interface SaveReading {
@@ -23,12 +23,22 @@ function readRegion(
   try {
     const scene = readSavedScene(save, links.scene);
     if (!scene) return {};
-    const indoors = Object.entries(links.interiors).map(([id, itemLinks]) => {
-      const items = interiors.get(id)?.floors.flatMap((floor) => floor.markers) ?? [];
-      return [id, savedSpots(items, itemLinks, scene, save.mode)] as const;
-    });
+    const indoors = new Map<string, SavedSpots>();
+    const unvisited = new Set<string>();
+    for (const { id, interior = '' } of markers) {
+      const itemLinks = links.interiors[interior];
+      const building = links.buildings[id];
+      if (!itemLinks) continue;
+      const inside = building ? readSavedBuilding(save, scene, building) : scene;
+      if (inside) {
+        const items = interiors.get(interior)?.floors.flatMap((floor) => floor.markers) ?? [];
+        indoors.set(id, savedSpots(items, itemLinks, inside, save.mode));
+      } else {
+        unvisited.add(id);
+      }
+    }
     const spots = savedSpots(markers, links.markers, scene, save.mode);
-    return { region: { spots, indoors: new Map(indoors) } };
+    return { region: { spots, indoors, unvisited } };
   } catch (error) {
     console.warn(error);
     return { problem: SaveProblem.Unreadable };

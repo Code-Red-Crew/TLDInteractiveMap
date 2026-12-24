@@ -54,7 +54,7 @@ export function SaveField({
           <CheckboxField checked={hideMissing} onChange={onToggleHide}>
             {text.save.hideMissing}
           </CheckboxField>
-          <p>{text.save.notYet}</p>
+          <p>{text.save.onlyVisited}</p>
         </>
       )}
       <div className="button-row">

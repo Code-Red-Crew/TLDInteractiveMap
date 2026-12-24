@@ -14,8 +14,10 @@ export interface GameSave {
 export interface SavedRegion {
   /** By marker id. */
   spots: SavedSpots;
-  /** Of the things inside: by the id of the interior, and then by marker id. */
+  /** Of the things inside: by the id of the building's marker, and then by their id in the interior. */
   indoors: ReadonlyMap<string, SavedSpots>;
+  /** Ids of the buildings that the player was never inside, so that the save knows nothing of them. */
+  unvisited: ReadonlySet<string>;
 }
 
 export type SavedSpots = ReadonlyMap<string, SavedSpot>;

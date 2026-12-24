@@ -37,6 +37,16 @@
       }
     ]
   },
+  "buildings": {
+    "hillside-cave": {
+      "scene": "SampleHollow",
+      "doors": ["cave-door"]
+    },
+    "east-tunnel": {
+      "scene": "SampleHollow",
+      "doors": ["tunnel-door"]
+    }
+  },
   "interiors": {
     "sample-cabin": {
       "pantry": [
@@ -54,6 +64,13 @@
               "z": 0
             }
           ]
+        }
+      ]
+    },
+    "sample-hollow": {
+      "bedroll": [
+        {
+          "item": ["BedRoll", 1, 2]
         }
       ]
     }

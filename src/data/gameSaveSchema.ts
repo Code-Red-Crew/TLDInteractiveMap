@@ -6,7 +6,8 @@ const jsonText = <T extends z.ZodType>(schema: T) =>
     .string()
     .transform((content, ctx): unknown => {
       try {
-        return JSON.parse(content);
+        // A scene without any of these things has an empty text.
+        return JSON.parse(content || '{}');
       } catch {
         ctx.addIssue({ code: 'custom', message: 'not JSON' });
         return z.NEVER;
@@ -64,6 +65,17 @@ export const savedSceneSchema = z.object({
         .default([]),
     }),
   ),
+  m_LoadSceneTriggersSerialized: jsonText(
+    z.object({
+      strings: z
+        .array(
+          jsonText(
+            z.object({ m_GUID: z.string().default(''), m_GameGuid: z.string().default('') }),
+          ),
+        )
+        .default([]),
+    }),
+  ).default({ strings: [] }),
   m_RandomSpawnObjectManagerSerialized: jsonText(
     z.object({
       m_SaveDataList: z
