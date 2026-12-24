@@ -6,7 +6,10 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { modeTab } from './mapActions';
+import { sampleSave } from './gameSave';
 import { sampleMarker } from './markers';
+import links from './saveLinks/sample-region.json' with { type: 'json' };
+import { inSidebar } from './sidebar';
 
 const hatch = sampleMarker('storm-hatch');
 const layouts = (page: Page) =>
@@ -49,4 +52,52 @@ test('another floor and a reload keep the same inside', async ({ page }) => {
   await page.reload();
   await expect(loft).toBeChecked();
   await expect(inside(page).getByText(text.interior.isLayout('Bare shelter'))).toBeVisible();
+});
+
+test.describe('with a save', () => {
+  const card = (page: Page) => page.locator('.leaflet-popup-content');
+  const openSave = async (page: Page, content: Parameters<typeof sampleSave>[0]) => {
+    await inSidebar(page, async () => {
+      const panel = page.getByRole('group', { name: text.save.title });
+      const asked = page.waitForEvent('filechooser');
+      await panel.getByRole('button', { name: text.save.open }).click();
+      const buffer = sampleSave({ name: 'Long winter', ...content });
+      await (await asked).setFiles({ name: 'sandbox1', mimeType: '', buffer });
+      await expect(panel).toContainText('Long winter');
+    });
+    // By link: a save is remembered.
+    await page.goto(selectionSearch(region.id, hatch.id));
+  };
+
+  test('the card has only the inside of this run, before the player was in the region', async ({
+    page,
+  }) => {
+    await openSave(page, { insides: { 'hatch-1': 'SampleHollow' } });
+    await expect(card(page)).toContainText(text.save.layout('Stocked shelter', false));
+    await expect(layouts(page)).toHaveCount(0);
+    await expect(card(page)).toContainText(text.interior.contents(3, 1));
+    await card(page).getByRole('button', { name: text.interior.lookInside }).click();
+    await expect(inside(page).locator('img.leaflet-image-layer')).toHaveAttribute(
+      'src',
+      /basement\.svg/,
+    );
+    await expect(page.getByText(text.interior.isLayout('Stocked shelter'))).toHaveCount(0);
+  });
+
+  test('shows what is left once the player was inside', async ({ page }) => {
+    await openSave(page, {
+      insides: { 'hatch-1': 'SampleHollow' },
+      scene: links.scene,
+      doors: { 'hatch-door': 'run-1' },
+      // The player took the bedroll.
+      buildings: { 'SampleHollow_run-1': {} },
+    });
+    await expect(card(page)).toContainText(text.save.layout('Stocked shelter', true));
+    await expect(card(page)).toContainText(text.interior.contents(2, 1));
+  });
+
+  test('an older save, which does not say it, keeps the list', async ({ page }) => {
+    await openSave(page, { scene: links.scene });
+    await expect(layouts(page)).toHaveCount(2);
+  });
 });

@@ -18,6 +18,12 @@ export const SAME_SPOT_METRES = 0.2;
 /** Metres between something that the game scattered and the same thing in the list of what was broken down. */
 export const SAME_THING_METRES = 0.02;
 
+/** The part of a save with what the game decided for the whole run. Saves of 2023 do not have it. */
+export const SAVED_RUN = 'sandbox_global';
+
+/** End of what a save calls the inside of a bunker, after the name of its scene. */
+export const INSIDE_ENDING = '_InteriorSpecification';
+
 /** Start of the names that items have in the game's files. */
 export const ITEM_PREFIX = 'GEAR_';
 

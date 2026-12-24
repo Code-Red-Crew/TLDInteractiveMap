@@ -9,6 +9,8 @@ export interface GameSave {
   savedAt: Date | undefined;
   /** Undefined for a custom game or a challenge. */
   mode: SurvivalMode | undefined;
+  /** Which scene each bunker that the game shuffles got as its inside, by the bunker's id. */
+  insides: ReadonlyMap<string, string>;
   /** By the game's name of the scene. Only those that the player was in. */
   scenes: Readonly<Record<string, string>>;
 }

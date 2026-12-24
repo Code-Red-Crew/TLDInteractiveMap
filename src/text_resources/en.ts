@@ -351,6 +351,8 @@ export const en = {
     markEmpty: (count: number) => `Mark empty containers (${count})`,
     neverInside:
       'In your save: you have not been inside yet. The game decides what is there when you go in.',
+    layout: (name: string, wasInside: boolean) =>
+      `In your save: this one is ${name.charAt(0).toLowerCase()}${name.slice(1)}.${wasInside ? '' : ' You have not been inside yet, so what is there by chance is not known.'}`,
     neverInsideHere:
       'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
     onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',

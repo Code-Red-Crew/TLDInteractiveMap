@@ -152,7 +152,11 @@ export function RegionScreen({ summary }: RegionScreenProps) {
 
   const { id, name, image } = summary;
   const hasHeights = image.heights !== undefined;
-  const inRun = regionInRun(regionData, gameSave.region, hideMissing);
+  const inRun = regionInRun(
+    { markers: gameSave.markers, interiors: regionData.interiors },
+    gameSave.region,
+    hideMissing,
+  );
   const { interiors } = inRun;
   const emptyIds = gameSave.region && emptyContainers(gameSave.region);
   const markedAsEmpty = markEmpty ? emptyIds : undefined;
@@ -225,8 +229,14 @@ export function RegionScreen({ summary }: RegionScreenProps) {
 
   /** What the player's save says about the open marker. */
   function saveTextOfOpen() {
+    if (!selected) return undefined;
     const saved = gameSave.region;
-    if (!saved || !selected) return undefined;
+    const layout = inside ? undefined : gameSave.layouts.get(selected.id);
+    if (layout) {
+      const wasInside = saved?.indoors.has(selected.id) ?? false;
+      return text.save.layout(layout.name, wasInside);
+    }
+    if (!saved) return undefined;
     if (!inside && saved.unvisited.has(selected.id)) return text.save.neverInside;
     const spot = inside
       ? inside.item && saved.indoors.get(selected.id)?.get(idInInterior(inside.item.id))
@@ -300,7 +310,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         ...indexed,
         // Those of the open region as they are in the player's save.
         markers: [
-          ...(indexed.id === region.id && gameSave.region ? inRun.markers : indexed.markers),
+          ...(indexed.id === region.id && gameSave.save ? inRun.markers : indexed.markers),
           ...ownMarkers.inRegion(progress.progress, indexed.id),
         ],
       })),
