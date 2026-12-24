@@ -32,10 +32,14 @@ interface InteriorViewProps {
   /** The markers to show, of a floor. The open marker is always among them. */
   shownOn: (floor: Floor) => readonly Marker[];
   foundIds: ReadonlySet<string>;
+  /** Containers to mark as empty. */
+  emptyIds?: ReadonlySet<string>;
   /** The other markers are faded. Undefined: none is. */
   highlightedIds: ReadonlySet<string> | undefined;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
+  /** What the player's save says about the open marker. */
+  saveText?: string;
   /** What containers can hold. */
   loot: LootLists;
   /** The player's difficulty, if they chose one. */
@@ -66,8 +70,10 @@ export function InteriorView({
   inside: { building, interior, floors, floor, item },
   shownOn,
   foundIds,
+  emptyIds,
   highlightedIds,
   notes,
+  saveText,
   loot,
   mode,
   iconSize,
@@ -127,9 +133,11 @@ export function InteriorView({
           hidePopup={isPhone}
           popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
           foundIds={foundIds}
+          emptyIds={emptyIds}
           iconSize={INDOOR_ICON_SIZE[iconSize]}
           groupMarkers={groupMarkers}
           notes={notes}
+          saveText={saveText}
           loot={loot}
           mode={mode}
           showGrain={showGrain}
@@ -189,6 +197,7 @@ export function InteriorView({
                 marker={item}
                 isOwn={false}
                 note={notes[item.id]}
+                saveText={saveText}
                 isFound={foundIds.has(item.id)}
                 onToggleFound={() => onToggleFound(regionId, item.id)}
                 onEdit={() => onEdit({ kind: EditorKind.Note, markerId: item.id })}

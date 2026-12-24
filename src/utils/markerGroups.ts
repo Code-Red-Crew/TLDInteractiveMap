@@ -10,8 +10,8 @@ const standsAlone = ({ marker, look }: DrawnMarker) =>
   marker.climb !== undefined || look.isOwn || look.isSelected;
 
 /** What is one group: markers of one type, or far away of one group of the legend, that are drawn equally clear. */
-const kindOf = ({ marker, isFound, isFaded }: DrawnMarker, isFar: boolean) =>
-  [isFar ? TYPE_GROUPS[marker.type] : marker.type, isFound, isFaded].join('|');
+const kindOf = ({ marker, look, isFound, isFaded }: DrawnMarker, isFar: boolean) =>
+  [isFar ? TYPE_GROUPS[marker.type] : marker.type, isFound, isFaded, look.isEmpty].join('|');
 
 function groupOf(members: readonly [DrawnMarker, ...DrawnMarker[]]): DrawnMarker {
   const [first] = members;
@@ -28,7 +28,8 @@ function groupOf(members: readonly [DrawnMarker, ...DrawnMarker[]]): DrawnMarker
     look: {
       ...first.look,
       icon: isOneType ? first.look.icon : GROUP_ICONS[group],
-      isRandom: members.every(({ look }) => look.isRandom),
+      mayBeMissing: members.every(({ look }) => look.mayBeMissing),
+      hasRandomLoot: members.every(({ look }) => look.hasRandomLoot),
       count: members.length,
     },
     members,

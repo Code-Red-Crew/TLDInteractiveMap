@@ -586,6 +586,73 @@ input[type='checkbox']:checked {
   font: 1.25rem/1.2 var(--font-hand);
 }
 
+.save-text {
+  font-weight: 600;
+}
+
+.save-field p {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.save-field .save-state {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 3px solid var(--muted);
+  padding-left: 0.6rem;
+}
+
+.save-field .save-state[data-live='true'] {
+  border-color: #6fae7a;
+}
+
+.save-steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.8rem;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.save-steps code {
+  display: block;
+  margin: 0.3rem 0;
+  background: var(--ink-deep);
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.save-field .save-drop {
+  display: grid;
+  gap: 0.3rem;
+  border: 2px dashed var(--flare);
+  padding: 0.8rem;
+  color: var(--text);
+}
+
+.save-field .save-drop strong {
+  color: var(--flare);
+  font-size: 0.9rem;
+}
+
+.save-field .save-drop[data-dropping='true'] {
+  border-style: solid;
+  background: var(--ink-raised);
+}
+
+.save-field p:empty {
+  display: none;
+}
+
+.save-field strong {
+  color: var(--text);
+}
+
 .group-button {
   display: block;
   margin-top: 0.2rem;
@@ -978,28 +1045,29 @@ input[type='checkbox']:checked {
   outline-offset: 3px;
 }
 
-/* Legend key of random markers: the "?" tag that `MarkerPainter` draws on them. */
-.random-badge {
-  position: relative;
+.random-loot-key {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
 }
 
-.random-badge::before {
-  /* Decorative: the popup and the legend say it in words. */
-  content: '?' / '';
-  position: absolute;
-  z-index: 1;
-  top: -22%;
-  right: -22%;
-  display: grid;
-  place-items: center;
-  width: 50%;
-  height: 50%;
-  border: 1px solid var(--card-ink);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--card-ink);
-  font: 700 0.6rem / 1 var(--font-mono);
-  pointer-events: none;
+.spawn-tag {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.spawn-tag {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--card);
+  stroke: var(--card-ink);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.spawn-tag path {
+  fill: none;
 }
 
 .color-swatch {
@@ -1415,6 +1483,10 @@ dialog h2 {
 .interior .highlight-bar {
   top: calc(var(--control) + 3 * var(--map-gap));
   left: calc(2 * var(--map-gap));
+}
+
+.highlight-bar.is-note {
+  padding: 0.6rem 0.9rem;
 }
 
 .highlight-bar .close-button {

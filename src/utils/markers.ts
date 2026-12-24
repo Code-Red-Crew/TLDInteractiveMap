@@ -51,6 +51,13 @@ export function mayBeMissing({ random, chance }: Pick<Marker, 'random' | 'chance
   return random !== undefined || chance !== undefined;
 }
 
+/** The text of a spot where the game puts some of several items: "1 of: Cloth, Newsprint." */
+const oneOfSeveral = /^\d+(-\d+)? of: [^.]+, /;
+
+/** Whether what the player finds there differs between runs: a container, or a spot for one of several items. */
+export const hasRandomLoot = ({ loot, description }: Pick<Marker, 'loot' | 'description'>) =>
+  loot !== undefined || oneOfSeveral.test(description ?? '');
+
 export function markersOfTypes(
   markers: readonly Marker[],
   types: ReadonlySet<MarkerType>,

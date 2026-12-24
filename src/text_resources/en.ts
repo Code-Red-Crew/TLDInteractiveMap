@@ -8,6 +8,8 @@ import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
+import { SaveProblem } from '../enums/SaveProblem';
+import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -28,6 +30,8 @@ const countList = (counts: readonly RandomCountText[]) =>
 
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
+
+const bulletList = (items: readonly string[]) => items.map((item) => `• ${item}`).join('\n');
 
 export const en = {
   app: {
@@ -86,7 +90,7 @@ export const en = {
       [FilterPreset.Hunting]: 'Hunting',
       [FilterPreset.Gathering]: 'Gathering',
     } satisfies Record<FilterPreset, string>,
-    showRandom: 'Random spots',
+    showRandom: 'May not be there',
     showExpansion: 'Far Territory expansion',
     mapKey: 'Drawn on the map',
     mapKeySamples: {
@@ -105,7 +109,9 @@ export const en = {
     ropeKey: 'Rope climbs: the arrow at the bottom points up the cliff',
     ropeInPlace: 'Rope in place',
     bringRope: 'No rope: bring your own',
-    randomHint: 'May not be there: the game leaves some of them out of each run.',
+    randomHint: 'The game leaves some of these out of each run. Open one to see how likely it is.',
+    randomLootHint:
+      'Random loot: containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
     expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
@@ -145,15 +151,22 @@ export const en = {
     /** `item` is what was searched for, `where` the building and region. */
     containerDetail: (item: string, chance: string, where: readonly string[], isMaybe: boolean) =>
       [`${item} ${chance}`, ...where, ...(isMaybe ? ['may not be there'] : [])].join(', '),
+    /** Instead of a chance, when the player's save tells. */
+    inSave: 'in your save',
     inside: (building: string) => `inside ${building}`,
     indoorDetail: (type: string, building: string, region: string) =>
       `${type}, inside ${building}, ${region}`,
   },
   highlight: {
-    containers: (item: string, containers: number) =>
-      containers === 0
-        ? `${item}: no containers on this map`
-        : `${item}: ${containers} ${containers === 1 ? 'container' : 'containers'} can hold it`,
+    /** `known` are those that have it in the player's save, among all of them. */
+    containers: (item: string, containers: number, known = 0) => {
+      const places = (count: number) => `${count} ${count === 1 ? 'container' : 'containers'}`;
+      if (containers === 0) return `${item}: no containers on this map`;
+      if (known === 0) return `${item}: ${places(containers)} can hold it`;
+      const others = containers - known;
+      const inSave = `${item}: ${places(known)} with it in your save`;
+      return others === 0 ? inSave : `${inSave}, ${others} more can hold it`;
+    },
     /** `spots` are those that the game picks from. One can have several markers, or none on the map. */
     group: (name: string, markers: number, spots: number) =>
       `${name}: ${markers} markers in ${spots} possible spots`,
@@ -283,6 +296,67 @@ export const en = {
     openForm: 'Open the form',
     offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
   },
+  save: {
+    title: 'Your game save',
+    open: 'Choose file (no auto-update)',
+    close: 'Close save',
+    hint: 'See what is really there in your own game. The file stays on your device.',
+    steps: {
+      folder: 'On Windows, open this folder in File Explorer:',
+      copyFolder: 'Copy folder',
+      folderCopied: 'Copied. Paste it into the address bar of File Explorer.',
+      folderCopyFailed: 'Could not copy the folder. Select the text instead.',
+      file: 'Find your save: sandbox1, sandbox2 and so on. The newest file is the game you played last.',
+      drag: 'Drag that file onto this page.',
+    },
+    dropTitle: 'Important: only drag and drop updates automatically',
+    dropHere:
+      'Drag the file here, and the map follows your game each time it saves. If you choose it with the button, you have to choose it again after every save.',
+    dropNow: 'Drop it anywhere on the page.',
+    isLive: 'Updates automatically while you play.',
+    isNotLive: 'Does not update automatically.',
+    savedAt: (time: Date) =>
+      `Saved by the game: ${time.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`,
+    refresh: 'Refresh save',
+    chooseAgain: 'Choose file again',
+    /** `mode` is left out for custom games. */
+    name: (name: string, mode: string | undefined) => [name, mode].filter(Boolean).join(', '),
+    counts: (here: number, missing: number) =>
+      `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
+    loading: 'Reading your save…',
+    notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
+    hideMissing: 'Hide what is not there',
+    markEmpty: (count: number) => `Mark empty containers (${count})`,
+    neverInside:
+      'In your save: you have not been inside yet. The game decides what is there when you go in.',
+    neverInsideHere:
+      'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
+    onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',
+    problems: {
+      [SaveProblem.TooLarge]: 'This file is too large for a save.',
+      [SaveProblem.Unreadable]:
+        'This file could not be read as a save. Choose a file such as sandbox1, without an ending.',
+      [SaveProblem.NotLoaded]:
+        'The save could not be compared with the map. Check your connection, then reload the page.',
+    } satisfies Record<SaveProblem, string>,
+    states: {
+      [SpotState.Here]: 'In your save: it is here.',
+      [SpotState.Possible]:
+        'In your save: the game picked this spot, but it can still be empty by chance.',
+      [SpotState.LeftOut]: 'In your save: not in this run.',
+      [SpotState.Gone]: 'In your save: not here. It was taken or used up, or the game left it out.',
+    } satisfies Record<SpotState, string>,
+    lies: (items: readonly string[]) => `In your save:\n${bulletList(items)}`,
+    searched: (items: readonly string[]) =>
+      items.length > 0
+        ? `In your save: searched. Still inside:\n${bulletList(items)}`
+        : 'In your save: searched and empty.',
+    unsearched: (items: readonly string[]) =>
+      items.length > 0
+        ? `In your save: not searched yet. Inside:\n${bulletList(items)}`
+        : 'In your save: not searched yet, but empty.',
+    itemCount: (name: string, count: number) => (count > 1 ? `${count} ${name}` : name),
+  },
   backup: {
     title: 'Backup',
     hint: 'Runs are saved only in this browser. Export them to keep a copy or move to another device.',
@@ -332,17 +406,18 @@ export const en = {
     bringRope: 'No rope here when the game starts: bring a climbing rope for the anchor.',
     climbBottom: (name: string) => `${name}, bottom`,
     randomSpots: (counts: readonly RandomCountText[], of: number, unknown: readonly string[]) =>
-      `Random spot: one of ${of} like it. The game turns on ${countList(counts)}.${unknownModes(unknown)}`,
+      `May not be here: of ${of} spots like this, each run uses ${countList(counts)}.${unknownModes(unknown)}`,
     randomLayouts: (
       counts: readonly RandomCountText[],
       of: number,
       within: number,
       unknown: readonly string[],
     ) =>
-      `Random layout: the game builds ${countList(counts)} of ${of} layouts of this place, and this marker is in ${within} of them.${unknownModes(unknown)}`,
+      `May not be here: this place has ${of} versions, and this is in ${within} of them. Each run uses ${countList(counts)}.${unknownModes(unknown)}`,
   },
   loot: {
     title: 'Can hold, by chance',
+    count: (items: number) => `${items} possible ${items === 1 ? 'item' : 'items'}`,
     /** Percent, the lowest and the highest. */
     percent: (min: number, max: number) => {
       const short = (value: number) => (value > 0 && value < 1 ? '<1' : String(Math.round(value)));
@@ -439,7 +514,10 @@ export const en = {
     [MarkerType.OldMansBeard]: "Old man's beard",
     [MarkerType.Burdock]: 'Burdock',
     [MarkerType.Plants]: 'Other plant',
-    [MarkerType.Wood]: 'Wood',
+    [MarkerType.Stick]: 'Sticks',
+    [MarkerType.Branch]: 'Branches',
+    [MarkerType.Limb]: 'Limbs',
+    [MarkerType.Wood]: 'Firewood',
     [MarkerType.Coal]: 'Coal',
     [MarkerType.FishingSpot]: 'Fishing spot',
     [MarkerType.Beachcombing]: 'Beachcombing',

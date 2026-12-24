@@ -2,8 +2,8 @@ import { useRef, type ChangeEvent, type ReactNode } from 'react';
 import { Button } from './Button';
 
 interface FileButtonProps {
-  /** File types to offer, such as ".json". */
-  accept: string;
+  /** File types to offer, such as ".json". Left out: every file. */
+  accept?: string;
   onSelect: (file: File) => void;
   children: ReactNode;
 }

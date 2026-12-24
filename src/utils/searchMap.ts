@@ -101,8 +101,8 @@ function fittingContainers(
   // Hundreds of containers share a few lists, so each list is read once.
   const read = new Map<string, readonly FittingItem[]>();
   const itemsOf = (container: PlacedMarker) => {
-    const { loot: list, modes } = container.marker;
-    const key = [list, ...(modes ?? [])].join('/');
+    const { loot: list, modes, holds } = container.marker;
+    const key = holds ? holds.join('/') : [list, ...(modes ?? [])].join('/');
     const known = read.get(key);
     if (known) return known;
     const items = possibleLoot(container, loot, mode)
@@ -134,7 +134,10 @@ function findContainers(
     })
     .sort(
       (a, b) =>
-        b.item.max - a.item.max || Number(mayBeMissing(a.marker)) - Number(mayBeMissing(b.marker)),
+        // What is there for certain comes before what is likely.
+        Number(b.marker.holds !== undefined) - Number(a.marker.holds !== undefined) ||
+        b.item.max - a.item.max ||
+        Number(mayBeMissing(a.marker)) - Number(mayBeMissing(b.marker)),
     );
 }
 

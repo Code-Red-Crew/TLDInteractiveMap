@@ -14,6 +14,8 @@ interface MarkerDetailsProps {
   /** The player added it. */
   isOwn: boolean;
   note: string | undefined;
+  /** What the player's save says about it. */
+  saveText?: string;
   isFound: boolean;
   onToggleFound: () => void;
   onEdit: () => void;
@@ -34,6 +36,7 @@ export function MarkerDetails({
   marker: { name, type, description, modes, expansion, random, chance, climb },
   isOwn,
   note,
+  saveText,
   isFound,
   onToggleFound,
   onEdit,
@@ -58,6 +61,7 @@ export function MarkerDetails({
         <CloseButton label={text.marker.close} onClick={onClose} />
       </header>
       <strong>{name}</strong>
+      {saveText && <p className="marker-text save-text">{saveText}</p>}
       {description && <p className="marker-text">{description}</p>}
       {climb && <p>{text.marker.climb(climb.height, climb.ledges ?? 0)}</p>}
       {climb && !climb.hasRope && <p>{text.marker.bringRope}</p>}

@@ -64,6 +64,12 @@ test('hides random spots from the legend', async ({ page }) => {
   await expectMarkers(page, certain.length);
 });
 
+test('explains the die of random loot', async ({ page }) => {
+  await openSidebar(page);
+  const legend = page.getByRole('group', { name: text.sidebar.markers });
+  await expect(legend.getByText(text.sidebar.randomLootHint)).toBeVisible();
+});
+
 test('draws the bottom of a rope climb and opens the climb from it', async ({ page }) => {
   const { climb, ...top } = sampleMarker('ridge-rope');
   if (!climb) throw new Error('The rope has no bottom');

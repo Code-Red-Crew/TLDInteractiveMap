@@ -2,18 +2,18 @@ import { CloseButton } from '../ui/CloseButton';
 import { MapPanel } from './MapPanel';
 
 interface HighlightBarProps {
-  /** What is highlighted. */
+  /** What is highlighted, or what to know about the markers. */
   message: string;
-  clearLabel: string;
-  onClear: () => void;
+  /** The button that ends it. Left out when the player cannot. */
+  clear?: { label: string; onClear: () => void };
 }
 
-/** Says which markers stand out and why, with a button that ends it. */
-export function HighlightBar({ message, clearLabel, onClear }: HighlightBarProps) {
+/** Says something about the markers that are shown, such as which stand out and why. */
+export function HighlightBar({ message, clear }: HighlightBarProps) {
   return (
-    <MapPanel className="highlight-bar">
+    <MapPanel className={clear ? 'highlight-bar' : 'highlight-bar is-note'}>
       <span role="status">{message}</span>
-      <CloseButton label={clearLabel} onClick={onClear} />
+      {clear && <CloseButton label={clear.label} onClick={clear.onClear} />}
     </MapPanel>
   );
 }
