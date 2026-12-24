@@ -19,6 +19,7 @@ function groupOf(members: readonly [DrawnMarker, ...DrawnMarker[]]): DrawnMarker
   const { type } = first.marker;
   const isOneType = members.every(({ marker }) => marker.type === type);
   const group = TYPE_GROUPS[type];
+  const mayBeMissing = members.every(({ look }) => look.isRandom || look.hasChance);
   const middle = (axis: keyof Point) =>
     members.reduce((sum, { spot }) => sum + spot[axis], 0) / members.length;
   return {
@@ -28,7 +29,8 @@ function groupOf(members: readonly [DrawnMarker, ...DrawnMarker[]]): DrawnMarker
     look: {
       ...first.look,
       icon: isOneType ? first.look.icon : GROUP_ICONS[group],
-      isRandom: members.every(({ look }) => look.isRandom),
+      isRandom: mayBeMissing && members.some(({ look }) => look.isRandom),
+      hasChance: mayBeMissing && members.some(({ look }) => look.hasChance),
       count: members.length,
     },
     members,

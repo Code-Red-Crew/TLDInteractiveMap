@@ -997,28 +997,34 @@ input[type='checkbox']:checked {
   outline-offset: 3px;
 }
 
-/* Legend key of random markers: the "?" tag that `MarkerPainter` draws on them. */
-.random-badge {
-  position: relative;
+.spawn-key {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  list-style: none;
 }
 
-.random-badge::before {
-  /* Decorative: the popup and the legend say it in words. */
-  content: '?' / '';
-  position: absolute;
-  z-index: 1;
-  top: -22%;
-  right: -22%;
-  display: grid;
-  place-items: center;
-  width: 50%;
-  height: 50%;
-  border: 1px solid var(--card-ink);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--card-ink);
-  font: 700 0.6rem / 1 var(--font-mono);
-  pointer-events: none;
+.spawn-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.spawn-tag {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--card);
+  stroke: var(--card-ink);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.spawn-tag path {
+  fill: none;
 }
 
 .color-swatch {

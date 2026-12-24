@@ -36,6 +36,7 @@ import { RegionSelect } from '../sidebar/RegionSelect';
 import { SaveField } from '../sidebar/SaveField';
 import { SidebarNav } from '../sidebar/SidebarNav';
 import { Sidebar } from '../sidebar/Sidebar';
+import { SpawnKey } from '../sidebar/SpawnKey';
 import { Dialog } from '../ui/Dialog';
 import { WorldButton } from '../world/WorldButton';
 import { LineIcon } from '../ui/LineIcon';
@@ -57,7 +58,6 @@ import { EditorKind } from '../../enums/EditorKind';
 import { HighlightKind } from '../../enums/HighlightKind';
 import { LoadState } from '../../enums/LoadState';
 import { SearchResultKind } from '../../enums/SearchResultKind';
-import { SpotState } from '../../enums/SpotState';
 import { useEditor } from '../../hooks/useEditor';
 import { useGameSave } from '../../hooks/useGameSave';
 import { useProgress } from '../../hooks/useProgress';
@@ -82,7 +82,7 @@ import { isOwnMarker, ownMarkers, withOwnMarkers } from '../../utils/ownMarkers'
 import { passagesFrom } from '../../utils/passages';
 import { placedId, placedMarkers } from '../../utils/placedMarkers';
 import { randomGroupOf } from '../../utils/randomGroup';
-import { markerInRun } from '../../utils/savedSpots';
+import { isMissing, markerInRun } from '../../utils/savedSpots';
 import { saveText } from '../../utils/saveText';
 import type { SearchResult } from '../../utils/searchMap';
 import { findSelection } from '../../utils/selection';
@@ -142,7 +142,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const { id, name, image } = summary;
   const hasHeights = image.heights !== undefined;
   const isInRun = ({ id }: Pick<Marker, 'id'>) =>
-    !hideMissing || (gameSave.spots?.get(id)?.state ?? SpotState.Here) === SpotState.Here;
+    !(hideMissing && isMissing(gameSave.spots?.get(id)));
   // The map and the player's own markers are shown while the rest loads. What is not in the player's save is left out
   // here and not only hidden, so that the open marker, the counts and the highlights follow it too.
   const region: Region = withOwnMarkers(
@@ -405,11 +405,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         >
           {randomMarkers.length > 0 && (
             <LegendSwitch
-              icon={
-                <span className="random-badge">
-                  <LineIcon path={RANDOM_KEY_ICON} color={RANDOM_KEY_COLOR} />
-                </span>
-              }
+              icon={<LineIcon path={RANDOM_KEY_ICON} color={RANDOM_KEY_COLOR} />}
               label={text.sidebar.showRandom}
               hint={text.sidebar.randomHint}
               checked={showRandom}
@@ -418,6 +414,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               onChange={() => changeSettings({ showRandom: !showRandom })}
             />
           )}
+          {randomMarkers.length > 0 && <SpawnKey />}
           {expansionMarkers.length > 0 && (
             <LegendSwitch
               icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}

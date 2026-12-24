@@ -41,7 +41,8 @@ function savedObject(
     const isThere = saved.items.some((one) => isNear(one, { name, x, z }, ITEM_REACH_METRES));
     return { state: isThere ? SpotState.Here : SpotState.Gone };
   }
-  return picked?.every((isPicked) => isPicked) ? { state: SpotState.Here } : undefined;
+  if (!picked?.every((isPicked) => isPicked)) return undefined;
+  return { state: hasChance ? SpotState.Possible : SpotState.Here };
 }
 
 /** What the save says about a marker that stands for these objects. Undefined when it does not say enough. */
@@ -64,10 +65,19 @@ function savedSpot(
       }),
     };
   }
+  if (known.some((one) => one?.state === SpotState.Possible)) return { state: SpotState.Possible };
   if (known.includes(undefined)) return undefined;
   const isGone = known.some((one) => one?.state === SpotState.Gone);
   return { state: isGone ? SpotState.Gone : SpotState.LeftOut };
 }
+
+/** Whether the marker can be missing by chance in the mode. Some always are there in the harder ones. */
+const hasChanceIn = ({ chance }: Marker, mode: SurvivalMode | undefined) =>
+  typeof chance === 'object' && mode ? (chance[mode] ?? 100) < 100 : chance !== undefined;
+
+/** Whether the save says that it is not there. */
+export const isMissing = (spot: SavedSpot | undefined) =>
+  spot?.state === SpotState.LeftOut || spot?.state === SpotState.Gone;
 
 /** What the save says about each marker that it knows, by marker id. */
 export function savedSpots(
@@ -80,7 +90,7 @@ export function savedSpots(
     markers.flatMap((marker): [string, SavedSpot][] => {
       if (mode && !isInMode(marker, mode)) return [[marker.id, { state: SpotState.LeftOut }]];
       const objects = links.markers[marker.id];
-      const spot = objects && savedSpot(objects, saved, marker.chance !== undefined);
+      const spot = objects && savedSpot(objects, saved, hasChanceIn(marker, mode));
       return spot ? [[marker.id, spot]] : [];
     }),
   );
@@ -88,6 +98,7 @@ export function savedSpots(
 
 /** The marker as it is in the player's run: what is there for certain has no chances any more. */
 export function markerInRun(marker: Marker, spot: SavedSpot | undefined): Marker {
+  if (spot?.state === SpotState.Possible) return { ...marker, random: undefined };
   if (spot?.state !== SpotState.Here) return marker;
   const loot = spot.contents ? undefined : marker.loot;
   return { ...marker, random: undefined, chance: undefined, loot };

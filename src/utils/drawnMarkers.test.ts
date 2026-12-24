@@ -50,6 +50,7 @@ test('carries what changes the look of a marker', () => {
   });
   expect(drawn?.isFound).toBe(true);
   expect(drawn?.look).toMatchObject({ size: 38, isRandom: true, isSelected: true, isOwn: false });
+  expect(drawn?.look.hasChance).toBe(false);
 });
 
 test('markers that are not highlighted are faded and lie below, but not the open one', () => {

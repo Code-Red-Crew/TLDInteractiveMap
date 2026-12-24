@@ -2,6 +2,7 @@ import type { SaveProblem } from '../../enums/SaveProblem';
 import { SpotState } from '../../enums/SpotState';
 import { text } from '../../text_resources';
 import type { GameSave, SavedSpot } from '../../types/gameSave';
+import { isMissing } from '../../utils/savedSpots';
 import { CheckboxField } from '../ui/CheckboxField';
 import { FileButton } from '../ui/FileButton';
 
@@ -28,10 +29,10 @@ export function SaveField({
   onClose,
   onToggleHide,
 }: SaveFieldProps) {
-  const states = [...(spots?.values() ?? [])].map(({ state }) => state);
-  const here = states.filter((state) => state === SpotState.Here).length;
+  const known = [...(spots?.values() ?? [])];
+  const here = known.filter(({ state }) => state === SpotState.Here).length;
   const summary = spots
-    ? text.save.counts(here, states.length - here)
+    ? text.save.counts(here, known.filter(isMissing).length)
     : text.save.notVisited(regionName);
 
   return (

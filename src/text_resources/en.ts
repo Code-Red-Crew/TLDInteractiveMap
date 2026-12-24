@@ -108,6 +108,8 @@ export const en = {
     ropeInPlace: 'Rope in place',
     bringRope: 'No rope: bring your own',
     randomHint: 'May not be there: the game leaves some of them out of each run.',
+    randomKey: 'Random spot: the game picks some of several like it',
+    chanceKey: 'Has a chance to be there. With both, it needs both',
     expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
@@ -305,6 +307,8 @@ export const en = {
     } satisfies Record<SaveProblem, string>,
     states: {
       [SpotState.Here]: 'In your save: it is here.',
+      [SpotState.Possible]:
+        'In your save: the game picked this spot, but it can still be empty by chance.',
       [SpotState.LeftOut]: 'In your save: not in this run.',
       [SpotState.Gone]: 'In your save: not here. You took it, or the game left it out.',
     } satisfies Record<SpotState, string>,

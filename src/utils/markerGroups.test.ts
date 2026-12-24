@@ -3,6 +3,7 @@ import { UNGROUPED_ZOOM } from '../constants/markerGroups';
 import type { Marker } from '../data/schema';
 import { IconSize } from '../enums/IconSize';
 import { MarkerType } from '../enums/MarkerType';
+import { RandomKind } from '../enums/RandomKind';
 import { drawnMarkers } from './drawnMarkers';
 import { groupedMarkers, zoomToSplit } from './markerGroups';
 
@@ -59,9 +60,12 @@ test('a rope climb never disappears in a group', () => {
 
 test('a group is maybe there only when all of its markers are', () => {
   const chance = { chance: 50 };
-  const isRandom = (markers: Marker[]) => groupedMarkers(draw(markers), 0)[0]?.look.isRandom;
-  expect(isRandom([marker('a', 100, chance), marker('b', 101, chance)])).toBe(true);
-  expect(isRandom([marker('a', 100, chance), marker('b', 101)])).toBe(false);
+  const random: Partial<Marker> = { random: { kind: RandomKind.Spots, of: 2, counts: {} } };
+  const look = (markers: Marker[]) => groupedMarkers(draw(markers), 0)[0]?.look;
+  const [a, b] = [marker('a', 100, chance), marker('b', 101, chance)];
+  expect(look([a, b])).toMatchObject({ isRandom: false, hasChance: true });
+  expect(look([a, marker('c', 101, random)])).toMatchObject({ isRandom: true, hasChance: true });
+  expect(look([a, marker('d', 101)])).toMatchObject({ isRandom: false, hasChance: false });
 });
 
 test('opening a group zooms in at least one level, and at most to where all are apart', () => {

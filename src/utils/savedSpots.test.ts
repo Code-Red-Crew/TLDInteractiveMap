@@ -43,6 +43,19 @@ describe('random groups', () => {
     expect(spots.get('b')?.state).toBe(SpotState.LeftOut);
   });
 
+  test('do not tell whether a chance came true as well', () => {
+    const bear = { ...marker('a'), chance: 40 };
+    const picks = [{ group: 'group', name: 'A', x: 3, z: 4 }];
+    const spot = spotsIn({ picks }, links, [bear]).get('a');
+    expect(spot?.state).toBe(SpotState.Possible);
+    const random = { kind: RandomKind.Spots, of: 2, counts: {} } as const;
+    expect(markerInRun({ ...bear, random }, spot)).toEqual(bear);
+
+    const mode = SurvivalMode.Stalker;
+    const certain = { ...bear, chance: { [SurvivalMode.Pilgrim]: 70, [mode]: 100 } };
+    expect(spotsIn({ picks, mode }, links, [certain]).get('a')?.state).toBe(SpotState.Here);
+  });
+
   test('that the save does not know say nothing', () => {
     expect(spotsIn({}, links).size).toBe(0);
   });
