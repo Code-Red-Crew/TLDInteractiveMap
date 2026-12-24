@@ -6,6 +6,7 @@ import { isMissing } from '../../utils/savedSpots';
 import { Button } from '../ui/Button';
 import { CheckboxField } from '../ui/CheckboxField';
 import { FileButton } from '../ui/FileButton';
+import { SaveSteps } from './SaveSteps';
 
 interface SaveFieldProps {
   regionName: string;
@@ -68,6 +69,7 @@ export function SaveField({
         <p>{text.save.hint}</p>
       )}
       <p role="status">{problem ? text.save.problems[problem] : save && summary}</p>
+      {!save && <SaveSteps />}
       {region && (
         <>
           <CheckboxField checked={hideMissing} onChange={onToggleHide}>
@@ -87,6 +89,7 @@ export function SaveField({
       )}
       {!isLive && (
         <p className="save-drop" data-dropping={isDropping}>
+          <strong>{text.save.dropTitle}</strong>
           {isDropping ? text.save.dropNow : text.save.dropHere}
         </p>
       )}
@@ -94,7 +97,9 @@ export function SaveField({
         {isLive ? (
           <Button onClick={onRefresh}>{text.save.refresh}</Button>
         ) : (
-          <FileButton onSelect={onChoose}>{save ? text.save.refresh : text.save.open}</FileButton>
+          <FileButton onSelect={onChoose}>
+            {save ? text.save.chooseAgain : text.save.open}
+          </FileButton>
         )}
         {save && (
           <button type="button" className="text-button" onClick={onClose}>

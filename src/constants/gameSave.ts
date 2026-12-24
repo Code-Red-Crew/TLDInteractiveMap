@@ -3,6 +3,9 @@ import { SpotState } from '../enums/SpotState';
 /** Larger files are refused. The largest saves seen have about 4 MB. */
 export const MAX_SAVE_BYTES = 10_000_000;
 
+/** Where the game keeps its saves on Windows. File Explorer understands it as it is. */
+export const SAVE_FOLDER = '%LOCALAPPDATA%\\Hinterland\\TheLongDark\\Survival';
+
 /** How often an open save is checked for changes. */
 export const SAVE_CHECK_MILLISECONDS = 3000;
 

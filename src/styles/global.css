@@ -608,14 +608,40 @@ input[type='checkbox']:checked {
   border-color: #6fae7a;
 }
 
+.save-steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.8rem;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.save-steps code {
+  display: block;
+  margin: 0.3rem 0;
+  background: var(--ink-deep);
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 .save-field .save-drop {
-  border: 1px dashed var(--line-strong);
-  padding: 0.7rem;
+  display: grid;
+  gap: 0.3rem;
+  border: 2px dashed var(--flare);
+  padding: 0.8rem;
   color: var(--text);
 }
 
+.save-field .save-drop strong {
+  color: var(--flare);
+  font-size: 0.9rem;
+}
+
 .save-field .save-drop[data-dropping='true'] {
-  border-color: var(--flare);
+  border-style: solid;
   background: var(--ink-raised);
 }
 

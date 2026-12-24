@@ -1,6 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
-import { MAX_SAVE_BYTES, SAVE_CHECK_MILLISECONDS } from '../src/constants/gameSave';
+import { MAX_SAVE_BYTES, SAVE_CHECK_MILLISECONDS, SAVE_FOLDER } from '../src/constants/gameSave';
 import { FloorKind } from '../src/enums/FloorKind';
 import { LoadState } from '../src/enums/LoadState';
 import { SaveProblem } from '../src/enums/SaveProblem';
@@ -17,6 +17,8 @@ import links from './saveLinks/sample-region.json' with { type: 'json' };
 import { inSidebar, openSidebar } from './sidebar';
 
 const panel = (page: Page) => page.getByRole('group', { name: text.save.title });
+/** What the panel says about the save. After it can come that the folder was copied. */
+const status = (page: Page) => panel(page).getByRole('status').first();
 
 async function openSave(page: Page, buffer: Buffer, button: string = text.save.open) {
   const asked = page.waitForEvent('filechooser');
@@ -46,7 +48,7 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
     await openSave(page, visited);
     await expect(panel(page)).toContainText('Long winter');
     // Left out: the timber, the rifle, the beds in the loft and the cave, and the cache and lamp that this difficulty does not have.
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(3, 6));
+    await expect(status(page)).toHaveText(text.save.counts(3, 6));
   });
   await expectMarkers(page, region.markers.length - 3);
   // The counts are about this run too.
@@ -86,7 +88,7 @@ test('stones are shown where they lie, until they are picked up', async ({ page 
   const openWith = (left: number[], button: string, counts: string) =>
     inSidebar(page, async () => {
       await openSave(page, withStones(left), button);
-      await expect(panel(page).getByRole('status')).toHaveText(counts);
+      await expect(status(page)).toHaveText(counts);
     });
 
   // Instead of the marker of their area.
@@ -97,9 +99,9 @@ test('stones are shown where they lie, until they are picked up', async ({ page 
   await expect(page.locator('.marker-details')).toContainText(text.save.states[SpotState.Here]);
   await page.keyboard.press('Escape');
 
-  await openWith([40], text.save.refresh, text.save.counts(5, 0));
+  await openWith([40], text.save.chooseAgain, text.save.counts(5, 0));
   await expectMarkers(page, region.markers.length);
-  await openWith([], text.save.refresh, text.save.counts(4, 1));
+  await openWith([], text.save.chooseAgain, text.save.counts(4, 1));
   await expectMarkers(page, region.markers.length - 1);
 });
 
@@ -214,15 +216,13 @@ test('a save that is dragged onto the page follows the game', async ({ page }, t
   const later = sampleSave({ name: 'Spring', savedAt, scene: links.scene });
   await writeFile(path, later.subarray(0, 40));
   await panel(page).getByRole('button', { name: text.save.refresh }).click();
-  await expect(panel(page).getByRole('status')).toHaveText(
-    text.save.problems[SaveProblem.Unreadable],
-  );
+  await expect(status(page)).toHaveText(text.save.problems[SaveProblem.Unreadable]);
   await expect(panel(page)).toContainText('Long winter');
   await writeFile(path, later);
   // By itself.
   await expect(panel(page)).toContainText('Spring', { timeout: 3 * SAVE_CHECK_MILLISECONDS });
   await expect(panel(page)).toContainText(text.save.savedAt(new Date(savedAt.replace(' ', 'T'))));
-  await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(0, 4));
+  await expect(status(page)).toHaveText(text.save.counts(0, 4));
 });
 
 test('a save and its switches are still there after a reload, until it is closed', async ({
@@ -239,7 +239,7 @@ test('a save and its switches are still there after a reload, until it is closed
   await expect(panel(page)).toContainText('Long winter');
   await expect(mark).toBeChecked();
   // A newer one takes its place.
-  await openSave(page, sampleSave({ name: 'Spring' }), text.save.refresh);
+  await openSave(page, sampleSave({ name: 'Spring' }), text.save.chooseAgain);
   await expect(panel(page)).toContainText('Spring');
   await page.reload();
   await openSidebar(page);
@@ -251,10 +251,28 @@ test('a save and its switches are still there after a reload, until it is closed
   await expect(panel(page).getByRole('button', { name: text.save.open })).toBeVisible();
 });
 
+test('says where saves are, and that only dragging keeps the map up to date', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openSidebar(page);
+  await expect(panel(page)).toContainText(text.save.dropTitle);
+  await panel(page).getByRole('button', { name: text.save.steps.copyFolder }).click();
+  await expect(panel(page)).toContainText(text.save.steps.folderCopied);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(SAVE_FOLDER);
+
+  // A chosen file does not follow the game, so the notice stays and the steps go.
+  await openSave(page, visited);
+  await expect(panel(page)).toContainText(text.save.isNotLive);
+  await expect(panel(page)).toContainText(text.save.dropTitle);
+  await expect(panel(page)).not.toContainText(text.save.steps.folder);
+});
+
 test('a region that the player was never in stays as it is', async ({ page }) => {
   await inSidebar(page, async () => {
     await openSave(page, sampleSave({}));
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.notVisited(region.name));
+    await expect(status(page)).toHaveText(text.save.notVisited(region.name));
   });
   await expectMarkers(page, region.markers.length);
 });
@@ -266,7 +284,7 @@ for (const [problem, content] of [
   test(`a file that cannot be used changes nothing: ${problem}`, async ({ page }) => {
     await inSidebar(page, async () => {
       await openSave(page, content);
-      await expect(panel(page).getByRole('status')).toHaveText(text.save.problems[problem]);
+      await expect(status(page)).toHaveText(text.save.problems[problem]);
     });
     await expectMarkers(page, region.markers.length);
   });
@@ -281,7 +299,7 @@ test('what a save needs is only loaded with a save', async ({ page }) => {
   expect(links()).toBe(0);
   await inSidebar(page, async () => {
     await openSave(page, visited);
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(3, 6));
+    await expect(status(page)).toHaveText(text.save.counts(3, 6));
   });
   expect(links()).toBe(1);
 });

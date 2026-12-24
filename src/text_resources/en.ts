@@ -298,16 +298,27 @@ export const en = {
   },
   save: {
     title: 'Your game save',
-    open: 'Open a save',
+    open: 'Choose file (no auto-update)',
     close: 'Close save',
-    hint: 'See what is really there in your run. On Windows, saves are in %LOCALAPPDATA%\\Hinterland\\TheLongDark\\Survival, in files such as sandbox1. The file stays on your device.',
-    dropHere: 'Drag your save onto this page: then the map updates by itself while you play.',
+    hint: 'See what is really there in your own game. The file stays on your device.',
+    steps: {
+      folder: 'On Windows, open this folder in File Explorer:',
+      copyFolder: 'Copy folder',
+      folderCopied: 'Copied. Paste it into the address bar of File Explorer.',
+      folderCopyFailed: 'Could not copy the folder. Select the text instead.',
+      file: 'Find your save: sandbox1, sandbox2 and so on. The newest file is the game you played last.',
+      drag: 'Drag that file onto this page.',
+    },
+    dropTitle: 'Important: only drag and drop updates automatically',
+    dropHere:
+      'Drag the file here, and the map follows your game each time it saves. If you choose it with the button, you have to choose it again after every save.',
     dropNow: 'Drop it anywhere on the page.',
-    isLive: 'Updates by itself while you play.',
-    isNotLive: 'Does not update by itself.',
+    isLive: 'Updates automatically while you play.',
+    isNotLive: 'Does not update automatically.',
     savedAt: (time: Date) =>
       `Saved by the game: ${time.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`,
     refresh: 'Refresh save',
+    chooseAgain: 'Choose file again',
     /** `mode` is left out for custom games. */
     name: (name: string, mode: string | undefined) => [name, mode].filter(Boolean).join(', '),
     counts: (here: number, missing: number) =>
