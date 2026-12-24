@@ -17,6 +17,7 @@ export const settingsSchema = z.object({
   mapBrightness: z.enum(MapBrightness).catch(MapBrightness.Normal),
   showPlaceNames: z.boolean().catch(true),
   showPaperGrain: z.boolean().catch(true),
+  showHeights: z.boolean().catch(true),
   groupMarkers: z.boolean().catch(true),
   /** Only for larger screens. On small ones the sidebar is a panel that starts closed. */
   isSidebarHidden: z.boolean().catch(false),
@@ -29,6 +30,8 @@ export const settingsSchema = z.object({
     .catch({ outdoor: [], indoor: [...HIDDEN_INDOORS] }),
   hideFound: z.boolean().catch(false),
   showRandom: z.boolean().catch(true),
+  /** What only players with the expansion have in the regions of the base game. */
+  showExpansion: z.boolean().catch(true),
 });
 
 export type Settings = Readonly<z.infer<typeof settingsSchema>>;

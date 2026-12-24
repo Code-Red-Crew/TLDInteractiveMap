@@ -42,8 +42,8 @@ interface View {
 /** A marker placed for the current view, in the pixels of the map's panes. */
 interface PlacedMarker extends Badge {
   drawn: DrawnMarker;
-  /** The other end of its rope, from `center`, and its thickness as a part of the full one. */
-  rope?: { end: Point; scale: number };
+  /** For the bottom of a climb: where its top is, from `center`. */
+  climbTop?: Position;
   /** Its real spot, from `center`, when it was moved to make room. */
   home?: Position;
 }
@@ -101,7 +101,7 @@ export class MarkerLayer extends Layer {
     this.isGrouped = isGrouped;
     this.arrangements.clear();
     // A climb has two badges but is one marker.
-    const count = markers.filter(({ rope }) => !rope).length;
+    const count = markers.filter(({ climbTop }) => !climbTop).length;
     this.canvas.setAttribute('aria-label', this.texts.count(count));
     this.redraw();
     // The keyboard can be here before the markers are.
@@ -232,12 +232,11 @@ export class MarkerLayer extends Layer {
     if (!context) return;
     context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
     context.clearRect(0, 0, size.x, size.y);
-    const paint = ({ drawn, center, size: side, rope }: PlacedMarker) => {
+    const paint = ({ drawn, center, size: side, climbTop }: PlacedMarker) => {
       const x = center.x - min.x;
       const y = center.y - min.y;
-      const reach = side + (rope ? Math.hypot(rope.end.x, rope.end.y) : 0);
-      if (x < -reach || y < -reach || x > size.x + reach || y > size.y + reach) return;
-      this.painter.paint(context, drawn, { center: { x, y }, size: side, rope }, this.rotation);
+      if (x < -side || y < -side || x > size.x + side || y > size.y + side) return;
+      this.painter.paint(context, drawn, { center: { x, y }, size: side, climbTop }, this.rotation);
     };
     // Under all badges, or a line would cross those beside it.
     for (const { center, home } of this.placed) {
@@ -267,8 +266,8 @@ export class MarkerLayer extends Layer {
   /** The badge that stands for the same marker now, which can be in another group than before. */
   private sameAgain(before: DrawnMarker | undefined): DrawnMarker | undefined {
     if (!before) return undefined;
-    const isSame = ({ marker, rope }: DrawnMarker) =>
-      marker.id === before.marker.id && !rope === !before.rope;
+    const isSame = ({ marker, climbTop }: DrawnMarker) =>
+      marker.id === before.marker.id && !climbTop === !before.climbTop;
     return this.placed.find(({ drawn }) => isSame(drawn) || drawn.members?.some(isSame))?.drawn;
   }
 
@@ -286,10 +285,10 @@ export class MarkerLayer extends Layer {
   }
 
   private place(drawn: DrawnMarker, view: View, offset?: Position): PlacedMarker {
-    const { spot, rope, look } = drawn;
+    const { spot, climbTop, look } = drawn;
     const inPane = (point: Position) =>
       this._map.project(toLatLng(point, this.image), view.zoom).subtract(view.origin).round();
-    if (!rope && offset) {
+    if (!climbTop && offset) {
       // Moved on the screen, while the panes are turned with the map.
       const { x, y } = rotatePoint(offset, -this.rotation);
       return {
@@ -299,17 +298,17 @@ export class MarkerLayer extends Layer {
         home: { x: -x, y: -y },
       };
     }
-    if (!rope) return { drawn, center: inPane(spot), size: look.size };
+    if (!climbTop) return { drawn, center: inPane(spot), size: look.size };
 
-    // Placed from the top's badge, so the rope joins the two at every zoom.
+    // Placed from the top's badge, so the two stay beside each other at every zoom.
     const scale = this._map.getZoomScale(view.zoom, 0);
     const size = climbSize(view.zoom, look.size);
-    const { x, y } = climbOffset(rope.top, spot, scale, size.minLength);
+    const { x, y } = climbOffset(climbTop, spot, scale, size.minLength);
     return {
       drawn,
-      center: inPane(rope.top).add([x, y]),
+      center: inPane(climbTop).add([x, y]),
       size: look.size * size.bottom,
-      rope: { end: new Point(-x, -y), scale: size.rope },
+      climbTop: { x: -x, y: -y },
     };
   }
 

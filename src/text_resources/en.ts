@@ -3,11 +3,11 @@ import { IconSize } from '../enums/IconSize';
 import { EditorKind } from '../enums/EditorKind';
 import { FilterPreset } from '../enums/FilterPreset';
 import { ImportProblem } from '../enums/ImportProblem';
+import { MapFeature } from '../enums/MapFeature';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
-import { OfflineState } from '../enums/OfflineState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -29,8 +29,6 @@ const countList = (counts: readonly RandomCountText[]) =>
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
 
-const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
-
 export const en = {
   app: {
     disclaimer: legalText.disclaimer,
@@ -38,18 +36,12 @@ export const en = {
     dataUse:
       'This site counts visits with Cloudflare Web Analytics, without cookies. What you add to the map is saved only in your browser.',
     legalNotice: legalText.title,
-    noRegions: 'No regions available.',
   },
   welcome: {
     title: 'Work in progress',
     message:
       'This map is still being made. You may run into bugs, slow moments or missing details. Thank you for your patience!',
     close: 'Got it',
-  },
-  update: {
-    ready: 'A new version is ready.',
-    reload: 'Reload',
-    later: 'Later',
   },
   nav: {
     label: 'Sections',
@@ -95,19 +87,43 @@ export const en = {
       [FilterPreset.Gathering]: 'Gathering',
     } satisfies Record<FilterPreset, string>,
     showRandom: 'Random spots',
-    ropeKey: 'Rope climbs: the rope joins the top and the bottom',
+    showExpansion: 'Far Territory expansion',
+    mapKey: 'Drawn on the map',
+    mapKeySamples: {
+      [MapFeature.Height]: 'Land, from low to high',
+      [MapFeature.Ice]: 'Ice that holds',
+      [MapFeature.WeakIce]: 'Weak ice: breaks after a few seconds',
+      [MapFeature.OpenWater]: 'Open water: stay off',
+      [MapFeature.ToxicWater]: 'Toxic pond',
+      [MapFeature.FootBridge]: 'Foot bridge or walkway',
+      [MapFeature.LogBridge]: 'Tree trunk to cross on',
+      [MapFeature.Waterfall]: 'Waterfall',
+      [MapFeature.WornTrail]: 'Dirt road or well-worn trail',
+      [MapFeature.FaintTrail]: 'Faint trail: about where to walk',
+      [MapFeature.Passage]: 'Other entrances of the open cave or mine',
+    } satisfies Record<MapFeature, string>,
+    ropeKey: 'Rope climbs: the arrow at the bottom points up the cliff',
     ropeInPlace: 'Rope in place',
-    bringRope: 'Bring your own rope',
+    bringRope: 'No rope: bring your own',
     randomHint: 'May not be there: the game leaves some of them out of each run.',
+    expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
     allModes: 'All modes',
   },
+  world: {
+    title: 'Great Bear Island',
+    hint: 'Choose a region to open its map.',
+    map: 'World map',
+    way: 'Direct way',
+    passage: 'Through a cave, mine or dam',
+    note: 'Regions have their true size. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
+  },
   connections: {
     title: 'Regions and exits',
     exits: (count: number) => `${count} ${count === 1 ? 'exit' : 'exits'} to other regions`,
-    show: 'show all',
-    hint: 'Choose an exit to see it on the map, or a region to go there.',
+    show: 'world map',
+    hint: 'Choose an exit to see it on its map, or a region to go there.',
     leadsTo: 'Leads to',
     open: (region: string) => `Go to ${region}`,
     noMap: (region: string) => `Leads to ${region} (no map here yet)`,
@@ -246,6 +262,7 @@ export const en = {
     mapDetails: 'On the map',
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
+    heights: 'Height colours',
     groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {
@@ -253,25 +270,6 @@ export const en = {
       [MapBrightness.Dim]: 'Dim',
       [MapBrightness.Dark]: 'Dark',
     } satisfies Record<MapBrightness, string>,
-  },
-  offline: {
-    title: 'Offline maps',
-    summary: (saved: number, total: number) => `Offline maps: ${saved} of ${total}`,
-    choose: 'choose',
-    chooseMaps: 'Choose offline maps',
-    hint: 'Saved maps open without internet, with their buildings. They are kept in this browser.',
-    save: 'Save',
-    saveNamed: (region: string) => `Save ${region}`,
-    remove: 'Remove',
-    removeNamed: (region: string) => `Remove ${region}`,
-    states: {
-      [OfflineState.NotSaved]: (bytes) => megabytes(bytes),
-      [OfflineState.Saving]: (bytes, part) =>
-        `Saving: ${Math.floor(part * 100)}% of ${megabytes(bytes)}`,
-      [OfflineState.Saved]: (bytes) => `Saved, ${megabytes(bytes)}`,
-      [OfflineState.Failed]: () =>
-        'Could not be saved. Check your connection and the free space, then try again.',
-    } satisfies Record<OfflineState, (bytes: number, part: number) => string>,
   },
   feedback: {
     question: 'Found a mistake?',
@@ -327,6 +325,7 @@ export const en = {
       `Chance to be here: about ${percents
         .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
         .join('; ')}.`,
+    onlyWithExpansion: 'Only with the Far Territory expansion.',
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
     climb: (height: number, ledges: number) =>
       `Climb of ${height} m${ledges > 0 ? `, with ${ledges} ${ledges === 1 ? 'ledge' : 'ledges'} partway` : ''}.`,
@@ -350,9 +349,9 @@ export const en = {
       return short(min) === short(max) ? `${short(max)}%` : `${short(min)}–${short(max)}%`;
     },
     empty: (percent: string) => `None of these: ${percent}`,
-    hint: 'Estimated from the game files, without items of the expansion.',
-    rangeHint:
-      'Estimated from the game files, without items of the expansion. Choose a difficulty for its own numbers.',
+    hint: (withExpansion: boolean) =>
+      `Estimated from the game files, ${withExpansion ? 'with' : 'without'} items of the expansion.`,
+    chooseMode: 'Choose a difficulty for its own numbers.',
   },
   interior: {
     lookInside: 'Look inside',
@@ -380,6 +379,12 @@ export const en = {
       [FloorKind.Ground]: 'Ground floor',
       [FloorKind.Basement]: 'Basement',
       [FloorKind.Lower]: 'Lower floor',
+      [FloorKind.Level1]: 'Level 1',
+      [FloorKind.Level2]: 'Level 2',
+      [FloorKind.Level3]: 'Level 3',
+      [FloorKind.Level4]: 'Level 4',
+      [FloorKind.Level5]: 'Level 5',
+      [FloorKind.Level6]: 'Level 6',
     } satisfies Record<FloorKind, string>,
   },
   groups: {
@@ -405,6 +410,7 @@ export const en = {
     [MarkerType.Container]: 'Container',
     [MarkerType.Safe]: 'Safe',
     [MarkerType.HiddenCache]: 'Rock cache',
+    [MarkerType.SupplyCache]: 'Supply cache',
     [MarkerType.Bunker]: 'Prepper cache',
     [MarkerType.Corpse]: 'Corpse',
     [MarkerType.Firearm]: 'Firearm',
@@ -425,6 +431,7 @@ export const en = {
     [MarkerType.Acorns]: 'Acorns',
     [MarkerType.Breakdown]: 'Break down',
     [MarkerType.Stone]: 'Stones',
+    [MarkerType.Salt]: 'Salt',
     [MarkerType.Cattail]: 'Cattail',
     [MarkerType.Sapling]: 'Sapling',
     [MarkerType.RoseHip]: 'Rose hip',
@@ -439,10 +446,12 @@ export const en = {
     [MarkerType.Water]: 'Water',
     [MarkerType.Deer]: 'Deer',
     [MarkerType.Rabbit]: 'Rabbit',
+    [MarkerType.Ptarmigan]: 'Ptarmigan',
     [MarkerType.Wolf]: 'Wolf',
     [MarkerType.Timberwolf]: 'Timberwolf',
     [MarkerType.Bear]: 'Bear',
     [MarkerType.Moose]: 'Moose',
+    [MarkerType.Cougar]: 'Cougar',
     [MarkerType.Carcass]: 'Carcass',
     [MarkerType.PlayerSpawn]: 'Player spawn',
     [MarkerType.RegionTransition]: 'Region transition',
@@ -455,6 +464,7 @@ export const en = {
     [MarkerType.Collectible]: 'Collectible',
     [MarkerType.Machine]: 'Machine',
     [MarkerType.Transmitter]: 'Transmitter',
+    [MarkerType.Trader]: 'Trader',
   } satisfies Record<MarkerType, string>,
   modes: {
     [SurvivalMode.Pilgrim]: 'Pilgrim',

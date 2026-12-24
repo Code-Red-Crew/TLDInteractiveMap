@@ -1,0 +1,103 @@
+{
+  "id": "open-vehicle-464-171",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-464-171/ground.svg",
+        "width": 328,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-4641-1715",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "container-4651-1708",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-02543b",
+          "x": 220,
+          "y": 106
+        },
+        {
+          "id": "container-4619-1719",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "spots",
+            "group": "c651a795",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "metal-box-7a6ab9",
+          "x": 49,
+          "y": 85
+        },
+        {
+          "id": "food-4652-1711",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 50,
+          "x": 219,
+          "y": 91
+        },
+        {
+          "id": "supplies-4662-1715",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 268,
+          "y": 60
+        },
+        {
+          "id": "supplies-4635-1723",
+          "type": "supplies",
+          "name": "Car Battery",
+          "random": {
+            "kind": "layouts",
+            "group": "b630696a",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 124,
+          "y": 50
+        }
+      ]
+    }
+  ]
+}

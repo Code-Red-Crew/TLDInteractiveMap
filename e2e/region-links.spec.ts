@@ -4,9 +4,8 @@ import { en as text } from '../src/text_resources/en';
 import { arrivalExit } from '../src/utils/connections';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
-import { gameRegions, REGION_COUNT } from './gameRegions';
+import { gameRegions } from './gameRegions';
 import { sampleMarker } from './markers';
-import { openSidebar } from './sidebar';
 
 const [open, closed] = sampleMarker('east-tunnel').leadsTo ?? [];
 if (!open || !closed) throw new Error('The sample exit does not lead anywhere');
@@ -51,17 +50,3 @@ for (const start of gameRegions) {
     await expect(page).toHaveURL(new RegExp(`region=${start.id}&marker=`));
   });
 }
-
-test('the overview lists the regions and opens their exits', async ({ page }) => {
-  await openSidebar(page);
-  await page.getByRole('button', { name: text.connections.title }).click();
-  const overview = page.getByRole('dialog', { name: text.connections.title });
-  await expect(overview.getByRole('heading', { level: 3 })).toHaveCount(REGION_COUNT);
-  await overview
-    .getByRole('region', { name: region.name })
-    .getByRole('button', { name: 'East tunnel' })
-    .click();
-  await expect(overview).toBeHidden();
-  await expect(page).toHaveURL(/marker=east-tunnel/);
-  await expect(page.locator('.leaflet-popup-content')).toBeInViewport({ ratio: 1 });
-});

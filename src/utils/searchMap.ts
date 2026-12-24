@@ -49,6 +49,8 @@ export interface Searchable {
 interface SearchOptions {
   /** The player's difficulty: containers and chances are those that it has. */
   mode: ModeFilter;
+  /** Also find what only the expansion has. */
+  hasExpansion: boolean;
   openRegionId: string;
 }
 
@@ -204,7 +206,10 @@ export function searchMap(
   const { regions, interiors, loot } = searchable;
 
   const placed = new Map(
-    regions.map((region) => [region, placedMarkers(region.markers, interiors)]),
+    regions.map((region) => [
+      region,
+      placedMarkers(region.markers, interiors, options.hasExpansion),
+    ]),
   );
   const containers = fittingContainers(placed, loot, options.mode, words);
   const markers = [...placed].flatMap(([region, inRegion]) =>

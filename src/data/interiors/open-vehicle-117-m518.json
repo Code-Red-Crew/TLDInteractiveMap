@@ -1,0 +1,56 @@
+{
+  "id": "open-vehicle-117-m518",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-117-m518/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-1167-m5182",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-1175-m5173",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-02543b",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-1172-m5173",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "chance": 50,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "supplies-1170-m5161",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

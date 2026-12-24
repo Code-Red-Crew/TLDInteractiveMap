@@ -17,11 +17,14 @@ const interior = (id: string): Interior => ({
   ],
 });
 
-test('lists the image, the tiles and each plan once', () => {
+test('lists the image, its heights, the tiles and each plan once', () => {
   const tiles = { src: 'maps/lake/{column}_{row}.svg?v=1', count: 1 };
-  const image = { src: 'maps/lake.webp', width: 1, height: 1, tiles };
+  const heights = { src: 'maps/lake/heights.webp', plainMap: 'maps/lake/plain.webp' };
+  const image = { src: 'maps/lake.webp', heights, width: 1, height: 1, tiles };
   expect(regionFiles(image, [interior('a'), interior('b')])).toEqual([
     'maps/lake.webp',
+    'maps/lake/heights.webp',
+    'maps/lake/plain.webp',
     'maps/lake/0_0.svg?v=1',
     'interiors/shared.svg',
   ]);

@@ -3,6 +3,10 @@
   "name": "Mountain Town",
   "image": {
     "src": "maps/mountain-town.webp",
+    "heights": {
+      "src": "maps/mountain-town/heights.webp",
+      "plainMap": "maps/mountain-town/plain.webp"
+    },
     "width": 3800,
     "height": 3800,
     "tiles": {
@@ -16281,6 +16285,284 @@
       "interior": "open-cave-1976-1417",
       "x": 3168,
       "y": 1711
+    },
+    {
+      "id": "breakdown-597-1553",
+      "type": "breakdown",
+      "name": "Wooden Veg Rack",
+      "modes": ["interloper", "misery"],
+      "expansion": true,
+      "x": 827,
+      "y": 1478
+    },
+    {
+      "id": "breakdown-597-1553-2",
+      "type": "breakdown",
+      "name": "Storage_Wooden",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "expansion": true,
+      "x": 827,
+      "y": 1478
+    },
+    {
+      "id": "clothing-1997-1453",
+      "type": "clothing",
+      "name": "Flight Jacket",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "11ef7208",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 3202,
+      "y": 1649
+    },
+    {
+      "id": "clothing-1999-1482",
+      "type": "clothing",
+      "name": "Aviator Cap",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "11ef7208",
+        "of": 4,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1
+        }
+      },
+      "x": 3204,
+      "y": 1599
+    },
+    {
+      "id": "cougar-1214-1399",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 3. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 1873,
+      "y": 1741
+    },
+    {
+      "id": "cougar-648-1852",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 1. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 913,
+      "y": 972
+    },
+    {
+      "id": "cougar-905-2253",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 2. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 1349,
+      "y": 293
+    },
+    {
+      "id": "ptarmigan-953-1194",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 1431,
+      "y": 2089
+    },
+    {
+      "id": "ptarmigan-1944-1502",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 3111,
+      "y": 1566
+    },
+    {
+      "id": "ptarmigan-519-1572",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 693,
+      "y": 1446
+    },
+    {
+      "id": "ptarmigan-1828-2184",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 2915,
+      "y": 409
+    },
+    {
+      "id": "supplies-969-1235-2",
+      "type": "supplies",
+      "name": "Replacement Fuse",
+      "modes": ["interloper", "misery"],
+      "expansion": true,
+      "x": 1457,
+      "y": 2018
+    },
+    {
+      "id": "supplies-542-1533",
+      "type": "supplies",
+      "name": "Replacement Fuse",
+      "description": "2 of them here.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "c68a32a0",
+        "of": 5,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 3,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "x": 734,
+      "y": 1514
+    },
+    {
+      "id": "supplies-1141-1780-2",
+      "type": "supplies",
+      "name": "Replacement Fuse",
+      "modes": ["interloper", "misery"],
+      "expansion": true,
+      "x": 1749,
+      "y": 1093
+    },
+    {
+      "id": "supplies-1001-2288",
+      "type": "supplies",
+      "name": "Wires",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "9f0e6265",
+        "of": 5,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1511,
+      "y": 232
+    },
+    {
+      "id": "supply-cache-1266-1213",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-e0b8dc",
+      "x": 1961,
+      "y": 2057
+    },
+    {
+      "id": "supply-cache-886-1312",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-clothes-99f1f8",
+      "x": 1317,
+      "y": 1889
+    },
+    {
+      "id": "supply-cache-1798-1654",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-e0b8dc",
+      "x": 2863,
+      "y": 1309
+    },
+    {
+      "id": "supply-cache-599-2005",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-ammo-8b5091",
+      "x": 829,
+      "y": 713
+    },
+    {
+      "id": "supply-cache-1891-2071",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Distress Pistol, Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-flares-4e0237",
+      "x": 3021,
+      "y": 601
+    },
+    {
+      "id": "supply-cache-1139-2118",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-clothes-60f981",
+      "x": 1745,
+      "y": 521
+    },
+    {
+      "id": "transmitter-1290-1614",
+      "type": "transmitter",
+      "name": "Transmitter",
+      "description": "Broken until it is repaired. Needs: 1 Battery, 2 Wires, 3 Fuses, 5 Metal Parts.",
+      "expansion": true,
+      "x": 2001,
+      "y": 1376
     }
   ],
   "places": [

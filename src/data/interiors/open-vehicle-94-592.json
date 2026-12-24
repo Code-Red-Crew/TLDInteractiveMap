@@ -1,0 +1,134 @@
+{
+  "id": "open-vehicle-94-592",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-94-592/ground.svg",
+        "width": 297,
+        "height": 919
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-934-5872",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 75,
+          "y": 700
+        },
+        {
+          "id": "coal-957-5880",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 70,
+            "voyageur": 63,
+            "stalker": 42,
+            "interloper": 7,
+            "misery": 7
+          },
+          "x": 192,
+          "y": 678
+        },
+        {
+          "id": "coal-953-5887",
+          "type": "coal",
+          "name": "Coal",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 180,
+          "y": 641
+        },
+        {
+          "id": "container-948-5960",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "spots",
+            "group": "33935a97",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "loot": "metal-box-7a6ab9",
+          "x": 201,
+          "y": 276
+        },
+        {
+          "id": "fire-and-light-936-5898",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "00bcf599",
+            "of": 8,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3
+            }
+          },
+          "x": 100,
+          "y": 575
+        },
+        {
+          "id": "fire-and-light-948-5968",
+          "type": "fire-and-light",
+          "name": "Miner's Flashlight",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "63a2f8bc",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 211,
+          "y": 233
+        },
+        {
+          "id": "supplies-954-5956",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 229,
+          "y": 297
+        },
+        {
+          "id": "supplies-940-5968",
+          "type": "supplies",
+          "name": "Materials",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "chance": 65,
+          "x": 169,
+          "y": 229
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { allTileSrcs, tileSrc } from './tiles';
+import { allTileSrcs, tileBackground, tileSrc } from './tiles';
 
 const grid = { src: 'maps/lake/{column}_{row}.svg', count: 10 };
 
@@ -9,6 +9,15 @@ test('the top-left tile is row 0, though Leaflet numbers it -count', () => {
 
 test('the bottom-right tile is the last column and row', () => {
   expect(tileSrc(grid, { x: 9, y: -1 })).toBe('maps/lake/9_9.svg');
+});
+
+test('a tile has its own part of a picture of the whole map behind it', () => {
+  const behind = (x: number, y: number) => tileBackground(grid, { x, y }).backgroundPosition;
+  expect(tileBackground(grid, { x: 0, y: -10 }).backgroundSize).toBe('1000% 1000%');
+  expect(behind(0, -10)).toBe('0% 0%');
+  expect(behind(9, -1)).toBe('100% 100%');
+  // With one tile the picture fits it exactly, wherever it is placed.
+  expect(tileBackground({ ...grid, count: 1 }, { x: 0, y: -1 }).backgroundPosition).toBe('0% 0%');
 });
 
 test('lists every tile once', () => {

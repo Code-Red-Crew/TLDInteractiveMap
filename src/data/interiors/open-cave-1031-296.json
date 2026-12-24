@@ -1,0 +1,97 @@
+{
+  "id": "open-cave-1031-296",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-1031-296/ground.svg",
+        "width": 1056,
+        "height": 1162
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "campfire-10395-3141",
+          "type": "campfire",
+          "name": "Campfire",
+          "x": 663,
+          "y": 247
+        },
+        {
+          "id": "clothing-10385-3134",
+          "type": "clothing",
+          "name": "Scarf",
+          "description": "1 of: Cotton Scarf, Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d7a68c25",
+            "of": 2,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 60,
+          "x": 639,
+          "y": 266
+        },
+        {
+          "id": "door-10509-2939",
+          "type": "door",
+          "name": "Way out",
+          "x": 947,
+          "y": 753
+        },
+        {
+          "id": "fire-and-light-10401-3132",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 677,
+          "y": 269
+        },
+        {
+          "id": "food-10410-3141",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "d7a68c25",
+            "of": 2,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 699,
+          "y": 248
+        },
+        {
+          "id": "hatchet-10383-3153",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 633,
+          "y": 217
+        },
+        {
+          "id": "supplies-10393-3160",
+          "type": "supplies",
+          "name": "Wilderness Kitchen",
+          "x": 658,
+          "y": 201
+        }
+      ]
+    }
+  ]
+}

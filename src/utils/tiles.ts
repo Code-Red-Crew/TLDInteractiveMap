@@ -17,6 +17,17 @@ export function tileSrc({ src, count }: TileGrid, leafletTile: Point): string {
     .replace('{row}', String(leafletTile.y + count));
 }
 
+/** The part of a picture of the whole map that lies behind a tile, as CSS of the tile's background. */
+export function tileBackground({ count }: TileGrid, leafletTile: Point) {
+  const steps = Math.max(count - 1, 1);
+  const x = (leafletTile.x / steps) * 100;
+  const y = ((leafletTile.y + count) / steps) * 100;
+  return {
+    backgroundSize: `${count * 100}% ${count * 100}%`,
+    backgroundPosition: `${x}% ${y}%`,
+  };
+}
+
 /** Every tile file of a grid, for checks. */
 export function allTileSrcs(grid: TileGrid): string[] {
   return Array.from({ length: grid.count * grid.count }, (_, i) =>

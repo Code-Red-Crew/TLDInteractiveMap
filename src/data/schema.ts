@@ -91,6 +91,10 @@ export const markerSchema = z.strictObject({
     .min(1)
     .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
     .optional(),
+  /** Only a player with the expansion has it, in a region or building of the base game. */
+  expansion: z.literal(true).optional(),
+  /** What a player with the expansion finds here instead of `name`: a special rifle for a plain one. */
+  expansionName: z.string().min(1).optional(),
   random: randomSchema.optional(),
   /**
    * Percent chance that it is there in a run, or one for each mode it is in. Leave out when it always is
@@ -125,6 +129,16 @@ export const regionSchema = z
       src: z.string().regex(/^maps\//, 'must start with maps/'),
       width: z.number().int().positive(),
       height: z.number().int().positive(),
+      /**
+       * The image has colours for the height of the land. `src` is only those colours: the tiles are see-through
+       * where there is only land, and it lies behind them. `plainMap` is the image without them.
+       */
+      heights: z
+        .strictObject({
+          src: z.string().regex(/^maps\//, 'must start with maps/'),
+          plainMap: z.string().regex(/^maps\//, 'must start with maps/'),
+        })
+        .optional(),
       /**
        * The same map cut into a square grid of tiles, shown when zoomed in: a large SVG is slow to redraw.
        * `src` has `{column}` and `{row}`, counted from the top-left; `count` is tiles per side.

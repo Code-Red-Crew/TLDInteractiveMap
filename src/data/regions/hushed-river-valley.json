@@ -3,6 +3,10 @@
   "name": "Hushed River Valley",
   "image": {
     "src": "maps/hushed-river-valley.webp",
+    "heights": {
+      "src": "maps/hushed-river-valley/heights.webp",
+      "plainMap": "maps/hushed-river-valley/plain.webp"
+    },
     "width": 2900,
     "height": 2900,
     "tiles": {
@@ -205,7 +209,7 @@
       "id": "archery-1262-927",
       "type": "archery",
       "name": "Survival Bow",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Woodwright’s Bow",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -278,7 +282,7 @@
       "id": "archery-372-1003",
       "type": "archery",
       "name": "Survival Bow",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Woodwright’s Bow",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -297,7 +301,7 @@
       "id": "archery-610-1121",
       "type": "archery",
       "name": "Survival Bow",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Woodwright’s Bow",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -371,7 +375,7 @@
       "id": "archery-881-1237-2",
       "type": "archery",
       "name": "Survival Bow",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Woodwright’s Bow",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -17906,6 +17910,560 @@
       "interior": "open-vehicle-342-427",
       "x": 470,
       "y": 2430
+    },
+    {
+      "id": "bunker-175-731",
+      "type": "bunker",
+      "name": "Bunker Gamma",
+      "description": "Hidden under the snow until a tale of the expansion leads to it.",
+      "expansion": true,
+      "interior": "bunker-c",
+      "x": 194,
+      "y": 1930
+    },
+    {
+      "id": "corpse-690-590",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Stalker's Pie.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "eb6b5860",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-80406f",
+      "x": 1043,
+      "y": 2161
+    },
+    {
+      "id": "corpse-744-705",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Stalker's Pie.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "eb6b5860",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-80406f",
+      "x": 1133,
+      "y": 1972
+    },
+    {
+      "id": "corpse-618-723",
+      "type": "corpse",
+      "name": "Corpse",
+      "description": "Always holds: Stalker's Pie.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "eb6b5860",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "human-corpse-80406f",
+      "x": 925,
+      "y": 1943
+    },
+    {
+      "id": "cougar-655-1043",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 3. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 986,
+      "y": 1415
+    },
+    {
+      "id": "cougar-500-1523",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 1. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 730,
+      "y": 625
+    },
+    {
+      "id": "cougar-1022-1660",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 2. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 1591,
+      "y": 398
+    },
+    {
+      "id": "ptarmigan-831-269",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "4f89ca29",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1276,
+      "y": 2691
+    },
+    {
+      "id": "ptarmigan-950-455",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "4f89ca29",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1471,
+      "y": 2384
+    },
+    {
+      "id": "ptarmigan-1246-602",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "4f89ca29",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1960,
+      "y": 2141
+    },
+    {
+      "id": "ptarmigan-607-606",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 6 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "b67fe1ef",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 907,
+      "y": 2135
+    },
+    {
+      "id": "ptarmigan-943-710",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "b67fe1ef",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1460,
+      "y": 1964
+    },
+    {
+      "id": "ptarmigan-386-949",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "b67fe1ef",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 542,
+      "y": 1571
+    },
+    {
+      "id": "ptarmigan-293-1112",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "daeb18b0",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 389,
+      "y": 1302
+    },
+    {
+      "id": "ptarmigan-687-1167",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "b67fe1ef",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1039,
+      "y": 1210
+    },
+    {
+      "id": "ptarmigan-790-1185",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "daeb18b0",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1208,
+      "y": 1181
+    },
+    {
+      "id": "ptarmigan-1284-1259",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "219a6466",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 2022,
+      "y": 1059
+    },
+    {
+      "id": "ptarmigan-1465-1376",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "219a6466",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 2320,
+      "y": 867
+    },
+    {
+      "id": "ptarmigan-581-1394",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "daeb18b0",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 863,
+      "y": 836
+    },
+    {
+      "id": "ptarmigan-331-1411",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "daeb18b0",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 451,
+      "y": 809
+    },
+    {
+      "id": "ptarmigan-876-1525",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "219a6466",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1350,
+      "y": 621
+    },
+    {
+      "id": "ptarmigan-1271-1547",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "219a6466",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 2000,
+      "y": 585
+    },
+    {
+      "id": "supplies-690-590",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "eb6b5860",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1043,
+      "y": 2161
+    },
+    {
+      "id": "supplies-744-705",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "eb6b5860",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 1133,
+      "y": 1972
+    },
+    {
+      "id": "supplies-618-723",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "eb6b5860",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 925,
+      "y": 1943
+    },
+    {
+      "id": "supply-cache-347-439",
+      "type": "supply-cache",
+      "name": "Lock Box",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-crash-box-de0224",
+      "x": 477,
+      "y": 2410
+    },
+    {
+      "id": "supply-cache-1025-889",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-tools-787411",
+      "x": 1595,
+      "y": 1669
+    },
+    {
+      "id": "supply-cache-1628-1038",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-empty-e0b8dc",
+      "x": 2589,
+      "y": 1424
+    },
+    {
+      "id": "supply-cache-485-1228",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-food-0d9f8f",
+      "x": 705,
+      "y": 1110
+    },
+    {
+      "id": "supply-cache-305-1502",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-e0b8dc",
+      "x": 409,
+      "y": 660
+    },
+    {
+      "id": "supply-cache-1275-1514",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Firestriker (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-tools-5fb58f",
+      "x": 2007,
+      "y": 639
+    },
+    {
+      "id": "supply-cache-1009-1688",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Distress Pistol, Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-tools-ec96b9",
+      "x": 1568,
+      "y": 353
     }
   ],
   "places": [

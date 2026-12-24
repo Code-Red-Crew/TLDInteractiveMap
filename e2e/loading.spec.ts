@@ -31,7 +31,7 @@ test('says so while the page itself loads', async ({ page }) => {
   await page.goto('./', { waitUntil: 'commit' });
   await expect(loading(page)).toBeVisible();
   start();
-  await expect(page.locator('.map')).toBeVisible();
+  await expect(page.locator('.world-map')).toBeVisible();
   await expect(loading(page)).toHaveCount(0);
 });
 

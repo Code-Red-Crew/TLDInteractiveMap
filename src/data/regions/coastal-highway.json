@@ -3,6 +3,10 @@
   "name": "Coastal Highway",
   "image": {
     "src": "maps/coastal-highway.webp",
+    "heights": {
+      "src": "maps/coastal-highway/heights.webp",
+      "plainMap": "maps/coastal-highway/plain.webp"
+    },
     "width": 4100,
     "height": 4100,
     "tiles": {
@@ -3287,6 +3291,14 @@
       "y": 1205
     },
     {
+      "id": "container-757-650",
+      "type": "container",
+      "name": "Glove Box",
+      "loot": "vehicle-glove-box-4a1b78",
+      "x": 3522,
+      "y": 1184
+    },
+    {
       "id": "container-757-655",
       "type": "container",
       "name": "Trunk",
@@ -4178,7 +4190,7 @@
       "id": "firearm-m922-345",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Barb's Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "x": 701,
       "y": 1697
@@ -4259,7 +4271,7 @@
       "id": "firearm-m752-1293",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Barb's Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "x": 986,
       "y": 105
@@ -4559,6 +4571,15 @@
       "chance": 92,
       "x": 2359,
       "y": 1219
+    },
+    {
+      "id": "food-757-650",
+      "type": "food",
+      "name": "Truck Loot",
+      "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+      "chance": 50,
+      "x": 3522,
+      "y": 1184
     },
     {
       "id": "food-782-659",
@@ -9442,7 +9463,7 @@
     {
       "id": "vehicle-769-617",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Car",
       "x": 3543,
       "y": 1240
     },
@@ -9457,7 +9478,7 @@
     {
       "id": "vehicle-782-658",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Truck",
       "x": 3564,
       "y": 1170
     },
@@ -9472,7 +9493,7 @@
     {
       "id": "vehicle-718-706",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Car",
       "x": 3457,
       "y": 1090
     },
@@ -9487,7 +9508,7 @@
     {
       "id": "vehicle-420-837",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Car",
       "x": 2955,
       "y": 871
     },
@@ -12013,14 +12034,6 @@
       "y": 1109
     },
     {
-      "id": "vehicle-758-651",
-      "type": "vehicle",
-      "name": "Truck",
-      "interior": "open-vehicle-758-651",
-      "x": 3524,
-      "y": 1183
-    },
-    {
       "id": "building-356-1158",
       "type": "building",
       "name": "Forestry Lookout",
@@ -12043,6 +12056,127 @@
       "interior": "open-cave-m719-1313",
       "x": 1044,
       "y": 65
+    },
+    {
+      "id": "clothing-1060-370",
+      "type": "clothing",
+      "name": "Aviator Cap",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 75,
+        "voyageur": 68,
+        "stalker": 45,
+        "interloper": 8,
+        "misery": 8
+      },
+      "x": 4031,
+      "y": 1655
+    },
+    {
+      "id": "salt-385-73",
+      "type": "salt",
+      "name": "Salt deposit",
+      "description": "5 of them here.",
+      "expansion": true,
+      "x": 2898,
+      "y": 2154
+    },
+    {
+      "id": "salt-m218-246",
+      "type": "salt",
+      "name": "Salt deposit",
+      "description": "5 of them here.",
+      "expansion": true,
+      "x": 1883,
+      "y": 1863
+    },
+    {
+      "id": "salt-m892-322",
+      "type": "salt",
+      "name": "Salt deposit",
+      "description": "5 of them here.",
+      "expansion": true,
+      "x": 752,
+      "y": 1737
+    },
+    {
+      "id": "supply-cache-374-187",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Firestriker (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-flares-4ad162",
+      "x": 2878,
+      "y": 1963
+    },
+    {
+      "id": "supply-cache-m76-322",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-flares-310f8f",
+      "x": 2122,
+      "y": 1735
+    },
+    {
+      "id": "supply-cache-1063-374",
+      "type": "supply-cache",
+      "name": "Lock Box",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-crash-box-de0224",
+      "x": 4037,
+      "y": 1649
+    },
+    {
+      "id": "supply-cache-m946-760",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-flares-91da5d",
+      "x": 661,
+      "y": 1001
+    },
+    {
+      "id": "supply-cache-m1081-800",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Hunting Rifle (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-ammo-50e025",
+      "x": 433,
+      "y": 932
+    },
+    {
+      "id": "supply-cache-m538-1117",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-empty-e0b8dc",
+      "x": 1346,
+      "y": 400
+    },
+    {
+      "id": "supply-cache-407-1176",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-e0b8dc",
+      "x": 2933,
+      "y": 301
+    },
+    {
+      "id": "trader-325-120",
+      "type": "trader",
+      "name": "Trade drop box",
+      "description": "Things swapped with the trader are left and picked up here.",
+      "expansion": true,
+      "x": 2796,
+      "y": 2075
     }
   ],
   "places": [

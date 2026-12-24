@@ -3,6 +3,10 @@
   "name": "Ash Canyon",
   "image": {
     "src": "maps/ash-canyon.webp",
+    "heights": {
+      "src": "maps/ash-canyon/heights.webp",
+      "plainMap": "maps/ash-canyon/plain.webp"
+    },
     "width": 3200,
     "height": 3200,
     "tiles": {
@@ -16947,7 +16951,7 @@
       "id": "firearm-231-45",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Curator’s Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -16974,7 +16978,7 @@
       "id": "firearm-m353-257",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Curator’s Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -16993,7 +16997,7 @@
       "id": "firearm-m375-379",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Curator’s Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -17012,7 +17016,7 @@
       "id": "firearm-m408-531",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Curator’s Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -17031,7 +17035,7 @@
       "id": "firearm-m421-743",
       "type": "firearm",
       "name": "Hunting Rifle",
-      "description": "A special version of it with the expansion that adds one.",
+      "expansionName": "Curator’s Rifle",
       "modes": ["pilgrim", "voyageur", "stalker"],
       "random": {
         "kind": "spots",
@@ -26204,6 +26208,265 @@
       "interior": "open-building-312-574",
       "x": 2128,
       "y": 636
+    },
+    {
+      "id": "cougar-449-m567",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 3. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 2354,
+      "y": 2528
+    },
+    {
+      "id": "cougar-m713-272",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 1. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 427,
+      "y": 1137
+    },
+    {
+      "id": "cougar-m8-332",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 2. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 1597,
+      "y": 1038
+    },
+    {
+      "id": "ptarmigan-295-m729",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 7 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 2099,
+      "y": 2797
+    },
+    {
+      "id": "ptarmigan-198-m451",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "ce1a3e48",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1938,
+      "y": 2336
+    },
+    {
+      "id": "ptarmigan-m11-m378",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "ce1a3e48",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1591,
+      "y": 2215
+    },
+    {
+      "id": "ptarmigan-750-m327",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 7 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 2853,
+      "y": 2131
+    },
+    {
+      "id": "ptarmigan-84-m270",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "ce1a3e48",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1750,
+      "y": 2037
+    },
+    {
+      "id": "ptarmigan-193-m159",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "ce1a3e48",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1930,
+      "y": 1852
+    },
+    {
+      "id": "ptarmigan-6-m59",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "ce1a3e48",
+        "of": 5,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1620,
+      "y": 1687
+    },
+    {
+      "id": "ptarmigan-265-414",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 7 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 2050,
+      "y": 902
+    },
+    {
+      "id": "ptarmigan-m525-701",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 740,
+      "y": 426
+    },
+    {
+      "id": "supply-cache-m150-m686",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-e0b8dc",
+      "x": 1361,
+      "y": 2726
+    },
+    {
+      "id": "supply-cache-741-m463",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-empty-e0b8dc",
+      "x": 2839,
+      "y": 2356
+    },
+    {
+      "id": "supply-cache-m172-m21",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: 2 Canned Ham (Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-food-0ed513",
+      "x": 1324,
+      "y": 1623
+    },
+    {
+      "id": "supply-cache-m565-154",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Firestriker (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-craft-3e2939",
+      "x": 673,
+      "y": 1333
+    },
+    {
+      "id": "supply-cache-4-467",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-craft-d609e5",
+      "x": 1617,
+      "y": 814
+    },
+    {
+      "id": "supply-cache-344-728",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Wood Matches (Interloper, Misery).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-ammo-537877",
+      "x": 2181,
+      "y": 382
     }
   ],
   "places": [

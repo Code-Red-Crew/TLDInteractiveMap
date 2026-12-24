@@ -8,6 +8,7 @@ import type { RegionSummary } from './src/data/regions.ts';
 import type { Marker, Region } from './src/data/schema.ts';
 import type { IndexedMarker, SearchIndex } from './src/data/searchIndex.ts';
 import { regionFiles } from './src/utils/regionFiles.ts';
+import { allTileSrcs } from './src/utils/tiles.ts';
 
 export interface DataFolder {
   /** Has the folders `regions` and `interiors` with the JSON files, and `loot.json`. */
@@ -89,12 +90,15 @@ function buildRegion(
   const versioned = (src: string, files = [src]) =>
     `${src}?v=${versionOf(...files.map((name) => contents.get(name) ?? ''))}`;
 
-  const { src, tiles, ...size } = region.image;
+  const { src, heights, tiles, ...size } = region.image;
   const image = {
     src: versioned(src),
     ...size,
+    ...(heights && {
+      heights: { src: versioned(heights.src), plainMap: versioned(heights.plainMap) },
+    }),
     ...(tiles && {
-      tiles: { ...tiles, src: versioned(tiles.src, regionFiles(region.image, []).slice(1)) },
+      tiles: { ...tiles, src: versioned(tiles.src, allTileSrcs(tiles)) },
     }),
   };
   const versionedInteriors = interiors.map((interior) => ({
@@ -111,16 +115,12 @@ function buildRegion(
     interiors: versionedInteriors,
     loot,
   });
-  const version = versionOf(json);
-  const imageBytes = [...contents.values()].reduce((sum, content) => sum + content.length, 0);
   return {
     summary: {
       id: region.id,
       name: region.name,
       image,
-      dataSrc: `data/${region.id}.json?v=${version}`,
-      version,
-      bytes: imageBytes + Buffer.byteLength(json),
+      dataSrc: `data/${region.id}.json?v=${versionOf(json)}`,
       exits: region.markers.flatMap(({ id, name, leadsTo }) =>
         leadsTo ? [{ id, name, leadsTo }] : [],
       ),
@@ -140,6 +140,8 @@ const indexed = ({
   interior,
   loot,
   modes,
+  expansion,
+  expansionName,
   random,
   chance,
 }: Marker): IndexedMarker => ({
@@ -150,6 +152,8 @@ const indexed = ({
   interior,
   loot,
   modes,
+  expansion,
+  expansionName,
   random,
   chance,
 });

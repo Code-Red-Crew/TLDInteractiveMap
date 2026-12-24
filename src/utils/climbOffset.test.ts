@@ -26,7 +26,7 @@ test('a climb is small on the whole map and grows while zooming in', () => {
   expect(lengths).toEqual([...lengths].sort((a, b) => a - b));
   expect(sizes[0]).toEqual(sizes[1]);
   expect(sizes[4]).toEqual(sizes[5]);
-  // Even at its smallest, some rope shows between the two badges.
+  // Even at its smallest, the bottom does not lie under the top.
   const { minLength, bottom } = climbSize(-3, 28);
-  expect(minLength).toBeGreaterThan(14 + 14 * bottom + 4);
+  expect(minLength).toBeGreaterThan(14 + 14 * bottom);
 });

@@ -1,4 +1,4 @@
-/* Fonts ship with the site, so they work offline and no request goes to a font service. */
+/* Fonts ship with the site, so no request goes to a font service. */
 @import '@fontsource/big-shoulders-display/latin-800';
 @import '@fontsource/caveat/latin-500';
 @import '@fontsource/ibm-plex-mono/latin-400';
@@ -1074,13 +1074,13 @@ input[type='checkbox']:checked {
   color: var(--text);
 }
 
-.random-filter {
+.legend-switch {
   margin-top: 0.5rem;
   border-top: 1px dashed var(--line);
   padding-top: 0.4rem;
 }
 
-.random-filter p {
+.legend-switch p {
   margin: 0.2rem 0 0;
   color: var(--muted);
   font-size: 0.8rem;
@@ -1099,7 +1099,9 @@ input[type='checkbox']:checked {
 }
 
 .legend-key ul {
-  margin: 0.2rem 0 0;
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1110,11 +1112,10 @@ input[type='checkbox']:checked {
   gap: 0.6rem;
 }
 
-.legend-key svg {
+.map-sample {
   flex-shrink: 0;
-  width: 3.25rem;
-  fill: none;
-  stroke-linecap: round;
+  width: 2.25rem;
+  border: 1px solid var(--line);
 }
 
 .marker-filter .checkbox-field {
@@ -1123,7 +1124,7 @@ input[type='checkbox']:checked {
 }
 
 /* This row has no arrow; its count stays in line with those of the groups. */
-.random-filter > .checkbox-field {
+.legend-switch > .checkbox-field {
   margin-right: var(--control);
 }
 
@@ -1621,25 +1622,6 @@ dialog h2 {
   cursor: auto;
 }
 
-.update-notice {
-  position: fixed;
-  top: 0.75rem;
-  right: 0.75rem;
-  /* Above the panel on small screens, which uses 1001. */
-  z-index: 1002;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  box-sizing: border-box;
-  width: max-content;
-  /* Leaves room for the zoom buttons on the left. */
-  max-width: calc(100% - 4.5rem);
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--flare);
-  background: var(--ink);
-  box-shadow: var(--hard-shadow);
-}
-
 .placement-form {
   display: grid;
   gap: 0.75rem;
@@ -1891,6 +1873,12 @@ dialog h2 {
 .leaflet-image-layer,
 .region-tiles {
   transition: filter 0.2s;
+}
+
+/* Tiles are see-through where there is only land: paper, or the colours of its height, lies behind them. */
+.region-tiles .leaflet-tile {
+  background-color: var(--paper);
+  background-image: var(--map-heights, none);
 }
 
 .app[data-map-brightness='dim'] .leaflet-image-layer,

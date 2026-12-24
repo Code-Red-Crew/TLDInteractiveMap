@@ -5,7 +5,7 @@ import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
-import { expectMarkers } from './markers';
+import { countInGroup, expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 
 const field = (page: Page) => page.getByRole('combobox', { name: text.search.label });
@@ -57,7 +57,7 @@ test('opens a marker that the filters hide', async ({ page }) => {
   await expect(listed(page)).toHaveCount(1);
   await field(page).press('Enter');
   await expect(popup(page)).toContainText('Deer hollow');
-  await expectMarkers(page, region.markers.length);
+  await expectMarkers(page, region.markers.length - countInGroup(MarkerGroup.Wildlife) + 1);
 });
 
 test('says when nothing is found, and Escape clears the search', async ({ page }) => {

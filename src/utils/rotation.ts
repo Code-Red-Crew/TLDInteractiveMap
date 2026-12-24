@@ -61,3 +61,8 @@ export function northUp(degrees: number): number {
 export function isNorthUp(degrees: number): boolean {
   return degrees % FULL_TURN === 0;
 }
+
+/** How far to turn something that points up, in degrees clockwise, so that it points from the origin to `target`. */
+export function turnTowards({ x, y }: Point): number {
+  return (Math.atan2(x, -y) * 180) / Math.PI;
+}

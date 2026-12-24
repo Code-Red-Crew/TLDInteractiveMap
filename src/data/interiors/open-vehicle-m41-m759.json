@@ -7,8 +7,8 @@
       "kind": "ground",
       "plan": {
         "src": "interiors/open-vehicle-m41-m759/ground.svg",
-        "width": 268,
-        "height": 361
+        "width": 161,
+        "height": 328
       },
       "stairs": [],
       "markers": [
@@ -70,15 +70,6 @@
           "y": 54
         },
         {
-          "id": "container-m382-m7559",
-          "type": "container",
-          "name": "Coal Bin",
-          "description": "Always holds: Fir Firewood.",
-          "loot": "coal-bin-0810d7",
-          "x": 251,
-          "y": 27
-        },
-        {
           "id": "fire-and-light-m403-m7605",
           "type": "fire-and-light",
           "name": "Wood Matches",
@@ -104,13 +95,6 @@
           "y": 219
         },
         {
-          "id": "stove-m404-m7631",
-          "type": "stove",
-          "name": "Fire Barrel",
-          "x": 39,
-          "y": 343
-        },
-        {
           "id": "supplies-m396-m7613",
           "type": "supplies",
           "name": "Car Battery",
@@ -123,6 +107,26 @@
           },
           "x": 101,
           "y": 268
+        },
+        {
+          "id": "supplies-m406-m7608",
+          "type": "supplies",
+          "name": "Replacement Fuse",
+          "expansion": true,
+          "random": {
+            "kind": "spots",
+            "group": "02f88764",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 63,
+          "y": 230
         }
       ]
     }

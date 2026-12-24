@@ -1,4 +1,3 @@
-import { FIRST_REGION_ID } from '../constants/map';
 import { FLOOR_PARAM, ITEM_PARAM, MARKER_PARAM, REGION_PARAM } from '../constants/url';
 import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
@@ -17,14 +16,13 @@ export interface IndoorSpot {
   itemId?: string;
 }
 
-/** The region that the address points to. Without a known one, the map to open first. Undefined only without regions. */
+/** The region that the address names. Undefined when it names none, or one that does not exist. */
 export function findRegion<R extends { id: string }>(
   search: string,
   regions: readonly R[],
 ): R | undefined {
   const linkedId = new URLSearchParams(search).get(REGION_PARAM);
-  const withId = (wanted: string | null) => regions.find(({ id }) => id === wanted);
-  return withId(linkedId) ?? withId(FIRST_REGION_ID) ?? regions[0];
+  return regions.find(({ id }) => id === linkedId);
 }
 
 /**
@@ -41,10 +39,6 @@ export function regionPageSearch(
   return region && selectionSearch(region.id);
 }
 
-/** Whether the address names this region, and not only shows it because it is the first. */
-export const isRegionLinked = (search: string, { id }: { id: string }) =>
-  new URLSearchParams(search).get(REGION_PARAM) === id;
-
 /** Finds what the address points to in the region that `findRegion` gives. Unknown ids are ignored. */
 export function findSelection(
   search: string,
@@ -52,9 +46,7 @@ export function findSelection(
   interiors: ReadonlyMap<string, Interior>,
 ): Selection {
   const params = new URLSearchParams(search);
-  const marker = isRegionLinked(search, region)
-    ? region.markers.find(({ id }) => id === params.get(MARKER_PARAM))
-    : undefined;
+  const marker = region.markers.find(({ id }) => id === params.get(MARKER_PARAM));
   const interior = marker?.interior === undefined ? undefined : interiors.get(marker.interior);
   const floorId = params.get(FLOOR_PARAM);
 

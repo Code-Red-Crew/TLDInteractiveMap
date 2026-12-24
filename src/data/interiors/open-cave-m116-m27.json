@@ -1,0 +1,120 @@
+{
+  "id": "open-cave-m116-m27",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m116-m27/ground.svg",
+        "width": 1300,
+        "height": 725
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m1120-m150",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 650,
+          "y": 100
+        },
+        {
+          "id": "carcass-m1226-m200",
+          "type": "carcass",
+          "name": "Rabbit Carcass",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 386,
+          "y": 225
+        },
+        {
+          "id": "food-m1125-m153",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "x": 638,
+          "y": 108
+        },
+        {
+          "id": "food-m1135-m148",
+          "type": "food",
+          "name": "Water Bottle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 613,
+          "y": 96
+        },
+        {
+          "id": "food-m1130-m145",
+          "type": "food",
+          "name": "Canned food",
+          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "chance": 75,
+          "x": 626,
+          "y": 88
+        },
+        {
+          "id": "supplies-m1138-m149",
+          "type": "supplies",
+          "name": "Cloth",
+          "x": 604,
+          "y": 97
+        },
+        {
+          "id": "supplies-m1139-m148",
+          "type": "supplies",
+          "name": "Rose Hip",
+          "description": "3 of them here.",
+          "x": 603,
+          "y": 96
+        },
+        {
+          "id": "supplies-m1134-m145",
+          "type": "supplies",
+          "name": "Reishi Mushroom",
+          "x": 614,
+          "y": 87
+        },
+        {
+          "id": "wood-m1129-m155",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 628,
+          "y": 113
+        },
+        {
+          "id": "wood-m1137-m154",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 607,
+          "y": 111
+        }
+      ]
+    }
+  ]
+}

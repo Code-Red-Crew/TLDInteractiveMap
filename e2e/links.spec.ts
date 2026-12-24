@@ -1,12 +1,11 @@
 import type { Page } from '@playwright/test';
-import firstRegion from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import region from './regions/sample-region.json' with { type: 'json' };
 import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { clickMap, mapImageBox } from './mapActions';
-import { clickMarker, expectMarkers } from './markers';
+import { clickMarker, countInGroup, expectMarkers } from './markers';
 import { inSidebar } from './sidebar';
 
 const popup = (page: Page) => page.locator('.leaflet-popup-content');
@@ -29,13 +28,10 @@ for (const id of ['deer-clearing', 'east-tunnel', 'lookout-rock']) {
   });
 }
 
-test('a link with unknown ids shows the first region without a popup', async ({ page }) => {
+test('a link with unknown ids shows the world map', async ({ page }) => {
   await page.goto(selectionSearch('nope', 'nope'));
-  await expect(page.locator('img.leaflet-image-layer')).toHaveAttribute(
-    'src',
-    new RegExp(`${firstRegion.image.src}\\?v=`),
-  );
-  await expect(popup(page)).toHaveCount(0);
+  await expect(page.locator('.world-map')).toBeVisible();
+  await expect(page.locator('.map')).toHaveCount(0);
 });
 
 test('back and forward move between opened markers', async ({ page }) => {
@@ -86,9 +82,10 @@ test('an open marker stays visible when its group is switched off', async ({ pag
   const group = new RegExp(`^${text.groups[MarkerGroup.Wildlife]}`);
   await inSidebar(page, () => page.getByRole('checkbox', { name: group }).uncheck());
 
-  await expectMarkers(page, region.markers.length);
+  const others = region.markers.length - countInGroup(MarkerGroup.Wildlife);
+  await expectMarkers(page, others + 1);
   await popup(page).getByRole('button', { name: text.marker.close }).click();
-  await expectMarkers(page, region.markers.length - 1);
+  await expectMarkers(page, others);
 });
 
 test('changing a filter does not move the map back to the open popup', async ({ page }) => {

@@ -3,6 +3,10 @@
   "name": "Mystery Lake",
   "image": {
     "src": "maps/mystery-lake.webp",
+    "heights": {
+      "src": "maps/mystery-lake/heights.webp",
+      "plainMap": "maps/mystery-lake/plain.webp"
+    },
     "width": 3700,
     "height": 3700,
     "tiles": {
@@ -8975,7 +8979,7 @@
     {
       "id": "vehicle-1630-1272",
       "type": "vehicle",
-      "name": "Truck",
+      "name": "Railway truck",
       "interior": "open-vehicle-1630-1272",
       "x": 3391,
       "y": 868
@@ -11335,6 +11339,152 @@
       "interior": "open-building-790-967",
       "x": 1763,
       "y": 1459
+    },
+    {
+      "id": "cougar-727-268",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 140 m radius. Up to 1 at once. Its territory at threat level 3. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 1640,
+      "y": 2814
+    },
+    {
+      "id": "cougar-1106-1430",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 120 m radius. Up to 1 at once. Its territory at threat level 2. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 2374,
+      "y": 562
+    },
+    {
+      "id": "cougar-246-1493",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 1. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 709,
+      "y": 440
+    },
+    {
+      "id": "ptarmigan-1580-509",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "x": 3294,
+      "y": 2346
+    },
+    {
+      "id": "ptarmigan-1276-512",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "x": 2705,
+      "y": 2341
+    },
+    {
+      "id": "ptarmigan-438-1008",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 7 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "x": 1082,
+      "y": 1379
+    },
+    {
+      "id": "ptarmigan-759-1015",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 6 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "x": 1703,
+      "y": 1366
+    },
+    {
+      "id": "ptarmigan-1570-1300",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "x": 3274,
+      "y": 814
+    },
+    {
+      "id": "supply-cache-872-229",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-tools-63778b",
+      "x": 1921,
+      "y": 2889
+    },
+    {
+      "id": "supply-cache-290-422",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-clothes-d609e5",
+      "x": 793,
+      "y": 2514
+    },
+    {
+      "id": "supply-cache-1675-875",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-e0b8dc",
+      "x": 3478,
+      "y": 1637
+    },
+    {
+      "id": "supply-cache-804-947",
+      "type": "supply-cache",
+      "name": "Lock Box",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-crash-box-int-de0224",
+      "x": 1790,
+      "y": 1498
+    },
+    {
+      "id": "supply-cache-57-1036",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Hunting Rifle (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-ammo-537877",
+      "x": 343,
+      "y": 1324
+    },
+    {
+      "id": "supply-cache-215-1363",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: 2 Canned Ham (Pilgrim, Voyageur, Stalker).",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "expansion": true,
+      "loot": "cache-trackable-hidden-food-b8c8fc",
+      "x": 648,
+      "y": 692
+    },
+    {
+      "id": "supply-cache-1252-1601",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-empty-e0b8dc",
+      "x": 2658,
+      "y": 231
     }
   ],
   "places": [

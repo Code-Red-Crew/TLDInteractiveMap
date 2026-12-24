@@ -1,0 +1,166 @@
+{
+  "id": "open-cave-m1163-m584",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m1163-m584/ground.svg",
+        "width": 1300,
+        "height": 725
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "archery-m11595-m5852",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 638,
+          "y": 443
+        },
+        {
+          "id": "archery-m11608-m5835",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 606,
+          "y": 399
+        },
+        {
+          "id": "archery-m11582-m5835",
+          "type": "archery",
+          "name": "Broken Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 670,
+          "y": 399
+        },
+        {
+          "id": "archery-m11631-m5767",
+          "type": "archery",
+          "name": "Simple Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 549,
+          "y": 231
+        },
+        {
+          "id": "archery-m11620-m5758",
+          "type": "archery",
+          "name": "Survival Bow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 574,
+          "y": 208
+        },
+        {
+          "id": "archery-m11626-m5744",
+          "type": "archery",
+          "name": "Simple Arrow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36
+          },
+          "x": 560,
+          "y": 171
+        },
+        {
+          "id": "carcass-m11586-m5839",
+          "type": "carcass",
+          "name": "Wolf Carcass",
+          "x": 660,
+          "y": 411
+        },
+        {
+          "id": "coal-m11712-m5808",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 2-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 344,
+          "y": 332
+        },
+        {
+          "id": "container-m11616-m5729",
+          "type": "container",
+          "name": "Plastic Container",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "23f2a720",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "plastic-box-3fbae3",
+          "x": 586,
+          "y": 135
+        },
+        {
+          "id": "corpse-m11612-m5751",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-80406f",
+          "x": 595,
+          "y": 190
+        },
+        {
+          "id": "food-m11626-m5755",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "23f2a720",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 561,
+          "y": 200
+        },
+        {
+          "id": "medicine-m11604-m5737",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "23f2a720",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 616,
+          "y": 155
+        }
+      ]
+    }
+  ]
+}

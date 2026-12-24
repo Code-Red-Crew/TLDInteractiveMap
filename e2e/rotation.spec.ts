@@ -141,13 +141,15 @@ test.describe('while the map turns', () => {
         const start = performance.now();
         const angles = new Set<string>();
         let bare = 0;
-        while (performance.now() - start < 500) {
+        // On a busy computer a turn starts late and takes longer: until it is over, but not for ever.
+        const isTurning = () => map.matches('.is-turning');
+        while (performance.now() - start < 10_000 && (angles.size < 2 || isTurning())) {
           await new Promise(requestAnimationFrame);
           angles.add(getComputedStyle(map).rotate);
           // Where the map does not reach, the frame itself lies under the point.
           if (corners.some(([x, y]) => document.elementFromPoint(x, y) === frame)) bare++;
         }
-        return { bare, isAnimated: angles.size > 2, isSettled: !map.matches('.is-turning') };
+        return { bare, isAnimated: angles.size > 2, isSettled: !isTurning() };
       }, name);
 
     const covered = { bare: 0, isAnimated: true, isSettled: true };

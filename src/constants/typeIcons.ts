@@ -25,6 +25,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.Safe]:
     'M4 4h16v15H4ZM7 19v2M17 19v2M12 8.5a3 3 0 1 0 .01 0M12 8.5V7M12 16v-1.5M9 11.5H7.5M16.5 11.5H15',
   [MarkerType.HiddenCache]: 'M16 3l5 5M18.5 5.5L11 13M8 10l6 6-2 2c-2 2.5-6 3-8 2-1-2-.5-6 2-8Z',
+  [MarkerType.SupplyCache]:
+    'M7 9a5 2.5 0 1 1 10 0v8a5 2.5 0 0 1-10 0ZM7 9a5 2.5 0 0 0 10 0M7 13a5 2.5 0 0 0 10 0M2 20h3M19 20h3',
   [MarkerType.Bunker]:
     'M12 3.5a8.5 8.5 0 1 0 .01 0M12 9.5a2.5 2.5 0 1 0 .01 0M12 9.5v-6M14.2 13.3l5.2 3M9.8 13.3l-5.2 3',
   [MarkerType.Corpse]: 'M5 10.5a2.5 2.5 0 1 0 .01 0M8 13h7l6-1M15 13l5 3M10 13l3 3M2 19h20',
@@ -48,6 +50,7 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.Acorns]: 'M6 10c0-3 3-5 6-5s6 2 6 5ZM7 10c0 6 2 10 5 10s5-4 5-10M12 5V3',
   [MarkerType.Breakdown]: 'M4 6h16v14H4ZM4 11h16M10 6l3 5-2 4 3 5',
   [MarkerType.Stone]: 'M4 16c0-5 4-9 9-9 4 0 7 3 7 7 0 3-2 5-5 5H7c-2 0-3-1-3-3Z',
+  [MarkerType.Salt]: 'M3 19l4-9 4 4 3-9 7 14ZM7 10v9M14 5l1 14',
   [MarkerType.Cattail]: 'M12 21v-8M12 6V3M10 6h4v7h-4ZM12 21c-1-5-4-7-7-8M12 19c1-3 3-5 6-6',
   [MarkerType.Sapling]: 'M12 21V4M12 15l-5-4M12 11l5-4M7 11V8M17 7V4M9 21h6',
   [MarkerType.RoseHip]:
@@ -69,10 +72,14 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
     'M12 21c-2 0-3-3-3-6 0-2 1-3 3-3s3 1 3 3c0 3-1 6-3 6ZM10 12C8 10 6 9 6 3M7 7.5L3 6M14 12c2-2 4-3 4-9M17 7.5L21 6',
   [MarkerType.Rabbit]:
     'M9 12C7 8 7 3 8.5 3S11 8 11 11M15 12c2-4 2-9 .5-9S13 8 13 11M12 11c-4 0-6 2-6 5s2 5 6 5 6-2 6-5-2-5-6-5ZM10 15h.01M14 15h.01',
+  [MarkerType.Ptarmigan]:
+    'M4 8l3-2a3.5 3.5 0 0 1 6 1c1 3 4 3 8 4-1 5-5 7-9 7-5 0-7-4-6-8ZM8.5 7.5h.01M11 18v3M14 17.5V21M11 12c2 2 4 2 6 1',
   [MarkerType.Wolf]: 'M4 3l4 5h8l4-5v10l-5 4-3 4-3-4-5-4ZM9 12h.01M15 12h.01',
   [MarkerType.Timberwolf]: 'M4 21c0-6 2-9 6-12V4l3 3 7-4-3 6-4 2c0 4 2 6 2 10Z',
   [MarkerType.Bear]:
     'M6 9a3 3 0 1 1 4-4M18 9a3 3 0 1 0-4-4M12 5c-5 0-7 3-7 8s3 8 7 8 7-3 7-8-2-8-7-8ZM9 11.5h.01M15 11.5h.01M10 15.5h4l-2 2Z',
+  [MarkerType.Cougar]:
+    'M5 9V4l4 2h6l4-2v5c1 6-2 11-7 11S4 15 5 9ZM9 11h.01M15 11h.01M10.5 14h3L12 15.5ZM12 15.5V17M3 14l4 .5M21 14l-4 .5',
   [MarkerType.Moose]:
     'M9 14c0-2 1-3 3-3s3 1 3 3v5c0 3-6 3-6 0ZM10 12C6 13 2 10 2 4l3 3 1-4 2 5 2 3M14 12c4 1 8-2 8-8l-3 3-1-4-2 5-2 3',
   [MarkerType.Carcass]:
@@ -80,7 +87,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.PlayerSpawn]:
     'M12 2.5a2.5 2.5 0 1 0 .01 0M8 14v-3q0-2 2-2h4q2 0 2 2v3M10 9v10M14 9v10M7 17c-6 1.5-4 4.5 5 4.5s11-3 5-4.5',
   [MarkerType.RegionTransition]: 'M12 4h7v16h-7M3 12h11M10 8l4 4-4 4',
-  [MarkerType.RopeClimb]: 'M8 3c4 3-4 6 0 9s-4 6 0 9M16.5 20V5M12.5 9l4-4 4 4',
+  [MarkerType.RopeClimb]:
+    'M8.6 8.2a4.6 7 32 1 0 .01 0M12 6.6a4.6 7 32 1 0 .01 0M15.4 5a4.6 7 32 1 0 .01 0M7 18.5q5 3.6 9 1t6-1.2',
   [MarkerType.CliffClimb]: 'M3 21h5v-6h5V9h5V3h3M7 9V3M4 6l3-3 3 3',
   [MarkerType.WeakIce]: 'M2 9h6l2 4 2-7 2 7 2-4h6M3 19q2.25-2 4.5 0t4.5 0 4.5 0 4.5 0',
   [MarkerType.Door]: 'M6 21V3h12v18M3 21h18M14.5 12h.01',
@@ -92,7 +100,8 @@ export const TYPE_ICONS: Record<MarkerType, string> = {
   [MarkerType.Machine]: 'M4 4h16v12H4ZM8 20h8M12 16v4M7.5 8h.01M7.5 12h.01M11 8h6M11 12h6',
   [MarkerType.Transmitter]:
     'M12 9v12M8 21h8M12 7a1 1 0 1 0 .01 0M8.5 11.5a5 5 0 0 1 0-7M15.5 11.5a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-13M18.5 14.5a9 9 0 0 0 0-13',
+  [MarkerType.Trader]: 'M3 8h15M14 4l4 4-4 4M21 16H6M10 12l-4 4 4 4',
 };
 
-/** The bottom end of a rope climb: the rope ending on the ground. */
-export const CLIMB_BOTTOM_ICON = 'M12 3c4 3-4 6 0 9s-4 6 0 6M4 20h16';
+/** On the bottom end of a rope climb: an arrow, turned to point at the top. */
+export const CLIMB_ARROW_ICON = 'M12 20V5M5.5 11L12 4.5l6.5 6.5';

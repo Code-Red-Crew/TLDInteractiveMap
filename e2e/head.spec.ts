@@ -23,6 +23,18 @@ test('the tab icons load', async ({ page }) => {
   }
 });
 
+test('can be put on the home screen', async ({ page }) => {
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const address = new URL(href ?? '', page.url()).href;
+  const manifest = await (await page.request.get(address)).json();
+  expect(manifest.display).toBe('standalone');
+  expect(new URL(manifest.start_url, address).pathname).toBe('/TLDInteractiveMap/');
+  for (const { src, sizes } of manifest.icons) {
+    const [width, height] = await page.evaluate(imageSize, new URL(src, address).href);
+    expect(`${width}x${height}`).toBe(sizes);
+  }
+});
+
 test('shared links have a preview with an image of the stated size', async ({ page }) => {
   await page.goto('./');
   const meta = async (property: string) =>

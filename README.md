@@ -2,13 +2,14 @@
 
 A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
 
-It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Forlorn Muskeg, Broken Railroad, Desolation Point, Coastal Highway, Timberwolf Mountain, Hushed River Valley, Blackrock, Bleak Inlet and Ash Canyon. It also has these places between them: the Ravine, Winding River, Crumbling Highway, Keeper’s Pass (South and North) and Blackrock Prison. You can:
+It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Forlorn Muskeg, Broken Railroad, Desolation Point, Coastal Highway, Timberwolf Mountain, Hushed River Valley, Blackrock, Bleak Inlet and Ash Canyon. From the Tales from the Far Territory expansion it has Forsaken Airfield, Transfer Pass, Far Range Branch Line, Sundered Pass and Zone of Contamination. It also has these places between them: the Ravine, Winding River, Crumbling Highway, Keeper’s Pass (South and North) and Blackrock Prison. You can:
 
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
 - show only what you need, such as shelter, loot or hunting; the site remembers it
 - look inside buildings, huts and vehicles, floor by floor
 - see what a container can hold, and how likely, for each difficulty
 - search for a place, or for an item to see which containers can hold it
+- start on a world map that shows how the regions are connected
 - follow the exits of a region to the next map
 - see all the spots where the game can put a random item
 - tick off what you have found, separately for each run
@@ -65,13 +66,14 @@ src/utils/            Pure helper functions
 
 ESLint reports hardcoded text, enums and constants that are outside their folders.
 
-The site can be installed and works without internet. A service worker stores the site itself; maps are stored when the player chooses them under "Offline maps". There is no service worker in `npm run dev`; use `npm run build` and `npm run preview` to try that.
+The site can be put on the home screen of a phone like an app (`public/manifest.webmanifest`), but it needs internet. It once stored itself with a service worker; `public/sw.js` removes that copy from the browsers that still have it, so do not delete the file.
 
 ## Map data
 
 The markers of the regions, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
 
 - `markers` and `places` in `src/data/regions/*.json`
+- `src/data/world.json`, `public/world.webp` and `public/world-small.webp`, the world map
 - `src/data/interiors/`
 - `src/data/loot.json`
 - `public/interiors/`
@@ -86,7 +88,7 @@ If a marker is missing or wrong, open an issue with the "Marker correction" form
 
 `image.width` and `image.height` set the size that marker positions are measured in. A marker's `x` and `y` are pixels from the top-left corner at that size. Do not change the size or the crop of a published map: the markers, routes and areas that players added would move.
 
-A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB.
+A large map can also have `image.tiles`, a square grid of SVG files shown when zoomed in. The tiles must divide the image exactly, and the WebP then only needs half the width. With `image.heights`, players can switch off the colours for the height of the land: `src` is a picture of only those colours, shown behind see-through tiles, and `plainMap` is the whole map without them. `node design/render-map.mjs <map.svg> <map.webp> <width>` makes the WebP from an SVG. Each file can be at most 5 MB.
 
 `vite.regionData.ts` splits the data when the site is built. The page starts with a short list of the regions; the markers and interiors of a region are loaded when it is opened, and the search has an index of its own. Files of a map get a version in their address, so a changed one is always loaded again.
 

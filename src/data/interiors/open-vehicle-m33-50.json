@@ -1,0 +1,123 @@
+{
+  "id": "open-vehicle-m33-50",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m33-50/ground.svg",
+        "width": 307,
+        "height": 667
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "clothing-m321-452",
+          "type": "clothing",
+          "name": "Coat",
+          "description": "1 of: Expedition Parka, Light Shell, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Urban Parka.",
+          "x": 219,
+          "y": 559
+        },
+        {
+          "id": "container-m315-479",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "spots",
+            "group": "33935a97",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "loot": "back-pack-63cb3d",
+          "x": 244,
+          "y": 419
+        },
+        {
+          "id": "fire-and-light-m346-470",
+          "type": "fire-and-light",
+          "name": "Marine Flare",
+          "random": {
+            "kind": "spots",
+            "group": "00bcf599",
+            "of": 8,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 94,
+          "y": 470
+        },
+        {
+          "id": "fire-and-light-m339-488",
+          "type": "fire-and-light",
+          "name": "Miner's Flashlight",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "63a2f8bc",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 125,
+          "y": 378
+        },
+        {
+          "id": "food-m341-502",
+          "type": "food",
+          "name": "Go! Energy Drink",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 114,
+          "y": 309
+        },
+        {
+          "id": "food-m315-522",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 75,
+          "x": 236,
+          "y": 203
+        },
+        {
+          "id": "medicine-m339-503",
+          "type": "medicine",
+          "name": "First aid",
+          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "chance": 75,
+          "x": 124,
+          "y": 303
+        },
+        {
+          "id": "tool-m337-513",
+          "type": "tool",
+          "name": "Prybar",
+          "x": 133,
+          "y": 256
+        },
+        {
+          "id": "tool-m339-538",
+          "type": "tool",
+          "name": "Mountaineering Rope",
+          "x": 118,
+          "y": 129
+        }
+      ]
+    }
+  ]
+}

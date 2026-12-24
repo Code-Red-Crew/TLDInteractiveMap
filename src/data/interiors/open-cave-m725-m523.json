@@ -1,0 +1,829 @@
+{
+  "id": "open-cave-m725-m523",
+  "pixelsPerMetre": 25,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-cave-m725-m523/ground.svg",
+        "width": 1288,
+        "height": 1131
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m7288-m5122",
+          "type": "bed",
+          "name": "Bed",
+          "random": {
+            "kind": "spots",
+            "group": "caa67e48",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "x": 442,
+          "y": 431
+        },
+        {
+          "id": "bed-m7278-m5098",
+          "type": "bed",
+          "name": "Bed",
+          "random": {
+            "kind": "spots",
+            "group": "caa67e48",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "x": 467,
+          "y": 371
+        },
+        {
+          "id": "campfire-m7269-m5114",
+          "type": "campfire",
+          "name": "Campfire",
+          "random": {
+            "kind": "spots",
+            "group": "caa67e48",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "x": 491,
+          "y": 410
+        },
+        {
+          "id": "clothing-m7344-m5185",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "random": {
+            "kind": "layouts",
+            "group": "2a8430de",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 303,
+          "y": 587
+        },
+        {
+          "id": "clothing-m7286-m5135",
+          "type": "clothing",
+          "name": "Socks",
+          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "random": {
+            "kind": "layouts",
+            "group": "2a8430de",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 447,
+          "y": 462
+        },
+        {
+          "id": "clothing-m7241-m5119",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "random": {
+            "kind": "layouts",
+            "group": "2a8430de",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 559,
+          "y": 423
+        },
+        {
+          "id": "coal-m7203-m5174",
+          "type": "coal",
+          "name": "Coal",
+          "description": "Scatter spot: 3-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "x": 655,
+          "y": 561
+        },
+        {
+          "id": "container-m7323-m5181",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "62039539",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "metal-box-7a6ab9",
+          "x": 356,
+          "y": 577
+        },
+        {
+          "id": "container-m7302-m5119",
+          "type": "container",
+          "name": "First Aid Kit",
+          "random": {
+            "kind": "layouts",
+            "group": "62039539",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "loot": "first-aid-kit-990feb",
+          "x": 406,
+          "y": 423
+        },
+        {
+          "id": "container-m7247-m5101",
+          "type": "container",
+          "name": "Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "62039539",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "back-pack-dce8fc",
+          "x": 546,
+          "y": 377
+        },
+        {
+          "id": "corpse-m7337-m5177",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "983c2cda",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-80406f",
+          "x": 320,
+          "y": 568
+        },
+        {
+          "id": "corpse-m7275-m5098",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "983c2cda",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-80406f",
+          "x": 474,
+          "y": 369
+        },
+        {
+          "id": "corpse-m7033-m5069",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "983c2cda",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "human-corpse-80406f",
+          "x": 1080,
+          "y": 297
+        },
+        {
+          "id": "door-m7004-m5031",
+          "type": "door",
+          "name": "Way out",
+          "x": 1153,
+          "y": 203
+        },
+        {
+          "id": "fire-and-light-m7296-m5133",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare, Torch.",
+          "random": {
+            "kind": "layouts",
+            "group": "eea2b287",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 421,
+          "y": 457
+        },
+        {
+          "id": "fire-and-light-m7262-m5128",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare, Torch.",
+          "random": {
+            "kind": "layouts",
+            "group": "eea2b287",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 508,
+          "y": 445
+        },
+        {
+          "id": "fire-and-light-m7280-m5127",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "random": {
+            "kind": "layouts",
+            "group": "75d013a5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 463,
+          "y": 444
+        },
+        {
+          "id": "fire-and-light-m7113-m5116",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare, Torch.",
+          "random": {
+            "kind": "layouts",
+            "group": "eea2b287",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 879,
+          "y": 416
+        },
+        {
+          "id": "fire-and-light-m7266-m5103",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "random": {
+            "kind": "layouts",
+            "group": "75d013a5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 496,
+          "y": 383
+        },
+        {
+          "id": "fire-and-light-m7254-m5099",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "random": {
+            "kind": "layouts",
+            "group": "75d013a5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 528,
+          "y": 373
+        },
+        {
+          "id": "food-m7278-m5132",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "random": {
+            "kind": "layouts",
+            "group": "8c2cfdab",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 468,
+          "y": 455
+        },
+        {
+          "id": "food-m7247-m5115",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "random": {
+            "kind": "layouts",
+            "group": "8c2cfdab",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 546,
+          "y": 413
+        },
+        {
+          "id": "food-m7248-m5113",
+          "type": "food",
+          "name": "Drink",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "random": {
+            "kind": "layouts",
+            "group": "8c2cfdab",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 543,
+          "y": 407
+        },
+        {
+          "id": "food-m7247-m5107",
+          "type": "food",
+          "name": "Food",
+          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "random": {
+            "kind": "layouts",
+            "group": "8c2cfdab",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 544,
+          "y": 394
+        },
+        {
+          "id": "knife-m7262-m5104",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e9c18b5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 507,
+          "y": 386
+        },
+        {
+          "id": "knife-m7281-m5093",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1e9c18b5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 460,
+          "y": 358
+        },
+        {
+          "id": "stone-m7205-m5176",
+          "type": "stone",
+          "name": "Stone",
+          "description": "Scatter spot: 3-6 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "x": 649,
+          "y": 566
+        },
+        {
+          "id": "supplies-m7337-m5177",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "983c2cda",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 320,
+          "y": 568
+        },
+        {
+          "id": "supplies-m7292-m5136",
+          "type": "supplies",
+          "name": "Mixed items",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "random": {
+            "kind": "layouts",
+            "group": "4de65827",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 433,
+          "y": 465
+        },
+        {
+          "id": "supplies-m7061-m5118",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "random": {
+            "kind": "layouts",
+            "group": "df27a172",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 1010,
+          "y": 421
+        },
+        {
+          "id": "supplies-m7281-m5116",
+          "type": "supplies",
+          "name": "Mixed items",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "random": {
+            "kind": "layouts",
+            "group": "4de65827",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 461,
+          "y": 416
+        },
+        {
+          "id": "supplies-m7243-m5113",
+          "type": "supplies",
+          "name": "Mixed items",
+          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "random": {
+            "kind": "layouts",
+            "group": "4de65827",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 554,
+          "y": 407
+        },
+        {
+          "id": "supplies-m7292-m5109",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "random": {
+            "kind": "layouts",
+            "group": "82aee69f",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 433,
+          "y": 397
+        },
+        {
+          "id": "supplies-m7033-m5069",
+          "type": "supplies",
+          "name": "Crow Feather",
+          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "random": {
+            "kind": "spots",
+            "group": "983c2cda",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 1080,
+          "y": 297
+        },
+        {
+          "id": "tool-m7276-m5133",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "layouts",
+            "group": "1e9c18b5",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 472,
+          "y": 457
+        },
+        {
+          "id": "tool-m7265-m5108",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "random": {
+            "kind": "spots",
+            "group": "caa67e48",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            }
+          },
+          "x": 499,
+          "y": 395
+        },
+        {
+          "id": "wood-m7061-m5115",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "df27a172",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 1009,
+          "y": 413
+        },
+        {
+          "id": "wood-m7292-m5107",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "82aee69f",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 432,
+          "y": 391
+        },
+        {
+          "id": "wood-m7258-m5096",
+          "type": "wood",
+          "name": "Fir Firewood",
+          "description": "Up to 2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "70a17205",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "chance": {
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 518,
+          "y": 364
+        },
+        {
+          "id": "wood-m7260-m5094",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "random": {
+            "kind": "layouts",
+            "group": "70a17205",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 511,
+          "y": 361
+        }
+      ]
+    }
+  ]
+}

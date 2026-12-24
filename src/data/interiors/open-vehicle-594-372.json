@@ -1,0 +1,102 @@
+{
+  "id": "open-vehicle-594-372",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-594-372/ground.svg",
+        "width": 541,
+        "height": 880
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-5943-3724",
+          "type": "bed",
+          "name": "Bed",
+          "x": 275,
+          "y": 440
+        },
+        {
+          "id": "clothing-5925-3716",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "chance": 40,
+          "x": 186,
+          "y": 441
+        },
+        {
+          "id": "container-5939-3715",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-trunk-4675a7",
+          "x": 244,
+          "y": 473
+        },
+        {
+          "id": "corpse-5931-3689",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-80406f",
+          "x": 184,
+          "y": 555
+        },
+        {
+          "id": "fire-and-light-5914-3716",
+          "type": "fire-and-light",
+          "name": "Mixed items",
+          "description": "1 of: Cloth, Flare, Flare Shell, Hunting Knife, Marine Flare, Revolver Cartridge.",
+          "chance": 40,
+          "x": 133,
+          "y": 426
+        },
+        {
+          "id": "food-5923-3717",
+          "type": "food",
+          "name": "Snack bar",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "chance": 40,
+          "x": 179,
+          "y": 430
+        },
+        {
+          "id": "hatchet-5935-3683",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "7331fc67",
+            "of": 8,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 201,
+          "y": 587
+        },
+        {
+          "id": "medicine-5926-3711",
+          "type": "medicine",
+          "name": "Mixed items",
+          "description": "1 of: Antibiotics, Bandage, Emergency Stim, Go! Energy Drink, Painkillers, Summit Soda, Water Bottle.",
+          "chance": 40,
+          "x": 182,
+          "y": 468
+        },
+        {
+          "id": "supplies-5926-3682",
+          "type": "supplies",
+          "name": "Survive the Outdoors!",
+          "x": 156,
+          "y": 580
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { existsSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { MAX_IMAGE_FILE_BYTES } from '../constants/offline';
+import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
 import { allTileSrcs } from '../utils/tiles';
 import { allRegions as regions } from './allFiles';
 import { regionSchema } from './schema';
@@ -16,6 +16,12 @@ test.each(regions)('$name: map image exists', ({ image }) => {
 
 test.each(regions)('$name: map image is small enough to load on a phone', ({ image }) => {
   expect(statSync(`public/${image.src}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
+});
+
+test.each(regions)('$name: the heights and the map without them exist', ({ image }) => {
+  for (const src of [image.heights?.src, image.heights?.plainMap]) {
+    expect(existsSync(`public/${src}`), src).toBe(true);
+  }
 });
 
 test.each(regions.filter(({ image }) => image.tiles))(

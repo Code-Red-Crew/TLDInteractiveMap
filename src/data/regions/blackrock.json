@@ -3,6 +3,10 @@
   "name": "Blackrock",
   "image": {
     "src": "maps/blackrock.webp",
+    "heights": {
+      "src": "maps/blackrock/heights.webp",
+      "plainMap": "maps/blackrock/plain.webp"
+    },
     "width": 3800,
     "height": 3800,
     "tiles": {
@@ -10914,7 +10918,7 @@
     {
       "id": "vehicle-m343-m906",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Truck",
       "x": 1321,
       "y": 3422
     },
@@ -10945,14 +10949,14 @@
     {
       "id": "vehicle-m529-m506",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Truck",
       "x": 1014,
       "y": 2764
     },
     {
       "id": "vehicle-218-m445",
       "type": "vehicle",
-      "name": "Vehicle",
+      "name": "Truck",
       "x": 2243,
       "y": 2663
     },
@@ -10991,7 +10995,7 @@
     {
       "id": "vehicle-m589-324",
       "type": "vehicle",
-      "name": "Truck",
+      "name": "Railway truck",
       "interior": "open-vehicle-m589-324",
       "x": 916,
       "y": 1398
@@ -10999,7 +11003,7 @@
     {
       "id": "vehicle-m434-430",
       "type": "vehicle",
-      "name": "Truck",
+      "name": "Railway truck",
       "interior": "open-vehicle-m434-430",
       "x": 1172,
       "y": 1224
@@ -13771,6 +13775,322 @@
       "interior": "open-vehicle-m839-m446",
       "x": 505,
       "y": 2666
+    },
+    {
+      "id": "cougar-327-m134",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 120 m radius. Up to 1 at once. Its territory at threat level 3. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 2423,
+      "y": 2153
+    },
+    {
+      "id": "cougar-m647-346",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 2. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 822,
+      "y": 1362
+    },
+    {
+      "id": "cougar-898-765",
+      "type": "cougar",
+      "name": "Cougar territory",
+      "description": "Spawn area, 100 m radius. Up to 1 at once. Its territory at threat level 1. The first cougar comes after this many days: 100-125 in Pilgrim; 30-33 in Voyageur; 20-23 in Stalker; 10-12 in Interloper; 5-7 in Misery.",
+      "modes": ["voyageur", "stalker", "interloper", "misery"],
+      "expansion": true,
+      "x": 3362,
+      "y": 672
+    },
+    {
+      "id": "ptarmigan-331-m372",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 2430,
+      "y": 2544
+    },
+    {
+      "id": "ptarmigan-m51-m140",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 7 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 60,
+        "voyageur": 60,
+        "stalker": 90,
+        "interloper": 90,
+        "misery": 90
+      },
+      "x": 1801,
+      "y": 2162
+    },
+    {
+      "id": "ptarmigan-618-m81",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 2901,
+      "y": 2064
+    },
+    {
+      "id": "ptarmigan-992-63",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 50,
+        "voyageur": 50,
+        "stalker": 75,
+        "interloper": 75,
+        "misery": 75
+      },
+      "x": 3517,
+      "y": 1827
+    },
+    {
+      "id": "ptarmigan-m910-286",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 70,
+        "voyageur": 70,
+        "stalker": 100,
+        "interloper": 100,
+        "misery": 100
+      },
+      "x": 389,
+      "y": 1460
+    },
+    {
+      "id": "ptarmigan-817-340",
+      "type": "ptarmigan",
+      "name": "Ptarmigans",
+      "description": "Spawn area, 8 m radius. Most at once: 4 in Stalker, Interloper, Misery; 5 in Voyageur; 6 in Pilgrim.",
+      "expansion": true,
+      "chance": {
+        "pilgrim": 70,
+        "voyageur": 70,
+        "stalker": 100,
+        "interloper": 100,
+        "misery": 100
+      },
+      "x": 3230,
+      "y": 1372
+    },
+    {
+      "id": "supplies-m589-m488",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "expansion": true,
+      "x": 916,
+      "y": 2734
+    },
+    {
+      "id": "supplies-m583-m478-2",
+      "type": "supplies",
+      "name": "Wires",
+      "expansion": true,
+      "x": 925,
+      "y": 2717
+    },
+    {
+      "id": "supplies-m585-m478",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "description": "2 of them here.",
+      "expansion": true,
+      "x": 923,
+      "y": 2717
+    },
+    {
+      "id": "supplies-m557-m467",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "expansion": true,
+      "x": 969,
+      "y": 2699
+    },
+    {
+      "id": "supplies-m554-m466",
+      "type": "supplies",
+      "name": "Scrap Metal",
+      "expansion": true,
+      "x": 973,
+      "y": 2698
+    },
+    {
+      "id": "supplies-900-m95",
+      "type": "supplies",
+      "name": "Wires",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "aa58f168",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 3365,
+      "y": 2087
+    },
+    {
+      "id": "supplies-m804-417",
+      "type": "supplies",
+      "name": "Wires",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "aa58f168",
+        "of": 3,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 563,
+      "y": 1246
+    },
+    {
+      "id": "supplies-m805-418",
+      "type": "supplies",
+      "name": "Replacement Fuse",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "02f88764",
+        "of": 4,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 562,
+      "y": 1244
+    },
+    {
+      "id": "supplies-m799-419",
+      "type": "supplies",
+      "name": "Replacement Fuse",
+      "expansion": true,
+      "random": {
+        "kind": "spots",
+        "group": "02f88764",
+        "of": 4,
+        "counts": {
+          "pilgrim": 3,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "x": 571,
+      "y": 1243
+    },
+    {
+      "id": "supply-cache-m289-m427",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-tools-5fb58f",
+      "x": 1409,
+      "y": 2633
+    },
+    {
+      "id": "supply-cache-343-m359",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Hunting Rifle (only in Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-tools-34c2ac",
+      "x": 2450,
+      "y": 2523
+    },
+    {
+      "id": "supply-cache-m978-m323",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-tools-dd575a",
+      "x": 276,
+      "y": 2462
+    },
+    {
+      "id": "supply-cache-670-174",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-empty-e0b8dc",
+      "x": 2988,
+      "y": 1644
+    },
+    {
+      "id": "supply-cache-m586-249",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-empty-e0b8dc",
+      "x": 921,
+      "y": 1521
+    },
+    {
+      "id": "supply-cache-782-348",
+      "type": "supply-cache",
+      "name": "Supply Cache",
+      "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Wood Matches (Interloper, Misery). Always holds: Technical Balaclava (Pilgrim, Voyageur, Stalker).",
+      "expansion": true,
+      "loot": "cache-trackable-hidden-int-tools-e10942",
+      "x": 3172,
+      "y": 1358
+    },
+    {
+      "id": "transmitter-m557-m478",
+      "type": "transmitter",
+      "name": "Transmitter",
+      "description": "Broken until it is repaired. Needs: 1 Battery, 2 Wires, 3 Fuses, 5 Metal Parts.",
+      "expansion": true,
+      "x": 970,
+      "y": 2718
     }
   ],
   "places": [
