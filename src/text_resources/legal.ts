@@ -91,6 +91,13 @@ const sections: readonly LegalSection[] = [
     links: [{ label: 'Privacy policy of Google', href: 'https://policies.google.com/privacy' }],
   },
   {
+    title: 'Donations',
+    paragraphs: [
+      'You can support the map with a donation in crypto. It is voluntary, and you get nothing in return: the whole map is free for everyone.',
+      'You send a donation from your own wallet, not through this site. The site only shows our address and does not learn whether you donate. Payments are public on the blockchain: anyone, including us, can see the address you send from, the amount and the time, and nobody can delete them.',
+    ],
+  },
+  {
     title: 'Why we may do this, and your rights',
     paragraphs: [
       'Where the GDPR or a similar law applies, we rely on our legitimate interest in keeping the site safe, seeing whether it is used and works well, and answering feedback. You do not have to give us any data to use the map. There is no profiling and there are no automated decisions about you.',
@@ -119,7 +126,7 @@ export const legalText = {
   title: 'Privacy and legal notice',
   description:
     'What TLD Interactive Map saves in your browser, how visits are counted, and who runs the site.',
-  updated: 'Last updated: 23 December 2026',
+  updated: 'Last updated: 25 December 2026',
   back: 'Open the map',
   disclaimer:
     'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',

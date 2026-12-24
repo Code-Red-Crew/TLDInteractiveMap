@@ -22,6 +22,8 @@ Everything you add is saved in your browser. Use Backup on the site to keep a co
 
 Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://code-red-crew.github.io/TLDInteractiveMap/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
 
+The site shows a wallet address for voluntary donations. It is in `src/constants/donations.ts`; `public/donation-qr.png` holds the same address, so always change both together.
+
 ## Getting started
 
 You need Node.js 24 or newer.

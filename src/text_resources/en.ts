@@ -304,6 +304,20 @@ export const en = {
     openForm: 'Open the form',
     offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
   },
+  donation: {
+    question: 'Like the map?',
+    open: 'support it',
+    title: 'Support the map',
+    hint: 'The map is free and stays free. A donation is a voluntary thank-you to the fans who make it, and unlocks nothing. It does not go to Hinterland Studio.',
+    accepted: (coins: readonly string[], networks: readonly string[]) =>
+      `Accepted coins: ${coins.join(', ')}. Use one of these networks: ${networks.join(', ')}.`,
+    qrCode: 'QR code of the wallet address',
+    copy: 'Copy address',
+    copied: 'Copied. Compare the first and last characters after you paste it.',
+    copyFailed: 'Could not copy the address. Select the text instead.',
+    warning:
+      'Do not send on other networks, such as Tron or Solana: the coins may be lost. Payments cannot be taken back.',
+  },
   save: {
     title: 'Your game save',
     open: 'Choose file (no auto-update)',

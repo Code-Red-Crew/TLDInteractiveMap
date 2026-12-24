@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
+import { DonationDialog } from './DonationDialog';
 import { FeedbackDialog } from './FeedbackDialog';
 import { DrawingEditor } from '../editor/DrawingEditor';
 import { MapToolbar } from '../editor/MapToolbar';
@@ -25,7 +26,6 @@ import { AboutMap } from '../sidebar/AboutMap';
 import { BuildingTitle } from '../sidebar/BuildingTitle';
 import { ConnectionsLine } from '../sidebar/ConnectionsLine';
 import { DrawingList } from '../sidebar/DrawingList';
-import { FeedbackLine } from '../sidebar/FeedbackLine';
 import { FoundProgress } from '../sidebar/FoundProgress';
 import { IconSizeSelect } from '../sidebar/IconSizeSelect';
 import { MapBrightnessSelect } from '../sidebar/MapBrightnessSelect';
@@ -40,6 +40,7 @@ import { RegionSelect } from '../sidebar/RegionSelect';
 import { SaveField } from '../sidebar/SaveField';
 import { SidebarNav } from '../sidebar/SidebarNav';
 import { Sidebar } from '../sidebar/Sidebar';
+import { ActionLine } from '../ui/ActionLine';
 import { Dialog } from '../ui/Dialog';
 import { WorldButton } from '../world/WorldButton';
 import { LineIcon } from '../ui/LineIcon';
@@ -146,6 +147,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const [shareOpen, setShareOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [donationOpen, setDonationOpen] = useState(false);
   // Always the same function; see `MarkerPopup`.
   const openFeedback = useCallback(() => setFeedbackOpen(true), []);
   const outdoorTypes = useTypeFilter('outdoor');
@@ -547,7 +549,16 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             onChange={(mapBrightness) => changeSettings({ mapBrightness })}
           />
         </SidebarFold>
-        <FeedbackLine onOpen={openFeedback} />
+        <ActionLine
+          question={text.feedback.question}
+          action={text.feedback.open}
+          onAction={openFeedback}
+        />
+        <ActionLine
+          question={text.donation.question}
+          action={text.donation.open}
+          onAction={() => setDonationOpen(true)}
+        />
         <SidebarFold {...fold(SidebarSection.About, text.sidebar.about)}>
           <AboutMap
             description={page.description}
@@ -753,6 +764,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         place={feedbackPlace(region, selected, inside)}
         onClose={() => setFeedbackOpen(false)}
       />
+      <DonationDialog open={donationOpen} onClose={() => setDonationOpen(false)} />
       <RunsDialog
         open={runsOpen}
         runs={runs}

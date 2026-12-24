@@ -654,15 +654,19 @@ input[type='checkbox']:checked {
   font-size: 0.85rem;
 }
 
-.save-steps code {
+.save-steps code,
+.donation code {
   display: block;
-  margin: 0.3rem 0;
   background: var(--ink-deep);
   padding: 0.4rem 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   overflow-wrap: anywhere;
   user-select: all;
+}
+
+.save-steps code {
+  margin: 0.3rem 0;
 }
 
 .save-field .save-drop {
@@ -1403,6 +1407,16 @@ dialog h2 {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.donation img {
+  justify-self: center;
+  box-sizing: content-box;
+  max-width: calc(100% - 3.5rem);
+  height: auto;
+  /* Cameras only find the code with a light margin around it, four of its squares wide. */
+  padding: 1.75rem;
+  background: #fff;
 }
 
 /* An empty line for messages takes no room. */
