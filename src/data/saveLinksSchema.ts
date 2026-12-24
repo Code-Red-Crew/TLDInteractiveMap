@@ -46,6 +46,8 @@ const markerLinksSchema = z.record(z.string(), z.array(savedObjectSchema).min(1)
 export const saveLinksFileSchema = z.strictObject({
   /** The game's name of the region. */
   scene: z.string().min(1),
+  /** Where the map lies in the scene: its left and top edge in metres (x and z), and its scale. */
+  map: z.strictObject({ left: z.number(), top: z.number(), pixelsPerMetre: z.number().positive() }),
   markers: markerLinksSchema,
   /**
    * By marker id: the buildings and caves behind a loading screen. They are scenes of their own, which a save only has
@@ -64,5 +66,6 @@ export const saveLinksSchema = saveLinksFileSchema.extend({
 
 export type SaveLinks = z.infer<typeof saveLinksSchema>;
 export type SavedBuilding = SaveLinks['buildings'][string];
+export type SavedMap = SaveLinks['map'];
 export type MarkerLinks = SaveLinks['markers'];
 export type SavedObject = z.infer<typeof savedObjectSchema>;

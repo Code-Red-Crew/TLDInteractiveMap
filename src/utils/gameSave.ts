@@ -32,6 +32,8 @@ export interface SavedScene {
    * player moved away are not there either, whatever they are.
    */
   objects: ReadonlyMap<string, SpotState>;
+  /** What still lies at each place where the game scattered things, by the id of the place. */
+  scattered: ReadonlyMap<string, readonly SavedPosition[]>;
   /** Id of a door -> its id in this run, which names the scene behind it. */
   doors: ReadonlyMap<string, string>;
   /** Other scenes of the same building that the player was in, by their name. */
@@ -47,30 +49,50 @@ const itemName = (prefab: string) =>
 
 const hereIf = (isThere: boolean) => (isThere ? SpotState.Here : SpotState.Gone);
 
-/** See `SavedScene.objects`. */
-function savedObjects(saved: z.infer<typeof savedSceneSchema>): Map<string, SpotState> {
-  const breakDowns = saved.m_BreakDownObjectsSerialized.strings;
-  const broken = breakDowns.filter((one) => one.m_HasBeenBrokenDown);
+/** See `SavedScene.scattered`. */
+function scatteredThings(saved: z.infer<typeof savedSceneSchema>): Map<string, SavedPosition[]> {
+  const broken = saved.m_BreakDownObjectsSerialized.strings.filter(
+    (one) => one.m_HasBeenBrokenDown,
+  );
   const isBroken = ([x, y, z]: readonly [number, number, number]) =>
     broken.some(
       ({ m_Position: at }) => Math.hypot(at[0] - x, at[1] - y, at[2] - z) < SAME_THING_METRES,
     );
+  return new Map(
+    saved.m_RadialObjectSpawnersSerialized.strings
+      // Without an id it was scattered around something that died, and is no spot of the map.
+      .filter(({ m_Guid }) => m_Guid !== '')
+      .map((one) => [
+        one.m_Guid,
+        one.m_SpawnedObjectPositions.flatMap((at, index) =>
+          isBroken(at)
+            ? []
+            : [{ name: itemName(one.m_SpawnedPrefabNames[index] ?? ''), x: at[0], z: at[2] }],
+        ),
+      ]),
+  );
+}
+
+/** See `SavedScene.objects`. */
+function savedObjects(
+  saved: z.infer<typeof savedSceneSchema>,
+  scattered: SavedScene['scattered'],
+): Map<string, SpotState> {
   const objects = new Map([
     ...saved.m_PlacementListSerialized.flatMap(({ m_Guid, m_State }): [string, SpotState][] => {
       const state = PLACEMENT_STATES[m_State ?? ''];
       return state ? [[m_Guid, state]] : [];
     }),
-    ...saved.m_RadialObjectSpawnersSerialized.strings.map((one): [string, SpotState] => [
-      one.m_Guid,
-      hereIf(!one.m_SpawnedObjectPositions.every(isBroken)),
-    ]),
+    ...[...scattered].map(([id, left]): [string, SpotState] => [id, hereIf(left.length > 0)]),
   ]);
   const add = (id: string, isThere: boolean) => {
     // Something that is there can still have been moved away.
     if (!isThere || !objects.has(id)) objects.set(id, hereIf(isThere));
   };
   for (const one of saved.m_HarvestablesSerialized.strings) add(one.m_Guid, !one.m_Harvested);
-  for (const one of breakDowns) add(one.m_Guid, !one.m_HasBeenBrokenDown);
+  for (const one of saved.m_BreakDownObjectsSerialized.strings) {
+    add(one.m_Guid, !one.m_HasBeenBrokenDown);
+  }
   for (const one of saved.m_BodyHarvestManagerSerialized.m_SerializedBodyHarvests) {
     add(one.m_Guid, true);
   }
@@ -117,6 +139,7 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
     picks.set(pick.m_PDID, [...group, { name: pick.m_ObjectName, x, z }]);
   }
 
+  const scattered = scatteredThings(saved);
   return {
     containers: new Map(
       saved.m_ContainerManagerSerialized.m_SerializedContainers.map((one) => {
@@ -141,7 +164,8 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
       return wasTaken ? [] : [{ name: itemName(item.m_PrefabName), x, z }];
     }),
     picks,
-    objects: savedObjects(saved),
+    scattered,
+    objects: savedObjects(saved, scattered),
     doors: new Map(
       saved.m_LoadSceneTriggersSerialized.strings.map((door) => [door.m_GameGuid, door.m_GUID]),
     ),

@@ -75,8 +75,7 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
   await expect(card).not.toContainText(text.save.states[SpotState.LeftOut]);
 });
 
-test('stones that were picked up are not there', async ({ page }) => {
-  await expectMarkers(page, region.markers.length);
+test('stones are shown where they lie, until they are picked up', async ({ page }) => {
   const withStones = (left: number[]) =>
     sampleSave({
       scene: links.scene,
@@ -84,15 +83,23 @@ test('stones that were picked up are not there', async ({ page }) => {
       items: [{ name: 'Rifle', x: 40, z: 50 }],
       scatter: { 'stones-1': left },
     });
-  await inSidebar(page, async () => {
-    await openSave(page, withStones([5]));
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(5, 0));
-  });
+  const openWith = (left: number[], button: string, counts: string) =>
+    inSidebar(page, async () => {
+      await openSave(page, withStones(left), button);
+      await expect(panel(page).getByRole('status')).toHaveText(counts);
+    });
+
+  // Instead of the marker of their area.
+  await openWith([20, 40], text.save.open, text.save.counts(6, 0));
+  await expectMarkers(page, region.markers.length + 1);
+  // By link: on a phone the two are one group.
+  await page.goto(selectionSearch(region.id, 'flat-stones~200~0'));
+  await expect(page.locator('.marker-details')).toContainText(text.save.states[SpotState.Here]);
+  await page.keyboard.press('Escape');
+
+  await openWith([40], text.save.refresh, text.save.counts(5, 0));
   await expectMarkers(page, region.markers.length);
-  await inSidebar(page, async () => {
-    await openSave(page, withStones([]), text.save.refresh);
-    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(4, 1));
-  });
+  await openWith([], text.save.refresh, text.save.counts(4, 1));
   await expectMarkers(page, region.markers.length - 1);
 });
 

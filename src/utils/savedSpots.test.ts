@@ -225,7 +225,12 @@ test('buildings with one plan each get their own things', () => {
   };
   const interiors = new Map([['cabin', { id: 'cabin', pixelsPerMetre: 1, floors: [floor] }]]);
   const indoors = new Map([['a', new Map([['box', { state: SpotState.Gone }]])]]);
-  const saved = { spots: new Map(), indoors, unvisited: new Set(['b']) };
+  const saved = {
+    spots: new Map(),
+    indoors,
+    scattered: new Map(),
+    unvisited: new Set(['b']),
+  };
   const inRun = regionInRun({ markers: [a, b], interiors }, saved, true);
   const counts = inRun.markers.map(
     ({ interior = '' }) => inRun.interiors.get(interior)?.floors[0]?.markers.length,
@@ -244,7 +249,7 @@ test('finds the containers with nothing in them', () => {
     ['gone', { state: SpotState.LeftOut }],
   ]);
   const indoors = new Map([['hut', new Map([['drawer', holding([])]])]]);
-  const found = emptyContainers({ spots, indoors, unvisited: new Set() });
+  const found = emptyContainers({ spots, indoors, scattered: new Map(), unvisited: new Set() });
   expect([...found]).toEqual(['empty', 'hut/drawer']);
 });
 

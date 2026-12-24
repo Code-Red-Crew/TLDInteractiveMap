@@ -96,6 +96,8 @@ export const savedSceneSchema = z.object({
       m_Guid: z.string().default(''),
       /** Without what was picked up, but with what was broken down. */
       m_SpawnedObjectPositions: z.array(z.tuple([z.number(), z.number(), z.number()])).default([]),
+      /** Of the things at these positions, in the same order. */
+      m_SpawnedPrefabNames: z.array(z.string()).default([]),
     }),
   ),
   /** What the player can move. */

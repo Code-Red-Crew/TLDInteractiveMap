@@ -1,3 +1,4 @@
+import type { Marker } from '../data/schema';
 import type { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 
@@ -18,8 +19,18 @@ export interface SavedRegion {
   spots: SavedSpots;
   /** Of the things inside: by the id of the building's marker, and then by their id in the interior. */
   indoors: ReadonlyMap<string, SavedSpots>;
+  /** By the id of the marker of an area where the game scattered things. */
+  scattered: ReadonlyMap<string, ScatteredPieces>;
   /** Ids of the buildings that the player was never inside, so that the save knows nothing of them. */
   unvisited: ReadonlySet<string>;
+}
+
+/** The things that lie in an area, such as each of its sticks. They take the place of the area's marker. */
+export interface ScatteredPieces {
+  /** Each where it lies. */
+  pieces: readonly Marker[];
+  /** False: the game did not scatter everything yet, so the marker of the area stays too. */
+  isAll: boolean;
 }
 
 export type SavedSpots = ReadonlyMap<string, SavedSpot>;

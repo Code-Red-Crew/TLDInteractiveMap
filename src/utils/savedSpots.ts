@@ -14,7 +14,10 @@ import { isInMode } from './markers';
 const isNear = (a: SavedPosition, b: SavedPosition, metres: number) =>
   a.name === b.name && Math.hypot(a.x - b.x, a.z - b.z) <= metres;
 
-const firstOf = <T>(ids: readonly string[], values: ReadonlyMap<string, T>): T | undefined => {
+export const firstOf = <T>(
+  ids: readonly string[],
+  values: ReadonlyMap<string, T>,
+): T | undefined => {
   const id = ids.find((one) => values.has(one));
   return id === undefined ? undefined : values.get(id);
 };
@@ -32,10 +35,10 @@ interface MarkerFacts {
  * The game does not save a container that is not there: its chance left it out, or it is only for players who cheated
  * death.
  */
-function savedObject(
+export function savedObject(
   { scene, container, item, oneOf, plant, breakDown, scatter, carcass, picks }: SavedObject,
   building: SavedScene,
-  { hasChance, isAlwaysSaved }: MarkerFacts,
+  { hasChance, isAlwaysSaved }: MarkerFacts = { hasChance: false, isAlwaysSaved: false },
 ): SavedSpot | undefined {
   const saved = scene === undefined ? building : building.behind?.get(scene);
   if (!saved) return undefined;
@@ -192,7 +195,12 @@ export function regionInRun(
 ): RegionContents {
   if (!saved) return { markers, interiors };
   const own = new Map(interiors);
-  const inRun = markersInRun(markers, saved.spots, hideMissing).map((marker) => {
+  const outdoors = markersInRun(markers, saved.spots, hideMissing).flatMap((marker) => {
+    const scattered = saved.scattered.get(marker.id);
+    if (!scattered) return [marker];
+    return scattered.isAll ? scattered.pieces : [marker, ...scattered.pieces];
+  });
+  const inRun = outdoors.map((marker) => {
     const spots = saved.indoors.get(marker.id);
     const interior = marker.interior === undefined ? undefined : interiors.get(marker.interior);
     if (!spots || !interior) return marker;

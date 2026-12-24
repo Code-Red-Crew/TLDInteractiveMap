@@ -12,6 +12,7 @@ import { keptFiles } from '../utils/keptFile';
 import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSave';
 import { sameBytes } from '../utils/sameBytes';
 import { savedSpots } from '../utils/savedSpots';
+import { scatteredPieces, withPieces } from '../utils/scatteredPieces';
 
 interface SaveReading {
   /** Undefined: the player was never in the region. */
@@ -43,7 +44,8 @@ function readRegion(
       }
     }
     const spots = savedSpots(markers, links.markers, scene, save.mode, links.itemNames);
-    return { region: { spots, indoors, unvisited } };
+    const scattered = scatteredPieces(markers, links.markers, scene, links);
+    return { region: { spots: withPieces(spots, scattered), indoors, scattered, unvisited } };
   } catch (error) {
     console.warn(error);
     return { problem: SaveProblem.Unreadable };

@@ -102,6 +102,7 @@ function packedScene({
       Object.entries(scatter).map(([id, left]) => ({
         m_Guid: id,
         m_SpawnedObjectPositions: left.map((x) => [x, 0, 0]),
+        m_SpawnedPrefabNames: left.map(() => 'GEAR_Stone'),
       })),
     ),
     m_PlacementListSerialized: Object.entries(placements).map(([id, state]) => ({
