@@ -130,8 +130,8 @@ export class MarkerPainter {
     color,
     size,
     isOwn,
-    isRandom,
-    hasChance,
+    mayBeMissing,
+    hasRandomLoot,
     isSelected,
     count,
   }: MarkerLook) {
@@ -186,11 +186,9 @@ export class MarkerPainter {
       context.restore();
     }
 
-    if (isRandom) this.drawTag(context, size, 1, DIE_DOTS, DIE_DOTS_LINE_WIDTH);
-    // On the other corner when the die has the first one.
-    if (hasChance) {
-      this.drawTag(context, size, isRandom ? -1 : 1, QUESTION_MARK, QUESTION_MARK_LINE_WIDTH);
-    }
+    // Each has a corner of its own, for markers with both.
+    if (mayBeMissing) this.drawTag(context, size, 1, QUESTION_MARK, QUESTION_MARK_LINE_WIDTH);
+    if (hasRandomLoot) this.drawTag(context, size, -1, DIE_DOTS, DIE_DOTS_LINE_WIDTH);
 
     if (count) this.drawCount(context, String(count), size);
 

@@ -19,7 +19,7 @@ export const ICON_GRID = 24;
 /** The dashed line around the player's own markers. */
 export const OWN_OUTLINE = { width: 2, gap: 2, dash: [4, 4] };
 
-/** The tags of markers that a run can be without, on the top corners. Parts of the badge's size. */
+/** The tags of a badge on its top corners: a "?" for what may be missing, a die for random loot. Parts of the badge's size. */
 export const SPAWN_TAG = { diameter: 0.5, overhang: 0.22, borderWidth: 1 };
 /** Drawn as a line, so it does not have to wait for a font. On the icon grid. */
 export const QUESTION_MARK = 'M8.5 9a3.5 3.5 0 1 1 5.2 3.1Q12 13 12 14.6M12 18.6h.01';

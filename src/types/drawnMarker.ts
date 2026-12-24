@@ -9,10 +9,10 @@ export interface MarkerLook {
   /** Width and height on the screen, in pixels. */
   size: number;
   isOwn: boolean;
-  /** The game picks some of several spots like it: a die on the badge. */
-  isRandom: boolean;
-  /** The game rolls a chance for it: a "?" on the badge. */
-  hasChance: boolean;
+  /** A run can be without it: a "?" on the badge. */
+  mayBeMissing: boolean;
+  /** What is there differs between runs: a die on the badge. */
+  hasRandomLoot: boolean;
   isSelected: boolean;
   /** How many markers a group stands for. */
   count?: number;

@@ -32,21 +32,17 @@ import { LegendSwitch } from '../sidebar/LegendSwitch';
 import { MapKey } from '../sidebar/MapKey';
 import { RopeKey } from '../sidebar/RopeKey';
 import { MarkerSearch } from '../sidebar/MarkerSearch';
+import { RandomLootKey } from '../sidebar/RandomLootKey';
 import { RegionSelect } from '../sidebar/RegionSelect';
 import { SaveField } from '../sidebar/SaveField';
 import { SidebarNav } from '../sidebar/SidebarNav';
 import { Sidebar } from '../sidebar/Sidebar';
-import { SpawnKey } from '../sidebar/SpawnKey';
 import { Dialog } from '../ui/Dialog';
 import { WorldButton } from '../world/WorldButton';
 import { LineIcon } from '../ui/LineIcon';
 import { AREA_DEFAULT_COLOR } from '../../constants/areas';
-import {
-  EXPANSION_KEY_COLOR,
-  EXPANSION_KEY_ICON,
-  RANDOM_KEY_COLOR,
-  RANDOM_KEY_ICON,
-} from '../../constants/markers';
+import { QUESTION_MARK } from '../../constants/markerCanvas';
+import { EXPANSION_KEY_COLOR, EXPANSION_KEY_ICON, RANDOM_KEY_COLOR } from '../../constants/markers';
 import { ALL_MODES } from '../../constants/modes';
 import { ROUTE_DEFAULT_COLOR } from '../../constants/routes';
 import { TOOL_ICONS } from '../../constants/toolIcons';
@@ -76,7 +72,13 @@ import { isInside } from '../../utils/coordinates';
 import { feedbackPlace } from '../../utils/feedback';
 import { idInInterior } from '../../utils/interiors';
 import { ownAreas, ownRoutes } from '../../utils/drawings';
-import { isInGame, markersInMode, markersOfTypes, mayBeMissing } from '../../utils/markers';
+import {
+  hasRandomLoot,
+  isInGame,
+  markersInMode,
+  markersOfTypes,
+  mayBeMissing,
+} from '../../utils/markers';
 import { modeOptions } from '../../utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from '../../utils/ownMarkers';
 import { passagesFrom } from '../../utils/passages';
@@ -405,7 +407,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         >
           {randomMarkers.length > 0 && (
             <LegendSwitch
-              icon={<LineIcon path={RANDOM_KEY_ICON} color={RANDOM_KEY_COLOR} />}
+              icon={<LineIcon path={QUESTION_MARK} color={RANDOM_KEY_COLOR} />}
               label={text.sidebar.showRandom}
               hint={text.sidebar.randomHint}
               checked={showRandom}
@@ -414,7 +416,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               onChange={() => changeSettings({ showRandom: !showRandom })}
             />
           )}
-          {randomMarkers.length > 0 && <SpawnKey />}
+          {counted.some(hasRandomLoot) && <RandomLootKey />}
           {expansionMarkers.length > 0 && (
             <LegendSwitch
               icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}

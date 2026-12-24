@@ -9,6 +9,7 @@ import { RandomKind } from '../enums/RandomKind';
 import {
   markersInMode,
   markersOfTypes,
+  hasRandomLoot,
   mayBeMissing,
   showsExactly,
   typesInGroup,
@@ -67,4 +68,14 @@ test('compares what is shown only among the types that are listed', () => {
   expect(showsExactly([MarkerType.Cave], visible, listed)).toBe(true);
   expect(showsExactly([MarkerType.Cave, MarkerType.Safe], visible, listed)).toBe(false);
   expect(showsExactly([], visible, listed)).toBe(false);
+});
+
+test.each([
+  ['a container with a loot list', { loot: 'list' }, true],
+  ['one of several items', { description: '1-2 of: Cloth, Newsprint.' }, true],
+  ['one kind of item', { description: '5-8 of: Flare Shell.' }, false],
+  ['any other text', { description: 'Gives 7 Stick, 2 Cloth.' }, false],
+  ['no text', {}, false],
+])('random loot: %s', (_, marker, isRandom) => {
+  expect(hasRandomLoot(marker)).toBe(isRandom);
 });

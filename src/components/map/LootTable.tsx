@@ -18,6 +18,7 @@ export function LootTable({ loot, modes, mode }: LootTableProps) {
   return (
     <section className="loot" aria-label={text.loot.title}>
       <h3>{text.loot.title}</h3>
+      <p>{text.loot.count(items.length)}</p>
       {/* It scrolls, so the keyboard must be able to reach it. */}
       <ul tabIndex={0} aria-label={text.loot.title}>
         {items.map(({ name, min, max }) => (

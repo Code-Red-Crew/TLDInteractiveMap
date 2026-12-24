@@ -102,8 +102,7 @@ export const FOUND_OPACITY = 0.4;
 /** Of the other markers while some are highlighted. */
 export const FADED_OPACITY = 0.2;
 
-/** Legend key of random markers: a die, in the muted ink of the cards. */
-export const RANDOM_KEY_ICON = 'M5 5h14v14H5ZM9 9h.01M15 15h.01M12 12h.01';
+/** Legend key of markers that may not be there: the muted ink of the cards. */
 export const RANDOM_KEY_COLOR = '#5a5247';
 /** Legend key of what only the expansion has: more land. */
 export const EXPANSION_KEY_ICON = 'M3 19 9 8l4 7 2-3 6 7ZM18 3v6M15 6h6';

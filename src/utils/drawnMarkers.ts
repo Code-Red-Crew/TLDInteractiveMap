@@ -5,6 +5,7 @@ import type { Marker } from '../data/schema';
 import type { IconSize } from '../enums/IconSize';
 import { text } from '../text_resources';
 import type { DrawnMarker } from '../types/drawnMarker';
+import { hasRandomLoot, mayBeMissing } from './markers';
 import { isOwnMarker } from './ownMarkers';
 
 interface DrawingState {
@@ -40,8 +41,8 @@ export function drawnMarkers(
           color,
           size,
           isOwn: isOwnMarker(marker),
-          isRandom: marker.random !== undefined,
-          hasChance: marker.chance !== undefined,
+          mayBeMissing: mayBeMissing(marker),
+          hasRandomLoot: hasRandomLoot(marker),
           isSelected,
         },
         isFound,
@@ -62,8 +63,8 @@ export function drawnMarkers(
             // `MarkerLayer` draws it smaller, by the zoom.
             size,
             isOwn: false,
-            isRandom: false,
-            hasChance: false,
+            mayBeMissing: false,
+            hasRandomLoot: false,
             isSelected,
           },
           isFound,
