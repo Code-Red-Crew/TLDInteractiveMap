@@ -997,16 +997,13 @@ input[type='checkbox']:checked {
   outline-offset: 3px;
 }
 
-/* Like the switches beside it, but there is nothing to switch. */
 .random-loot-key {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: var(--control);
-  margin-right: var(--control);
+  align-items: flex-start;
+  gap: 0.6rem;
 }
 
-.random-loot-key > .spawn-tag {
+.spawn-tag {
   width: 1.6rem;
   height: 1.6rem;
 }
