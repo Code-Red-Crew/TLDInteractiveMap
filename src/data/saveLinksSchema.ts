@@ -1,9 +1,11 @@
 import * as z from 'zod';
 
+/** Ids that one object can have in a save. */
+const idsSchema = z.array(z.string()).min(1);
+
 /** One of the things that a random group of the game picks from. */
 const pickSchema = z.strictObject({
-  /** Ids that the group can have in a save. */
-  group: z.array(z.string()).min(1),
+  group: idsSchema,
   name: z.string(),
   x: z.number(),
   z: z.number(),
@@ -11,8 +13,14 @@ const pickSchema = z.strictObject({
 
 /** An object of the game that a marker stands for, as a save refers to it. */
 const savedObjectSchema = z.strictObject({
-  /** Ids that the container can have in a save. */
-  container: z.array(z.string()).min(1).optional(),
+  container: idsSchema.optional(),
+  plant: idsSchema.optional(),
+  /** An animal that can be harvested. */
+  carcass: idsSchema.optional(),
+  /** Something to break down, such as a limb or a chair. */
+  breakDown: idsSchema.optional(),
+  /** A place where the game scatters things, such as sticks and stones. */
+  scatter: idsSchema.optional(),
   /** The item's name in the game's files, and where it lies, in metres (x and z). */
   item: z.tuple([z.string(), z.number(), z.number()]).optional(),
   /** A spot where the game puts some of these items: their names, and x and z. */

@@ -3,6 +3,7 @@ import type { Interior } from '../data/interiorSchema';
 import type { MarkerLinks, SavedObject } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import type { IndexedMarker } from '../data/searchIndex';
+import { MarkerType } from '../enums/MarkerType';
 import { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 import type { SavedRegion, SavedSpot, SavedSpots } from '../types/gameSave';
@@ -18,16 +19,23 @@ const firstOf = <T>(ids: readonly string[], values: ReadonlyMap<string, T>): T |
   return id === undefined ? undefined : values.get(id);
 };
 
+interface MarkerFacts {
+  /** It can be missing by chance in this run. */
+  hasChance: boolean;
+  /** Its containers are in the save whenever they are there. */
+  isAlwaysSaved: boolean;
+}
+
 /**
  * What the save says about one object. Undefined when it says nothing.
  *
- * The game does not save a container that its chance left out. One that is always there and still missing is not known:
- * the save can be older than the container.
+ * The game does not save a container that is not there: its chance left it out, or it is only for players who cheated
+ * death.
  */
 function savedObject(
-  { scene, container, item, oneOf, picks }: SavedObject,
+  { scene, container, item, oneOf, plant, breakDown, scatter, carcass, picks }: SavedObject,
   building: SavedScene,
-  hasChance: boolean,
+  { hasChance, isAlwaysSaved }: MarkerFacts,
 ): SavedSpot | undefined {
   const saved = scene === undefined ? building : building.behind?.get(scene);
   if (!saved) return undefined;
@@ -36,9 +44,12 @@ function savedObject(
   );
   if (picked?.includes(false)) return { state: SpotState.LeftOut };
 
+  const listed = container ?? plant ?? breakDown ?? scatter ?? carcass;
+  const known = listed && firstOf(listed, saved.objects);
   if (container) {
+    if (known && known !== SpotState.Here) return { state: known };
     const found = firstOf(container, saved.containers);
-    if (!found) return hasChance ? { state: SpotState.LeftOut } : undefined;
+    if (!found) return hasChance || isAlwaysSaved ? { state: SpotState.LeftOut } : undefined;
     const { isActive, ...contents } = found;
     return isActive ? { state: SpotState.Here, contents } : { state: SpotState.LeftOut };
   }
@@ -54,6 +65,9 @@ function savedObject(
       .map(({ name }) => name);
     return items.length > 0 ? { state: SpotState.Here, items } : { state: SpotState.Gone };
   }
+  // A carcass that the save does not have was used up, or its chance left it out.
+  if (known ?? carcass) return { state: known ?? SpotState.Gone };
+  if (listed) return undefined;
   if (!picked?.every((isPicked) => isPicked)) return undefined;
   return { state: hasChance ? SpotState.Possible : SpotState.Here };
 }
@@ -62,9 +76,9 @@ function savedObject(
 function savedSpot(
   objects: readonly SavedObject[],
   saved: SavedScene,
-  hasChance: boolean,
+  facts: MarkerFacts,
 ): SavedSpot | undefined {
-  const known = objects.map((object) => savedObject(object, saved, hasChance));
+  const known = objects.map((object) => savedObject(object, saved, facts));
   const here = known.filter((one) => one?.state === SpotState.Here);
   if (here.length > 0) {
     const containers = here.flatMap((one) => one?.contents ?? []);
@@ -90,6 +104,10 @@ function savedSpot(
 const hasChanceIn = ({ chance }: Marker, mode: SurvivalMode | undefined) =>
   typeof chance === 'object' && mode ? (chance[mode] ?? 100) < 100 : chance !== undefined;
 
+/** Not known of what the expansion adds: no save with it was seen yet. */
+const isAlwaysSaved = ({ type, expansion }: Marker) =>
+  type !== MarkerType.SupplyCache && !expansion;
+
 /** Whether the save says that it is not there. */
 export const isMissing = (spot: SavedSpot | undefined) =>
   spot?.state === SpotState.LeftOut || spot?.state === SpotState.Gone;
@@ -107,7 +125,12 @@ export function savedSpots(
     markers.flatMap((marker): [string, SavedSpot][] => {
       if (mode && !isInMode(marker, mode)) return [[marker.id, { state: SpotState.LeftOut }]];
       const objects = links[marker.id];
-      const spot = objects && savedSpot(objects, saved, hasChanceIn(marker, mode));
+      const spot =
+        objects &&
+        savedSpot(objects, saved, {
+          hasChance: hasChanceIn(marker, mode),
+          isAlwaysSaved: isAlwaysSaved(marker),
+        });
       if (!spot) return [];
       const { items, contents } = spot;
       return [

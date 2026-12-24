@@ -75,6 +75,27 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
   await expect(card).not.toContainText(text.save.states[SpotState.LeftOut]);
 });
 
+test('stones that were picked up are not there', async ({ page }) => {
+  await expectMarkers(page, region.markers.length);
+  const withStones = (left: number[]) =>
+    sampleSave({
+      scene: links.scene,
+      containers: [{ id: 'backpack-1' }, { id: 'crate-1' }, { id: 'pantry-1' }],
+      items: [{ name: 'Rifle', x: 40, z: 50 }],
+      scatter: { 'stones-1': left },
+    });
+  await inSidebar(page, async () => {
+    await openSave(page, withStones([5]));
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(5, 0));
+  });
+  await expectMarkers(page, region.markers.length);
+  await inSidebar(page, async () => {
+    await openSave(page, withStones([]), text.save.refresh);
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(4, 1));
+  });
+  await expectMarkers(page, region.markers.length - 1);
+});
+
 test('what is not in the run also goes when it is open, and from the search', async ({ page }) => {
   const card = page.locator('.marker-details');
   const search = page.getByRole('combobox', { name: text.search.label }).first();
@@ -114,16 +135,14 @@ test('the save also tells what is in a hut', async ({ page }) => {
 test('buildings behind a loading screen are known once the player was inside', async ({ page }) => {
   await inSidebar(page, () => openSave(page, visited));
   const card = page.locator('.leaflet-popup-content');
-  // The map can still be moving when it is clicked.
-  const openCard = (id: string, content: string) =>
-    expect(async () => {
-      await clickMarker(page, id);
-      await expect(card).toContainText(content, { timeout: 1000 });
-    }).toPass();
+  // By link: the first card can move the map, and the other marker off a phone's screen. The save is remembered.
+  const openCard = async (id: string, content: string) => {
+    await page.goto(selectionSearch(region.id, id));
+    await expect(card).toContainText(content);
+  };
   // The way out and the crawlway stay; the bedroll is gone. The tunnel has the same plan, but another visit.
   await openCard('hillside-cave', text.interior.contents(2, 1));
   await expect(card).not.toContainText(text.save.neverInside);
-  await page.keyboard.press('Escape');
   await openCard('east-tunnel', text.interior.contents(3, 1));
   await expect(card).toContainText(text.save.neverInside);
   await card.getByRole('button', { name: text.interior.lookInside }).click();
@@ -196,7 +215,7 @@ test('a save that is dragged onto the page follows the game', async ({ page }, t
   // By itself.
   await expect(panel(page)).toContainText('Spring', { timeout: 3 * SAVE_CHECK_MILLISECONDS });
   await expect(panel(page)).toContainText(text.save.savedAt(new Date(savedAt.replace(' ', 'T'))));
-  await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(0, 2));
+  await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(0, 4));
 });
 
 test('a save and its switches are still there after a reload, until it is closed', async ({

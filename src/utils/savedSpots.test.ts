@@ -79,11 +79,74 @@ describe('containers', () => {
     expect(spots.get('box')?.state).toBe(SpotState.LeftOut);
   });
 
-  test('that the save does not have are only known when they have a chance', () => {
-    expect(spotsIn({}, links).size).toBe(0);
-    const spots = spotsIn({}, links, [{ ...marker('box'), chance: 60 }]);
-    expect(spots.get('box')?.state).toBe(SpotState.LeftOut);
+  test('that the player moved away or the game switched off are not there', () => {
+    const containers = [{ id: 'box', items: ['Rope'] }];
+    const stateAfter = (state: 'Removed' | 'OnPlayer' | 'Inactive' | undefined) =>
+      spotsIn({ containers, placements: { box: state } }, links).get('box')?.state;
+    expect(stateAfter(undefined)).toBe(SpotState.Here);
+    expect(stateAfter('Removed')).toBe(SpotState.Gone);
+    expect(stateAfter('OnPlayer')).toBe(SpotState.Gone);
+    expect(stateAfter('Inactive')).toBe(SpotState.LeftOut);
   });
+
+  test('that can be broken down still tell what they hold', () => {
+    const content = {
+      containers: [{ id: 'box', items: ['Rope'] }],
+      breakDowns: [{ id: 'box', x: 5 }],
+    };
+    expect(spotsIn(content, links).get('box')?.contents?.items).toEqual(['Rope']);
+  });
+
+  test.each([
+    ['always there', {}, SpotState.LeftOut],
+    ['of the expansion', { expansion: true }, undefined],
+    ['of the expansion with a chance', { expansion: true, chance: 60 }, SpotState.LeftOut],
+    ['a supply cache', { type: MarkerType.SupplyCache }, undefined],
+  ] as const)('that the save does not have, and are %s', (_, facts, state) => {
+    const spots = spotsIn({}, links, [{ ...marker('box'), ...facts }]);
+    expect(spots.get('box')?.state).toBe(state);
+  });
+});
+
+test.each([
+  ['a plant', { plants: [{ id: 'one' }] }, 'plant', SpotState.Here],
+  ['a harvested plant', { plants: [{ id: 'one', isHarvested: true }] }, 'plant', SpotState.Gone],
+  ['a limb', { breakDowns: [{ id: 'one', x: 5 }] }, 'breakDown', SpotState.Here],
+  ['a broken limb', { breakDowns: [{ id: 'one', isBroken: true }] }, 'breakDown', SpotState.Gone],
+  ['a carcass', { carcasses: ['one'] }, 'carcass', SpotState.Here],
+  ['a used up carcass', { carcasses: ['another'] }, 'carcass', SpotState.Gone],
+  ['scattered sticks', { scatter: { one: [5, 7] } }, 'scatter', SpotState.Here],
+  ['sticks that were picked up', { scatter: { one: [] } }, 'scatter', SpotState.Gone],
+  [
+    'scattered limbs of which one is broken',
+    { scatter: { one: [5, 7] }, breakDowns: [{ x: 5, isBroken: true }] },
+    'scatter',
+    SpotState.Here,
+  ],
+  [
+    'scattered limbs that are all broken',
+    { scatter: { one: [5] }, breakDowns: [{ x: 5, isBroken: true }] },
+    'scatter',
+    SpotState.Gone,
+  ],
+  ['sticks that the game did not scatter yet', {}, 'scatter', undefined],
+  ['a plant that the save does not have', {}, 'plant', undefined],
+  [
+    'a chair that was moved away',
+    { breakDowns: [{ id: 'one' }], placements: { one: 'Removed' } },
+    'breakDown',
+    SpotState.Gone,
+  ],
+  [
+    'a chair that can be moved',
+    { breakDowns: [{ id: 'one' }], placements: { one: undefined } },
+    'breakDown',
+    SpotState.Here,
+  ],
+] as const)('knows %s', (_, content, kind, state) => {
+  expect(spotsIn(content, { spot: [{ [kind]: ['old-id', 'one'] }] }).get('spot')?.state).toBe(
+    state,
+  );
 });
 
 test.each([

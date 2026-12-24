@@ -22,6 +22,14 @@ interface SampleScene {
   }[];
   items?: readonly { name: string; x: number; z: number; wasTaken?: boolean }[];
   picks?: readonly { group: string; name: string; x?: number; z?: number }[];
+  plants?: readonly { id: string; isHarvested?: boolean }[];
+  /** Limbs, furniture and so on. What was scattered has no id, but lies at `x`. */
+  breakDowns?: readonly { id?: string; x?: number; isBroken?: boolean }[];
+  carcasses?: readonly string[];
+  /** Places where the game scatters things: the x of each that was not picked up. */
+  scatter?: Readonly<Record<string, readonly number[]>>;
+  /** Things that can be moved -> what became of them. */
+  placements?: Readonly<Record<string, 'Removed' | 'OnPlayer' | 'Inactive' | undefined>>;
   /** Id of a door -> its id in this run. */
   doors?: Readonly<Record<string, string>>;
 }
@@ -37,7 +45,20 @@ interface SampleSave extends SampleScene {
   buildings?: Readonly<Record<string, SampleScene>>;
 }
 
-function packedScene({ containers = [], items = [], picks = [], doors = {} }: SampleScene): string {
+const jsonList = (values: readonly unknown[]) =>
+  JSON.stringify({ strings: values.map((value) => JSON.stringify(value)) });
+
+function packedScene({
+  containers = [],
+  items = [],
+  picks = [],
+  plants = [],
+  breakDowns = [],
+  carcasses = [],
+  scatter = {},
+  placements = {},
+  doors = {},
+}: SampleScene): string {
   return pack({
     m_ContainerManagerSerialized: JSON.stringify({
       m_SerializedContainers: containers.map((one) => ({
@@ -58,11 +79,35 @@ function packedScene({ containers = [], items = [], picks = [], doors = {} }: Sa
         }),
       })),
     }),
-    m_LoadSceneTriggersSerialized: JSON.stringify({
-      strings: Object.entries(doors).map(([m_GameGuid, m_GUID]) =>
-        JSON.stringify({ m_GameGuid, m_GUID }),
-      ),
+    m_LoadSceneTriggersSerialized: jsonList(
+      Object.entries(doors).map(([m_GameGuid, m_GUID]) => ({ m_GameGuid, m_GUID })),
+    ),
+    m_HarvestablesSerialized: jsonList(
+      plants.map(({ id, isHarvested }) => ({
+        m_Guid: id,
+        ...(isHarvested && { m_Harvested: true }),
+      })),
+    ),
+    m_BreakDownObjectsSerialized: jsonList(
+      breakDowns.map(({ id, x, isBroken }) => ({
+        ...(id !== undefined && { m_Guid: id }),
+        ...(x !== undefined && { m_Position: [x, 0, 0] }),
+        ...(isBroken && { m_HasBeenBrokenDown: true }),
+      })),
+    ),
+    m_BodyHarvestManagerSerialized: JSON.stringify({
+      m_SerializedBodyHarvests: carcasses.map((id) => ({ m_Guid: id })),
     }),
+    m_RadialObjectSpawnersSerialized: jsonList(
+      Object.entries(scatter).map(([id, left]) => ({
+        m_Guid: id,
+        m_SpawnedObjectPositions: left.map((x) => [x, 0, 0]),
+      })),
+    ),
+    m_PlacementListSerialized: Object.entries(placements).map(([id, state]) => ({
+      m_Guid: id,
+      ...(state && { m_State: state }),
+    })),
     m_RandomSpawnObjectManagerSerialized: JSON.stringify({
       m_SaveDataList: picks.map((pick) => ({
         m_PDID: pick.group,

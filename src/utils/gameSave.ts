@@ -1,7 +1,8 @@
 import type * as z from 'zod';
-import { ITEM_PREFIX, NO_ITEM } from '../constants/gameSave';
+import { ITEM_PREFIX, NO_ITEM, PLACEMENT_STATES, SAME_THING_METRES } from '../constants/gameSave';
 import { savedGlobalSchema, savedSceneSchema, saveFileSchema } from '../data/gameSaveSchema';
 import type { SavedBuilding } from '../data/saveLinksSchema';
+import { SpotState } from '../enums/SpotState';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import type { GameSave } from '../types/gameSave';
 import { unpackLzf } from './lzf';
@@ -26,6 +27,11 @@ export interface SavedScene {
   items: readonly SavedPosition[];
   /** What the random groups picked, by the id of the group. */
   picks: ReadonlyMap<string, readonly SavedPosition[]>;
+  /**
+   * Whether plants, carcasses, things to break down and scattered things are still there, by their id. Things that the
+   * player moved away are not there either, whatever they are.
+   */
+  objects: ReadonlyMap<string, SpotState>;
   /** Id of a door -> its id in this run, which names the scene behind it. */
   doors: ReadonlyMap<string, string>;
   /** Other scenes of the same building that the player was in, by their name. */
@@ -38,6 +44,40 @@ const itemName = (prefab: string) =>
     / \(\d+\)$/,
     '',
   );
+
+const hereIf = (isThere: boolean) => (isThere ? SpotState.Here : SpotState.Gone);
+
+/** See `SavedScene.objects`. */
+function savedObjects(saved: z.infer<typeof savedSceneSchema>): Map<string, SpotState> {
+  const breakDowns = saved.m_BreakDownObjectsSerialized.strings;
+  const broken = breakDowns.filter((one) => one.m_HasBeenBrokenDown);
+  const isBroken = ([x, y, z]: readonly [number, number, number]) =>
+    broken.some(
+      ({ m_Position: at }) => Math.hypot(at[0] - x, at[1] - y, at[2] - z) < SAME_THING_METRES,
+    );
+  const objects = new Map([
+    ...saved.m_PlacementListSerialized.flatMap(({ m_Guid, m_State }): [string, SpotState][] => {
+      const state = PLACEMENT_STATES[m_State ?? ''];
+      return state ? [[m_Guid, state]] : [];
+    }),
+    ...saved.m_RadialObjectSpawnersSerialized.strings.map((one): [string, SpotState] => [
+      one.m_Guid,
+      hereIf(!one.m_SpawnedObjectPositions.every(isBroken)),
+    ]),
+  ]);
+  const add = (id: string, isThere: boolean) => {
+    // Something that is there can still have been moved away.
+    if (!isThere || !objects.has(id)) objects.set(id, hereIf(isThere));
+  };
+  for (const one of saved.m_HarvestablesSerialized.strings) add(one.m_Guid, !one.m_Harvested);
+  for (const one of breakDowns) add(one.m_Guid, !one.m_HasBeenBrokenDown);
+  for (const one of saved.m_BodyHarvestManagerSerialized.m_SerializedBodyHarvests) {
+    add(one.m_Guid, true);
+  }
+  // What the game scattered has no id of its own.
+  objects.delete('');
+  return objects;
+}
 
 function unpackJson<T>(packed: Uint8Array, schema: z.ZodType<T>): T {
   return schema.parse(JSON.parse(new TextDecoder().decode(unpackLzf(packed))));
@@ -101,6 +141,7 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
       return wasTaken ? [] : [{ name: itemName(item.m_PrefabName), x, z }];
     }),
     picks,
+    objects: savedObjects(saved),
     doors: new Map(
       saved.m_LoadSceneTriggersSerialized.strings.map((door) => [door.m_GameGuid, door.m_GUID]),
     ),

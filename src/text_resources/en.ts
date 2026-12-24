@@ -333,7 +333,7 @@ export const en = {
       [SpotState.Possible]:
         'In your save: the game picked this spot, but it can still be empty by chance.',
       [SpotState.LeftOut]: 'In your save: not in this run.',
-      [SpotState.Gone]: 'In your save: not here. You took it, or the game left it out.',
+      [SpotState.Gone]: 'In your save: not here. It was taken or used up, or the game left it out.',
     } satisfies Record<SpotState, string>,
     lies: (items: readonly string[]) => `In your save:\n${bulletList(items)}`,
     searched: (items: readonly string[]) =>

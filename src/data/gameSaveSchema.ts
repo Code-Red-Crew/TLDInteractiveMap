@@ -46,6 +46,10 @@ const looseItemSchema = z.object({
   m_BeenInPlayerInventoryProxy: z.boolean().default(false),
 });
 
+/** A list of things that the game writes one by one as JSON. */
+const jsonList = <T extends z.ZodType>(schema: T) =>
+  jsonText(z.object({ strings: z.array(jsonText(schema)).default([]) })).default({ strings: [] });
+
 export const savedSceneSchema = z.object({
   m_ContainerManagerSerialized: jsonText(
     z.object({
@@ -67,17 +71,37 @@ export const savedSceneSchema = z.object({
         .default([]),
     }),
   ),
-  m_LoadSceneTriggersSerialized: jsonText(
+  m_LoadSceneTriggersSerialized: jsonList(
+    z.object({ m_GUID: z.string().default(''), m_GameGuid: z.string().default('') }),
+  ),
+  m_HarvestablesSerialized: jsonList(
+    z.object({ m_Guid: z.string().default(''), m_Harvested: z.boolean().default(false) }),
+  ),
+  m_BreakDownObjectsSerialized: jsonList(
     z.object({
-      strings: z
-        .array(
-          jsonText(
-            z.object({ m_GUID: z.string().default(''), m_GameGuid: z.string().default('') }),
-          ),
-        )
-        .default([]),
+      /** Left out for what the game scattered. */
+      m_Guid: z.string().default(''),
+      m_Position: positionSchema,
+      m_HasBeenBrokenDown: z.boolean().default(false),
     }),
-  ).default({ strings: [] }),
+  ),
+  m_BodyHarvestManagerSerialized: jsonText(
+    z.object({
+      m_SerializedBodyHarvests: z.array(z.object({ m_Guid: z.string().default('') })).default([]),
+    }),
+  ).default({ m_SerializedBodyHarvests: [] }),
+  /** Only has the places where the game already scattered something. */
+  m_RadialObjectSpawnersSerialized: jsonList(
+    z.object({
+      m_Guid: z.string().default(''),
+      /** Without what was picked up, but with what was broken down. */
+      m_SpawnedObjectPositions: z.array(z.tuple([z.number(), z.number(), z.number()])).default([]),
+    }),
+  ),
+  /** What the player can move. */
+  m_PlacementListSerialized: z
+    .array(z.object({ m_Guid: z.string().default(''), m_State: z.string().optional() }))
+    .default([]),
   m_RandomSpawnObjectManagerSerialized: jsonText(
     z.object({
       m_SaveDataList: z

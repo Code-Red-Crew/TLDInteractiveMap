@@ -1,3 +1,5 @@
+import { SpotState } from '../enums/SpotState';
+
 /** Larger files are refused. The largest saves seen have about 4 MB. */
 export const MAX_SAVE_BYTES = 10_000_000;
 
@@ -10,8 +12,18 @@ export const ITEM_REACH_METRES = 2;
 /** Metres that two positions of one object can differ by, because the links are rounded. */
 export const SAME_SPOT_METRES = 0.2;
 
+/** Metres between something that the game scattered and the same thing in the list of what was broken down. */
+export const SAME_THING_METRES = 0.02;
+
 /** Start of the names that items have in the game's files. */
 export const ITEM_PREFIX = 'GEAR_';
 
 /** What the game calls an empty place in a list of items. */
 export const NO_ITEM = 'NULL';
+
+/** What the game says of things that the player can move. Without those that still are where the game put them. */
+export const PLACEMENT_STATES: Readonly<Record<string, SpotState>> = {
+  Removed: SpotState.Gone,
+  OnPlayer: SpotState.Gone,
+  Inactive: SpotState.LeftOut,
+};
