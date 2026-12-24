@@ -32,12 +32,12 @@ function readRegion(
       const inside = building ? readSavedBuilding(save, scene, building) : scene;
       if (inside) {
         const items = interiors.get(interior)?.floors.flatMap((floor) => floor.markers) ?? [];
-        indoors.set(id, savedSpots(items, itemLinks, inside, save.mode));
+        indoors.set(id, savedSpots(items, itemLinks, inside, save.mode, links.itemNames));
       } else {
         unvisited.add(id);
       }
     }
-    const spots = savedSpots(markers, links.markers, scene, save.mode);
+    const spots = savedSpots(markers, links.markers, scene, save.mode, links.itemNames);
     return { region: { spots, indoors, unvisited } };
   } catch (error) {
     console.warn(error);

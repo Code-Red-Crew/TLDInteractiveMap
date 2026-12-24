@@ -25,11 +25,10 @@ export type SavedSpots = ReadonlyMap<string, SavedSpot>;
 /** What a save says about a marker. */
 export interface SavedSpot {
   state: SpotState;
-  /** For spots of one of several items: the game's names of those that lie there. */
+  /** For spots of one of several items: those that lie there. */
   items?: readonly string[];
   /** For containers. */
   contents?: {
-    /** The game's names of the items. */
     items: readonly string[];
     isSearched: boolean;
   };

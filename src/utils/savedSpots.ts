@@ -2,6 +2,7 @@ import { ITEM_REACH_METRES, SAME_SPOT_METRES } from '../constants/gameSave';
 import type { Interior } from '../data/interiorSchema';
 import type { MarkerLinks, SavedObject } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
+import type { IndexedMarker } from '../data/searchIndex';
 import { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 import type { SavedRegion, SavedSpot, SavedSpots } from '../types/gameSave';
@@ -91,31 +92,53 @@ const hasChanceIn = ({ chance }: Marker, mode: SurvivalMode | undefined) =>
 export const isMissing = (spot: SavedSpot | undefined) =>
   spot?.state === SpotState.LeftOut || spot?.state === SpotState.Gone;
 
-/** What the save says about each marker that it knows, by marker id. */
+/** What the save says about each marker that it knows, by marker id. `itemNames` is what players call the items. */
 export function savedSpots(
   markers: readonly Marker[],
   links: MarkerLinks,
   saved: SavedScene,
   mode: SurvivalMode | undefined,
+  itemNames: Readonly<Record<string, string>> = {},
 ): SavedSpots {
+  const named = (items: readonly string[]) => items.map((item) => itemNames[item] ?? item);
   return new Map(
     markers.flatMap((marker): [string, SavedSpot][] => {
       if (mode && !isInMode(marker, mode)) return [[marker.id, { state: SpotState.LeftOut }]];
       const objects = links[marker.id];
       const spot = objects && savedSpot(objects, saved, hasChanceIn(marker, mode));
-      return spot ? [[marker.id, spot]] : [];
+      if (!spot) return [];
+      const { items, contents } = spot;
+      return [
+        [
+          marker.id,
+          {
+            ...spot,
+            ...(items && { items: named(items) }),
+            ...(contents && { contents: { ...contents, items: named(contents.items) } }),
+          },
+        ],
+      ];
     }),
   );
 }
 
+/** What a container holds for certain. It is always the last part of the text. */
+const fixedContents = / ?Always holds: .*$/;
+
 /** The marker as it is in the player's run: what is there for certain has no chances any more. */
-export function markerInRun(marker: Marker, spot: SavedSpot | undefined): Marker {
+export function markerInRun(
+  marker: Marker,
+  spot: SavedSpot | undefined,
+): Marker & Pick<IndexedMarker, 'holds'> {
   if (spot?.state === SpotState.Possible) return { ...marker, random: undefined };
   if (spot?.state !== SpotState.Here) return marker;
   const loot = spot.contents ? undefined : marker.loot;
-  // The text only said what could lie there.
-  const description = spot.items ? undefined : marker.description;
-  return { ...marker, description, random: undefined, chance: undefined, loot };
+  // What the text says about the items is for every run, and the save knows better.
+  const rest = spot.items ? '' : marker.description;
+  const description = (spot.contents ? rest?.replace(fixedContents, '') : rest) || undefined;
+  const there = spot.items ?? spot.contents?.items;
+  const holds = there && [...new Set(there)];
+  return { ...marker, description, random: undefined, chance: undefined, loot, holds };
 }
 
 /** The markers as they are in the player's run. With `hideMissing` without those that are not there. */

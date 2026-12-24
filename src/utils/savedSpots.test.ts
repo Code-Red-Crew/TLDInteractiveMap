@@ -100,7 +100,7 @@ test('a spot of one of several items tells which one lies there', () => {
   const spot = spotsIn({ items: [{ name: 'Cloth', x: 10, z: 11 }] }, links).get('spot');
   expect(spot).toEqual({ state: SpotState.Here, items: ['Cloth'] });
   const before: Marker = { ...marker('spot'), description: '1 of: Cloth, Rope.', chance: 50 };
-  expect(markerInRun(before, spot)).toEqual(marker('spot'));
+  expect(markerInRun(before, spot)).toEqual({ ...marker('spot'), holds: ['Cloth'] });
   expect(spotsIn({}, links).get('spot')?.state).toBe(SpotState.Gone);
 });
 
@@ -155,8 +155,15 @@ test('markers of other difficulties are left out of the run', () => {
 test('a marker that is there has no chances any more', () => {
   const random = { kind: RandomKind.Spots, of: 2, counts: {} } as const;
   const before: Marker = { ...marker('box'), random, chance: 50, loot: 'list' };
-  const contents = { items: [], isSearched: false };
-  expect(markerInRun(before, { state: SpotState.Here, contents })).toEqual(marker('box'));
+  const contents = { items: ['Rope', 'Rope'], isSearched: false };
+  expect(markerInRun(before, { state: SpotState.Here, contents })).toEqual({
+    ...marker('box'),
+    holds: ['Rope'],
+  });
+  const describedAs = (description: string) =>
+    markerInRun({ ...before, description }, { state: SpotState.Here, contents }).description;
+  expect(describedAs('Always holds: Rope, Hat (only in Pilgrim, Stalker).')).toBeUndefined();
+  expect(describedAs('Buried. Always holds: Guns, Vol. I. Always holds: Hat.')).toBe('Buried.');
   expect(markerInRun(before, { state: SpotState.Here }).loot).toBe('list');
   expect(markerInRun(before, { state: SpotState.LeftOut })).toBe(before);
   expect(markerInRun(before, undefined)).toBe(before);

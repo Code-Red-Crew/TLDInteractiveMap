@@ -39,7 +39,7 @@ function describe(result: SearchResult): { name: string; detail: string } {
         name: marker.name,
         detail: text.search.containerDetail(
           item.name,
-          text.loot.percent(item.min, item.max),
+          marker.holds ? text.search.inSave : text.loot.percent(item.min, item.max),
           [...(inside ? [text.search.inside(inside.building.name)] : []), region.name],
           mayBeMissing(marker),
         ),

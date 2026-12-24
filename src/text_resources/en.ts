@@ -31,6 +31,8 @@ const countList = (counts: readonly RandomCountText[]) =>
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
 
+const bulletList = (items: readonly string[]) => items.map((item) => `• ${item}`).join('\n');
+
 export const en = {
   app: {
     disclaimer: legalText.disclaimer,
@@ -149,15 +151,22 @@ export const en = {
     /** `item` is what was searched for, `where` the building and region. */
     containerDetail: (item: string, chance: string, where: readonly string[], isMaybe: boolean) =>
       [`${item} ${chance}`, ...where, ...(isMaybe ? ['may not be there'] : [])].join(', '),
+    /** Instead of a chance, when the player's save tells. */
+    inSave: 'in your save',
     inside: (building: string) => `inside ${building}`,
     indoorDetail: (type: string, building: string, region: string) =>
       `${type}, inside ${building}, ${region}`,
   },
   highlight: {
-    containers: (item: string, containers: number) =>
-      containers === 0
-        ? `${item}: no containers on this map`
-        : `${item}: ${containers} ${containers === 1 ? 'container' : 'containers'} can hold it`,
+    /** `known` are those that have it in the player's save, among all of them. */
+    containers: (item: string, containers: number, known = 0) => {
+      const places = (count: number) => `${count} ${count === 1 ? 'container' : 'containers'}`;
+      if (containers === 0) return `${item}: no containers on this map`;
+      if (known === 0) return `${item}: ${places(containers)} can hold it`;
+      const others = containers - known;
+      const inSave = `${item}: ${places(known)} with it in your save`;
+      return others === 0 ? inSave : `${inSave}, ${others} more can hold it`;
+    },
     /** `spots` are those that the game picks from. One can have several markers, or none on the map. */
     group: (name: string, markers: number, spots: number) =>
       `${name}: ${markers} markers in ${spots} possible spots`,
@@ -316,14 +325,14 @@ export const en = {
       [SpotState.LeftOut]: 'In your save: not in this run.',
       [SpotState.Gone]: 'In your save: not here. You took it, or the game left it out.',
     } satisfies Record<SpotState, string>,
-    lies: (items: readonly string[]) => `In your save: ${items.join(', ')}.`,
+    lies: (items: readonly string[]) => `In your save:\n${bulletList(items)}`,
     searched: (items: readonly string[]) =>
       items.length > 0
-        ? `In your save: searched. Still holds ${items.join(', ')}.`
+        ? `In your save: searched. Still inside:\n${bulletList(items)}`
         : 'In your save: searched and empty.',
     unsearched: (items: readonly string[]) =>
       items.length > 0
-        ? `In your save: not searched yet. Holds ${items.join(', ')}.`
+        ? `In your save: not searched yet. Inside:\n${bulletList(items)}`
         : 'In your save: not searched yet, but empty.',
     itemCount: (name: string, count: number) => (count > 1 ? `${count} ${name}` : name),
   },

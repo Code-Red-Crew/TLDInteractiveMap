@@ -126,6 +126,18 @@ test('buildings behind a loading screen are known once the player was inside', a
   await expect(page.getByText(text.save.neverInsideHere)).toBeVisible();
 });
 
+test('the search finds what containers really hold', async ({ page }) => {
+  await inSidebar(page, async () => {
+    await openSave(page, visited);
+    await expect(panel(page)).toContainText('Long winter');
+    await page.getByRole('combobox', { name: text.search.label }).first().fill('Candy');
+    const detail = text.search.itemDetail(2, region.name);
+    // The backpack outside and the pantry in the hut.
+    await page.getByRole('option', { name: detail }).click();
+  });
+  await expect(page.getByText(text.highlight.containers('Candy Bar', 2, 2))).toBeVisible();
+});
+
 test('a region that the player was never in stays as it is', async ({ page }) => {
   await inSidebar(page, async () => {
     await openSave(page, sampleSave({}));

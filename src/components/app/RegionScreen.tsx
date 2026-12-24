@@ -50,6 +50,7 @@ import type { Floor } from '../../data/interiorSchema';
 import { regions, type RegionSummary } from '../../data/regions';
 import { world } from '../../data/world';
 import type { Marker, Place, Region } from '../../data/schema';
+import type { IndexedInterior } from '../../data/searchIndex';
 import { EditorKind } from '../../enums/EditorKind';
 import { HighlightKind } from '../../enums/HighlightKind';
 import { LoadState } from '../../enums/LoadState';
@@ -215,12 +216,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   /** What the player's save says about the open marker. */
   function saveTextOfOpen() {
     const saved = gameSave.region;
-    if (!saved || !saveLinks || !selected) return undefined;
+    if (!saved || !selected) return undefined;
     if (!inside && saved.unvisited.has(selected.id)) return text.save.neverInside;
     const spot = inside
       ? inside.item && saved.indoors.get(selected.id)?.get(idInInterior(inside.item.id))
       : saved.spots.get(selected.id);
-    return spot && saveText(spot, saveLinks.itemNames);
+    return spot && saveText(spot);
   }
 
   /** The markers that stand out, and what to say about them. Undefined: none does. */
@@ -235,7 +236,11 @@ export function RegionScreen({ summary }: RegionScreenProps) {
       ).filter((container) => !(hideFound && foundIds.has(placedId(container))));
       return {
         markers: holding,
-        message: text.highlight.containers(highlight.item, holding.length),
+        message: text.highlight.containers(
+          highlight.item,
+          holding.length,
+          holding.filter(({ marker }) => marker.holds).length,
+        ),
       };
     }
     if (highlight.regionId !== region.id) return undefined;
@@ -289,7 +294,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           ...ownMarkers.inRegion(progress.progress, indexed.id),
         ],
       })),
-      interiors: new Map([...searchIndex.interiors, ...(gameSave.region ? interiors : [])]),
+      interiors: new Map<string, IndexedInterior>([
+        ...searchIndex.interiors,
+        ...(gameSave.region ? interiors : []),
+      ]),
       loot: searchIndex.loot,
     },
     mode: run.mode,
