@@ -13,9 +13,14 @@ interface SaveFieldProps {
   region: SavedRegion | undefined;
   problem: SaveProblem | undefined;
   hideMissing: boolean;
+  /** How many containers are empty. */
+  emptyCount: number;
+  /** They stand out on the map. */
+  markEmpty: boolean;
   onOpen: (file: File) => void;
   onClose: () => void;
   onToggleHide: () => void;
+  onToggleEmpty: () => void;
 }
 
 /** Opens a save of the game, and says what it knows about the region. */
@@ -25,9 +30,12 @@ export function SaveField({
   region,
   problem,
   hideMissing,
+  emptyCount,
+  markEmpty,
   onOpen,
   onClose,
   onToggleHide,
+  onToggleEmpty,
 }: SaveFieldProps) {
   const all = region ? [region.spots, ...region.indoors.values()] : [];
   const known = all.flatMap((spots) => [...spots.values()]);
@@ -53,6 +61,9 @@ export function SaveField({
         <>
           <CheckboxField checked={hideMissing} onChange={onToggleHide}>
             {text.save.hideMissing}
+          </CheckboxField>
+          <CheckboxField checked={markEmpty} onChange={onToggleEmpty}>
+            {text.save.markEmpty(emptyCount)}
           </CheckboxField>
           <p>{text.save.onlyVisited}</p>
         </>

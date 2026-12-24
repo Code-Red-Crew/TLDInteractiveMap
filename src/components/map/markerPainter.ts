@@ -5,6 +5,8 @@ import {
   BADGE_ICON_SCALE,
   BADGE_MARGIN,
   BADGE_SHADOW,
+  CROSS,
+  CROSS_LINE_WIDTH,
   DIE_DOTS,
   DIE_DOTS_LINE_WIDTH,
   ICON_GRID,
@@ -132,6 +134,7 @@ export class MarkerPainter {
     isOwn,
     mayBeMissing,
     hasRandomLoot,
+    isEmpty,
     isSelected,
     count,
   }: MarkerLook) {
@@ -189,6 +192,8 @@ export class MarkerPainter {
     // Each has a corner of its own, for markers with both.
     if (mayBeMissing) this.drawTag(context, size, 1, QUESTION_MARK, QUESTION_MARK_LINE_WIDTH);
     if (hasRandomLoot) this.drawTag(context, size, -1, DIE_DOTS, DIE_DOTS_LINE_WIDTH);
+    // Its loot is known, so the die is not there.
+    if (isEmpty) this.drawTag(context, size, -1, CROSS, CROSS_LINE_WIDTH);
 
     if (count) this.drawCount(context, String(count), size);
 

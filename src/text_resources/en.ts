@@ -308,6 +308,7 @@ export const en = {
       `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
     notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
     hideMissing: 'Hide what is not there',
+    markEmpty: (count: number) => `Mark empty containers (${count})`,
     neverInside:
       'In your save: you have not been inside yet. The game decides what is there when you go in.',
     neverInsideHere:

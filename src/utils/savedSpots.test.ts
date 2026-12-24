@@ -7,8 +7,9 @@ import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SpotState } from '../enums/SpotState';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import type { SavedSpot } from '../types/gameSave';
 import { openGameSave, readSavedBuilding, readSavedScene } from './gameSave';
-import { markerInRun, regionInRun, savedSpots } from './savedSpots';
+import { emptyContainers, markerInRun, regionInRun, savedSpots } from './savedSpots';
 
 const marker = (id: string): Marker => ({ id, type: MarkerType.Container, name: id, x: 1, y: 1 });
 const pick = (name: string) => ({ group: ['old-id', 'group'], name, x: 3, z: 4 });
@@ -144,6 +145,21 @@ test('buildings with one plan each get their own things', () => {
     ({ interior = '' }) => inRun.interiors.get(interior)?.floors[0]?.markers.length,
   );
   expect(counts).toEqual([0, 1]);
+});
+
+test('finds the containers with nothing in them', () => {
+  const holding = (items: string[]) => ({
+    state: SpotState.Here,
+    contents: { items, isSearched: false },
+  });
+  const spots = new Map<string, SavedSpot>([
+    ['full', holding(['Rope'])],
+    ['empty', holding([])],
+    ['gone', { state: SpotState.LeftOut }],
+  ]);
+  const indoors = new Map([['hut', new Map([['drawer', holding([])]])]]);
+  const found = emptyContainers({ spots, indoors, unvisited: new Set() });
+  expect([...found]).toEqual(['empty', 'hut/drawer']);
 });
 
 test('markers of other difficulties are left out of the run', () => {

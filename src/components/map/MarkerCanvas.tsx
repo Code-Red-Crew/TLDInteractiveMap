@@ -11,6 +11,8 @@ interface MarkerCanvasProps {
   image: Size;
   markers: readonly Marker[];
   foundIds: ReadonlySet<string>;
+  /** Containers to mark as empty. */
+  emptyIds?: ReadonlySet<string>;
   iconSize: IconSize;
   /** Markers of one type that lie close together are one, until the map is zoomed in. */
   isGrouped: boolean;
@@ -28,6 +30,7 @@ export function MarkerCanvas({
   image,
   markers,
   foundIds,
+  emptyIds,
   iconSize,
   isGrouped,
   selectedId,
@@ -44,8 +47,8 @@ export function MarkerCanvas({
       }),
   );
   const drawn = useMemo(
-    () => drawnMarkers(markers, { iconSize, foundIds, selectedId, highlightedIds }),
-    [markers, iconSize, foundIds, selectedId, highlightedIds],
+    () => drawnMarkers(markers, { iconSize, foundIds, emptyIds, selectedId, highlightedIds }),
+    [markers, iconSize, foundIds, emptyIds, selectedId, highlightedIds],
   );
 
   useEffect(() => layer.setRotation(rotation), [layer, rotation]);

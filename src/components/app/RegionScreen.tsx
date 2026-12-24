@@ -85,7 +85,7 @@ import { isOwnMarker, ownMarkers, withOwnMarkers } from '../../utils/ownMarkers'
 import { passagesFrom } from '../../utils/passages';
 import { placedId, placedMarkers } from '../../utils/placedMarkers';
 import { randomGroupOf } from '../../utils/randomGroup';
-import { regionInRun } from '../../utils/savedSpots';
+import { emptyContainers, regionInRun } from '../../utils/savedSpots';
 import { saveText } from '../../utils/saveText';
 import type { SearchResult } from '../../utils/searchMap';
 import { findSelection } from '../../utils/selection';
@@ -118,6 +118,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const { saveLinks } = regionData;
   const gameSave = useGameSave(regionData.markers, regionData.interiors, saveLinks);
   const [hideMissing, setHideMissing] = useState(true);
+  const [markEmpty, setMarkEmpty] = useState(false);
   const searchIndex = useSearchIndex();
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const [showRoutes, setShowRoutes] = useState(true);
@@ -146,6 +147,8 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const hasHeights = image.heights !== undefined;
   const inRun = regionInRun(regionData, gameSave.region, hideMissing);
   const { interiors } = inRun;
+  const emptyIds = gameSave.region && emptyContainers(gameSave.region);
+  const markedAsEmpty = markEmpty ? emptyIds : undefined;
   // The map and the player's own markers are shown while the rest loads. What is not in the player's save is left out
   // here and not only hidden, so that the open marker, the counts and the highlights follow it too.
   const region: Region = withOwnMarkers(
@@ -410,6 +413,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             region={gameSave.region}
             problem={gameSave.problem}
             hideMissing={hideMissing}
+            emptyCount={emptyIds?.size ?? 0}
+            markEmpty={markEmpty}
+            onToggleEmpty={() => setMarkEmpty(!markEmpty)}
             onOpen={gameSave.open}
             onClose={gameSave.close}
             onToggleHide={() => setHideMissing(!hideMissing)}
@@ -507,6 +513,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         exitLinks={exitLinks}
         isCovered={inside !== undefined}
         foundIds={foundIds}
+        emptyIds={markedAsEmpty}
         iconSize={settings.iconSize}
         groupMarkers={settings.groupMarkers}
         notes={notes}
@@ -583,6 +590,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           inside={inside}
           shownOn={shownOn}
           foundIds={foundIds}
+          emptyIds={markedAsEmpty}
           highlightedIds={highlightedIds}
           notes={notes}
           saveText={openSaveText}

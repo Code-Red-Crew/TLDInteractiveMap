@@ -99,6 +99,8 @@ export const ICON_PIXELS: Record<IconSize, number> = {
 
 /** Markers the player has found are drawn faded. */
 export const FOUND_OPACITY = 0.4;
+/** Badge of containers that are empty in the player's save. */
+export const EMPTY_COLOR = '#8a8479';
 /** Of the other markers while some are highlighted. */
 export const FADED_OPACITY = 0.2;
 

@@ -42,6 +42,8 @@ interface MapViewProps {
   /** Screen pixels that an open popup keeps free on the right side of the map. */
   popupRoomRight?: number;
   foundIds: ReadonlySet<string>;
+  /** Containers to mark as empty. */
+  emptyIds?: ReadonlySet<string>;
   iconSize: IconSize;
   groupMarkers: boolean;
   /** Notes of the region, by marker id. */
@@ -97,6 +99,7 @@ export function MapView({
   hidePopup = false,
   popupRoomRight = POPUP_PAN_PADDING_BOTTOM_RIGHT.x,
   foundIds,
+  emptyIds,
   iconSize,
   groupMarkers,
   notes,
@@ -185,6 +188,7 @@ export function MapView({
           image={image}
           markers={markers}
           foundIds={foundIds}
+          emptyIds={emptyIds}
           iconSize={iconSize}
           isGrouped={groupMarkers}
           selectedId={selected?.id}

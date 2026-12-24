@@ -9,7 +9,7 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { sampleSave } from './gameSave';
-import { clickMarker, expectMarkers } from './markers';
+import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import region from './regions/sample-region.json' with { type: 'json' };
 import links from './saveLinks/sample-region.json' with { type: 'json' };
 import { inSidebar } from './sidebar';
@@ -57,7 +57,9 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
   await expect(card).not.toContainText(text.loot.title);
   await page.keyboard.press('Escape');
 
-  await inSidebar(page, () => panel(page).getByRole('checkbox').uncheck());
+  await inSidebar(page, () =>
+    panel(page).getByRole('checkbox', { name: text.save.hideMissing }).uncheck(),
+  );
   await expectMarkers(page, region.markers.length);
   await clickMarker(page, 'fallen-timber');
   await expect(card).toContainText(text.save.states[SpotState.LeftOut]);
@@ -84,7 +86,7 @@ test('what is not in the run also goes when it is open, and from the search', as
     await expect(page.getByText(text.search.empty[LoadState.Ready])).toBeVisible();
     await search.fill('');
     // It comes back with the others.
-    await panel(page).getByRole('checkbox').uncheck();
+    await panel(page).getByRole('checkbox', { name: text.save.hideMissing }).uncheck();
   });
   await expect(card).toContainText(text.save.states[SpotState.LeftOut]);
 });
@@ -136,6 +138,22 @@ test('the search finds what containers really hold', async ({ page }) => {
     await page.getByRole('option', { name: detail }).click();
   });
   await expect(page.getByText(text.highlight.containers('Candy Bar', 2, 2))).toBeVisible();
+});
+
+test('empty containers can be marked', async ({ page }) => {
+  // The top left corner of the badge, where the cross is.
+  const crossOpacity = async () => {
+    const { x, y } = await onScreen(page, sampleMarker('supply-crate'));
+    return opacityAt(page, { x: x - 17, y: y - 13 });
+  };
+  // Only the crate that was searched: the backpack and the pantry still have something.
+  const mark = panel(page).getByRole('checkbox', { name: text.save.markEmpty(1) });
+  await inSidebar(page, () => openSave(page, visited));
+  await expect.poll(crossOpacity).toBe(0);
+  await inSidebar(page, () => mark.check());
+  await expect.poll(crossOpacity).toBe(1);
+  await inSidebar(page, () => mark.uncheck());
+  await expect.poll(crossOpacity).toBe(0);
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {

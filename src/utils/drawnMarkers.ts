@@ -1,4 +1,4 @@
-import { GROUP_COLORS, ICON_PIXELS, TYPE_GROUPS } from '../constants/markers';
+import { EMPTY_COLOR, GROUP_COLORS, ICON_PIXELS, TYPE_GROUPS } from '../constants/markers';
 import { ROPE_COLORS } from '../constants/ropes';
 import { TYPE_ICONS } from '../constants/typeIcons';
 import type { Marker } from '../data/schema';
@@ -11,6 +11,8 @@ import { isOwnMarker } from './ownMarkers';
 interface DrawingState {
   iconSize: IconSize;
   foundIds: ReadonlySet<string>;
+  /** Containers to mark as empty. */
+  emptyIds?: ReadonlySet<string>;
   selectedId: string | undefined;
   /** The other markers are faded. Undefined: none is. */
   highlightedIds?: ReadonlySet<string>;
@@ -23,7 +25,7 @@ interface DrawingState {
  */
 export function drawnMarkers(
   markers: readonly Marker[],
-  { iconSize, foundIds, selectedId, highlightedIds }: DrawingState,
+  { iconSize, foundIds, emptyIds, selectedId, highlightedIds }: DrawingState,
 ): DrawnMarker[] {
   const size = ICON_PIXELS[iconSize];
   return markers
@@ -31,7 +33,8 @@ export function drawnMarkers(
       const isSelected = marker.id === selectedId;
       const isFound = foundIds.has(marker.id);
       const isFaded = highlightedIds !== undefined && !highlightedIds.has(marker.id) && !isSelected;
-      const color = GROUP_COLORS[TYPE_GROUPS[marker.type]];
+      const isEmpty = emptyIds?.has(marker.id) ?? false;
+      const color = isEmpty ? EMPTY_COLOR : GROUP_COLORS[TYPE_GROUPS[marker.type]];
       const top: DrawnMarker = {
         marker,
         name: marker.name,
@@ -43,6 +46,7 @@ export function drawnMarkers(
           isOwn: isOwnMarker(marker),
           mayBeMissing: mayBeMissing(marker),
           hasRandomLoot: hasRandomLoot(marker),
+          isEmpty,
           isSelected,
         },
         isFound,
@@ -65,6 +69,7 @@ export function drawnMarkers(
             isOwn: false,
             mayBeMissing: false,
             hasRandomLoot: false,
+            isEmpty: false,
             isSelected,
           },
           isFound,

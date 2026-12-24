@@ -13,6 +13,8 @@ export interface MarkerLook {
   mayBeMissing: boolean;
   /** What is there differs between runs: a die on the badge. */
   hasRandomLoot: boolean;
+  /** A container that is empty in the player's save, while those are marked: grey, with a cross. */
+  isEmpty: boolean;
   isSelected: boolean;
   /** How many markers a group stands for. */
   count?: number;

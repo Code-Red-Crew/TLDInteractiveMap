@@ -27,6 +27,9 @@ export const QUESTION_MARK_LINE_WIDTH = 3;
 /** The dots of a die. The square tag around them is its side. */
 export const DIE_DOTS = 'M7 7h.01M12 12h.01M17 17h.01';
 export const DIE_DOTS_LINE_WIDTH = 4.5;
+/** For containers that are empty in the player's save. */
+export const CROSS = 'M8 8l8 8M16 8l-8 8';
+export const CROSS_LINE_WIDTH = 3.5;
 
 /** Pencil circle around the open marker, on its own 64 by 64 grid; `scale` is its part of the badge's size. */
 export const PENCIL_CIRCLE = {

@@ -7,7 +7,7 @@ import { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 import type { SavedRegion, SavedSpot, SavedSpots } from '../types/gameSave';
 import type { SavedPosition, SavedScene } from './gameSave';
-import { interiorOfBuilding } from './interiors';
+import { indoorId, interiorOfBuilding } from './interiors';
 import { isInMode } from './markers';
 
 const isNear = (a: SavedPosition, b: SavedPosition, metres: number) =>
@@ -180,4 +180,16 @@ export function regionInRun(
     return { ...marker, interior: ownId };
   });
   return { markers: inRun, interiors: own };
+}
+
+/** Ids of the containers that are there with nothing in them, on the map and in buildings. */
+export function emptyContainers({ spots, indoors }: SavedRegion): ReadonlySet<string> {
+  const emptyIn = (known: SavedSpots) =>
+    [...known].filter(([, { contents }]) => contents?.items.length === 0).map(([id]) => id);
+  return new Set([
+    ...emptyIn(spots),
+    ...[...indoors].flatMap(([building, known]) =>
+      emptyIn(known).map((id) => indoorId(building, id)),
+    ),
+  ]);
 }
