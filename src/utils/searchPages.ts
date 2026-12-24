@@ -24,16 +24,38 @@ export function withSiteSummary(html: string, regions: readonly NamedRegion[]): 
   return replaceText(html, SITE_SUMMARY_SLOT, summary);
 }
 
+/** Tells search engines that the page of a region lies under the home page. Google shows it as the path of a result. */
+function breadcrumbs(region: NamedRegion): string {
+  const steps = [
+    { name: pagesText.siteName, item: SITE_URL },
+    { name: region.name, item: regionUrl(region) },
+  ];
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: steps.map((step, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      ...step,
+    })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+}
+
 /** The home page with the title, description, address and place names of a region. */
-export function regionPage(html: string, region: NamedRegion & Pick<Region, 'places'>): string {
+export function regionPage(
+  html: string,
+  region: NamedRegion & Pick<Region, 'places' | 'markers'>,
+): string {
   const { home } = pagesText;
-  const page = pagesText.region(region.name);
+  const page = pagesText.region(region.name, region.markers.length);
   const summary = `<p>${page.description}</p>`;
   const places = pagesText.places(region.places.map(({ name }) => name));
   return [
     [home.title, page.title] as const,
     [home.description, page.description] as const,
     [`"${SITE_URL}"`, `"${regionUrl(region)}"`] as const,
+    ['</head>', `${breadcrumbs(region)}</head>`] as const,
     ...(region.places.length > 0 ? [[summary, `${summary}<p>${places}</p>`] as const] : []),
   ].reduce((result, [from, to]) => replaceText(result, from, to), html);
 }

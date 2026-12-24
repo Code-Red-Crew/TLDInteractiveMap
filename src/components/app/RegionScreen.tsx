@@ -103,7 +103,7 @@ interface RegionScreenProps {
 export function RegionScreen({ summary }: RegionScreenProps) {
   const progress = useProgress();
   const address = useUrlSearch();
-  const page = pagesText.region(summary.name);
+  const page = pagesText.region(summary.name, summary.markerCount);
   const { settings, changeSettings } = useSettings();
   const { hideFound, showRandom, showExpansion } = settings;
   const regionData = useRegionData(summary, showExpansion);
@@ -437,6 +437,11 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         <FeedbackLine onOpen={openFeedback} />
         <AboutMap
           description={page.description}
+          places={
+            region.places.length > 0
+              ? pagesText.places(region.places.map(({ name }) => name))
+              : undefined
+          }
           links={regions.map((region) => ({
             href: `${import.meta.env.BASE_URL}${region.id}/`,
             label: pagesText.regionLink(region.name),

@@ -53,7 +53,7 @@ test('shared links have a preview with an image of the stated size', async ({ pa
 test('every region has a page for search engines, which opens its map', async ({ page }) => {
   const response = await page.goto(`${region.id}/`);
   const html = await response?.text();
-  const { title, description } = pagesText.region(region.name);
+  const { title, description } = pagesText.region(region.name, region.markers.length);
   expect(html).toContain(`<title>${title}</title>`);
   expect(html).toContain(description);
   expect(html).toContain(`<link rel="canonical" href="${SITE_URL}${region.id}/"`);
@@ -64,16 +64,19 @@ test('every region has a page for search engines, which opens its map', async ({
 });
 
 test('the title follows the open region', async ({ page }) => {
-  await expect(page).toHaveTitle(pagesText.region(region.name).title);
+  await expect(page).toHaveTitle(pagesText.region(region.name, region.markers.length).title);
   await page.goto('./');
   await expect(page).toHaveTitle(pagesText.home.title);
 });
 
 test('the running app says what the page is and links to the regions', async ({ page }) => {
-  const { title, description } = pagesText.region(region.name);
+  const { title, description } = pagesText.region(region.name, region.markers.length);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
   await openSidebar(page);
   await expect(page.getByText(description)).toBeVisible();
+  await expect(
+    page.getByText(pagesText.places(region.places.map(({ name }) => name))),
+  ).toBeVisible();
 
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(pagesText.home.title);
