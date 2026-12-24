@@ -11,6 +11,7 @@ import { MapClicks } from './components/map/MapClicks';
 import { MapGrid } from './components/map/MapGrid';
 import { MapView } from './components/map/MapView';
 import { ModeTabs } from './components/map/ModeTabs';
+import { PassageLines } from './components/map/PassageLines';
 import { PhoneSearch } from './components/map/PhoneSearch';
 import { PlaceNames } from './components/map/PlaceNames';
 import { ShowPlace } from './components/map/ShowPlace';
@@ -77,6 +78,7 @@ import { ownAreas, ownRoutes } from './utils/drawings';
 import { isInGame, markersInMode, markersOfTypes, mayBeMissing } from './utils/markers';
 import { modeOptions } from './utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from './utils/ownMarkers';
+import { passagesFrom } from './utils/passages';
 import { placedId, placedMarkers } from './utils/placedMarkers';
 import { randomGroupOf } from './utils/randomGroup';
 import type { SearchResult } from './utils/searchMap';
@@ -500,6 +502,7 @@ export function App() {
         labels={
           <>
             <MapGrid image={image} />
+            {selected && <PassageLines passages={passagesFrom(selected, markers)} image={image} />}
             {(settings.showPlaceNames || shownPlace) && (
               <PlaceNames
                 places={settings.showPlaceNames ? region.places : []}

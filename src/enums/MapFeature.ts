@@ -1,4 +1,4 @@
-/** Things drawn in the map images that need explaining. The legend follows this order. */
+/** Things drawn on the map, in its image or over it, that need explaining. The legend follows this order. */
 export enum MapFeature {
   Height = 'height',
   Ice = 'ice',
@@ -8,4 +8,7 @@ export enum MapFeature {
   FootBridge = 'foot-bridge',
   LogBridge = 'log-bridge',
   Waterfall = 'waterfall',
+  WornTrail = 'worn-trail',
+  FaintTrail = 'faint-trail',
+  Passage = 'passage',
 }
