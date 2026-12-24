@@ -1,0 +1,80 @@
+import * as z from 'zod';
+
+/** The game writes many values as JSON inside a text. */
+const jsonText = <T extends z.ZodType>(schema: T) =>
+  z
+    .string()
+    .transform((content, ctx): unknown => {
+      try {
+        return JSON.parse(content);
+      } catch {
+        ctx.addIssue({ code: 'custom', message: 'not JSON' });
+        return z.NEVER;
+      }
+    })
+    .pipe(schema);
+
+/** Left out by the game when it is the origin. */
+const positionSchema = z.tuple([z.number(), z.number(), z.number()]).default([0, 0, 0]);
+
+/** The outside of a save: each scene is packed by itself. */
+export const saveFileSchema = z.object({
+  m_DisplayName: z.string().default(''),
+  m_Dict: z.record(z.string(), z.string()),
+});
+
+export const savedGlobalSchema = z.object({
+  m_ExperienceModeManagerSerialized: jsonText(
+    z.object({ m_CurrentModeType: z.string().default('') }),
+  ),
+});
+
+const containerSchema = z.object({
+  /** The player searched it. */
+  m_InspectedProxy: z.boolean().default(false),
+  /** What the game put in, until it is searched. */
+  m_GearToInstantiateSerialized: z.array(z.string()).default([]),
+  /** What is in it since then. */
+  m_SerializedItems: z.array(z.object({ m_PrefabName: z.string() })).default([]),
+});
+
+const looseItemSchema = z.object({
+  m_Position: positionSchema,
+  m_BeenInPlayerInventoryProxy: z.boolean().default(false),
+});
+
+export const savedSceneSchema = z.object({
+  m_ContainerManagerSerialized: jsonText(
+    z.object({
+      m_SerializedContainers: z
+        .array(
+          z.object({
+            m_Guid: z.string().default(''),
+            m_NotActive: z.boolean().default(false),
+            m_SearializedContainer: jsonText(containerSchema),
+          }),
+        )
+        .default([]),
+    }),
+  ),
+  m_GearManagerSerialized: jsonText(
+    z.object({
+      m_SerializedItems: z
+        .array(z.object({ m_PrefabName: z.string(), m_SearializedGear: jsonText(looseItemSchema) }))
+        .default([]),
+    }),
+  ),
+  m_RandomSpawnObjectManagerSerialized: jsonText(
+    z.object({
+      m_SaveDataList: z
+        .array(
+          z.object({
+            m_PDID: z.string().default(''),
+            m_ObjectName: z.string().default(''),
+            m_Position: positionSchema,
+          }),
+        )
+        .default([]),
+    }),
+  ),
+});

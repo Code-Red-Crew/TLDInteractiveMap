@@ -1,0 +1,68 @@
+import type { SaveProblem } from '../../enums/SaveProblem';
+import { SpotState } from '../../enums/SpotState';
+import { text } from '../../text_resources';
+import type { GameSave, SavedSpot } from '../../types/gameSave';
+import { CheckboxField } from '../ui/CheckboxField';
+import { FileButton } from '../ui/FileButton';
+
+interface SaveFieldProps {
+  regionName: string;
+  save: GameSave | undefined;
+  /** What the save says about the region. Undefined: the player was never there. */
+  spots: ReadonlyMap<string, SavedSpot> | undefined;
+  problem: SaveProblem | undefined;
+  hideMissing: boolean;
+  onOpen: (file: File) => void;
+  onClose: () => void;
+  onToggleHide: () => void;
+}
+
+/** Opens a save of the game, and says what it knows about the region. */
+export function SaveField({
+  regionName,
+  save,
+  spots,
+  problem,
+  hideMissing,
+  onOpen,
+  onClose,
+  onToggleHide,
+}: SaveFieldProps) {
+  const states = [...(spots?.values() ?? [])].map(({ state }) => state);
+  const here = states.filter((state) => state === SpotState.Here).length;
+  const summary = spots
+    ? text.save.counts(here, states.length - here)
+    : text.save.notVisited(regionName);
+
+  return (
+    <fieldset className="save-field">
+      <legend>{text.save.title}</legend>
+      {save ? (
+        <p>
+          <strong>
+            {text.save.name(save.name, save.mode === undefined ? undefined : text.modes[save.mode])}
+          </strong>
+        </p>
+      ) : (
+        <p>{text.save.hint}</p>
+      )}
+      <p role="status">{problem ? text.save.problems[problem] : save && summary}</p>
+      {spots && (
+        <>
+          <CheckboxField checked={hideMissing} onChange={onToggleHide}>
+            {text.save.hideMissing}
+          </CheckboxField>
+          <p>{text.save.onlyOutside}</p>
+        </>
+      )}
+      <div className="button-row">
+        <FileButton onSelect={onOpen}>{save ? text.save.openOther : text.save.open}</FileButton>
+        {save && (
+          <button type="button" className="text-button" onClick={onClose}>
+            {text.save.close}
+          </button>
+        )}
+      </div>
+    </fieldset>
+  );
+}

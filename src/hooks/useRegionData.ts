@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Interior } from '../data/interiorSchema';
 import type { LootLists } from '../data/lootSchema';
 import { readRegionData, type RegionSummary } from '../data/regions';
+import type { SaveLinks } from '../data/saveLinksSchema';
 import type { Marker, Place } from '../data/schema';
 import { LoadState } from '../enums/LoadState';
 import { fetchFile } from '../utils/fetchFile';
@@ -12,6 +13,7 @@ interface LoadedRegion {
   places: readonly Place[];
   interiors: ReadonlyMap<string, Interior>;
   loot: LootLists;
+  saveLinks?: SaveLinks;
 }
 
 const nothingYet: LoadedRegion = { markers: [], places: [], interiors: new Map(), loot: {} };
@@ -29,12 +31,13 @@ export function useRegionData(region: RegionSummary | undefined, hasExpansion: b
     let isCurrent = true;
     fetchFile(src)
       .then(readRegionData)
-      .then(({ region: { markers, places }, interiors, loot }) => {
+      .then(({ region: { markers, places }, interiors, loot, saveLinks }) => {
         const added = {
           markers,
           places,
           interiors: new Map(interiors.map((one) => [one.id, one])),
           loot,
+          saveLinks,
         };
         setLoaded((before) => new Map(before).set(src, added));
       })

@@ -39,6 +39,8 @@ interface MarkerPopupProps {
   image: Size;
   marker: Marker;
   note: string | undefined;
+  /** What the player's save says about it. */
+  saveText?: string;
   /** What it can hold by chance, if it is a container. */
   loot: LootList | undefined;
   /** The player's difficulty, if they chose one. */
@@ -76,6 +78,7 @@ export const MarkerPopup = memo(function MarkerPopup({
   image,
   marker,
   note,
+  saveText,
   loot,
   mode,
   isFound,
@@ -127,6 +130,7 @@ export const MarkerPopup = memo(function MarkerPopup({
         marker={marker}
         isOwn={isOwn}
         note={note}
+        saveText={saveText}
         isFound={isFound}
         onToggleFound={() => onToggleFound(regionId, marker.id)}
         onEdit={() =>

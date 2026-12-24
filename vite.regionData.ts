@@ -1,17 +1,18 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 // With the extensions: see vite.config.ts.
 import type { Interior } from './src/data/interiorSchema.ts';
 import type { LootLists } from './src/data/lootSchema.ts';
 import type { RegionSummary } from './src/data/regions.ts';
+import type { SaveLinks } from './src/data/saveLinksSchema.ts';
 import type { Marker, Region } from './src/data/schema.ts';
 import type { IndexedMarker, SearchIndex } from './src/data/searchIndex.ts';
 import { regionFiles } from './src/utils/regionFiles.ts';
 import { allTileSrcs } from './src/utils/tiles.ts';
 
 export interface DataFolder {
-  /** Has the folders `regions` and `interiors` with the JSON files, and `loot.json`. */
+  /** Has the folders `regions`, `interiors` and `saveLinks` with the JSON files, and `loot.json`. */
   data: string;
   /** Has the images that they name. */
   images: string;
@@ -52,6 +53,12 @@ export const readRegions = (folders: readonly DataFolder[]) =>
 const readLoot = ({ data }: DataFolder): LootLists =>
   JSON.parse(readFileSync(`${data}/loot.json`, 'utf8'));
 
+/** What connects the markers with a save of the game, for the regions that have it. */
+function readSaveLinks({ data }: DataFolder, regionId: string): SaveLinks | undefined {
+  const file = `${data}/saveLinks/${regionId}.json`;
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
+}
+
 /** The loot lists that the markers of a region and its buildings name. */
 function usedLoot(
   folder: string,
@@ -73,11 +80,8 @@ function usedLoot(
   );
 }
 
-function buildRegion(
-  { data, images }: DataFolder,
-  region: Region,
-  allLoot: LootLists,
-): BuiltRegion {
+function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): BuiltRegion {
+  const { data, images } = folder;
   const interiorIds = new Set(region.markers.flatMap(({ interior }) => interior ?? []));
   const interiors = [...interiorIds].map((id): Interior =>
     JSON.parse(readFileSync(`${data}/interiors/${id}.json`, 'utf8')),
@@ -114,6 +118,7 @@ function buildRegion(
     region: { ...region, image },
     interiors: versionedInteriors,
     loot,
+    saveLinks: readSaveLinks(folder, region.id),
   });
   return {
     summary: {
@@ -180,7 +185,8 @@ function searchIndex(built: readonly BuiltRegion[]): SearchIndex {
 /**
  * Splits the map data, so that a player only downloads what they open:
  * - `virtual:regions` lists the regions, without their markers
- * - `data/<region>.json` has the markers of one region, the insides of its buildings and what the containers hold
+ * - `data/<region>.json` has the markers of one region, the insides of its buildings, what the containers hold and,
+ *   where it is known, how to find them in a save of the game
  * - `virtual:search-index` has what the search needs of all of them
  */
 export function regionData(folders: readonly DataFolder[]): Plugin {

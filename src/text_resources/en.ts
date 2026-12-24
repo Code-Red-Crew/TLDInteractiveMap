@@ -8,6 +8,8 @@ import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
+import { SaveProblem } from '../enums/SaveProblem';
+import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -282,6 +284,39 @@ export const en = {
     privacy: 'Your runs, notes and own markers are not sent.',
     openForm: 'Open the form',
     offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
+  },
+  save: {
+    title: 'Your game save',
+    open: 'Open a save',
+    openOther: 'Open another',
+    close: 'Close save',
+    hint: 'See what is really there in your run. On Windows, saves are in %LOCALAPPDATA%\\Hinterland\\TheLongDark\\Survival, in files such as sandbox1. The file stays on your device and is only read.',
+    /** `mode` is left out for custom games. */
+    name: (name: string, mode: string | undefined) => [name, mode].filter(Boolean).join(', '),
+    counts: (here: number, missing: number) =>
+      `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
+    notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
+    hideMissing: 'Hide what is not there',
+    onlyOutside: 'This is a first version: it does not look inside buildings yet.',
+    problems: {
+      [SaveProblem.TooLarge]: 'This file is too large for a save.',
+      [SaveProblem.Unreadable]:
+        'This file could not be read as a save. Choose a file such as sandbox1, without an ending.',
+    } satisfies Record<SaveProblem, string>,
+    states: {
+      [SpotState.Here]: 'In your save: it is here.',
+      [SpotState.LeftOut]: 'In your save: not in this run.',
+      [SpotState.Gone]: 'In your save: not here. You took it, or the game left it out.',
+    } satisfies Record<SpotState, string>,
+    searched: (items: readonly string[]) =>
+      items.length > 0
+        ? `In your save: searched. Still holds ${items.join(', ')}.`
+        : 'In your save: searched and empty.',
+    unsearched: (items: readonly string[]) =>
+      items.length > 0
+        ? `In your save: not searched yet. Holds ${items.join(', ')}.`
+        : 'In your save: not searched yet, but empty.',
+    itemCount: (name: string, count: number) => (count > 1 ? `${count} ${name}` : name),
   },
   backup: {
     title: 'Backup',

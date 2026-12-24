@@ -46,6 +46,8 @@ interface MapViewProps {
   groupMarkers: boolean;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
+  /** What the player's save says about the open marker. */
+  saveText?: string;
   /** What containers can hold. */
   loot: LootLists;
   /** The player's difficulty, if they chose one. */
@@ -98,6 +100,7 @@ export function MapView({
   iconSize,
   groupMarkers,
   notes,
+  saveText,
   loot,
   mode,
   showGrain,
@@ -196,6 +199,7 @@ export function MapView({
             image={image}
             marker={selected}
             note={notes[selected.id]}
+            saveText={saveText}
             loot={selected.loot === undefined ? undefined : loot[selected.loot]}
             mode={mode}
             isFound={foundIds.has(selected.id)}

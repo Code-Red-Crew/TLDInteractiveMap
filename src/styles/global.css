@@ -586,6 +586,25 @@ input[type='checkbox']:checked {
   font: 1.25rem/1.2 var(--font-hand);
 }
 
+.save-text {
+  font-weight: 600;
+}
+
+.save-field p {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.save-field p:empty {
+  display: none;
+}
+
+.save-field strong {
+  color: var(--text);
+}
+
 .group-button {
   display: block;
   margin-top: 0.2rem;

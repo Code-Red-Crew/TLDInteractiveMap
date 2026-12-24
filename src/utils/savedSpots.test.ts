@@ -1,0 +1,98 @@
+import { describe, expect, test } from 'vitest';
+import { sampleSave } from '../../e2e/gameSave';
+import type { SaveLinks } from '../data/saveLinksSchema';
+import type { Marker } from '../data/schema';
+import { MarkerType } from '../enums/MarkerType';
+import { RandomKind } from '../enums/RandomKind';
+import { SpotState } from '../enums/SpotState';
+import { SurvivalMode } from '../enums/SurvivalMode';
+import { openGameSave, readSavedScene } from './gameSave';
+import { markerInRun, savedSpots } from './savedSpots';
+
+const marker = (id: string): Marker => ({ id, type: MarkerType.Container, name: id, x: 1, y: 1 });
+const pick = (name: string) => ({ group: ['old-id', 'group'], name, x: 3, z: 4 });
+
+function spotsIn(
+  content: Parameters<typeof sampleSave>[0],
+  links: SaveLinks['markers'],
+  markers = Object.keys(links).map(marker),
+) {
+  const save = openGameSave(sampleSave({ scene: 'Lake', ...content }));
+  const scene = readSavedScene(save, 'Lake');
+  if (!scene) throw new Error('The sample save has no scene');
+  return savedSpots(markers, { scene: 'Lake', markers: links, itemNames: {} }, scene, save.mode);
+}
+
+test('knows the name and difficulty, and which scenes were visited', () => {
+  const save = openGameSave(sampleSave({ name: 'Winter', mode: SurvivalMode.Stalker }));
+  expect(save).toMatchObject({ name: 'Winter', mode: SurvivalMode.Stalker });
+  expect(readSavedScene(save, 'Lake')).toBeUndefined();
+  expect(openGameSave(sampleSave({ mode: 'Custom' })).mode).toBeUndefined();
+});
+
+test('another file is refused', () => {
+  expect(() => openGameSave(new TextEncoder().encode('{"version":1}'))).toThrow();
+});
+
+describe('random groups', () => {
+  const links = { a: [{ picks: [pick('A')] }], b: [{ picks: [pick('B')] }] };
+
+  test('tell which spot the game picked', () => {
+    const spots = spotsIn({ picks: [{ group: 'group', name: 'A', x: 3, z: 4 }] }, links);
+    expect(spots.get('a')?.state).toBe(SpotState.Here);
+    expect(spots.get('b')?.state).toBe(SpotState.LeftOut);
+  });
+
+  test('that the save does not know say nothing', () => {
+    expect(spotsIn({}, links).size).toBe(0);
+  });
+});
+
+describe('containers', () => {
+  const links = { box: [{ container: ['box'] }] };
+
+  test('show what they hold, also before they are searched', () => {
+    const spots = spotsIn({ containers: [{ id: 'box', items: ['Rope', 'NULL'] }] }, links);
+    expect(spots.get('box')).toEqual({
+      state: SpotState.Here,
+      contents: { items: ['Rope'], isSearched: false },
+    });
+  });
+
+  test('that are switched off are left out of the run', () => {
+    const spots = spotsIn({ containers: [{ id: 'box', isActive: false }] }, links);
+    expect(spots.get('box')?.state).toBe(SpotState.LeftOut);
+  });
+
+  test('that the save does not have are only known when they have a chance', () => {
+    expect(spotsIn({}, links).size).toBe(0);
+    const spots = spotsIn({}, links, [{ ...marker('box'), chance: 60 }]);
+    expect(spots.get('box')?.state).toBe(SpotState.LeftOut);
+  });
+});
+
+test.each([
+  ['lies near its place', { name: 'Rope', x: 11, z: 10 }, SpotState.Here],
+  ['is another item', { name: 'Coal', x: 10, z: 10 }, SpotState.Gone],
+  ['was dropped by the player', { name: 'Rope', x: 10, z: 10, wasTaken: true }, SpotState.Gone],
+  ['lies elsewhere', { name: 'Rope', x: 13, z: 10 }, SpotState.Gone],
+])('an item that %s', (_, item, state) => {
+  const spots = spotsIn({ items: [item] }, { rope: [{ item: ['Rope', 10, 10] }] });
+  expect(spots.get('rope')?.state).toBe(state);
+});
+
+test('markers of other difficulties are left out of the run', () => {
+  const easy = { ...marker('easy'), modes: [SurvivalMode.Pilgrim] };
+  const spots = spotsIn({ mode: SurvivalMode.Stalker }, {}, [easy, marker('any')]);
+  expect([...spots]).toEqual([['easy', { state: SpotState.LeftOut }]]);
+});
+
+test('a marker that is there has no chances any more', () => {
+  const random = { kind: RandomKind.Spots, of: 2, counts: {} } as const;
+  const before: Marker = { ...marker('box'), random, chance: 50, loot: 'list' };
+  const contents = { items: [], isSearched: false };
+  expect(markerInRun(before, { state: SpotState.Here, contents })).toEqual(marker('box'));
+  expect(markerInRun(before, { state: SpotState.Here }).loot).toBe('list');
+  expect(markerInRun(before, { state: SpotState.LeftOut })).toBe(before);
+  expect(markerInRun(before, undefined)).toBe(before);
+});

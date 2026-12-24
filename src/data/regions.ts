@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { interiorSchema } from './interiorSchema';
 import { lootListsSchema } from './lootSchema';
 import type { RegionExit } from '../utils/connections';
+import { saveLinksSchema } from './saveLinksSchema';
 import { regionSchema, type Region } from './schema';
 
 /** What is known of a region before it is opened. */
@@ -17,6 +18,8 @@ const regionDataSchema = z.strictObject({
   interiors: z.array(interiorSchema),
   /** What the containers of the region and its buildings can hold. */
   loot: lootListsSchema,
+  /** Left out for regions whose markers cannot be found in a save of the game yet. */
+  saveLinks: saveLinksSchema.optional(),
 });
 
 export type RegionData = z.infer<typeof regionDataSchema>;

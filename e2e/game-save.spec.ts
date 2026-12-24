@@ -1,0 +1,93 @@
+import type { Page } from '@playwright/test';
+import { MAX_SAVE_BYTES } from '../src/constants/gameSave';
+import { SaveProblem } from '../src/enums/SaveProblem';
+import { SpotState } from '../src/enums/SpotState';
+import { SurvivalMode } from '../src/enums/SurvivalMode';
+import { en as text } from '../src/text_resources/en';
+import { selectionSearch } from '../src/utils/selection';
+import { expect, test } from './fixtures';
+import { sampleSave } from './gameSave';
+import { clickMarker, expectMarkers } from './markers';
+import region from './regions/sample-region.json' with { type: 'json' };
+import links from './saveLinks/sample-region.json' with { type: 'json' };
+import { inSidebar } from './sidebar';
+
+const panel = (page: Page) => page.getByRole('group', { name: text.save.title });
+
+async function openSave(page: Page, buffer: Buffer) {
+  const asked = page.waitForEvent('filechooser');
+  await panel(page).getByRole('button', { name: text.save.open }).click();
+  // As on the player's disk: without an ending.
+  await (await asked).setFiles({ name: 'sandbox1', mimeType: '', buffer });
+}
+
+const visited = sampleSave({
+  name: 'Long winter',
+  mode: SurvivalMode.Stalker,
+  scene: links.scene,
+  containers: [
+    { id: 'backpack-1', items: ['CandyBar', 'CandyBar'] },
+    { id: 'crate-1', isSearched: true },
+  ],
+  picks: [{ group: 'group-1', name: 'Backpack' }],
+});
+
+test('a save shows what is really there, until it is closed', async ({ page }) => {
+  await expectMarkers(page, region.markers.length);
+  await inSidebar(page, async () => {
+    await openSave(page, visited);
+    await expect(panel(page)).toContainText('Long winter');
+    // Left out: the timber, the rifle, and the cache that this difficulty does not have.
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(2, 3));
+  });
+  await expectMarkers(page, region.markers.length - 3);
+
+  await clickMarker(page, 'dropped-backpack');
+  const card = page.locator('.marker-details');
+  await expect(card).toContainText(text.save.unsearched([text.save.itemCount('Candy Bar', 2)]));
+  // What it could hold by chance no longer matters.
+  await expect(card).not.toContainText(text.loot.title);
+  await page.keyboard.press('Escape');
+
+  await inSidebar(page, () => panel(page).getByRole('checkbox').uncheck());
+  await expectMarkers(page, region.markers.length);
+  await clickMarker(page, 'fallen-timber');
+  await expect(card).toContainText(text.save.states[SpotState.LeftOut]);
+  await page.keyboard.press('Escape');
+
+  await inSidebar(page, async () => {
+    await panel(page).getByRole('button', { name: text.save.close }).click();
+    await expect(panel(page).getByRole('button', { name: text.save.open })).toBeVisible();
+  });
+  await clickMarker(page, 'fallen-timber');
+  await expect(card).not.toContainText(text.save.states[SpotState.LeftOut]);
+});
+
+test('a region that the player was never in stays as it is', async ({ page }) => {
+  await inSidebar(page, async () => {
+    await openSave(page, sampleSave({}));
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.notVisited(region.name));
+  });
+  await expectMarkers(page, region.markers.length);
+});
+
+for (const [problem, content] of [
+  [SaveProblem.Unreadable, Buffer.from('not a save')],
+  [SaveProblem.TooLarge, Buffer.alloc(MAX_SAVE_BYTES + 1)],
+] as const) {
+  test(`a file that cannot be used changes nothing: ${problem}`, async ({ page }) => {
+    await inSidebar(page, async () => {
+      await openSave(page, content);
+      await expect(panel(page).getByRole('status')).toHaveText(text.save.problems[problem]);
+    });
+    await expectMarkers(page, region.markers.length);
+  });
+}
+
+test('regions without links to saves do not offer it', async ({ page }) => {
+  await page.goto(selectionSearch('pleasant-valley'));
+  await inSidebar(page, async () => {
+    await expect(page.getByRole('group', { name: text.settings.mapDetails })).toBeVisible();
+    await expect(panel(page)).toHaveCount(0);
+  });
+});
