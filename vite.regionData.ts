@@ -124,6 +124,7 @@ function buildRegion(
       exits: region.markers.flatMap(({ id, name, leadsTo }) =>
         leadsTo ? [{ id, name, leadsTo }] : [],
       ),
+      markerCount: region.markers.length,
     },
     json,
     region,

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { SITE_SUMMARY_SLOT } from '../constants/pages';
 import { SITE_URL } from '../constants/url';
+import { MarkerType } from '../enums/MarkerType';
 import { pagesText } from '../text_resources/pages';
 import { regionPage, sitemap, withSiteSummary } from './searchPages';
 
@@ -10,6 +11,7 @@ const lake = {
   id: 'lake',
   name: 'Lake',
   image: { src: 'maps/lake.webp', width: 10, height: 10 },
+  markers: [{ id: 'camp', type: MarkerType.Campfire, name: 'Camp', x: 1, y: 1 }],
   places: [
     { name: 'Old Camp', x: 1, y: 1 },
     { name: 'North Pier', x: 2, y: 2 },
@@ -19,7 +21,7 @@ const lakeUrl = `${SITE_URL}lake/`;
 
 test('gives a region its own title, description and address', () => {
   const page = regionPage(withSiteSummary(html, [lake]), lake);
-  const { title, description } = pagesText.region('Lake');
+  const { title, description } = pagesText.region('Lake', 1);
   expect(page).toContain(`<title>${title}</title>`);
   expect(page).toContain(`<p>${description}</p>`);
   expect(page).toContain(`<link rel="canonical" href="${lakeUrl}" />`);
@@ -27,6 +29,16 @@ test('gives a region its own title, description and address', () => {
   expect(page).not.toContain(pagesText.home.description);
   // The preview image is shared by all pages.
   expect(page).toContain(`${SITE_URL}social-preview.jpg`);
+});
+
+test('says that a region lies under the home page', () => {
+  const page = regionPage(withSiteSummary(html, [lake]), lake);
+  const [, json = ''] = /<script type="application\/ld\+json">(.+?)<\/script>/.exec(page) ?? [];
+  const { itemListElement } = JSON.parse(json);
+  expect(itemListElement).toMatchObject([
+    { position: 1, name: pagesText.siteName, item: SITE_URL },
+    { position: 2, name: 'Lake', item: lakeUrl },
+  ]);
 });
 
 test('names the places of a region only on its own page', () => {

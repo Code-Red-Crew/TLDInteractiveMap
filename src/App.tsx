@@ -13,7 +13,9 @@ import { findRegion } from './utils/selection';
 export function App() {
   const region = findRegion(useUrlSearch(), regions);
   const { run, addShare } = useProgress();
-  useDocumentTitle((region ? pagesText.region(region.name) : pagesText.home).title);
+  useDocumentTitle(
+    (region ? pagesText.region(region.name, region.markerCount) : pagesText.home).title,
+  );
 
   return (
     <>

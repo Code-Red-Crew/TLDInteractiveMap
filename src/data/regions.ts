@@ -10,6 +10,7 @@ export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
   /** Path of the file with its markers, interiors and loot. */
   dataSrc: string;
   exits: readonly RegionExit[];
+  markerCount: number;
 }
 
 const regionDataSchema = z.strictObject({
