@@ -299,16 +299,15 @@ export const en = {
   save: {
     title: 'Your game save',
     open: 'Open a save',
-    openOther: 'Open another',
     close: 'Close save',
-    hint: 'See what is really there in your run. Drag your save onto this page, and the map follows it while you play. On Windows, saves are in %LOCALAPPDATA%\\Hinterland\\TheLongDark\\Survival, in files such as sandbox1. The file stays on your device and is only read.',
-    dropHere: 'Drop your save anywhere on the page.',
+    hint: 'See what is really there in your run. On Windows, saves are in %LOCALAPPDATA%\\Hinterland\\TheLongDark\\Survival, in files such as sandbox1. The file stays on your device.',
+    dropHere: 'Drag your save onto this page: then the map updates by itself while you play.',
+    dropNow: 'Drop it anywhere on the page.',
+    isLive: 'Updates by itself while you play.',
+    isNotLive: 'Does not update by itself.',
     savedAt: (time: Date) =>
-      `Saved by the game: ${time.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.`,
-    isLive: 'The map updates by itself when the game saves again.',
-    howToFollow: 'To let the map update by itself, drag the file onto this page instead.',
+      `Saved by the game: ${time.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`,
     refresh: 'Refresh save',
-    chooseAgain: 'Choose the file again',
     /** `mode` is left out for custom games. */
     name: (name: string, mode: string | undefined) => [name, mode].filter(Boolean).join(', '),
     counts: (here: number, missing: number) =>

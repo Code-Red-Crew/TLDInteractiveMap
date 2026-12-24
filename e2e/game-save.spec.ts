@@ -18,9 +18,9 @@ import { inSidebar, openSidebar } from './sidebar';
 
 const panel = (page: Page) => page.getByRole('group', { name: text.save.title });
 
-async function openSave(page: Page, buffer: Buffer) {
+async function openSave(page: Page, buffer: Buffer, button: string = text.save.open) {
   const asked = page.waitForEvent('filechooser');
-  await panel(page).getByRole('button', { name: text.save.open }).click();
+  await panel(page).getByRole('button', { name: button }).click();
   // As on the player's disk: without an ending.
   await (await asked).setFiles({ name: 'sandbox1', mimeType: '', buffer });
 }
@@ -193,12 +193,30 @@ test('a save that is dragged onto the page follows the game', async ({ page }, t
   await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(0, 2));
 });
 
-test('a chosen file has to be chosen again', async ({ page }) => {
+test('a save and its switches are still there after a reload, until it is closed', async ({
+  page,
+}) => {
   await openSidebar(page);
   await openSave(page, visited);
-  await expect(panel(page)).toContainText(text.save.howToFollow);
-  await expect(panel(page).getByRole('button', { name: text.save.refresh })).toHaveCount(0);
-  await expect(panel(page).getByRole('button', { name: text.save.chooseAgain })).toBeVisible();
+  await expect(panel(page)).toContainText(text.save.isNotLive);
+  const mark = panel(page).getByRole('checkbox', { name: text.save.markEmpty(1) });
+  await mark.check();
+
+  await page.reload();
+  await openSidebar(page);
+  await expect(panel(page)).toContainText('Long winter');
+  await expect(mark).toBeChecked();
+  // A newer one takes its place.
+  await openSave(page, sampleSave({ name: 'Spring' }), text.save.refresh);
+  await expect(panel(page)).toContainText('Spring');
+  await page.reload();
+  await openSidebar(page);
+  await expect(panel(page)).toContainText('Spring');
+
+  await panel(page).getByRole('button', { name: text.save.close }).click();
+  await page.reload();
+  await openSidebar(page);
+  await expect(panel(page).getByRole('button', { name: text.save.open })).toBeVisible();
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {

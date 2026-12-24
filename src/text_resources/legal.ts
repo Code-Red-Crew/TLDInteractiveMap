@@ -40,6 +40,7 @@ const sections: readonly LegalSection[] = [
     points: [
       'your runs, with found markers, notes, and your own markers, routes and areas',
       'how you want the map to look, what the legend shows, and that you closed the welcome message',
+      'a copy of the save of the game that you open on a map, until you close it there',
     ],
     more: [
       'None of this is sent to us. It stays until you delete it: remove single things on the map, or clear the data of this site in the settings of your browser. Clearing it also deletes your runs, so export them under "Backup" first if you want to keep them.',

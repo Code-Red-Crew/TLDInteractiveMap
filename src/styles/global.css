@@ -597,9 +597,26 @@ input[type='checkbox']:checked {
   overflow-wrap: anywhere;
 }
 
-.save-field[data-dropping='true'] {
-  outline: 2px dashed var(--flare);
-  outline-offset: 0.5rem;
+.save-field .save-state {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 3px solid var(--muted);
+  padding-left: 0.6rem;
+}
+
+.save-field .save-state[data-live='true'] {
+  border-color: #6fae7a;
+}
+
+.save-field .save-drop {
+  border: 1px dashed var(--line-strong);
+  padding: 0.7rem;
+  color: var(--text);
+}
+
+.save-field .save-drop[data-dropping='true'] {
+  border-color: var(--flare);
+  background: var(--ink-raised);
 }
 
 .save-field p:empty {

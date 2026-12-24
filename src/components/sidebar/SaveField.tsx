@@ -47,6 +47,8 @@ export function SaveField({
   onToggleHide,
   onToggleEmpty,
 }: SaveFieldProps) {
+  // Otherwise the player has to give the file again to refresh it.
+  const isLive = onRefresh !== undefined;
   const all = region ? [region.spots, ...region.indoors.values()] : [];
   const known = all.flatMap((spots) => [...spots.values()]);
   const here = known.filter(({ state }) => state === SpotState.Here).length;
@@ -55,7 +57,7 @@ export function SaveField({
     : text.save.notVisited(regionName);
 
   return (
-    <fieldset className="save-field" data-dropping={isDropping}>
+    <fieldset className="save-field">
       <legend>{text.save.title}</legend>
       {save ? (
         <p>
@@ -64,7 +66,7 @@ export function SaveField({
           </strong>
         </p>
       ) : (
-        <p>{isDropping ? text.save.dropHere : text.save.hint}</p>
+        <p>{text.save.hint}</p>
       )}
       <p role="status">{problem ? text.save.problems[problem] : save && summary}</p>
       {region && (
@@ -79,16 +81,22 @@ export function SaveField({
         </>
       )}
       {save && savedAt !== undefined && (
-        <p>
-          {text.save.savedAt(new Date(savedAt))}{' '}
-          {onRefresh ? text.save.isLive : text.save.howToFollow}
+        <p className="save-state" data-live={isLive}>
+          <strong>{isLive ? text.save.isLive : text.save.isNotLive}</strong>
+          {text.save.savedAt(new Date(savedAt))}
+        </p>
+      )}
+      {!isLive && (
+        <p className="save-drop" data-dropping={isDropping}>
+          {isDropping ? text.save.dropNow : text.save.dropHere}
         </p>
       )}
       <div className="button-row">
-        {onRefresh && <Button onClick={onRefresh}>{text.save.refresh}</Button>}
-        <FileButton onSelect={onChoose}>
-          {!save ? text.save.open : onRefresh ? text.save.openOther : text.save.chooseAgain}
-        </FileButton>
+        {isLive ? (
+          <Button onClick={onRefresh}>{text.save.refresh}</Button>
+        ) : (
+          <FileButton onSelect={onChoose}>{save ? text.save.refresh : text.save.open}</FileButton>
+        )}
         {save && (
           <button type="button" className="text-button" onClick={onClose}>
             {text.save.close}

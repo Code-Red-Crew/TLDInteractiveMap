@@ -30,6 +30,10 @@ export const settingsSchema = z.object({
     .catch({ outdoor: [], indoor: [...HIDDEN_INDOORS] }),
   hideFound: z.boolean().catch(false),
   showRandom: z.boolean().catch(true),
+  /** With a save of the game: leave out what is not there in it. */
+  hideMissing: z.boolean().catch(true),
+  /** With a save of the game: mark the containers with nothing in them. */
+  markEmpty: z.boolean().catch(false),
   /** What only players with the expansion have in the regions of the base game. */
   showExpansion: z.boolean().catch(true),
 });

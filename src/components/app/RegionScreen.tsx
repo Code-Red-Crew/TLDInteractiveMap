@@ -115,7 +115,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const address = useUrlSearch();
   const page = pagesText.region(summary.name);
   const { settings, changeSettings } = useSettings();
-  const { hideFound, showRandom, showExpansion } = settings;
+  const { hideFound, showRandom, showExpansion, hideMissing, markEmpty } = settings;
   const regionData = useRegionData(summary, showExpansion);
   const { saveLinks } = regionData;
   const gameSave = useGameSave(regionData.markers, regionData.interiors, saveLinks);
@@ -125,8 +125,6 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     const source = droppedFile(dropped);
     if (source) gameSave.open(source);
   });
-  const [hideMissing, setHideMissing] = useState(true);
-  const [markEmpty, setMarkEmpty] = useState(false);
   const searchIndex = useSearchIndex();
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
   const [showRoutes, setShowRoutes] = useState(true);
@@ -423,13 +421,13 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             hideMissing={hideMissing}
             emptyCount={emptyIds?.size ?? 0}
             markEmpty={markEmpty}
-            onToggleEmpty={() => setMarkEmpty(!markEmpty)}
+            onToggleEmpty={() => changeSettings({ markEmpty: !markEmpty })}
             savedAt={gameSave.savedAt}
             isDropping={isDropping}
             onChoose={(file) => gameSave.open(chosenFile(file))}
             onRefresh={gameSave.refresh}
             onClose={gameSave.close}
-            onToggleHide={() => setHideMissing(!hideMissing)}
+            onToggleHide={() => changeSettings({ hideMissing: !hideMissing })}
           />
         )}
         <MarkerFilter

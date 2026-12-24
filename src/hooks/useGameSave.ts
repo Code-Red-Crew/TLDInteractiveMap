@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MAX_SAVE_BYTES, SAVE_CHECK_MILLISECONDS } from '../constants/gameSave';
+import { KEPT_SAVE } from '../constants/storage';
 import type { Interior } from '../data/interiorSchema';
 import type { SaveLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import { SaveProblem } from '../enums/SaveProblem';
 import type { GameSave, SavedRegion, SavedSpots } from '../types/gameSave';
 import type { SaveSource } from '../types/saveSource';
+import { keptFiles } from '../utils/keptFile';
 import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSave';
 import { savedSpots } from '../utils/savedSpots';
-
-const openFile = async (file: File) => openGameSave(new Uint8Array(await file.arrayBuffer()));
 
 interface SaveReading {
   /** Undefined: the player was never in the region. */
@@ -50,21 +50,52 @@ function readRegion(
 
 interface OpenedSave {
   save: GameSave;
-  source: SaveSource;
+  /** Undefined for the copy that was kept from an earlier visit. */
+  source?: SaveSource;
   /** When the game wrote it, in milliseconds. */
   savedAt: number;
 }
 
+/** Also there after the player was on the world map, which takes the place of the region. */
+let lastOpened: OpenedSave | undefined;
+
+/** Opens the file, and keeps a copy for the next visit. */
+async function openFile(file: File, source: SaveSource): Promise<OpenedSave> {
+  const content = await file.arrayBuffer();
+  const opened = {
+    save: openGameSave(new Uint8Array(content)),
+    source,
+    savedAt: file.lastModified,
+  };
+  // It still works without a copy, for example when the browser is out of space.
+  await keptFiles.keep(KEPT_SAVE, { content, changedAt: opened.savedAt }).catch(console.warn);
+  return opened;
+}
+
+async function readKeptSave(): Promise<OpenedSave | undefined> {
+  try {
+    const kept = await keptFiles.read(KEPT_SAVE);
+    return kept && { save: openGameSave(new Uint8Array(kept.content)), savedAt: kept.changedAt };
+  } catch (error) {
+    console.warn(error);
+    return undefined;
+  }
+}
+
 /**
- * A save of the game that the player opened, until they leave the page, and what it says about the markers. When the
- * browser allows it, the save is read again each time the game writes it.
+ * A save of the game that the player opened, until they close it, and what it says about the markers. When the browser
+ * allows it, the save is read again each time the game writes it.
  */
 export function useGameSave(
   markers: readonly Marker[],
   interiors: ReadonlyMap<string, Interior>,
   links: SaveLinks | undefined,
 ) {
-  const [opened, setOpened] = useState<OpenedSave>();
+  const [opened, setOpened] = useState(lastOpened);
+  const show = (next: OpenedSave | undefined) => {
+    lastOpened = next;
+    setOpened(next);
+  };
   const [fileProblem, setFileProblem] = useState<SaveProblem>();
   const save = opened?.save;
   const reading = useMemo(
@@ -73,16 +104,24 @@ export function useGameSave(
   );
 
   useEffect(() => {
-    if (!opened?.source.isLive) return;
+    if (lastOpened) return;
+    readKeptSave().then((kept) => {
+      // The player can have opened one in the meantime.
+      if (kept && !lastOpened) show(kept);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!opened?.source?.isLive) return;
     const { source, savedAt } = opened;
     let isCurrent = true;
     const check = async () => {
       try {
         const file = await source.read();
         if (!isCurrent || file.lastModified === savedAt) return;
-        const next = await openFile(file);
+        const next = await openFile(file, source);
         if (!isCurrent) return;
-        setOpened({ save: next, source, savedAt: file.lastModified });
+        show(next);
         setFileProblem(undefined);
       } catch (error) {
         // The game may be writing it at this moment: the next check tries again, and until then the old one stays.
@@ -106,7 +145,7 @@ export function useGameSave(
         setFileProblem(SaveProblem.TooLarge);
         return;
       }
-      setOpened({ save: await openFile(file), source, savedAt: file.lastModified });
+      show(await openFile(file, source));
       setFileProblem(undefined);
     } catch (error) {
       console.warn(error);
@@ -114,6 +153,7 @@ export function useGameSave(
     }
   };
 
+  const liveSource = opened?.source?.isLive ? opened.source : undefined;
   return {
     save,
     savedAt: opened?.savedAt,
@@ -121,9 +161,10 @@ export function useGameSave(
     problem: fileProblem ?? reading.problem,
     open,
     /** Reads the save again now. Undefined when the browser does not allow it: the player has to choose the file again. */
-    refresh: opened?.source.isLive ? () => open(opened.source) : undefined,
+    refresh: liveSource && (() => open(liveSource)),
     close() {
-      setOpened(undefined);
+      show(undefined);
+      keptFiles.remove(KEPT_SAVE).catch(console.warn);
       setFileProblem(undefined);
     },
   };
