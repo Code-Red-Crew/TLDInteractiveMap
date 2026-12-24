@@ -405,17 +405,6 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           onToggle={types.toggle}
           onReplace={types.replace}
         >
-          {randomMarkers.length > 0 && (
-            <LegendSwitch
-              icon={<LineIcon path={QUESTION_MARK} color={RANDOM_KEY_COLOR} />}
-              label={text.sidebar.showRandom}
-              hint={text.sidebar.randomHint}
-              checked={showRandom}
-              foundCount={randomMarkers.filter(isFound).length}
-              totalCount={randomMarkers.length}
-              onChange={() => changeSettings({ showRandom: !showRandom })}
-            />
-          )}
           {expansionMarkers.length > 0 && (
             <LegendSwitch
               icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}
@@ -425,6 +414,17 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               foundCount={expansionMarkers.filter(isFound).length}
               totalCount={expansionMarkers.length}
               onChange={() => changeSettings({ showExpansion: !showExpansion })}
+            />
+          )}
+          {randomMarkers.length > 0 && (
+            <LegendSwitch
+              icon={<LineIcon path={QUESTION_MARK} color={RANDOM_KEY_COLOR} />}
+              label={text.sidebar.showRandom}
+              hint={text.sidebar.randomHint}
+              checked={showRandom}
+              foundCount={randomMarkers.filter(isFound).length}
+              totalCount={randomMarkers.length}
+              onChange={() => changeSettings({ showRandom: !showRandom })}
             />
           )}
           {counted.some(hasRandomLoot) && <RandomLootKey />}
