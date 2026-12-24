@@ -163,9 +163,10 @@ export function useGameSave(
     open,
     /** Reads the save again now. Undefined when the browser does not allow it: the player has to choose the file again. */
     refresh: liveSource && (() => open(liveSource)),
-    close() {
+    async close() {
+      // First the copy, or a reload right after it would bring the save back.
+      await keptFiles.remove(KEPT_SAVE).catch(console.warn);
       show(undefined);
-      keptFiles.remove(KEPT_SAVE).catch(console.warn);
       setFileProblem(undefined);
     },
   };
