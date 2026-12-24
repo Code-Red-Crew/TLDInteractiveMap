@@ -46,7 +46,11 @@ const fromBase64 = (content: string) =>
 
 /** Opens a save file. Throws when it is not one. */
 export function openGameSave(file: Uint8Array): GameSave {
-  const { m_DisplayName: name, m_Dict: scenes } = unpackJson(file, saveFileSchema);
+  const {
+    m_DisplayName: name,
+    m_Timestamp: written,
+    m_Dict: scenes,
+  } = unpackJson(file, saveFileSchema);
   const global = scenes.global;
   if (global === undefined) throw new Error('The save has no global data');
   const { m_CurrentModeType: played } = unpackJson(
@@ -54,7 +58,8 @@ export function openGameSave(file: Uint8Array): GameSave {
     savedGlobalSchema,
   ).m_ExperienceModeManagerSerialized;
   const mode = Object.values(SurvivalMode).find((one) => one === played.toLowerCase());
-  return { name, mode, scenes };
+  const savedAt = new Date(written.replace(' ', 'T'));
+  return { name, savedAt: Number.isNaN(savedAt.getTime()) ? undefined : savedAt, mode, scenes };
 }
 
 /** What the save knows of a scene. Undefined when the player was never there; throws when it cannot be read. */

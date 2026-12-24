@@ -161,6 +161,10 @@ test('empty containers can be marked', async ({ page }) => {
 test('a save that is dragged onto the page follows the game', async ({ page }, testInfo) => {
   const path = testInfo.outputPath('sandbox1');
   // The region's data comes only after the save.
+  // Firefox goes on giving the date from when the file was opened, so that must not matter.
+  await page.addInitScript(() =>
+    Object.defineProperty(File.prototype, 'lastModified', { get: () => 1 }),
+  );
   const sendData = await holdBack(page, `**/data/${region.id}.json?*`);
   await page.reload();
   await expect(page.locator('.map-frame').getByText(text.map.loading)).toBeVisible();
@@ -180,7 +184,8 @@ test('a save that is dragged onto the page follows the game', async ({ page }, t
   await expect(panel(page)).toContainText(text.save.isLive);
 
   // The game replaces the file, and is caught halfway at first.
-  const later = sampleSave({ name: 'Spring', scene: links.scene });
+  const savedAt = '2026-03-22 22:59:13';
+  const later = sampleSave({ name: 'Spring', savedAt, scene: links.scene });
   await writeFile(path, later.subarray(0, 40));
   await panel(page).getByRole('button', { name: text.save.refresh }).click();
   await expect(panel(page).getByRole('status')).toHaveText(
@@ -190,6 +195,7 @@ test('a save that is dragged onto the page follows the game', async ({ page }, t
   await writeFile(path, later);
   // By itself.
   await expect(panel(page)).toContainText('Spring', { timeout: 3 * SAVE_CHECK_MILLISECONDS });
+  await expect(panel(page)).toContainText(text.save.savedAt(new Date(savedAt.replace(' ', 'T'))));
   await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(0, 2));
 });
 

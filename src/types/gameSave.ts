@@ -4,6 +4,8 @@ import type { SurvivalMode } from '../enums/SurvivalMode';
 /** A save of the game that the player opened. Its scenes are still packed. */
 export interface GameSave {
   name: string;
+  /** When the game wrote it. Undefined when it does not say. */
+  savedAt: Date | undefined;
   /** Undefined for a custom game or a challenge. */
   mode: SurvivalMode | undefined;
   /** By the game's name of the scene. Only those that the player was in. */

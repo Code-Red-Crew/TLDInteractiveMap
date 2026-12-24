@@ -2,9 +2,12 @@ import type { SaveSource } from '../types/saveSource';
 
 const isFileEntry = (entry: FileSystemEntry): entry is FileSystemFileEntry => entry.isFile;
 
-/** A file that the player chose in a dialog. Once the game changes it, the browser refuses to read it. */
+/** Firefox and browsers made from it read a chosen file as it is now. Others refuse once it has changed. */
+const rereadsChosenFiles = () => CSS.supports('-moz-appearance', 'none');
+
+/** A file that the player chose in a dialog. */
 export const chosenFile = (file: File): SaveSource => ({
-  isLive: false,
+  isLive: rereadsChosenFiles(),
   read: () => Promise.resolve(file),
 });
 

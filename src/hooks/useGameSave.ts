@@ -9,6 +9,7 @@ import type { GameSave, SavedRegion, SavedSpots } from '../types/gameSave';
 import type { SaveSource } from '../types/saveSource';
 import { keptFiles } from '../utils/keptFile';
 import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSave';
+import { sameBytes } from '../utils/sameBytes';
 import { savedSpots } from '../utils/savedSpots';
 
 interface SaveReading {
@@ -52,30 +53,25 @@ interface OpenedSave {
   save: GameSave;
   /** Undefined for the copy that was kept from an earlier visit. */
   source?: SaveSource;
-  /** When the game wrote it, in milliseconds. */
-  savedAt: number;
+  /** The file as it was read. */
+  content: ArrayBuffer;
 }
 
 /** Also there after the player was on the world map, which takes the place of the region. */
 let lastOpened: OpenedSave | undefined;
 
-/** Opens the file, and keeps a copy for the next visit. */
-async function openFile(file: File, source: SaveSource): Promise<OpenedSave> {
-  const content = await file.arrayBuffer();
-  const opened = {
-    save: openGameSave(new Uint8Array(content)),
-    source,
-    savedAt: file.lastModified,
-  };
+/** Reads the save, and keeps a copy for the next visit. */
+async function openContent(content: ArrayBuffer, source: SaveSource): Promise<OpenedSave> {
+  const opened = { save: openGameSave(new Uint8Array(content)), source, content };
   // It still works without a copy, for example when the browser is out of space.
-  await keptFiles.keep(KEPT_SAVE, { content, changedAt: opened.savedAt }).catch(console.warn);
+  await keptFiles.keep(KEPT_SAVE, { content }).catch(console.warn);
   return opened;
 }
 
 async function readKeptSave(): Promise<OpenedSave | undefined> {
   try {
     const kept = await keptFiles.read(KEPT_SAVE);
-    return kept && { save: openGameSave(new Uint8Array(kept.content)), savedAt: kept.changedAt };
+    return kept && { ...kept, save: openGameSave(new Uint8Array(kept.content)) };
   } catch (error) {
     console.warn(error);
     return undefined;
@@ -113,13 +109,14 @@ export function useGameSave(
 
   useEffect(() => {
     if (!opened?.source?.isLive) return;
-    const { source, savedAt } = opened;
+    const { source, content } = opened;
     let isCurrent = true;
     const check = async () => {
       try {
-        const file = await source.read();
-        if (!isCurrent || file.lastModified === savedAt) return;
-        const next = await openFile(file, source);
+        // Not the date of the file: Firefox goes on giving the one from when it was opened.
+        const now = await (await source.read()).arrayBuffer();
+        if (!isCurrent || sameBytes(now, content)) return;
+        const next = await openContent(now, source);
         if (!isCurrent) return;
         show(next);
         setFileProblem(undefined);
@@ -145,7 +142,7 @@ export function useGameSave(
         setFileProblem(SaveProblem.TooLarge);
         return;
       }
-      show(await openFile(file, source));
+      show(await openContent(await file.arrayBuffer(), source));
       setFileProblem(undefined);
     } catch (error) {
       console.warn(error);
@@ -156,7 +153,6 @@ export function useGameSave(
   const liveSource = opened?.source?.isLive ? opened.source : undefined;
   return {
     save,
-    savedAt: opened?.savedAt,
     region: reading.region,
     problem: fileProblem ?? reading.problem,
     open,

@@ -422,7 +422,6 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             emptyCount={emptyIds?.size ?? 0}
             markEmpty={markEmpty}
             onToggleEmpty={() => changeSettings({ markEmpty: !markEmpty })}
-            savedAt={gameSave.savedAt}
             isDropping={isDropping}
             onChoose={(file) => gameSave.open(chosenFile(file))}
             onRefresh={gameSave.refresh}

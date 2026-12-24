@@ -3,8 +3,6 @@ import { KEPT_FILES_DATABASE, KEPT_FILES_STORE } from '../constants/storage';
 /** A file that stays in the browser, as it was when it was kept. */
 export interface KeptFile {
   content: ArrayBuffer;
-  /** When it was changed last, in milliseconds. */
-  changedAt: number;
 }
 
 function answerTo<T>(request: IDBRequest<T>): Promise<T> {
@@ -34,9 +32,7 @@ const isKeptFile = (value: unknown): value is KeptFile =>
   typeof value === 'object' &&
   value !== null &&
   'content' in value &&
-  value.content instanceof ArrayBuffer &&
-  'changedAt' in value &&
-  typeof value.changedAt === 'number';
+  value.content instanceof ArrayBuffer;
 
 /** Keeps files that are too large for the settings and runs in local storage. Each has a name of its own. */
 export const keptFiles = {

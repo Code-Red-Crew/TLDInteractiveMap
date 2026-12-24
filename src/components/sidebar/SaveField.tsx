@@ -10,8 +10,6 @@ import { FileButton } from '../ui/FileButton';
 interface SaveFieldProps {
   regionName: string;
   save: GameSave | undefined;
-  /** When the game wrote it, in milliseconds. */
-  savedAt: number | undefined;
   /** A file is being dragged over the page. */
   isDropping: boolean;
   /** What the save says about the region. Undefined: the player was never there. */
@@ -34,7 +32,6 @@ interface SaveFieldProps {
 export function SaveField({
   regionName,
   save,
-  savedAt,
   isDropping,
   region,
   problem,
@@ -80,10 +77,10 @@ export function SaveField({
           <p>{text.save.onlyVisited}</p>
         </>
       )}
-      {save && savedAt !== undefined && (
+      {save && (
         <p className="save-state" data-live={isLive}>
           <strong>{isLive ? text.save.isLive : text.save.isNotLive}</strong>
-          {text.save.savedAt(new Date(savedAt))}
+          {save.savedAt && text.save.savedAt(save.savedAt)}
         </p>
       )}
       {!isLive && (

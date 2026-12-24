@@ -21,6 +21,8 @@ const positionSchema = z.tuple([z.number(), z.number(), z.number()]).default([0,
 /** The outside of a save: each scene is packed by itself. */
 export const saveFileSchema = z.object({
   m_DisplayName: z.string().default(''),
+  /** When the game wrote it, in the player's own time: "2026-03-22 22:59:13". */
+  m_Timestamp: z.string().default(''),
   m_Dict: z.record(z.string(), z.string()),
 });
 

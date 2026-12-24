@@ -28,6 +28,8 @@ interface SampleScene {
 
 interface SampleSave extends SampleScene {
   name?: string;
+  /** In the way the game writes it: "2026-03-22 22:59:13". */
+  savedAt?: string;
   mode?: SurvivalMode | 'Custom';
   /** Undefined: the player was never there. */
   scene?: string;
@@ -74,6 +76,7 @@ function packedScene({ containers = [], items = [], picks = [], doors = {} }: Sa
 /** A save file as the game writes it, with made-up content. */
 export function sampleSave({
   name = 'Sandbox',
+  savedAt = '',
   mode = 'Custom',
   scene,
   buildings = {},
@@ -86,6 +89,7 @@ export function sampleSave({
   };
   return pack({
     m_DisplayName: name,
+    m_Timestamp: savedAt,
     m_Dict: {
       global: pack(global).toString('base64'),
       ...(scene !== undefined && { [scene]: packedScene(outside) }),
