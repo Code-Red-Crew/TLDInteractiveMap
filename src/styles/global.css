@@ -250,6 +250,8 @@ body {
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Hidden texts for screen readers scroll along, instead of making the page longer. */
+  position: relative;
   gap: 1.25rem;
   padding: 1.25rem 1.75rem;
   overflow-y: auto;

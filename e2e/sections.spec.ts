@@ -30,6 +30,17 @@ test('a hidden section stays hidden after a reload, and can be brought back', as
   await expect(save).toBeVisible();
 });
 
+test('nothing in the sidebar makes the page itself scroll', async ({ page }) => {
+  await choose(page);
+  // Text for screen readers that lies outside of the sidebar's own scrolling would do it.
+  const room = await page.evaluate(() =>
+    [document.documentElement, document.body, document.querySelector('.app')].map((element) =>
+      element ? element.scrollHeight - element.clientHeight : undefined,
+    ),
+  );
+  expect(room).toEqual([0, 0, 0]);
+});
+
 test('hiding every section keeps the markers, the search and the way back', async ({ page }) => {
   await choose(page);
   for (const section of Object.values(SidebarSection)) await box(page, section).uncheck();
