@@ -87,7 +87,8 @@ export function SaveField({
           {save.savedAt && text.save.savedAt(save.savedAt)}
         </p>
       )}
-      {!isLive && (
+      {/* Who has a save open already chose how. A file can still be dropped. */}
+      {!isLive && (!save || isDropping) && (
         <p className="save-drop" data-dropping={isDropping}>
           <strong>{text.save.dropTitle}</strong>
           {isDropping ? text.save.dropNow : text.save.dropHere}

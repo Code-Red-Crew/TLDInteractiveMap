@@ -264,11 +264,21 @@ test('says where saves are, and that only dragging keeps the map up to date', as
   await expect(panel(page)).toContainText(text.save.steps.folderCopied);
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(SAVE_FOLDER);
 
-  // A chosen file does not follow the game, so the notice stays and the steps go.
+  // Once a file is chosen, one line says that it does not follow the game. The notice and the steps go.
   await openSave(page, visited);
   await expect(panel(page)).toContainText(text.save.isNotLive);
-  await expect(panel(page)).toContainText(text.save.dropTitle);
+  await expect(panel(page)).not.toContainText(text.save.dropTitle);
   await expect(panel(page)).not.toContainText(text.save.steps.folder);
+
+  // Another one can still be dropped.
+  const dragged = await page.evaluateHandle(() => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([], 'sandbox2'));
+    return transfer;
+  });
+  await page.dispatchEvent('body', 'dragenter', { dataTransfer: dragged });
+  await page.dispatchEvent('body', 'dragover', { dataTransfer: dragged });
+  await expect(panel(page)).toContainText(text.save.dropNow);
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {
