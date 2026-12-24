@@ -11,6 +11,7 @@ import { useSaveLinks } from './useSaveLinks';
 import { keptFiles } from '../utils/keptFile';
 import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSave';
 import { sameBytes } from '../utils/sameBytes';
+import { savedLayouts, withSavedLayouts, type SavedLayouts } from '../utils/savedLayouts';
 import { savedSpots } from '../utils/savedSpots';
 import { scatteredPieces, withPieces } from '../utils/scatteredPieces';
 
@@ -25,6 +26,7 @@ function readRegion(
   markers: readonly Marker[],
   interiors: ReadonlyMap<string, Interior>,
   links: SaveLinks,
+  layouts: SavedLayouts,
 ): SaveReading {
   try {
     const scene = readSavedScene(save, links.scene);
@@ -33,7 +35,7 @@ function readRegion(
     const unvisited = new Set<string>();
     for (const { id, interior = '' } of markers) {
       const itemLinks = links.interiors[interior];
-      const building = links.buildings[id];
+      const building = links.buildings[id] ?? layouts.get(id)?.building;
       if (!itemLinks) continue;
       const inside = building ? readSavedBuilding(save, scene, building) : scene;
       if (inside) {
@@ -51,6 +53,8 @@ function readRegion(
     return { problem: SaveProblem.Unreadable };
   }
 }
+
+const noLayouts: SavedLayouts = new Map();
 
 interface OpenedSave {
   save: GameSave;
@@ -98,9 +102,14 @@ export function useGameSave(
   const [fileProblem, setFileProblem] = useState<SaveProblem>();
   const save = opened?.save;
   const { links, hasFailed } = useSaveLinks(saveLinksSrc, save !== undefined);
+  const layouts = useMemo(
+    () => (save && links ? savedLayouts(markers, save, links) : noLayouts),
+    [save, markers, links],
+  );
+  const known = useMemo(() => withSavedLayouts(markers, layouts), [markers, layouts]);
   const reading = useMemo(
-    (): SaveReading => (save && links ? readRegion(save, markers, interiors, links) : {}),
-    [save, markers, interiors, links],
+    (): SaveReading => (save && links ? readRegion(save, known, interiors, links, layouts) : {}),
+    [save, known, interiors, links, layouts],
   );
 
   useEffect(() => {
@@ -158,6 +167,9 @@ export function useGameSave(
   return {
     save,
     region: reading.region,
+    /** All markers of the region. Those whose inside the game shuffles have the one of this run. */
+    markers: known,
+    layouts,
     isLoading: save !== undefined && !links && !hasFailed,
     problem: fileProblem ?? reading.problem ?? (hasFailed ? SaveProblem.NotLoaded : undefined),
     open,

@@ -7,6 +7,8 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
 - show only what you need, such as shelter, loot or hunting; the site remembers it
 - look inside buildings, huts and vehicles, floor by floor
+- see every inside that a prepper cache can have, and how likely each is
+- fold the sections of the sidebar that you do not use
 - see what a container can hold, and how likely, for each difficulty
 - search for a place, or for an item to see which containers can hold it
 - start on a world map that shows how the regions are connected
@@ -19,6 +21,8 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
 Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://code-red-crew.github.io/TLDInteractiveMap/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
+
+The site shows a wallet address for voluntary donations. It is in `src/constants/donations.ts`; `public/donation-qr.png` holds the same address, so always change both together.
 
 ## Getting started
 
@@ -109,6 +113,8 @@ The legend only lists types that have markers in the open region. Never rename o
 ### Interiors
 
 A marker with an `interior` can be opened: its value is the id of a file in `src/data/interiors/`, described by `src/data/interiorSchema.ts`. Several markers can share one interior; what a player finds is still remembered for each building.
+
+The game gives some prepper caches another inside in each run. Their markers have `layouts` instead: every inside that they can have, with its chance in each difficulty.
 
 An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. The plans of vehicles come from the drawings in `design/vehicles/`.
 

@@ -21,6 +21,12 @@ interface RandomCountText {
   modes: readonly string[];
 }
 
+/** "11% in Pilgrim; 22% in Misery" */
+const percentList = (percents: readonly RandomCountText[]) =>
+  percents
+    .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
+    .join('; ');
+
 const countList = (counts: readonly RandomCountText[]) =>
   counts
     .map(({ count, modes }) =>
@@ -114,6 +120,8 @@ export const en = {
       'Random loot: containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
     expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
+    toggleSection: (title: string) => `Show or hide: ${title}`,
+    about: 'About this map',
     mode: 'Difficulty',
     allModes: 'All modes',
   },
@@ -296,6 +304,20 @@ export const en = {
     openForm: 'Open the form',
     offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
   },
+  donation: {
+    question: 'Like the map?',
+    open: 'support it',
+    title: 'Support the map',
+    hint: 'The map is free and stays free. A donation is a voluntary thank-you to the fans who make it, and unlocks nothing. It does not go to Hinterland Studio.',
+    accepted: (coins: readonly string[], networks: readonly string[]) =>
+      `Accepted coins: ${coins.join(', ')}. Use one of these networks: ${networks.join(', ')}.`,
+    qrCode: 'QR code of the wallet address',
+    copy: 'Copy address',
+    copied: 'Copied. Compare the first and last characters after you paste it.',
+    copyFailed: 'Could not copy the address. Select the text instead.',
+    warning:
+      'Do not send on other networks, such as Tron or Solana: the coins may be lost. Payments cannot be taken back.',
+  },
   save: {
     title: 'Your game save',
     open: 'Choose file (no auto-update)',
@@ -329,6 +351,8 @@ export const en = {
     markEmpty: (count: number) => `Mark empty containers (${count})`,
     neverInside:
       'In your save: you have not been inside yet. The game decides what is there when you go in.',
+    layout: (name: string, wasInside: boolean) =>
+      `In your save: this one is ${name.charAt(0).toLowerCase()}${name.slice(1)}.${wasInside ? '' : ' You have not been inside yet, so what is there by chance is not known.'}`,
     neverInsideHere:
       'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
     onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',
@@ -396,9 +420,7 @@ export const en = {
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
     kind: (group: string, type: string) => `${group} · ${type}`,
     chance: (percents: readonly RandomCountText[]) =>
-      `Chance to be here: about ${percents
-        .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
-        .join('; ')}.`,
+      `Chance to be here: about ${percentList(percents)}.`,
     onlyWithExpansion: 'Only with the Far Territory expansion.',
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
     climb: (height: number, ledges: number) =>
@@ -447,6 +469,12 @@ export const en = {
     empty: 'Nothing to show on this floor. Check the legend.',
     foundNamed: (name: string) => `Found: ${name}`,
     maybe: 'may not be there',
+    layouts: 'Possible insides',
+    layoutsHint: 'Each run has one of these here. The game picks it at random.',
+    /** `onlyIn`: the difficulties that can have it, when others cannot. */
+    layoutChance: (percents: readonly RandomCountText[], onlyIn: readonly string[]) =>
+      `${percentList(percents)}${onlyIn.length > 0 ? `, only in ${onlyIn.join(', ')}` : ''}`,
+    isLayout: (name: string) => `${name}. Picked at random for each run, so yours can be another.`,
     kinds: {
       [FloorKind.Upper]: 'Upper floor',
       [FloorKind.Upstairs]: 'Upstairs',

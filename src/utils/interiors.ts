@@ -1,17 +1,22 @@
 import type { Floor, Interior } from '../data/interiorSchema';
-import type { Marker } from '../data/schema';
+import type { Marker, MarkerLayout } from '../data/schema';
 import { FloorKind } from '../enums/FloorKind';
 
 /** An open building: what the player sees of it, and where they are in it. */
 export interface Inside {
   building: Marker;
   interior: Interior;
+  /** Set when this is only one of the insides that the building can have. */
+  layout?: MarkerLayout;
   /** The building's own floors; see `indoorFloors`. */
   floors: readonly Floor[];
   floor: Floor;
   /** The open marker on that floor. */
   item?: Marker;
 }
+
+/** The part of a link that opens this inside of the building again. */
+export const layoutSpot = ({ layout }: Pick<Inside, 'layout'>) => ({ layoutId: layout?.interior });
 
 /** Id of a marker inside a building, among the ids of its region: buildings can share one interior. */
 export function indoorId(buildingId: string, markerId: string): string {
@@ -69,6 +74,7 @@ export function openInside(
   interior: Interior,
   floorId: string,
   itemId: string | null,
+  layout?: MarkerLayout,
 ): Inside {
   const floors = indoorFloors(interior, building.id);
   const isItem = ({ id }: Marker) => itemId !== null && id === indoorId(building.id, itemId);
@@ -76,5 +82,5 @@ export function openInside(
     floors.find(({ markers }) => markers.some(isItem)) ??
     floors.find(({ id }) => id === floorId) ??
     entranceFloor({ ...interior, floors });
-  return { building, interior, floors, floor, item: floor.markers.find(isItem) };
+  return { building, interior, layout, floors, floor, item: floor.markers.find(isItem) };
 }

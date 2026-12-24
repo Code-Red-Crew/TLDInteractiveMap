@@ -2,10 +2,13 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
 import { interiorSchema } from './interiorSchema';
+import { interiorIdsOf } from '../utils/regionFiles';
 import { allInteriors as all, allLoot, allRegions as regions } from './allFiles';
 
 const buildings = regions.flatMap(({ name, markers }) =>
-  markers.flatMap(({ id, interior }) => (interior ? [{ name: `${name}: ${id}`, interior }] : [])),
+  markers.flatMap((marker) =>
+    interiorIdsOf(marker).map((interior) => ({ name: `${name}: ${marker.id}`, interior })),
+  ),
 );
 
 test.each(buildings)('$name has its interior', ({ interior }) => {

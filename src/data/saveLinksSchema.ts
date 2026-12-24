@@ -39,6 +39,16 @@ const buildingSchema = z.strictObject({
   behind: z.array(z.string().min(1)).optional(),
 });
 
+/** A building that has another inside in each run. */
+const shuffledSchema = z.strictObject({
+  /** What a save calls it where it says which inside it got. */
+  id: z.string().min(1),
+  /** Ids of its doors in the region. */
+  doors: z.array(z.string()),
+  /** The scene of each inside that it can have -> the id of its interior. */
+  interiors: z.record(z.string(), z.string().min(1)),
+});
+
 /** By marker id. A marker that is left out is not known in a save. */
 const markerLinksSchema = z.record(z.string(), z.array(savedObjectSchema).min(1));
 
@@ -54,7 +64,11 @@ export const saveLinksFileSchema = z.strictObject({
    * once the player was inside.
    */
   buildings: z.record(z.string(), buildingSchema).default({}),
-  /** By the id of an interior. Those of no building in `buildings` are part of the region's own scene. */
+  /** By marker id: the buildings with `layouts`. */
+  shuffled: z.record(z.string(), shuffledSchema).default({}),
+  /**
+   * By the id of an interior. Those of no building in `buildings` or `shuffled` are part of the region's own scene.
+   */
   interiors: z.record(z.string(), markerLinksSchema).default({}),
 });
 
@@ -66,6 +80,7 @@ export const saveLinksSchema = saveLinksFileSchema.extend({
 
 export type SaveLinks = z.infer<typeof saveLinksSchema>;
 export type SavedBuilding = SaveLinks['buildings'][string];
+export type ShuffledBuilding = SaveLinks['shuffled'][string];
 export type SavedMap = SaveLinks['map'];
 export type MarkerLinks = SaveLinks['markers'];
 export type SavedObject = z.infer<typeof savedObjectSchema>;

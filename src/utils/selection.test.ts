@@ -81,6 +81,20 @@ describe('inside a building', () => {
     expect(find(selectionSearch('first', 'north', spot))?.floor.id).toBe(floorId);
   });
 
+  test('opens the layout that a link names, and none when it names no known one', () => {
+    const layout = { interior: 'cabin', name: 'Stocked', chance: {} };
+    const hatch = { ...lake, markers: [{ ...cave, id: 'hatch', layouts: [layout] }] };
+    const open = (layoutId?: string) =>
+      findSelection(
+        selectionSearch('first', 'hatch', { layoutId, floorId: 'ground' }),
+        hatch,
+        new Map([[cabin.id, cabin]]),
+      ).inside;
+    expect(open('cabin')).toMatchObject({ layout, interior: cabin, building: { id: 'hatch' } });
+    expect(open('gone')).toBeUndefined();
+    expect(open()).toBeUndefined();
+  });
+
   test('ignores a floor for a marker that has no inside', () => {
     expect(find(selectionSearch('first', 'cave', { floorId: 'ground' }))).toBeUndefined();
   });

@@ -250,6 +250,8 @@ body {
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Hidden texts for screen readers scroll along, instead of making the page longer. */
+  position: relative;
   gap: 1.25rem;
   padding: 1.25rem 1.75rem;
   overflow-y: auto;
@@ -465,7 +467,7 @@ input[type='checkbox']:checked {
 }
 
 /* The arrow stands at the right edge, in line with everything else that ends there. */
-.collapsible-header > button {
+.collapsible-toggle {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -477,7 +479,7 @@ input[type='checkbox']:checked {
   cursor: pointer;
 }
 
-.collapsible-header > button::before {
+.collapsible-toggle::before {
   content: '';
   width: 1rem;
   height: 1rem;
@@ -487,7 +489,7 @@ input[type='checkbox']:checked {
   background: var(--chevron) center / contain no-repeat;
 }
 
-.collapsible-header > button[aria-expanded='true']::before {
+.collapsible-toggle[aria-expanded='true']::before {
   rotate: 0deg;
 }
 
@@ -495,8 +497,44 @@ input[type='checkbox']:checked {
   padding: 0 var(--control) 0.5rem 1.6rem;
 }
 
-.collapsible-content .checkbox-field {
+.collapsible-content > .checkbox-field {
   min-height: 2.25rem;
+}
+
+/* A part of the sidebar under its heading. The whole row of the heading opens and closes it. */
+.sidebar-fold > .collapsible {
+  border-bottom: 0;
+}
+
+.sidebar-fold > .collapsible > .collapsible-header {
+  position: relative;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-fold > .collapsible > .collapsible-content {
+  padding: 0.5rem 0 0;
+}
+
+.sidebar-fold > .collapsible > .collapsible-header > .collapsible-toggle::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.sidebar-fold h3 {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Above the part of the arrow's button that covers the row. */
+.sidebar-fold .collapsible-header > .text-button {
+  position: relative;
+  z-index: 1;
 }
 
 /* The popup is an index card pinned to the map. */
@@ -616,15 +654,19 @@ input[type='checkbox']:checked {
   font-size: 0.85rem;
 }
 
-.save-steps code {
+.save-steps code,
+.donation code {
   display: block;
-  margin: 0.3rem 0;
   background: var(--ink-deep);
   padding: 0.4rem 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   overflow-wrap: anywhere;
   user-select: all;
+}
+
+.save-steps code {
+  margin: 0.3rem 0;
 }
 
 .save-field .save-drop {
@@ -1098,22 +1140,6 @@ input[type='checkbox']:checked {
   position: relative;
 }
 
-.marker-filter-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font: 500 0.75rem var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.marker-filter-header > span {
-  flex: 1;
-}
-
 .preset-buttons {
   grid-column: 1 / -1;
   display: flex;
@@ -1383,6 +1409,16 @@ dialog h2 {
   font-size: 0.9rem;
 }
 
+.donation img {
+  justify-self: center;
+  box-sizing: content-box;
+  max-width: calc(100% - 3.5rem);
+  height: auto;
+  /* Cameras only find the code with a light margin around it, four of its squares wide. */
+  padding: 1.75rem;
+  background: #fff;
+}
+
 /* An empty line for messages takes no room. */
 .dialog-form > p:empty {
   margin-top: -0.75rem;
@@ -1487,6 +1523,13 @@ dialog h2 {
 
 .highlight-bar.is-note {
   padding: 0.6rem 0.9rem;
+}
+
+/* It stays while the building is open, so it has a line of its own and covers nothing. */
+.interior .highlight-bar.is-note {
+  position: static;
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .highlight-bar .close-button {
@@ -1615,10 +1658,6 @@ dialog h2 {
 /* Display settings in the sidebar: the same tabs, in a framed row. */
 .sidebar .segmented-field {
   flex-wrap: wrap;
-}
-
-.sidebar .segmented-field > legend {
-  width: 100%;
 }
 
 .sidebar .segmented-field label {
@@ -2139,6 +2178,13 @@ dialog h2 {
     left: var(--map-gap);
   }
 
+  /* Between the difficulties and the list of things. */
+  .interior .highlight-bar.is-note {
+    order: 1;
+    width: 100%;
+    box-shadow: none;
+  }
+
   /* A card needs the room. */
   .map-frame:has(.leaflet-popup) .highlight-bar {
     display: none;
@@ -2263,10 +2309,6 @@ dialog h2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.25rem;
-  }
-
-  .marker-filter-header {
-    grid-column: 1 / -1;
   }
 
   .marker-filter .leader {

@@ -32,6 +32,14 @@ export const savedGlobalSchema = z.object({
   ),
 });
 
+/** What the game decided for the whole run when it started. */
+export const savedRunSchema = z.object({
+  /** Which inside each of the shuffled bunkers got. */
+  m_BunkerSetup: z
+    .array(z.object({ m_BunkerId: z.string(), m_InteriorId: z.string() }))
+    .default([]),
+});
+
 const containerSchema = z.object({
   /** The player searched it. */
   m_InspectedProxy: z.boolean().default(false),

@@ -41,6 +41,8 @@ interface SampleSave extends SampleScene {
   mode?: SurvivalMode | 'Custom';
   /** Undefined: the player was never there. */
   scene?: string;
+  /** Id of a shuffled bunker -> the scene that it got. Undefined: the save is too old to say it. */
+  insides?: Readonly<Record<string, string>>;
   /** Buildings behind a loading screen that the player was in, by the name of their scene. */
   buildings?: Readonly<Record<string, SampleScene>>;
 }
@@ -125,6 +127,7 @@ export function sampleSave({
   savedAt = '',
   mode = 'Custom',
   scene,
+  insides,
   buildings = {},
   ...outside
 }: SampleSave): Buffer {
@@ -138,6 +141,15 @@ export function sampleSave({
     m_Timestamp: savedAt,
     m_Dict: {
       global: pack(global).toString('base64'),
+      ...(insides && {
+        sandbox_global: pack({
+          m_Version: 1,
+          m_BunkerSetup: Object.entries(insides).map(([m_BunkerId, inside]) => ({
+            m_BunkerId,
+            m_InteriorId: `${inside}_InteriorSpecification`,
+          })),
+        }).toString('base64'),
+      }),
       ...(scene !== undefined && { [scene]: packedScene(outside) }),
       ...Object.fromEntries(
         Object.entries(buildings).map(([building, inside]) => [building, packedScene(inside)]),

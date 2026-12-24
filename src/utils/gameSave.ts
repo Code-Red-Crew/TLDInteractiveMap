@@ -1,6 +1,18 @@
 import type * as z from 'zod';
-import { ITEM_PREFIX, NO_ITEM, PLACEMENT_STATES, SAME_THING_METRES } from '../constants/gameSave';
-import { savedGlobalSchema, savedSceneSchema, saveFileSchema } from '../data/gameSaveSchema';
+import {
+  INSIDE_ENDING,
+  ITEM_PREFIX,
+  NO_ITEM,
+  PLACEMENT_STATES,
+  SAME_THING_METRES,
+  SAVED_RUN,
+} from '../constants/gameSave';
+import {
+  savedGlobalSchema,
+  savedRunSchema,
+  savedSceneSchema,
+  saveFileSchema,
+} from '../data/gameSaveSchema';
 import type { SavedBuilding } from '../data/saveLinksSchema';
 import { SpotState } from '../enums/SpotState';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -108,6 +120,18 @@ function unpackJson<T>(packed: Uint8Array, schema: z.ZodType<T>): T {
 const fromBase64 = (content: string) =>
   Uint8Array.from(atob(content), (character) => character.charCodeAt(0));
 
+/** See `GameSave.insides`. */
+function insidesOfRun(packed: string | undefined): GameSave['insides'] {
+  if (packed === undefined) return new Map();
+  const { m_BunkerSetup: setup } = unpackJson(fromBase64(packed), savedRunSchema);
+  return new Map(
+    setup.map(({ m_BunkerId, m_InteriorId }) => [
+      m_BunkerId,
+      m_InteriorId.replace(INSIDE_ENDING, ''),
+    ]),
+  );
+}
+
 /** Opens a save file. Throws when it is not one. */
 export function openGameSave(file: Uint8Array): GameSave {
   const {
@@ -123,7 +147,13 @@ export function openGameSave(file: Uint8Array): GameSave {
   ).m_ExperienceModeManagerSerialized;
   const mode = Object.values(SurvivalMode).find((one) => one === played.toLowerCase());
   const savedAt = new Date(written.replace(' ', 'T'));
-  return { name, savedAt: Number.isNaN(savedAt.getTime()) ? undefined : savedAt, mode, scenes };
+  return {
+    name,
+    savedAt: Number.isNaN(savedAt.getTime()) ? undefined : savedAt,
+    mode,
+    insides: insidesOfRun(scenes[SAVED_RUN]),
+    scenes,
+  };
 }
 
 /** What the save knows of a scene. Undefined when the player was never there; throws when it cannot be read. */
