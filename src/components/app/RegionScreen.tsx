@@ -205,6 +205,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const place = inside?.building ?? region;
   const placeFound = inside ? indoorMarkers.filter(isFound).length : foundCount;
   const randomMarkers = counted.filter(mayBeMissing);
+  const randomLoot = counted.filter(hasRandomLoot);
   // Also while they are hidden, or the switch would be gone.
   const expansionMarkers = (inside ? allIndoorMarkers : allMarkers).filter(
     ({ expansion }) => expansion,
@@ -416,7 +417,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               onChange={() => changeSettings({ showRandom: !showRandom })}
             />
           )}
-          {counted.some(hasRandomLoot) && <RandomLootKey />}
+          {randomLoot.length > 0 && <RandomLootKey count={randomLoot.length} />}
           {expansionMarkers.length > 0 && (
             <LegendSwitch
               icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}

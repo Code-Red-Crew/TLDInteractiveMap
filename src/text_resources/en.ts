@@ -108,7 +108,9 @@ export const en = {
     ropeInPlace: 'Rope in place',
     bringRope: 'No rope: bring your own',
     randomHint: 'The game leaves some of these out of each run. Open one to see how likely it is.',
-    randomLootKey: 'Random loot: what you find there differs in each run',
+    randomLoot: 'Random loot',
+    randomLootHint:
+      'Containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
     expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
     mode: 'Difficulty',
