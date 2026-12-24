@@ -246,10 +246,16 @@ for (const [problem, content] of [
   });
 }
 
-test('regions without links to saves do not offer it', async ({ page }) => {
-  await page.goto(selectionSearch('pleasant-valley'));
+test('what a save needs is only loaded with a save', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
+  const links = () => asked.filter((url) => url.includes(`/data/${region.id}.save.json`)).length;
+  await page.reload();
+  await expectMarkers(page, region.markers.length);
+  expect(links()).toBe(0);
   await inSidebar(page, async () => {
-    await expect(page.getByRole('group', { name: text.settings.mapDetails })).toBeVisible();
-    await expect(panel(page)).toHaveCount(0);
+    await openSave(page, visited);
+    await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(3, 6));
   });
+  expect(links()).toBe(1);
 });

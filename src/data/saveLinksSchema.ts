@@ -17,15 +17,25 @@ const savedObjectSchema = z.strictObject({
   item: z.tuple([z.string(), z.number(), z.number()]).optional(),
   /** A spot where the game puts some of these items: their names, and x and z. */
   oneOf: z.tuple([z.array(z.string()).min(1), z.number(), z.number()]).optional(),
+  /** For things in one of the scenes `behind` the entrance of a building: which. */
+  scene: z.string().min(1).optional(),
   /** It is only there when each of these groups picked it. */
   picks: z.array(pickSchema).min(1).optional(),
+});
+
+const buildingSchema = z.strictObject({
+  scene: z.string().min(1),
+  /** Ids of its doors in the region. */
+  doors: z.array(z.string()),
+  /** Its other scenes, such as a basement. */
+  behind: z.array(z.string().min(1)).optional(),
 });
 
 /** By marker id. A marker that is left out is not known in a save. */
 const markerLinksSchema = z.record(z.string(), z.array(savedObjectSchema).min(1));
 
-/** What connects the markers of a region with a player's save. Made by the export, like the markers. */
-export const saveLinksSchema = z.strictObject({
+/** What connects the markers of a region with a player's save: the files in `saveLinks`, made by the export. */
+export const saveLinksFileSchema = z.strictObject({
   /** The game's name of the region. */
   scene: z.string().min(1),
   markers: markerLinksSchema,
@@ -33,11 +43,13 @@ export const saveLinksSchema = z.strictObject({
    * By marker id: the buildings and caves behind a loading screen. They are scenes of their own, which a save only has
    * once the player was inside.
    */
-  buildings: z
-    .record(z.string(), z.strictObject({ scene: z.string().min(1), doors: z.array(z.string()) }))
-    .default({}),
+  buildings: z.record(z.string(), buildingSchema).default({}),
   /** By the id of an interior. Those of no building in `buildings` are part of the region's own scene. */
   interiors: z.record(z.string(), markerLinksSchema).default({}),
+});
+
+/** Those of one region as the site loads them. */
+export const saveLinksSchema = saveLinksFileSchema.extend({
   /** The item's name in the game's files -> what players call it. */
   itemNames: z.record(z.string(), z.string()),
 });

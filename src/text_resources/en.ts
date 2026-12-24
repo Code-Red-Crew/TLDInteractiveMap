@@ -312,6 +312,7 @@ export const en = {
     name: (name: string, mode: string | undefined) => [name, mode].filter(Boolean).join(', '),
     counts: (here: number, missing: number) =>
       `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
+    loading: 'Reading your save…',
     notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
     hideMissing: 'Hide what is not there',
     markEmpty: (count: number) => `Mark empty containers (${count})`,
@@ -324,6 +325,8 @@ export const en = {
       [SaveProblem.TooLarge]: 'This file is too large for a save.',
       [SaveProblem.Unreadable]:
         'This file could not be read as a save. Choose a file such as sandbox1, without an ending.',
+      [SaveProblem.NotLoaded]:
+        'The save could not be compared with the map. Check your connection, then reload the page.',
     } satisfies Record<SaveProblem, string>,
     states: {
       [SpotState.Here]: 'In your save: it is here.',

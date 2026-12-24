@@ -14,6 +14,8 @@ interface SaveFieldProps {
   isDropping: boolean;
   /** What the save says about the region. Undefined: the player was never there. */
   region: SavedRegion | undefined;
+  /** It is not yet known what the save says. */
+  isLoading: boolean;
   problem: SaveProblem | undefined;
   hideMissing: boolean;
   /** How many containers are empty. */
@@ -34,6 +36,7 @@ export function SaveField({
   save,
   isDropping,
   region,
+  isLoading,
   problem,
   hideMissing,
   emptyCount,
@@ -49,9 +52,8 @@ export function SaveField({
   const all = region ? [region.spots, ...region.indoors.values()] : [];
   const known = all.flatMap((spots) => [...spots.values()]);
   const here = known.filter(({ state }) => state === SpotState.Here).length;
-  const summary = region
-    ? text.save.counts(here, known.filter(isMissing).length)
-    : text.save.notVisited(regionName);
+  const unknown = isLoading ? text.save.loading : text.save.notVisited(regionName);
+  const summary = region ? text.save.counts(here, known.filter(isMissing).length) : unknown;
 
   return (
     <fieldset className="save-field">

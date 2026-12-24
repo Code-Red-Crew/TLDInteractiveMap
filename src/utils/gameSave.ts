@@ -28,6 +28,8 @@ export interface SavedScene {
   picks: ReadonlyMap<string, readonly SavedPosition[]>;
   /** Id of a door -> its id in this run, which names the scene behind it. */
   doors: ReadonlyMap<string, string>;
+  /** Other scenes of the same building that the player was in, by their name. */
+  behind?: ReadonlyMap<string, SavedScene>;
 }
 
 /** Without the number that tells copies in the scene apart: "GEAR_RecycledCan (2)". */
@@ -114,5 +116,11 @@ export function readSavedBuilding(
   // Scenes that several buildings share have the id of the door in their name; others only their own.
   const names = building.doors.map((door) => `${building.scene}_${doors.get(door) ?? ''}`);
   const name = [...names, building.scene].find((one) => save.scenes[one] !== undefined);
-  return name === undefined ? undefined : readSavedScene(save, name);
+  const entrance = name === undefined ? undefined : readSavedScene(save, name);
+  if (!entrance || !building.behind) return entrance;
+  const behind = building.behind.flatMap((other): [string, SavedScene][] => {
+    const scene = readSavedScene(save, other);
+    return scene ? [[other, scene]] : [];
+  });
+  return { ...entrance, behind: new Map(behind) };
 }

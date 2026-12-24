@@ -26,3 +26,8 @@ test.each(linked)('every indoor link of $scene is for a marker of that plan', (l
     expect(buildings.length === 1 || withoutDoors.length === 0, id).toBe(true);
   }
 });
+
+test('every region can be compared with a save', () => {
+  const ids = linked.map(({ region }) => region?.id);
+  expect(ids.toSorted()).toEqual(allRegions.map(({ id }) => id).toSorted());
+});

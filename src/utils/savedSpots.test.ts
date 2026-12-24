@@ -127,6 +127,28 @@ test('buildings that share a plan are told apart by their doors', () => {
   expect(itemsBehind('Office', ['door-1'])).toEqual(['Cloth']);
 });
 
+test('things in a basement are looked up in its own scene', () => {
+  const rope = { name: 'Rope', x: 1, z: 1 };
+  const save = openGameSave(
+    sampleSave({ scene: 'Lake', buildings: { House: {}, Basement: { items: [rope] } } }),
+  );
+  const lake = readSavedScene(save, 'Lake');
+  const house =
+    lake &&
+    readSavedBuilding(save, lake, { scene: 'House', doors: [], behind: ['Basement', 'Attic'] });
+  if (!house) throw new Error('The sample save has no house');
+  const links = {
+    upstairs: [{ item: ['Rope', 1, 1] }],
+    below: [{ item: ['Rope', 1, 1], scene: 'Basement' }],
+    above: [{ item: ['Rope', 1, 1], scene: 'Attic' }],
+  } satisfies MarkerLinks;
+  const spots = savedSpots(Object.keys(links).map(marker), links, house, undefined);
+  expect(spots.get('upstairs')?.state).toBe(SpotState.Gone);
+  expect(spots.get('below')?.state).toBe(SpotState.Here);
+  // The player was not in there yet.
+  expect(spots.has('above')).toBe(false);
+});
+
 test('buildings with one plan each get their own things', () => {
   const [a, b] = ['a', 'b'].map((id): Marker => ({ ...marker(id), interior: 'cabin' }));
   if (!a || !b) throw new Error('unreachable');

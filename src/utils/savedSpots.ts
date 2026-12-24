@@ -25,10 +25,12 @@ const firstOf = <T>(ids: readonly string[], values: ReadonlyMap<string, T>): T |
  * the save can be older than the container.
  */
 function savedObject(
-  { container, item, oneOf, picks }: SavedObject,
-  saved: SavedScene,
+  { scene, container, item, oneOf, picks }: SavedObject,
+  building: SavedScene,
   hasChance: boolean,
 ): SavedSpot | undefined {
+  const saved = scene === undefined ? building : building.behind?.get(scene);
+  if (!saved) return undefined;
   const picked = picks?.map((pick) =>
     firstOf(pick.group, saved.picks)?.some((one) => isNear(one, pick, SAME_SPOT_METRES)),
   );

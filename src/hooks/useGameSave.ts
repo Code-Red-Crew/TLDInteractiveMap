@@ -7,6 +7,7 @@ import type { Marker } from '../data/schema';
 import { SaveProblem } from '../enums/SaveProblem';
 import type { GameSave, SavedRegion, SavedSpots } from '../types/gameSave';
 import type { SaveSource } from '../types/saveSource';
+import { useSaveLinks } from './useSaveLinks';
 import { keptFiles } from '../utils/keptFile';
 import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSave';
 import { sameBytes } from '../utils/sameBytes';
@@ -85,7 +86,7 @@ async function readKeptSave(): Promise<OpenedSave | undefined> {
 export function useGameSave(
   markers: readonly Marker[],
   interiors: ReadonlyMap<string, Interior>,
-  links: SaveLinks | undefined,
+  saveLinksSrc: string | undefined,
 ) {
   const [opened, setOpened] = useState(lastOpened);
   const show = (next: OpenedSave | undefined) => {
@@ -94,6 +95,7 @@ export function useGameSave(
   };
   const [fileProblem, setFileProblem] = useState<SaveProblem>();
   const save = opened?.save;
+  const { links, hasFailed } = useSaveLinks(saveLinksSrc, save !== undefined);
   const reading = useMemo(
     (): SaveReading => (save && links ? readRegion(save, markers, interiors, links) : {}),
     [save, markers, interiors, links],
@@ -154,7 +156,8 @@ export function useGameSave(
   return {
     save,
     region: reading.region,
-    problem: fileProblem ?? reading.problem,
+    isLoading: save !== undefined && !links && !hasFailed,
+    problem: fileProblem ?? reading.problem ?? (hasFailed ? SaveProblem.NotLoaded : undefined),
     open,
     /** Reads the save again now. Undefined when the browser does not allow it: the player has to choose the file again. */
     refresh: liveSource && (() => open(liveSource)),

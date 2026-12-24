@@ -117,11 +117,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const { settings, changeSettings } = useSettings();
   const { hideFound, showRandom, showExpansion, hideMissing, markEmpty } = settings;
   const regionData = useRegionData(summary, showExpansion);
-  const { saveLinks } = regionData;
-  const gameSave = useGameSave(regionData.markers, regionData.interiors, saveLinks);
-  // Also while the region loads: the save is shown as soon as that is done.
-  const takesSave = saveLinks !== undefined || regionData.state === LoadState.Loading;
-  const isDropping = useFileDrop(takesSave, (dropped) => {
+  const canReadSaves = summary.saveLinksSrc !== undefined;
+  const gameSave = useGameSave(regionData.markers, regionData.interiors, summary.saveLinksSrc);
+  const isDropping = useFileDrop(canReadSaves, (dropped) => {
     const source = droppedFile(dropped);
     if (source) gameSave.open(source);
   });
@@ -412,11 +410,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
               : progress.resetFound(region.id)
           }
         />
-        {saveLinks && (
+        {canReadSaves && (
           <SaveField
             regionName={region.name}
             save={gameSave.save}
             region={gameSave.region}
+            isLoading={gameSave.isLoading || regionData.state === LoadState.Loading}
             problem={gameSave.problem}
             hideMissing={hideMissing}
             emptyCount={emptyIds?.size ?? 0}
