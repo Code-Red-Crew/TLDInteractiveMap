@@ -141,16 +141,19 @@ export function RegionScreen({ summary }: RegionScreenProps) {
 
   const { id, name, image } = summary;
   const hasHeights = image.heights !== undefined;
-  // The map and the player's own markers are shown while the rest loads.
+  const isInRun = ({ id }: Pick<Marker, 'id'>) =>
+    !hideMissing || (gameSave.spots?.get(id)?.state ?? SpotState.Here) === SpotState.Here;
+  // The map and the player's own markers are shown while the rest loads. What is not in the player's save is left out
+  // here and not only hidden, so that the open marker, the counts and the highlights follow it too.
   const region: Region = withOwnMarkers(
     {
       id,
       name,
       image,
       places: [...regionData.places],
-      markers: regionData.markers.map((marker) =>
-        markerInRun(marker, gameSave.spots?.get(marker.id)),
-      ),
+      markers: regionData.markers
+        .filter(isInRun)
+        .map((marker) => markerInRun(marker, gameSave.spots?.get(marker.id))),
     },
     progress.progress,
   );
@@ -162,10 +165,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const inGame = (all: readonly Marker[]) =>
     all.filter((marker) => isInGame(marker, showExpansion));
   const allMarkers = markersInMode(region.markers, run.mode);
-  const isMissing = ({ id }: Marker) =>
-    (gameSave.spots?.get(id)?.state ?? SpotState.Here) !== SpotState.Here;
-  // Not only hidden: the legend and the found count are about the player's own run as well.
-  const markers = inGame(allMarkers).filter((marker) => !(hideMissing && isMissing(marker)));
+  const markers = inGame(allMarkers);
   const notes = run.notes[region.id] ?? {};
   const foundIds = new Set(run.found[region.id]);
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
@@ -272,7 +272,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     searchable: {
       regions: (searchIndex.index?.regions ?? []).map((indexed) => ({
         ...indexed,
-        markers: [...indexed.markers, ...ownMarkers.inRegion(progress.progress, indexed.id)],
+        markers: [
+          ...(indexed.id === region.id ? indexed.markers.filter(isInRun) : indexed.markers),
+          ...ownMarkers.inRegion(progress.progress, indexed.id),
+        ],
       })),
       interiors: searchIndex.interiors,
       loot: searchIndex.loot,

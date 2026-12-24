@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { MAX_SAVE_BYTES } from '../src/constants/gameSave';
+import { LoadState } from '../src/enums/LoadState';
 import { SaveProblem } from '../src/enums/SaveProblem';
 import { SpotState } from '../src/enums/SpotState';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
@@ -63,6 +64,24 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
   });
   await clickMarker(page, 'fallen-timber');
   await expect(card).not.toContainText(text.save.states[SpotState.LeftOut]);
+});
+
+test('what is not in the run also goes when it is open, and from the search', async ({ page }) => {
+  const card = page.locator('.marker-details');
+  const search = page.getByRole('combobox', { name: text.search.label }).first();
+  await page.goto(selectionSearch(region.id, 'fallen-timber'));
+  await expect(card).toContainText('Fallen timber');
+  await inSidebar(page, async () => {
+    await openSave(page, visited);
+    await expect(panel(page)).toContainText('Long winter');
+    await expect(card).toHaveCount(0);
+    await search.fill('Fallen timber');
+    await expect(page.getByText(text.search.empty[LoadState.Ready])).toBeVisible();
+    await search.fill('');
+    // It comes back with the others.
+    await panel(page).getByRole('checkbox').uncheck();
+  });
+  await expect(card).toContainText(text.save.states[SpotState.LeftOut]);
 });
 
 test('a region that the player was never in stays as it is', async ({ page }) => {
