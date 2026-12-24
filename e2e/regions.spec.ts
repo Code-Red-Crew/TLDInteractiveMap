@@ -6,7 +6,7 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
-import { gameRegions, otherRegions } from './gameRegions';
+import { gameRegions } from './gameRegions';
 import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
@@ -27,15 +27,15 @@ const brokenWords = (element: Locator) =>
   });
 const mapImage = (page: Page) => page.locator('img.leaflet-image-layer');
 
-test('opens a game region first, with its whole map', async ({ page }) => {
-  await page.goto('./');
+test('opens a game region with its whole map', async ({ page }) => {
+  await page.goto(selectionSearch(mysteryLake.id));
   await expect(mapImage(page)).toHaveAttribute('src', addressOf(mysteryLake.image.src));
   // Half size, because the tiles take over when zoomed in; a larger one makes the first zoom stop.
   await expect(mapImage(page)).toHaveJSProperty('naturalWidth', mysteryLake.image.width / 2);
 });
 
 test('adds sharp tiles when zoomed in, over a whole map that never goes away', async ({ page }) => {
-  await page.goto('./');
+  await page.goto(selectionSearch(mysteryLake.id));
   const tiles = page.locator('img.leaflet-tile');
   const zoomIn = page.getByRole('button', { name: 'Zoom in' });
   const zoomOut = page.getByRole('button', { name: 'Zoom out' });
@@ -94,9 +94,9 @@ test('puts the tiles of a map that is not square in the right place', async ({ p
     .toBeLessThan(2);
 });
 
-for (const region of otherRegions) {
+for (const region of gameRegions.filter(({ id }) => id !== mysteryLake.id)) {
   test(`switches to ${region.name}`, async ({ page }) => {
-    await page.goto('./');
+    await page.goto(selectionSearch(mysteryLake.id));
     await openSidebar(page);
     await choose(
       page.getByRole('combobox', { name: text.sidebar.region, exact: true }),
@@ -113,7 +113,7 @@ test('downloads a region when it is opened, and the search when it is used', asy
   page.on('request', (request) => requested.push(new URL(request.url()).pathname));
   const wasRequested = (part: string) => requested.some((path) => path.includes(part));
 
-  await page.goto('./');
+  await page.goto(selectionSearch(mysteryLake.id));
   await expect(page.locator('.marker-canvas')).toHaveAttribute('aria-label', /^[1-9]/);
   expect(wasRequested(`data/${mysteryLake.id}.json`)).toBe(true);
   expect(wasRequested(pleasantValley.id)).toBe(false);
@@ -134,7 +134,7 @@ test('colours the land by its height, on the whole map and its tiles, until that
   page,
 }) => {
   const { src, heights } = mysteryLake.image;
-  await page.goto('./');
+  await page.goto(selectionSearch(mysteryLake.id));
   await expect(mapImage(page)).toHaveAttribute('src', addressOf(src));
   const tiles = page.locator('img.leaflet-tile');
   await expect

@@ -36,7 +36,6 @@ export const en = {
     dataUse:
       'This site counts visits with Cloudflare Web Analytics, without cookies. What you add to the map is saved only in your browser.',
     legalNotice: legalText.title,
-    noRegions: 'No regions available.',
   },
   welcome: {
     title: 'Work in progress',
@@ -112,11 +111,19 @@ export const en = {
     mode: 'Difficulty',
     allModes: 'All modes',
   },
+  world: {
+    title: 'Great Bear Island',
+    hint: 'Choose a region to open its map.',
+    map: 'World map',
+    way: 'Direct way',
+    passage: 'Through a cave, mine or dam',
+    note: 'Regions have their true size. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
+  },
   connections: {
     title: 'Regions and exits',
     exits: (count: number) => `${count} ${count === 1 ? 'exit' : 'exits'} to other regions`,
-    show: 'show all',
-    hint: 'Choose an exit to see it on the map, or a region to go there.',
+    show: 'world map',
+    hint: 'Choose an exit to see it on its map, or a region to go there.',
     leadsTo: 'Leads to',
     open: (region: string) => `Go to ${region}`,
     noMap: (region: string) => `Leads to ${region} (no map here yet)`,
