@@ -2354,6 +2354,127 @@
       "type": "bunker",
       "name": "Prepper Cache",
       "description": "The game shuffles the insides of such bunkers for every run. Pilgrim, Stalker: 3 of 9 hold supplies, 2 with a hunting rifle. Voyageur: 3 of 9 hold supplies, 1 with a hunting rifle. Interloper, Misery: 1 of 9 hold supplies. The others are empty.",
+      "layouts": [
+        {
+          "interior": "prepper-cache-a",
+          "name": "Layout A, with supplies",
+          "chance": {
+            "voyageur": 11,
+            "stalker": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-b",
+          "name": "Layout B, with supplies",
+          "chance": {
+            "pilgrim": 11,
+            "stalker": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-c",
+          "name": "Layout C, with supplies",
+          "chance": {
+            "pilgrim": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-d",
+          "name": "Layout D, with supplies",
+          "chance": {
+            "voyageur": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-e",
+          "name": "Layout E, with supplies",
+          "chance": {
+            "voyageur": 11,
+            "stalker": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-f",
+          "name": "Layout F, with supplies",
+          "chance": {
+            "pilgrim": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-b-interloper",
+          "name": "Layout B, few supplies",
+          "chance": {
+            "interloper": 11,
+            "misery": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-a-empty",
+          "name": "Layout A, empty",
+          "chance": {
+            "pilgrim": 11,
+            "voyageur": 11,
+            "stalker": 11,
+            "interloper": 22,
+            "misery": 22
+          }
+        },
+        {
+          "interior": "prepper-cache-b-empty",
+          "name": "Layout B, empty",
+          "chance": {
+            "pilgrim": 11,
+            "voyageur": 11,
+            "stalker": 11,
+            "interloper": 11,
+            "misery": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-c-empty",
+          "name": "Layout C, empty",
+          "chance": {
+            "pilgrim": 11,
+            "voyageur": 11,
+            "stalker": 11,
+            "interloper": 11,
+            "misery": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-d-empty",
+          "name": "Layout D, empty",
+          "chance": {
+            "pilgrim": 11,
+            "voyageur": 11,
+            "stalker": 11,
+            "interloper": 22,
+            "misery": 22
+          }
+        },
+        {
+          "interior": "prepper-cache-e-empty",
+          "name": "Layout E, empty",
+          "chance": {
+            "pilgrim": 11,
+            "voyageur": 11,
+            "stalker": 11,
+            "interloper": 11,
+            "misery": 11
+          }
+        },
+        {
+          "interior": "prepper-cache-f-empty",
+          "name": "Layout F, empty",
+          "chance": {
+            "pilgrim": 11,
+            "voyageur": 11,
+            "stalker": 11,
+            "interloper": 11,
+            "misery": 11
+          }
+        }
+      ],
       "x": 1540,
       "y": 2910
     },

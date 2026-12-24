@@ -7,6 +7,8 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
 - show only what you need, such as shelter, loot or hunting; the site remembers it
 - look inside buildings, huts and vehicles, floor by floor
+- see every inside that a prepper cache can have, and how likely each is
+- hide the sections of the sidebar that you do not use
 - see what a container can hold, and how likely, for each difficulty
 - search for a place, or for an item to see which containers can hold it
 - start on a world map that shows how the regions are connected
@@ -109,6 +111,8 @@ The legend only lists types that have markers in the open region. Never rename o
 ### Interiors
 
 A marker with an `interior` can be opened: its value is the id of a file in `src/data/interiors/`, described by `src/data/interiorSchema.ts`. Several markers can share one interior; what a player finds is still remembered for each building.
+
+The game gives some prepper caches another inside in each run. Their markers have `layouts` instead: every inside that they can have, with its chance in each difficulty.
 
 An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. The plans of vehicles come from the drawings in `design/vehicles/`.
 

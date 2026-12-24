@@ -1,6 +1,6 @@
 import { regions } from '../data/regions';
 import type { Connection, Marker } from '../data/schema';
-import { FLOOR_PARAM, ITEM_PARAM, MARKER_PARAM } from '../constants/url';
+import { FLOOR_PARAM, ITEM_PARAM, LAYOUT_PARAM, MARKER_PARAM } from '../constants/url';
 import { arrivalExit } from '../utils/connections';
 import { buildingIdOf } from '../utils/interiors';
 import { selectionSearch, type IndoorSpot } from '../utils/selection';
@@ -19,9 +19,9 @@ function clearFrom(...params: [string, ...string[]]) {
   setUrlSearch(`?${search}`);
 }
 
-const clearMarker = () => clearFrom(MARKER_PARAM, FLOOR_PARAM, ITEM_PARAM);
+const clearMarker = () => clearFrom(MARKER_PARAM, FLOOR_PARAM, ITEM_PARAM, LAYOUT_PARAM);
 /** Goes back out to the map, where the building is still open. */
-const leaveBuilding = () => clearFrom(FLOOR_PARAM, ITEM_PARAM);
+const leaveBuilding = () => clearFrom(FLOOR_PARAM, ITEM_PARAM, LAYOUT_PARAM);
 const clearItem = () => clearFrom(ITEM_PARAM);
 
 /** Goes through a door on a plan, to where it comes out. */

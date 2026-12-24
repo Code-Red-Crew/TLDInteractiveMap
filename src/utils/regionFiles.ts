@@ -1,6 +1,12 @@
 import type { Interior } from '../data/interiorSchema.ts';
-import type { Region } from '../data/schema.ts';
+import type { Marker, Region } from '../data/schema.ts';
 import { allTileSrcs } from './tiles.ts';
+
+/** The insides that a building has, or can have. */
+export const interiorIdsOf = ({ interior, layouts }: Pick<Marker, 'interior' | 'layouts'>) => [
+  ...(interior === undefined ? [] : [interior]),
+  ...(layouts ?? []).map((layout) => layout.interior),
+];
 
 /** Every image that a region needs, with the plans of its buildings. Each file once. */
 export function regionFiles(image: Region['image'], interiors: readonly Interior[]): string[] {

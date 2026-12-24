@@ -16,6 +16,8 @@ import { PlaceNames } from '../map/PlaceNames';
 import { ShowPlace } from '../map/ShowPlace';
 import { RunsBackup } from '../runs/RunsBackup';
 import { RunsDialog } from '../runs/RunsDialog';
+import { SidebarSection } from '../../enums/SidebarSection';
+import { SectionsField } from '../sidebar/SectionsField';
 import { RunSelect } from '../runs/RunSelect';
 import { ShareForm } from '../share/ShareForm';
 import { AboutMap } from '../sidebar/AboutMap';
@@ -72,7 +74,8 @@ import type { Highlight } from '../../types/highlight';
 import { containersInMode, containersWith, idsToHighlight } from '../../utils/containers';
 import { isInside } from '../../utils/coordinates';
 import { feedbackPlace } from '../../utils/feedback';
-import { idInInterior } from '../../utils/interiors';
+import { idInInterior, layoutSpot } from '../../utils/interiors';
+import { toggled } from '../../utils/toggled';
 import { ownAreas, ownRoutes } from '../../utils/drawings';
 import {
   hasRandomLoot,
@@ -315,6 +318,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     onSelect: openFromSearch,
   };
 
+  const shows = (section: SidebarSection) => !settings.hiddenSections.includes(section);
+  // A file can still be dropped while it is hidden: then it says what to do, or what went wrong.
+  const showsSave = shows(SidebarSection.GameSave) || isDropping || gameSave.problem !== undefined;
+
   const topControls = (
     <>
       <ModeTabs
@@ -388,29 +395,35 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             }}
           />
         )}
-        {!inside && <ConnectionsLine exitCount={summary.exits.length} onOpen={openWorld} />}
-        <RunSelect
-          runs={runs}
-          selectedId={run.id}
-          modeName={modeOptions().find(({ id }) => id === run.mode)?.name ?? ''}
-          onSelect={progress.selectRun}
-          onManage={() => setRunsOpen(true)}
-        />
+        {!inside && shows(SidebarSection.Exits) && (
+          <ConnectionsLine exitCount={summary.exits.length} onOpen={openWorld} />
+        )}
+        {shows(SidebarSection.Run) && (
+          <RunSelect
+            runs={runs}
+            selectedId={run.id}
+            modeName={modeOptions().find(({ id }) => id === run.mode)?.name ?? ''}
+            onSelect={progress.selectRun}
+            onManage={() => setRunsOpen(true)}
+          />
+        )}
         <MarkerSearch {...search} />
-        <FoundProgress
-          placeName={place.name}
-          foundCount={placeFound}
-          totalCount={counted.length}
-          isSaved={progress.isSaved}
-          hideFound={hideFound}
-          onToggleHide={() => changeSettings({ hideFound: !hideFound })}
-          onReset={() =>
-            inside
-              ? progress.resetFoundInside(region.id, inside.building.id)
-              : progress.resetFound(region.id)
-          }
-        />
-        {canReadSaves && (
+        {shows(SidebarSection.Found) && (
+          <FoundProgress
+            placeName={place.name}
+            foundCount={placeFound}
+            totalCount={counted.length}
+            isSaved={progress.isSaved}
+            hideFound={hideFound}
+            onToggleHide={() => changeSettings({ hideFound: !hideFound })}
+            onReset={() =>
+              inside
+                ? progress.resetFoundInside(region.id, inside.building.id)
+                : progress.resetFound(region.id)
+            }
+          />
+        )}
+        {canReadSaves && showsSave && (
           <SaveField
             regionName={region.name}
             save={gameSave.save}
@@ -428,40 +441,42 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             onToggleHide={() => changeSettings({ hideMissing: !hideMissing })}
           />
         )}
-        <MarkerFilter
-          markers={listed}
-          visible={types.selected}
-          foundIds={foundIds}
-          onToggle={types.toggle}
-          onReplace={types.replace}
-        >
-          {expansionMarkers.length > 0 && (
-            <LegendSwitch
-              icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}
-              label={text.sidebar.showExpansion}
-              hint={text.sidebar.expansionHint}
-              checked={showExpansion}
-              foundCount={expansionMarkers.filter(isFound).length}
-              totalCount={expansionMarkers.length}
-              onChange={() => changeSettings({ showExpansion: !showExpansion })}
-            />
-          )}
-          {randomMarkers.length > 0 && (
-            <LegendSwitch
-              icon={<LineIcon path={QUESTION_MARK} color={RANDOM_KEY_COLOR} />}
-              label={text.sidebar.showRandom}
-              hint={text.sidebar.randomHint}
-              checked={showRandom}
-              foundCount={randomMarkers.filter(isFound).length}
-              totalCount={randomMarkers.length}
-              onChange={() => changeSettings({ showRandom: !showRandom })}
-            />
-          )}
-          {counted.some(hasRandomLoot) && <RandomLootKey />}
-          {counted.some((marker) => marker.climb) && <RopeKey />}
-          {!inside && <MapKey showHeights={hasHeights && settings.showHeights} />}
-        </MarkerFilter>
-        {!inside && (
+        {shows(SidebarSection.Legend) && (
+          <MarkerFilter
+            markers={listed}
+            visible={types.selected}
+            foundIds={foundIds}
+            onToggle={types.toggle}
+            onReplace={types.replace}
+          >
+            {expansionMarkers.length > 0 && (
+              <LegendSwitch
+                icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}
+                label={text.sidebar.showExpansion}
+                hint={text.sidebar.expansionHint}
+                checked={showExpansion}
+                foundCount={expansionMarkers.filter(isFound).length}
+                totalCount={expansionMarkers.length}
+                onChange={() => changeSettings({ showExpansion: !showExpansion })}
+              />
+            )}
+            {randomMarkers.length > 0 && (
+              <LegendSwitch
+                icon={<LineIcon path={QUESTION_MARK} color={RANDOM_KEY_COLOR} />}
+                label={text.sidebar.showRandom}
+                hint={text.sidebar.randomHint}
+                checked={showRandom}
+                foundCount={randomMarkers.filter(isFound).length}
+                totalCount={randomMarkers.length}
+                onChange={() => changeSettings({ showRandom: !showRandom })}
+              />
+            )}
+            {counted.some(hasRandomLoot) && <RandomLootKey />}
+            {counted.some((marker) => marker.climb) && <RopeKey />}
+            {!inside && <MapKey showHeights={hasHeights && settings.showHeights} />}
+          </MarkerFilter>
+        )}
+        {!inside && shows(SidebarSection.Drawings) && (
           <>
             <DrawingList
               title={text.routes.title}
@@ -481,36 +496,52 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             />
           </>
         )}
-        <MapDetailsField
-          showPlaceNames={settings.showPlaceNames}
-          showPaperGrain={settings.showPaperGrain}
-          showHeights={settings.showHeights}
-          groupMarkers={settings.groupMarkers}
-          hasPlaceNames={!inside && region.places.length > 0}
-          hasHeights={!inside && hasHeights}
-          onChange={changeSettings}
-        />
-        <IconSizeSelect
-          value={settings.iconSize}
-          onChange={(iconSize) => changeSettings({ iconSize })}
-        />
-        <MapBrightnessSelect
-          value={settings.mapBrightness}
-          onChange={(mapBrightness) => changeSettings({ mapBrightness })}
+        {shows(SidebarSection.MapDetails) && (
+          <MapDetailsField
+            showPlaceNames={settings.showPlaceNames}
+            showPaperGrain={settings.showPaperGrain}
+            showHeights={settings.showHeights}
+            groupMarkers={settings.groupMarkers}
+            hasPlaceNames={!inside && region.places.length > 0}
+            hasHeights={!inside && hasHeights}
+            onChange={changeSettings}
+          />
+        )}
+        {shows(SidebarSection.IconSize) && (
+          <IconSizeSelect
+            value={settings.iconSize}
+            onChange={(iconSize) => changeSettings({ iconSize })}
+          />
+        )}
+        {shows(SidebarSection.MapBrightness) && (
+          <MapBrightnessSelect
+            value={settings.mapBrightness}
+            onChange={(mapBrightness) => changeSettings({ mapBrightness })}
+          />
+        )}
+        <SectionsField
+          hidden={settings.hiddenSections}
+          onToggle={(section) =>
+            changeSettings(({ hiddenSections }) => ({
+              hiddenSections: [...toggled(new Set(hiddenSections), [section])],
+            }))
+          }
         />
         <FeedbackLine onOpen={openFeedback} />
-        <AboutMap
-          description={page.description}
-          places={
-            region.places.length > 0
-              ? pagesText.places(region.places.map(({ name }) => name))
-              : undefined
-          }
-          links={regions.map((region) => ({
-            href: `${import.meta.env.BASE_URL}${region.id}/`,
-            label: pagesText.regionLink(region.name),
-          }))}
-        />
+        {shows(SidebarSection.About) && (
+          <AboutMap
+            description={page.description}
+            places={
+              region.places.length > 0
+                ? pagesText.places(region.places.map(({ name }) => name))
+                : undefined
+            }
+            links={regions.map((region) => ({
+              href: `${import.meta.env.BASE_URL}${region.id}/`,
+              label: pagesText.regionLink(region.name),
+            }))}
+          />
+        )}
       </Sidebar>
       <MapView
         key={region.id}
@@ -597,7 +628,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
       </MapView>
       {inside && (
         <InteriorView
-          key={inside.building.id}
+          key={`${inside.building.id}/${inside.layout?.interior ?? ''}`}
           regionId={region.id}
           inside={inside}
           shownOn={shownOn}
@@ -611,9 +642,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           iconSize={settings.iconSize}
           groupMarkers={settings.groupMarkers}
           showGrain={settings.showPaperGrain}
-          onFloorChange={(floorId) => select(region.id, inside.building.id, { floorId })}
+          onFloorChange={(floorId) =>
+            select(region.id, inside.building.id, { ...layoutSpot(inside), floorId })
+          }
           onSelect={({ id }) =>
             select(region.id, inside.building.id, {
+              ...layoutSpot(inside),
               floorId: inside.floor.id,
               itemId: idInInterior(id),
             })
@@ -628,6 +662,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           onLeave={leaveBuilding}
         >
           {topControls}
+          {!highlighted && inside.layout && (
+            <HighlightBar message={text.interior.isLayout(inside.layout.name)} />
+          )}
           {!highlighted && gameSave.region?.unvisited.has(inside.building.id) && (
             <HighlightBar message={text.save.neverInsideHere} />
           )}

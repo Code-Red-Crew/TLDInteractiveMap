@@ -9,6 +9,7 @@ import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
 import { SaveProblem } from '../enums/SaveProblem';
+import { SidebarSection } from '../enums/SidebarSection';
 import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
@@ -20,6 +21,12 @@ interface RandomCountText {
   count: number;
   modes: readonly string[];
 }
+
+/** "11% in Pilgrim; 22% in Misery" */
+const percentList = (percents: readonly RandomCountText[]) =>
+  percents
+    .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
+    .join('; ');
 
 const countList = (counts: readonly RandomCountText[]) =>
   counts
@@ -114,6 +121,21 @@ export const en = {
       'Random loot: containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
     expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
     showTypes: (group: string) => `Show types: ${group}`,
+    sections: 'Sections in this panel',
+    chooseSections: 'Choose sections',
+    sectionsHint: 'Only hides them here. Your data and the map stay as they are.',
+    sectionNames: {
+      [SidebarSection.Exits]: 'Exits to other regions',
+      [SidebarSection.Run]: 'Run',
+      [SidebarSection.Found]: 'Found markers',
+      [SidebarSection.GameSave]: 'Your game save',
+      [SidebarSection.Legend]: 'Legend',
+      [SidebarSection.Drawings]: 'Your routes and areas',
+      [SidebarSection.MapDetails]: 'On the map',
+      [SidebarSection.IconSize]: 'Icon size',
+      [SidebarSection.MapBrightness]: 'Map brightness',
+      [SidebarSection.About]: 'About this map',
+    } satisfies Record<SidebarSection, string>,
     mode: 'Difficulty',
     allModes: 'All modes',
   },
@@ -396,9 +418,7 @@ export const en = {
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
     kind: (group: string, type: string) => `${group} · ${type}`,
     chance: (percents: readonly RandomCountText[]) =>
-      `Chance to be here: about ${percents
-        .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
-        .join('; ')}.`,
+      `Chance to be here: about ${percentList(percents)}.`,
     onlyWithExpansion: 'Only with the Far Territory expansion.',
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
     climb: (height: number, ledges: number) =>
@@ -447,6 +467,12 @@ export const en = {
     empty: 'Nothing to show on this floor. Check the legend.',
     foundNamed: (name: string) => `Found: ${name}`,
     maybe: 'may not be there',
+    layouts: 'Possible insides',
+    layoutsHint: 'Each run has one of these here. The game picks it at random.',
+    /** `onlyIn`: the difficulties that can have it, when others cannot. */
+    layoutChance: (percents: readonly RandomCountText[], onlyIn: readonly string[]) =>
+      `${percentList(percents)}${onlyIn.length > 0 ? `, only in ${onlyIn.join(', ')}` : ''}`,
+    isLayout: (name: string) => `${name}. Picked at random for each run, so yours can be another.`,
     kinds: {
       [FloorKind.Upper]: 'Upper floor',
       [FloorKind.Upstairs]: 'Upstairs',

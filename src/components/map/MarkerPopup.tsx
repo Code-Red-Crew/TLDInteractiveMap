@@ -6,6 +6,7 @@ import type { Interior } from '../../data/interiorSchema';
 import type { LootList } from '../../data/lootSchema';
 import type { Connection, Marker } from '../../data/schema';
 import { EditorKind } from '../../enums/EditorKind';
+import { FloorKind } from '../../enums/FloorKind';
 import type { IconSize } from '../../enums/IconSize';
 import { MarkerType } from '../../enums/MarkerType';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
@@ -15,14 +16,16 @@ import { toLatLng } from '../../utils/coordinates';
 import { entranceFloor } from '../../utils/interiors';
 import { isOwnMarker } from '../../utils/ownMarkers';
 import { DoorLink } from '../interior/DoorLink';
+import { LayoutList } from '../interior/LayoutList';
 import { InteriorPeek } from '../interior/InteriorPeek';
+import type { IndoorSpot } from '../../utils/selection';
 import { LeadsTo } from './LeadsTo';
 import { LootTable } from './LootTable';
 import { MarkerDetails } from './MarkerDetails';
 import { turnPopupPan } from './turnPopupPan';
 
 /** Opens a building on a floor. */
-export type LookInside = (regionId: string, markerId: string, spot: { floorId: string }) => void;
+export type LookInside = (regionId: string, markerId: string, spot: IndoorSpot) => void;
 
 /** Goes through a door on a plan. */
 export type GoThrough = (regionId: string, door: Marker) => void;
@@ -168,6 +171,15 @@ export const MarkerPopup = memo(function MarkerPopup({
             interior={interior}
             onLookInside={() =>
               onLookInside(regionId, marker.id, { floorId: entranceFloor(interior).id })
+            }
+          />
+        )}
+        {marker.layouts && onLookInside && (
+          <LayoutList
+            layouts={marker.layouts}
+            mode={mode}
+            onOpen={(layoutId) =>
+              onLookInside(regionId, marker.id, { layoutId, floorId: FloorKind.Ground })
             }
           />
         )}

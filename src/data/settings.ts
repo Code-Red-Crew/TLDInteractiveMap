@@ -3,13 +3,17 @@ import { HIDDEN_INDOORS } from '../constants/interiors';
 import { IconSize } from '../enums/IconSize';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerType } from '../enums/MarkerType';
+import { SidebarSection } from '../enums/SidebarSection';
 
-const markerType = z.enum(MarkerType);
-/** Types that this version of the site does not know are left out. */
-const markerTypes = z
-  .array(z.unknown())
-  .transform((types) => types.flatMap((type) => markerType.safeParse(type).data ?? []))
-  .catch([]);
+/** A list of the enum's values. Those that this version of the site does not know are left out. */
+const knownValues = <T extends Record<string, string>>(values: T) => {
+  const value = z.enum(values);
+  return z
+    .array(z.unknown())
+    .transform((list) => list.flatMap((one) => value.safeParse(one).data ?? []))
+    .catch([]);
+};
+const markerTypes = knownValues(MarkerType);
 
 /** How the player wants the map to look. A value that cannot be read gets its default. */
 export const settingsSchema = z.object({
@@ -21,6 +25,8 @@ export const settingsSchema = z.object({
   groupMarkers: z.boolean().catch(true),
   /** Only for larger screens. On small ones the sidebar is a panel that starts closed. */
   isSidebarHidden: z.boolean().catch(false),
+  /** Parts of the sidebar that the player does not want to see. What they do goes on as it was. */
+  hiddenSections: knownValues(SidebarSection),
   /**
    * What the legend hides, on the map and inside buildings: types hidden to make room on the map are still
    * wanted inside. Saved as what is hidden, so a type that is added later shows.

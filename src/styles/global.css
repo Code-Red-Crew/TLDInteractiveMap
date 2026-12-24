@@ -499,6 +499,25 @@ input[type='checkbox']:checked {
   min-height: 2.25rem;
 }
 
+/* The choice of what the sidebar shows: quiet, in the look of the other small headings. */
+.sections-field .collapsible-header > span {
+  flex: 1;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sections-field .collapsible-content {
+  padding-left: 0;
+}
+
+.sections-field p {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 /* The popup is an index card pinned to the map. */
 .leaflet-popup-content-wrapper {
   border-radius: 0;
@@ -1489,6 +1508,13 @@ dialog h2 {
   padding: 0.6rem 0.9rem;
 }
 
+/* It stays while the building is open, so it has a line of its own and covers nothing. */
+.interior .highlight-bar.is-note {
+  position: static;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
 .highlight-bar .close-button {
   width: var(--control);
   height: var(--control);
@@ -2137,6 +2163,13 @@ dialog h2 {
   .interior .highlight-bar {
     top: calc(var(--control) + 2 * var(--map-gap));
     left: var(--map-gap);
+  }
+
+  /* Between the difficulties and the list of things. */
+  .interior .highlight-bar.is-note {
+    order: 1;
+    width: 100%;
+    box-shadow: none;
   }
 
   /* A card needs the room. */

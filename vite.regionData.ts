@@ -8,7 +8,7 @@ import type { RegionSummary } from './src/data/regions.ts';
 import type { SaveLinks } from './src/data/saveLinksSchema.ts';
 import type { Marker, Region } from './src/data/schema.ts';
 import type { IndexedMarker, SearchIndex } from './src/data/searchIndex.ts';
-import { regionFiles } from './src/utils/regionFiles.ts';
+import { interiorIdsOf, regionFiles } from './src/utils/regionFiles.ts';
 import { allTileSrcs } from './src/utils/tiles.ts';
 
 export interface DataFolder {
@@ -90,7 +90,7 @@ function usedLoot(
 
 function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): BuiltRegion {
   const { data, images } = folder;
-  const interiorIds = new Set(region.markers.flatMap(({ interior }) => interior ?? []));
+  const interiorIds = new Set(region.markers.flatMap(interiorIdsOf));
   const interiors = [...interiorIds].map((id): Interior =>
     JSON.parse(readFileSync(`${data}/interiors/${id}.json`, 'utf8')),
   );

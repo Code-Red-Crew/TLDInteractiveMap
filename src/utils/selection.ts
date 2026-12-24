@@ -1,4 +1,10 @@
-import { FLOOR_PARAM, ITEM_PARAM, MARKER_PARAM, REGION_PARAM } from '../constants/url';
+import {
+  FLOOR_PARAM,
+  ITEM_PARAM,
+  LAYOUT_PARAM,
+  MARKER_PARAM,
+  REGION_PARAM,
+} from '../constants/url';
 import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
 import { openInside, type Inside } from './interiors';
@@ -14,6 +20,8 @@ export interface IndoorSpot {
   floorId: string;
   /** Id in the interior's own file. */
   itemId?: string;
+  /** The interior that is open, of a building with `layouts`. */
+  layoutId?: string;
 }
 
 /** The region that the address names. Undefined when it names none, or one that does not exist. */
@@ -47,14 +55,16 @@ export function findSelection(
 ): Selection {
   const params = new URLSearchParams(search);
   const marker = region.markers.find(({ id }) => id === params.get(MARKER_PARAM));
-  const interior = marker?.interior === undefined ? undefined : interiors.get(marker.interior);
+  const layout = marker?.layouts?.find(({ interior: id }) => id === params.get(LAYOUT_PARAM));
+  const interiorId = layout?.interior ?? marker?.interior;
+  const interior = interiorId === undefined ? undefined : interiors.get(interiorId);
   const floorId = params.get(FLOOR_PARAM);
 
   return {
     marker,
     inside:
       marker && interior && floorId !== null
-        ? openInside(marker, interior, floorId, params.get(ITEM_PARAM))
+        ? openInside(marker, interior, floorId, params.get(ITEM_PARAM), layout)
         : undefined,
   };
 }
@@ -63,6 +73,7 @@ export function findSelection(
 export function selectionSearch(regionId: string, markerId?: string, spot?: IndoorSpot): string {
   const params = new URLSearchParams({ [REGION_PARAM]: regionId });
   if (markerId) params.set(MARKER_PARAM, markerId);
+  if (spot?.layoutId) params.set(LAYOUT_PARAM, spot.layoutId);
   if (spot) params.set(FLOOR_PARAM, spot.floorId);
   if (spot?.itemId) params.set(ITEM_PARAM, spot.itemId);
   return `?${params}`;

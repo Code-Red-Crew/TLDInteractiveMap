@@ -80,6 +80,15 @@ const doorTargetSchema = z
   })
   .refine(({ place, spot }) => place || spot, 'a door must lead somewhere');
 
+/** One of the insides that a building can have. The game picks one of them at random for each run. */
+const layoutSchema = z.strictObject({
+  /** From ./interiors. */
+  interior: idSchema,
+  name: z.string().min(1),
+  /** Percent chance of it in each mode. A mode left out never has it. */
+  chance: z.partialRecord(z.enum(SurvivalMode), percent),
+});
+
 export const markerSchema = z.strictObject({
   id: idSchema,
   type: z.enum(MarkerType),
@@ -109,6 +118,8 @@ export const markerSchema = z.strictObject({
   loot: idSchema.optional(),
   /** The building's inside, from ./interiors. Several buildings can have the same one. */
   interior: idSchema.optional(),
+  /** Instead of `interior`, when the inside is another one in each run. */
+  layouts: z.array(layoutSchema).min(1).optional(),
   /** Image pixels from the top-left corner. */
   x: z.number().nonnegative(),
   y: z.number().nonnegative(),
@@ -196,4 +207,5 @@ export type Place = Region['places'][number];
 export type MarkerRandom = NonNullable<Marker['random']>;
 export type MarkerChance = NonNullable<Marker['chance']>;
 export type Connection = z.infer<typeof connectionSchema>;
+export type MarkerLayout = NonNullable<Marker['layouts']>[number];
 export type MarkerClimb = NonNullable<Marker['climb']>;
