@@ -162,17 +162,16 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const inGame = (all: readonly Marker[]) =>
     all.filter((marker) => isInGame(marker, showExpansion));
   const allMarkers = markersInMode(region.markers, run.mode);
-  const markers = inGame(allMarkers);
+  const isMissing = ({ id }: Marker) =>
+    (gameSave.spots?.get(id)?.state ?? SpotState.Here) !== SpotState.Here;
+  // Not only hidden: the legend and the found count are about the player's own run as well.
+  const markers = inGame(allMarkers).filter((marker) => !(hideMissing && isMissing(marker)));
   const notes = run.notes[region.id] ?? {};
   const foundIds = new Set(run.found[region.id]);
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
-  const isMissing = ({ id }: Marker) =>
-    (gameSave.spots?.get(id)?.state ?? SpotState.Here) !== SpotState.Here;
   const isWanted = (marker: Marker) =>
-    !(hideFound && isFound(marker)) &&
-    (showRandom || !mayBeMissing(marker)) &&
-    !(hideMissing && isMissing(marker));
+    !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
   const placed = placedMarkers(region.markers, regionData.interiors, showExpansion);
   const highlighted = highlightedMarkers();
   const highlightedIds = highlighted && idsToHighlight(highlighted.markers);

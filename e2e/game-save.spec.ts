@@ -41,6 +41,8 @@ test('a save shows what is really there, until it is closed', async ({ page }) =
     await expect(panel(page).getByRole('status')).toHaveText(text.save.counts(2, 3));
   });
   await expectMarkers(page, region.markers.length - 3);
+  // The counts are about this run too.
+  await expect(page.getByText(text.found.progress(0, region.markers.length - 3))).toBeAttached();
 
   await clickMarker(page, 'dropped-backpack');
   const card = page.locator('.marker-details');
