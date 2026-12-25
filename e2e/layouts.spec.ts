@@ -5,7 +5,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
-import { modeTab } from './mapActions';
+import { mapStandsStill, modeTab } from './mapActions';
 import { sampleSave } from './gameSave';
 import { sampleMarker } from './markers';
 import links from './saveLinks/sample-region.json' with { type: 'json' };
@@ -25,7 +25,10 @@ test('the card lists the possible insides, and each opens its own plan', async (
     ['Stocked shelter', /basement\.svg/],
     ['Bare shelter', /ground\.svg/],
   ] as const) {
-    await layouts(page).filter({ hasText: name }).click();
+    const layout = layouts(page).filter({ hasText: name });
+    await expect(layout).toBeVisible();
+    await mapStandsStill(page);
+    await layout.click();
     await expect(inside(page).getByText(text.interior.isLayout(name))).toBeVisible();
     await expect(inside(page).locator('img.leaflet-image-layer')).toHaveAttribute('src', plan);
     await inside(page).getByRole('button', { name: text.interior.close }).click();
