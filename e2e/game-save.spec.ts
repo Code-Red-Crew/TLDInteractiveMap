@@ -8,6 +8,7 @@ import { SpotState } from '../src/enums/SpotState';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { choose, runSelect } from './choose';
 import { expect, test } from './fixtures';
 import { sampleSave } from './gameSave';
 import { holdBack } from './holdBack';
@@ -317,16 +318,81 @@ test('what the player takes is marked as found and stays on the map', async ({ p
   // The player has the last word: without the mark it is one of the things that are not there, which are hidden.
   await mark.click();
   await expect(mark).toHaveCount(0);
-  // Another run says nothing about this one.
-  await inSidebar(page, () =>
-    openSave(
-      page,
-      sampleSave({ ...run, seed: 8, savedAt: '2026-03-22 22:00:00' }),
-      text.save.chooseAgain,
-    ),
-  );
-  await page.goto(selectionSearch(region.id, 'old-rifle'));
-  await expect(mark).toBeChecked();
+});
+
+const foundCount = (page: Page, count: number) =>
+  page.getByText(text.found.bigCount(count), { exact: true });
+const question = (page: Page) => page.getByRole('dialog', { name: text.saveRun.title });
+const rifle = { name: 'Rifle', x: 40, z: 50 };
+const winter = (savedAt: string, items: readonly (typeof rifle)[]) =>
+  sampleSave({
+    name: 'Long winter',
+    seed: 7,
+    mode: SurvivalMode.Stalker,
+    scene: links.scene,
+    savedAt,
+    items,
+  });
+const spring = sampleSave({
+  name: 'Spring',
+  seed: 8,
+  scene: links.scene,
+  savedAt: '2026-03-22 20:00:00',
+});
+
+test('a save gets a run of its own, which remembers it', async ({ page }) => {
+  await openSidebar(page);
+  await expect(runSelect(page)).toContainText(text.runs.firstName);
+  await openSave(page, winter('2026-03-22 20:00:00', [rifle]));
+  await expect(runSelect(page)).toContainText('Long winter');
+  await expect(page.getByText(text.runs.mode(text.modes[SurvivalMode.Stalker]))).toBeVisible();
+  const counts = await status(page).textContent();
+
+  // Another game: another run, without a question.
+  await openSave(page, spring, text.save.chooseAgain);
+  await expect(runSelect(page)).toContainText('Spring');
+  await expect(panel(page)).toContainText('Spring');
+
+  // Each run has its own save, also after a reload. The first run never had one.
+  await choose(runSelect(page), 'Long winter');
+  await expect(panel(page)).toContainText('Long winter');
+  await page.reload();
+  await openSidebar(page);
+  await expect(panel(page)).toContainText('Long winter');
+  await expect(status(page)).toHaveText(counts ?? '');
+  await choose(runSelect(page), text.runs.firstName);
+  await expect(panel(page).getByRole('button', { name: text.save.open })).toBeVisible();
+});
+
+test('asks where a save goes that has a run already', async ({ page }) => {
+  await openSidebar(page);
+  await openSave(page, winter('2026-03-22 20:00:00', [rifle]));
+  await expect(runSelect(page)).toContainText('Long winter');
+  await choose(runSelect(page), text.runs.firstName);
+  const later = winter('2026-03-22 21:00:00', []);
+
+  // Nothing happens without an answer.
+  await openSave(page, later);
+  await question(page).getByRole('button', { name: text.saveRun.cancel }).click();
+  await expect(runSelect(page)).toContainText(text.runs.firstName);
+  await expect(panel(page).getByRole('button', { name: text.save.open })).toBeVisible();
+
+  // Its own run knows what was there before.
+  await openSave(page, later);
+  await question(page)
+    .getByRole('button', { name: text.saveRun.switchTo('Long winter') })
+    .click();
+  await expect(runSelect(page)).toContainText('Long winter');
+  await expect(foundCount(page, 1)).toBeAttached();
+  // In its own run there is nothing to ask.
+  await openSave(page, winter('2026-03-22 22:00:00', []), text.save.chooseAgain);
+  await expect(question(page)).toHaveCount(0);
+
+  await choose(runSelect(page), text.runs.firstName);
+  await openSave(page, later);
+  await question(page).getByRole('button', { name: text.saveRun.create }).click();
+  await expect(runSelect(page)).toContainText('Long winter (2)');
+  await expect(foundCount(page, 0)).toBeAttached();
 });
 
 test('a building is known before the player was outdoors in the region', async ({ page }) => {

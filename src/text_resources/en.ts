@@ -196,6 +196,14 @@ export const en = {
     newRun: 'New run',
     create: 'Create run',
   },
+  saveRun: {
+    title: 'This save already has a run',
+    question: (save: string) =>
+      `You opened "${save}" before. Go on in its run, with what you found there, or start a new one?`,
+    switchTo: (run: string) => `Switch to ${run}`,
+    create: 'Create new run',
+    cancel: 'Cancel',
+  },
   editor: {
     titles: {
       [EditorKind.Closed]: '',
@@ -359,7 +367,8 @@ export const en = {
       `In your save: this one is ${name.charAt(0).toLowerCase()}${name.slice(1)}.${wasInside ? '' : ' You have not been inside yet, so what is there by chance is not known.'}`,
     neverInsideHere:
       'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
-    taken: 'What you take in the game while your save is open here is marked as found.',
+    taken:
+      'This run belongs to your save and remembers it. What you take in the game is marked as found.',
     onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',
     problems: {
       [SaveProblem.TooLarge]: 'This file is too large for a save.',

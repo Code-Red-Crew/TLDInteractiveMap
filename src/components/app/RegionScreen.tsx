@@ -17,6 +17,7 @@ import { PlaceNames } from '../map/PlaceNames';
 import { ShowPlace } from '../map/ShowPlace';
 import { RunsBackup } from '../runs/RunsBackup';
 import { RunsDialog } from '../runs/RunsDialog';
+import { SaveRunDialog } from '../runs/SaveRunDialog';
 import { Expansion } from '../../enums/Expansion';
 import { SidebarSection } from '../../enums/SidebarSection';
 import { EXPANSION_SETTINGS } from '../../constants/expansions';
@@ -131,12 +132,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   );
   const regionData = useRegionData(summary, owned);
   const canReadSaves = summary.saveLinksSrc !== undefined;
-  const gameSave = useGameSave(
-    regionData.markers,
-    regionData.interiors,
-    summary.saveLinksSrc,
-    (markerIds) => progress.markFound(summary.id, markerIds),
-  );
+  const gameSave = useGameSave(regionData.markers, regionData.interiors, summary.saveLinksSrc, {
+    ...progress,
+    markFound: (markerIds) => progress.markFound(summary.id, markerIds),
+  });
   const isDropping = useFileDrop(canReadSaves, (dropped) => {
     const source = droppedFile(dropped);
     if (source) gameSave.open(source);
@@ -794,8 +793,18 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         runs={runs}
         onCreate={progress.addRun}
         onRename={(id, name) => progress.changeRun(id, { name })}
-        onDelete={progress.deleteRun}
+        onDelete={(id) => {
+          progress.deleteRun(id);
+          gameSave.forget(id);
+        }}
         onClose={() => setRunsOpen(false)}
+      />
+      <SaveRunDialog
+        saveName={gameSave.question?.saveName ?? ''}
+        runs={gameSave.question?.runs ?? []}
+        onSwitch={(id) => gameSave.question?.switchTo(id)}
+        onCreate={() => gameSave.question?.create()}
+        onClose={() => gameSave.question?.cancel()}
       />
     </div>
   );

@@ -16,6 +16,7 @@ import type { Marker } from '../data/schema';
 import type { Share } from '../data/share';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
+import type { GameSave } from '../types/gameSave';
 import {
   withMarkersFound,
   withMarkerToggled,
@@ -32,6 +33,7 @@ import {
 } from '../utils/progressFile';
 import { ownMarkers, withNote } from '../utils/ownMarkers';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
+import { unusedName } from '../utils/unusedName';
 import { withShare } from '../utils/withShare';
 import { createStoredValue } from './createStoredValue';
 
@@ -108,10 +110,20 @@ const actions = {
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));
   },
+  /** Makes a run for a save of the game, and returns its id. */
+  addRunOfSave({ name, mode, seed }: Pick<GameSave, 'name' | 'mode' | 'seed'>): string {
+    const names = new Set(stored.get().runs.map((run) => run.name));
+    const run = {
+      ...createRun(unusedName(name || text.runs.firstName, names), mode ?? ALL_MODES),
+      saveSeed: seed,
+    };
+    stored.update((progress) => withRun(progress, run));
+    return run.id;
+  },
   selectRun(runId: string) {
     stored.update((progress) => ({ ...progress, activeRunId: runId }));
   },
-  changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode'>>) {
+  changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode' | 'saveSeed'>>) {
     stored.update((progress) => withRunChanged(progress, runId, () => changes));
   },
   deleteRun(runId: string) {
