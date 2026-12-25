@@ -112,9 +112,9 @@ export const uk: TextResources = {
   },
   app: {
     disclaimer:
-      'Це неофіційний фанатський проєкт. Він не пов’язаний із Hinterland Studio Inc. і не схвалений нею.',
+      'Фанатська карта. TLD Interactive Map є незалежним проєктом, який Hinterland Studio Inc. не санкціонувала, не фінансувала й жодним іншим чином не схвалювала.',
     trademark:
-      'The Long Dark є торговельною маркою Hinterland Studio Inc. Усі права на гру належать її власникам.',
+      'The Long Dark є торговельною маркою Hinterland Studio Inc., зареєстрованою у Сполучених Штатах та інших країнах.',
     dataUse:
       'Сайт рахує відвідування через Cloudflare Web Analytics, без файлів cookie. Усе, що ви додаєте на карту, зберігається лише у вашому браузері.',
     legalNotice: 'Приватність і правова інформація (англійською)',
