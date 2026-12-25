@@ -7,7 +7,7 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { choose, openNewRun, runSelect } from './choose';
 import { expect, test } from './fixtures';
-import { modeTab } from './mapActions';
+import { foundMark, modeTab } from './mapActions';
 import { openSidebar } from './sidebar';
 
 const total = region.markers.length;
@@ -33,7 +33,7 @@ async function createRun(page: Page, name: string, mode: string) {
 
 async function markFound(page: Page, id: string) {
   await page.goto(selectionSearch(region.id, id));
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await (await foundMark(page)).check();
 }
 
 test('each run has its own found markers and difficulty', async ({ page }) => {

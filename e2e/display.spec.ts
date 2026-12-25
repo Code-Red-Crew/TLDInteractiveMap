@@ -7,6 +7,7 @@ import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { foundMark } from './mapActions';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import { inSidebar, openSidebar, sidebarToggle } from './sidebar';
 
@@ -30,7 +31,7 @@ test('hides the type of the open marker', async ({ page }) => {
 
 test('counts found markers for each group', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'lakeside-cabin'));
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await (await foundMark(page)).check();
   await openSidebar(page);
   const shelter = page.getByRole('checkbox', {
     name: `${text.groups[MarkerGroup.Shelter]} ${text.sidebar.count(1, 2)}`,

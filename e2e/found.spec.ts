@@ -5,6 +5,7 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { foundMark } from './mapActions';
 import { expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import { inSidebar, openSidebar } from './sidebar';
 
@@ -21,7 +22,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 
 async function markFound(page: Page, id: string) {
   await page.goto(selectionSearch(region.id, id));
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await (await foundMark(page)).check();
 }
 
 test('marks a marker as found and remembers it', async ({ page }) => {
@@ -32,7 +33,7 @@ test('marks a marker as found and remembers it', async ({ page }) => {
 
   await page.reload();
   await expect(progress(page, 1)).toBeAttached();
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).uncheck();
+  await (await foundMark(page)).uncheck();
   await expect(progress(page, 0)).toBeAttached();
   await expectOpacity(page, 1);
 });
@@ -79,7 +80,7 @@ test('still works, and says so, when the browser blocks saving', async ({ page }
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
   // Without storage every visit is a first one.
   await button(page, text.welcome.close).click();
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await (await foundMark(page)).check();
   await expect(progress(page, 1)).toBeAttached();
   await expect(page.getByText(text.found.notSaved)).toBeAttached();
 });
