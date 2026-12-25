@@ -7319,7 +7319,7 @@
       "type": "salt",
       "name": "Salt deposit",
       "description": "5 of them here.",
-      "expansion": true,
+      "expansion": "far-territory",
       "x": 1872,
       "y": 1656
     },
@@ -7328,7 +7328,7 @@
       "type": "salt",
       "name": "Salt deposit",
       "description": "5 of them here.",
-      "expansion": true,
+      "expansion": "far-territory",
       "x": 1761,
       "y": 990
     },
@@ -7337,7 +7337,7 @@
       "type": "salt",
       "name": "Salt deposit",
       "description": "4 of them here.",
-      "expansion": true,
+      "expansion": "far-territory",
       "x": 1441,
       "y": 393
     },
@@ -7346,7 +7346,7 @@
       "type": "supplies",
       "name": "Wires",
       "modes": ["interloper", "misery"],
-      "expansion": true,
+      "expansion": "far-territory",
       "x": 1296,
       "y": 1296
     },
@@ -7355,7 +7355,7 @@
       "type": "supplies",
       "name": "Wires",
       "modes": ["interloper", "misery"],
-      "expansion": true,
+      "expansion": "far-territory",
       "x": 1648,
       "y": 907
     },
@@ -7364,8 +7364,8 @@
       "type": "supply-cache",
       "name": "Supply Cache",
       "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Hunting Rifle (only in Pilgrim, Voyageur, Stalker).",
-      "expansion": true,
-      "loot": "cache-trackable-hidden-int-clothes-8b5091",
+      "expansion": "far-territory",
+      "loot": "cache-trackable-hidden-int-clothes-e66257",
       "x": 833,
       "y": 1633
     },
@@ -7374,8 +7374,8 @@
       "type": "supply-cache",
       "name": "Supply Cache",
       "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works. Always holds: Technical Balaclava (Pilgrim, Voyageur, Stalker).",
-      "expansion": true,
-      "loot": "cache-trackable-hidden-int-clothes-99f1f8",
+      "expansion": "far-territory",
+      "loot": "cache-trackable-hidden-int-clothes-a21a7a",
       "x": 1810,
       "y": 1510
     },
@@ -7384,8 +7384,8 @@
       "type": "supply-cache",
       "name": "Supply Cache",
       "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
-      "expansion": true,
-      "loot": "cache-trackable-hidden-int-clothes-27e836",
+      "expansion": "far-territory",
+      "loot": "cache-trackable-hidden-int-clothes-f01e8c",
       "x": 1018,
       "y": 1304
     },
@@ -7394,8 +7394,8 @@
       "type": "supply-cache",
       "name": "Supply Cache",
       "description": "Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.",
-      "expansion": true,
-      "loot": "cache-trackable-hidden-flares-7ee545",
+      "expansion": "far-territory",
+      "loot": "cache-trackable-hidden-flares-cc8563",
       "x": 1701,
       "y": 554
     },
@@ -7404,9 +7404,58 @@
       "type": "transmitter",
       "name": "Transmitter",
       "description": "Broken until it is repaired. Needs: 1 Battery, 2 Wires, 3 Fuses, 5 Metal Parts.",
-      "expansion": true,
+      "expansion": "far-territory",
       "x": 1673,
       "y": 983
+    },
+    {
+      "id": "collectible-1148-1313",
+      "type": "collectible",
+      "name": "Note",
+      "expansion": "iron-road",
+      "x": 1856,
+      "y": 837
+    },
+    {
+      "id": "collectible-1148-1313-2",
+      "type": "collectible",
+      "name": "Wax Cylinder 01",
+      "expansion": "iron-road",
+      "x": 1856,
+      "y": 836
+    },
+    {
+      "id": "container-1141-1305",
+      "type": "container",
+      "name": "Boat Stowage",
+      "expansion": "iron-road",
+      "x": 1844,
+      "y": 849
+    },
+    {
+      "id": "region-transition-1142-1304",
+      "type": "region-transition",
+      "name": "The Fulmar",
+      "description": "A boat to another island. Fill its supplies to cast off, and cure your afflictions first.",
+      "expansion": "iron-road",
+      "leadsTo": [
+        {
+          "region": "port-remnant",
+          "name": "Port Remnant",
+          "through": ["Lighthouse"]
+        }
+      ],
+      "interior": "lighthouse-b-iron-road",
+      "x": 1845,
+      "y": 851
+    },
+    {
+      "id": "stove-1148-1312",
+      "type": "stove",
+      "name": "Boiler Steamboat",
+      "expansion": "iron-road",
+      "x": 1855,
+      "y": 838
     }
   ],
   "places": [
