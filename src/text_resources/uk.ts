@@ -15,6 +15,10 @@ import { SaveProblem } from '../enums/SaveProblem';
 import { ShareProblem } from '../enums/ShareProblem';
 import { SpotState } from '../enums/SpotState';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { FactKind } from '../enums/FactKind';
+import { MarkerNote } from '../enums/MarkerNote';
+import { SURVIVAL_MODES } from '../constants/modes';
+import type { FactItem } from '../data/factSchema';
 import { pluralFor } from '../utils/plural';
 import type { TextResources } from '.';
 
@@ -22,6 +26,8 @@ import type { TextResources } from '.';
 // a colon or in quotation marks. Words that the game has, such as those of the difficulties, are the game's own.
 
 const plural = pluralFor(Locale.Ukrainian);
+// Made once: the search puts thousands of numbers into words for every letter typed.
+const numbers = new Intl.NumberFormat(Locale.Ukrainian);
 
 type CountText = Parameters<TextResources['marker']['chance']>[0];
 
@@ -46,6 +52,49 @@ const unknownModes = (modes: readonly string[]) =>
 
 const bulletList = (items: readonly string[]) => items.map((item) => `• ${item}`).join('\n');
 
+const modeNames = {
+  [SurvivalMode.Pilgrim]: 'Пілігрим',
+  [SurvivalMode.Voyageur]: 'Блукач',
+  [SurvivalMode.Stalker]: 'Сталкер',
+  [SurvivalMode.Interloper]: 'Незваний гість',
+  [SurvivalMode.Misery]: 'Таємниця',
+} satisfies Record<SurvivalMode, string>;
+
+const markerNotes: Record<MarkerNote, string> = {
+  [MarkerNote.Combination]: 'Відчиняється кодом.',
+  [MarkerNote.UnsafeWater]: 'Тут є вода, яку треба закип’ятити або очистити.',
+  [MarkerNote.CheatDeath]: 'Належить до можливості гри «Обдурити смерть».',
+  [MarkerNote.Keypad]: 'Відчиняє замок за кодом.',
+  [MarkerNote.Trader]: 'Викличте звідси трейдера, щоб обмінятися речами.',
+  [MarkerNote.TradeBox]: 'Тут залишають і забирають речі для обміну з трейдером.',
+  [MarkerNote.AuroraScreen]: 'Екран працює під час полярного сяйва.',
+  [MarkerNote.Boat]:
+    'Човен до іншого острова. Щоб відчалити, підніміть біля нього восковий валик 01 і поповніть припаси човна. Спершу вилікуйте всі недуги.',
+  [MarkerNote.TaleBunker]: 'Схований під снігом, доки до нього не приведе оповідь із доповнення.',
+  [MarkerNote.SupplyCache]:
+    'Закопана в снігу. До неї веде портативна короткохвильова рація, щойно запрацює передавач поблизу.',
+  [MarkerNote.Vista]: 'Краєвид: відкриває частину мапи в грі.',
+  [MarkerNote.WeakIce]: 'Лід тут може проламатися під гравцем.',
+  [MarkerNote.LargeWashedUp]: 'Місце, де море може залишити щось велике.',
+  [MarkerNote.SteamTrain]: 'Потяг, яким можна керувати. Працює на воді та китовому жирі.',
+};
+
+const modeList = (modes: readonly SurvivalMode[]) =>
+  modes.map((mode) => modeNames[mode]).join(', ');
+
+/** "2", or "1–3" */
+const range = ([low, high]: readonly [number, number]) =>
+  (low === high ? [low] : [low, high]).map((value) => numbers.format(value)).join('–');
+
+/** The number after the name, which cannot be put in another case: "Палка × 7". */
+const itemText = ({ name, count = 1, modes }: FactItem) =>
+  `${name}${count > 1 ? ` × ${count}` : ''}${modes ? ` (лише в режимах: ${modeList(modes)})` : ''}`;
+
+const itemList = (items: readonly FactItem[]) => items.map(itemText).join(', ');
+
+const countInModes = ({ count, modes }: { count: number; modes: readonly SurvivalMode[] }) =>
+  `${count} (${modeList(modes)})`;
+
 export const uk: TextResources = {
   pages: {
     siteName: 'TLD Interactive Map',
@@ -56,7 +105,7 @@ export const uk: TextResources = {
     },
     region: (name, markerCount) => ({
       title: `${name}: інтерактивна карта The Long Dark (фанатська)`,
-      description: `Фанатська інтерактивна карта The Long Dark: ${name}. На ній ${markerCount.toLocaleString(Locale.Ukrainian)} ${plural(markerCount, { one: 'маркер', few: 'маркери', other: 'маркерів' })}: укриття, здобич, рослини й тварини. Заглядайте в будівлі та позначайте знайдене.`,
+      description: `Фанатська інтерактивна карта The Long Dark: ${name}. На ній ${numbers.format(markerCount)} ${plural(markerCount, { one: 'маркер', few: 'маркери', other: 'маркерів' })}: укриття, здобич, рослини й тварини. Заглядайте в будівлі та позначайте знайдене.`,
     }),
     regionLink: (name) => `Карта: ${name}`,
     places: (names) => `Місця на цій карті: ${names.join(', ')}.`,
@@ -476,6 +525,59 @@ export const uk: TextResources = {
     randomLayouts: (counts, of, within, unknown) =>
       `Може не бути на місці. Варіантів цього місця ${of}, і це є в ${within} з них. У кожній грі використано: ${countList(counts)}.${unknownModes(unknown)}`,
   },
+  facts: {
+    [FactKind.Note]: ({ note }) => markerNotes[note],
+    [FactKind.Gives]: ({ items, needsTool }) =>
+      `Можна отримати: ${itemList(items)}.${needsTool ? ' Потрібен інструмент.' : ''}`,
+    [FactKind.SomeOf]: ({ count, items }) => `Тут буде ${range(count)} із: ${itemList(items)}.`,
+    [FactKind.Holds]: ({ items, modes }) =>
+      `Завжди всередині: ${itemList(items)}${modes ? ` (${modeList(modes)})` : ''}.`,
+    [FactKind.Scatter]: ({ count, radius, length, days }) => {
+      const back = days
+        ? `з’являються знову за ${range(days)} дн. після збору, з часом дедалі пізніше`
+        : 'більше не з’являються';
+      const area =
+        length === undefined
+          ? `у радіусі ${numbers.format(radius ?? 0)} м`
+          : `уздовж лінії приблизно ${length} м`;
+      return `Розкидані речі: ${range(count)} ${area}, ${back}.`;
+    },
+    [FactKind.Spots]: ({ count }) => `Таких місць тут: ${count}.`,
+    [FactKind.Pile]: ({ count, upTo }) => `Кількість тут: ${upTo ? 'до ' : ''}${count}.`,
+    [FactKind.Animals]: ({ radius, most }) => {
+      const [first, ...others] = most;
+      const spot =
+        radius === undefined ? 'Місце появи' : `Зона появи, радіус ${numbers.format(radius)} м`;
+      return first && others.length === 0
+        ? `${spot}. Одночасно до ${first.count}.`
+        : `${spot}. Найбільше одночасно: ${most.map(countInModes).join('; ')}.`;
+    },
+    [FactKind.Territory]: ({ level, days }) =>
+      `${level === undefined ? '' : `Її територія за рівня загрози ${level}. `}Перша пума приходить через стільки днів: ${SURVIVAL_MODES.map((mode) => `${range(days[mode])} (${modeNames[mode]})`).join('; ')}.`,
+    [FactKind.Storm]: ({ hours }) =>
+      `Протягом ${hours} год після хуртовини море може викинути й рідкісніші речі.`,
+    [FactKind.Repair]: ({ items }) =>
+      `Не працює, доки не полагодити. Потрібно: ${itemList(items)}.`,
+    [FactKind.Climb]: ({ height }) =>
+      `Можна вилізти без мотузки${height === undefined ? '' : `, приблизно ${height} м`}.`,
+    [FactKind.Caches]: ({ counts }) =>
+      `У кожній грі вміст таких бункерів перемішується. ${counts
+        .map(
+          ({ of, stocked, rifles, modes }) =>
+            `${modeList(modes)}: припаси є в ${stocked} з ${of}${rifles ? `, мисливська гвинтівка в ${rifles}` : ''}`,
+        )
+        .join('. ')}. Решта порожні.`,
+    [FactKind.Start]: ({ counts }) => {
+      const [first, ...others] = counts;
+      if (!first || others.length > 0) {
+        return `Місце просто неба, де може початися нова гра в цьому регіоні. Усього таких місць: ${counts.map(countInModes).join('; ')}.`;
+      }
+      return first.count === 1
+        ? 'Єдине місце просто неба, де може початися нова гра в цьому регіоні.'
+        : `Одне з місць просто неба, де може початися нова гра в цьому регіоні. Усього їх ${first.count}.`;
+    },
+    [FactKind.Part]: (name, facts) => `${name}: ${facts}`,
+  },
   expansions: {
     [Expansion.FarTerritory]: 'Far Territory',
     [Expansion.IronRoad]: 'Iron Road',
@@ -614,11 +716,5 @@ export const uk: TextResources = {
     [MarkerType.Transmitter]: 'Передавач',
     [MarkerType.Trader]: 'Трейдер',
   },
-  modes: {
-    [SurvivalMode.Pilgrim]: 'Пілігрим',
-    [SurvivalMode.Voyageur]: 'Блукач',
-    [SurvivalMode.Stalker]: 'Сталкер',
-    [SurvivalMode.Interloper]: 'Незваний гість',
-    [SurvivalMode.Misery]: 'Таємниця',
-  },
+  modes: modeNames,
 };

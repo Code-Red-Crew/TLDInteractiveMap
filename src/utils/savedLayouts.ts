@@ -38,6 +38,6 @@ export const withSavedLayouts = (markers: readonly Marker[], known: SavedLayouts
   markers.map((marker) => {
     const layout = known.get(marker.id);
     return layout
-      ? { ...marker, interior: layout.interior, layouts: undefined, description: undefined }
+      ? { ...marker, interior: layout.interior, layouts: undefined, facts: undefined }
       : marker;
   });

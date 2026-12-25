@@ -3,6 +3,7 @@ import type { Interior } from '../data/interiorSchema';
 import type { MarkerLinks, SavedObject } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import type { IndexedMarker } from '../data/searchIndex';
+import { FactKind } from '../enums/FactKind';
 import { MarkerType } from '../enums/MarkerType';
 import { SpotState } from '../enums/SpotState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
@@ -150,9 +151,6 @@ export function savedSpots(
   );
 }
 
-/** What a container holds for certain. It is always the last part of the text. */
-const fixedContents = / ?Always holds: .*$/;
-
 /** The marker as it is in the player's run: what is there for certain has no chances any more. */
 export function markerInRun(
   marker: Marker,
@@ -161,12 +159,14 @@ export function markerInRun(
   if (spot?.state === SpotState.Possible) return { ...marker, random: undefined };
   if (spot?.state !== SpotState.Here) return marker;
   const loot = spot.contents ? undefined : marker.loot;
-  // What the text says about the items is for every run, and the save knows better.
-  const rest = spot.items ? '' : marker.description;
-  const description = (spot.contents ? rest?.replace(fixedContents, '') : rest) || undefined;
+  // What the map says about the items is for every run, and the save knows better.
+  const known = marker.facts?.filter(
+    ({ kind }) => !spot.items && !(spot.contents && kind === FactKind.Holds),
+  );
+  const facts = known?.length ? known : undefined;
   const there = spot.items ?? spot.contents?.items;
   const holds = there && [...new Set(there)];
-  return { ...marker, description, random: undefined, chance: undefined, loot, holds };
+  return { ...marker, facts, random: undefined, chance: undefined, loot, holds };
 }
 
 /**

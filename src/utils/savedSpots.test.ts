@@ -2,6 +2,9 @@ import { describe, expect, test } from 'vitest';
 import { sampleSave } from '../../e2e/gameSave';
 import type { MarkerLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
+import type { Fact } from '../data/factSchema';
+import { FactKind } from '../enums/FactKind';
+import { MarkerNote } from '../enums/MarkerNote';
 import { Expansion } from '../enums/Expansion';
 import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
@@ -169,7 +172,12 @@ test('a spot of one of several items tells which one lies there', () => {
   const links = { spot: [{ oneOf: [['Rope', 'Cloth'], 10, 10] }] } satisfies MarkerLinks;
   const spot = spotsIn({ items: [{ name: 'Cloth', x: 10, z: 11 }] }, links).get('spot');
   expect(spot).toEqual({ state: SpotState.Here, items: ['Cloth'] });
-  const before: Marker = { ...marker('spot'), description: '1 of: Cloth, Rope.', chance: 50 };
+  const cloth: Fact = {
+    kind: FactKind.SomeOf,
+    count: [1, 1],
+    items: [{ name: 'Cloth' }, { name: 'Rope' }],
+  };
+  const before: Marker = { ...marker('spot'), facts: [cloth], chance: 50 };
   expect(markerInRun(before, spot)).toEqual({ ...marker('spot'), holds: ['Cloth'] });
   expect(spotsIn({}, links).get('spot')?.state).toBe(SpotState.Gone);
 });
@@ -328,10 +336,12 @@ test('a marker that is there has no chances any more', () => {
     ...marker('box'),
     holds: ['Rope'],
   });
-  const describedAs = (description: string) =>
-    markerInRun({ ...before, description }, { state: SpotState.Here, contents }).description;
-  expect(describedAs('Always holds: Rope, Hat (only in Pilgrim, Stalker).')).toBeUndefined();
-  expect(describedAs('Buried. Always holds: Guns, Vol. I. Always holds: Hat.')).toBe('Buried.');
+  const holds: Fact = { kind: FactKind.Holds, items: [{ name: 'Rope' }] };
+  const buried: Fact = { kind: FactKind.Note, note: MarkerNote.SupplyCache };
+  const factsOf = (facts: Fact[]) =>
+    markerInRun({ ...before, facts }, { state: SpotState.Here, contents }).facts;
+  expect(factsOf([holds])).toBeUndefined();
+  expect(factsOf([buried, holds, holds])).toEqual([buried]);
   expect(markerInRun(before, { state: SpotState.Here }).loot).toBe('list');
   expect(markerInRun(before, { state: SpotState.LeftOut })).toBe(before);
   expect(markerInRun(before, undefined)).toBe(before);

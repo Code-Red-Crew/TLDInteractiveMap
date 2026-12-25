@@ -6,6 +6,7 @@ import { SearchResultKind } from '../enums/SearchResultKind';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
 import { containersInMode, possibleLoot } from './containers';
+import { factText } from './factText';
 import { foldText } from './foldText';
 import type { LootRow } from './lootChances';
 import { mayBeMissing } from './markers';
@@ -177,13 +178,14 @@ function searchedText(result: MarkerResult | PlaceResult | ItemResult) {
       return { name: result.item, others: [] };
     case SearchResultKind.Marker: {
       const { marker, inside } = result;
-      const { type, description } = marker;
+      const { type, description, facts } = marker;
       return {
         name: marker.name,
         others: [
           text.types[type],
           text.groups[TYPE_GROUPS[type]],
           description,
+          factText(facts),
           inside?.building.name,
         ],
       };

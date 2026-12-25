@@ -14,6 +14,11 @@ import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
 import { Expansion } from '../enums/Expansion';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { FactKind } from '../enums/FactKind';
+import { MarkerNote } from '../enums/MarkerNote';
+import { SURVIVAL_MODES } from '../constants/modes';
+import type { FactItem } from '../data/factSchema';
+import type { FactTexts } from '../types/factTexts';
 import { legalText } from './legal';
 import { pagesText } from './pages';
 
@@ -40,6 +45,45 @@ const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
 
 const bulletList = (items: readonly string[]) => items.map((item) => `• ${item}`).join('\n');
+
+const modeNames = {
+  [SurvivalMode.Pilgrim]: 'Pilgrim',
+  [SurvivalMode.Voyageur]: 'Voyageur',
+  [SurvivalMode.Stalker]: 'Stalker',
+  [SurvivalMode.Interloper]: 'Interloper',
+  [SurvivalMode.Misery]: 'Misery',
+} satisfies Record<SurvivalMode, string>;
+
+const markerNotes = {
+  [MarkerNote.Combination]: 'Opens with a combination.',
+  [MarkerNote.UnsafeWater]: 'Holds water that has to be boiled or purified.',
+  [MarkerNote.CheatDeath]: 'Belongs to the Cheat Death option of the game.',
+  [MarkerNote.Keypad]: 'Opens a lock with a code.',
+  [MarkerNote.Trader]: 'Call the trader here to swap things.',
+  [MarkerNote.TradeBox]: 'Things swapped with the trader are left and picked up here.',
+  [MarkerNote.AuroraScreen]: 'Its screen works during an aurora.',
+  [MarkerNote.Boat]:
+    'A boat to another island. To cast off, pick up Wax Cylinder 01 beside it and fill its supplies. Cure your afflictions first.',
+  [MarkerNote.TaleBunker]: 'Hidden under the snow until a tale of the expansion leads to it.',
+  [MarkerNote.SupplyCache]:
+    'Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.',
+  [MarkerNote.Vista]: 'Vista: reveals part of the in-game map.',
+  [MarkerNote.WeakIce]: 'The ice here can break under a player.',
+  [MarkerNote.LargeWashedUp]: 'A place where the sea can leave something large.',
+  [MarkerNote.SteamTrain]: 'The train that you can drive. It runs on water and whale oil.',
+} satisfies Record<MarkerNote, string>;
+
+const modeList = (modes: readonly SurvivalMode[]) =>
+  modes.map((mode) => modeNames[mode]).join(', ');
+
+/** "2", or "1-3" */
+const range = ([low, high]: readonly [number, number]) => (low === high ? low : `${low}-${high}`);
+
+const heldItem = ({ name, count, modes }: FactItem) =>
+  `${count ? `${count} ` : ''}${name}${modes ? ` (only in ${modeList(modes)})` : ''}`;
+
+const countInModes = ({ count, modes }: { count: number; modes: readonly SurvivalMode[] }) =>
+  `${count} in ${modeList(modes)}`;
 
 export const en = {
   pages: pagesText,
@@ -477,6 +521,59 @@ export const en = {
     ) =>
       `May not be here: this place has ${of} versions, and this is in ${within} of them. Each run uses ${countList(counts)}.${unknownModes(unknown)}`,
   },
+  facts: {
+    [FactKind.Note]: ({ note }) => markerNotes[note],
+    [FactKind.Gives]: ({ items, needsTool }) =>
+      `Gives ${items.map(({ name, count = 1 }) => `${count} ${name}`).join(', ')}.${needsTool ? ' Needs a tool.' : ''}`,
+    [FactKind.SomeOf]: ({ count, items }) =>
+      `${range(count)} of: ${items.map(({ name }) => name).join(', ')}.`,
+    [FactKind.Holds]: ({ items, modes }) =>
+      `Always holds: ${items.map(heldItem).join(', ')}${modes ? ` (${modeList(modes)})` : ''}.`,
+    [FactKind.Scatter]: ({ count, radius, length, days }) => {
+      const back = days
+        ? `back ${days.join('-')} days after you take them, later the longer a run lasts`
+        : 'they do not come back';
+      return length === undefined
+        ? `Scatter spot: ${count.join('-')} within ${radius} m, ${back}.`
+        : `${range(count)} along a line of about ${length} m, ${back}.`;
+    },
+    [FactKind.Spots]: ({ count }) => `${count} such spots here.`,
+    [FactKind.Pile]: ({ count, upTo }) => `${upTo ? 'Up to ' : ''}${count} of them here.`,
+    [FactKind.Animals]: ({ radius, most }) => {
+      const [first, ...others] = most;
+      const spot = radius === undefined ? 'Spawn point' : `Spawn area, ${radius} m radius`;
+      return first && others.length === 0
+        ? `${spot}. Up to ${first.count} at once.`
+        : `${spot}. Most at once: ${most.map(countInModes).join('; ')}.`;
+    },
+    [FactKind.Territory]: ({ level, days }) =>
+      `${level === undefined ? '' : `Its territory at threat level ${level}. `}The first cougar comes after this many days: ${SURVIVAL_MODES.map((mode) => `${days[mode].join('-')} in ${modeNames[mode]}`).join('; ')}.`,
+    [FactKind.Storm]: ({ hours }) =>
+      `In the ${hours} hours after a blizzard, rarer things can wash up too.`,
+    [FactKind.Repair]: ({ items }) =>
+      `Broken until it is repaired. Needs: ${items.map(({ name, count = 1 }) => `${count} ${name}`).join(', ')}.`,
+    [FactKind.Climb]: ({ height }) =>
+      `Can be climbed without a rope${height === undefined ? '' : `, about ${height} m`}.`,
+    [FactKind.Caches]: ({ counts }) =>
+      `The game shuffles the insides of such bunkers for every run. ${counts
+        .map(
+          ({ of, stocked, rifles, modes }) =>
+            `${modeList(modes)}: ${stocked} of ${of} hold supplies${rifles ? `, ${rifles} with a hunting rifle` : ''}`,
+        )
+        .join('. ')}. The others are empty.`,
+    [FactKind.Start]: ({ counts }) => {
+      const [first, ...others] = counts;
+      if (!first || others.length > 0) {
+        const numbers = counts.map(({ count, modes }) => `one of ${count} in ${modeList(modes)}`);
+        return `An outdoor spot where a new game in this region can start: ${numbers.join('; ')}.`;
+      }
+      const which =
+        first.count === 1 ? 'The only outdoor spot' : `One of ${first.count} outdoor spots`;
+      return `${which} where a new game in this region can start.`;
+    },
+    /** One of several things that share a marker, with what is known of it. */
+    [FactKind.Part]: (name: string, facts: string) => `${name}: ${facts}`,
+  } satisfies FactTexts,
   expansions: {
     [Expansion.FarTerritory]: 'Far Territory',
     [Expansion.IronRoad]: 'Iron Road',
@@ -616,11 +713,5 @@ export const en = {
     [MarkerType.Transmitter]: 'Transmitter',
     [MarkerType.Trader]: 'Trader',
   } satisfies Record<MarkerType, string>,
-  modes: {
-    [SurvivalMode.Pilgrim]: 'Pilgrim',
-    [SurvivalMode.Voyageur]: 'Voyageur',
-    [SurvivalMode.Stalker]: 'Stalker',
-    [SurvivalMode.Interloper]: 'Interloper',
-    [SurvivalMode.Misery]: 'Misery',
-  } satisfies Record<SurvivalMode, string>,
+  modes: modeNames,
 };

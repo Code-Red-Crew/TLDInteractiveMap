@@ -1,3 +1,4 @@
+import type { Fact } from '../data/factSchema';
 import type { Interior } from '../data/interiorSchema';
 import type { LootList } from '../data/lootSchema';
 import type { RegionData, RegionSummary } from '../data/regions';
@@ -20,11 +21,19 @@ const renamedAll = <T extends Named>(list: readonly T[], nameOf: NameOf): T[] =>
 const translateConnections = (connections: readonly Connection[], nameOf: NameOf) =>
   connections.map((one) => ({ ...renamed(one, nameOf), through: one.through.map(nameOf) }));
 
-const translateIndexedMarker = <T extends Pick<IndexedMarker, 'name' | 'expansionName'>>(
+const translateFact = <T extends Fact>(fact: T, nameOf: NameOf): T => ({
+  ...fact,
+  ...('name' in fact && { name: nameOf(fact.name) }),
+  ...('items' in fact && { items: renamedAll(fact.items, nameOf) }),
+  ...('facts' in fact && { facts: fact.facts.map((one) => translateFact(one, nameOf)) }),
+});
+
+const translateIndexedMarker = <T extends Pick<IndexedMarker, 'name' | 'expansionName' | 'facts'>>(
   marker: T,
   nameOf: NameOf,
 ): T => ({
   ...renamed(marker, nameOf),
+  ...(marker.facts && { facts: marker.facts.map((fact) => translateFact(fact, nameOf)) }),
   ...(marker.expansionName && { expansionName: nameOf(marker.expansionName) }),
 });
 

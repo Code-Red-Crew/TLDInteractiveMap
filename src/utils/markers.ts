@@ -2,6 +2,7 @@ import { SPECIAL_ITEMS_EXPANSION } from '../constants/expansions';
 import { MARKER_TYPES, TYPE_GROUPS } from '../constants/markers';
 import { ALL_MODES } from '../constants/modes';
 import type { Marker } from '../data/schema';
+import { FactKind } from '../enums/FactKind';
 import type { MarkerGroup } from '../enums/MarkerGroup';
 import type { MarkerType } from '../enums/MarkerType';
 import type { ModeFilter } from '../types/filters';
@@ -55,12 +56,10 @@ export function mayBeMissing({ random, chance }: Pick<Marker, 'random' | 'chance
   return random !== undefined || chance !== undefined;
 }
 
-/** The text of a spot where the game puts some of several items: "1 of: Cloth, Newsprint." */
-const oneOfSeveral = /^\d+(-\d+)? of: [^.]+, /;
-
 /** Whether what the player finds there differs between runs: a container, or a spot for one of several items. */
-export const hasRandomLoot = ({ loot, description }: Pick<Marker, 'loot' | 'description'>) =>
-  loot !== undefined || oneOfSeveral.test(description ?? '');
+export const hasRandomLoot = ({ loot, facts = [] }: Pick<Marker, 'loot' | 'facts'>) =>
+  loot !== undefined ||
+  facts.some((fact) => fact.kind === FactKind.SomeOf && fact.items.length > 1);
 
 export function markersOfTypes(
   markers: readonly Marker[],
