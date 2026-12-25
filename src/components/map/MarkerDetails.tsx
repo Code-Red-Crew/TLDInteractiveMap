@@ -66,7 +66,7 @@ export function MarkerDetails({
       {climb && <p>{text.marker.climb(climb.height, climb.ledges ?? 0)}</p>}
       {climb && !climb.hasRope && <p>{text.marker.bringRope}</p>}
       {percents && <p>{text.marker.chance(withNames(percents))}</p>}
-      {expansion && <p>{text.marker.onlyWithExpansion}</p>}
+      {expansion && <p>{text.marker.onlyWithExpansion(text.expansions[expansion])}</p>}
       {modes && <p>{text.marker.onlyInModes(modes.map((mode) => text.modes[mode]))}</p>}
       {random && group && counts && (
         <p>

@@ -1,6 +1,7 @@
 import type { IndexedInterior, IndexedMarker } from '../data/searchIndex';
 import { indoorId } from './interiors';
 import { isInGame, namedForGame } from './markers';
+import type { OwnedExpansions } from './ownedExpansions';
 
 /** A marker and where it is. */
 export interface PlacedMarker {
@@ -16,10 +17,10 @@ export interface PlacedMarker {
 export function placedMarkers(
   markers: readonly IndexedMarker[],
   interiors: ReadonlyMap<string, IndexedInterior>,
-  hasExpansion: boolean,
+  owned: OwnedExpansions,
 ): PlacedMarker[] {
   const inGame = (all: readonly IndexedMarker[]) =>
-    namedForGame(all, hasExpansion).filter((marker) => isInGame(marker, hasExpansion));
+    namedForGame(all, owned).filter((marker) => isInGame(marker, owned));
   const outside = inGame(markers);
   return [
     ...outside.map((marker) => ({ marker })),

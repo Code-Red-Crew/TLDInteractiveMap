@@ -12,6 +12,7 @@ import { SaveProblem } from '../enums/SaveProblem';
 import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
+import { Expansion } from '../enums/Expansion';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import { legalText } from './legal';
 
@@ -97,7 +98,7 @@ export const en = {
       [FilterPreset.Gathering]: 'Gathering',
     } satisfies Record<FilterPreset, string>,
     showRandom: 'May not be there',
-    showExpansion: 'Far Territory expansion',
+    showExpansion: (name: string) => `${name} expansion`,
     mapKey: 'Drawn on the map',
     mapKeySamples: {
       [MapFeature.Height]: 'Land, from low to high',
@@ -118,7 +119,7 @@ export const en = {
     randomHint: 'The game leaves some of these out of each run. Open one to see how likely it is.',
     randomLootHint:
       'Random loot: containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
-    expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
+    expansionHint: 'Added by the expansion. Turn this off if you do not have it.',
     showTypes: (group: string) => `Show types: ${group}`,
     toggleSection: (title: string) => `Show or hide: ${title}`,
     about: 'About this map',
@@ -130,8 +131,8 @@ export const en = {
     hint: 'Choose a region to open its map.',
     map: 'World map',
     way: 'Direct way',
-    passage: 'Through a cave, mine or dam',
-    note: 'Regions have their true size. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
+    passage: 'Through a cave, mine or dam, or by boat',
+    note: 'Regions have their true size, apart from Port Remnant and Anna Island, which are drawn smaller. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
   },
   connections: {
     title: 'Regions and exits',
@@ -421,7 +422,7 @@ export const en = {
     kind: (group: string, type: string) => `${group} · ${type}`,
     chance: (percents: readonly RandomCountText[]) =>
       `Chance to be here: about ${percentList(percents)}.`,
-    onlyWithExpansion: 'Only with the Far Territory expansion.',
+    onlyWithExpansion: (name: string) => `Only with the ${name} expansion.`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
     climb: (height: number, ledges: number) =>
       `Climb of ${height} m${ledges > 0 ? `, with ${ledges} ${ledges === 1 ? 'ledge' : 'ledges'} partway` : ''}.`,
@@ -437,6 +438,10 @@ export const en = {
     ) =>
       `May not be here: this place has ${of} versions, and this is in ${within} of them. Each run uses ${countList(counts)}.${unknownModes(unknown)}`,
   },
+  expansions: {
+    [Expansion.FarTerritory]: 'Far Territory',
+    [Expansion.IronRoad]: 'Iron Road',
+  } satisfies Record<Expansion, string>,
   loot: {
     title: 'Can hold, by chance',
     count: (items: number) => `${items} possible ${items === 1 ? 'item' : 'items'}`,
@@ -446,8 +451,8 @@ export const en = {
       return short(min) === short(max) ? `${short(max)}%` : `${short(min)}–${short(max)}%`;
     },
     empty: (percent: string) => `None of these: ${percent}`,
-    hint: (withExpansion: boolean) =>
-      `Estimated from the game files, ${withExpansion ? 'with' : 'without'} items of the expansion.`,
+    hint: (expansion: string | undefined) =>
+      `Estimated from the game files, ${expansion ? `with items of the ${expansion} expansion` : 'without items of the expansions'}.`,
     chooseMode: 'Choose a difficulty for its own numbers.',
   },
   interior: {

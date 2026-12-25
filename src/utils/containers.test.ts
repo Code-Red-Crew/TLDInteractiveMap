@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { ALL_MODES } from '../constants/modes';
 import type { IndexedInterior, IndexedMarker } from '../data/searchIndex';
+import { Expansion } from '../enums/Expansion';
 import { MarkerType } from '../enums/MarkerType';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import { containersInMode, containersWith, idsToHighlight } from './containers';
@@ -35,7 +36,7 @@ const cabin: IndexedInterior = {
 const placed = placedMarkers(
   [crate, building('north'), building('south', [Pilgrim])],
   new Map([[cabin.id, cabin]]),
-  true,
+  new Set(Object.values(Expansion)),
 );
 const idsWith = (item: string, mode: SurvivalMode | typeof ALL_MODES) => [
   ...idsToHighlight(containersWith(item, containersInMode(placed, mode), loot, mode)),

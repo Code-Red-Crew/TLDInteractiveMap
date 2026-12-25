@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { DonationDialog } from './DonationDialog';
 import { FeedbackDialog } from './FeedbackDialog';
 import { DrawingEditor } from '../editor/DrawingEditor';
@@ -17,7 +17,10 @@ import { PlaceNames } from '../map/PlaceNames';
 import { ShowPlace } from '../map/ShowPlace';
 import { RunsBackup } from '../runs/RunsBackup';
 import { RunsDialog } from '../runs/RunsDialog';
+import { Expansion } from '../../enums/Expansion';
 import { SidebarSection } from '../../enums/SidebarSection';
+import { EXPANSION_SETTINGS } from '../../constants/expansions';
+import { ownedExpansions } from '../../utils/ownedExpansions';
 import { ShowTypesButtons } from '../sidebar/ShowTypesButtons';
 import { SidebarFold } from '../sidebar/SidebarFold';
 import { RunSelect } from '../runs/RunSelect';
@@ -120,8 +123,13 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const address = useUrlSearch();
   const page = pagesText.region(summary.name, summary.markerCount);
   const { settings, changeSettings } = useSettings();
-  const { hideFound, showRandom, showExpansion, hideMissing, markEmpty } = settings;
-  const regionData = useRegionData(summary, showExpansion);
+  const { hideFound, showRandom, hideMissing, markEmpty, showExpansion, showIronRoad } = settings;
+  // The same set until one of its switches changes: new markers would move the map back to the open card.
+  const owned = useMemo(
+    () => ownedExpansions({ showExpansion, showIronRoad }),
+    [showExpansion, showIronRoad],
+  );
+  const regionData = useRegionData(summary, owned);
   const canReadSaves = summary.saveLinksSrc !== undefined;
   const gameSave = useGameSave(regionData.markers, regionData.interiors, summary.saveLinksSrc);
   const isDropping = useFileDrop(canReadSaves, (dropped) => {
@@ -180,8 +188,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const types = inside ? indoorTypes : outdoorTypes;
   const { runs, run } = progress;
   const mode = run.mode === ALL_MODES ? undefined : run.mode;
-  const inGame = (all: readonly Marker[]) =>
-    all.filter((marker) => isInGame(marker, showExpansion));
+  const inGame = (all: readonly Marker[]) => all.filter((marker) => isInGame(marker, owned));
   const allMarkers = markersInMode(region.markers, run.mode);
   const markers = inGame(allMarkers);
   const notes = run.notes[region.id] ?? {};
@@ -190,7 +197,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const isWanted = (marker: Marker) =>
     !(hideFound && isFound(marker)) && (showRandom || !mayBeMissing(marker));
-  const placed = placedMarkers(region.markers, interiors, showExpansion);
+  const placed = placedMarkers(region.markers, interiors, owned);
   const highlighted = highlightedMarkers();
   const highlightedIds = highlighted && idsToHighlight(highlighted.markers);
   const shownPlace = searchedPlace?.regionId === region.id ? searchedPlace.place : undefined;
@@ -222,9 +229,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const placeFound = inside ? indoorMarkers.filter(isFound).length : foundCount;
   const randomMarkers = counted.filter(mayBeMissing);
   // Also while they are hidden, or the switch would be gone.
-  const expansionMarkers = (inside ? allIndoorMarkers : allMarkers).filter(
-    ({ expansion }) => expansion,
-  );
+  const expansionMarkers = Object.values(Expansion).map((expansion) => ({
+    expansion,
+    added: (inside ? allIndoorMarkers : allMarkers).filter(
+      (marker) => marker.expansion === expansion,
+    ),
+  }));
 
   const own = ownMarkers.inRegion(progress.progress, region.id);
   const routes = ownRoutes.inRegion(progress.progress, region.id);
@@ -328,7 +338,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
       loot: searchIndex.loot,
     },
     mode: run.mode,
-    hasExpansion: showExpansion,
+    owned,
     openRegionId: region.id,
     state: searchIndex.state,
     onStart: searchIndex.load,
@@ -385,7 +395,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         onOpenChange={setSidebarOpen}
         summary={
           <>
-            <span className="summary-region">{place.name}</span>
+            <span className="summary-region" style={{ '--letters': place.name.length }}>
+              {place.name}
+            </span>
             <span className="summary-count">
               {text.found.shortCount(placeFound, counted.length)}
             </span>
@@ -471,16 +483,22 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             onToggle={types.toggle}
             onReplace={types.replace}
           >
-            {expansionMarkers.length > 0 && (
-              <LegendSwitch
-                icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}
-                label={text.sidebar.showExpansion}
-                hint={text.sidebar.expansionHint}
-                checked={showExpansion}
-                foundCount={expansionMarkers.filter(isFound).length}
-                totalCount={expansionMarkers.length}
-                onChange={() => changeSettings({ showExpansion: !showExpansion })}
-              />
+            {expansionMarkers.map(
+              ({ expansion, added }) =>
+                added.length > 0 && (
+                  <LegendSwitch
+                    key={expansion}
+                    icon={<LineIcon path={EXPANSION_KEY_ICON} color={EXPANSION_KEY_COLOR} />}
+                    label={text.sidebar.showExpansion(text.expansions[expansion])}
+                    hint={text.sidebar.expansionHint}
+                    checked={owned.has(expansion)}
+                    foundCount={added.filter(isFound).length}
+                    totalCount={added.length}
+                    onChange={() =>
+                      changeSettings({ [EXPANSION_SETTINGS[expansion]]: !owned.has(expansion) })
+                    }
+                  />
+                ),
             )}
             {randomMarkers.length > 0 && (
               <LegendSwitch

@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { Expansion } from '../enums/Expansion';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -100,9 +101,9 @@ export const markerSchema = z.strictObject({
     .min(1)
     .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
     .optional(),
-  /** Only a player with the expansion has it, in a region or building of the base game. */
-  expansion: z.literal(true).optional(),
-  /** What a player with the expansion finds here instead of `name`: a special rifle for a plain one. */
+  /** Only a player with this expansion has it, in a region or building of the base game. */
+  expansion: z.enum(Expansion).optional(),
+  /** What a player with Far Territory finds here instead of `name`: a special rifle for a plain one. */
   expansionName: z.string().min(1).optional(),
   random: randomSchema.optional(),
   /**

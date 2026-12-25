@@ -4,14 +4,15 @@ import { SearchResultKind } from '../../enums/SearchResultKind';
 import { text } from '../../text_resources';
 import type { ModeFilter } from '../../types/filters';
 import { mayBeMissing } from '../../utils/markers';
+import type { OwnedExpansions } from '../../utils/ownedExpansions';
 import { resultId, searchMap, type Searchable, type SearchResult } from '../../utils/searchMap';
 import { SearchField } from '../ui/SearchField';
 
 export interface MarkerSearchProps {
   searchable: Searchable;
   mode: ModeFilter;
-  /** Also find what only the expansion has. */
-  hasExpansion: boolean;
+  /** Also find what only these expansions have. */
+  owned: OwnedExpansions;
   openRegionId: string;
   /** Of what there is to search. */
   state: LoadState;
@@ -61,14 +62,14 @@ function describe(result: SearchResult): { name: string; detail: string } {
 export function MarkerSearch({
   searchable,
   mode,
-  hasExpansion,
+  owned,
   openRegionId,
   state,
   onStart,
   onSelect,
 }: MarkerSearchProps) {
   const [query, setQuery] = useState('');
-  const results = searchMap(searchable, query, { mode, hasExpansion, openRegionId });
+  const results = searchMap(searchable, query, { mode, owned, openRegionId });
 
   return (
     <SearchField

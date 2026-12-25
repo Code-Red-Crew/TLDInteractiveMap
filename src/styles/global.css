@@ -2253,7 +2253,8 @@ dialog h2 {
   .summary-region {
     overflow: hidden;
     color: var(--text);
-    font: 800 1.9rem/1 var(--font-display);
+    /* Long names get smaller: some regions differ only in the number at the end. */
+    font: 800 min(1.9rem, 32rem / var(--letters)) / 1 var(--font-display);
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;

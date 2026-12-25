@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
 import { POPUP_PAN_PADDING_TOP_LEFT } from '../src/constants/map';
+import { Expansion } from '../src/enums/Expansion';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
@@ -31,12 +32,12 @@ test('without a difficulty the chances are ranges', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'dropped-backpack'));
   await expect(loot(page)).toContainText(text.loot.percent(0, 40));
   await expect(loot(page)).toContainText(text.loot.chooseMode);
-  await expect(loot(page)).toContainText(text.loot.hint(false));
+  await expect(loot(page)).toContainText(text.loot.hint(undefined));
 });
 
 test('says when the chances count the items of the expansion', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'supply-crate'));
-  await expect(loot(page)).toContainText(text.loot.hint(true));
+  await expect(loot(page)).toContainText(text.loot.hint(text.expansions[Expansion.FarTerritory]));
 });
 
 test('a container inside a building shows it too', async ({ page }) => {

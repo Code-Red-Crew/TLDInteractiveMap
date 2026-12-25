@@ -40,8 +40,10 @@ export const settingsSchema = z.object({
   hideMissing: z.boolean().catch(true),
   /** With a save of the game: mark the containers with nothing in them. */
   markEmpty: z.boolean().catch(false),
-  /** What only players with the expansion have in the regions of the base game. */
+  /** What only players with Far Territory have in the regions of the base game. */
   showExpansion: z.boolean().catch(true),
+  /** The same for Iron Road. */
+  showIronRoad: z.boolean().catch(true),
 });
 
 export type Settings = Readonly<z.infer<typeof settingsSchema>>;
