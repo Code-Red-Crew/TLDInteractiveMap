@@ -16,7 +16,22 @@
           "id": "breakdown-1865-4430",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 248,
           "y": 500
         },
@@ -24,7 +39,17 @@
           "id": "breakdown-1855-4447",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 197,
           "y": 420
         },
@@ -32,7 +57,18 @@
           "id": "breakdown-1889-4492",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 367,
           "y": 191
         },

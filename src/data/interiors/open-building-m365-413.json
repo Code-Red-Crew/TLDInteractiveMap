@@ -16,7 +16,13 @@
           "id": "ammunition-m3664-4112",
           "type": "ammunition",
           "name": "Rifle Shell Casing",
-          "description": "Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 99,
@@ -43,7 +49,16 @@
           "id": "container-m3646-4111",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Pinnacle Peaches.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Pinnacle Peaches"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "x": 118,
           "y": 148

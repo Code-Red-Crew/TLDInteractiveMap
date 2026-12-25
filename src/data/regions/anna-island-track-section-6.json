@@ -33,7 +33,14 @@
       "id": "wood-627-218",
       "type": "branch",
       "name": "Branch",
-      "description": "Scatter spot: 1-2 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 2],
+          "radius": 25,
+          "days": [1.5, 3]
+        }
+      ],
       "x": 404,
       "y": 1280
     },
@@ -41,7 +48,14 @@
       "id": "wood-1251-480",
       "type": "branch",
       "name": "Branch",
-      "description": "Scatter spot: 1-2 within 25 m, back 1.5-3 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 2],
+          "radius": 25,
+          "days": [1.5, 3]
+        }
+      ],
       "x": 1425,
       "y": 852
     },
@@ -63,7 +77,12 @@
       "id": "breakdown-471-276",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "6 of them here.",
+      "facts": [
+        {
+          "kind": "pile",
+          "count": 6
+        }
+      ],
       "x": 149,
       "y": 1185
     },
@@ -78,7 +97,12 @@
       "id": "breakdown-471-290",
       "type": "breakdown",
       "name": "Metal Pipe Pile",
-      "description": "2 of them here.",
+      "facts": [
+        {
+          "kind": "pile",
+          "count": 2
+        }
+      ],
       "x": 149,
       "y": 1162
     },
@@ -93,7 +117,12 @@
       "id": "breakdown-479-292",
       "type": "breakdown",
       "name": "Metal Barrel",
-      "description": "2 of them here.",
+      "facts": [
+        {
+          "kind": "pile",
+          "count": 2
+        }
+      ],
       "x": 162,
       "y": 1159
     },
@@ -101,7 +130,12 @@
       "id": "breakdown-477-292",
       "type": "breakdown",
       "name": "Plastic Barrel",
-      "description": "2 of them here.",
+      "facts": [
+        {
+          "kind": "pile",
+          "count": 2
+        }
+      ],
       "x": 158,
       "y": 1159
     },
@@ -165,7 +199,18 @@
       "id": "breakdown-1144-707",
       "type": "breakdown",
       "name": "Planks",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "facts": [
+        {
+          "kind": "gives",
+          "items": [
+            {
+              "name": "Reclaimed Wood",
+              "count": 6
+            }
+          ],
+          "needsTool": true
+        }
+      ],
       "x": 1250,
       "y": 480
     },
@@ -187,7 +232,18 @@
       "id": "breakdown-647-775",
       "type": "breakdown",
       "name": "Pallets",
-      "description": "Gives 12 Reclaimed Wood. Needs a tool.",
+      "facts": [
+        {
+          "kind": "gives",
+          "items": [
+            {
+              "name": "Reclaimed Wood",
+              "count": 12
+            }
+          ],
+          "needsTool": true
+        }
+      ],
       "x": 437,
       "y": 368
     },
@@ -223,7 +279,18 @@
       "id": "breakdown-890-787",
       "type": "breakdown",
       "name": "Planks",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "facts": [
+        {
+          "kind": "gives",
+          "items": [
+            {
+              "name": "Reclaimed Wood",
+              "count": 6
+            }
+          ],
+          "needsTool": true
+        }
+      ],
       "x": 835,
       "y": 348
     },
@@ -245,7 +312,18 @@
       "id": "breakdown-875-804",
       "type": "breakdown",
       "name": "Planks",
-      "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+      "facts": [
+        {
+          "kind": "gives",
+          "items": [
+            {
+              "name": "Reclaimed Wood",
+              "count": 6
+            }
+          ],
+          "needsTool": true
+        }
+      ],
       "x": 810,
       "y": 321
     },
@@ -316,7 +394,19 @@
       "id": "container-726-268",
       "type": "container",
       "name": "Island Backpack",
-      "description": "Always holds: Islander Sweater, Vintage Climbing Socks.",
+      "facts": [
+        {
+          "kind": "holds",
+          "items": [
+            {
+              "name": "Islander Sweater"
+            },
+            {
+              "name": "Vintage Climbing Socks"
+            }
+          ]
+        }
+      ],
       "loot": "back-pack-vintage-50a00d",
       "x": 566,
       "y": 1198
@@ -348,7 +438,22 @@
       "id": "deer-901-422",
       "type": "deer",
       "name": "Deer",
-      "description": "Spawn area, 50 m radius. Most at once: 1 in Stalker, Interloper, Misery; 2 in Pilgrim, Voyageur.",
+      "facts": [
+        {
+          "kind": "animals",
+          "radius": 50,
+          "most": [
+            {
+              "count": 1,
+              "modes": ["stalker", "interloper", "misery"]
+            },
+            {
+              "count": 2,
+              "modes": ["pilgrim", "voyageur"]
+            }
+          ]
+        }
+      ],
       "x": 853,
       "y": 946
     },
@@ -356,7 +461,26 @@
       "id": "food-1172-456",
       "type": "food",
       "name": "Sodas",
-      "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+      "facts": [
+        {
+          "kind": "some-of",
+          "count": [1, 1],
+          "items": [
+            {
+              "name": "Orange Soda"
+            },
+            {
+              "name": "Stacy's Grape Soda"
+            },
+            {
+              "name": "Summit Soda"
+            },
+            {
+              "name": "Water Bottle"
+            }
+          ]
+        }
+      ],
       "chance": 75,
       "x": 1296,
       "y": 890
@@ -365,7 +489,26 @@
       "id": "food-659-775",
       "type": "food",
       "name": "Sodas",
-      "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+      "facts": [
+        {
+          "kind": "some-of",
+          "count": [1, 1],
+          "items": [
+            {
+              "name": "Orange Soda"
+            },
+            {
+              "name": "Stacy's Grape Soda"
+            },
+            {
+              "name": "Summit Soda"
+            },
+            {
+              "name": "Water Bottle"
+            }
+          ]
+        }
+      ],
       "chance": 75,
       "x": 457,
       "y": 369
@@ -374,7 +517,38 @@
       "id": "food-659-775-2",
       "type": "food",
       "name": "Canned Foods",
-      "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+      "facts": [
+        {
+          "kind": "some-of",
+          "count": [1, 1],
+          "items": [
+            {
+              "name": "Condensed Milk"
+            },
+            {
+              "name": "Dog Food"
+            },
+            {
+              "name": "Maple Syrup"
+            },
+            {
+              "name": "Peanut Butter"
+            },
+            {
+              "name": "Pinnacle Peaches"
+            },
+            {
+              "name": "Pork and Beans"
+            },
+            {
+              "name": "Tin of Sardines"
+            },
+            {
+              "name": "Tomato Soup"
+            }
+          ]
+        }
+      ],
       "chance": 75,
       "x": 456,
       "y": 368
@@ -391,7 +565,14 @@
       "id": "wood-596-314",
       "type": "limb",
       "name": "Cedar Limb",
-      "description": "Scatter spot: 1-2 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 2],
+          "radius": 12,
+          "days": [2.5, 4]
+        }
+      ],
       "x": 353,
       "y": 1123
     },
@@ -399,7 +580,14 @@
       "id": "wood-916-414",
       "type": "limb",
       "name": "Cedar Limb",
-      "description": "Scatter spot: 1-2 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 2],
+          "radius": 12,
+          "days": [2.5, 4]
+        }
+      ],
       "x": 877,
       "y": 959
     },
@@ -407,7 +595,14 @@
       "id": "wood-1171-461",
       "type": "limb",
       "name": "Fir Limb",
-      "description": "Scatter spot: 1-2 within 12 m, back 2.5-4 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 2],
+          "radius": 12,
+          "days": [2.5, 4]
+        }
+      ],
       "x": 1295,
       "y": 882
     },
@@ -479,7 +674,18 @@
       "id": "rabbit-617-216",
       "type": "rabbit",
       "name": "Rabbits",
-      "description": "Spawn area, 25 m radius. Up to 2 at once.",
+      "facts": [
+        {
+          "kind": "animals",
+          "radius": 25,
+          "most": [
+            {
+              "count": 2,
+              "modes": ["pilgrim", "voyageur", "stalker", "interloper", "misery"]
+            }
+          ]
+        }
+      ],
       "x": 387,
       "y": 1282
     },
@@ -487,7 +693,26 @@
       "id": "rabbit-1257-478",
       "type": "rabbit",
       "name": "Rabbits",
-      "description": "Spawn area, 50 m radius. Most at once: 2 in Stalker, Interloper, Misery; 3 in Voyageur; 4 in Pilgrim.",
+      "facts": [
+        {
+          "kind": "animals",
+          "radius": 50,
+          "most": [
+            {
+              "count": 2,
+              "modes": ["stalker", "interloper", "misery"]
+            },
+            {
+              "count": 3,
+              "modes": ["voyageur"]
+            },
+            {
+              "count": 4,
+              "modes": ["pilgrim"]
+            }
+          ]
+        }
+      ],
       "x": 1435,
       "y": 855
     },
@@ -495,7 +720,12 @@
       "id": "recovery-camp-1061-430",
       "type": "recovery-camp",
       "name": "Recovery camp",
-      "description": "Belongs to the Cheat Death option of the game.",
+      "facts": [
+        {
+          "kind": "note",
+          "note": "cheat-death"
+        }
+      ],
       "x": 1114,
       "y": 933
     },
@@ -1606,7 +1836,14 @@
       "id": "wood-618-220",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 4-8 within 20 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [4, 8],
+          "radius": 20,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 389,
       "y": 1277
     },
@@ -1614,7 +1851,14 @@
       "id": "wood-556-288",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 288,
       "y": 1165
     },
@@ -1622,7 +1866,18 @@
       "id": "wood-696-306",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [1.5, 2]
+        },
+        {
+          "kind": "spots",
+          "count": 2
+        }
+      ],
       "x": 516,
       "y": 1135
     },
@@ -1630,7 +1885,14 @@
       "id": "wood-593-312",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 349,
       "y": 1126
     },
@@ -1638,7 +1900,14 @@
       "id": "wood-699-371",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 523,
       "y": 1029
     },
@@ -1646,7 +1915,14 @@
       "id": "wood-663-408",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 463,
       "y": 970
     },
@@ -1654,7 +1930,14 @@
       "id": "wood-893-410",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 839,
       "y": 965
     },
@@ -1662,7 +1945,14 @@
       "id": "wood-922-415",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 887,
       "y": 958
     },
@@ -1670,7 +1960,14 @@
       "id": "wood-755-428",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 10 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 614,
       "y": 936
     },
@@ -1678,7 +1975,14 @@
       "id": "wood-1176-460",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 1303,
       "y": 883
     },
@@ -1686,7 +1990,14 @@
       "id": "wood-1204-470",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 1348,
       "y": 867
     },
@@ -1694,7 +2005,14 @@
       "id": "wood-1249-479",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 4-8 within 25 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [4, 8],
+          "radius": 25,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 1422,
       "y": 852
     },
@@ -1702,7 +2020,14 @@
       "id": "wood-1044-563",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 2-4 within 12 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 12,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 1086,
       "y": 716
     },
@@ -1710,7 +2035,14 @@
       "id": "wood-813-814",
       "type": "stick",
       "name": "Stick",
-      "description": "Scatter spot: 1-3 within 8 m, back 1.5-2 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 3],
+          "radius": 8,
+          "days": [1.5, 2]
+        }
+      ],
       "x": 709,
       "y": 305
     },
@@ -1718,7 +2050,14 @@
       "id": "stone-596-234",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 353,
       "y": 1254
     },
@@ -1726,7 +2065,14 @@
       "id": "stone-500-239",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 4-8 within 20 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [4, 8],
+          "radius": 20,
+          "days": [7, 10]
+        }
+      ],
       "x": 196,
       "y": 1246
     },
@@ -1734,7 +2080,14 @@
       "id": "stone-557-249",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 290,
       "y": 1229
     },
@@ -1742,7 +2095,14 @@
       "id": "stone-482-263",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 4-8 within 20 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [4, 8],
+          "radius": 20,
+          "days": [7, 10]
+        }
+      ],
       "x": 167,
       "y": 1206
     },
@@ -1750,7 +2110,14 @@
       "id": "stone-551-280",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 280,
       "y": 1179
     },
@@ -1758,7 +2125,14 @@
       "id": "stone-649-331",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 440,
       "y": 1096
     },
@@ -1766,7 +2140,14 @@
       "id": "stone-703-364",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 529,
       "y": 1040
     },
@@ -1774,7 +2155,14 @@
       "id": "stone-1073-406",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1133,
       "y": 971
     },
@@ -1782,7 +2170,14 @@
       "id": "stone-899-412",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 849,
       "y": 962
     },
@@ -1790,7 +2185,14 @@
       "id": "stone-1243-419",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1412,
       "y": 950
     },
@@ -1798,7 +2200,14 @@
       "id": "stone-1182-436",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1312,
       "y": 923
     },
@@ -1806,7 +2215,14 @@
       "id": "stone-1295-450",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1497,
       "y": 899
     },
@@ -1814,7 +2230,14 @@
       "id": "stone-1059-457",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1111,
       "y": 889
     },
@@ -1822,7 +2245,14 @@
       "id": "stone-1195-473",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1333,
       "y": 863
     },
@@ -1830,7 +2260,14 @@
       "id": "stone-1300-492",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1505,
       "y": 832
     },
@@ -1838,7 +2275,14 @@
       "id": "stone-1239-502",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1405,
       "y": 815
     },
@@ -1846,7 +2290,14 @@
       "id": "stone-1024-546",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1054,
       "y": 743
     },
@@ -1854,7 +2305,14 @@
       "id": "stone-1075-628",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1137,
       "y": 609
     },
@@ -1862,7 +2320,14 @@
       "id": "stone-1120-701",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 10 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 10,
+          "days": [7, 10]
+        }
+      ],
       "x": 1210,
       "y": 489
     },
@@ -1870,7 +2335,14 @@
       "id": "stone-1134-756",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 1-3 within 5 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 3],
+          "radius": 5,
+          "days": [7, 10]
+        }
+      ],
       "x": 1234,
       "y": 400
     },
@@ -1878,7 +2350,14 @@
       "id": "stone-646-757",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 436,
       "y": 397
     },
@@ -1886,7 +2365,14 @@
       "id": "stone-624-759",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 400,
       "y": 394
     },
@@ -1894,7 +2380,14 @@
       "id": "stone-706-769",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 533,
       "y": 377
     },
@@ -1902,7 +2395,14 @@
       "id": "stone-789-773",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 669,
       "y": 372
     },
@@ -1910,7 +2410,14 @@
       "id": "stone-897-775",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 846,
       "y": 368
     },
@@ -1918,7 +2425,14 @@
       "id": "stone-655-778",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 450,
       "y": 364
     },
@@ -1926,7 +2440,14 @@
       "id": "stone-1127-786",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 1-3 within 5 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 3],
+          "radius": 5,
+          "days": [7, 10]
+        }
+      ],
       "x": 1222,
       "y": 351
     },
@@ -1934,7 +2455,14 @@
       "id": "stone-1055-792",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        }
+      ],
       "x": 1105,
       "y": 340
     },
@@ -1942,7 +2470,18 @@
       "id": "stone-1003-793",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 2-4 within 8 m, back 7-10 days after you take them, later the longer a run lasts. 2 such spots here.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [2, 4],
+          "radius": 8,
+          "days": [7, 10]
+        },
+        {
+          "kind": "spots",
+          "count": 2
+        }
+      ],
       "x": 1019,
       "y": 339
     },
@@ -1950,7 +2489,14 @@
       "id": "stone-1081-794",
       "type": "stone",
       "name": "Stone",
-      "description": "Scatter spot: 1-3 within 5 m, back 7-10 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 3],
+          "radius": 5,
+          "days": [7, 10]
+        }
+      ],
       "x": 1147,
       "y": 336
     },
@@ -1958,7 +2504,14 @@
       "id": "supplies-555-275",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 4],
+          "radius": 8,
+          "days": [2, 4]
+        }
+      ],
       "x": 286,
       "y": 1187
     },
@@ -1966,7 +2519,14 @@
       "id": "supplies-673-334",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 4],
+          "radius": 8,
+          "days": [2, 4]
+        }
+      ],
       "x": 480,
       "y": 1089
     },
@@ -1974,7 +2534,14 @@
       "id": "supplies-944-425",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "facts": [
+        {
+          "kind": "scatter",
+          "count": [1, 4],
+          "radius": 8,
+          "days": [2, 4]
+        }
+      ],
       "x": 922,
       "y": 941
     },
@@ -1982,7 +2549,26 @@
       "id": "supplies-1171-455",
       "type": "supplies",
       "name": "Materials",
-      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+      "facts": [
+        {
+          "kind": "some-of",
+          "count": [1, 1],
+          "items": [
+            {
+              "name": "Cloth"
+            },
+            {
+              "name": "Cured Leather"
+            },
+            {
+              "name": "Newsprint"
+            },
+            {
+              "name": "Scrap Metal"
+            }
+          ]
+        }
+      ],
       "chance": 65,
       "x": 1295,
       "y": 892
@@ -1991,7 +2577,26 @@
       "id": "supplies-659-766",
       "type": "supplies",
       "name": "Materials",
-      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+      "facts": [
+        {
+          "kind": "some-of",
+          "count": [1, 1],
+          "items": [
+            {
+              "name": "Cloth"
+            },
+            {
+              "name": "Cured Leather"
+            },
+            {
+              "name": "Newsprint"
+            },
+            {
+              "name": "Scrap Metal"
+            }
+          ]
+        }
+      ],
       "chance": 65,
       "x": 457,
       "y": 383
@@ -2021,7 +2626,26 @@
       "id": "supplies-659-774",
       "type": "supplies",
       "name": "Materials",
-      "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+      "facts": [
+        {
+          "kind": "some-of",
+          "count": [1, 1],
+          "items": [
+            {
+              "name": "Cloth"
+            },
+            {
+              "name": "Cured Leather"
+            },
+            {
+              "name": "Newsprint"
+            },
+            {
+              "name": "Scrap Metal"
+            }
+          ]
+        }
+      ],
       "chance": 65,
       "x": 457,
       "y": 370
@@ -2058,7 +2682,12 @@
       "id": "vehicle-467-285",
       "type": "vehicle",
       "name": "Steam train",
-      "description": "The train that you can drive. It runs on water and whale oil.",
+      "facts": [
+        {
+          "kind": "note",
+          "note": "steam-train"
+        }
+      ],
       "x": 143,
       "y": 1171
     },

@@ -62,7 +62,14 @@
           "id": "coal-5479-5063",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 7,
+              "days": [5, 10]
+            }
+          ],
           "x": 890,
           "y": 511
         },
@@ -70,7 +77,17 @@
           "id": "container-5410-5150",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "a9391db7",
@@ -91,7 +108,23 @@
           "id": "fire-and-light-5384-5162",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 653,
           "y": 264
@@ -118,7 +151,23 @@
           "id": "food-5403-5154",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 701,
           "y": 285

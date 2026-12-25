@@ -42,7 +42,26 @@
           "id": "medicine-m4307-m4085",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 143,
           "y": 54
@@ -51,7 +70,20 @@
           "id": "supplies-m4312-m4087",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 122,
           "y": 65

@@ -43,7 +43,32 @@
           "id": "food-m1125-m153",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 638,
           "y": 108
         },
@@ -59,7 +84,38 @@
           "id": "food-m1130-m145",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 626,
           "y": 88
@@ -75,7 +131,12 @@
           "id": "supplies-m1139-m148",
           "type": "supplies",
           "name": "Rose Hip",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 603,
           "y": 96
         },

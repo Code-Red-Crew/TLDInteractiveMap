@@ -23,7 +23,18 @@
           "id": "breakdown-m4113-m5187",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 258,
           "y": 91
         },
@@ -65,7 +76,12 @@
           "id": "food-m4119-m5183",
           "type": "food",
           "name": "Tin of Sardines",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "184fb709",
@@ -92,7 +108,62 @@
           "id": "food-m4132-m5164",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Beef Jerky, Cloth, Energy Bar, Flare, Granola Bar, Newsprint, Newsprint Roll, Orange Soda, Painkillers, Rifle Cartridge, Stacy's Grape Soda, Summit Soda, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Painkillers"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 109,
           "y": 70

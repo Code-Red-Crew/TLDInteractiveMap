@@ -16,7 +16,12 @@
           "id": "ammunition-m17-m91",
           "type": "ammunition",
           "name": "Rifle Ammunition",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 48,
           "y": 678
@@ -41,7 +46,12 @@
           "id": "ammunition-m12-34",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 75,
           "y": 57
@@ -58,7 +68,12 @@
           "id": "ammunition-m16-40",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 56,
           "y": 26
@@ -74,7 +89,17 @@
           "id": "breakdown-8-m89",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 176,
           "y": 669
         },
@@ -82,7 +107,17 @@
           "id": "breakdown-m7-m85",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 101,
           "y": 651
         },
@@ -90,7 +125,18 @@
           "id": "breakdown-m18-m84",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 43,
           "y": 643
         },
@@ -98,7 +144,17 @@
           "id": "breakdown-m15-m63",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 61,
           "y": 541
         },
@@ -106,7 +162,17 @@
           "id": "breakdown-0-m25",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 132,
           "y": 349
         },
@@ -114,7 +180,18 @@
           "id": "breakdown-15-1",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 208,
           "y": 218
         },
@@ -122,7 +199,17 @@
           "id": "breakdown-m12-5",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 74,
           "y": 198
         },
@@ -130,7 +217,17 @@
           "id": "breakdown-8-6",
           "type": "breakdown",
           "name": "Cloth",
-          "description": "Gives 5 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 5
+                }
+              ]
+            }
+          ],
           "x": 175,
           "y": 195
         },
@@ -138,7 +235,17 @@
           "id": "breakdown-m14-18",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 65,
           "y": 132
         },
@@ -146,7 +253,17 @@
           "id": "breakdown-13-19",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 198,
           "y": 131
         },
@@ -154,7 +271,17 @@
           "id": "breakdown-m2-22",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 123,
           "y": 113
         },
@@ -162,7 +289,18 @@
           "id": "breakdown-18-26",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 222,
           "y": 95
         },
@@ -170,7 +308,18 @@
           "id": "breakdown-11-37",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 188,
           "y": 38
         },
@@ -178,7 +327,20 @@
           "id": "clothing-19-m75",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Ski Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Ski Boots"
+                }
+              ]
+            }
+          ],
           "x": 232,
           "y": 602
         },
@@ -186,7 +348,23 @@
           "id": "clothing-m14-m62",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Mackinaw Jacket, Military Coat, Old Fashioned Parka.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Mackinaw Jacket"
+                },
+                {
+                  "name": "Military Coat"
+                },
+                {
+                  "name": "Old Fashioned Parka"
+                }
+              ]
+            }
+          ],
           "x": 64,
           "y": 534
         },
@@ -217,7 +395,12 @@
           "id": "container-17-m90",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "locker-ac033f",
           "x": 221,
           "y": 672
@@ -226,7 +409,21 @@
           "id": "container-19-m79",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Revolver (only in Pilgrim, Voyageur, Stalker), Revolver Ammunition (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "loot": "back-pack-8faf2e",
           "x": 231,
           "y": 622
@@ -235,7 +432,12 @@
           "id": "container-16-m64",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 216,
           "y": 542
@@ -244,7 +446,12 @@
           "id": "container-m16-3",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "locker-ac033f",
           "x": 57,
           "y": 210
@@ -261,7 +468,12 @@
           "id": "container-m2-37",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 122,
           "y": 39
@@ -270,7 +482,23 @@
           "id": "container-7-38",
           "type": "container",
           "name": "Metal Container",
-          "description": "Always holds: 3 Airline Food - Chicken (only in Pilgrim, Voyageur, Stalker), 2 Airline Food - Vegetarian (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Airline Food - Chicken",
+                  "count": 3,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Airline Food - Vegetarian",
+                  "count": 2,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "x": 171,
           "y": 36
         },
@@ -359,7 +587,12 @@
           "id": "food-18-21",
           "type": "food",
           "name": "Go! Energy Drink",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 224,
           "y": 118
@@ -368,7 +601,12 @@
           "id": "food-19-24",
           "type": "food",
           "name": "Water Bottle",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 229,
           "y": 102
@@ -377,7 +615,12 @@
           "id": "food-18-32",
           "type": "food",
           "name": "Ketchup Chips",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 227,
           "y": 67
         },
@@ -385,7 +628,12 @@
           "id": "food-16-37",
           "type": "food",
           "name": "Salty Crackers",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 213,
           "y": 40
         },
@@ -408,7 +656,12 @@
           "id": "supplies-12-m91",
           "type": "supplies",
           "name": "Cash",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
           "x": 193,
           "y": 680
         },
@@ -423,7 +676,12 @@
           "id": "supplies-m18-m78",
           "type": "supplies",
           "name": "Stump Remover",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 42,
           "y": 614
         },
@@ -467,7 +725,12 @@
           "id": "tool-20-m68",
           "type": "tool",
           "name": "Recycled Can",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 233,
           "y": 562
         },

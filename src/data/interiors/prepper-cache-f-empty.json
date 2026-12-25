@@ -23,7 +23,17 @@
           "id": "breakdown-8-m89",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 176,
           "y": 669
         },
@@ -31,7 +41,17 @@
           "id": "breakdown-m7-m85",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 101,
           "y": 651
         },
@@ -39,7 +59,17 @@
           "id": "breakdown-0-m25",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 132,
           "y": 349
         },
@@ -47,7 +77,18 @@
           "id": "breakdown-15-1",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 208,
           "y": 218
         },
@@ -55,7 +96,17 @@
           "id": "breakdown-m10-7",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 83,
           "y": 191
         },
@@ -63,7 +114,17 @@
           "id": "breakdown-13-19",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 198,
           "y": 131
         },
@@ -71,7 +132,17 @@
           "id": "breakdown-m2-22",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 123,
           "y": 113
         },
@@ -79,7 +150,18 @@
           "id": "breakdown-11-37",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 188,
           "y": 38
         },
@@ -87,7 +169,20 @@
           "id": "clothing-18-20",
           "type": "clothing",
           "name": "Socks",
-          "description": "1 of: Sports Socks, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 50,
           "x": 224,
@@ -117,7 +212,23 @@
           "id": "food-17-m80",
           "type": "food",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 50,
           "x": 218,
@@ -127,7 +238,20 @@
           "id": "supplies-m16-17",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 50,
           "x": 56,
@@ -137,7 +261,26 @@
           "id": "supplies-m1-37",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 50,
           "x": 132,

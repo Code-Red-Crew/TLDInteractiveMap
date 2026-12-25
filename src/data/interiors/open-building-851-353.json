@@ -50,7 +50,28 @@
           "id": "food-8501-3525",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar. Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": 94,
           "x": 38,
           "y": 90
@@ -59,7 +80,26 @@
           "id": "medicine-8502-3508",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 81,
           "y": 161

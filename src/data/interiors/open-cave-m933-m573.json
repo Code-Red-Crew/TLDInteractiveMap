@@ -16,7 +16,14 @@
           "id": "coal-m9285-m5690",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 3-4 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 4],
+              "radius": 6,
+              "days": [5, 10]
+            }
+          ],
           "x": 682,
           "y": 470
         },
@@ -31,7 +38,14 @@
           "id": "stone-m9284-m5693",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 3-5 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 5],
+              "radius": 6,
+              "days": [7, 10]
+            }
+          ],
           "x": 685,
           "y": 477
         }

@@ -42,7 +42,20 @@
           "id": "food-3619-22655",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Cup of Coffee, Tin of Coffee.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Tin of Coffee"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 214,
           "y": 535
@@ -58,7 +71,20 @@
           "id": "tool-3627-22652",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 235,
           "y": 567
@@ -67,7 +93,12 @@
           "id": "wood-3620-22642",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 177,
           "y": 587
         }

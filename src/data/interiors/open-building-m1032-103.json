@@ -29,7 +29,13 @@
           "id": "ammunition-m10304-1024",
           "type": "ammunition",
           "name": "Rifle Shell Casing",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 97,
@@ -58,7 +64,21 @@
           "id": "container-m10339-1032",
           "type": "container",
           "name": "Lock Box",
-          "description": "Always holds: 3 Noisemaker, Revolver Ammunition (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Noisemaker",
+                  "count": 3
+                },
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "x": 75,
           "y": 22
         },

@@ -23,7 +23,17 @@
           "id": "breakdown-26585-3912",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 128,
           "y": 165
         },
@@ -31,7 +41,18 @@
           "id": "breakdown-26593-3916",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 170,
           "y": 148
         },
@@ -39,7 +60,17 @@
           "id": "breakdown-26578-3927",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 99,
           "y": 86
         },
@@ -67,7 +98,17 @@
           "id": "container-26566-3926",
           "type": "container",
           "name": "Whale Meat Crate",
-          "description": "Always holds: 3 Canned Whale Meat.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Canned Whale Meat",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "loot": "metal-box-vintage-5638cb",
           "x": 43,
           "y": 84

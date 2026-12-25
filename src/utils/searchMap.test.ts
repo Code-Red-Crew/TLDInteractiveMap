@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { MAX_SEARCH_RESULTS } from '../constants/search';
 import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
+import { FactKind } from '../enums/FactKind';
 import { Expansion } from '../enums/Expansion';
 import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
@@ -108,8 +109,11 @@ test('shows every different name before repeating one', () => {
 });
 
 test('puts the best match first', () => {
-  const markers = [
-    { ...marker('note', 'Old box', MarkerType.Container), description: 'Always holds: Bow.' },
+  const markers: Marker[] = [
+    {
+      ...marker('note', 'Old box', MarkerType.Container),
+      facts: [{ kind: FactKind.Holds, items: [{ name: 'Bow' }] }],
+    },
     marker('elbow', 'Elbow pipe', MarkerType.Tool),
     marker('hunting-bow', 'Hunting bow', MarkerType.Archery),
     marker('bowl', 'Bowl', MarkerType.Tool),

@@ -56,7 +56,26 @@
           "id": "supplies-33-18",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 296,
           "y": 249
@@ -128,7 +147,18 @@
           "id": "breakdown-31-10",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 285,
           "y": 289
         },
@@ -136,7 +166,17 @@
           "id": "breakdown-13-17",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 198,
           "y": 254
         },
@@ -144,7 +184,17 @@
           "id": "breakdown-35-29",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 306,
           "y": 194
         },
@@ -152,7 +202,18 @@
           "id": "breakdown-0-32",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 133,
           "y": 177
         },
@@ -160,7 +221,21 @@
           "id": "breakdown-27-33",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 265,
           "y": 175
         },
@@ -168,7 +243,12 @@
           "id": "container-13-m1",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "locker-ac033f",
           "x": 198,
           "y": 343
@@ -203,7 +283,23 @@
           "id": "fire-and-light-2-39",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 141,
           "y": 142
@@ -232,7 +328,23 @@
           "id": "food-44-m3",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 354,
           "y": 354
@@ -289,7 +401,26 @@
           "id": "supplies-m4-20",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Fresh Leather, Newsprint Roll, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Fresh Leather"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 110,
           "y": 237
@@ -298,7 +429,20 @@
           "id": "supplies-m2-27",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 122,
           "y": 205
@@ -307,7 +451,26 @@
           "id": "supplies-1-34",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 135,
           "y": 167
@@ -335,7 +498,20 @@
           "id": "tool-32-10",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 292,
           "y": 287
@@ -502,7 +678,22 @@
           "id": "breakdown-0-5",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 6 Reclaimed Wood, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 130,
           "y": 315
         },
@@ -510,7 +701,22 @@
           "id": "breakdown-25-6",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 255,
           "y": 306
         },
@@ -518,7 +724,17 @@
           "id": "breakdown-3-7",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 146,
           "y": 301
         },
@@ -526,7 +742,18 @@
           "id": "breakdown-24-20",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 253,
           "y": 237
         },
@@ -534,7 +761,41 @@
           "id": "clothing-3-3",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 145,
           "y": 323
@@ -543,7 +804,50 @@
           "id": "clothing-21-25",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Expedition Parka"
+                },
+                {
+                  "name": "Light Shell"
+                },
+                {
+                  "name": "Mackinaw Jacket"
+                },
+                {
+                  "name": "Mariner's Pea Coat"
+                },
+                {
+                  "name": "Military Coat"
+                },
+                {
+                  "name": "Old Fashioned Parka"
+                },
+                {
+                  "name": "Simple Parka"
+                },
+                {
+                  "name": "Ski Jacket"
+                },
+                {
+                  "name": "Sport Vest"
+                },
+                {
+                  "name": "Urban Parka"
+                },
+                {
+                  "name": "Windbreaker"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 239,
           "y": 215
@@ -559,7 +863,23 @@
           "id": "fire-and-light-24-4",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 250,
           "y": 318
@@ -602,7 +922,26 @@
           "id": "food-23-4",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 247,
           "y": 317
@@ -625,7 +964,32 @@
           "id": "food-24-9",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 251,
           "y": 295
@@ -654,7 +1018,38 @@
           "id": "food-23-9",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "x": 245,
           "y": 294
         },
@@ -731,7 +1126,20 @@
           "id": "supplies-18-15",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 224,
           "y": 262
@@ -754,7 +1162,26 @@
           "id": "supplies-18-30",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 224,
           "y": 186
@@ -924,7 +1351,17 @@
           "id": "breakdown-32-39",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 291,
           "y": 145
         },
@@ -932,7 +1369,18 @@
           "id": "breakdown-35-44",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 308,
           "y": 117
         },
@@ -940,7 +1388,17 @@
           "id": "breakdown-10-50",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 182,
           "y": 88
         },
@@ -948,7 +1406,35 @@
           "id": "clothing-2-m6",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Cotton Toque, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 140,
           "y": 367
@@ -957,7 +1443,32 @@
           "id": "clothing-41-43",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Mukluks, Running Shoes, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Mukluks"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 338,
           "y": 125
@@ -966,7 +1477,12 @@
           "id": "container-5-m9",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "loot": "metal-box-301531",
           "x": 156,
           "y": 382
@@ -991,7 +1507,12 @@
           "id": "container-m5-43",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "loot": "metal-box-c2fc93",
           "x": 108,
           "y": 122
@@ -1034,7 +1555,26 @@
           "id": "food-43-43",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 349,
           "y": 121
@@ -1063,7 +1603,23 @@
           "id": "food-37-48",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 315,
           "y": 100
@@ -1072,7 +1628,12 @@
           "id": "machine-41-41",
           "type": "machine",
           "name": "Computer",
-          "description": "Its screen works during an aurora.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "aurora-screen"
+            }
+          ],
           "x": 336,
           "y": 133
         },
@@ -1080,7 +1641,26 @@
           "id": "medicine-m10-27",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 82,
           "y": 205
@@ -1145,7 +1725,20 @@
           "id": "supplies-29-46",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 66,
           "x": 277,
           "y": 106
@@ -1186,7 +1779,12 @@
           "id": "wood-17-50",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 218,
           "y": 86
         },

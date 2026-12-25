@@ -24,7 +24,22 @@
           "id": "breakdown-m2248-990",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 612,
           "y": 449
         },
@@ -40,7 +55,26 @@
           "id": "supplies-m2271-978",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 547,
           "y": 449

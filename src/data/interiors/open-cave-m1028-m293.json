@@ -35,7 +35,20 @@
           "id": "clothing-m10434-m2874",
           "type": "clothing",
           "name": "Scarf",
-          "description": "1 of: Cotton Scarf, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 302,
           "y": 597
@@ -97,7 +110,23 @@
           "id": "food-m10345-m2899",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "494e02bf",
@@ -118,7 +147,29 @@
           "id": "food-m10347-m2896",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "494e02bf",
@@ -138,7 +189,29 @@
           "id": "food-m10349-m2881",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Beef Jerky, Candy Bar, Granola Bar, Ketchup Chips, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "494e02bf",
@@ -178,7 +251,12 @@
           "id": "wood-m10353-m2924",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 505,
           "y": 722
         }

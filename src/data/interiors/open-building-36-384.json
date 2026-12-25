@@ -24,7 +24,26 @@
           "id": "clothing-367-3833",
           "type": "clothing",
           "name": "Shirt",
-          "description": "1 of: Dress Shirt, Plaid Shirt, T-Shirt, Wool Shirt.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dress Shirt"
+                },
+                {
+                  "name": "Plaid Shirt"
+                },
+                {
+                  "name": "T-Shirt"
+                },
+                {
+                  "name": "Wool Shirt"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 48,
           "y": 101
@@ -33,7 +52,38 @@
           "id": "clothing-381-3850",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Leather Shoes, Mukluks, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Mukluks"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Ski Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -117,7 +167,32 @@
           "id": "food-369-3827",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "4670c208",

@@ -37,7 +37,14 @@
           "id": "stone-m11518-12046",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 4-5 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [4, 5],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 2336,
           "y": 960
         }

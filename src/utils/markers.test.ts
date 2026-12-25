@@ -1,4 +1,6 @@
 import { expect, test } from 'vitest';
+import type { Fact } from '../data/factSchema';
+import { FactKind } from '../enums/FactKind';
 import { MARKER_GROUPS, MARKER_TYPES } from '../constants/markers';
 import { ALL_MODES } from '../constants/modes';
 import type { Marker } from '../data/schema';
@@ -70,11 +72,18 @@ test('compares what is shown only among the types that are listed', () => {
   expect(showsExactly([], visible, listed)).toBe(false);
 });
 
+const gives: Fact = { kind: FactKind.Gives, items: [{ name: 'Stick' }, { name: 'Cloth' }] };
+const someOf = (...names: string[]): Fact => ({
+  kind: FactKind.SomeOf,
+  count: [1, 2],
+  items: names.map((name) => ({ name })),
+});
+
 test.each([
   ['a container with a loot list', { loot: 'list' }, true],
-  ['one of several items', { description: '1-2 of: Cloth, Newsprint.' }, true],
-  ['one kind of item', { description: '5-8 of: Flare Shell.' }, false],
-  ['any other text', { description: 'Gives 7 Stick, 2 Cloth.' }, false],
+  ['one of several items', { facts: [someOf('Cloth', 'Newsprint')] }, true],
+  ['one kind of item', { facts: [someOf('Flare Shell')] }, false],
+  ['anything else', { facts: [gives] }, false],
   ['no text', {}, false],
 ])('random loot: %s', (_, marker, isRandom) => {
   expect(hasRandomLoot(marker)).toBe(isRandom);

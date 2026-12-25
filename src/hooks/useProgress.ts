@@ -32,7 +32,15 @@ import {
   withImportedRuns,
 } from '../utils/progressFile';
 import { ownMarkers, withNote } from '../utils/ownMarkers';
-import { activeRun, withoutRun, withRun, withRunChanged, withRunSelected } from '../utils/runs';
+import {
+  activeRun,
+  firstRun,
+  isUnnamed,
+  withoutRun,
+  withRun,
+  withRunChanged,
+  withRunSelected,
+} from '../utils/runs';
 import { unusedName } from '../utils/unusedName';
 import { withShare } from '../utils/withShare';
 import { createStoredValue } from './createStoredValue';
@@ -52,7 +60,7 @@ let hasOldMarkersToSave = false;
 const stored = createStoredValue(PROGRESS_KEY, progressSchema, () => {
   const oldFound = readOldFoundMarkers();
   hasOldMarkersToSave = oldFound !== undefined;
-  return firstProgress(createRun(text.runs.firstName, ALL_MODES, oldFound));
+  return firstProgress(firstRun(text.runs.firstName, oldFound));
 });
 
 // Remove the old data only once the new data is really saved.
@@ -123,7 +131,8 @@ const actions = {
       return withRunChanged(progress, runId, (run) => ({
         saveSeed: seed,
         ...(name &&
-          run.name === text.runs.firstName && {
+          isUnnamed(run) && {
+            hasDefaultName: false,
             name: unusedName(name, names),
             mode: run.mode === ALL_MODES ? (mode ?? ALL_MODES) : run.mode,
           }),
@@ -134,12 +143,15 @@ const actions = {
     stored.update((progress) => withRunSelected(progress, runId, text.explore.name));
   },
   changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode'>>) {
-    stored.update((progress) => withRunChanged(progress, runId, () => changes));
+    stored.update((progress) =>
+      withRunChanged(progress, runId, (run) => ({
+        ...changes,
+        hasDefaultName: isUnnamed(run) && (changes.name ?? run.name) === run.name,
+      })),
+    );
   },
   deleteRun(runId: string) {
-    stored.update((progress) =>
-      withoutRun(progress, runId, createRun(text.runs.firstName, ALL_MODES)),
-    );
+    stored.update((progress) => withoutRun(progress, runId, firstRun(text.runs.firstName)));
   },
   exportRuns() {
     downloadText(progressFileName(new Date()), progressFileText(stored.get()));

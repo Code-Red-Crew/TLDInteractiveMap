@@ -16,7 +16,14 @@
           "id": "coal-m4913-4393",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 693,
           "y": 891
         },
@@ -31,7 +38,13 @@
           "id": "fire-and-light-m4997-4381",
           "type": "fire-and-light",
           "name": "Flare",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 94,

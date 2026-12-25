@@ -3,6 +3,7 @@ import { Expansion } from '../enums/Expansion';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { factSchema } from './factSchema';
 
 export const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
 
@@ -94,7 +95,10 @@ export const markerSchema = z.strictObject({
   id: idSchema,
   type: z.enum(MarkerType),
   name: z.string().min(1),
+  /** What the player wrote about a marker of their own. */
   description: z.string().min(1).optional(),
+  /** What the map tells about it. */
+  facts: z.array(factSchema).min(1).optional(),
   /** Modes the marker exists in. Leave out when it exists in all of them. */
   modes: z
     .array(z.enum(SurvivalMode))

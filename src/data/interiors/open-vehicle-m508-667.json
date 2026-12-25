@@ -38,7 +38,20 @@
           "id": "container-m5053-6654",
           "type": "container",
           "name": "Supply Cache",
-          "description": "Always holds: Foreman's Key, 4 Canister.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Foreman's Key"
+                },
+                {
+                  "name": "Canister",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "loot": "cache-trackable-hidden-00a710",
           "x": 493,
           "y": 223
@@ -47,7 +60,12 @@
           "id": "container-m5095-6671",
           "type": "container",
           "name": "Locker",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "vehicle-glove-box-e90d52",
           "x": 304,
           "y": 214
@@ -56,7 +74,12 @@
           "id": "container-m5077-6668",
           "type": "container",
           "name": "Locker",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
           "loot": "first-aid-kit-a53c52",
           "x": 383,
           "y": 194

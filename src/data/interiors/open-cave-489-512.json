@@ -16,7 +16,41 @@
           "id": "clothing-4892-5188",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d623ae87",
@@ -37,7 +71,16 @@
           "id": "container-5011-5050",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Field Dressing Your Kill, Vol. I.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Field Dressing Your Kill, Vol. I"
+                }
+              ]
+            }
+          ],
           "loot": "back-pack-coastal-ae80a8",
           "x": 608,
           "y": 543
@@ -118,7 +161,23 @@
           "id": "food-5108-4926",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d623ae87",
@@ -139,7 +198,14 @@
           "id": "supplies-5112-4933",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d623ae87",
@@ -160,7 +226,14 @@
           "id": "supplies-4912-5165",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d623ae87",
@@ -207,7 +280,13 @@
           "id": "wood-4920-5148",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 94,
             "voyageur": 89,

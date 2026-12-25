@@ -16,7 +16,21 @@
           "id": "breakdown-14352-26771",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 169,
           "y": 233
         },
@@ -56,7 +70,20 @@
           "id": "tool-14339-26813",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 35,
           "y": 57

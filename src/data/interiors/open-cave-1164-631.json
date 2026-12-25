@@ -16,7 +16,14 @@
           "id": "coal-11558-6328",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-5 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 5],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 363,
           "y": 379
         },
@@ -44,7 +51,13 @@
           "id": "wood-11669-6328",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 94,
             "voyageur": 89,

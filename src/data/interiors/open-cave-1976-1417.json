@@ -30,7 +30,16 @@
           "id": "container-19800-14150",
           "type": "container",
           "name": "Briefcase",
-          "description": "Always holds: Polaroid.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Polaroid"
+                }
+              ]
+            }
+          ],
           "x": 301,
           "y": 813
         },
@@ -38,7 +47,22 @@
           "id": "container-19816-14178",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Revolver (only in Pilgrim, Voyageur, Stalker), 2 Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Revolver Cartridge",
+                  "count": 2,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "loot": "back-pack-6a22d4",
           "x": 380,
@@ -102,7 +126,12 @@
           "id": "wood-19807-14179",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 337,
           "y": 666
         },

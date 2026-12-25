@@ -1,10 +1,23 @@
 /* Fonts ship with the site, so no request goes to a font service. */
 @import '@fontsource/big-shoulders-display/latin-800';
+@import '@fontsource/big-shoulders-display/latin-ext-800';
+/* Big Shoulders has no Cyrillic letters. Browsers only load the files whose letters are on the page. */
+@import '@fontsource/oswald/cyrillic-700';
 @import '@fontsource/caveat/latin-500';
+@import '@fontsource/caveat/latin-ext-500';
+@import '@fontsource/caveat/cyrillic-500';
 @import '@fontsource/ibm-plex-mono/latin-400';
+@import '@fontsource/ibm-plex-mono/latin-ext-400';
+@import '@fontsource/ibm-plex-mono/cyrillic-400';
 @import '@fontsource/ibm-plex-mono/latin-500';
+@import '@fontsource/ibm-plex-mono/latin-ext-500';
+@import '@fontsource/ibm-plex-mono/cyrillic-500';
 @import '@fontsource/ibm-plex-sans/latin-400';
+@import '@fontsource/ibm-plex-sans/latin-ext-400';
+@import '@fontsource/ibm-plex-sans/cyrillic-400';
 @import '@fontsource/ibm-plex-sans/latin-600';
+@import '@fontsource/ibm-plex-sans/latin-ext-600';
+@import '@fontsource/ibm-plex-sans/cyrillic-600';
 
 /*
  * "Survey map" look: dark ink panels beside a toned-down paper map. Square corners and hard
@@ -31,7 +44,7 @@
   --map-gap: 0.75rem;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a49c8e' stroke-width='2'/%3E%3C/svg%3E");
   --hard-shadow: 3px 3px 0 rgb(13 18 21 / 35%);
-  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-display: 'Big Shoulders Display', 'Oswald', 'Arial Narrow', sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-hand: 'Caveat', 'Segoe Print', cursive;
@@ -151,7 +164,19 @@ body {
 
 /* Smaller for a long word, such as "Desolation", which would be broken over two lines otherwise. */
 .region-select .region-name {
-  font-size: min(3.9rem, 33.5rem / var(--longest-word));
+  font-size: min(3.9rem, var(--word-room, 33.5rem) / var(--longest-word));
+}
+
+/* The Cyrillic letters are wider. */
+:root:is(:lang(uk), :lang(ru)) {
+  --word-room: 24rem;
+  --name-room: 25rem;
+}
+
+/* Each of these characters is as wide as it is high. */
+:root:is(:lang(ja), :lang(ko), :lang(zh)) {
+  --word-room: 14rem;
+  --name-room: 14rem;
 }
 
 .region-select > .select-menu:hover .region-change {
@@ -209,6 +234,16 @@ body {
   align-items: center;
   gap: 0.75rem;
   margin-top: -0.5rem;
+}
+
+/* In other languages the words can need a second line. */
+:root:not(:lang(en)) .run-select {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+:root:not(:lang(en)) .run-select > :last-child {
+  margin-left: auto;
 }
 
 .run-select .select-field {
@@ -2279,7 +2314,7 @@ dialog h2 {
     overflow: hidden;
     color: var(--text);
     /* Long names get smaller: some regions differ only in the number at the end. */
-    font: 800 min(1.9rem, 32rem / var(--letters)) / 1 var(--font-display);
+    font: 800 min(1.9rem, var(--name-room, 32rem) / var(--letters)) / 1 var(--font-display);
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;

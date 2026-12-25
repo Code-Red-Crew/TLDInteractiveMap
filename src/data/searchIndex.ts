@@ -9,6 +9,7 @@ type ListedMarker = Pick<
   | 'type'
   | 'name'
   | 'description'
+  | 'facts'
   | 'interior'
   | 'loot'
   | 'modes'

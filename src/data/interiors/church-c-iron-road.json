@@ -16,7 +16,18 @@
           "id": "breakdown-m11-m33",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 223,
           "y": 372
         },
@@ -24,7 +35,17 @@
           "id": "breakdown-m6-20",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 247,
           "y": 105
         },
@@ -280,7 +301,12 @@
           "id": "supplies-m14-24",
           "type": "supplies",
           "name": "Book",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 206,
           "y": 84
         },

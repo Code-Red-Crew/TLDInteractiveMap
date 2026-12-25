@@ -16,7 +16,18 @@
           "id": "breakdown-197-m74",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 276,
           "y": 832
         },
@@ -38,7 +49,29 @@
           "id": "container-271-m32",
           "type": "container",
           "name": "Metal Container",
-          "description": "Always holds: Line (only in Pilgrim, Voyageur, Stalker), Recycled Can, 2 Hook, 3 Fishing Tackle (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Line",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Recycled Can"
+                },
+                {
+                  "name": "Hook",
+                  "count": 2
+                },
+                {
+                  "name": "Fishing Tackle",
+                  "count": 3,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "loot": "metal-box-vintage-9370a9",
           "x": 638,
           "y": 610

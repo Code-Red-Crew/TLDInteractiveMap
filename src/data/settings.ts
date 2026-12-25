@@ -1,6 +1,7 @@
 import * as z from 'zod';
 import { HIDDEN_INDOORS } from '../constants/interiors';
 import { IconSize } from '../enums/IconSize';
+import { Locale } from '../enums/Locale';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerType } from '../enums/MarkerType';
 import { SidebarSection } from '../enums/SidebarSection';
@@ -17,6 +18,8 @@ const markerTypes = knownValues(MarkerType);
 
 /** How the player wants the map to look. A value that cannot be read gets its default. */
 export const settingsSchema = z.object({
+  /** Left out until the player chooses one: then the site follows the browser. */
+  locale: z.enum(Locale).optional().catch(undefined),
   iconSize: z.enum(IconSize).catch(IconSize.Medium),
   mapBrightness: z.enum(MapBrightness).catch(MapBrightness.Normal),
   showPlaceNames: z.boolean().catch(true),

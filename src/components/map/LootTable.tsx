@@ -21,8 +21,9 @@ export function LootTable({ loot, modes, mode }: LootTableProps) {
       <p>{text.loot.count(items.length)}</p>
       {/* It scrolls, so the keyboard must be able to reach it. */}
       <ul tabIndex={0} aria-label={text.loot.title}>
-        {items.map(({ name, min, max }) => (
-          <li key={name}>
+        {items.map(({ name, min, max }, index) => (
+          // Two items can have the same name in some languages.
+          <li key={index}>
             <span>{name}</span>
             <span className="leader" />
             <span className="count">{text.loot.percent(min, max)}</span>

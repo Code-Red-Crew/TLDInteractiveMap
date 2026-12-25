@@ -60,7 +60,14 @@
           "id": "stone-1067-1934",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-2 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 524,
           "y": 2467
         },
@@ -68,7 +75,14 @@
           "id": "supplies-1036-2179",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",

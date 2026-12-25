@@ -65,9 +65,20 @@
   margin-left: auto;
 }
 
+/* Other languages have longer words. */
+:root:not(:lang(en)) .world-sheet > header h2 {
+  max-width: 5.1em;
+}
+
 .world-sheet header p {
   margin: 0.6rem 0 0;
   font: 500 0.85rem var(--font-mono);
+}
+
+.world-sheet header .select-field {
+  width: 13rem;
+  margin: 0.75rem 0 0 auto;
+  color: var(--card-ink);
 }
 
 .world-frame {
@@ -287,6 +298,10 @@
 
   .world-sheet > header h2 {
     max-width: none;
+  }
+
+  .world-sheet header .select-field {
+    margin-left: 0;
   }
 
   /* Wide enough to read the names; the frame scrolls sideways. */

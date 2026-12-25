@@ -73,7 +73,23 @@
           "id": "clothing-m7344-m5185",
           "type": "clothing",
           "name": "Socks",
-          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Climbing Socks"
+                },
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "2a8430de",
@@ -95,7 +111,23 @@
           "id": "clothing-m7286-m5135",
           "type": "clothing",
           "name": "Socks",
-          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Climbing Socks"
+                },
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "2a8430de",
@@ -117,7 +149,41 @@
           "id": "clothing-m7241-m5119",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "2a8430de",
@@ -139,7 +205,14 @@
           "id": "coal-m7203-m5174",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 3-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 4],
+              "radius": 7,
+              "days": [5, 10]
+            }
+          ],
           "x": 655,
           "y": 561
         },
@@ -278,7 +351,23 @@
           "id": "fire-and-light-m7296-m5133",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "eea2b287",
@@ -300,7 +389,23 @@
           "id": "fire-and-light-m7262-m5128",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "eea2b287",
@@ -342,7 +447,23 @@
           "id": "fire-and-light-m7113-m5116",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "eea2b287",
@@ -404,7 +525,26 @@
           "id": "food-m7278-m5132",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "8c2cfdab",
@@ -426,7 +566,32 @@
           "id": "food-m7247-m5115",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "8c2cfdab",
@@ -448,7 +613,26 @@
           "id": "food-m7248-m5113",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "8c2cfdab",
@@ -470,7 +654,32 @@
           "id": "food-m7247-m5107",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "8c2cfdab",
@@ -530,7 +739,14 @@
           "id": "stone-m7205-m5176",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 3-6 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 6],
+              "radius": 6,
+              "days": [7, 10]
+            }
+          ],
           "x": 649,
           "y": 566
         },
@@ -538,7 +754,14 @@
           "id": "supplies-m7337-m5177",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "983c2cda",
@@ -558,7 +781,41 @@
           "id": "supplies-m7292-m5136",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Replacement Fuse"
+                },
+                {
+                  "name": "Scrap Lead"
+                },
+                {
+                  "name": "Scrap Metal"
+                },
+                {
+                  "name": "Stack of Papers"
+                },
+                {
+                  "name": "Water Purification Tablets"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "4de65827",
@@ -600,7 +857,41 @@
           "id": "supplies-m7281-m5116",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Replacement Fuse"
+                },
+                {
+                  "name": "Scrap Lead"
+                },
+                {
+                  "name": "Scrap Metal"
+                },
+                {
+                  "name": "Stack of Papers"
+                },
+                {
+                  "name": "Water Purification Tablets"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "4de65827",
@@ -622,7 +913,41 @@
           "id": "supplies-m7243-m5113",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Replacement Fuse"
+                },
+                {
+                  "name": "Scrap Lead"
+                },
+                {
+                  "name": "Scrap Metal"
+                },
+                {
+                  "name": "Stack of Papers"
+                },
+                {
+                  "name": "Water Purification Tablets"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "4de65827",
@@ -664,7 +989,14 @@
           "id": "supplies-m7033-m5069",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "983c2cda",
@@ -723,7 +1055,13 @@
           "id": "wood-m7061-m5115",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "df27a172",
@@ -751,7 +1089,13 @@
           "id": "wood-m7292-m5107",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "82aee69f",
@@ -779,7 +1123,13 @@
           "id": "wood-m7258-m5096",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "70a17205",

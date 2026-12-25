@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { sampleSave } from '../../e2e/gameSave';
 import type { Marker } from '../data/schema';
+import { FactKind } from '../enums/FactKind';
 import { MarkerType } from '../enums/MarkerType';
 import { openGameSave } from './gameSave';
 import { savedLayouts, withSavedLayouts } from './savedLayouts';
@@ -13,7 +14,7 @@ const hatch: Marker = {
   id: 'hatch',
   type: MarkerType.Bunker,
   name: 'Hatch',
-  description: 'One of nine is stocked.',
+  facts: [{ kind: FactKind.Spots, count: 9 }],
   layouts,
   x: 1,
   y: 1,
@@ -42,7 +43,7 @@ test('knows the inside of a building in a region that the player was never in', 
   const [inRun, other] = withSavedLayouts([hatch, cave], found);
   expect(inRun).toMatchObject({ id: 'hatch', interior: 'empty' });
   expect(inRun?.layouts).toBeUndefined();
-  expect(inRun?.description).toBeUndefined();
+  expect(inRun?.facts).toBeUndefined();
   expect(other).toBe(cave);
 });
 

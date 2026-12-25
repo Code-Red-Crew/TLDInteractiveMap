@@ -42,7 +42,47 @@
           "id": "food-7817-6595",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 91,
           "y": 109
@@ -51,7 +91,13 @@
           "id": "stone-7812-6601",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, they do not come back.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2
+            }
+          ],
           "x": 83,
           "y": 70
         },

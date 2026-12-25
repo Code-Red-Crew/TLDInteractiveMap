@@ -34,7 +34,13 @@
           "id": "ammunition-11106-9739",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 75,
@@ -48,7 +54,13 @@
           "id": "ammunition-11186-9771",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 94,
@@ -98,7 +110,44 @@
           "id": "clothing-11102-9753",
           "type": "clothing",
           "name": "Sweater",
-          "description": "1 of: Down Vest, Fleece Cowl, Hoodie, Light Shell, Sport Vest, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater, Windbreaker, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Fleece Cowl"
+                },
+                {
+                  "name": "Hoodie"
+                },
+                {
+                  "name": "Light Shell"
+                },
+                {
+                  "name": "Sport Vest"
+                },
+                {
+                  "name": "Sweatshirt"
+                },
+                {
+                  "name": "Thick Wool Sweater"
+                },
+                {
+                  "name": "Thin Wool Sweater"
+                },
+                {
+                  "name": "Windbreaker"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "x": 206,
           "y": 141
         },
@@ -106,7 +155,12 @@
           "id": "coal-11204-9769",
           "type": "coal",
           "name": "Coal",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "740d2564",
@@ -127,7 +181,12 @@
           "id": "coal-11125-9750",
           "type": "coal",
           "name": "Coal",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "740d2564",
@@ -148,7 +207,12 @@
           "id": "coal-11164-9777",
           "type": "coal",
           "name": "Coal",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "740d2564",
@@ -256,7 +320,20 @@
           "id": "fire-and-light-11129-9752",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 334,
           "y": 187
@@ -374,7 +451,23 @@
           "id": "supplies-11171-9763",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 553,
           "y": 194
@@ -409,7 +502,23 @@
           "id": "supplies-11156-9776",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 499,
           "y": 112
@@ -418,7 +527,26 @@
           "id": "supplies-11160-9784",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 530,
           "y": 81
@@ -472,7 +600,13 @@
           "id": "wood-11132-9776",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 96,
             "voyageur": 92,

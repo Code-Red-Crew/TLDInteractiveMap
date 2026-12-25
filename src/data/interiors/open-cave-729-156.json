@@ -32,7 +32,13 @@
           "id": "fire-and-light-7493-1542",
           "type": "fire-and-light",
           "name": "Flare",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 94,

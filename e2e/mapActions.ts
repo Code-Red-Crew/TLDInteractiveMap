@@ -10,11 +10,15 @@ export const modeTab = (page: Page, mode: ModeFilter) =>
     exact: true,
   });
 
-/** The found mark of the open card, once the map stands still: it glides to a card that opens, and a click could miss. */
+/** Waits until the map stands still: it glides to a card that opens, and a click on the card could miss. */
+export const mapStandsStill = (page: Page) =>
+  expect(page.locator('.leaflet-pan-anim')).toHaveCount(0);
+
+/** The found mark of the open card, once it can be clicked. */
 export async function foundMark(page: Page) {
   const mark = page.getByRole('checkbox', { name: text.marker.found, exact: true });
   await expect(mark).toBeVisible();
-  await expect(page.locator('.leaflet-pan-anim')).toHaveCount(0);
+  await mapStandsStill(page);
   return mark;
 }
 

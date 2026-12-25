@@ -22,7 +22,12 @@
           "id": "ammunition-968-m4494",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -77,7 +82,22 @@
           "id": "breakdown-963-m4481",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 245,
           "y": 211
         },
@@ -85,7 +105,22 @@
           "id": "breakdown-969-m4457",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 221,
           "y": 93
         },
@@ -93,7 +128,32 @@
           "id": "clothing-966-m4496",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 288,
           "y": 275
@@ -144,7 +204,26 @@
           "id": "food-940-m4438",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 51,
           "y": 65
@@ -191,7 +270,12 @@
           "id": "ammunition-984-m4556",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 956,
           "y": 514
@@ -217,7 +301,22 @@
           "id": "breakdown-902-m4561",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 595,
           "y": 713
         },
@@ -225,7 +324,21 @@
           "id": "breakdown-938-m4575",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 785,
           "y": 698
         },
@@ -233,7 +346,18 @@
           "id": "breakdown-887-m4543",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 490,
           "y": 659
         },
@@ -241,7 +365,22 @@
           "id": "breakdown-971-m4580",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 945,
           "y": 651
         },
@@ -249,7 +388,22 @@
           "id": "breakdown-906-m4530",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 547,
           "y": 565
         },
@@ -257,7 +411,22 @@
           "id": "breakdown-953-m4550",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal. Needs a tool. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 802,
           "y": 553
         },
@@ -265,7 +434,18 @@
           "id": "breakdown-957-m4544",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 808,
           "y": 515
         },
@@ -273,7 +453,22 @@
           "id": "breakdown-846-m4483",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 177,
           "y": 478
         },
@@ -281,7 +476,21 @@
           "id": "breakdown-836-m4478",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 119,
           "y": 477
         },
@@ -289,7 +498,18 @@
           "id": "breakdown-831-m4475",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 90,
           "y": 470
         },
@@ -297,7 +517,17 @@
           "id": "breakdown-992-m4539",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 955,
           "y": 422
         },
@@ -305,7 +535,26 @@
           "id": "breakdown-992-m4538",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 954,
           "y": 415
         },
@@ -313,7 +562,17 @@
           "id": "breakdown-969-m4521",
           "type": "breakdown",
           "name": "Cloth",
-          "description": "Gives 4 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 814,
           "y": 385
         },
@@ -321,7 +580,22 @@
           "id": "breakdown-973-m4520",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 830,
           "y": 373
         },
@@ -329,7 +603,22 @@
           "id": "breakdown-979-m4505",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 826,
           "y": 297
         },
@@ -337,7 +626,22 @@
           "id": "breakdown-990-m4508",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 882,
           "y": 283
         },
@@ -345,7 +649,17 @@
           "id": "breakdown-966-m4467",
           "type": "breakdown",
           "name": "Cloth",
-          "description": "Gives 5 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 5
+                }
+              ]
+            }
+          ],
           "x": 685,
           "y": 148
         },
@@ -373,7 +687,12 @@
           "id": "container-924-m4571",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-477b0b",
           "x": 718,
           "y": 708
@@ -382,7 +701,12 @@
           "id": "container-932-m4573",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-477b0b",
           "x": 756,
           "y": 702
@@ -391,7 +715,12 @@
           "id": "container-976-m4573",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-477b0b",
           "x": 955,
           "y": 606
@@ -400,7 +729,12 @@
           "id": "container-979-m4566",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-477b0b",
           "x": 955,
           "y": 572
@@ -446,7 +780,12 @@
           "id": "container-916-m4524",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-5b574e",
           "x": 579,
           "y": 513
@@ -496,7 +835,29 @@
           "id": "container-869-m4442",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here. Always holds: Wires. Always holds: 2 Replacement Fuse.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Wires"
+                }
+              ]
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Replacement Fuse",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "loot": "tool-chest-drawer-b78ac5",
           "x": 192,
           "y": 242
@@ -537,7 +898,20 @@
           "id": "food-885-m4547",
           "type": "food",
           "name": "Hot drink",
-          "description": "1 of: Cup of Coffee, Cup of Herbal Tea.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Cup of Herbal Tea"
+                }
+              ]
+            }
+          ],
           "chance": 25,
           "x": 491,
           "y": 683
@@ -546,7 +920,38 @@
           "id": "food-843-m4484",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 166,
           "y": 486
@@ -555,7 +960,29 @@
           "id": "food-845-m4483",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 170,
           "y": 477
@@ -564,7 +991,12 @@
           "id": "food-847-m4484",
           "type": "food",
           "name": "Pinnacle Peaches",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["interloper", "misery"],
           "random": {
             "kind": "spots",
@@ -582,7 +1014,23 @@
           "id": "food-1003-m4473",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 867,
           "y": 96
@@ -605,7 +1053,20 @@
           "id": "supplies-955-m4552",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 816,
           "y": 556
@@ -642,7 +1103,12 @@
           "id": "supplies-828-m4471",
           "type": "supplies",
           "name": "Replacement Fuse",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "96f35704",
@@ -722,7 +1188,12 @@
           "id": "supplies-908-m4451",
           "type": "supplies",
           "name": "Scrap Metal",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 390,
           "y": 201
         },
@@ -781,7 +1252,29 @@
           "id": "transmitter-858-m4438",
           "type": "transmitter",
           "name": "Transmitter",
-          "description": "Broken until it is repaired. Needs: 1 Battery, 2 Wires, 3 Fuses, 5 Metal Parts.",
+          "facts": [
+            {
+              "kind": "repair",
+              "items": [
+                {
+                  "name": "Battery",
+                  "count": 1
+                },
+                {
+                  "name": "Wires",
+                  "count": 2
+                },
+                {
+                  "name": "Fuses",
+                  "count": 3
+                },
+                {
+                  "name": "Metal Parts",
+                  "count": 5
+                }
+              ]
+            }
+          ],
           "x": 135,
           "y": 246
         }

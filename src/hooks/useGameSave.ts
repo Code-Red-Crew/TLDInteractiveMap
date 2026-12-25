@@ -15,6 +15,7 @@ import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSa
 import { sameBytes } from '../utils/sameBytes';
 import { savedLayouts, withSavedLayouts, type SavedLayouts } from '../utils/savedLayouts';
 import { savedSpots } from '../utils/savedSpots';
+import { isUnnamed } from '../utils/runs';
 import { isLaterInRun, takenThings } from '../utils/takenThings';
 import { scatteredPieces, withPieces } from '../utils/scatteredPieces';
 import { unusedName } from '../utils/unusedName';
@@ -207,7 +208,7 @@ export function useGameSave(
       });
   }, [runId, show]);
 
-  const isLinked = run.saveSeed !== undefined && run.name !== text.runs.firstName;
+  const isLinked = run.saveSeed !== undefined && !isUnnamed(run);
   useEffect(() => {
     // Its save was opened before runs were linked to saves. This also stores the first run, which has no lasting id before.
     if (save && !isLinked) linkRun(runId, save);

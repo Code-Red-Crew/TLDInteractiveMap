@@ -85,7 +85,12 @@
           "id": "wood-m4427-m2942",
           "type": "stick",
           "name": "Stick",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 516,
           "y": 1362
         },
@@ -93,7 +98,14 @@
           "id": "stone-m4466-m3148",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 318,
           "y": 2390
         },
@@ -101,7 +113,14 @@
           "id": "supplies-m4418-m2899",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "x": 559,
           "y": 1145
         },

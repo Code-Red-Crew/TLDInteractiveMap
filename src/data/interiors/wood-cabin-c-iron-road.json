@@ -29,7 +29,12 @@
           "id": "ammunition-m13-23",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 263,
           "y": 106
@@ -45,7 +50,18 @@
           "id": "breakdown-m16-m36",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 252,
           "y": 402
         },
@@ -53,7 +69,17 @@
           "id": "breakdown-13-m36",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 396,
           "y": 402
         },
@@ -61,7 +87,17 @@
           "id": "breakdown-m14-m36",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 261,
           "y": 401
         },
@@ -69,7 +105,18 @@
           "id": "breakdown-m18-m21",
           "type": "breakdown",
           "name": "Old Bedroll",
-          "description": "Gives 6 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 240,
           "y": 327
         },
@@ -77,7 +124,18 @@
           "id": "breakdown-18-m21",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 422,
           "y": 325
         },
@@ -85,7 +143,21 @@
           "id": "breakdown-m49-m19",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 86,
           "y": 316
         },
@@ -93,7 +165,18 @@
           "id": "breakdown-m27-m17",
           "type": "breakdown",
           "name": "Metal Pail",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 197,
           "y": 306
         },
@@ -101,7 +184,21 @@
           "id": "breakdown-21-m15",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 434,
           "y": 297
         },
@@ -109,7 +206,17 @@
           "id": "breakdown-9-m5",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 4 Cedar Firewood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cedar Firewood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 377,
           "y": 245
         },
@@ -117,7 +224,22 @@
           "id": "breakdown-m12-0",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 270,
           "y": 218
         },
@@ -125,7 +247,17 @@
           "id": "breakdown-m15-4",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 4 Cedar Firewood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cedar Firewood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 256,
           "y": 201
         },
@@ -133,7 +265,18 @@
           "id": "breakdown-m47-8",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 93,
           "y": 181
         },
@@ -141,7 +284,17 @@
           "id": "breakdown-m26-9",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 198,
           "y": 177
         },
@@ -149,7 +302,18 @@
           "id": "breakdown-m26-9-2",
           "type": "breakdown",
           "name": "Cabinet",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 201,
           "y": 175
         },
@@ -157,7 +321,18 @@
           "id": "breakdown-0-18",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 330,
           "y": 130
         },
@@ -165,7 +340,18 @@
           "id": "breakdown-m15-18",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 6 Fir Firewood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Fir Firewood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 257,
           "y": 130
         },
@@ -173,7 +359,18 @@
           "id": "breakdown-m22-19",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Fir Firewood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Fir Firewood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 220,
           "y": 124
         },
@@ -181,7 +378,21 @@
           "id": "breakdown-21-25",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 434,
           "y": 95
         },
@@ -189,7 +400,17 @@
           "id": "breakdown-m15-32",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 4 Cedar Firewood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cedar Firewood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 253,
           "y": 62
         },
@@ -197,7 +418,17 @@
           "id": "breakdown-19-36",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 425,
           "y": 41
         },
@@ -205,7 +436,21 @@
           "id": "breakdown-m16-38",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 249,
           "y": 28
         },
@@ -251,7 +496,23 @@
           "id": "clothing-17-6",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Cotton Toque, Driving Gloves, Wool Mittens.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 416,
           "y": 189
@@ -260,7 +521,26 @@
           "id": "clothing-m26-10",
           "type": "clothing",
           "name": "Sweater",
-          "description": "1 of: Cowichan Sweater, Fisherman's Sweater, Thick Wool Sweater, Thin Wool Sweater.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cowichan Sweater"
+                },
+                {
+                  "name": "Fisherman's Sweater"
+                },
+                {
+                  "name": "Thick Wool Sweater"
+                },
+                {
+                  "name": "Thin Wool Sweater"
+                }
+              ]
+            }
+          ],
           "x": 198,
           "y": 168
         },
@@ -309,7 +589,7 @@
         {
           "id": "container-18-18",
           "type": "container",
-          "name": "Trunk",
+          "name": "Steamer Trunk",
           "loot": "wardrobeouter-vintage-49a6a4",
           "x": 418,
           "y": 130
@@ -344,7 +624,28 @@
           "id": "fire-and-light-m47-m19",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Lantern Fuel, Vintage Accelerant, Wood Matches. Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Vintage Accelerant"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": 94,
           "x": 96,
           "y": 314
@@ -391,7 +692,23 @@
           "id": "food-m14-m36",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Canned Whale Meat, Pork and Beans, Sunshine Canned Peaches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Canned Whale Meat"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Sunshine Canned Peaches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 262,
           "y": 398
@@ -400,7 +717,23 @@
           "id": "food-m17-9",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Choco-King Candy Bar, Farm Fresh Dried Beef, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Choco-King Candy Bar"
+                },
+                {
+                  "name": "Farm Fresh Dried Beef"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 243,
           "y": 174
         },
@@ -408,7 +741,20 @@
           "id": "food-m36-15",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Choco-King Candy Bar, Farm Fresh Dried Beef.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Choco-King Candy Bar"
+                },
+                {
+                  "name": "Farm Fresh Dried Beef"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 148,
           "y": 145
@@ -417,7 +763,23 @@
           "id": "medicine-m19-m37",
           "type": "medicine",
           "name": "Medicine",
-          "description": "1 of: Can Opener, Magnifying Lens, Sewing Kit.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Can Opener"
+                },
+                {
+                  "name": "Magnifying Lens"
+                },
+                {
+                  "name": "Sewing Kit"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 236,
           "y": 405
@@ -426,7 +788,20 @@
           "id": "medicine-m38-18",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Fever-Fix Painkiller, Vintage Antibiotics.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Fever-Fix Painkiller"
+                },
+                {
+                  "name": "Vintage Antibiotics"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 141,
           "y": 132

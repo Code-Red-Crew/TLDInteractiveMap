@@ -47,7 +47,12 @@
           "id": "container-15976-3021",
           "type": "container",
           "name": "Locker",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
           "loot": "first-aid-kit-a149e4",
           "x": 509,
           "y": 363
@@ -56,7 +61,12 @@
           "id": "container-15986-3025",
           "type": "container",
           "name": "Locker",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "vehicle-glove-box-a06119",
           "x": 588,
           "y": 344
@@ -107,7 +117,26 @@
           "id": "medicine-16004-3026",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Emergency Stim, Go! Energy Drink, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Emergency Stim"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "x": 655,
           "y": 357
         }
