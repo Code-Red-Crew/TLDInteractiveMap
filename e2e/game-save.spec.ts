@@ -96,7 +96,9 @@ test('stones are shown where they lie, until they are picked up', async ({ page 
   await expectMarkers(page, region.markers.length + 1);
   // By link: on a phone the two are one group.
   await page.goto(selectionSearch(region.id, 'flat-stones~200~0'));
-  await expect(page.locator('.marker-details')).toContainText(text.save.states[SpotState.Here]);
+  await expect(page.locator('.marker-details')).toContainText(text.marker.found);
+  // That it is on the map says that it is there.
+  await expect(page.locator('.save-text')).toHaveCount(0);
   await page.keyboard.press('Escape');
 
   await openWith([40], text.save.chooseAgain, text.save.counts(5, 0));
