@@ -281,6 +281,17 @@ test('says where saves are, and that only dragging keeps the map up to date', as
   await expect(panel(page)).toContainText(text.save.dropNow);
 });
 
+test('a building is known before the player was outdoors in the region', async ({ page }) => {
+  await inSidebar(page, async () => {
+    // Both caves lead there. The bedroll is gone.
+    await openSave(page, sampleSave({ buildings: { SampleHollow: {} } }));
+    await expect(status(page)).toHaveText(text.save.onlyInside(region.name, 0, 2));
+  });
+  await expectMarkers(page, region.markers.length);
+  await page.goto(selectionSearch(region.id, 'hillside-cave'));
+  await expect(page.locator('.leaflet-popup-content')).toContainText(text.interior.contents(2, 1));
+});
+
 test('a region that the player was never in stays as it is', async ({ page }) => {
   await inSidebar(page, async () => {
     await openSave(page, sampleSave({}));

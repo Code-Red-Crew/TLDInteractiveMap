@@ -347,6 +347,9 @@ export const en = {
     counts: (here: number, missing: number) =>
       `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
     loading: 'Reading your save…',
+    /** The player went straight into a building, for example with a boat. */
+    onlyInside: (region: string, here: number, missing: number) =>
+      `You have not been outdoors in ${region} in this run yet, so this is only about what is inside: ${here} markers confirmed, ${missing} not there.`,
     notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
     hideMissing: 'Hide what is not there',
     markEmpty: (count: number) => `Mark empty containers (${count})`,
