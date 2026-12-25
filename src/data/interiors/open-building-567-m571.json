@@ -72,6 +72,14 @@
           "y": 381
         },
         {
+          "id": "breakdown-5735-m5729",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "description": "Gives 3 Tinder Plug.",
+          "x": 595,
+          "y": 358
+        },
+        {
           "id": "breakdown-5703-m5720",
           "type": "breakdown",
           "name": "Cardboard Box",
@@ -94,6 +102,14 @@
           "description": "Gives 2 Scrap Metal. Needs a tool.",
           "x": 143,
           "y": 115
+        },
+        {
+          "id": "breakdown-5729-m5677",
+          "type": "breakdown",
+          "name": "Pallet",
+          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "x": 573,
+          "y": 98
         },
         {
           "id": "breakdown-5678-m5675",
@@ -131,7 +147,7 @@
           "id": "container-5654-m5756",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "description": "2 of them here.",
           "loot": "tool-chest-drawer-9b5ccb",
           "x": 187,
           "y": 480
@@ -220,8 +236,8 @@
           "id": "container-5657-m5675",
           "type": "container",
           "name": "Locker",
-          "description": "3 of them here. Always holds: Tomato Soup. Always holds: Windbreaker. Always holds: Windbreaker.",
-          "loot": "locker-ea15d8",
+          "description": "2 of them here. Always holds: Tomato Soup. Always holds: Windbreaker.",
+          "loot": "locker-3ebfd7",
           "x": 215,
           "y": 78
         },
@@ -416,9 +432,9 @@
           "id": "food-5650-m5752",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle. Up to 3 of them here.",
+          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle. Up to 2 of them here.",
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "chance": 98,
+          "chance": 94,
           "x": 165,
           "y": 460
         },
@@ -1124,6 +1140,27 @@
           },
           "x": 141,
           "y": 66
+        },
+        {
+          "id": "wood-5736-m5708",
+          "type": "wood",
+          "name": "Firewood",
+          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "random": {
+            "kind": "layouts",
+            "group": "cb2d5750",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 601,
+          "y": 256
         },
         {
           "id": "wood-5728-m5702",

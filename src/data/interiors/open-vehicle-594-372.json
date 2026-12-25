@@ -13,6 +13,24 @@
       "stairs": [],
       "markers": [
         {
+          "id": "archery-5947-3712",
+          "type": "archery",
+          "name": "Sport Bow",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "60d6bac8",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 296,
+          "y": 476
+        },
+        {
           "id": "bed-5943-3724",
           "type": "bed",
           "name": "Bed",
@@ -29,12 +47,40 @@
           "y": 441
         },
         {
+          "id": "container-5964-3714",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "spots",
+            "group": "da1c45cd",
+            "of": 7,
+            "counts": {
+              "pilgrim": 6,
+              "voyageur": 5,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "metal-box-f44135",
+          "x": 380,
+          "y": 495
+        },
+        {
           "id": "container-5939-3715",
           "type": "container",
           "name": "Hatch",
           "loot": "vehicle-trunk-59df50",
           "x": 244,
           "y": 473
+        },
+        {
+          "id": "container-5934-3726",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-trunk-59df50",
+          "x": 243,
+          "y": 407
         },
         {
           "id": "corpse-5931-3689",

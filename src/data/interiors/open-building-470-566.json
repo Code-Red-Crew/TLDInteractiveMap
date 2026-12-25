@@ -7,11 +7,29 @@
       "kind": "ground",
       "plan": {
         "src": "interiors/open-building-470-566/ground.svg",
-        "width": 299,
-        "height": 338
+        "width": 300,
+        "height": 360
       },
       "stairs": [],
       "markers": [
+        {
+          "id": "ammunition-4716-5628",
+          "type": "ammunition",
+          "name": "Rifle Cartridge",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "d0272d69",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 220,
+          "y": 343
+        },
         {
           "id": "container-4685-5662",
           "type": "container",
@@ -29,8 +47,8 @@
             }
           },
           "loot": "food-box-75e78b",
-          "x": 69,
-          "y": 172
+          "x": 70,
+          "y": 173
         },
         {
           "id": "food-4682-5688",
@@ -48,8 +66,8 @@
               "interloper": 1
             }
           },
-          "x": 55,
-          "y": 38
+          "x": 54,
+          "y": 39
         },
         {
           "id": "hatchet-4690-5673",
@@ -73,15 +91,15 @@
           "id": "wood-4684-5679",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "x": 64,
-          "y": 84
+          "x": 63,
+          "y": 85
         },
         {
           "id": "wood-4690-5681",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "x": 94,
-          "y": 74
+          "x": 93,
+          "y": 75
         }
       ]
     }

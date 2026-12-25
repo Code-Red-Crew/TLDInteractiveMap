@@ -34,6 +34,19 @@
       "y": 2774
     },
     {
+      "id": "ammunition-299-357",
+      "type": "ammunition",
+      "name": "Revolver Shell Casing",
+      "modes": ["pilgrim", "voyageur", "stalker"],
+      "chance": {
+        "pilgrim": 70,
+        "voyageur": 63,
+        "stalker": 42
+      },
+      "x": 2582,
+      "y": 1140
+    },
+    {
       "id": "ammunition-673-425",
       "type": "ammunition",
       "name": "Revolver Shell Casing",
@@ -287,13 +300,6 @@
       "chance": 17,
       "x": 2015,
       "y": 1502
-    },
-    {
-      "id": "bed-20-m257",
-      "type": "bed",
-      "name": "Bed in a vehicle",
-      "x": 2121,
-      "y": 2153
     },
     {
       "id": "bed-m770-m220",
@@ -4104,14 +4110,6 @@
       "y": 2717
     },
     {
-      "id": "container-m448-m576",
-      "type": "container",
-      "name": "Coal Bin",
-      "loot": "coal-bin-4c195d",
-      "x": 1350,
-      "y": 2679
-    },
-    {
       "id": "container-m351-m511",
       "type": "container",
       "name": "Backpack",
@@ -4134,14 +4132,6 @@
       "loot": "plastic-box-cbe084",
       "x": 1293,
       "y": 2535
-    },
-    {
-      "id": "container-m235-m383",
-      "type": "container",
-      "name": "Trunk",
-      "loot": "vehicle-trunk-coastal-a9da43",
-      "x": 1701,
-      "y": 2362
     },
     {
       "id": "container-m192-m363",
@@ -4224,22 +4214,6 @@
       "loot": "back-pack-42947c",
       "x": 2887,
       "y": 1901
-    },
-    {
-      "id": "container-m1034-101",
-      "type": "container",
-      "name": "Backpack",
-      "loot": "back-pack-coastal-7923fa",
-      "x": 381,
-      "y": 1562
-    },
-    {
-      "id": "container-m1034-103",
-      "type": "container",
-      "name": "Lock Box",
-      "description": "Always holds: 3 Noisemaker, Revolver Ammunition (only in Pilgrim, Voyageur, Stalker).",
-      "x": 382,
-      "y": 1559
     },
     {
       "id": "container-197-264",
@@ -4346,26 +4320,6 @@
       "loot": "human-corpse-e72580",
       "x": 1535,
       "y": 2776
-    },
-    {
-      "id": "corpse-m448-m575",
-      "type": "corpse",
-      "name": "Corpse",
-      "random": {
-        "kind": "spots",
-        "group": "2716193d",
-        "of": 6,
-        "counts": {
-          "pilgrim": 4,
-          "voyageur": 3,
-          "stalker": 3,
-          "interloper": 2,
-          "misery": 2
-        }
-      },
-      "loot": "human-corpse-a1bb61",
-      "x": 1349,
-      "y": 2678
     },
     {
       "id": "corpse-m412-m560",
@@ -4806,29 +4760,6 @@
       },
       "x": 1444,
       "y": 2717
-    },
-    {
-      "id": "fire-and-light-m448-m575",
-      "type": "fire-and-light",
-      "name": "Cardboard Matches",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "spots",
-        "group": "372abf13",
-        "of": 19,
-        "counts": {
-          "pilgrim": 9,
-          "voyageur": 7,
-          "stalker": 5
-        }
-      },
-      "chance": {
-        "pilgrim": 29,
-        "voyageur": 23,
-        "stalker": 16
-      },
-      "x": 1349,
-      "y": 2678
     },
     {
       "id": "fire-and-light-m356-m540",
@@ -9495,6 +9426,26 @@
       },
       "x": 1331,
       "y": 2612
+    },
+    {
+      "id": "supplies-m415-m517",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "random": {
+        "kind": "spots",
+        "group": "2716193d",
+        "of": 6,
+        "counts": {
+          "pilgrim": 4,
+          "voyageur": 3,
+          "stalker": 3,
+          "interloper": 2,
+          "misery": 2
+        }
+      },
+      "x": 1404,
+      "y": 2583
     },
     {
       "id": "supplies-m317-m509",
