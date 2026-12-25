@@ -65,9 +65,9 @@
   margin-left: auto;
 }
 
-/* The Cyrillic letters are wider. */
-.world-sheet > header h2:lang(uk) {
-  max-width: 4.8em;
+/* Other languages have longer words. */
+:root:not(:lang(en)) .world-sheet > header h2 {
+  max-width: 5.1em;
 }
 
 .world-sheet header p {
@@ -76,7 +76,7 @@
 }
 
 .world-sheet header .select-field {
-  width: 11rem;
+  width: 13rem;
   margin: 0.75rem 0 0 auto;
   color: var(--card-ink);
 }

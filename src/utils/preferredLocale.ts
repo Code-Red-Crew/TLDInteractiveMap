@@ -1,6 +1,10 @@
+import { LANGUAGE_ALIASES } from '../constants/locale';
 import { Locale } from '../enums/Locale';
 
-const parts = (tag: string) => new Intl.Locale(tag).maximize();
+function parts(tag: string) {
+  const { language, script, region } = new Intl.Locale(tag).maximize();
+  return { language: LANGUAGE_ALIASES[language] ?? language, script, region };
+}
 
 /**
  * The language of the site that fits the browser best, by the player's list of languages: `uk-UA` gets `uk`. Of two

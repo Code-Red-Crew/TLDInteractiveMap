@@ -56,3 +56,15 @@ test('can be changed on the world map', async ({ page }) => {
   await choose(select(page, en.settings.language), languageNames[Locale.Ukrainian]);
   await expect(page.getByRole('heading', { name: uk.world.title })).toBeVisible();
 });
+
+for (const locale of Object.values(Locale)) {
+  test.describe(`for a browser in ${languageNames[locale]}`, () => {
+    test.use({ locale });
+
+    test('opens the world map without errors', async ({ page }) => {
+      await page.goto('./');
+      await expect(html(page)).toHaveAttribute('lang', locale);
+      await expect(page.getByRole('combobox')).toHaveText(languageNames[locale]);
+    });
+  });
+}

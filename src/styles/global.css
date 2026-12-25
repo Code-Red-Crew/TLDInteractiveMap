@@ -168,8 +168,15 @@ body {
 }
 
 /* The Cyrillic letters are wider. */
-:lang(uk) .region-name {
+:root:is(:lang(uk), :lang(ru)) {
   --word-room: 24rem;
+  --name-room: 25rem;
+}
+
+/* Each of these characters is as wide as it is high. */
+:root:is(:lang(ja), :lang(ko), :lang(zh)) {
+  --word-room: 14rem;
+  --name-room: 14rem;
 }
 
 .region-select > .select-menu:hover .region-change {
@@ -227,6 +234,12 @@ body {
   align-items: center;
   gap: 0.75rem;
   margin-top: -0.5rem;
+}
+
+/* In other languages the words can need a second line. */
+:root:not(:lang(en)) .run-select {
+  flex-wrap: wrap;
+  row-gap: 0;
 }
 
 .run-select .select-field {
@@ -2297,7 +2310,7 @@ dialog h2 {
     overflow: hidden;
     color: var(--text);
     /* Long names get smaller: some regions differ only in the number at the end. */
-    font: 800 min(1.9rem, 32rem / var(--letters)) / 1 var(--font-display);
+    font: 800 min(1.9rem, var(--name-room, 32rem) / var(--letters)) / 1 var(--font-display);
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;
