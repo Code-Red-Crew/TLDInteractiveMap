@@ -15,6 +15,7 @@ import { ShareProblem } from '../enums/ShareProblem';
 import { Expansion } from '../enums/Expansion';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import { legalText } from './legal';
+import { pagesText } from './pages';
 
 /** A number from the game, for the modes listed (none: every mode). */
 interface RandomCountText {
@@ -41,6 +42,7 @@ const unknownModes = (modes: readonly string[]) =>
 const bulletList = (items: readonly string[]) => items.map((item) => `• ${item}`).join('\n');
 
 export const en = {
+  pages: pagesText,
   app: {
     disclaimer: legalText.disclaimer,
     trademark: legalText.trademark,
@@ -305,6 +307,7 @@ export const en = {
     } satisfies Record<ShareProblem, string>,
   },
   settings: {
+    language: 'Language',
     iconSize: 'Icon size',
     iconSizes: {
       [IconSize.Small]: 'Small',

@@ -32,6 +32,7 @@ import { ConnectionsLine } from '../sidebar/ConnectionsLine';
 import { DrawingList } from '../sidebar/DrawingList';
 import { FoundProgress } from '../sidebar/FoundProgress';
 import { IconSizeSelect } from '../sidebar/IconSizeSelect';
+import { LanguageSelect } from '../sidebar/LanguageSelect';
 import { MapBrightnessSelect } from '../sidebar/MapBrightnessSelect';
 import { MapDetailsField } from '../sidebar/MapDetailsField';
 import { MarkerFilter } from '../sidebar/MarkerFilter';
@@ -74,7 +75,6 @@ import { useSettings } from '../../hooks/useSettings';
 import { useTypeFilter } from '../../hooks/useTypeFilter';
 import { useUrlSearch } from '../../hooks/useUrlSearch';
 import { text } from '../../text_resources';
-import { pagesText } from '../../text_resources/pages';
 import type { Editor } from '../../types/editor';
 import type { Highlight } from '../../types/highlight';
 import { containersInMode, containersWith, idsToHighlight } from '../../utils/containers';
@@ -122,7 +122,7 @@ interface RegionScreenProps {
 export function RegionScreen({ summary }: RegionScreenProps) {
   const progress = useProgress();
   const address = useUrlSearch();
-  const page = pagesText.region(summary.name, summary.markerCount);
+  const page = text.pages.region(summary.name, summary.markerCount);
   const { settings, changeSettings } = useSettings();
   const { hideFound, showRandom, hideMissing, markEmpty, showExpansion, showIronRoad } = settings;
   // The same set until one of its switches changes: new markers would move the map back to the open card.
@@ -572,6 +572,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             onChange={(mapBrightness) => changeSettings({ mapBrightness })}
           />
         </SidebarFold>
+        <LanguageSelect />
         <ActionLine
           question={text.feedback.question}
           action={text.feedback.open}
@@ -587,12 +588,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             description={page.description}
             places={
               region.places.length > 0
-                ? pagesText.places(region.places.map(({ name }) => name))
+                ? text.pages.places(region.places.map(({ name }) => name))
                 : undefined
             }
             links={regions.map((region) => ({
               href: `${import.meta.env.BASE_URL}${region.id}/`,
-              label: pagesText.regionLink(region.name),
+              label: text.pages.regionLink(region.name),
             }))}
           />
         </SidebarFold>

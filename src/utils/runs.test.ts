@@ -1,9 +1,17 @@
 import { expect, test } from 'vitest';
 import { ALL_MODES } from '../constants/modes';
-import { EXPLORE_RUN_ID } from '../constants/runs';
+import { EXPLORE_RUN_ID, OLD_FIRST_RUN_NAME } from '../constants/runs';
 import { createRun, firstProgress, progressSchema } from '../data/progress';
 import { SurvivalMode } from '../enums/SurvivalMode';
-import { activeRun, withoutRun, withRun, withRunChanged, withRunSelected } from './runs';
+import {
+  activeRun,
+  firstRun,
+  isUnnamed,
+  withoutRun,
+  withRun,
+  withRunChanged,
+  withRunSelected,
+} from './runs';
 
 const first = createRun('First', ALL_MODES, { lake: ['cabin'] });
 const second = createRun('Second', SurvivalMode.Interloper);
@@ -58,4 +66,11 @@ test.each([
   ['a newer version', { ...one, version: 2 }],
 ])('refuses %s', (_, data) => {
   expect(progressSchema.safeParse(data).success).toBe(false);
+});
+
+test('knows a run that the player did not name, in every language', () => {
+  expect(isUnnamed(firstRun('Моя гра'))).toBe(true);
+  expect(isUnnamed({ name: OLD_FIRST_RUN_NAME })).toBe(true);
+  expect(isUnnamed({ name: OLD_FIRST_RUN_NAME, hasDefaultName: false })).toBe(false);
+  expect(isUnnamed(createRun('Winter', ALL_MODES))).toBe(false);
 });

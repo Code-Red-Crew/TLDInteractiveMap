@@ -2,24 +2,15 @@ import 'leaflet/dist/leaflet.css';
 import './styles/global.css';
 import './styles/interiors.css';
 import './styles/world.css';
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App';
 import { ANALYTICS_SCRIPT_URL, ANALYTICS_TOKEN } from './constants/analytics';
-import { WelcomeDialog } from './components/app/WelcomeDialog';
-import { regions } from './data/regions';
+import { DEFAULT_LOCALE } from './constants/locale';
+import { savedSettings } from './hooks/useSettings';
+import { loadLocale, locale } from './text_resources';
 import { analyticsSettings } from './utils/analytics';
-import { regionPageSearch } from './utils/selection';
+import { preferredLocale } from './utils/preferredLocale';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
-
-// From the page of a region to the usual address, so links that players copy stay the same.
-const regionSearch = regionPageSearch(window.location, regions);
-if (regionSearch) {
-  const address = import.meta.env.BASE_URL + regionSearch + window.location.hash;
-  window.history.replaceState(null, '', address);
-}
 
 const analytics = analyticsSettings(window.location.href, ANALYTICS_TOKEN);
 if (analytics) {
@@ -30,9 +21,15 @@ if (analytics) {
   document.head.append(script);
 }
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-    <WelcomeDialog />
-  </StrictMode>,
-);
+try {
+  await loadLocale(
+    savedSettings().locale ?? preferredLocale(navigator.languages) ?? DEFAULT_LOCALE,
+  );
+} catch (error) {
+  // The map in English is better than none.
+  console.error(error);
+}
+document.documentElement.lang = locale;
+
+const { startApp } = await import('./startApp');
+startApp(root);

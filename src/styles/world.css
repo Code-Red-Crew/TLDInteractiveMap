@@ -65,9 +65,20 @@
   margin-left: auto;
 }
 
+/* The Cyrillic letters are wider. */
+.world-sheet > header h2:lang(uk) {
+  max-width: 4.8em;
+}
+
 .world-sheet header p {
   margin: 0.6rem 0 0;
   font: 500 0.85rem var(--font-mono);
+}
+
+.world-sheet header .select-field {
+  width: 11rem;
+  margin: 0.75rem 0 0 auto;
+  color: var(--card-ink);
 }
 
 .world-frame {
@@ -287,6 +298,10 @@
 
   .world-sheet > header h2 {
     max-width: none;
+  }
+
+  .world-sheet header .select-field {
+    margin-left: 0;
   }
 
   /* Wide enough to read the names; the frame scrolls sideways. */
