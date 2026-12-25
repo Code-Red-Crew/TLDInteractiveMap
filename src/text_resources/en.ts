@@ -8,16 +8,32 @@ import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
+import { SaveProblem } from '../enums/SaveProblem';
+import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
 import { ShareProblem } from '../enums/ShareProblem';
+import { Expansion } from '../enums/Expansion';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { FactKind } from '../enums/FactKind';
+import { MarkerNote } from '../enums/MarkerNote';
+import { SURVIVAL_MODES } from '../constants/modes';
+import type { FactItem } from '../data/factSchema';
+import type { FactTexts } from '../types/factTexts';
+import { bulletList, percentRange, twoDigits } from './formats';
 import { legalText } from './legal';
+import { pagesText } from './pages';
 
 /** A number from the game, for the modes listed (none: every mode). */
 interface RandomCountText {
   count: number;
   modes: readonly string[];
 }
+
+/** "11% in Pilgrim; 22% in Misery" */
+const percentList = (percents: readonly RandomCountText[]) =>
+  percents
+    .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
+    .join('; ');
 
 const countList = (counts: readonly RandomCountText[]) =>
   counts
@@ -29,7 +45,47 @@ const countList = (counts: readonly RandomCountText[]) =>
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
 
+const modeNames = {
+  [SurvivalMode.Pilgrim]: 'Pilgrim',
+  [SurvivalMode.Voyageur]: 'Voyageur',
+  [SurvivalMode.Stalker]: 'Stalker',
+  [SurvivalMode.Interloper]: 'Interloper',
+  [SurvivalMode.Misery]: 'Misery',
+} satisfies Record<SurvivalMode, string>;
+
+const markerNotes = {
+  [MarkerNote.Combination]: 'Opens with a combination.',
+  [MarkerNote.UnsafeWater]: 'Holds water that has to be boiled or purified.',
+  [MarkerNote.CheatDeath]: 'Belongs to the Cheat Death option of the game.',
+  [MarkerNote.Keypad]: 'Opens a lock with a code.',
+  [MarkerNote.Trader]: 'Call the trader here to swap things.',
+  [MarkerNote.TradeBox]: 'Things swapped with the trader are left and picked up here.',
+  [MarkerNote.AuroraScreen]: 'Its screen works during an aurora.',
+  [MarkerNote.Boat]:
+    'A boat to another island. To cast off, pick up Wax Cylinder 01 beside it and fill its supplies. Cure your afflictions first.',
+  [MarkerNote.TaleBunker]: 'Hidden under the snow until a tale of the expansion leads to it.',
+  [MarkerNote.SupplyCache]:
+    'Buried in the snow. The handheld shortwave radio leads to it once a transmitter in range works.',
+  [MarkerNote.Vista]: 'Vista: reveals part of the in-game map.',
+  [MarkerNote.WeakIce]: 'The ice here can break under a player.',
+  [MarkerNote.LargeWashedUp]: 'A place where the sea can leave something large.',
+  [MarkerNote.SteamTrain]: 'The train that you can drive. It runs on water and whale oil.',
+} satisfies Record<MarkerNote, string>;
+
+const modeList = (modes: readonly SurvivalMode[]) =>
+  modes.map((mode) => modeNames[mode]).join(', ');
+
+/** "2", or "1-3" */
+const range = ([low, high]: readonly [number, number]) => (low === high ? low : `${low}-${high}`);
+
+const heldItem = ({ name, count, modes }: FactItem) =>
+  `${count ? `${count} ` : ''}${name}${modes ? ` (only in ${modeList(modes)})` : ''}`;
+
+const countInModes = ({ count, modes }: { count: number; modes: readonly SurvivalMode[] }) =>
+  `${count} in ${modeList(modes)}`;
+
 export const en = {
+  pages: pagesText,
   app: {
     disclaimer: legalText.disclaimer,
     trademark: legalText.trademark,
@@ -57,8 +113,7 @@ export const en = {
     // The page says the same before this file has loaded: see index.html.
     loading: 'Loading the map…',
     loadingDetails: 'Loading details…',
-    loadFailed:
-      'The map could not be loaded. Check your connection, then reload the page. Without internet, only saved maps open.',
+    loadFailed: 'The map could not be loaded. Check your connection, then reload the page.',
     markerCount: (markers: number) =>
       `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
     markerGroup: (type: string, markers: number) => `${type}: ${markers} here, zoom in`,
@@ -86,8 +141,8 @@ export const en = {
       [FilterPreset.Hunting]: 'Hunting',
       [FilterPreset.Gathering]: 'Gathering',
     } satisfies Record<FilterPreset, string>,
-    showRandom: 'Random spots',
-    showExpansion: 'Far Territory expansion',
+    showRandom: 'May not be there',
+    showExpansion: (name: string) => `${name} expansion`,
     mapKey: 'Drawn on the map',
     mapKeySamples: {
       [MapFeature.Height]: 'Land, from low to high',
@@ -105,9 +160,13 @@ export const en = {
     ropeKey: 'Rope climbs: the arrow at the bottom points up the cliff',
     ropeInPlace: 'Rope in place',
     bringRope: 'No rope: bring your own',
-    randomHint: 'May not be there: the game leaves some of them out of each run.',
-    expansionHint: 'Added by the expansion. Turn this off if you only have the base game.',
+    randomHint: 'The game leaves some of these out of each run. Open one to see how likely it is.',
+    randomLootHint:
+      'Random loot: containers, corpses and spots where the items differ in each run. Open one to see what you can find there. With a "?" as well, the place itself may not be there.',
+    expansionHint: 'Added by the expansion. Turn this off if you do not have it.',
     showTypes: (group: string) => `Show types: ${group}`,
+    toggleSection: (title: string) => `Show or hide: ${title}`,
+    about: 'About this map',
     mode: 'Difficulty',
     allModes: 'All modes',
   },
@@ -116,8 +175,8 @@ export const en = {
     hint: 'Choose a region to open its map.',
     map: 'World map',
     way: 'Direct way',
-    passage: 'Through a cave, mine or dam',
-    note: 'Regions have their true size. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
+    passage: 'Through a cave, mine or dam, or by boat',
+    note: 'Regions have their true size, apart from Port Remnant and Anna Island, which are drawn smaller. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
   },
   connections: {
     title: 'Regions and exits',
@@ -145,15 +204,22 @@ export const en = {
     /** `item` is what was searched for, `where` the building and region. */
     containerDetail: (item: string, chance: string, where: readonly string[], isMaybe: boolean) =>
       [`${item} ${chance}`, ...where, ...(isMaybe ? ['may not be there'] : [])].join(', '),
+    /** Instead of a chance, when the player's save tells. */
+    inSave: 'in your save',
     inside: (building: string) => `inside ${building}`,
     indoorDetail: (type: string, building: string, region: string) =>
       `${type}, inside ${building}, ${region}`,
   },
   highlight: {
-    containers: (item: string, containers: number) =>
-      containers === 0
-        ? `${item}: no containers on this map`
-        : `${item}: ${containers} ${containers === 1 ? 'container' : 'containers'} can hold it`,
+    /** `known` are those that have it in the player's save, among all of them. */
+    containers: (item: string, containers: number, known = 0) => {
+      const places = (count: number) => `${count} ${count === 1 ? 'container' : 'containers'}`;
+      if (containers === 0) return `${item}: no containers on this map`;
+      if (known === 0) return `${item}: ${places(containers)} can hold it`;
+      const others = containers - known;
+      const inSave = `${item}: ${places(known)} with it in your save`;
+      return others === 0 ? inSave : `${inSave}, ${others} more can hold it`;
+    },
     /** `spots` are those that the game picks from. One can have several markers, or none on the map. */
     group: (name: string, markers: number, spots: number) =>
       `${name}: ${markers} markers in ${spots} possible spots`,
@@ -167,12 +233,42 @@ export const en = {
     dialogTitle: 'Your runs',
     close: 'Close',
     name: 'Name',
-    summary: (mode: string, found: number) => `${mode}, ${found} found`,
+    current: 'You are here',
+    summary: (mode: string, found: number, hasSave: boolean) =>
+      `${mode}, ${found} found${hasSave ? ', from a game save' : ''}`,
+    open: 'Open',
+    openNamed: (name: string) => `Open ${name}`,
+    edit: 'Edit',
+    editNamed: (name: string) => `Edit ${name}`,
+    save: 'Save',
+    cancel: 'Cancel',
     delete: 'Delete',
     deleteNamed: (name: string) => `Delete ${name}`,
-    confirmDelete: (name: string) => `Delete "${name}" and its progress? This cannot be undone.`,
+    confirmDelete: (name: string) =>
+      `Delete "${name}"? What you found, your notes and what you drew only for this run are lost. Your save in the game stays. This cannot be undone.`,
+    confirm: 'Yes, delete',
+    keep: 'Keep it',
     newRun: 'New run',
     create: 'Create run',
+  },
+  explore: {
+    name: 'Just explore',
+    hint: 'The whole map: nothing hidden by a save, in all difficulties. Your runs stay as they are.',
+  },
+  saveRun: {
+    titleNew: 'New run for your save',
+    titleKnown: 'This save already has a run',
+    /** The name in the game, and the file that the player chose. */
+    save: (name: string, fileName: string) =>
+      `"${name || fileName}"${name && fileName ? ` (file ${fileName})` : ''}`,
+    hint: (save: string) =>
+      `${save} gets a run of its own, which remembers the save and what you found.`,
+    question: (save: string) =>
+      `You opened ${save} before. Go on in its run, with what you found there, or start a new one?`,
+    switchTo: (run: string) => `Switch to ${run}`,
+    name: 'Name of the new run',
+    create: 'Create new run',
+    cancel: 'Cancel',
   },
   editor: {
     titles: {
@@ -253,6 +349,7 @@ export const en = {
     } satisfies Record<ShareProblem, string>,
   },
   settings: {
+    language: 'Language',
     iconSize: 'Icon size',
     iconSizes: {
       [IconSize.Small]: 'Small',
@@ -276,12 +373,95 @@ export const en = {
     open: 'send feedback',
     report: 'Report a mistake',
     title: 'Send feedback',
-    hint: 'Tell us about a mistake on the map, a problem with the site or an idea. The form opens on Google Forms in a new tab. You do not need an account.',
+    hint: 'Tell us about a mistake on the map or in a translation, a problem with the site or an idea. The form opens on Google Forms in a new tab. You do not need an account.',
     place: (names: readonly string[]) =>
       `The form starts with the place you have open, and you can change it: ${names.join(', ')}.`,
     privacy: 'Your runs, notes and own markers are not sent.',
     openForm: 'Open the form',
     offline: 'You are offline. Sending feedback needs internet: try again when you are connected.',
+  },
+  donation: {
+    question: 'Like the map?',
+    open: 'support it',
+    title: 'Support the map',
+    hint: 'The map is free and stays free. A donation is a voluntary thank-you to the fans who make it, and unlocks nothing. It does not go to Hinterland Studio.',
+    accepted: (coins: readonly string[], networks: readonly string[]) =>
+      `Accepted coins: ${coins.join(', ')}. Use one of these networks: ${networks.join(', ')}.`,
+    qrCode: 'QR code of the wallet address',
+    copy: 'Copy address',
+    copied: 'Copied. Compare the first and last characters after you paste it.',
+    copyFailed: 'Could not copy the address. Select the text instead.',
+    warning:
+      'Do not send on other networks, such as Tron or Solana: the coins may be lost. Payments cannot be taken back.',
+  },
+  save: {
+    title: 'Your game save',
+    open: 'Choose file (no auto-update)',
+    close: 'Close save',
+    hint: 'See what is really there in your own game. The file stays on your device.',
+    steps: {
+      folder: 'On Windows, open this folder in File Explorer:',
+      copyFolder: 'Copy folder',
+      folderCopied: 'Copied. Paste it into the address bar of File Explorer.',
+      folderCopyFailed: 'Could not copy the folder. Select the text instead.',
+      file: 'Find your save: sandbox1, sandbox2 and so on. The newest file is the game you played last.',
+      drag: 'Drag that file onto this page.',
+    },
+    dropTitle: 'Important: only drag and drop updates automatically',
+    dropHere:
+      'Drag the file here, and the map follows your game each time it saves. If you choose it with the button, you have to choose it again after every save.',
+    dropNow: 'Drop it anywhere on the page.',
+    isLive: 'Updates automatically while you play.',
+    isNotLive: 'Does not update automatically.',
+    savedAt: (time: Date) =>
+      `Saved by the game: ${time.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`,
+    file: (fileName: string) => `File: ${fileName}`,
+    refresh: 'Refresh save',
+    chooseAgain: 'Choose file again',
+    /** `mode` is left out for custom games. */
+    name: (name: string, mode: string | undefined) => [name, mode].filter(Boolean).join(', '),
+    counts: (here: number, missing: number) =>
+      `${here} markers confirmed, ${missing} not there. The save says nothing about the others.`,
+    loading: 'Reading your save…',
+    /** The player went straight into a building, for example with a boat. */
+    onlyInside: (region: string, here: number, missing: number) =>
+      `You have not been outdoors in ${region} in this run yet, so this is only about what is inside: ${here} markers confirmed, ${missing} not there.`,
+    notVisited: (region: string) => `You have not been in ${region} in this run yet.`,
+    hideMissing: 'Hide what is not there',
+    markEmpty: (count: number) => `Mark empty containers (${count})`,
+    neverInside:
+      'In your save: you have not been inside yet. The game decides what is there when you go in.',
+    layout: (name: string, wasInside: boolean) =>
+      `In your save: this one is ${name.charAt(0).toLowerCase()}${name.slice(1)}.${wasInside ? '' : ' You have not been inside yet, so what is there by chance is not known.'}`,
+    neverInsideHere:
+      'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
+    taken:
+      'This run belongs to your save and remembers it. What you take in the game is marked as found.',
+    onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',
+    problems: {
+      [SaveProblem.TooLarge]: 'This file is too large for a save.',
+      [SaveProblem.Unreadable]:
+        'This file could not be read as a save. Choose a file such as sandbox1, without an ending.',
+      [SaveProblem.NotLoaded]:
+        'The save could not be compared with the map. Check your connection, then reload the page.',
+    } satisfies Record<SaveProblem, string>,
+    /** Nothing for what is there: that it is on the map says so. */
+    states: {
+      [SpotState.Possible]:
+        'In your save: the game picked this spot, but it can still be empty by chance.',
+      [SpotState.LeftOut]: 'In your save: not in this run.',
+      [SpotState.Gone]: 'In your save: not here. It was taken or used up, or the game left it out.',
+    } satisfies Record<Exclude<SpotState, SpotState.Here>, string>,
+    lies: (items: readonly string[]) => `In your save:\n${bulletList(items)}`,
+    searched: (items: readonly string[]) =>
+      items.length > 0
+        ? `In your save: searched. Still inside:\n${bulletList(items)}`
+        : 'In your save: searched and empty.',
+    unsearched: (items: readonly string[]) =>
+      items.length > 0
+        ? `In your save: not searched yet. Inside:\n${bulletList(items)}`
+        : 'In your save: not searched yet, but empty.',
+    itemCount: (name: string, count: number) => (count > 1 ? `${count} ${name}` : name),
   },
   backup: {
     title: 'Backup',
@@ -300,9 +480,9 @@ export const en = {
   found: {
     progress: (found: number, total: number) => `Found: ${found} of ${total}`,
     /** Large figure for the eye, beside `ofTotal`. Screen readers get `progress`. */
-    bigCount: (found: number) => String(found).padStart(2, '0'),
+    bigCount: (found: number) => twoDigits(found),
     ofTotal: (total: number) => `/ ${total} found`,
-    shortCount: (found: number, total: number) => `${String(found).padStart(2, '0')}/${total}`,
+    shortCount: (found: number, total: number) => `${twoDigits(found)}/${total}`,
     hide: 'Hide found markers',
     reset: 'Reset',
     confirmReset: (place: string) => `Mark everything in ${place} as not found?`,
@@ -322,35 +502,87 @@ export const en = {
     linkCopyFailed: 'Could not copy. Use the address bar instead.',
     kind: (group: string, type: string) => `${group} · ${type}`,
     chance: (percents: readonly RandomCountText[]) =>
-      `Chance to be here: about ${percents
-        .map(({ count, modes }) => `${count}%${modes.length > 0 ? ` in ${modes.join(', ')}` : ''}`)
-        .join('; ')}.`,
-    onlyWithExpansion: 'Only with the Far Territory expansion.',
+      `Chance to be here: about ${percentList(percents)}.`,
+    onlyWithExpansion: (name: string) => `Only with the ${name} expansion.`,
     onlyInModes: (modes: string[]) => `Only in: ${modes.join(', ')}`,
     climb: (height: number, ledges: number) =>
       `Climb of ${height} m${ledges > 0 ? `, with ${ledges} ${ledges === 1 ? 'ledge' : 'ledges'} partway` : ''}.`,
     bringRope: 'No rope here when the game starts: bring a climbing rope for the anchor.',
     climbBottom: (name: string) => `${name}, bottom`,
     randomSpots: (counts: readonly RandomCountText[], of: number, unknown: readonly string[]) =>
-      `Random spot: one of ${of} like it. The game turns on ${countList(counts)}.${unknownModes(unknown)}`,
+      `May not be here: of ${of} spots like this, each run uses ${countList(counts)}.${unknownModes(unknown)}`,
     randomLayouts: (
       counts: readonly RandomCountText[],
       of: number,
       within: number,
       unknown: readonly string[],
     ) =>
-      `Random layout: the game builds ${countList(counts)} of ${of} layouts of this place, and this marker is in ${within} of them.${unknownModes(unknown)}`,
+      `May not be here: this place has ${of} versions, and this is in ${within} of them. Each run uses ${countList(counts)}.${unknownModes(unknown)}`,
   },
+  facts: {
+    [FactKind.Note]: ({ note }) => markerNotes[note],
+    [FactKind.Gives]: ({ items, needsTool }) =>
+      `Gives ${items.map(({ name, count = 1 }) => `${count} ${name}`).join(', ')}.${needsTool ? ' Needs a tool.' : ''}`,
+    [FactKind.SomeOf]: ({ count, items }) =>
+      `${range(count)} of: ${items.map(({ name }) => name).join(', ')}.`,
+    [FactKind.Holds]: ({ items, modes }) =>
+      `Always holds: ${items.map(heldItem).join(', ')}${modes ? ` (${modeList(modes)})` : ''}.`,
+    [FactKind.Scatter]: ({ count, radius, length, days }) => {
+      const back = days
+        ? `back ${days.join('-')} days after you take them, later the longer a run lasts`
+        : 'they do not come back';
+      return length === undefined
+        ? `Scatter spot: ${count.join('-')} within ${radius} m, ${back}.`
+        : `${range(count)} along a line of about ${length} m, ${back}.`;
+    },
+    [FactKind.Spots]: ({ count }) => `${count} such spots here.`,
+    [FactKind.Pile]: ({ count, upTo }) => `${upTo ? 'Up to ' : ''}${count} of them here.`,
+    [FactKind.Animals]: ({ radius, most }) => {
+      const [first, ...others] = most;
+      const spot = radius === undefined ? 'Spawn point' : `Spawn area, ${radius} m radius`;
+      return first && others.length === 0
+        ? `${spot}. Up to ${first.count} at once.`
+        : `${spot}. Most at once: ${most.map(countInModes).join('; ')}.`;
+    },
+    [FactKind.Territory]: ({ level, days }) =>
+      `${level === undefined ? '' : `Its territory at threat level ${level}. `}The first cougar comes after this many days: ${SURVIVAL_MODES.map((mode) => `${days[mode].join('-')} in ${modeNames[mode]}`).join('; ')}.`,
+    [FactKind.Storm]: ({ hours }) =>
+      `In the ${hours} hours after a blizzard, rarer things can wash up too.`,
+    [FactKind.Repair]: ({ items }) =>
+      `Broken until it is repaired. Needs: ${items.map(({ name, count = 1 }) => `${count} ${name}`).join(', ')}.`,
+    [FactKind.Climb]: ({ height }) =>
+      `Can be climbed without a rope${height === undefined ? '' : `, about ${height} m`}.`,
+    [FactKind.Caches]: ({ counts }) =>
+      `The game shuffles the insides of such bunkers for every run. ${counts
+        .map(
+          ({ of, stocked, rifles, modes }) =>
+            `${modeList(modes)}: ${stocked} of ${of} hold supplies${rifles ? `, ${rifles} with a hunting rifle` : ''}`,
+        )
+        .join('. ')}. The others are empty.`,
+    [FactKind.Start]: ({ counts }) => {
+      const [first, ...others] = counts;
+      if (!first || others.length > 0) {
+        const numbers = counts.map(({ count, modes }) => `one of ${count} in ${modeList(modes)}`);
+        return `An outdoor spot where a new game in this region can start: ${numbers.join('; ')}.`;
+      }
+      const which =
+        first.count === 1 ? 'The only outdoor spot' : `One of ${first.count} outdoor spots`;
+      return `${which} where a new game in this region can start.`;
+    },
+    /** One of several things that share a marker, with what is known of it. */
+    [FactKind.Part]: (name: string, facts: string) => `${name}: ${facts}`,
+  } satisfies FactTexts,
+  expansions: {
+    [Expansion.FarTerritory]: 'Far Territory',
+    [Expansion.IronRoad]: 'Iron Road',
+  } satisfies Record<Expansion, string>,
   loot: {
     title: 'Can hold, by chance',
-    /** Percent, the lowest and the highest. */
-    percent: (min: number, max: number) => {
-      const short = (value: number) => (value > 0 && value < 1 ? '<1' : String(Math.round(value)));
-      return short(min) === short(max) ? `${short(max)}%` : `${short(min)}–${short(max)}%`;
-    },
+    count: (items: number) => `${items} possible ${items === 1 ? 'item' : 'items'}`,
+    percent: percentRange,
     empty: (percent: string) => `None of these: ${percent}`,
-    hint: (withExpansion: boolean) =>
-      `Estimated from the game files, ${withExpansion ? 'with' : 'without'} items of the expansion.`,
+    hint: (expansion: string | undefined) =>
+      `Estimated from the game files, ${expansion ? `with items of the ${expansion} expansion` : 'without items of the expansions'}.`,
     chooseMode: 'Choose a difficulty for its own numbers.',
   },
   interior: {
@@ -372,6 +604,12 @@ export const en = {
     empty: 'Nothing to show on this floor. Check the legend.',
     foundNamed: (name: string) => `Found: ${name}`,
     maybe: 'may not be there',
+    layouts: 'Possible insides',
+    layoutsHint: 'Each run has one of these here. The game picks it at random.',
+    /** `onlyIn`: the difficulties that can have it, when others cannot. */
+    layoutChance: (percents: readonly RandomCountText[], onlyIn: readonly string[]) =>
+      `${percentList(percents)}${onlyIn.length > 0 ? `, only in ${onlyIn.join(', ')}` : ''}`,
+    isLayout: (name: string) => `${name}. Picked at random for each run, so yours can be another.`,
     kinds: {
       [FloorKind.Upper]: 'Upper floor',
       [FloorKind.Upstairs]: 'Upstairs',
@@ -439,7 +677,10 @@ export const en = {
     [MarkerType.OldMansBeard]: "Old man's beard",
     [MarkerType.Burdock]: 'Burdock',
     [MarkerType.Plants]: 'Other plant',
-    [MarkerType.Wood]: 'Wood',
+    [MarkerType.Stick]: 'Sticks',
+    [MarkerType.Branch]: 'Branches',
+    [MarkerType.Limb]: 'Limbs',
+    [MarkerType.Wood]: 'Firewood',
     [MarkerType.Coal]: 'Coal',
     [MarkerType.FishingSpot]: 'Fishing spot',
     [MarkerType.Beachcombing]: 'Beachcombing',
@@ -466,11 +707,5 @@ export const en = {
     [MarkerType.Transmitter]: 'Transmitter',
     [MarkerType.Trader]: 'Trader',
   } satisfies Record<MarkerType, string>,
-  modes: {
-    [SurvivalMode.Pilgrim]: 'Pilgrim',
-    [SurvivalMode.Voyageur]: 'Voyageur',
-    [SurvivalMode.Stalker]: 'Stalker',
-    [SurvivalMode.Interloper]: 'Interloper',
-    [SurvivalMode.Misery]: 'Misery',
-  } satisfies Record<SurvivalMode, string>,
+  modes: modeNames,
 };

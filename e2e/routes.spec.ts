@@ -3,7 +3,7 @@ import { EditorKind } from '../src/enums/EditorKind';
 import { DrawingColor } from '../src/enums/DrawingColor';
 import { DRAWING_COLOR_VALUES } from '../src/constants/drawings';
 import { en as text } from '../src/text_resources/en';
-import { choose } from './choose';
+import { choose, openNewRun } from './choose';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
 import { clickMarker } from './markers';
@@ -34,7 +34,7 @@ async function drawRoute(page: Page, name: string, { inAllRuns = false } = {}) {
 async function startNewRun(page: Page) {
   await openSidebar(page);
   await page.getByRole('button', { name: text.runs.manage }).click();
-  const form = page.getByRole('group', { name: text.runs.newRun });
+  const form = await openNewRun(page);
   await form.getByLabel(text.runs.name).fill('Second');
   await choose(form.getByLabel(text.sidebar.mode), text.sidebar.allModes);
   await form.getByRole('button', { name: text.runs.create }).click();

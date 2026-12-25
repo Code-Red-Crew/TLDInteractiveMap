@@ -1,0 +1,89 @@
+{
+  "id": "open-vehicle-1688-1852",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1688-1852/ground.svg",
+        "width": 187,
+        "height": 268
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-16881-18521",
+          "type": "bed",
+          "name": "Bed",
+          "x": 90,
+          "y": 158
+        },
+        {
+          "id": "food-16886-18525",
+          "type": "food",
+          "name": "Drink",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 113,
+          "y": 136
+        },
+        {
+          "id": "food-16878-18527",
+          "type": "food",
+          "name": "Snack bar",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
+          "chance": 60,
+          "x": 73,
+          "y": 130
+        },
+        {
+          "id": "supplies-16887-18525",
+          "type": "supplies",
+          "name": "Cloth",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 119,
+          "y": 136
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,14 @@
           "id": "coal-14738-15399",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 5-6 within 6.5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [5, 6],
+              "radius": 6.5,
+              "days": [5, 10]
+            }
+          ],
           "x": 502,
           "y": 239
         },
@@ -42,7 +49,7 @@
           "id": "container-14803-15320",
           "type": "container",
           "name": "Backpack",
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 663,
           "y": 438
         },
@@ -61,7 +68,7 @@
               "stalker": 2
             }
           },
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 619,
           "y": 472
         },
@@ -105,7 +112,14 @@
           "id": "supplies-14785-15306",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",

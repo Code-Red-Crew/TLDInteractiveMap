@@ -1,0 +1,119 @@
+{
+  "id": "open-vehicle-106-m79",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-106-m79/ground.svg",
+        "width": 334,
+        "height": 161
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-1064-m790",
+          "type": "bed",
+          "name": "Bed",
+          "x": 164,
+          "y": 80
+        },
+        {
+          "id": "container-1075-m795",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-0fa69a",
+          "x": 220,
+          "y": 106
+        },
+        {
+          "id": "food-1075-m792",
+          "type": "food",
+          "name": "Mixed items",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Painkillers"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
+          "chance": 50,
+          "x": 219,
+          "y": 91
+        },
+        {
+          "id": "supplies-1085-m787",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 268,
+          "y": 60
+        },
+        {
+          "id": "tool-1075-m788",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 40,
+          "x": 221,
+          "y": 70
+        }
+      ]
+    }
+  ]
+}

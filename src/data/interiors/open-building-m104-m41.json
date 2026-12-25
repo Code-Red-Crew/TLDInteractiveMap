@@ -1,0 +1,545 @@
+{
+  "id": "open-building-m104-m41",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-building-m104-m41/ground.svg",
+        "width": 1550,
+        "height": 1968
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m1079-m529",
+          "type": "bed",
+          "name": "Bed",
+          "x": 1010,
+          "y": 1541
+        },
+        {
+          "id": "breakdown-m1163-m550",
+          "type": "breakdown",
+          "name": "Pallet",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 607,
+          "y": 1695
+        },
+        {
+          "id": "breakdown-m1175-m531",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 533,
+          "y": 1605
+        },
+        {
+          "id": "breakdown-m1110-m524",
+          "type": "breakdown",
+          "name": "Work Bench",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 856,
+          "y": 1534
+        },
+        {
+          "id": "breakdown-m1199-m486",
+          "type": "breakdown",
+          "name": "Pallet",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 386,
+          "y": 1399
+        },
+        {
+          "id": "breakdown-m1158-m438",
+          "type": "breakdown",
+          "name": "Plank",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 564,
+          "y": 1136
+        },
+        {
+          "id": "breakdown-m1249-m426",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 101,
+          "y": 1133
+        },
+        {
+          "id": "breakdown-m1179-m402",
+          "type": "breakdown",
+          "name": "Planks",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 436,
+          "y": 971
+        },
+        {
+          "id": "container-m1104-m526",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "workbench-05a18e",
+          "x": 881,
+          "y": 1538
+        },
+        {
+          "id": "container-m1062-m529",
+          "type": "container",
+          "name": "Whale Meat Crate",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Canned Whale Meat",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "loot": "metal-box-vintage-5638cb",
+          "x": 1094,
+          "y": 1526
+        },
+        {
+          "id": "fire-and-light-m1255-m450",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 86,
+          "y": 1252
+        },
+        {
+          "id": "fire-and-light-m1164-m455",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "f098f48f",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 543,
+          "y": 1222
+        },
+        {
+          "id": "food-m1114-m564",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "2e1fdaa4",
+            "of": 2,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 858,
+          "y": 1732
+        },
+        {
+          "id": "food-m1101-m527",
+          "type": "food",
+          "name": "Pork and Beans",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "layouts",
+            "group": "2e1fdaa4",
+            "of": 2,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 899,
+          "y": 1542
+        },
+        {
+          "id": "stove-m1089-m557",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 978,
+          "y": 1683
+        },
+        {
+          "id": "supplies-m1108-m561",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "x": 887,
+          "y": 1714
+        },
+        {
+          "id": "supplies-m1076-m555",
+          "type": "supplies",
+          "name": "Birch Bark",
+          "x": 1039,
+          "y": 1667
+        },
+        {
+          "id": "supplies-m1143-m525",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 692,
+          "y": 1557
+        },
+        {
+          "id": "supplies-m1258-m508",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 110,
+          "y": 1541
+        },
+        {
+          "id": "supplies-m1172-m517",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 542,
+          "y": 1537
+        },
+        {
+          "id": "supplies-m1017-m533",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1322,
+          "y": 1521
+        },
+        {
+          "id": "supplies-m996-m536",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 1425,
+          "y": 1520
+        },
+        {
+          "id": "supplies-m1030-m527",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
+          "chance": {
+            "pilgrim": 95,
+            "voyageur": 90,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
+          },
+          "x": 1251,
+          "y": 1499
+        },
+        {
+          "id": "supplies-m1163-m510",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 582,
+          "y": 1493
+        },
+        {
+          "id": "supplies-m1133-m502",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "chance": {
+            "pilgrim": 80,
+            "voyageur": 72,
+            "stalker": 48,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 723,
+          "y": 1435
+        },
+        {
+          "id": "supplies-m1152-m451",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 599,
+          "y": 1196
+        },
+        {
+          "id": "supplies-m1242-m427",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 138,
+          "y": 1130
+        },
+        {
+          "id": "supplies-m1251-m405",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 79,
+          "y": 1028
+        },
+        {
+          "id": "supplies-m1107-m361",
+          "type": "supplies",
+          "name": "Mixed items",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Replacement Fuse"
+                },
+                {
+                  "name": "Scrap Lead"
+                },
+                {
+                  "name": "Scrap Metal"
+                },
+                {
+                  "name": "Stack of Papers"
+                },
+                {
+                  "name": "Water Purification Tablets"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 769,
+          "y": 722
+        },
+        {
+          "id": "supplies-m1096-m333",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 805,
+          "y": 577
+        },
+        {
+          "id": "supplies-m1081-m331",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 880,
+          "y": 558
+        },
+        {
+          "id": "supplies-m1112-m305",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "x": 708,
+          "y": 447
+        },
+        {
+          "id": "tool-m1157-m555",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 638,
+          "y": 1714
+        },
+        {
+          "id": "tool-m1091-m562",
+          "type": "tool",
+          "name": "Prybar",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 970,
+          "y": 1707
+        },
+        {
+          "id": "tool-m1098-m523",
+          "type": "tool",
+          "name": "Fishing Tackle",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 912,
+          "y": 1521
+        },
+        {
+          "id": "tool-m1226-m497",
+          "type": "tool",
+          "name": "Heavy Hammer",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "15a75f6f",
+            "of": 3,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 259,
+          "y": 1468
+        },
+        {
+          "id": "wood-m1146-m549",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 692,
+          "y": 1680
+        },
+        {
+          "id": "wood-m1115-m552",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 847,
+          "y": 1676
+        },
+        {
+          "id": "wood-m1033-m356",
+          "type": "wood",
+          "name": "Firelog",
+          "x": 1133,
+          "y": 652
+        },
+        {
+          "id": "workbench-m1110-m524",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 856,
+          "y": 1534
+        }
+      ]
+    }
+  ]
+}

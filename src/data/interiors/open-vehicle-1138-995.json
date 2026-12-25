@@ -1,0 +1,72 @@
+{
+  "id": "open-vehicle-1138-995",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1138-995/ground.svg",
+        "width": 297,
+        "height": 919
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "coal-11368-9878",
+          "type": "coal",
+          "name": "Coal",
+          "random": {
+            "kind": "layouts",
+            "group": "740d2564",
+            "of": 12,
+            "counts": {
+              "pilgrim": 8,
+              "voyageur": 6,
+              "stalker": 6,
+              "interloper": 5,
+              "misery": 5
+            },
+            "in": 1
+          },
+          "x": 73,
+          "y": 833
+        },
+        {
+          "id": "container-11371-9874",
+          "type": "container",
+          "name": "First Aid Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "97547ab0",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "chance": 75,
+          "loot": "first-aid-kit-4c3e22",
+          "x": 70,
+          "y": 845
+        },
+        {
+          "id": "medicine-11382-9875",
+          "type": "medicine",
+          "name": "Antiseptic",
+          "chance": {
+            "pilgrim": 50,
+            "voyageur": 45,
+            "stalker": 30,
+            "interloper": 5,
+            "misery": 5
+          },
+          "x": 81,
+          "y": 823
+        }
+      ]
+    }
+  ]
+}

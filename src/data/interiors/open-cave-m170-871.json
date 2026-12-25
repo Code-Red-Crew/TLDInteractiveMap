@@ -17,7 +17,7 @@
           "type": "corpse",
           "name": "Corpse",
           "chance": 50,
-          "loot": "human-corpse-rare-06bea9",
+          "loot": "human-corpse-rare-9d477e",
           "x": 213,
           "y": 262
         },
@@ -49,7 +49,14 @@
           "id": "supplies-m1742-8760",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "x": 213,
           "y": 262
         },

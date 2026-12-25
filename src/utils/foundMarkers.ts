@@ -10,6 +10,14 @@ export function withMarkerToggled(
   return { ...found, [regionId]: [...toggled(new Set(found[regionId]), [markerId])] };
 }
 
+export function withMarkersFound(
+  found: FoundMarkers,
+  regionId: string,
+  markerIds: readonly string[],
+): FoundMarkers {
+  return { ...found, [regionId]: [...new Set([...(found[regionId] ?? []), ...markerIds])] };
+}
+
 /** Forgets what was found inside one building. */
 export function withoutBuilding(
   found: FoundMarkers,

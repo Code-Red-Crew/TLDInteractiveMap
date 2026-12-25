@@ -41,7 +41,7 @@
           "id": "corpse-23867-13847",
           "type": "corpse",
           "name": "Corpse",
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 710,
           "y": 613
         },
@@ -56,7 +56,29 @@
           "id": "food-23856-13839",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 684,
           "y": 633
@@ -65,7 +87,23 @@
           "id": "food-23876-13839",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 733,
           "y": 633
@@ -74,7 +112,23 @@
           "id": "supplies-23855-13843",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint, Newsprint Roll.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 680,
           "y": 624
@@ -83,7 +137,14 @@
           "id": "supplies-23867-13847",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "x": 710,
           "y": 613
         },
@@ -91,7 +152,13 @@
           "id": "wood-23866-13805",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 84,
             "voyageur": 79,

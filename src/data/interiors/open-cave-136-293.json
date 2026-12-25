@@ -16,7 +16,24 @@
           "id": "container-1223-2986",
           "type": "container",
           "name": "Lock Box",
-          "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker), Revolver (only in Pilgrim, Voyageur, Stalker), Mackinaw Jacket.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Revolver",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Mackinaw Jacket"
+                }
+              ]
+            }
+          ],
           "x": 189,
           "y": 534
         },

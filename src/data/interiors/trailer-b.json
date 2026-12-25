@@ -37,7 +37,22 @@
           "id": "breakdown-m10-m18",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 327,
           "y": 214
         },
@@ -45,7 +60,17 @@
           "id": "breakdown-52-m5",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 637,
           "y": 147
         },
@@ -53,7 +78,18 @@
           "id": "breakdown-m31-10",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 223,
           "y": 73
         },
@@ -61,7 +97,22 @@
           "id": "breakdown-64-12",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 698,
           "y": 59
         },
@@ -69,7 +120,18 @@
           "id": "breakdown-18-14",
           "type": "breakdown",
           "name": "Old Bedroll",
-          "description": "Gives 6 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 472,
           "y": 49
         },
@@ -77,7 +139,17 @@
           "id": "breakdown-m47-16",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 146,
           "y": 41
         },
@@ -111,7 +183,29 @@
           "id": "clothing-m42-17",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Running Shoes, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 171,
           "y": 34
@@ -134,7 +228,7 @@
             "in": 1
           },
           "chance": 75,
-          "loot": "first-aid-kit-35e2f6",
+          "loot": "first-aid-kit-4c3e22",
           "x": 591,
           "y": 215
         },
@@ -142,7 +236,6 @@
           "id": "container-m10-m19",
           "type": "container",
           "name": "Plastic Container",
-          "description": "Always holds: Thermal Underwear.",
           "random": {
             "kind": "layouts",
             "group": "a7722d51",
@@ -156,7 +249,7 @@
             },
             "in": 1
           },
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 330,
           "y": 214
         },
@@ -177,7 +270,7 @@
             },
             "in": 1
           },
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 285,
           "y": 213
         },
@@ -185,7 +278,6 @@
           "id": "container-45-m14",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Sewing Kit.",
           "loot": "file-cabinet-899678",
           "x": 606,
           "y": 192
@@ -194,7 +286,6 @@
           "id": "container-m66-10",
           "type": "container",
           "name": "Plastic Container",
-          "description": "Always holds: T-Shirt.",
           "random": {
             "kind": "layouts",
             "group": "a7722d51",
@@ -208,7 +299,7 @@
             },
             "in": 1
           },
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 48,
           "y": 74
         },
@@ -216,7 +307,6 @@
           "id": "container-64-14",
           "type": "container",
           "name": "Plastic Container",
-          "description": "Always holds: Wool Socks.",
           "random": {
             "kind": "layouts",
             "group": "a7722d51",
@@ -230,7 +320,7 @@
             },
             "in": 1
           },
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 698,
           "y": 49
         },
@@ -239,7 +329,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 80,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 383,
           "y": 39
         },
@@ -248,7 +338,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 80,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 261,
           "y": 34
         },
@@ -290,7 +380,29 @@
           "id": "food-m1-m18",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 374,
           "y": 213
@@ -299,7 +411,23 @@
           "id": "food-m69-6",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 33,
           "y": 94
@@ -308,7 +436,23 @@
           "id": "food-6-16",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 55,
           "x": 411,
           "y": 40
@@ -317,7 +461,20 @@
           "id": "supplies-49-m18",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 623,
           "y": 210
@@ -326,7 +483,26 @@
           "id": "supplies-61-m15",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Newsprint Roll, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 682,
           "y": 195
@@ -335,7 +511,26 @@
           "id": "supplies-59-17",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Newsprint Roll, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 673,
           "y": 37
@@ -344,7 +539,20 @@
           "id": "tool-m70-m4",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 31,
           "y": 139
@@ -353,7 +561,12 @@
           "id": "wood-25-m17",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "e4fb5ec9",
@@ -374,7 +587,12 @@
           "id": "wood-m58-m16",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "e4fb5ec9",

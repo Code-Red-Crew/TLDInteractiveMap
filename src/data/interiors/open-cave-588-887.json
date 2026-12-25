@@ -16,7 +16,26 @@
           "id": "clothing-5778-8764",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "chance": 80,
           "x": 401,
           "y": 628
@@ -25,7 +44,38 @@
           "id": "clothing-5781-8768",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Old Fashioned Parka, Simple Parka, Ski Jacket, Urban Parka.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Expedition Parka"
+                },
+                {
+                  "name": "Light Shell"
+                },
+                {
+                  "name": "Mackinaw Jacket"
+                },
+                {
+                  "name": "Old Fashioned Parka"
+                },
+                {
+                  "name": "Simple Parka"
+                },
+                {
+                  "name": "Ski Jacket"
+                },
+                {
+                  "name": "Urban Parka"
+                }
+              ]
+            }
+          ],
           "x": 410,
           "y": 618
         },
@@ -33,7 +83,14 @@
           "id": "coal-5810-8846",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-4 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 481,
           "y": 423
         },

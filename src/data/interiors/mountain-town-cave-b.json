@@ -16,7 +16,17 @@
           "id": "breakdown-m191-476",
           "type": "breakdown",
           "name": "Branch",
-          "description": "Gives 3 Stick.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Stick",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 1101,
           "y": 894
         },
@@ -24,7 +34,17 @@
           "id": "breakdown-m531-699",
           "type": "breakdown",
           "name": "Branch",
-          "description": "Gives 3 Stick.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Stick",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 762,
           "y": 671
         },
@@ -53,7 +73,14 @@
           "id": "coal-m253-417",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 1039,
           "y": 953
         },
@@ -75,7 +102,14 @@
           "id": "coal-m499-423",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 2],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 793,
           "y": 947
         },
@@ -97,7 +131,14 @@
           "id": "coal-m161-448",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2,
+              "days": [5, 10]
+            }
+          ],
           "x": 1131,
           "y": 922
         },
@@ -105,7 +146,14 @@
           "id": "coal-m766-673",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2,
+              "days": [5, 10]
+            }
+          ],
           "x": 527,
           "y": 697
         },
@@ -113,7 +161,14 @@
           "id": "coal-504-764",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 4-5 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [4, 5],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 1797,
           "y": 606
         },
@@ -121,7 +176,7 @@
           "id": "corpse-453-622",
           "type": "corpse",
           "name": "Corpse",
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 1745,
           "y": 748
         },
@@ -170,7 +225,26 @@
           "id": "food-487-783",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 1780,
           "y": 587
@@ -179,10 +253,117 @@
           "id": "food-486-785",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 1778,
           "y": 585
+        },
+        {
+          "id": "wood-m209-495",
+          "type": "stick",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1084,
+          "y": 875
+        },
+        {
+          "id": "wood-420-549",
+          "type": "stick",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1713,
+          "y": 821
+        },
+        {
+          "id": "wood-466-605",
+          "type": "stick",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1759,
+          "y": 765
+        },
+        {
+          "id": "wood-438-617",
+          "type": "stick",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 1730,
+          "y": 753
+        },
+        {
+          "id": "wood-m512-692",
+          "type": "stick",
+          "name": "Stick",
+          "x": 781,
+          "y": 678
+        },
+        {
+          "id": "wood-m1050-787",
+          "type": "stick",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 243,
+          "y": 583
+        },
+        {
+          "id": "wood-m1033-801",
+          "type": "stick",
+          "name": "Stick",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 260,
+          "y": 569
         },
         {
           "id": "supplies-468-772",
@@ -234,83 +415,6 @@
           "y": 908
         },
         {
-          "id": "wood-m209-495",
-          "type": "wood",
-          "name": "Stick",
-          "chance": {
-            "pilgrim": 75,
-            "voyageur": 68,
-            "stalker": 45,
-            "interloper": 8,
-            "misery": 8
-          },
-          "x": 1084,
-          "y": 875
-        },
-        {
-          "id": "wood-420-549",
-          "type": "wood",
-          "name": "Stick",
-          "chance": {
-            "pilgrim": 75,
-            "voyageur": 68,
-            "stalker": 45,
-            "interloper": 8,
-            "misery": 8
-          },
-          "x": 1713,
-          "y": 821
-        },
-        {
-          "id": "wood-466-605",
-          "type": "wood",
-          "name": "Stick",
-          "chance": {
-            "pilgrim": 75,
-            "voyageur": 68,
-            "stalker": 45,
-            "interloper": 8,
-            "misery": 8
-          },
-          "x": 1759,
-          "y": 765
-        },
-        {
-          "id": "wood-438-617",
-          "type": "wood",
-          "name": "Stick",
-          "chance": {
-            "pilgrim": 75,
-            "voyageur": 68,
-            "stalker": 45,
-            "interloper": 8,
-            "misery": 8
-          },
-          "x": 1730,
-          "y": 753
-        },
-        {
-          "id": "wood-m512-692",
-          "type": "wood",
-          "name": "Stick",
-          "x": 781,
-          "y": 678
-        },
-        {
-          "id": "wood-m1050-787",
-          "type": "wood",
-          "name": "Stick",
-          "chance": {
-            "pilgrim": 75,
-            "voyageur": 68,
-            "stalker": 45,
-            "interloper": 8,
-            "misery": 8
-          },
-          "x": 243,
-          "y": 583
-        },
-        {
           "id": "wood-m1050-793",
           "type": "wood",
           "name": "Cedar Firewood",
@@ -323,20 +427,6 @@
           },
           "x": 243,
           "y": 577
-        },
-        {
-          "id": "wood-m1033-801",
-          "type": "wood",
-          "name": "Stick",
-          "chance": {
-            "pilgrim": 75,
-            "voyageur": 68,
-            "stalker": 45,
-            "interloper": 8,
-            "misery": 8
-          },
-          "x": 260,
-          "y": 569
         },
         {
           "id": "wood-442-951",

@@ -1,0 +1,93 @@
+{
+  "id": "open-vehicle-511-714",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-511-714/ground.svg",
+        "width": 395,
+        "height": 785
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "container-5174-7010",
+          "type": "container",
+          "name": "Wooden Crate",
+          "random": {
+            "kind": "spots",
+            "group": "cb783523",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "loot": "metal-box-vintage-9370a9",
+          "x": 97,
+          "y": 684
+        },
+        {
+          "id": "stove-5124-7113",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 157,
+          "y": 112
+        },
+        {
+          "id": "wood-5151-7121",
+          "type": "wood",
+          "name": "Firewood",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "x": 293,
+          "y": 153
+        },
+        {
+          "id": "wood-5144-7130",
+          "type": "wood",
+          "name": "Firewood",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "x": 287,
+          "y": 97
+        }
+      ]
+    }
+  ]
+}

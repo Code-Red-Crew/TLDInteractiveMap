@@ -46,7 +46,12 @@
           "id": "ammunition-m65-m55",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -66,7 +71,12 @@
           "id": "ammunition-m64-19",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -91,7 +101,17 @@
           "id": "ammunition-m69-56",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "4-6 of: Flare Shell.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [4, 6],
+              "items": [
+                {
+                  "name": "Flare Shell"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 49,
           "y": 526
@@ -148,7 +168,18 @@
           "id": "breakdown-m62-m69",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 86,
           "y": 1153
         },
@@ -156,7 +187,18 @@
           "id": "breakdown-m62-m39",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 86,
           "y": 1002
         },
@@ -164,7 +206,22 @@
           "id": "breakdown-m47-m11",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 160,
           "y": 864
         },
@@ -172,7 +229,21 @@
           "id": "breakdown-m66-m10",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 65,
           "y": 859
         },
@@ -180,7 +251,18 @@
           "id": "breakdown-m71-5",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 41,
           "y": 784
         },
@@ -188,7 +270,22 @@
           "id": "breakdown-m65-15",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 68,
           "y": 734
         },
@@ -196,7 +293,18 @@
           "id": "breakdown-m70-52",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 46,
           "y": 546
         },
@@ -204,7 +312,17 @@
           "id": "breakdown-11-61",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 449,
           "y": 504
         },
@@ -212,7 +330,17 @@
           "id": "breakdown-m6-62",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 365,
           "y": 497
         },
@@ -233,7 +361,7 @@
             },
             "in": 1
           },
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 73,
           "y": 1153
         },
@@ -241,8 +369,13 @@
           "id": "container-m69-m59",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
-          "loot": "locker-5575bc",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-ac033f",
           "x": 53,
           "y": 1102
         },
@@ -250,8 +383,7 @@
           "id": "container-m70-m47",
           "type": "container",
           "name": "Locker",
-          "description": "Always holds: Windbreaker.",
-          "loot": "locker-77d78e",
+          "loot": "locker-6710e0",
           "x": 46,
           "y": 1042
         },
@@ -259,7 +391,7 @@
           "id": "container-m65-21",
           "type": "container",
           "name": "Drawer",
-          "loot": "workbench-72531d",
+          "loot": "workbench-5951fb",
           "x": 73,
           "y": 705
         },
@@ -267,8 +399,13 @@
           "id": "container-m69-34",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here. Always holds: Prybar. Always holds: Cured Leather, Cardboard Matches (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "tool-chest-c34b69",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "tool-chest-0c1853",
           "x": 48,
           "y": 639
         },
@@ -289,7 +426,7 @@
             },
             "in": 1
           },
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 369,
           "y": 501
         },
@@ -297,7 +434,23 @@
           "id": "fire-and-light-m64-m70",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 73,
           "y": 1159
@@ -326,7 +479,29 @@
           "id": "food-m67-m47",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Beef Jerky, Candy Bar, Energy Bar, Granola Bar, Ketchup Chips.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 62,
           "y": 1042
@@ -335,7 +510,26 @@
           "id": "food-m71-25",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 42,
           "y": 682
@@ -344,7 +538,17 @@
           "id": "food-m69-38",
           "type": "food",
           "name": "Candy Bar",
-          "description": "1-2 of: Candy Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 2],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "chance": 30,
           "x": 52,
@@ -354,7 +558,17 @@
           "id": "food-m70-61",
           "type": "food",
           "name": "Dog Food",
-          "description": "1-2 of: Dog Food.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 2],
+              "items": [
+                {
+                  "name": "Dog Food"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "chance": 30,
           "x": 45,
@@ -364,7 +578,17 @@
           "id": "food-8-64",
           "type": "food",
           "name": "Granola Bar",
-          "description": "1-2 of: Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 2],
+              "items": [
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "chance": 30,
           "x": 433,
@@ -437,7 +661,26 @@
           "id": "supplies-m65-m6",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 69,
           "y": 836
@@ -594,7 +837,13 @@
           "id": "wood-m16-66",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 64,
             "voyageur": 59,
@@ -634,7 +883,12 @@
           "id": "ammunition-m5-66",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -672,7 +926,12 @@
           "id": "ammunition-30-150",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -704,7 +963,17 @@
           "id": "breakdown-29-m60",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 542,
           "y": 1110
         },
@@ -712,7 +981,18 @@
           "id": "breakdown-m72-m57",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 36,
           "y": 1095
         },
@@ -720,7 +1000,21 @@
           "id": "breakdown-m66-48",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 67,
           "y": 570
         },
@@ -728,7 +1022,18 @@
           "id": "breakdown-8-63",
           "type": "breakdown",
           "name": "Metal Table",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 436,
           "y": 493
         },
@@ -736,7 +1041,17 @@
           "id": "breakdown-m34-82",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 228,
           "y": 396
         },
@@ -744,7 +1059,17 @@
           "id": "breakdown-m32-98",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 234,
           "y": 317
         },
@@ -752,7 +1077,18 @@
           "id": "breakdown-m64-154",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 77,
           "y": 36
         },
@@ -760,7 +1096,32 @@
           "id": "clothing-22-m52",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 506,
           "y": 1070
@@ -816,7 +1177,7 @@
             },
             "in": 1
           },
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 37,
           "y": 1080
         },
@@ -824,7 +1185,7 @@
           "id": "container-27-1",
           "type": "container",
           "name": "Glove Box",
-          "loot": "vehicle-glove-box-4a1b78",
+          "loot": "vehicle-glove-box-0fa69a",
           "x": 532,
           "y": 801
         },
@@ -832,8 +1193,13 @@
           "id": "container-3-66",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here. Always holds: Arrowhead.",
-          "loot": "tool-chest-drawer-202803",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "tool-chest-drawer-5df822",
           "x": 408,
           "y": 476
         },
@@ -854,7 +1220,7 @@
             },
             "in": 1
           },
-          "loot": "first-aid-kit-35e2f6",
+          "loot": "first-aid-kit-4c3e22",
           "x": 216,
           "y": 381
         },
@@ -875,7 +1241,7 @@
             },
             "in": 1
           },
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 732,
           "y": 211
         },
@@ -896,7 +1262,7 @@
             },
             "in": 1
           },
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 266,
           "y": 817
         },
@@ -917,7 +1283,7 @@
             },
             "in": 1
           },
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 452,
           "y": 234
         },
@@ -939,7 +1305,7 @@
             "in": 1
           },
           "chance": 50,
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 751,
           "y": 151
         },
@@ -981,7 +1347,23 @@
           "id": "fire-and-light-0-62",
           "type": "fire-and-light",
           "name": "Light source",
-          "description": "1 of: Flare, Marine Flare, Storm Lantern.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Storm Lantern"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 394,
           "y": 500
@@ -990,7 +1372,47 @@
           "id": "food-28-5",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 533,
           "y": 785
@@ -999,7 +1421,17 @@
           "id": "food-19-67",
           "type": "food",
           "name": "Tin of Sardines",
-          "description": "1-2 of: Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 2],
+              "items": [
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "chance": 30,
           "x": 490,
@@ -1053,7 +1485,13 @@
           "id": "food-m66-154",
           "type": "food",
           "name": "Dog Food",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 70,
             "voyageur": 65,
@@ -1068,7 +1506,32 @@
           "id": "food-m66-155",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 63,
           "y": 33
@@ -1077,7 +1540,17 @@
           "id": "food-m68-155",
           "type": "food",
           "name": "Summit Soda",
-          "description": "1-2 of: Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 2],
+              "items": [
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "chance": 30,
           "x": 56,
@@ -1106,7 +1579,23 @@
           "id": "medicine-m73-m59",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 29,
           "y": 1103
@@ -1174,7 +1663,23 @@
           "id": "supplies-m72-m52",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Fresh Leather, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Fresh Leather"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 35,
           "y": 1069
@@ -1264,7 +1769,26 @@
           "id": "supplies-m8-60",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 356,
           "y": 507
@@ -1287,7 +1811,26 @@
           "id": "supplies-18-64",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 55,
           "x": 484,
           "y": 490
@@ -1317,7 +1860,26 @@
           "id": "supplies-m65-154",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 71,
           "y": 36
@@ -1385,7 +1947,20 @@
           "id": "tool-m1-17",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 388,
           "y": 724
@@ -1496,7 +2071,13 @@
           "id": "wood-m7-m29",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 82,
             "voyageur": 76,
@@ -1565,7 +2146,13 @@
           "id": "wood-m7-149",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 84,
             "voyageur": 79,

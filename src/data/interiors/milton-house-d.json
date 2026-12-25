@@ -23,7 +23,17 @@
           "id": "breakdown-m50-m24",
           "type": "breakdown",
           "name": "Cutting Board",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 302,
           "y": 327
         },
@@ -31,7 +41,18 @@
           "id": "breakdown-57-m4",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 836,
           "y": 225
         },
@@ -39,7 +60,18 @@
           "id": "breakdown-m21-5",
           "type": "breakdown",
           "name": "Toaster",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 445,
           "y": 184
         },
@@ -47,7 +79,17 @@
           "id": "breakdown-m105-20",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 26,
           "y": 109
         },
@@ -55,7 +97,18 @@
           "id": "breakdown-m88-21",
           "type": "breakdown",
           "name": "Metal Pail",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 109,
           "y": 101
         },
@@ -63,7 +116,18 @@
           "id": "breakdown-m57-23",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 264,
           "y": 93
         },
@@ -71,7 +135,23 @@
           "id": "clothing-14-m33",
           "type": "clothing",
           "name": "Socks",
-          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Climbing Socks"
+                },
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 620,
           "y": 370
@@ -80,7 +160,32 @@
           "id": "clothing-36-m24",
           "type": "clothing",
           "name": "Sweater",
-          "description": "1 of: Cowichan Sweater, Fisherman's Sweater, Hoodie, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cowichan Sweater"
+                },
+                {
+                  "name": "Fisherman's Sweater"
+                },
+                {
+                  "name": "Hoodie"
+                },
+                {
+                  "name": "Sweatshirt"
+                },
+                {
+                  "name": "Thick Wool Sweater"
+                },
+                {
+                  "name": "Thin Wool Sweater"
+                }
+              ]
+            }
+          ],
           "x": 730,
           "y": 325
         },
@@ -88,7 +193,7 @@
           "id": "container-m48-m32",
           "type": "container",
           "name": "Fridge",
-          "loot": "fridge-f5f7e2",
+          "loot": "fridge-81e16c",
           "x": 311,
           "y": 365
         },
@@ -128,7 +233,12 @@
           "id": "container-m10-8",
           "type": "container",
           "name": "Cabinet",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-cupboard-cf57b8",
           "x": 501,
           "y": 169
@@ -137,7 +247,12 @@
           "id": "container-m44-12",
           "type": "container",
           "name": "Cabinet",
-          "description": "2 of them here. Always holds: Accelerant.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-cupboard-ae005e",
           "x": 330,
           "y": 147
@@ -147,7 +262,7 @@
           "type": "container",
           "name": "First Aid Kit",
           "chance": 75,
-          "loot": "first-aid-kit-35e2f6",
+          "loot": "first-aid-kit-4c3e22",
           "x": 599,
           "y": 138
         },
@@ -155,7 +270,6 @@
           "id": "container-m6-15",
           "type": "container",
           "name": "Cabinet",
-          "description": "Always holds: Granola Bar.",
           "loot": "kitchen-cupboard-38d66e",
           "x": 522,
           "y": 130
@@ -164,7 +278,12 @@
           "id": "container-m10-20",
           "type": "container",
           "name": "Cabinet",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-cupboard-80e813",
           "x": 501,
           "y": 108
@@ -181,7 +300,12 @@
           "id": "container-m44-24",
           "type": "container",
           "name": "Cabinet",
-          "description": "2 of them here. Always holds: Scrap Metal.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-cupboard-ae005e",
           "x": 330,
           "y": 86
@@ -190,7 +314,12 @@
           "id": "container-m10-26",
           "type": "container",
           "name": "Cabinet",
-          "description": "2 of them here. Always holds: Cloth. Always holds: Orange Soda (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-cupboard-cba49b",
           "x": 501,
           "y": 77
@@ -199,7 +328,7 @@
           "id": "container-2-29",
           "type": "container",
           "name": "Cabinet",
-          "loot": "bathroom-cabinet-529db7",
+          "loot": "bathroom-cabinet-f7ee9b",
           "x": 563,
           "y": 63
         },
@@ -207,7 +336,7 @@
           "id": "container-m35-32",
           "type": "container",
           "name": "Metal Container",
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 378,
           "y": 47
         },
@@ -215,7 +344,7 @@
           "id": "container-52-33",
           "type": "container",
           "name": "Plastic Container",
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 810,
           "y": 42
         },
@@ -250,7 +379,26 @@
           "id": "food-3-m5",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 566,
           "y": 230
@@ -259,7 +407,20 @@
           "id": "medicine-17-12",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 636,
           "y": 146
@@ -268,7 +429,26 @@
           "id": "supplies-m62-m23",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 240,
           "y": 321
@@ -277,7 +457,20 @@
           "id": "supplies-55-m8",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 824,
           "y": 245
@@ -293,7 +486,20 @@
           "id": "supplies-m72-7",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "x": 191,
           "y": 171
         },
@@ -371,7 +577,12 @@
           "id": "water-29-11",
           "type": "water",
           "name": "Gravity Toilet",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 698,
           "y": 154
         }

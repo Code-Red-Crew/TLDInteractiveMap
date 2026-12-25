@@ -16,7 +16,18 @@
           "id": "breakdown-m13-m23",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 387,
           "y": 275
         },
@@ -24,7 +35,18 @@
           "id": "breakdown-m6-25",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 421,
           "y": 36
         },
@@ -32,7 +54,29 @@
           "id": "clothing-53-8",
           "type": "clothing",
           "name": "Sweater",
-          "description": "1 of: Cargo Pants, Jeans, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cargo Pants"
+                },
+                {
+                  "name": "Jeans"
+                },
+                {
+                  "name": "Sweatshirt"
+                },
+                {
+                  "name": "Thick Wool Sweater"
+                },
+                {
+                  "name": "Thin Wool Sweater"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 719,
           "y": 121
@@ -42,7 +86,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 60,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 374,
           "y": 270
         },
@@ -50,8 +94,13 @@
           "id": "container-3-m21",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
-          "loot": "tool-chest-drawer-202803",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "tool-chest-drawer-5df822",
           "x": 466,
           "y": 265
         },
@@ -59,7 +108,7 @@
           "id": "container-54-9",
           "type": "container",
           "name": "Dryer",
-          "loot": "laundry-b1dddc",
+          "loot": "laundry-c2dba9",
           "x": 723,
           "y": 118
         },
@@ -68,7 +117,7 @@
           "type": "container",
           "name": "First Aid Kit",
           "chance": 60,
-          "loot": "first-aid-kit-35e2f6",
+          "loot": "first-aid-kit-4c3e22",
           "x": 679,
           "y": 84
         },
@@ -76,7 +125,7 @@
           "id": "container-54-20",
           "type": "container",
           "name": "Washer",
-          "loot": "laundry-4f1ffb",
+          "loot": "laundry-efec1c",
           "x": 724,
           "y": 61
         },
@@ -91,7 +140,26 @@
           "id": "fire-and-light-19-m20",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Cardboard Matches, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Cardboard Matches"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 547,
           "y": 262
@@ -122,7 +190,20 @@
           "id": "food-29-8",
           "type": "food",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 599,
           "y": 123
@@ -131,7 +212,26 @@
           "id": "supplies-m9-m22",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 408,
           "y": 270
@@ -140,7 +240,23 @@
           "id": "supplies-54-m1",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 720,
           "y": 165
@@ -156,7 +272,23 @@
           "id": "supplies-m5-26",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 429,
           "y": 35
@@ -172,7 +304,23 @@
           "id": "tool-38-25",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Prybar, Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Prybar"
+                },
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 640,
           "y": 36

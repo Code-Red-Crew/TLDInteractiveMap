@@ -7,8 +7,8 @@
       "kind": "ground",
       "plan": {
         "src": "interiors/open-building-m1032-103/ground.svg",
-        "width": 190,
-        "height": 178
+        "width": 279,
+        "height": 176
       },
       "stairs": [],
       "markers": [
@@ -22,29 +22,65 @@
             "voyageur": 63,
             "stalker": 42
           },
-          "x": 121,
-          "y": 152
+          "x": 210,
+          "y": 150
         },
         {
           "id": "ammunition-m10304-1024",
           "type": "ammunition",
           "name": "Rifle Shell Casing",
-          "description": "Up to 5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
-            "pilgrim": 100,
-            "voyageur": 99,
-            "stalker": 93
+            "pilgrim": 97,
+            "voyageur": 95,
+            "stalker": 80
           },
-          "x": 134,
-          "y": 120
+          "x": 223,
+          "y": 118
         },
         {
           "id": "collectible-m10300-1024",
           "type": "collectible",
           "name": "Postcard",
-          "x": 153,
-          "y": 131
+          "x": 243,
+          "y": 129
+        },
+        {
+          "id": "container-m10344-1013",
+          "type": "container",
+          "name": "Backpack",
+          "loot": "back-pack-coastal-ae80a8",
+          "x": 18,
+          "y": 99
+        },
+        {
+          "id": "container-m10339-1032",
+          "type": "container",
+          "name": "Lock Box",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Noisemaker",
+                  "count": 3
+                },
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
+          "x": 75,
+          "y": 22
         },
         {
           "id": "supplies-m10302-1035",
@@ -56,8 +92,8 @@
             "voyageur": 45,
             "stalker": 30
           },
-          "x": 160,
-          "y": 76
+          "x": 249,
+          "y": 73
         }
       ]
     }

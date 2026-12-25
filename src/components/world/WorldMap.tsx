@@ -3,19 +3,20 @@ import { WORLD_EXIT_RADIUS, WORLD_NAME_LINE } from '../../constants/world';
 import type { RegionSummary } from '../../data/regions';
 import type { World } from '../../data/worldSchema';
 import { text } from '../../text_resources';
+import type { OwnedExpansions } from '../../utils/ownedExpansions';
 import { selectionSearch } from '../../utils/selection';
 import { twoLines } from '../../utils/twoLines';
 
 interface WorldMapProps {
   world: World;
   regions: readonly Pick<RegionSummary, 'id' | 'name' | 'exits'>[];
-  /** Regions of the expansion are pale without it. */
-  hasExpansion: boolean;
+  /** Regions of the other expansions are pale. */
+  owned: OwnedExpansions;
   onOpen: (regionId: string, markerId?: string) => void;
 }
 
 /** The regions next to each other, with the ways between them. Each region and exit is a link to its map. */
-export function WorldMap({ world, regions, hasExpansion, onOpen }: WorldMapProps) {
+export function WorldMap({ world, regions, owned, onOpen }: WorldMapProps) {
   const { src, width, height } = world.image;
   const regionWithId = new Map(regions.map((region) => [region.id, region]));
 
@@ -45,7 +46,7 @@ export function WorldMap({ world, regions, hasExpansion, onOpen }: WorldMapProps
           <a
             key={id}
             className="world-region"
-            data-pale={expansion && !hasExpansion}
+            data-pale={expansion && !owned.has(expansion)}
             aria-label={name}
             {...linkTo(id)}
           >

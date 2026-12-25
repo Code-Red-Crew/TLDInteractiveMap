@@ -42,7 +42,41 @@
           "id": "clothing-7122-12527",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "x": 508,
           "y": 1990
         },
@@ -50,7 +84,14 @@
           "id": "coal-7128-12641",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 6,
+              "days": [5, 10]
+            }
+          ],
           "x": 538,
           "y": 1422
         },
@@ -178,7 +219,14 @@
           "id": "coal-7191-12839",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 853,
           "y": 428
         },
@@ -206,7 +254,20 @@
           "id": "container-7134-12538",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Thin Wool Sweater, Hunting Knife (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Thin Wool Sweater"
+                },
+                {
+                  "name": "Hunting Knife",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -218,7 +279,7 @@
               "stalker": 2
             }
           },
-          "loot": "back-pack-d2211d",
+          "loot": "back-pack-8faf2e",
           "x": 570,
           "y": 1936
         },
@@ -227,7 +288,7 @@
           "type": "container",
           "name": "Backpack",
           "modes": ["interloper", "misery"],
-          "loot": "back-pack-d2211d",
+          "loot": "back-pack-8faf2e",
           "x": 570,
           "y": 1936
         },
@@ -256,10 +317,33 @@
           "id": "food-7121-12522",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 505,
           "y": 2013
+        },
+        {
+          "id": "wood-7116-12888",
+          "type": "limb",
+          "name": "Fir Limb",
+          "x": 482,
+          "y": 185
         },
         {
           "id": "tool-7105-12539",
@@ -288,16 +372,14 @@
           "id": "wood-7117-12560",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 485,
           "y": 1825
-        },
-        {
-          "id": "wood-7116-12888",
-          "type": "wood",
-          "name": "Fir Limb",
-          "x": 482,
-          "y": 185
         }
       ]
     }

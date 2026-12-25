@@ -1,17 +1,22 @@
 import type { Floor, Interior } from '../data/interiorSchema';
-import type { Marker } from '../data/schema';
+import type { Marker, MarkerLayout } from '../data/schema';
 import { FloorKind } from '../enums/FloorKind';
 
 /** An open building: what the player sees of it, and where they are in it. */
 export interface Inside {
   building: Marker;
   interior: Interior;
+  /** Set when this is only one of the insides that the building can have. */
+  layout?: MarkerLayout;
   /** The building's own floors; see `indoorFloors`. */
   floors: readonly Floor[];
   floor: Floor;
   /** The open marker on that floor. */
   item?: Marker;
 }
+
+/** The part of a link that opens this inside of the building again. */
+export const layoutSpot = ({ layout }: Pick<Inside, 'layout'>) => ({ layoutId: layout?.interior });
 
 /** Id of a marker inside a building, among the ids of its region: buildings can share one interior. */
 export function indoorId(buildingId: string, markerId: string): string {
@@ -26,6 +31,19 @@ export function idInInterior(id: string): string {
 /** Id of the building that an indoor marker is in. */
 export function buildingIdOf(id: string): string {
   return id.slice(0, id.indexOf('/'));
+}
+
+/** Id of an interior that is made for one building, because its things differ from those of others with the same plan. */
+export function interiorOfBuilding(interiorId: string, buildingId: string): string {
+  return `${interiorId}/${buildingId}`;
+}
+
+/** Whether two buildings have the same plan. */
+export function havePlanInCommon(
+  a: Pick<Marker, 'interior'>,
+  b: Pick<Marker, 'interior'>,
+): boolean {
+  return a.interior?.split('/')[0] === b.interior?.split('/')[0];
 }
 
 /** The interior's floors with the ids that its markers have in this building. */
@@ -56,6 +74,7 @@ export function openInside(
   interior: Interior,
   floorId: string,
   itemId: string | null,
+  layout?: MarkerLayout,
 ): Inside {
   const floors = indoorFloors(interior, building.id);
   const isItem = ({ id }: Marker) => itemId !== null && id === indoorId(building.id, itemId);
@@ -63,5 +82,5 @@ export function openInside(
     floors.find(({ markers }) => markers.some(isItem)) ??
     floors.find(({ id }) => id === floorId) ??
     entranceFloor({ ...interior, floors });
-  return { building, interior, floors, floor, item: floor.markers.find(isItem) };
+  return { building, interior, layout, floors, floor, item: floor.markers.find(isItem) };
 }

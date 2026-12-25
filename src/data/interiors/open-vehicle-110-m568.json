@@ -16,7 +16,18 @@
           "id": "breakdown-1103-m5662",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 363,
           "y": 295
         },
@@ -24,7 +35,17 @@
           "id": "breakdown-1096-m5628",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 254,
           "y": 163
         },
@@ -32,7 +53,44 @@
           "id": "clothing-1098-m5673",
           "type": "clothing",
           "name": "Clothing",
-          "description": "1 of: Beef Jerky, Cloth, Cotton Scarf, Cotton Toque, Fleece Mittens, Ketchup Chips, Newsprint, Newsprint Roll, Wool Mittens, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 369,
           "y": 357
@@ -41,7 +99,7 @@
           "id": "container-1095-m5688",
           "type": "container",
           "name": "Hatch",
-          "loot": "vehicle-trunk-4675a7",
+          "loot": "vehicle-trunk-59df50",
           "x": 387,
           "y": 430
         },
@@ -49,7 +107,7 @@
           "id": "container-1084-m5682",
           "type": "container",
           "name": "Hatch",
-          "loot": "vehicle-trunk-4675a7",
+          "loot": "vehicle-trunk-59df50",
           "x": 328,
           "y": 430
         },
@@ -57,8 +115,13 @@
           "id": "container-1096-m5679",
           "type": "container",
           "name": "Locker",
-          "description": "9 of them here.",
-          "loot": "end-table-ce6076",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
+          "loot": "end-table-a1078f",
           "x": 371,
           "y": 386
         },
@@ -66,7 +129,7 @@
           "id": "container-1086-m5665",
           "type": "container",
           "name": "Hatch",
-          "loot": "cargo-misc-c-b81f6b",
+          "loot": "cargo-misc-c-22aa37",
           "x": 294,
           "y": 350
         },
@@ -74,7 +137,7 @@
           "id": "container-1109-m5677",
           "type": "container",
           "name": "Hatch",
-          "loot": "metal-box-2c1e1e",
+          "loot": "metal-box-dafd3a",
           "x": 422,
           "y": 350
         },
@@ -82,8 +145,13 @@
           "id": "container-1099-m5664",
           "type": "container",
           "name": "Locker",
-          "description": "7 of them here.",
-          "loot": "end-tablebedroom-185f15",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "loot": "end-tablebedroom-77b9b0",
           "x": 352,
           "y": 313
         },
@@ -91,7 +159,26 @@
           "id": "food-1094-m5672",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 345,
           "y": 363
@@ -100,7 +187,32 @@
           "id": "food-1108-m5652",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Candy Bar, Driving Gloves, Energy Bar, Flare, Flare Shell, Marine Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Flare Shell"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 362,
           "y": 240
@@ -109,7 +221,26 @@
           "id": "medicine-1095-m5677",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Bandage, Emergency Stim, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Emergency Stim"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 30,
           "x": 364,
           "y": 379
@@ -144,7 +275,26 @@
           "id": "supplies-1085-m5668",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 299,
           "y": 364

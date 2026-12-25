@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
+import { holdBack } from './holdBack';
 import { skipWelcome } from './welcome';
 
 // Not the shared fixture: it fails a test for the error that a blocked image causes.
@@ -14,17 +15,6 @@ const tiles = '**/maps/mystery-lake/*.svg?*';
 const data = `**/data/${mysteryLake.id}.json?*`;
 const loading = (page: Page) => page.getByText(text.map.loading, { exact: true });
 const details = (page: Page) => page.getByText(text.map.loadingDetails, { exact: true });
-
-/** Holds back the files at an address. Returns a function that lets them through. */
-async function holdBack(page: Page, address: string) {
-  let letThrough = () => {};
-  const wait = new Promise<void>((resolve) => (letThrough = resolve));
-  await page.route(address, async (route) => {
-    await wait;
-    await route.continue();
-  });
-  return letThrough;
-}
 
 test('says so while the page itself loads', async ({ page }) => {
   const start = await holdBack(page, '**/assets/*.js');

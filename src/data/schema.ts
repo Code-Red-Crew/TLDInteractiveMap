@@ -1,7 +1,9 @@
 import * as z from 'zod';
+import { Expansion } from '../enums/Expansion';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
+import { factSchema } from './factSchema';
 
 export const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case');
 
@@ -80,20 +82,32 @@ const doorTargetSchema = z
   })
   .refine(({ place, spot }) => place || spot, 'a door must lead somewhere');
 
+/** One of the insides that a building can have. The game picks one of them at random for each run. */
+const layoutSchema = z.strictObject({
+  /** From ./interiors. */
+  interior: idSchema,
+  name: z.string().min(1),
+  /** Percent chance of it in each mode. A mode left out never has it. */
+  chance: z.partialRecord(z.enum(SurvivalMode), percent),
+});
+
 export const markerSchema = z.strictObject({
   id: idSchema,
   type: z.enum(MarkerType),
   name: z.string().min(1),
+  /** What the player wrote about a marker of their own. */
   description: z.string().min(1).optional(),
+  /** What the map tells about it. */
+  facts: z.array(factSchema).min(1).optional(),
   /** Modes the marker exists in. Leave out when it exists in all of them. */
   modes: z
     .array(z.enum(SurvivalMode))
     .min(1)
     .refine((modes) => new Set(modes).size === modes.length, 'modes must not repeat')
     .optional(),
-  /** Only a player with the expansion has it, in a region or building of the base game. */
-  expansion: z.literal(true).optional(),
-  /** What a player with the expansion finds here instead of `name`: a special rifle for a plain one. */
+  /** Only a player with this expansion has it, in a region or building of the base game. */
+  expansion: z.enum(Expansion).optional(),
+  /** What a player with Far Territory finds here instead of `name`: a special rifle for a plain one. */
   expansionName: z.string().min(1).optional(),
   random: randomSchema.optional(),
   /**
@@ -109,6 +123,8 @@ export const markerSchema = z.strictObject({
   loot: idSchema.optional(),
   /** The building's inside, from ./interiors. Several buildings can have the same one. */
   interior: idSchema.optional(),
+  /** Instead of `interior`, when the inside is another one in each run. */
+  layouts: z.array(layoutSchema).min(1).optional(),
   /** Image pixels from the top-left corner. */
   x: z.number().nonnegative(),
   y: z.number().nonnegative(),
@@ -196,4 +212,5 @@ export type Place = Region['places'][number];
 export type MarkerRandom = NonNullable<Marker['random']>;
 export type MarkerChance = NonNullable<Marker['chance']>;
 export type Connection = z.infer<typeof connectionSchema>;
+export type MarkerLayout = NonNullable<Marker['layouts']>[number];
 export type MarkerClimb = NonNullable<Marker['climb']>;

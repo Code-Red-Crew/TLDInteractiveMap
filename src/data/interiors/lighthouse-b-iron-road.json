@@ -1,0 +1,447 @@
+{
+  "id": "lighthouse-b-iron-road",
+  "pixelsPerMetre": 10,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/lighthouse-b-iron-road/ground.svg",
+        "width": 132,
+        "height": 130
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "collectible-37-m1",
+          "type": "collectible",
+          "name": "Map",
+          "x": 102,
+          "y": 64
+        },
+        {
+          "id": "collectible-37-3",
+          "type": "collectible",
+          "name": "Wax Cylinder 02",
+          "x": 102,
+          "y": 60
+        },
+        {
+          "id": "door-0-m35",
+          "type": "door",
+          "name": "To Port Remnant",
+          "x": 65,
+          "y": 98,
+          "opens": {
+            "name": "Port Remnant",
+            "place": {
+              "region": "port-remnant",
+              "marker": "building-252-687"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "kind": "basement",
+      "plan": {
+        "src": "interiors/lighthouse-b-iron-road/basement.svg",
+        "width": 348,
+        "height": 502
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-83-858",
+          "type": "bed",
+          "name": "Bed",
+          "x": 283,
+          "y": 49
+        },
+        {
+          "id": "breakdown-76-705",
+          "type": "breakdown",
+          "name": "Barrel",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 276,
+          "y": 202
+        },
+        {
+          "id": "breakdown-117-722",
+          "type": "breakdown",
+          "name": "Barrel",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 317,
+          "y": 185
+        },
+        {
+          "id": "breakdown-107-753",
+          "type": "breakdown",
+          "name": "Barrel",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 307,
+          "y": 155
+        },
+        {
+          "id": "breakdown-107-763",
+          "type": "breakdown",
+          "name": "Barrel",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 307,
+          "y": 145
+        },
+        {
+          "id": "breakdown-100-772",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 300,
+          "y": 135
+        },
+        {
+          "id": "breakdown-92-786",
+          "type": "breakdown",
+          "name": "Cloth",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 292,
+          "y": 121
+        },
+        {
+          "id": "breakdown-101-789",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 301,
+          "y": 118
+        },
+        {
+          "id": "breakdown-102-790",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 302,
+          "y": 118
+        },
+        {
+          "id": "breakdown-96-805",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
+          "x": 296,
+          "y": 102
+        },
+        {
+          "id": "breakdown-79-814",
+          "type": "breakdown",
+          "name": "Cloth",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 279,
+          "y": 94
+        },
+        {
+          "id": "breakdown-71-873",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 271,
+          "y": 35
+        },
+        {
+          "id": "clothing-101-772",
+          "type": "clothing",
+          "name": "Ski Gloves",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 301,
+          "y": 135
+        },
+        {
+          "id": "clothing-79-854",
+          "type": "clothing",
+          "name": "Military Coat",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 279,
+          "y": 54
+        },
+        {
+          "id": "container-m7-683",
+          "type": "container",
+          "name": "Boat Stowage",
+          "x": 193,
+          "y": 224
+        },
+        {
+          "id": "container-113-737",
+          "type": "container",
+          "name": "Steamer Trunk",
+          "loot": "wardrobeouter-vintage-bc5389",
+          "x": 313,
+          "y": 170
+        },
+        {
+          "id": "container-8-790",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-vintage-9370a9",
+          "x": 208,
+          "y": 117
+        },
+        {
+          "id": "container-59-865",
+          "type": "container",
+          "name": "Steamer Trunk",
+          "loot": "wardrobeouter-vintage-bc5389",
+          "x": 259,
+          "y": 43
+        },
+        {
+          "id": "container-49-872",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "metal-box-vintage-9370a9",
+          "x": 249,
+          "y": 35
+        },
+        {
+          "id": "door-8-687",
+          "type": "door",
+          "name": "To Desolation Point",
+          "x": 208,
+          "y": 220,
+          "opens": {
+            "name": "Desolation Point",
+            "place": {
+              "region": "desolation-point",
+              "marker": "region-transition-1142-1304"
+            }
+          }
+        },
+        {
+          "id": "fire-and-light-65-868",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 265,
+          "y": 39
+        },
+        {
+          "id": "food-69-869",
+          "type": "food",
+          "name": "Lantern Fuel",
+          "x": 269,
+          "y": 38
+        },
+        {
+          "id": "stove-m27-777",
+          "type": "stove",
+          "name": "Boiler Steamboat",
+          "x": 173,
+          "y": 131
+        },
+        {
+          "id": "stove-91-827",
+          "type": "stove",
+          "name": "Fire Barrel",
+          "x": 291,
+          "y": 81
+        },
+        {
+          "id": "supplies-100-762",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "x": 300,
+          "y": 146
+        },
+        {
+          "id": "supplies-88-798",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "x": 288,
+          "y": 109
+        },
+        {
+          "id": "supplies-91-845",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 291,
+          "y": 63
+        },
+        {
+          "id": "wood-93-818",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 293,
+          "y": 89
+        },
+        {
+          "id": "wood-86-818",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "x": 286,
+          "y": 89
+        },
+        {
+          "id": "wood-91-836",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 291,
+          "y": 72
+        }
+      ]
+    }
+  ]
+}

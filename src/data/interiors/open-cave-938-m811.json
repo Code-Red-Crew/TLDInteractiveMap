@@ -31,7 +31,14 @@
           "id": "coal-9343-m8090",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 589,
           "y": 632
         },
@@ -51,7 +58,7 @@
               "misery": 2
             }
           },
-          "loot": "plastic-box-3fbae3",
+          "loot": "plastic-box-8bf571",
           "x": 739,
           "y": 1021
         },
@@ -59,7 +66,7 @@
           "id": "corpse-9366-m8240",
           "type": "corpse",
           "name": "Corpse",
-          "loot": "human-corpse-80406f",
+          "loot": "human-corpse-1238f4",
           "x": 647,
           "y": 1006
         },

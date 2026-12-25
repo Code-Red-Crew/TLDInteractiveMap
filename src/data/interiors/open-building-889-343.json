@@ -29,12 +29,18 @@
           "id": "ammunition-8906-3456",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
-            "pilgrim": 94,
-            "voyageur": 90,
-            "stalker": 74
+            "pilgrim": 84,
+            "voyageur": 79,
+            "stalker": 59
           },
           "x": 274,
           "y": 166
@@ -43,12 +49,18 @@
           "id": "archery-8910-3460",
           "type": "archery",
           "name": "Simple Arrow",
-          "description": "Up to 5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
-            "pilgrim": 99,
-            "voyageur": 98,
-            "stalker": 88
+            "pilgrim": 93,
+            "voyageur": 89,
+            "stalker": 70
           },
           "x": 291,
           "y": 150
@@ -71,7 +83,18 @@
           "id": "breakdown-8865-3412",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 49,
           "y": 369
         },
@@ -79,7 +102,17 @@
           "id": "breakdown-8865-3427",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 55,
           "y": 292
         },
@@ -87,7 +120,17 @@
           "id": "breakdown-8876-3436",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 2 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 113,
           "y": 255
         },
@@ -95,7 +138,22 @@
           "id": "breakdown-8867-3441",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 72,
           "y": 222
         },
@@ -103,7 +161,17 @@
           "id": "breakdown-8907-3456",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 274,
           "y": 167
         },
@@ -111,7 +179,23 @@
           "id": "clothing-8908-3432",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Down Vest, Ski Jacket, Sport Vest.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Ski Jacket"
+                },
+                {
+                  "name": "Sport Vest"
+                }
+              ]
+            }
+          ],
           "x": 269,
           "y": 290
         },
@@ -133,7 +217,7 @@
           "id": "container-8872-3397",
           "type": "container",
           "name": "Hatch",
-          "loot": "cabinet-f1a33b",
+          "loot": "cabinet-3f1d59",
           "x": 76,
           "y": 448
         },
@@ -142,7 +226,7 @@
           "type": "container",
           "name": "First Aid Kit",
           "chance": 75,
-          "loot": "first-aid-kit-35e2f6",
+          "loot": "first-aid-kit-4c3e22",
           "x": 43,
           "y": 352
         },
@@ -150,7 +234,7 @@
           "id": "container-8868-3447",
           "type": "container",
           "name": "Drawer",
-          "loot": "workbench-72531d",
+          "loot": "workbench-5951fb",
           "x": 75,
           "y": 196
         },
@@ -189,7 +273,23 @@
           "id": "fire-and-light-8907-3458",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Cardboard Matches, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Cardboard Matches"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 278,
           "y": 159
@@ -198,7 +298,29 @@
           "id": "food-8865-3414",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 46,
           "y": 358
@@ -207,7 +329,26 @@
           "id": "food-8866-3416",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "x": 54,
           "y": 348
@@ -216,7 +357,32 @@
           "id": "food-8864-3416",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 44,
           "y": 348
@@ -225,7 +391,29 @@
           "id": "food-8910-3456",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "x": 293,
           "y": 168
@@ -353,7 +541,20 @@
           "id": "supplies-8904-3423",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 249,
           "y": 332
@@ -362,7 +563,20 @@
           "id": "supplies-8869-3431",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Fresh Leather.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Fresh Leather"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 78,
           "y": 275
@@ -371,7 +585,20 @@
           "id": "supplies-8867-3449",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Newsprint, Newsprint Roll.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                }
+              ]
+            }
+          ],
           "x": 74,
           "y": 184
         },
@@ -577,7 +804,12 @@
           "id": "wood-8888-3390",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 151,
           "y": 490
         },
@@ -585,7 +817,12 @@
           "id": "wood-8883-3390",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 130,
           "y": 487
         },
@@ -593,7 +830,12 @@
           "id": "wood-8887-3395",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 148,
           "y": 462
         },
@@ -608,7 +850,7 @@
           "id": "clothing-8912-3414",
           "type": "clothing",
           "name": "Aviator Cap",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 20,
             "voyageur": 18,

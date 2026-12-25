@@ -16,7 +16,13 @@
           "id": "ammunition-m6267-218",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 75,
@@ -67,7 +73,32 @@
           "id": "clothing-m6338-311",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 641,
           "y": 491
@@ -76,7 +107,14 @@
           "id": "coal-m6491-425",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-2 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 2],
+              "radius": 6,
+              "days": [5, 10]
+            }
+          ],
           "x": 261,
           "y": 206
         },
@@ -96,7 +134,7 @@
               "misery": 3
             }
           },
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 638,
           "y": 497
         },
@@ -137,7 +175,29 @@
           "id": "food-m6239-207",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Beef Jerky, Candy Bar, Granola Bar, Ketchup Chips, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "494e02bf",
@@ -157,7 +217,23 @@
           "id": "food-m6244-208",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "494e02bf",
@@ -178,7 +254,29 @@
           "id": "food-m6243-210",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "494e02bf",
@@ -198,7 +296,14 @@
           "id": "stone-m6230-144",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 4-5 within 5 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [4, 5],
+              "radius": 5,
+              "days": [7, 10]
+            }
+          ],
           "x": 913,
           "y": 909
         },

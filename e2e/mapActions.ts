@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { ALL_MODES } from '../src/constants/modes';
 import { en as text } from '../src/text_resources/en';
 import type { ModeFilter } from '../src/types/filters';
@@ -9,6 +9,18 @@ export const modeTab = (page: Page, mode: ModeFilter) =>
     name: mode === ALL_MODES ? text.sidebar.allModes : text.modes[mode],
     exact: true,
   });
+
+/** Waits until the map stands still: it glides to a card that opens, and a click on the card could miss. */
+export const mapStandsStill = (page: Page) =>
+  expect(page.locator('.leaflet-pan-anim')).toHaveCount(0);
+
+/** The found mark of the open card, once it can be clicked. */
+export async function foundMark(page: Page) {
+  const mark = page.getByRole('checkbox', { name: text.marker.found, exact: true });
+  await expect(mark).toBeVisible();
+  await mapStandsStill(page);
+  return mark;
+}
 
 export async function mapImageBox(page: Page) {
   const box = await page.locator('img.leaflet-image-layer').boundingBox();

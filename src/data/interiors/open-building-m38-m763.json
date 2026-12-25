@@ -16,7 +16,17 @@
           "id": "breakdown-m330-m7666",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 359,
           "y": 676
         },
@@ -24,7 +34,17 @@
           "id": "breakdown-m335-m7652",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 369,
           "y": 605
         },
@@ -32,8 +52,13 @@
           "id": "container-m343-m7641",
           "type": "container",
           "name": "Drawer",
-          "description": "5 of them here. Always holds: Bandage, Firearm Cleaning Kit (only in Pilgrim, Voyageur, Stalker). Always holds: Can of Gunpowder, Work Pants (only in Pilgrim, Voyageur, Stalker), Cured Leather. Always holds: Bandage, Firearm Cleaning Kit (only in Pilgrim, Voyageur, Stalker). Always holds: Can of Gunpowder, Work Pants (only in Pilgrim, Voyageur, Stalker), Cured Leather.",
-          "loot": "tool-chest-drawer-d683c7",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "tool-chest-drawer-0c1853",
           "x": 358,
           "y": 537
         },
@@ -41,8 +66,7 @@
           "id": "container-m382-m7559",
           "type": "container",
           "name": "Coal Bin",
-          "description": "Always holds: Fir Firewood.",
-          "loot": "coal-bin-0810d7",
+          "loot": "coal-bin-6003e7",
           "x": 364,
           "y": 80
         },
@@ -174,7 +198,7 @@
           "id": "supplies-m347-m7647",
           "type": "supplies",
           "name": "Replacement Fuse",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "02f88764",

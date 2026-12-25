@@ -23,15 +23,75 @@
           "id": "container-m7955-m3119",
           "type": "container",
           "name": "Lock Box",
-          "description": "Always holds: Fisherman's Sweater (only in Pilgrim, Voyageur, Stalker), Cowichan Sweater (only in Pilgrim, Voyageur, Stalker), Military Coat (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Fisherman's Sweater",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Cowichan Sweater",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Military Coat",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "x": 207,
           "y": 96
+        },
+        {
+          "id": "container-m7972-m3106",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-0fa69a",
+          "x": 108,
+          "y": 55
         },
         {
           "id": "medicine-m7971-m3111",
           "type": "medicine",
           "name": "Mixed items",
-          "description": "1 of: Antiseptic, Bandage, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 119,
           "y": 73

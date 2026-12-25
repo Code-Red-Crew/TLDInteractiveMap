@@ -3,12 +3,13 @@ import type { LootList } from './lootSchema';
 import type { Marker, Region } from './schema';
 
 /** What the search needs to know of a marker. */
-export type IndexedMarker = Pick<
+type ListedMarker = Pick<
   Marker,
   | 'id'
   | 'type'
   | 'name'
   | 'description'
+  | 'facts'
   | 'interior'
   | 'loot'
   | 'modes'
@@ -17,6 +18,11 @@ export type IndexedMarker = Pick<
   | 'random'
   | 'chance'
 >;
+
+export interface IndexedMarker extends ListedMarker {
+  /** Names of the items that are really there, each once, as the player's save says. Then `loot` does not matter. */
+  holds?: readonly string[];
+}
 
 export interface IndexedRegion extends Pick<Region, 'id' | 'name' | 'places'> {
   markers: readonly IndexedMarker[];

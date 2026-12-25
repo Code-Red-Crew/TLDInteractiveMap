@@ -20,6 +20,22 @@
           "y": 357
         },
         {
+          "id": "container-15968-3000",
+          "type": "container",
+          "name": "Backpack",
+          "loot": "back-pack-6a22d4",
+          "x": 405,
+          "y": 478
+        },
+        {
+          "id": "container-15988-3013",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-glove-box-41d822",
+          "x": 541,
+          "y": 421
+        },
+        {
           "id": "container-15968-3015",
           "type": "container",
           "name": "Hatch",
@@ -31,8 +47,13 @@
           "id": "container-15976-3021",
           "type": "container",
           "name": "Locker",
-          "description": "9 of them here.",
-          "loot": "first-aid-kit-10e8a0",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
+          "loot": "first-aid-kit-a149e4",
           "x": 509,
           "y": 363
         },
@@ -40,10 +61,23 @@
           "id": "container-15986-3025",
           "type": "container",
           "name": "Locker",
-          "description": "7 of them here.",
-          "loot": "vehicle-glove-box-455bee",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "loot": "vehicle-glove-box-a06119",
           "x": 588,
           "y": 344
+        },
+        {
+          "id": "container-15966-3027",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-trunk-8f434e",
+          "x": 462,
+          "y": 328
         },
         {
           "id": "container-15984-3038",
@@ -83,7 +117,26 @@
           "id": "medicine-16004-3026",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Emergency Stim, Go! Energy Drink, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Emergency Stim"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "x": 655,
           "y": 357
         }

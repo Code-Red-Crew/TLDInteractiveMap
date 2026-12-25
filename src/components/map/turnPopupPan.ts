@@ -27,6 +27,8 @@ export function turnPopupPan(
     );
     if (!shift.x && !shift.y) return;
     const turned = rotatePoint(shift, -rotation);
+    // Leaflet jumps when it is further than a screen, and a glide that still runs would move the map a second time.
+    map.stop();
     map.panBy([turned.x, turned.y]);
   };
 }

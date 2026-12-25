@@ -4,6 +4,8 @@ export const MARKER_PARAM = 'marker';
 /** The floor that is open inside the marker's building, and the marker open there. */
 export const FLOOR_PARAM = 'floor';
 export const ITEM_PARAM = 'item';
+/** Which of its possible insides is open, for a building that has another one in each run. */
+export const LAYOUT_PARAM = 'layout';
 
 /** Address of the live site. Search engines and link previews need full addresses. */
 export const SITE_URL = 'https://code-red-crew.github.io/TLDInteractiveMap/';

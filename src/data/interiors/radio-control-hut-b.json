@@ -16,7 +16,12 @@
           "id": "ammunition-24-37",
           "type": "ammunition",
           "name": "Revolver Shell Casing",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 403,
           "y": 37
@@ -25,7 +30,18 @@
           "id": "breakdown-m25-m39",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 162,
           "y": 420
         },
@@ -33,7 +49,26 @@
           "id": "breakdown-28-m34",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 425,
           "y": 395
         },
@@ -41,7 +76,18 @@
           "id": "breakdown-21-m33",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 391,
           "y": 390
         },
@@ -49,7 +95,22 @@
           "id": "breakdown-m48-m30",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 46,
           "y": 376
         },
@@ -57,7 +118,18 @@
           "id": "breakdown-m52-3",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 27,
           "y": 209
         },
@@ -65,7 +137,18 @@
           "id": "breakdown-m8-3",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 243,
           "y": 209
         },
@@ -73,7 +156,18 @@
           "id": "breakdown-m3-18",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 272,
           "y": 132
         },
@@ -81,7 +175,17 @@
           "id": "breakdown-30-25",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 437,
           "y": 98
         },
@@ -89,7 +193,22 @@
           "id": "breakdown-m47-26",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 53,
           "y": 93
         },
@@ -97,7 +216,22 @@
           "id": "breakdown-15-31",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 360,
           "y": 70
         },
@@ -105,7 +239,18 @@
           "id": "breakdown-40-35",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 484,
           "y": 47
         },
@@ -113,7 +258,18 @@
           "id": "breakdown-m43-38",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 72,
           "y": 35
         },
@@ -121,7 +277,18 @@
           "id": "breakdown-21-38",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 389,
           "y": 33
         },
@@ -195,7 +362,7 @@
           "id": "container-3-m35",
           "type": "container",
           "name": "Medical Supply Locker",
-          "loot": "medical-supplies-f766c1",
+          "loot": "medical-supplies-bfe815",
           "x": 300,
           "y": 398
         },
@@ -204,7 +371,7 @@
           "type": "container",
           "name": "Plastic Container",
           "chance": 50,
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 406,
           "y": 395
         },
@@ -228,7 +395,12 @@
           "id": "container-18-0",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 375,
           "y": 226
@@ -237,8 +409,13 @@
           "id": "container-39-3",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here. Always holds: Combat Pants.",
-          "loot": "locker-b37683",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-c1e8a1",
           "x": 481,
           "y": 210
         },
@@ -246,7 +423,12 @@
           "id": "container-37-18",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 471,
           "y": 136
@@ -287,7 +469,12 @@
           "id": "container-2-35",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 293,
           "y": 47
@@ -397,7 +584,23 @@
           "id": "food-18-38",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 375,
           "y": 33
@@ -420,7 +623,26 @@
           "id": "food-17-39",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 369,
           "y": 30
@@ -609,7 +831,7 @@
           "id": "supplies-m2-22",
           "type": "supplies",
           "name": "FastFilm-500SPA",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 75,
             "voyageur": 68,
@@ -624,7 +846,7 @@
           "id": "supplies-m39-37",
           "type": "supplies",
           "name": "FastFilm-500",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 75,
             "voyageur": 68,
@@ -639,7 +861,7 @@
           "id": "supplies-17-38",
           "type": "supplies",
           "name": "FastFilm-500BW",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 75,
             "voyageur": 68,

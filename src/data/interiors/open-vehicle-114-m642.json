@@ -16,7 +16,44 @@
           "id": "clothing-1156-m6420",
           "type": "clothing",
           "name": "Clothing",
-          "description": "1 of: Beef Jerky, Cloth, Cotton Scarf, Cotton Toque, Fleece Mittens, Ketchup Chips, Newsprint, Newsprint Roll, Wool Mittens, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 536,
           "y": 369
@@ -25,7 +62,7 @@
           "id": "container-1156-m6431",
           "type": "container",
           "name": "Hatch",
-          "loot": "metal-box-2c1e1e",
+          "loot": "metal-box-dafd3a",
           "x": 543,
           "y": 422
         },
@@ -33,7 +70,7 @@
           "id": "container-1141-m6421",
           "type": "container",
           "name": "Hatch",
-          "loot": "vehicle-trunk-4675a7",
+          "loot": "vehicle-trunk-59df50",
           "x": 462,
           "y": 387
         },
@@ -41,8 +78,13 @@
           "id": "container-1150-m6420",
           "type": "container",
           "name": "Locker",
-          "description": "9 of them here.",
-          "loot": "end-table-ce6076",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
+          "loot": "end-table-a1078f",
           "x": 506,
           "y": 371
         },
@@ -50,16 +92,62 @@
           "id": "container-1165-m6418",
           "type": "container",
           "name": "Locker",
-          "description": "7 of them here.",
-          "loot": "end-tablebedroom-185f15",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "loot": "end-tablebedroom-77b9b0",
           "x": 580,
           "y": 352
+        },
+        {
+          "id": "container-1143-m6410",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-trunk-59df50",
+          "x": 463,
+          "y": 328
+        },
+        {
+          "id": "container-1160-m6406",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "cargo-misc-c-22aa37",
+          "x": 543,
+          "y": 294
         },
         {
           "id": "food-1179-m6423",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Candy Bar, Driving Gloves, Energy Bar, Flare, Flare Shell, Marine Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Flare Shell"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 653,
           "y": 362
@@ -68,7 +156,26 @@
           "id": "food-1156-m6415",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 530,
           "y": 345
@@ -77,7 +184,26 @@
           "id": "medicine-1152-m6419",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Bandage, Emergency Stim, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Emergency Stim"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 30,
           "x": 514,
           "y": 364

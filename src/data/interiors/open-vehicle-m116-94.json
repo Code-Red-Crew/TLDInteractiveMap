@@ -1,0 +1,80 @@
+{
+  "id": "open-vehicle-m116-94",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m116-94/ground.svg",
+        "width": 161,
+        "height": 334
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m1164-941",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 170
+        },
+        {
+          "id": "container-m1161-952",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-0fa69a",
+          "x": 106,
+          "y": 114
+        },
+        {
+          "id": "supplies-m1159-950",
+          "type": "supplies",
+          "name": "Cloth",
+          "x": 110,
+          "y": 127
+        },
+        {
+          "id": "supplies-m1171-961",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 66
+        },
+        {
+          "id": "tool-m1161-920",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "325d1909",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 86,
+          "y": 276
+        },
+        {
+          "id": "tool-m1168-952",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 40,
+          "x": 70,
+          "y": 112
+        }
+      ]
+    }
+  ]
+}

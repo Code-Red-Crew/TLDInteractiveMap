@@ -30,7 +30,18 @@
           "id": "breakdown-1837-4445",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1113,
           "y": 187
         },
@@ -38,7 +49,22 @@
           "id": "breakdown-1827-4452",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 1082,
           "y": 184
         },
@@ -46,7 +72,22 @@
           "id": "breakdown-1844-4461",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 5 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
           "x": 1109,
           "y": 143
         },
@@ -54,15 +95,74 @@
           "id": "breakdown-1840-4465",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 1096,
           "y": 139
+        },
+        {
+          "id": "breakdown-1794-4502",
+          "type": "breakdown",
+          "name": "Broken Metal Light Fixture",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 948,
+          "y": 117
+        },
+        {
+          "id": "breakdown-1643-4591",
+          "type": "breakdown",
+          "name": "Broken Metal Light Fixture",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 512,
+          "y": 113
         },
         {
           "id": "breakdown-1901-4444",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1253,
           "y": 108
         },
@@ -70,7 +170,17 @@
           "id": "breakdown-1857-4497",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 1091,
           "y": 48
         },
@@ -78,7 +188,17 @@
           "id": "breakdown-1913-4466",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 1251,
           "y": 45
         },
@@ -86,7 +206,18 @@
           "id": "breakdown-1917-4472",
           "type": "breakdown",
           "name": "Metal Pail",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1251,
           "y": 27
         },
@@ -94,7 +225,22 @@
           "id": "breakdown-1871-4500",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal. Needs a tool. 4 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 1117,
           "y": 24
         },
@@ -102,7 +248,18 @@
           "id": "breakdown-1915-4477",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1243,
           "y": 19
         },
@@ -272,7 +429,12 @@
           "id": "food-1913-4466",
           "type": "food",
           "name": "Pork and Beans",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -341,6 +503,13 @@
           "y": 199
         },
         {
+          "id": "supplies-1806-4493",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 987,
+          "y": 120
+        },
+        {
           "id": "supplies-1900-4441",
           "type": "supplies",
           "name": "FastFilm-500BW",
@@ -358,7 +527,26 @@
           "id": "supplies-1488-4715",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 20,
           "y": 39

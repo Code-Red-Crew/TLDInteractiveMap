@@ -16,7 +16,26 @@
           "id": "clothing-10700-3919",
           "type": "clothing",
           "name": "Scarf",
-          "description": "1 of: Cotton Scarf, Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Fleece Cowl"
+                },
+                {
+                  "name": "Long Wool Scarf"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 79,
           "y": 58
@@ -32,8 +51,17 @@
           "id": "container-10716-3905",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Survive the Outdoors!.",
-          "loot": "back-pack-42947c",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Survive the Outdoors!"
+                }
+              ]
+            }
+          ],
+          "loot": "back-pack-6a22d4",
           "x": 182,
           "y": 67
         },
@@ -59,7 +87,23 @@
           "id": "fire-and-light-10711-3914",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "x": 137,
           "y": 44
         },
@@ -81,7 +125,32 @@
           "id": "food-10694-3924",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 41,
           "y": 56
         },
@@ -89,7 +158,26 @@
           "id": "medicine-10685-3907",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 53,
           "y": 148
@@ -148,7 +236,12 @@
           "id": "wood-10705-3921",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 90,
           "y": 35
         }

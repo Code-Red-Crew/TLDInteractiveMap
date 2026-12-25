@@ -1,9 +1,9 @@
-import { MAX_RUN_NAME_LENGTH } from '../constants/runs';
 import { PROGRESS_VERSION } from '../constants/storage';
 import { progressSchema, type Progress } from '../data/progress';
 import { ImportProblem } from '../enums/ImportProblem';
 import { createId } from './createId';
 import { mergedItems } from './itemsByRegion';
+import { unusedName } from './unusedName';
 
 export function progressFileName(date: Date): string {
   return `tld-map-runs-${date.toISOString().slice(0, 10)}.json`;
@@ -55,14 +55,4 @@ export function withImportedRuns(progress: Progress, imported: Progress): Progre
     sharedRoutes: mergedItems(progress.sharedRoutes, imported.sharedRoutes),
     sharedAreas: mergedItems(progress.sharedAreas, imported.sharedAreas),
   };
-}
-
-/** The name itself, or with the first free number: "Winter", "Winter (2)", "Winter (3)". */
-function unusedName(name: string, used: ReadonlySet<string>): string {
-  let candidate = name;
-  for (let number = 2; used.has(candidate); number++) {
-    const suffix = ` (${number})`;
-    candidate = name.slice(0, MAX_RUN_NAME_LENGTH - suffix.length) + suffix;
-  }
-  return candidate;
 }

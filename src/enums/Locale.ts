@@ -1,3 +1,22 @@
+/** Languages of the site. The values are language tags, and the names of the files with their texts. */
 export enum Locale {
   English = 'en',
+  Ukrainian = 'uk',
+  German = 'de',
+  French = 'fr',
+  Italian = 'it',
+  Spanish = 'es',
+  Polish = 'pl',
+  Russian = 'ru',
+  Turkish = 'tr',
+  BrazilianPortuguese = 'pt-BR',
+  EuropeanPortuguese = 'pt-PT',
+  Dutch = 'nl',
+  Swedish = 'sv',
+  Norwegian = 'nb',
+  Finnish = 'fi',
+  Japanese = 'ja',
+  Korean = 'ko',
+  SimplifiedChinese = 'zh-Hans',
+  TraditionalChinese = 'zh-Hant',
 }

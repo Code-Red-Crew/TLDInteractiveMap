@@ -1,0 +1,51 @@
+{
+  "id": "open-vehicle-m199-m246",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-m199-m246/ground.svg",
+        "width": 300,
+        "height": 488
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m1989-m2456",
+          "type": "bed",
+          "name": "Bed",
+          "x": 155,
+          "y": 228
+        },
+        {
+          "id": "clothing-m1959-m2487",
+          "type": "clothing",
+          "name": "Chemical Boots",
+          "random": {
+            "kind": "spots",
+            "group": "551b27ec",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 277,
+          "y": 400
+        },
+        {
+          "id": "collectible-m1979-m2491",
+          "type": "collectible",
+          "name": "Postcard",
+          "x": 177,
+          "y": 405
+        }
+      ]
+    }
+  ]
+}

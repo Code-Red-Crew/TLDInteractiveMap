@@ -6,14 +6,16 @@ import { selectionActions } from './hooks/selectionActions';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useProgress } from './hooks/useProgress';
 import { useUrlSearch } from './hooks/useUrlSearch';
-import { pagesText } from './text_resources/pages';
+import { text } from './text_resources';
 import { findRegion } from './utils/selection';
 
 /** The region that the address names, or else the world map. */
 export function App() {
   const region = findRegion(useUrlSearch(), regions);
   const { run, addShare } = useProgress();
-  useDocumentTitle((region ? pagesText.region(region.name) : pagesText.home).title);
+  useDocumentTitle(
+    (region ? text.pages.region(region.name, region.markerCount) : text.pages.home).title,
+  );
 
   return (
     <>

@@ -1,4 +1,5 @@
 import type { ModeFilter } from '../types/filters';
+import { havePlanInCommon } from './interiors';
 import { isInMode } from './markers';
 import { placedId, type PlacedMarker } from './placedMarkers';
 
@@ -22,7 +23,7 @@ export function randomGroupOf(
     if (marker.random?.group !== group || !isInMode(marker, mode)) return false;
     // Buildings that share a plan each have a group of their own.
     const isOtherCopy =
-      own && inside && own.interior === inside.building.interior && own.id !== inside.building.id;
+      own && inside && havePlanInCommon(own, inside.building) && own.id !== inside.building.id;
     return !isOtherCopy;
   });
   const alike = members.filter(({ marker }) => marker.name === origin.marker.name);

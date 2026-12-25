@@ -31,6 +31,14 @@
           "y": 654
         },
         {
+          "id": "container-m8208-4308",
+          "type": "container",
+          "name": "Metal Container",
+          "loot": "food-box-7eafb7",
+          "x": 73,
+          "y": 550
+        },
+        {
           "id": "fire-and-light-m8163-4338",
           "type": "fire-and-light",
           "name": "Flare",
@@ -86,7 +94,20 @@
           "id": "tool-m8171-4293",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 270,
           "y": 590
@@ -95,13 +116,19 @@
           "id": "wood-m8197-4374",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
-            "pilgrim": 98,
-            "voyageur": 97,
-            "stalker": 83,
-            "interloper": 21,
-            "misery": 21
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
           },
           "x": 61,
           "y": 217

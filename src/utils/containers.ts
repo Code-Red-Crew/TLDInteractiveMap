@@ -1,25 +1,30 @@
 import { ALL_MODES } from '../constants/modes';
 import type { IndexedLoot } from '../data/searchIndex';
 import type { ModeFilter } from '../types/filters';
-import { chanceRange } from './lootChances';
+import { chanceRange, type LootRow } from './lootChances';
 import { isInMode } from './markers';
 import { placedId, type PlacedMarker } from './placedMarkers';
 
-/** The containers that a difficulty has, among these markers. */
+/** The containers that a difficulty has, among these markers, and what the player's save says holds something. */
 export function containersInMode(
   placed: readonly PlacedMarker[],
   mode: ModeFilter,
 ): PlacedMarker[] {
   return placed.filter(
     ({ marker, inside }) =>
-      marker.loot !== undefined &&
+      (marker.loot !== undefined || marker.holds !== undefined) &&
       isInMode(marker, mode) &&
       (inside === undefined || isInMode(inside.building, mode)),
   );
 }
 
-/** What a container can hold in this difficulty, each with its chance. */
-export function possibleLoot({ marker }: PlacedMarker, loot: IndexedLoot, mode: ModeFilter) {
+/** What a container can hold in this difficulty, each with its chance. Only what is in it when the save tells. */
+export function possibleLoot(
+  { marker }: PlacedMarker,
+  loot: IndexedLoot,
+  mode: ModeFilter,
+): LootRow[] {
+  if (marker.holds) return marker.holds.map((name) => ({ name, min: 100, max: 100 }));
   const items = marker.loot === undefined ? [] : (loot[marker.loot]?.items ?? []);
   const modes = mode === ALL_MODES ? marker.modes : [mode];
   return items

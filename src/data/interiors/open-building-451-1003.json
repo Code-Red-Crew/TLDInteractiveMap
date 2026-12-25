@@ -7,16 +7,34 @@
       "kind": "ground",
       "plan": {
         "src": "interiors/open-building-451-1003/ground.svg",
-        "width": 287,
+        "width": 393,
         "height": 456
       },
       "stairs": [],
       "markers": [
         {
+          "id": "ammunition-4479-10042",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "176b2aff",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 52,
+          "y": 161
+        },
+        {
           "id": "collectible-4501-9999",
           "type": "collectible",
           "name": "Postcard",
-          "x": 44,
+          "x": 160,
           "y": 377
         },
         {
@@ -35,8 +53,8 @@
               "misery": 1
             }
           },
-          "loot": "human-corpse-a1bb61",
-          "x": 192,
+          "loot": "human-corpse-c6771a",
+          "x": 307,
           "y": 322
         },
         {
@@ -54,15 +72,54 @@
               "stalker": 1
             }
           },
-          "x": 217,
+          "x": 332,
           "y": 340
+        },
+        {
+          "id": "food-4482-10054",
+          "type": "food",
+          "name": "Drink",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 69,
+          "y": 101
         },
         {
           "id": "supplies-4512-10008",
           "type": "supplies",
           "name": "Stay On Target",
-          "x": 100,
+          "x": 216,
           "y": 328
+        },
+        {
+          "id": "wood-4472-10056",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 18,
+          "y": 89
         }
       ]
     }

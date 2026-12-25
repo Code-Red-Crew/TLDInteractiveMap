@@ -34,7 +34,17 @@
           "id": "ammunition-3548-11558",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "5-8 of: Flare Shell.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [5, 8],
+              "items": [
+                {
+                  "name": "Flare Shell"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -53,7 +63,12 @@
           "id": "ammunition-3584-11551",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -90,7 +105,12 @@
           "id": "ammunition-3540-11562",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -109,7 +129,12 @@
           "id": "ammunition-3565-11577",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -146,7 +171,12 @@
           "id": "ammunition-3580-11597",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -172,7 +202,18 @@
           "id": "breakdown-3567-11578",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 235,
           "y": 242
         },
@@ -180,7 +221,18 @@
           "id": "breakdown-3540-11589",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 93,
           "y": 218
         },
@@ -188,7 +240,26 @@
           "id": "breakdown-3582-11599",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 4 Reclaimed Wood, 6 Cloth, 2 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 6
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 288,
           "y": 125
         },
@@ -203,7 +274,7 @@
           "id": "container-3547-11566",
           "type": "container",
           "name": "Cupboard",
-          "loot": "cabinet-f7be78",
+          "loot": "cabinet-f32e16",
           "x": 151,
           "y": 325
         },
@@ -212,7 +283,7 @@
           "type": "corpse",
           "name": "Corpse",
           "chance": 30,
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 367,
           "y": 108
         },
@@ -286,7 +357,29 @@
           "id": "food-3541-11561",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "chance": 55,
           "x": 128,
           "y": 353
@@ -295,7 +388,29 @@
           "id": "food-3550-11565",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 85,
           "x": 167,
           "y": 326
@@ -304,10 +419,44 @@
           "id": "food-3581-11559",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 80,
           "x": 326,
           "y": 324
+        },
+        {
+          "id": "knife-3606-11549",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "9acd4469",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 455,
+          "y": 344
         },
         {
           "id": "stove-3593-11573",
@@ -407,13 +556,19 @@
           "id": "wood-3589-11555",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
-            "pilgrim": 98,
-            "voyageur": 97,
-            "stalker": 83,
-            "interloper": 21,
-            "misery": 21
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
           },
           "x": 366,
           "y": 336
@@ -450,7 +605,7 @@
           "id": "supplies-3538-11567",
           "type": "supplies",
           "name": "FastFilm-500",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "cbe91dcf",
@@ -471,7 +626,7 @@
           "id": "supplies-3564-11580",
           "type": "supplies",
           "name": "FastFilm-500SPA",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "cbe91dcf",
@@ -492,7 +647,7 @@
           "id": "supplies-3591-11593",
           "type": "supplies",
           "name": "FastFilm-500BW",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "cbe91dcf",

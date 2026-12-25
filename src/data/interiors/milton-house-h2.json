@@ -16,7 +16,18 @@
           "id": "breakdown-2-m35",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 293,
           "y": 381
         },
@@ -24,7 +35,18 @@
           "id": "breakdown-m33-m34",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 119,
           "y": 379
         },
@@ -32,7 +54,17 @@
           "id": "breakdown-5-m11",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 309,
           "y": 264
         },
@@ -40,7 +72,17 @@
           "id": "breakdown-m43-m9",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 68,
           "y": 250
         },
@@ -48,7 +90,18 @@
           "id": "breakdown-m6-19",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 253,
           "y": 112
         },
@@ -56,7 +109,18 @@
           "id": "breakdown-m42-34",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 74,
           "y": 37
         },
@@ -65,7 +129,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 60,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 385,
           "y": 345
         },
@@ -73,8 +137,13 @@
           "id": "container-m46-m24",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
-          "loot": "tool-chest-drawer-202803",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "tool-chest-drawer-5df822",
           "x": 56,
           "y": 327
         },
@@ -83,7 +152,7 @@
           "type": "container",
           "name": "First Aid Kit",
           "chance": 50,
-          "loot": "first-aid-kit-35e2f6",
+          "loot": "first-aid-kit-4c3e22",
           "x": 308,
           "y": 270
         },
@@ -92,7 +161,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 50,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 243,
           "y": 66
         },
@@ -114,7 +183,23 @@
           "id": "fire-and-light-2-m10",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 294,
           "y": 255
@@ -137,7 +222,32 @@
           "id": "food-m47-33",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "chance": 80,
           "x": 50,
           "y": 41
@@ -160,7 +270,26 @@
           "id": "supplies-m35-m33",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 107,
           "y": 374
@@ -197,7 +326,23 @@
           "id": "supplies-20-m4",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 385,
           "y": 225

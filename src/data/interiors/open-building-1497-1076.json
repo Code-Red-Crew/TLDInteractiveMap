@@ -34,7 +34,13 @@
           "id": "stone-15007-10763",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-2 within 2 m, they do not come back.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 2],
+              "radius": 2
+            }
+          ],
           "x": 575,
           "y": 202
         },
@@ -100,7 +106,7 @@
           "type": "supplies",
           "name": "Car Battery",
           "modes": ["interloper", "misery"],
-          "expansion": true,
+          "expansion": "far-territory",
           "x": 240,
           "y": 360
         }

@@ -16,7 +16,13 @@ import type { Marker } from '../data/schema';
 import type { Share } from '../data/share';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
-import { withMarkerToggled, withoutBuilding, withoutRegion } from '../utils/foundMarkers';
+import type { GameSave } from '../types/gameSave';
+import {
+  withMarkersFound,
+  withMarkerToggled,
+  withoutBuilding,
+  withoutRegion,
+} from '../utils/foundMarkers';
 import { ownAreas, ownRoutes } from '../utils/drawings';
 import { downloadText } from '../utils/downloadText';
 import {
@@ -26,7 +32,16 @@ import {
   withImportedRuns,
 } from '../utils/progressFile';
 import { ownMarkers, withNote } from '../utils/ownMarkers';
-import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
+import {
+  activeRun,
+  firstRun,
+  isUnnamed,
+  withoutRun,
+  withRun,
+  withRunChanged,
+  withRunSelected,
+} from '../utils/runs';
+import { unusedName } from '../utils/unusedName';
 import { withShare } from '../utils/withShare';
 import { createStoredValue } from './createStoredValue';
 
@@ -45,7 +60,7 @@ let hasOldMarkersToSave = false;
 const stored = createStoredValue(PROGRESS_KEY, progressSchema, () => {
   const oldFound = readOldFoundMarkers();
   hasOldMarkersToSave = oldFound !== undefined;
-  return firstProgress(createRun(text.runs.firstName, ALL_MODES, oldFound));
+  return firstProgress(firstRun(text.runs.firstName, oldFound));
 });
 
 // Remove the old data only once the new data is really saved.
@@ -62,6 +77,9 @@ function changeFound(change: (found: FoundMarkers) => FoundMarkers) {
 const actions = {
   toggleFound(regionId: string, markerId: string) {
     changeFound((found) => withMarkerToggled(found, regionId, markerId));
+  },
+  markFound(regionId: string, markerIds: readonly string[]) {
+    changeFound((found) => withMarkersFound(found, regionId, markerIds));
   },
   resetFound(regionId: string) {
     changeFound((found) => withoutRegion(found, regionId));
@@ -100,14 +118,40 @@ const actions = {
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));
   },
+  /** Makes a run for a save of the game, and returns its id. */
+  addRunOfSave(name: string, { mode, seed }: Pick<GameSave, 'mode' | 'seed'>): string {
+    const run = { ...createRun(name, mode ?? ALL_MODES), saveSeed: seed };
+    stored.update((progress) => withRun(progress, run));
+    return run.id;
+  },
+  /** Says that the run is for this save. One that the player did not name yet is called after it. */
+  linkRun(runId: string, { name, mode, seed }: Pick<GameSave, 'name' | 'mode' | 'seed'>) {
+    stored.update((progress) => {
+      const names = new Set(progress.runs.map((run) => run.name));
+      return withRunChanged(progress, runId, (run) => ({
+        saveSeed: seed,
+        ...(name &&
+          isUnnamed(run) && {
+            hasDefaultName: false,
+            name: unusedName(name, names),
+            mode: run.mode === ALL_MODES ? (mode ?? ALL_MODES) : run.mode,
+          }),
+      }));
+    });
+  },
   selectRun(runId: string) {
-    stored.update((progress) => ({ ...progress, activeRunId: runId }));
+    stored.update((progress) => withRunSelected(progress, runId, text.explore.name));
   },
   changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode'>>) {
-    stored.update((progress) => withRunChanged(progress, runId, () => changes));
+    stored.update((progress) =>
+      withRunChanged(progress, runId, (run) => ({
+        ...changes,
+        hasDefaultName: isUnnamed(run) && (changes.name ?? run.name) === run.name,
+      })),
+    );
   },
   deleteRun(runId: string) {
-    stored.update((progress) => withoutRun(progress, runId));
+    stored.update((progress) => withoutRun(progress, runId, firstRun(text.runs.firstName)));
   },
   exportRuns() {
     downloadText(progressFileName(new Date()), progressFileText(stored.get()));

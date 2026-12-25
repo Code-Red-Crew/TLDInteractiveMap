@@ -16,7 +16,17 @@
           "id": "breakdown-143-41",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 741,
           "y": 647
         },
@@ -24,7 +34,18 @@
           "id": "breakdown-m208-155",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 390,
           "y": 532
         },
@@ -32,7 +53,22 @@
           "id": "breakdown-44-345",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 641,
           "y": 343
         },
@@ -40,7 +76,18 @@
           "id": "breakdown-40-356",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 638,
           "y": 332
         },
@@ -48,7 +95,18 @@
           "id": "breakdown-m544-589",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 53,
           "y": 98
         },
@@ -56,7 +114,35 @@
           "id": "clothing-m208-162",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 390,
           "y": 525
@@ -65,7 +151,12 @@
           "id": "coal-144-40",
           "type": "coal",
           "name": "Coal",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 741,
           "y": 648
         },
@@ -73,8 +164,7 @@
           "id": "container-400-30",
           "type": "container",
           "name": "Metal Container",
-          "description": "Always holds: Wool Shirt (only in Pilgrim, Voyageur, Stalker), Revolver Ammunition (only in Pilgrim, Voyageur, Stalker), Go! Energy Drink (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "metal-box-2a8424",
+          "loot": "metal-box-fd8a8d",
           "x": 998,
           "y": 657
         },
@@ -82,7 +172,7 @@
           "id": "container-266-35",
           "type": "container",
           "name": "Metal Container",
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 863,
           "y": 653
         },
@@ -90,8 +180,13 @@
           "id": "container-84-50",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here. Always holds: Lantern Fuel, Summit Soda.",
-          "loot": "locker-6e140e",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-c7ce6c",
           "x": 682,
           "y": 638
         },
@@ -99,7 +194,7 @@
           "id": "container-m84-145",
           "type": "container",
           "name": "First Aid Kit",
-          "loot": "first-aid-kit-9c0e6b",
+          "loot": "first-aid-kit-523c94",
           "x": 514,
           "y": 542
         },
@@ -107,7 +202,7 @@
           "id": "container-m207-158",
           "type": "container",
           "name": "Plastic Container",
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 390,
           "y": 530
         },
@@ -115,8 +210,13 @@
           "id": "container-143-410",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here. Always holds: Wood Matches, Jeans.",
-          "loot": "locker-b54a0b",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-ef2ce5",
           "x": 740,
           "y": 277
         },
@@ -124,7 +224,7 @@
           "id": "container-144-464",
           "type": "container",
           "name": "Locker",
-          "loot": "locker-77d78e",
+          "loot": "locker-6710e0",
           "x": 741,
           "y": 223
         },
@@ -140,7 +240,7 @@
           "id": "container-m258-655",
           "type": "container",
           "name": "Plastic Container",
-          "loot": "plastic-box-20f378",
+          "loot": "plastic-box-063387",
           "x": 339,
           "y": 32
         },
@@ -176,7 +276,35 @@
           "id": "food-154-48",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 752,
           "y": 640
@@ -185,7 +313,32 @@
           "id": "food-m84-146",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 514,
           "y": 542
         },
@@ -193,7 +346,26 @@
           "id": "food-m208-148",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 390,
           "y": 539
@@ -202,7 +374,26 @@
           "id": "food-106-380",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 703,
           "y": 307
@@ -211,7 +402,23 @@
           "id": "food-24-387",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 622,
           "y": 300
@@ -269,7 +476,20 @@
           "id": "supplies-m207-162",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 391,
           "y": 526
@@ -278,7 +498,26 @@
           "id": "supplies-m355-400",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 243,
           "y": 288
@@ -443,7 +682,12 @@
           "id": "wood-m516-497",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 81,
           "y": 190
         }

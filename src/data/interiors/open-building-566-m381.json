@@ -41,7 +41,29 @@
           "id": "clothing-5660-m3830",
           "type": "clothing",
           "name": "Trousers",
-          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Snow Pants, Work Pants.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cargo Pants"
+                },
+                {
+                  "name": "Combat Pants"
+                },
+                {
+                  "name": "Jeans"
+                },
+                {
+                  "name": "Snow Pants"
+                },
+                {
+                  "name": "Work Pants"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -59,10 +81,72 @@
           "y": 143
         },
         {
+          "id": "clothing-5667-m3817",
+          "type": "clothing",
+          "name": "Sweater",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cowichan Sweater"
+                },
+                {
+                  "name": "Fisherman's Sweater"
+                },
+                {
+                  "name": "Hoodie"
+                },
+                {
+                  "name": "Sweatshirt"
+                },
+                {
+                  "name": "Thick Wool Sweater"
+                },
+                {
+                  "name": "Thin Wool Sweater"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "01d289be",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 60,
+          "x": 134,
+          "y": 72
+        },
+        {
           "id": "clothing-5657-m3813",
           "type": "clothing",
           "name": "Socks",
-          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Climbing Socks"
+                },
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -95,7 +179,7 @@
               "misery": 2
             }
           },
-          "loot": "plastic-box-3fbae3",
+          "loot": "plastic-box-8bf571",
           "x": 37,
           "y": 74
         },
@@ -103,7 +187,23 @@
           "id": "fire-and-light-5654-m3807",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -124,7 +224,38 @@
           "id": "food-5649-m3807",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -142,11 +273,81 @@
           "y": 33
         },
         {
+          "id": "medicine-5666-m3834",
+          "type": "medicine",
+          "name": "First aid",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "cb0b01b8",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 139,
+          "y": 157
+        },
+        {
+          "id": "supplies-5665-m3825",
+          "type": "supplies",
+          "name": "Book or newsprint",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 130,
+          "y": 112
+        },
+        {
           "id": "supplies-5656-m3821",
           "type": "supplies",
           "name": "Survive the Outdoors!",
           "x": 83,
           "y": 100
+        },
+        {
+          "id": "tool-5646-m3803",
+          "type": "tool",
+          "name": "Hacksaw",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 17,
+          "y": 18
         }
       ]
     }

@@ -1,4 +1,5 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Foldable } from './Foldable';
 
 interface CollapsibleProps {
   header: ReactNode;
@@ -7,25 +8,9 @@ interface CollapsibleProps {
   children: ReactNode;
 }
 
-export function Collapsible({ header, toggleLabel, children }: CollapsibleProps) {
+/** A `Foldable` that starts closed each time it is shown. */
+export function Collapsible(props: CollapsibleProps) {
   const [open, setOpen] = useState(false);
-  const contentId = useId();
 
-  return (
-    <div className="collapsible">
-      <div className="collapsible-header">
-        {header}
-        <button
-          type="button"
-          aria-label={toggleLabel}
-          aria-expanded={open}
-          aria-controls={contentId}
-          onClick={() => setOpen(!open)}
-        />
-      </div>
-      <div id={contentId} className="collapsible-content" hidden={!open}>
-        {children}
-      </div>
-    </div>
-  );
+  return <Foldable {...props} open={open} onToggle={() => setOpen(!open)} />;
 }

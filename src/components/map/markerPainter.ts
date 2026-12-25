@@ -5,12 +5,16 @@ import {
   BADGE_ICON_SCALE,
   BADGE_MARGIN,
   BADGE_SHADOW,
+  CROSS,
+  CROSS_LINE_WIDTH,
+  DIE_DOTS,
+  DIE_DOTS_LINE_WIDTH,
   ICON_GRID,
   OWN_OUTLINE,
   PENCIL_CIRCLE,
   QUESTION_MARK,
   QUESTION_MARK_LINE_WIDTH,
-  RANDOM_TAG,
+  SPAWN_TAG,
 } from '../../constants/markerCanvas';
 import { FADED_OPACITY, FOUND_OPACITY } from '../../constants/markers';
 import { CLIMB_ARROW_ICON } from '../../constants/typeIcons';
@@ -123,7 +127,17 @@ export class MarkerPainter {
     return canvas;
   }
 
-  private drawBadge({ icon, color, size, isOwn, isRandom, isSelected, count }: MarkerLook) {
+  private drawBadge({
+    icon,
+    color,
+    size,
+    isOwn,
+    mayBeMissing,
+    hasRandomLoot,
+    isEmpty,
+    isSelected,
+    count,
+  }: MarkerLook) {
     const { card, ink, flare } = this.colors;
     const canvas = document.createElement('canvas');
     const side = Math.ceil(size * (1 + 2 * BADGE_MARGIN) * this.pixelRatio);
@@ -175,26 +189,11 @@ export class MarkerPainter {
       context.restore();
     }
 
-    if (isRandom) {
-      const radius = (size * RANDOM_TAG.diameter) / 2;
-      const corner = half + size * RANDOM_TAG.overhang - radius;
-      context.save();
-      context.translate(corner, -corner);
-      context.beginPath();
-      context.arc(0, 0, radius - RANDOM_TAG.borderWidth / 2, 0, 2 * Math.PI);
-      context.fillStyle = card;
-      context.fill();
-      context.strokeStyle = ink;
-      context.lineWidth = RANDOM_TAG.borderWidth;
-      context.stroke();
-      strokeOnGrid(context, QUESTION_MARK, {
-        grid: ICON_GRID,
-        size: radius * 2,
-        lineWidth: QUESTION_MARK_LINE_WIDTH,
-        color: ink,
-      });
-      context.restore();
-    }
+    // Each has a corner of its own, for markers with both.
+    if (mayBeMissing) this.drawTag(context, size, 1, QUESTION_MARK, QUESTION_MARK_LINE_WIDTH);
+    if (hasRandomLoot) this.drawTag(context, size, -1, DIE_DOTS, DIE_DOTS_LINE_WIDTH);
+    // Its loot is known, so the die is not there.
+    if (isEmpty) this.drawTag(context, size, -1, CROSS, CROSS_LINE_WIDTH);
 
     if (count) this.drawCount(context, String(count), size);
 
@@ -207,6 +206,38 @@ export class MarkerPainter {
       });
     }
     return canvas;
+  }
+
+  /**
+   * A small tag on a top corner of a badge around the origin: on the right (1) or on the left (-1). That of a die is
+   * square, so that the two are easy to tell apart.
+   */
+  private drawTag(
+    context: CanvasRenderingContext2D,
+    size: number,
+    side: 1 | -1,
+    path: string,
+    lineWidth: number,
+  ) {
+    const { card, ink } = this.colors;
+    const radius = (size * SPAWN_TAG.diameter) / 2;
+    const corner = size / 2 + size * SPAWN_TAG.overhang - radius;
+    const edge = radius - SPAWN_TAG.borderWidth / 2;
+    context.save();
+    context.translate(side * corner, -corner);
+    context.beginPath();
+    if (path === DIE_DOTS) {
+      context.roundRect(-edge, -edge, 2 * edge, 2 * edge, BADGE_CORNER_RADIUS);
+    } else {
+      context.arc(0, 0, edge, 0, 2 * Math.PI);
+    }
+    context.fillStyle = card;
+    context.fill();
+    context.strokeStyle = ink;
+    context.lineWidth = SPAWN_TAG.borderWidth;
+    context.stroke();
+    strokeOnGrid(context, path, { grid: ICON_GRID, size: radius * 2, lineWidth, color: ink });
+    context.restore();
   }
 
   /** The number of markers in a group, on the bottom right corner of a badge around the origin. */

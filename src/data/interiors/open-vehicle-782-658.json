@@ -1,0 +1,128 @@
+{
+  "id": "open-vehicle-782-658",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-782-658/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-7819-6598",
+          "type": "ammunition",
+          "name": "Revolver Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "ee623fe0",
+            "of": 4,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 107,
+          "y": 101
+        },
+        {
+          "id": "container-7819-6596",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-0fa69a",
+          "x": 106,
+          "y": 108
+        },
+        {
+          "id": "food-7817-6595",
+          "type": "food",
+          "name": "Mixed items",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
+          "chance": 40,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "stone-7812-6601",
+          "type": "stone",
+          "name": "Stone",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2
+            }
+          ],
+          "x": 83,
+          "y": 70
+        },
+        {
+          "id": "supplies-7815-6595",
+          "type": "supplies",
+          "name": "Frontier Shooting Guide",
+          "x": 81,
+          "y": 104
+        },
+        {
+          "id": "supplies-7807-6600",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

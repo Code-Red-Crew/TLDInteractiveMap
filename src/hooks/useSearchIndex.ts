@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { IndexedInterior, IndexedLoot, SearchIndex } from '../data/searchIndex';
 import { LoadState } from '../enums/LoadState';
+import { nameOf } from '../text_resources';
+import { translateSearchIndex } from '../utils/translateNames';
 
 const noInteriors: readonly IndexedInterior[] = [];
 const noLoot: IndexedLoot = {};
@@ -14,7 +16,7 @@ export function useSearchIndex() {
   const load = useCallback(() => {
     import('virtual:search-index').then(
       (module) => {
-        setIndex(module.default);
+        setIndex(translateSearchIndex(module.default, nameOf));
         setHasFailed(false);
       },
       (error: unknown) => {

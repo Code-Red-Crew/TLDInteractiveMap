@@ -42,7 +42,7 @@
           "id": "container-5852-14923",
           "type": "container",
           "name": "Glove Box",
-          "loot": "vehicle-glove-box-4a1b78",
+          "loot": "vehicle-glove-box-0fa69a",
           "x": 106,
           "y": 108
         },
@@ -50,7 +50,35 @@
           "id": "food-5850-14922",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Newsprint Roll, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 91,
           "y": 109
@@ -93,7 +121,7 @@
           "type": "clothing",
           "name": "Aviator Cap",
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "11ef7208",

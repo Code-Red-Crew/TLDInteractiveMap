@@ -1,0 +1,3753 @@
+{
+  "id": "train-repair-depot-b",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "loft",
+      "kind": "loft",
+      "plan": {
+        "src": "interiors/train-repair-depot-b/loft.svg",
+        "width": 1514,
+        "height": 1404
+      },
+      "stairs": [
+        {
+          "to": "ground",
+          "x": 444,
+          "y": 426
+        },
+        {
+          "to": "ground",
+          "x": 432,
+          "y": 675
+        }
+      ],
+      "markers": [
+        {
+          "id": "ammunition-m68-m123",
+          "type": "ammunition",
+          "name": "Ammunition",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Revolver Ammunition"
+                },
+                {
+                  "name": "Rifle Ammunition"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "layouts",
+            "group": "eb4241a9",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            },
+            "in": 1
+          },
+          "chance": 50,
+          "x": 306,
+          "y": 1321
+        },
+        {
+          "id": "ammunition-m81-m122",
+          "type": "ammunition",
+          "name": "Ammunition",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Revolver Ammunition"
+                },
+                {
+                  "name": "Rifle Ammunition"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "layouts",
+            "group": "eb4241a9",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            },
+            "in": 1
+          },
+          "chance": 50,
+          "x": 241,
+          "y": 1318
+        },
+        {
+          "id": "ammunition-m65-m72",
+          "type": "ammunition",
+          "name": "Ammunition",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Revolver Ammunition"
+                },
+                {
+                  "name": "Rifle Ammunition"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "layouts",
+            "group": "eb4241a9",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            },
+            "in": 1
+          },
+          "chance": 50,
+          "x": 324,
+          "y": 1067
+        },
+        {
+          "id": "ammunition-m62-42",
+          "type": "ammunition",
+          "name": "Ammunition",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Revolver Ammunition"
+                },
+                {
+                  "name": "Rifle Ammunition"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "layouts",
+            "group": "eb4241a9",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            },
+            "in": 1
+          },
+          "chance": 50,
+          "x": 335,
+          "y": 500
+        },
+        {
+          "id": "ammunition-m64-74",
+          "type": "ammunition",
+          "name": "Ammunition",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Revolver Ammunition"
+                },
+                {
+                  "name": "Rifle Ammunition"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur"],
+          "random": {
+            "kind": "layouts",
+            "group": "eb4241a9",
+            "of": 5,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1
+            },
+            "in": 1
+          },
+          "chance": 50,
+          "x": 329,
+          "y": 336
+        },
+        {
+          "id": "bed-m67-124",
+          "type": "bed",
+          "name": "Bed",
+          "x": 313,
+          "y": 88
+        },
+        {
+          "id": "bed-m91-124",
+          "type": "bed",
+          "name": "Bed",
+          "x": 192,
+          "y": 87
+        },
+        {
+          "id": "breakdown-m74-m124",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 279,
+          "y": 1326
+        },
+        {
+          "id": "breakdown-m101-m110",
+          "type": "breakdown",
+          "name": "Metal Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 144,
+          "y": 1258
+        },
+        {
+          "id": "breakdown-m64-m86",
+          "type": "breakdown",
+          "name": "Metal Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 328,
+          "y": 1135
+        },
+        {
+          "id": "breakdown-m76-m43",
+          "type": "breakdown",
+          "name": "Metal Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 270,
+          "y": 924
+        },
+        {
+          "id": "breakdown-m88-10",
+          "type": "breakdown",
+          "name": "Metal Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "x": 206,
+          "y": 656
+        },
+        {
+          "id": "breakdown-m63-12",
+          "type": "breakdown",
+          "name": "Metal Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 332,
+          "y": 648
+        },
+        {
+          "id": "breakdown-m73-27",
+          "type": "breakdown",
+          "name": "Table",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 280,
+          "y": 575
+        },
+        {
+          "id": "breakdown-m117-32",
+          "type": "breakdown",
+          "name": "Towel",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 65,
+          "y": 545
+        },
+        {
+          "id": "breakdown-m64-46",
+          "type": "breakdown",
+          "name": "Metal Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 326,
+          "y": 480
+        },
+        {
+          "id": "breakdown-m111-53",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 90,
+          "y": 445
+        },
+        {
+          "id": "breakdown-m64-67",
+          "type": "breakdown",
+          "name": "Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 327,
+          "y": 374
+        },
+        {
+          "id": "breakdown-m114-81",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "x": 80,
+          "y": 304
+        },
+        {
+          "id": "breakdown-m75-86",
+          "type": "breakdown",
+          "name": "Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 270,
+          "y": 279
+        },
+        {
+          "id": "breakdown-m114-89",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 76,
+          "y": 260
+        },
+        {
+          "id": "breakdown-m117-130",
+          "type": "breakdown",
+          "name": "Broom",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 65,
+          "y": 58
+        },
+        {
+          "id": "breakdown-m106-134",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 116,
+          "y": 39
+        },
+        {
+          "id": "clothing-m65-61",
+          "type": "clothing",
+          "name": "Shirt",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dress Shirt"
+                },
+                {
+                  "name": "Plaid Shirt"
+                },
+                {
+                  "name": "Wool Shirt"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "f6e50180",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 60,
+          "x": 322,
+          "y": 403
+        },
+        {
+          "id": "clothing-m65-112",
+          "type": "clothing",
+          "name": "Boots",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Mukluks"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 321,
+          "y": 148
+        },
+        {
+          "id": "clothing-m69-121",
+          "type": "clothing",
+          "name": "Shirt",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dress Shirt"
+                },
+                {
+                  "name": "Plaid Shirt"
+                },
+                {
+                  "name": "Wool Shirt"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "f6e50180",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 60,
+          "x": 300,
+          "y": 104
+        },
+        {
+          "id": "collectible-m81-133",
+          "type": "collectible",
+          "name": "Wax Cylinder 15",
+          "x": 243,
+          "y": 41
+        },
+        {
+          "id": "container-m105-m121",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "file-cabinet-vintage-c272b2",
+          "x": 122,
+          "y": 1311
+        },
+        {
+          "id": "container-m97-m121",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "end-table-vintage-4fc7e7",
+          "x": 161,
+          "y": 1311
+        },
+        {
+          "id": "container-m88-m120",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "file-cabinet-vintage-dc6b85",
+          "x": 205,
+          "y": 1309
+        },
+        {
+          "id": "container-m113-m102",
+          "type": "container",
+          "name": "File Cabinet",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "loot": "file-cabinet-vintage-9358ad",
+          "x": 80,
+          "y": 1216
+        },
+        {
+          "id": "container-m113-m93",
+          "type": "container",
+          "name": "File Cabinet",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "loot": "file-cabinet-vintage-9358ad",
+          "x": 84,
+          "y": 1174
+        },
+        {
+          "id": "container-m67-m51",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "end-table-vintage-2958b5",
+          "x": 314,
+          "y": 964
+        },
+        {
+          "id": "container-m67-m43",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Flare Shell",
+                  "count": 2,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
+          "loot": "file-cabinet-vintage-336784",
+          "x": 314,
+          "y": 925
+        },
+        {
+          "id": "container-m67-m35",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "file-cabinet-vintage-336784",
+          "x": 314,
+          "y": 881
+        },
+        {
+          "id": "container-m109-31",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-vintage-348cd7",
+          "x": 103,
+          "y": 553
+        },
+        {
+          "id": "container-m114-39",
+          "type": "container",
+          "name": "Cabinet",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "kitchen-cupboard-364be7",
+          "x": 79,
+          "y": 510
+        },
+        {
+          "id": "container-m78-132",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "end-table-vintage-c33efc",
+          "x": 255,
+          "y": 50
+        },
+        {
+          "id": "door-m120-m6",
+          "type": "door",
+          "name": "Way out",
+          "x": 46,
+          "y": 737,
+          "opens": {
+            "place": {
+              "region": "anna-island-track-section-2",
+              "marker": "building-m1271-667"
+            }
+          }
+        },
+        {
+          "id": "fire-and-light-m106-82",
+          "type": "fire-and-light",
+          "name": "Fire starter",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Vintage Accelerant"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 116,
+          "y": 296
+        },
+        {
+          "id": "food-m70-m41",
+          "type": "food",
+          "name": "Snack bar",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Choco-King Candy Bar"
+                },
+                {
+                  "name": "Farm Fresh Dried Beef"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 297,
+          "y": 912
+        },
+        {
+          "id": "food-m115-27",
+          "type": "food",
+          "name": "Canned food",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Farm Fresh Dried Beef"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Sunshine Canned Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 73,
+          "y": 573
+        },
+        {
+          "id": "food-m114-29",
+          "type": "food",
+          "name": "Canned food",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Sunshine Canned Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 77,
+          "y": 564
+        },
+        {
+          "id": "food-m114-31",
+          "type": "food",
+          "name": "Pork and Beans",
+          "random": {
+            "kind": "layouts",
+            "group": "2ec09158",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 78,
+          "y": 552
+        },
+        {
+          "id": "food-m114-32",
+          "type": "food",
+          "name": "Dog Food",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "2ec09158",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 76,
+          "y": 547
+        },
+        {
+          "id": "food-m77-32",
+          "type": "food",
+          "name": "Choco-King Candy Bar",
+          "chance": 75,
+          "x": 263,
+          "y": 545
+        },
+        {
+          "id": "knife-m73-33",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "82584047",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 282,
+          "y": 541
+        },
+        {
+          "id": "knife-m111-34",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "82584047",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 95,
+          "y": 537
+        },
+        {
+          "id": "stove-m112-69",
+          "type": "stove",
+          "name": "Pot Belly Stove",
+          "x": 87,
+          "y": 364
+        },
+        {
+          "id": "supplies-m81-m125",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "0704468c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 242,
+          "y": 1333
+        },
+        {
+          "id": "supplies-m69-m124",
+          "type": "supplies",
+          "name": "Stack of Papers",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 303,
+          "y": 1327
+        },
+        {
+          "id": "supplies-m79-m124",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "4857588b",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 255,
+          "y": 1327
+        },
+        {
+          "id": "supplies-m104-m119",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 128,
+          "y": 1304
+        },
+        {
+          "id": "supplies-m88-m115",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 2
+          },
+          "chance": 94,
+          "x": 208,
+          "y": 1284
+        },
+        {
+          "id": "supplies-m105-m91",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 124,
+          "y": 1163
+        },
+        {
+          "id": "supplies-m65-m86",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "0704468c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 322,
+          "y": 1137
+        },
+        {
+          "id": "supplies-m103-m83",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "4857588b",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 131,
+          "y": 1123
+        },
+        {
+          "id": "supplies-m65-m74",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 323,
+          "y": 1079
+        },
+        {
+          "id": "supplies-m111-m74",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 91,
+          "y": 1078
+        },
+        {
+          "id": "supplies-m83-m70",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "0704468c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 234,
+          "y": 1057
+        },
+        {
+          "id": "supplies-m72-m51",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "0704468c",
+            "of": 4,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 2,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 289,
+          "y": 961
+        },
+        {
+          "id": "supplies-m69-m47",
+          "type": "supplies",
+          "name": "Book",
+          "random": {
+            "kind": "layouts",
+            "group": "4857588b",
+            "of": 3,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 303,
+          "y": 943
+        },
+        {
+          "id": "supplies-m67-m36",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 312,
+          "y": 885
+        },
+        {
+          "id": "supplies-m85-m26",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "27f76e6f",
+            "of": 8,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 5,
+              "stalker": 4,
+              "interloper": 4,
+              "misery": 4
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 225,
+          "y": 835
+        },
+        {
+          "id": "supplies-m71-28",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "c265b681",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 293,
+          "y": 570
+        },
+        {
+          "id": "supplies-m104-51",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "c265b681",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 126,
+          "y": 451
+        },
+        {
+          "id": "supplies-m65-52",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "c265b681",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 321,
+          "y": 447
+        },
+        {
+          "id": "supplies-m94-86",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "c265b681",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 177,
+          "y": 275
+        },
+        {
+          "id": "supplies-m74-94",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "c265b681",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "chance": 75,
+          "x": 278,
+          "y": 236
+        },
+        {
+          "id": "supplies-m113-117",
+          "type": "supplies",
+          "name": "Newsprint Roll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 81,
+          "y": 123
+        },
+        {
+          "id": "supplies-m108-133",
+          "type": "supplies",
+          "name": "Book",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5,
+              "upTo": true
+            }
+          ],
+          "x": 106,
+          "y": 42
+        },
+        {
+          "id": "supplies-m68-135",
+          "type": "supplies",
+          "name": "Book",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 10
+            }
+          ],
+          "x": 305,
+          "y": 31
+        },
+        {
+          "id": "tool-m104-75",
+          "type": "tool",
+          "name": "Cooking Pot",
+          "x": 129,
+          "y": 333
+        },
+        {
+          "id": "water-m113-112",
+          "type": "water",
+          "name": "Bathroom Toilet",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
+          "x": 82,
+          "y": 148
+        },
+        {
+          "id": "wood-m104-57",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "f47a0587",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 129,
+          "y": 421
+        },
+        {
+          "id": "wood-m106-65",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "f47a0587",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 119,
+          "y": 383
+        },
+        {
+          "id": "wood-m109-81",
+          "type": "wood",
+          "name": "Firewood",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "x": 104,
+          "y": 304
+        },
+        {
+          "id": "wood-m113-82",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "f47a0587",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 83,
+          "y": 297
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/train-repair-depot-b/ground.svg",
+        "width": 1514,
+        "height": 1404
+      },
+      "stairs": [
+        {
+          "to": "loft",
+          "x": 505,
+          "y": 427
+        },
+        {
+          "to": "loft",
+          "x": 430,
+          "y": 679
+        }
+      ],
+      "markers": [
+        {
+          "id": "breakdown-m112-m117",
+          "type": "breakdown",
+          "name": "Plank",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 86,
+          "y": 1294
+        },
+        {
+          "id": "breakdown-24-m117",
+          "type": "breakdown",
+          "name": "Hand Cart",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 765,
+          "y": 1293
+        },
+        {
+          "id": "breakdown-7-m108",
+          "type": "breakdown",
+          "name": "Pallet",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 683,
+          "y": 1249
+        },
+        {
+          "id": "breakdown-m18-m97",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 558,
+          "y": 1194
+        },
+        {
+          "id": "breakdown-m64-m94",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 325,
+          "y": 1179
+        },
+        {
+          "id": "breakdown-160-m84",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 1446,
+          "y": 1128
+        },
+        {
+          "id": "breakdown-m75-m80",
+          "type": "breakdown",
+          "name": "Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 275,
+          "y": 1109
+        },
+        {
+          "id": "breakdown-30-m65",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 796,
+          "y": 1030
+        },
+        {
+          "id": "breakdown-24-m50",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
+          "x": 766,
+          "y": 957
+        },
+        {
+          "id": "breakdown-m93-m50",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 181,
+          "y": 956
+        },
+        {
+          "id": "breakdown-m114-m43",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 76,
+          "y": 923
+        },
+        {
+          "id": "breakdown-m67-m40",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
+          "x": 312,
+          "y": 908
+        },
+        {
+          "id": "breakdown-m14-m3",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 580,
+          "y": 721
+        },
+        {
+          "id": "breakdown-28-25",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 789,
+          "y": 582
+        },
+        {
+          "id": "breakdown-m92-34",
+          "type": "breakdown",
+          "name": "Plank",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 190,
+          "y": 539
+        },
+        {
+          "id": "breakdown-m56-34",
+          "type": "breakdown",
+          "name": "Plank",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 367,
+          "y": 539
+        },
+        {
+          "id": "breakdown-m8-37",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 606,
+          "y": 522
+        },
+        {
+          "id": "breakdown-m110-44",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
+          "x": 98,
+          "y": 486
+        },
+        {
+          "id": "breakdown-m72-50",
+          "type": "breakdown",
+          "name": "Planks",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 286,
+          "y": 455
+        },
+        {
+          "id": "breakdown-m99-51",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 155,
+          "y": 454
+        },
+        {
+          "id": "breakdown-m55-58",
+          "type": "breakdown",
+          "name": "Pallet",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 370,
+          "y": 417
+        },
+        {
+          "id": "breakdown-m101-65",
+          "type": "breakdown",
+          "name": "Planks",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "x": 143,
+          "y": 384
+        },
+        {
+          "id": "breakdown-m20-67",
+          "type": "breakdown",
+          "name": "Planks",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 549,
+          "y": 372
+        },
+        {
+          "id": "breakdown-m89-67",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 201,
+          "y": 372
+        },
+        {
+          "id": "breakdown-m113-74",
+          "type": "breakdown",
+          "name": "Hand Cart",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 84,
+          "y": 335
+        },
+        {
+          "id": "breakdown-156-86",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 1430,
+          "y": 277
+        },
+        {
+          "id": "breakdown-108-89",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 1185,
+          "y": 264
+        },
+        {
+          "id": "breakdown-m63-93",
+          "type": "breakdown",
+          "name": "Plank",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 335,
+          "y": 243
+        },
+        {
+          "id": "breakdown-m113-106",
+          "type": "breakdown",
+          "name": "Bench",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 83,
+          "y": 180
+        },
+        {
+          "id": "breakdown-155-108",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
+          "x": 1422,
+          "y": 166
+        },
+        {
+          "id": "breakdown-2-120",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 659,
+          "y": 110
+        },
+        {
+          "id": "breakdown-m63-127",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 332,
+          "y": 73
+        },
+        {
+          "id": "breakdown-33-134",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 814,
+          "y": 39
+        },
+        {
+          "id": "clothing-m8-m118",
+          "type": "clothing",
+          "name": "Scarf",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Fleece Cowl"
+                },
+                {
+                  "name": "Long Wool Scarf"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
+          "chance": 60,
+          "x": 605,
+          "y": 1299
+        },
+        {
+          "id": "clothing-m111-m80",
+          "type": "clothing",
+          "name": "Work Gloves",
+          "random": {
+            "kind": "layouts",
+            "group": "1ff81c40",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 93,
+          "y": 1108
+        },
+        {
+          "id": "clothing-m68-m76",
+          "type": "clothing",
+          "name": "Work Gloves",
+          "random": {
+            "kind": "layouts",
+            "group": "1ff81c40",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 307,
+          "y": 1088
+        },
+        {
+          "id": "clothing-m73-m72",
+          "type": "clothing",
+          "name": "Thick Wool Sweater",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "36a8c9f1",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 282,
+          "y": 1067
+        },
+        {
+          "id": "clothing-m80-m24",
+          "type": "clothing",
+          "name": "Thick Wool Sweater",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "36a8c9f1",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 247,
+          "y": 828
+        },
+        {
+          "id": "clothing-m112-109",
+          "type": "clothing",
+          "name": "Shirt",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dress Shirt"
+                },
+                {
+                  "name": "Plaid Shirt"
+                },
+                {
+                  "name": "Wool Shirt"
+                }
+              ]
+            }
+          ],
+          "chance": 60,
+          "x": 86,
+          "y": 161
+        },
+        {
+          "id": "clothing-m64-125",
+          "type": "clothing",
+          "name": "Socks",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Vintage Climbing Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 328,
+          "y": 83
+        },
+        {
+          "id": "clothing-m82-129",
+          "type": "clothing",
+          "name": "Boots",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Mukluks"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 237,
+          "y": 64
+        },
+        {
+          "id": "collectible-m110-m91",
+          "type": "collectible",
+          "name": "Wax Cylinder 12",
+          "x": 97,
+          "y": 1161
+        },
+        {
+          "id": "container-m16-m122",
+          "type": "container",
+          "name": "Locker",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "locker-vintage-6fbb02",
+          "x": 566,
+          "y": 1318
+        },
+        {
+          "id": "container-m37-m121",
+          "type": "container",
+          "name": "Locker",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-vintage-2c3eca",
+          "x": 463,
+          "y": 1311
+        },
+        {
+          "id": "container-m27-m120",
+          "type": "container",
+          "name": "Locker",
+          "loot": "locker-vintage-f1b977",
+          "x": 511,
+          "y": 1308
+        },
+        {
+          "id": "container-m112-m108",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
+          "loot": "tool-chest-drawer-vintage-fe053a",
+          "x": 85,
+          "y": 1247
+        },
+        {
+          "id": "container-m69-m104",
+          "type": "container",
+          "name": "Metal Container",
+          "random": {
+            "kind": "layouts",
+            "group": "cf980aea",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "metal-box-vintage-9370a9",
+          "x": 303,
+          "y": 1227
+        },
+        {
+          "id": "container-m108-m69",
+          "type": "container",
+          "name": "Wooden Crate",
+          "loot": "metal-box-vintage-9370a9",
+          "x": 106,
+          "y": 1051
+        },
+        {
+          "id": "container-m115-m63",
+          "type": "container",
+          "name": "First Aid Kit",
+          "chance": 75,
+          "loot": "first-aid-kit-2673a3",
+          "x": 74,
+          "y": 1023
+        },
+        {
+          "id": "container-m58-m27",
+          "type": "container",
+          "name": "First Aid Kit",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Military Stim",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
+          "loot": "first-aid-kit-121096",
+          "x": 357,
+          "y": 841
+        },
+        {
+          "id": "container-m69-93",
+          "type": "container",
+          "name": "Island Backpack",
+          "loot": "back-pack-vintage-50a00d",
+          "x": 304,
+          "y": 242
+        },
+        {
+          "id": "container-m65-129",
+          "type": "container",
+          "name": "Locker",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "locker-vintage-908b02",
+          "x": 323,
+          "y": 64
+        },
+        {
+          "id": "container-m72-131",
+          "type": "container",
+          "name": "Locker",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
+          "loot": "locker-locked-da882e",
+          "x": 288,
+          "y": 50
+        },
+        {
+          "id": "door-150-m131",
+          "type": "door",
+          "name": "Way out",
+          "x": 1399,
+          "y": 1362,
+          "opens": {
+            "place": {
+              "region": "anna-island-track-section-2",
+              "marker": "building-m1258-694"
+            }
+          }
+        },
+        {
+          "id": "door-m120-m6-2",
+          "type": "door",
+          "name": "Way out",
+          "x": 46,
+          "y": 737
+        },
+        {
+          "id": "fire-and-light-119-m22",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 1241,
+          "y": 816
+        },
+        {
+          "id": "fire-and-light-131-m13",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 1303,
+          "y": 771
+        },
+        {
+          "id": "fire-and-light-139-m6",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
+          "chance": 70,
+          "x": 1343,
+          "y": 738
+        },
+        {
+          "id": "fire-and-light-m66-33",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 91,
+          "x": 316,
+          "y": 541
+        },
+        {
+          "id": "medicine-m53-m32",
+          "type": "medicine",
+          "name": "First aid",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "01189e43",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 383,
+          "y": 868
+        },
+        {
+          "id": "medicine-m53-m23",
+          "type": "medicine",
+          "name": "First aid",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
+          "random": {
+            "kind": "layouts",
+            "group": "01189e43",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 381,
+          "y": 823
+        },
+        {
+          "id": "supplies-m75-m125",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 272,
+          "y": 1331
+        },
+        {
+          "id": "supplies-m92-m120",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 187,
+          "y": 1308
+        },
+        {
+          "id": "supplies-m67-m118",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 311,
+          "y": 1297
+        },
+        {
+          "id": "supplies-m74-m118",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "x": 279,
+          "y": 1297
+        },
+        {
+          "id": "supplies-m81-m118",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "x": 242,
+          "y": 1296
+        },
+        {
+          "id": "supplies-m71-m110",
+          "type": "supplies",
+          "name": "McLeod Ultra-Efficiency Whale Oil Heater",
+          "x": 294,
+          "y": 1260
+        },
+        {
+          "id": "supplies-22-m107",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 758,
+          "y": 1245
+        },
+        {
+          "id": "supplies-m67-m102",
+          "type": "supplies",
+          "name": "Whale Oil Can",
+          "x": 310,
+          "y": 1215
+        },
+        {
+          "id": "supplies-158-m89",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1440,
+          "y": 1151
+        },
+        {
+          "id": "supplies-160-m79",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1445,
+          "y": 1105
+        },
+        {
+          "id": "supplies-m113-m73",
+          "type": "supplies",
+          "name": "Book",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
+          "chance": 94,
+          "x": 82,
+          "y": 1073
+        },
+        {
+          "id": "supplies-m106-m70",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 116,
+          "y": 1058
+        },
+        {
+          "id": "supplies-m113-m48",
+          "type": "supplies",
+          "name": "Book",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 6
+            }
+          ],
+          "x": 82,
+          "y": 947
+        },
+        {
+          "id": "supplies-m74-m25",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 278,
+          "y": 835
+        },
+        {
+          "id": "supplies-m73-m25",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 283,
+          "y": 832
+        },
+        {
+          "id": "supplies-m85-m24",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 222,
+          "y": 828
+        },
+        {
+          "id": "supplies-85-m17",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 1072,
+          "y": 792
+        },
+        {
+          "id": "supplies-119-m16",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1241,
+          "y": 786
+        },
+        {
+          "id": "supplies-m26-15",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 516,
+          "y": 633
+        },
+        {
+          "id": "supplies-m70-18",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 300,
+          "y": 619
+        },
+        {
+          "id": "supplies-m76-24",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 268,
+          "y": 587
+        },
+        {
+          "id": "supplies-m32-31",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 486,
+          "y": 550
+        },
+        {
+          "id": "supplies-132-44",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 1310,
+          "y": 486
+        },
+        {
+          "id": "supplies-m83-46",
+          "type": "supplies",
+          "name": "Supplies",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 235,
+          "y": 475
+        },
+        {
+          "id": "supplies-m17-59",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 562,
+          "y": 414
+        },
+        {
+          "id": "supplies-2-78",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 656,
+          "y": 316
+        },
+        {
+          "id": "supplies-m25-94",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 523,
+          "y": 237
+        },
+        {
+          "id": "supplies-161-99",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1454,
+          "y": 212
+        },
+        {
+          "id": "supplies-3-102",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 662,
+          "y": 199
+        },
+        {
+          "id": "supplies-91-112",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 1103,
+          "y": 150
+        },
+        {
+          "id": "supplies-m71-115",
+          "type": "supplies",
+          "name": "Brake Shoe",
+          "x": 294,
+          "y": 132
+        },
+        {
+          "id": "supplies-47-126",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "bd725521",
+            "of": 10,
+            "counts": {
+              "pilgrim": 5,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 883,
+          "y": 80
+        },
+        {
+          "id": "tool-m68-34",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "layouts",
+            "group": "3f68cf8d",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 90,
+            "voyageur": 81,
+            "stalker": 54,
+            "interloper": 9,
+            "misery": 9
+          },
+          "x": 308,
+          "y": 539
+        },
+        {
+          "id": "tool-152-108",
+          "type": "tool",
+          "name": "Prybar",
+          "random": {
+            "kind": "layouts",
+            "group": "3f68cf8d",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 90,
+            "voyageur": 81,
+            "stalker": 54,
+            "interloper": 9,
+            "misery": 9
+          },
+          "x": 1409,
+          "y": 169
+        },
+        {
+          "id": "wood-9-m100",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "54842cf1",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 691,
+          "y": 1209
+        },
+        {
+          "id": "wood-m20-m63",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "54842cf1",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 546,
+          "y": 1021
+        },
+        {
+          "id": "wood-m113-33",
+          "type": "wood",
+          "name": "Firewood",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 80,
+          "y": 544
+        },
+        {
+          "id": "wood-m107-36",
+          "type": "wood",
+          "name": "Firewood",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "chance": 75,
+          "x": 115,
+          "y": 527
+        },
+        {
+          "id": "wood-142-41",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "54842cf1",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 1355,
+          "y": 503
+        },
+        {
+          "id": "wood-m87-50",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "4efee65c",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 215,
+          "y": 458
+        },
+        {
+          "id": "wood-m72-66",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "4efee65c",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 286,
+          "y": 377
+        },
+        {
+          "id": "wood-m113-96",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "4efee65c",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 84,
+          "y": 225
+        },
+        {
+          "id": "wood-141-105",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "54842cf1",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 1354,
+          "y": 181
+        },
+        {
+          "id": "wood-127-126",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "54842cf1",
+            "of": 5,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 1284,
+          "y": 79
+        }
+      ]
+    }
+  ]
+}

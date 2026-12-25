@@ -5,6 +5,8 @@ declare module 'react' {
   interface CSSProperties {
     '--map-rotation'?: string;
     '--longest-word'?: number;
+    /** Number of letters of a name that has to fit on one line. */
+    '--letters'?: number;
     '--marker-icon-pixels'?: string;
   }
 }

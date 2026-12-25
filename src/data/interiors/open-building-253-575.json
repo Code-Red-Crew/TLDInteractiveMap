@@ -16,7 +16,17 @@
           "id": "container-2534-5736",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Cartridge",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "e7744c4a",
@@ -29,7 +39,7 @@
               "misery": 1
             }
           },
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 71,
           "y": 141
         },
@@ -49,7 +59,7 @@
               "misery": 1
             }
           },
-          "loot": "human-corpse-bf24f8",
+          "loot": "human-corpse-dd3f09",
           "x": 50,
           "y": 129
         },

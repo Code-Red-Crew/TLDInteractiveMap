@@ -22,7 +22,18 @@
           "id": "breakdown-m50-m10",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 32,
           "y": 257
         },
@@ -30,7 +41,18 @@
           "id": "breakdown-17-0",
           "type": "breakdown",
           "name": "Metal Pail",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 368,
           "y": 206
         },
@@ -38,7 +60,17 @@
           "id": "breakdown-m52-7",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 26,
           "y": 172
         },
@@ -60,7 +92,29 @@
           "id": "clothing-m41-16",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Down Vest, Light Shell, Simple Parka, Sport Vest, Windbreaker.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Light Shell"
+                },
+                {
+                  "name": "Simple Parka"
+                },
+                {
+                  "name": "Sport Vest"
+                },
+                {
+                  "name": "Windbreaker"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 77,
           "y": 127
@@ -69,7 +123,7 @@
           "id": "container-8-m20",
           "type": "container",
           "name": "Plastic Container",
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 322,
           "y": 306
         },
@@ -77,7 +131,23 @@
           "id": "fire-and-light-18-m14",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 376,
           "y": 277
@@ -110,7 +180,20 @@
           "id": "supplies-m15-m22",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 210,
           "y": 315
@@ -126,7 +209,20 @@
           "id": "supplies-16-22",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "x": 364,
           "y": 99
         },
@@ -166,7 +262,18 @@
           "id": "breakdown-m33-m35",
           "type": "breakdown",
           "name": "Toaster",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 117,
           "y": 381
         },
@@ -174,7 +281,17 @@
           "id": "breakdown-10-m30",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 332,
           "y": 357
         },
@@ -182,7 +299,17 @@
           "id": "breakdown-m18-m30",
           "type": "breakdown",
           "name": "Cutting Board",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 194,
           "y": 357
         },
@@ -190,7 +317,18 @@
           "id": "breakdown-44-m25",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 504,
           "y": 333
         },
@@ -198,7 +336,17 @@
           "id": "breakdown-m52-m21",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 25,
           "y": 311
         },
@@ -206,7 +354,17 @@
           "id": "breakdown-m47-37",
           "type": "breakdown",
           "name": "Towel",
-          "description": "Gives 2 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 48,
           "y": 24
         },
@@ -214,7 +372,32 @@
           "id": "clothing-51-m34",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 537,
           "y": 378
@@ -223,7 +406,32 @@
           "id": "clothing-11-m24",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Leather Shoes, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Ski Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "chance": 80,
           "x": 337,
           "y": 326
@@ -232,7 +440,23 @@
           "id": "clothing-m11-32",
           "type": "clothing",
           "name": "Socks",
-          "description": "1 of: Climbing Socks, Sports Socks, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Climbing Socks"
+                },
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 229,
           "y": 47
@@ -241,7 +465,12 @@
           "id": "container-m38-m34",
           "type": "container",
           "name": "Cabinet",
-          "description": "2 of them here. Always holds: Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-cupboard-ba8165",
           "x": 95,
           "y": 375
@@ -258,7 +487,6 @@
           "id": "container-m28-m29",
           "type": "container",
           "name": "Cabinet",
-          "description": "Always holds: Tin of Coffee.",
           "loot": "kitchen-cupboard-bb9631",
           "x": 145,
           "y": 350
@@ -267,7 +495,6 @@
           "id": "container-m43-m26",
           "type": "container",
           "name": "Cabinet",
-          "description": "Always holds: Dog Food.",
           "loot": "kitchen-cupboard-bb9631",
           "x": 69,
           "y": 336
@@ -276,7 +503,6 @@
           "id": "container-m43-m20",
           "type": "container",
           "name": "Cabinet",
-          "description": "Always holds: Cloth, Wood Matches.",
           "loot": "kitchen-cupboard-bb9631",
           "x": 69,
           "y": 306
@@ -301,8 +527,7 @@
           "id": "container-m2-m6",
           "type": "container",
           "name": "Fridge",
-          "description": "Always holds: Rabbit (Cooked).",
-          "loot": "fridge-f5f7e2",
+          "loot": "fridge-81e16c",
           "x": 275,
           "y": 236
         },
@@ -334,7 +559,7 @@
           "id": "container-m32-33",
           "type": "container",
           "name": "Briefcase",
-          "loot": "briefcase-9075ce",
+          "loot": "briefcase-23286e",
           "x": 126,
           "y": 43
         },
@@ -342,7 +567,7 @@
           "id": "container-m23-37",
           "type": "container",
           "name": "Medicine Shelf",
-          "loot": "first-aid-kit-bebea2",
+          "loot": "first-aid-kit-81f6be",
           "x": 168,
           "y": 21
         },
@@ -370,7 +595,32 @@
           "id": "food-m38-m35",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 96,
           "y": 383
         },
@@ -378,7 +628,20 @@
           "id": "food-m47-m32",
           "type": "food",
           "name": "Hot drink",
-          "description": "1 of: Cup of Coffee, Cup of Herbal Tea.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Cup of Herbal Tea"
+                }
+              ]
+            }
+          ],
           "chance": 25,
           "x": 50,
           "y": 369
@@ -387,7 +650,23 @@
           "id": "food-m30-m32",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 135,
           "y": 365
@@ -396,7 +675,23 @@
           "id": "food-m44-m8",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 64,
           "y": 247
@@ -502,7 +797,20 @@
           "id": "supplies-m22-12",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 176,
           "y": 148
@@ -539,7 +847,12 @@
           "id": "water-m29-11",
           "type": "water",
           "name": "Gravity Toilet",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 140,
           "y": 154
         },
@@ -547,7 +860,7 @@
           "id": "food-m44-m35",
           "type": "food",
           "name": "Salt",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "8235af18",
@@ -568,7 +881,7 @@
           "id": "food-m31-m34",
           "type": "food",
           "name": "Salt",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "8235af18",
@@ -589,7 +902,7 @@
           "id": "food-m50-m10",
           "type": "food",
           "name": "Salt",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "8235af18",
@@ -610,7 +923,7 @@
           "id": "supplies-m19-m33",
           "type": "supplies",
           "name": "Carrot",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "789c5e8e",
@@ -631,7 +944,7 @@
           "id": "supplies-m9-m32",
           "type": "supplies",
           "name": "Potato",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "789c5e8e",
@@ -652,7 +965,7 @@
           "id": "supplies-m39-m27",
           "type": "supplies",
           "name": "Carrot",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "789c5e8e",
@@ -673,7 +986,7 @@
           "id": "supplies-m48-m15",
           "type": "supplies",
           "name": "Carrot",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "789c5e8e",
@@ -694,7 +1007,7 @@
           "id": "supplies-m37-m4",
           "type": "supplies",
           "name": "Potato",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "789c5e8e",
@@ -715,7 +1028,7 @@
           "id": "supplies-m47-m2",
           "type": "supplies",
           "name": "Potato",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "789c5e8e",
@@ -736,7 +1049,7 @@
           "id": "tool-m15-m32",
           "type": "tool",
           "name": "Cooking Skillet",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "72772e77",
@@ -757,7 +1070,7 @@
           "id": "tool-m50-m23",
           "type": "tool",
           "name": "Cooking Skillet",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "72772e77",
@@ -778,7 +1091,7 @@
           "id": "tool-m47-m17",
           "type": "tool",
           "name": "Cooking Skillet",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "layouts",
             "group": "72772e77",

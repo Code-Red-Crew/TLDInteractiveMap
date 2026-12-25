@@ -16,5 +16,13 @@ export const PROGRESS_VERSION = 1;
 /** Found markers as they were saved before there were runs. Only read, to move them over. */
 export const OLD_FOUND_MARKERS_KEY = 'tld-interactive-map.found-markers';
 
+/** Where larger files are kept: they do not fit beside the rest. */
+export const KEPT_FILES_DATABASE = 'tld-interactive-map.files';
+export const KEPT_FILES_STORE = 'files';
+/** Name of the player's save of the game there. */
+export const KEPT_SAVE = 'game-save';
+/** The copy of each run; see `KEPT_SAVE` for the one from before there was one for each. */
+export const keptSaveOf = (runId: string) => `${KEPT_SAVE}/${runId}`;
+
 /** Added to a key to keep data that could not be read, instead of writing over it. */
 export const UNREADABLE_SUFFIX = '.unreadable';

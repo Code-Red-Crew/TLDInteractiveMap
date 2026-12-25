@@ -23,7 +23,14 @@
           "id": "coal-5404-7555",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 859,
           "y": 320
         },
@@ -31,7 +38,7 @@
           "id": "container-5243-7562",
           "type": "container",
           "name": "Backpack",
-          "loot": "back-pack-coastal-7923fa",
+          "loot": "back-pack-coastal-ae80a8",
           "x": 457,
           "y": 301
         },

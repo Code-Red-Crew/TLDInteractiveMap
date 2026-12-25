@@ -1,0 +1,291 @@
+{
+  "id": "prepper-cache-c-empty",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/prepper-cache-c-empty/ground.svg",
+        "width": 454,
+        "height": 661
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m22-10",
+          "type": "bed",
+          "name": "Bed",
+          "x": 115,
+          "y": 83
+        },
+        {
+          "id": "breakdown-3-m97",
+          "type": "breakdown",
+          "name": "Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 241,
+          "y": 621
+        },
+        {
+          "id": "breakdown-3-m89",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 237,
+          "y": 577
+        },
+        {
+          "id": "breakdown-m6-m42",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "x": 195,
+          "y": 343
+        },
+        {
+          "id": "breakdown-29-m23",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 371,
+          "y": 251
+        },
+        {
+          "id": "breakdown-m32-m13",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 66,
+          "y": 201
+        },
+        {
+          "id": "breakdown-7-12",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 259,
+          "y": 73
+        },
+        {
+          "id": "clothing-m21-20",
+          "type": "clothing",
+          "name": "Hat or gloves",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 120,
+          "y": 36
+        },
+        {
+          "id": "container-m2-m98",
+          "type": "container",
+          "name": "Metal Container",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "5a54a701",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "metal-box-ecca9a",
+          "x": 216,
+          "y": 622
+        },
+        {
+          "id": "container-m26-m21",
+          "type": "container",
+          "name": "First Aid Kit",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "5a54a701",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "first-aid-kit-49541c",
+          "x": 92,
+          "y": 240
+        },
+        {
+          "id": "container-20-18",
+          "type": "container",
+          "name": "Plastic Container",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "5a54a701",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "tool-chest-drawerstory-97c845",
+          "x": 323,
+          "y": 46
+        },
+        {
+          "id": "door-12-m85",
+          "type": "door",
+          "name": "Way out",
+          "x": 284,
+          "y": 562
+        },
+        {
+          "id": "food-30-m31",
+          "type": "food",
+          "name": "Drink",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 65,
+          "x": 375,
+          "y": 290
+        },
+        {
+          "id": "food-7-15",
+          "type": "food",
+          "name": "Food",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 60,
+          "x": 261,
+          "y": 61
+        }
+      ]
+    }
+  ]
+}

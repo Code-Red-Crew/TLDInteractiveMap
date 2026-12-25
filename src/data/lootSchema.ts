@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { Expansion } from '../enums/Expansion';
 import { SurvivalMode } from '../enums/SurvivalMode';
 import { idSchema } from './schema';
 
@@ -8,8 +9,8 @@ const percent = z.number().min(0.1).max(100);
 const lootChanceSchema = z.union([percent, z.partialRecord(z.enum(SurvivalMode), percent)]);
 
 const lootListSchema = z.strictObject({
-  /** The chances count the items of the expansion, which every player of its regions has. */
-  withExpansion: z.literal(true).optional(),
+  /** The chances count the items of this expansion, which every player of its regions has. */
+  expansion: z.enum(Expansion).optional(),
   /** Chance that none of the items is there. Left out when at least one always is. */
   empty: lootChanceSchema.optional(),
   /** Each with the chance that at least one is there. The likeliest first. */

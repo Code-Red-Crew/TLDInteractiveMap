@@ -16,7 +16,22 @@
           "id": "breakdown-5935-15554",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 315,
           "y": 746
         },
@@ -24,7 +39,17 @@
           "id": "breakdown-6014-15528",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 728,
           "y": 715
         },
@@ -32,7 +57,17 @@
           "id": "breakdown-6000-15542",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 635,
           "y": 676
         },
@@ -40,7 +75,17 @@
           "id": "breakdown-5984-15556",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 2 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 536,
           "y": 644
         },
@@ -48,7 +93,17 @@
           "id": "breakdown-6008-15569",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 620,
           "y": 536
         },
@@ -56,7 +111,18 @@
           "id": "breakdown-5989-15578",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 519,
           "y": 531
         },
@@ -64,7 +130,18 @@
           "id": "breakdown-6043-15563",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 795,
           "y": 496
         },
@@ -72,8 +149,13 @@
           "id": "container-5949-15545",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here. Always holds: Cured Gut.",
-          "loot": "tool-chest-drawer-202803",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "tool-chest-drawer-5df822",
           "x": 398,
           "y": 761
         },
@@ -81,7 +163,7 @@
           "id": "container-5930-15557",
           "type": "container",
           "name": "Drawer",
-          "loot": "workbench-74f6b1",
+          "loot": "workbench-1de542",
           "x": 289,
           "y": 743
         },
@@ -89,7 +171,16 @@
           "id": "corpse-5964-15675",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Paradise Meadows Farm Key.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Paradise Meadows Farm Key"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "1f3d0194",
@@ -110,7 +201,20 @@
           "id": "food-6006-15526",
           "type": "food",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 695,
           "y": 740
@@ -140,7 +244,26 @@
           "id": "supplies-5940-15550",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 344,
           "y": 756
@@ -156,13 +279,19 @@
           "id": "supplies-5998-15538",
           "type": "supplies",
           "name": "Cured Leather",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
-            "pilgrim": 94,
-            "voyageur": 90,
-            "stalker": 74,
-            "interloper": 17,
-            "misery": 17
+            "pilgrim": 84,
+            "voyageur": 79,
+            "stalker": 59,
+            "interloper": 12,
+            "misery": 12
           },
           "x": 634,
           "y": 699
@@ -171,7 +300,26 @@
           "id": "supplies-6005-15551",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 644,
           "y": 624
@@ -180,7 +328,23 @@
           "id": "supplies-5993-15562",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 568,
           "y": 599
@@ -189,7 +353,23 @@
           "id": "supplies-5936-15595",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 242,
           "y": 556
@@ -283,10 +463,15 @@
           "id": "container-5973-15535",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["interloper", "misery"],
-          "expansion": true,
-          "loot": "vegetable-cart-carrot-cd38de",
+          "expansion": "far-territory",
+          "loot": "vegetable-cart-carrot-398847",
           "x": 530,
           "y": 761
         },
@@ -294,10 +479,15 @@
           "id": "container-5973-15535-2",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "expansion": true,
-          "loot": "vegetable-cart-carrot-a874fd",
+          "expansion": "far-territory",
+          "loot": "vegetable-cart-carrot-cbd4ff",
           "x": 530,
           "y": 761
         },
@@ -305,9 +495,15 @@
           "id": "supplies-5968-15533",
           "type": "supplies",
           "name": "Potato",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 51,
             "voyageur": 47,
@@ -320,8 +516,13 @@
           "id": "supplies-5945-15545",
           "type": "supplies",
           "name": "Replacement Fuse",
-          "description": "2 of them here.",
-          "expansion": true,
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "c68a32a0",
@@ -341,9 +542,27 @@
           "id": "supplies-5974-15533",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Carrot, Potato. Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Carrot"
+                },
+                {
+                  "name": "Potato"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["interloper", "misery"],
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": 50,
           "x": 535,
           "y": 766
@@ -352,9 +571,27 @@
           "id": "supplies-5974-15533-2",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Carrot, Potato. Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Carrot"
+                },
+                {
+                  "name": "Potato"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": 88,
           "x": 535,
           "y": 766
@@ -363,7 +600,7 @@
           "id": "supplies-5952-15543",
           "type": "supplies",
           "name": "Wires",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "9f0e6265",
@@ -383,8 +620,13 @@
           "id": "supplies-5929-15557",
           "type": "supplies",
           "name": "Wires",
-          "description": "2 of them here.",
-          "expansion": true,
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "9f0e6265",
@@ -405,7 +647,7 @@
           "type": "supplies",
           "name": "Carrot",
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 30,
             "voyageur": 27,
@@ -418,7 +660,7 @@
           "id": "tool-5971-15567",
           "type": "tool",
           "name": "Cooking Skillet",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 60,
             "voyageur": 54,

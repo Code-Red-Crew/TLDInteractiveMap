@@ -1,0 +1,96 @@
+{
+  "id": "open-vehicle-1069-1744",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1069-1744/ground.svg",
+        "width": 161,
+        "height": 328
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-10692-17444",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 164
+        },
+        {
+          "id": "container-10694-17458",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-0fa69a",
+          "x": 109,
+          "y": 107
+        },
+        {
+          "id": "food-10691-17456",
+          "type": "food",
+          "name": "Mixed items",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
+          "chance": 40,
+          "x": 92,
+          "y": 108
+        },
+        {
+          "id": "supplies-10681-17464",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 57,
+          "y": 58
+        }
+      ]
+    }
+  ]
+}

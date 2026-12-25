@@ -1,0 +1,318 @@
+{
+  "id": "prepper-cache-b-empty",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/prepper-cache-b-empty/ground.svg",
+        "width": 686,
+        "height": 269
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m23-13",
+          "type": "bed",
+          "name": "Bed",
+          "x": 347,
+          "y": 70
+        },
+        {
+          "id": "breakdown-m28-m16",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 322,
+          "y": 217
+        },
+        {
+          "id": "breakdown-24-m6",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 581,
+          "y": 166
+        },
+        {
+          "id": "breakdown-m26-11",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 332,
+          "y": 78
+        },
+        {
+          "id": "breakdown-33-17",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 627,
+          "y": 49
+        },
+        {
+          "id": "breakdown-m33-17",
+          "type": "breakdown",
+          "name": "Pillow",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 297,
+          "y": 48
+        },
+        {
+          "id": "breakdown-m59-18",
+          "type": "breakdown",
+          "name": "Metal Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 164,
+          "y": 45
+        },
+        {
+          "id": "door-m68-0",
+          "type": "door",
+          "name": "Way out",
+          "x": 124,
+          "y": 134
+        },
+        {
+          "id": "fire-and-light-m66-17",
+          "type": "fire-and-light",
+          "name": "Wood Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 30,
+            "voyageur": 27,
+            "stalker": 18
+          },
+          "x": 129,
+          "y": 49
+        },
+        {
+          "id": "food-m18-m15",
+          "type": "food",
+          "name": "Snack bar",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 372,
+          "y": 211
+        },
+        {
+          "id": "food-27-18",
+          "type": "food",
+          "name": "Drink",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 40,
+          "x": 598,
+          "y": 43
+        },
+        {
+          "id": "food-19-21",
+          "type": "food",
+          "name": "Food",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 27,
+          "x": 556,
+          "y": 31
+        },
+        {
+          "id": "supplies-11-m18",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 60,
+          "x": 517,
+          "y": 224
+        },
+        {
+          "id": "supplies-m28-m13",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 322,
+          "y": 202
+        },
+        {
+          "id": "supplies-m23-m10",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 60,
+          "x": 347,
+          "y": 186
+        }
+      ]
+    }
+  ]
+}

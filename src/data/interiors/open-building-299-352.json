@@ -16,7 +16,17 @@
           "id": "ammunition-2971-3519",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "1-3 of: Flare Shell.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Flare Shell"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -55,7 +65,17 @@
           "id": "breakdown-2985-3483",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 278,
           "y": 376
         },
@@ -63,7 +83,18 @@
           "id": "breakdown-2970-3502",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 163,
           "y": 331
         },
@@ -71,7 +102,17 @@
           "id": "breakdown-3003-3513",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 282,
           "y": 205
         },
@@ -79,7 +120,17 @@
           "id": "breakdown-3008-3532",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 2 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 257,
           "y": 109
         },
@@ -87,7 +138,44 @@
           "id": "clothing-2988-3509",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Down Vest, Light Shell, Mackinaw Jacket, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Light Shell"
+                },
+                {
+                  "name": "Mackinaw Jacket"
+                },
+                {
+                  "name": "Military Coat"
+                },
+                {
+                  "name": "Old Fashioned Parka"
+                },
+                {
+                  "name": "Simple Parka"
+                },
+                {
+                  "name": "Ski Jacket"
+                },
+                {
+                  "name": "Sport Vest"
+                },
+                {
+                  "name": "Urban Parka"
+                },
+                {
+                  "name": "Windbreaker"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 228,
           "y": 255
@@ -104,7 +192,6 @@
           "id": "container-2964-3506",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Candy Bar.",
           "loot": "file-cabinet-582b82",
           "x": 130,
           "y": 329
@@ -113,8 +200,13 @@
           "id": "container-2967-3513",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here. Always holds: Magnifying Lens (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "file-cabinet-bd01ce",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "file-cabinet-c48c5e",
           "x": 128,
           "y": 290
         },
@@ -122,7 +214,7 @@
           "id": "container-3012-3511",
           "type": "container",
           "name": "Supply Bin",
-          "loot": "forestry-crate-db0b3e",
+          "loot": "forestry-crate-98c9c2",
           "x": 327,
           "y": 191
         },
@@ -130,8 +222,7 @@
           "id": "container-2991-3539",
           "type": "container",
           "name": "Cabinet Door",
-          "description": "Always holds: Bandage.",
-          "loot": "first-aid-kit-5961d7",
+          "loot": "first-aid-kit-56a65d",
           "x": 166,
           "y": 118
         },
@@ -211,7 +302,23 @@
           "id": "food-2961-3495",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 145,
           "y": 384
@@ -220,7 +327,32 @@
           "id": "food-3005-3477",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 377,
           "y": 356
         },
@@ -228,7 +360,29 @@
           "id": "food-3006-3479",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 379,
           "y": 345
@@ -237,7 +391,23 @@
           "id": "food-3005-3480",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "x": 371,
           "y": 340
         },
@@ -291,7 +461,26 @@
           "id": "medicine-2994-3519",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 231,
           "y": 198
@@ -314,7 +503,12 @@
           "id": "supplies-2959-3506",
           "type": "supplies",
           "name": "Book",
-          "description": "11 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 6
+            }
+          ],
           "x": 108,
           "y": 341
         },
@@ -322,7 +516,12 @@
           "id": "supplies-2970-3513",
           "type": "supplies",
           "name": "Book",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 138,
           "y": 285
         },
@@ -344,7 +543,12 @@
           "id": "supplies-3001-3513",
           "type": "supplies",
           "name": "Book",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 276,
           "y": 208
         },
@@ -385,7 +589,12 @@
           "id": "wood-2987-3483",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 284,
           "y": 374
         },
@@ -408,7 +617,7 @@
           "type": "firearm",
           "name": "Forester's Revolver",
           "modes": ["pilgrim", "voyageur", "stalker"],
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "4053debe",
@@ -426,7 +635,7 @@
           "id": "food-2997-3476",
           "type": "food",
           "name": "Old Mill Flour",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "7061b49d",
@@ -446,7 +655,7 @@
           "id": "food-3007-3479",
           "type": "food",
           "name": "Old Mill Flour",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "7061b49d",
@@ -466,7 +675,7 @@
           "id": "supplies-2959-3495",
           "type": "supplies",
           "name": "FastFilm-500BW",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 65,
             "voyageur": 59,
@@ -481,7 +690,7 @@
           "id": "supplies-3003-3482",
           "type": "supplies",
           "name": "FastFilm-500SPA",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 65,
             "voyageur": 59,
@@ -496,7 +705,7 @@
           "id": "supplies-2970-3515",
           "type": "supplies",
           "name": "FastFilm-500",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 65,
             "voyageur": 59,
@@ -511,7 +720,7 @@
           "id": "tool-2994-3479",
           "type": "tool",
           "name": "Cooking Skillet",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "6134acfc",

@@ -1,0 +1,358 @@
+{
+  "id": "church-c-iron-road",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/church-c-iron-road/ground.svg",
+        "width": 544,
+        "height": 412
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "breakdown-m11-m33",
+          "type": "breakdown",
+          "name": "Shelf",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 223,
+          "y": 372
+        },
+        {
+          "id": "breakdown-m6-20",
+          "type": "breakdown",
+          "name": "Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 247,
+          "y": 105
+        },
+        {
+          "id": "clothing-m23-m17",
+          "type": "clothing",
+          "name": "Ski Gloves",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "83296fa3",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 163,
+          "y": 293
+        },
+        {
+          "id": "clothing-m39-11",
+          "type": "clothing",
+          "name": "Wool Mittens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "83296fa3",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 81,
+          "y": 153
+        },
+        {
+          "id": "clothing-42-13",
+          "type": "clothing",
+          "name": "Cotton Scarf",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 487,
+          "y": 142
+        },
+        {
+          "id": "clothing-28-21",
+          "type": "clothing",
+          "name": "Work Gloves",
+          "random": {
+            "kind": "layouts",
+            "group": "83296fa3",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 417,
+          "y": 102
+        },
+        {
+          "id": "collectible-48-m13",
+          "type": "collectible",
+          "name": "Wax Cylinder 05",
+          "x": 518,
+          "y": 270
+        },
+        {
+          "id": "collectible-49-m11",
+          "type": "collectible",
+          "name": "Wax Cylinder 04",
+          "x": 521,
+          "y": 262
+        },
+        {
+          "id": "collectible-46-m5",
+          "type": "collectible",
+          "name": "Wax Cylinder 03",
+          "x": 505,
+          "y": 232
+        },
+        {
+          "id": "door-m49-0",
+          "type": "door",
+          "name": "Way out",
+          "x": 32,
+          "y": 205
+        },
+        {
+          "id": "fire-and-light-m14-m32",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "f3ede07d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 207,
+          "y": 368
+        },
+        {
+          "id": "fire-and-light-49-m15",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "f3ede07d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 520,
+          "y": 281
+        },
+        {
+          "id": "fire-and-light-m9-24",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "f3ede07d",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 232,
+          "y": 85
+        },
+        {
+          "id": "supplies-m1-m27",
+          "type": "supplies",
+          "name": "Book",
+          "x": 271,
+          "y": 340
+        },
+        {
+          "id": "supplies-m23-m26",
+          "type": "supplies",
+          "name": "Book",
+          "x": 161,
+          "y": 334
+        },
+        {
+          "id": "supplies-m2-m21",
+          "type": "supplies",
+          "name": "Stack of Papers",
+          "x": 267,
+          "y": 310
+        },
+        {
+          "id": "supplies-33-m19",
+          "type": "supplies",
+          "name": "Book",
+          "x": 443,
+          "y": 301
+        },
+        {
+          "id": "supplies-43-m17",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 490,
+          "y": 289
+        },
+        {
+          "id": "supplies-m33-m10",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 90,
+            "voyageur": 81,
+            "stalker": 54,
+            "interloper": 9,
+            "misery": 9
+          },
+          "x": 114,
+          "y": 255
+        },
+        {
+          "id": "supplies-36-m6",
+          "type": "supplies",
+          "name": "Book",
+          "x": 455,
+          "y": 234
+        },
+        {
+          "id": "supplies-7-9",
+          "type": "supplies",
+          "name": "Book",
+          "x": 312,
+          "y": 161
+        },
+        {
+          "id": "supplies-33-10",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 442,
+          "y": 154
+        },
+        {
+          "id": "supplies-19-16",
+          "type": "supplies",
+          "name": "Book",
+          "x": 371,
+          "y": 126
+        },
+        {
+          "id": "supplies-m29-19",
+          "type": "supplies",
+          "name": "Book",
+          "x": 134,
+          "y": 113
+        },
+        {
+          "id": "supplies-m14-24",
+          "type": "supplies",
+          "name": "Book",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 206,
+          "y": 84
+        },
+        {
+          "id": "supplies-m17-31",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "chance": {
+            "pilgrim": 80,
+            "voyageur": 72,
+            "stalker": 48,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 193,
+          "y": 50
+        },
+        {
+          "id": "wood-31-m25",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 90,
+            "voyageur": 81,
+            "stalker": 54,
+            "interloper": 9,
+            "misery": 9
+          },
+          "x": 430,
+          "y": 331
+        },
+        {
+          "id": "wood-3-17",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "chance": {
+            "pilgrim": 85,
+            "voyageur": 76,
+            "stalker": 51,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 291,
+          "y": 121
+        }
+      ]
+    }
+  ]
+}

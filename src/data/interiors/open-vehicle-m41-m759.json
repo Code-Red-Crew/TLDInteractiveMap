@@ -55,8 +55,7 @@
           "id": "container-m408-m7607",
           "type": "container",
           "name": "Glove Box",
-          "description": "Always holds: Rifle Cartridge (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "vehicle-glove-box-4a1b78",
+          "loot": "vehicle-glove-box-0fa69a",
           "x": 55,
           "y": 220
         },
@@ -65,7 +64,7 @@
           "type": "container",
           "name": "Suitcase",
           "chance": 75,
-          "loot": "suitcase-ad2207",
+          "loot": "suitcase-12b5c8",
           "x": 66,
           "y": 54
         },
@@ -90,7 +89,26 @@
           "id": "food-m405-m7606",
           "type": "food",
           "name": "Food or drink",
-          "description": "2 of: Beef Jerky, Flare, Salty Crackers, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [2, 2],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "x": 70,
           "y": 219
         },
@@ -112,7 +130,7 @@
           "id": "supplies-m406-m7608",
           "type": "supplies",
           "name": "Replacement Fuse",
-          "expansion": true,
+          "expansion": "far-territory",
           "random": {
             "kind": "spots",
             "group": "02f88764",

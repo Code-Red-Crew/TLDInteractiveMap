@@ -34,7 +34,12 @@
           "id": "ammunition-m5065-2950",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -53,7 +58,17 @@
           "id": "ammunition-m5051-2949",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "5-8 of: Flare Shell.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [5, 8],
+              "items": [
+                {
+                  "name": "Flare Shell"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -71,6 +86,30 @@
           "y": 358
         },
         {
+          "id": "ammunition-m5058-2984",
+          "type": "ammunition",
+          "name": "Flare Shell",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "5d125279",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 314,
+          "y": 200
+        },
+        {
           "id": "bed-m5054-2948",
           "type": "bed",
           "name": "Bed",
@@ -81,8 +120,13 @@
           "id": "container-m5084-2954",
           "type": "container",
           "name": "Locker",
-          "description": "3 of them here.",
-          "loot": "first-aid-kit-ed2c17",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "first-aid-kit-dee3bd",
           "x": 232,
           "y": 381
         },
@@ -90,8 +134,13 @@
           "id": "container-m5071-2950",
           "type": "container",
           "name": "Locker",
-          "description": "13 of them here.",
-          "loot": "locker-f61682",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 7
+            }
+          ],
+          "loot": "locker-0e1b2c",
           "x": 300,
           "y": 380
         },
@@ -99,8 +148,13 @@
           "id": "container-m5030-2940",
           "type": "container",
           "name": "Locker",
-          "description": "3 of them here.",
-          "loot": "first-aid-kit-938157",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "first-aid-kit-8205b0",
           "x": 510,
           "y": 375
         },
@@ -108,8 +162,13 @@
           "id": "container-m5093-2959",
           "type": "container",
           "name": "Locker",
-          "description": "7 of them here.",
-          "loot": "locker-3c6c37",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "loot": "locker-f05228",
           "x": 181,
           "y": 371
         },
@@ -117,7 +176,7 @@
           "id": "container-m5016-2948",
           "type": "container",
           "name": "Locker",
-          "loot": "locker-40a948",
+          "loot": "locker-1732d3",
           "x": 566,
           "y": 315
         },
@@ -125,8 +184,13 @@
           "id": "container-m5091-2973",
           "type": "container",
           "name": "Locker",
-          "description": "5 of them here.",
-          "loot": "locker-62801c",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "locker-c6ca25",
           "x": 169,
           "y": 297
         },
@@ -134,10 +198,23 @@
           "id": "container-m5026-2955",
           "type": "container",
           "name": "Locker",
-          "description": "3 of them here.",
-          "loot": "vehicle-glove-box-d37ea6",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "vehicle-glove-box-c166f3",
           "x": 508,
           "y": 297
+        },
+        {
+          "id": "corpse-m5066-2988",
+          "type": "corpse",
+          "name": "Corpse",
+          "loot": "human-corpse-1238f4",
+          "x": 271,
+          "y": 193
         },
         {
           "id": "firearm-m5052-2948",
@@ -157,6 +234,25 @@
           },
           "x": 391,
           "y": 364
+        },
+        {
+          "id": "firearm-m5061-2992",
+          "type": "firearm",
+          "name": "Distress Pistol",
+          "random": {
+            "kind": "spots",
+            "group": "5d125279",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 286,
+          "y": 166
         }
       ]
     }

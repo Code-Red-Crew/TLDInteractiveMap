@@ -16,7 +16,12 @@
           "id": "ammunition-7881-9657",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -35,7 +40,17 @@
           "id": "ammunition-7861-9676",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "5-8 of: Flare Shell.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [5, 8],
+              "items": [
+                {
+                  "name": "Flare Shell"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -55,7 +70,12 @@
           "id": "ammunition-7860-9678",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -209,7 +229,22 @@
           "id": "breakdown-7883-9653",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 6 Reclaimed Wood, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 142,
           "y": 247
         },
@@ -217,7 +252,17 @@
           "id": "breakdown-7885-9659",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 155,
           "y": 218
         },
@@ -225,7 +270,18 @@
           "id": "breakdown-7918-9669",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 325,
           "y": 190
         },
@@ -233,7 +289,18 @@
           "id": "breakdown-7878-9665",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 123,
           "y": 181
         },
@@ -241,7 +308,17 @@
           "id": "breakdown-7895-9696",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 2 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "x": 228,
           "y": 40
         },
@@ -250,7 +327,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 75,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 228,
           "y": 175
         },
@@ -258,7 +335,7 @@
           "id": "container-7916-9680",
           "type": "container",
           "name": "First Aid Kit",
-          "loot": "first-aid-kit-9c0e6b",
+          "loot": "first-aid-kit-523c94",
           "x": 321,
           "y": 130
         },
@@ -319,7 +396,32 @@
           "id": "food-7878-9652",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 114,
           "y": 250
@@ -328,7 +430,29 @@
           "id": "food-7879-9652",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 120,
           "y": 247
@@ -337,7 +461,29 @@
           "id": "food-7860-9672",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 40,
           "y": 137
@@ -346,7 +492,32 @@
           "id": "food-7861-9673",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 45,
           "y": 131
         },
@@ -470,7 +641,13 @@
           "id": "stone-7860-9685",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 3-3 within 4 m, they do not come back.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 3],
+              "radius": 4
+            }
+          ],
           "x": 46,
           "y": 72
         },
@@ -492,7 +669,20 @@
           "id": "supplies-7885-9656",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "x": 152,
           "y": 235
         },
@@ -533,7 +723,20 @@
           "id": "supplies-7861-9679",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 48,
           "y": 105
@@ -542,7 +745,20 @@
           "id": "supplies-7913-9688",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 312,
           "y": 90
@@ -610,7 +826,20 @@
           "id": "tool-7859-9688",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 45,
           "y": 56
@@ -692,13 +921,19 @@
           "id": "wood-7870-9694",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
-            "pilgrim": 98,
-            "voyageur": 97,
-            "stalker": 83,
-            "interloper": 21,
-            "misery": 21
+            "pilgrim": 94,
+            "voyageur": 89,
+            "stalker": 70,
+            "interloper": 14,
+            "misery": 14
           },
           "x": 100,
           "y": 36
@@ -707,7 +942,7 @@
           "id": "food-7880-9651",
           "type": "food",
           "name": "Salt",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 25,
             "voyageur": 22,
@@ -722,7 +957,7 @@
           "id": "food-7862-9658",
           "type": "food",
           "name": "Broth",
-          "expansion": true,
+          "expansion": "far-territory",
           "chance": {
             "pilgrim": 50,
             "voyageur": 45,
@@ -737,8 +972,30 @@
           "id": "food-7861-9664",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Broth, Cooking Oil, Old Mill Flour, Running River Oats, Salt.",
-          "expansion": true,
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Broth"
+                },
+                {
+                  "name": "Cooking Oil"
+                },
+                {
+                  "name": "Old Mill Flour"
+                },
+                {
+                  "name": "Running River Oats"
+                },
+                {
+                  "name": "Salt"
+                }
+              ]
+            }
+          ],
+          "expansion": "far-territory",
           "chance": 75,
           "x": 38,
           "y": 176
@@ -747,7 +1004,7 @@
           "id": "tool-7860-9685",
           "type": "tool",
           "name": "Cooking Skillet",
-          "expansion": true,
+          "expansion": "far-territory",
           "x": 47,
           "y": 76
         }

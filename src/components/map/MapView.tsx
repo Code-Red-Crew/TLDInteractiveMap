@@ -42,10 +42,14 @@ interface MapViewProps {
   /** Screen pixels that an open popup keeps free on the right side of the map. */
   popupRoomRight?: number;
   foundIds: ReadonlySet<string>;
+  /** Containers to mark as empty. */
+  emptyIds?: ReadonlySet<string>;
   iconSize: IconSize;
   groupMarkers: boolean;
   /** Notes of the region, by marker id. */
   notes: Readonly<Record<string, string>>;
+  /** What the player's save says about the open marker. */
+  saveText?: string;
   /** What containers can hold. */
   loot: LootLists;
   /** The player's difficulty, if they chose one. */
@@ -95,9 +99,11 @@ export function MapView({
   hidePopup = false,
   popupRoomRight = POPUP_PAN_PADDING_BOTTOM_RIGHT.x,
   foundIds,
+  emptyIds,
   iconSize,
   groupMarkers,
   notes,
+  saveText,
   loot,
   mode,
   showGrain,
@@ -182,6 +188,7 @@ export function MapView({
           image={image}
           markers={markers}
           foundIds={foundIds}
+          emptyIds={emptyIds}
           iconSize={iconSize}
           isGrouped={groupMarkers}
           selectedId={selected?.id}
@@ -196,6 +203,7 @@ export function MapView({
             image={image}
             marker={selected}
             note={notes[selected.id]}
+            saveText={saveText}
             loot={selected.loot === undefined ? undefined : loot[selected.loot]}
             mode={mode}
             isFound={foundIds.has(selected.id)}

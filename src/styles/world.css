@@ -65,9 +65,20 @@
   margin-left: auto;
 }
 
+/* Other languages have longer words. */
+:root:not(:lang(en)) .world-sheet > header h2 {
+  max-width: 5.1em;
+}
+
 .world-sheet header p {
   margin: 0.6rem 0 0;
   font: 500 0.85rem var(--font-mono);
+}
+
+.world-sheet header .select-field {
+  width: 13rem;
+  margin: 0.75rem 0 0 auto;
+  color: var(--card-ink);
 }
 
 .world-frame {
@@ -154,10 +165,9 @@
 .world-key {
   position: absolute;
   z-index: 1;
-  right: 2rem;
   bottom: 1.5rem;
+  left: 2rem;
   display: grid;
-  max-width: 18rem;
   margin: 0;
   padding: 0;
   font: 500 0.8rem var(--font-mono);
@@ -169,14 +179,6 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-
-/* Room for Desolation Point beside it. */
-@media (max-width: 1300px) {
-  .world-key {
-    max-width: 11rem;
-    font-size: 0.7rem;
-  }
 }
 
 .world-key-line {
@@ -296,6 +298,10 @@
 
   .world-sheet > header h2 {
     max-width: none;
+  }
+
+  .world-sheet header .select-field {
+    margin-left: 0;
   }
 
   /* Wide enough to read the names; the frame scrolls sideways. */

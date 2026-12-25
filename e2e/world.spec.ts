@@ -1,6 +1,7 @@
 import region from './regions/sample-region.json' with { type: 'json' };
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import { world } from '../src/data/world';
+import { Expansion } from '../src/enums/Expansion';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
@@ -90,10 +91,16 @@ test('regions of the expansion are pale when it is switched off', async ({ page 
 
   await page.goto(selectionSearch(region.id));
   await inSidebar(page, () =>
-    page.getByRole('checkbox', { name: text.sidebar.showExpansion }).uncheck(),
+    page
+      .getByRole('checkbox', {
+        name: text.sidebar.showExpansion(text.expansions[Expansion.FarTerritory]),
+      })
+      .uncheck(),
   );
   await page.goto('./');
-  await expect(pale).toHaveCount(world.regions.filter(({ expansion }) => expansion).length);
+  await expect(pale).toHaveCount(
+    world.regions.filter(({ expansion }) => expansion === Expansion.FarTerritory).length,
+  );
 });
 
 test('the page is not wider than the screen', async ({ page }) => {

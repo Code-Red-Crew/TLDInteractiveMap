@@ -16,7 +16,14 @@
           "id": "coal-5488-11069",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 6,
+              "days": [5, 10]
+            }
+          ],
           "x": 251,
           "y": 696
         },
@@ -28,26 +35,31 @@
           "y": 191
         },
         {
-          "id": "wood-5593-11159",
-          "type": "wood",
-          "name": "Cedar Firewood",
-          "description": "2 of them here.",
-          "x": 513,
-          "y": 472
-        },
-        {
           "id": "wood-5586-11159",
-          "type": "wood",
+          "type": "stick",
           "name": "Stick",
           "x": 496,
           "y": 471
         },
         {
           "id": "wood-5619-11179",
-          "type": "wood",
+          "type": "stick",
           "name": "Stick",
           "x": 580,
           "y": 421
+        },
+        {
+          "id": "wood-5593-11159",
+          "type": "wood",
+          "name": "Cedar Firewood",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 513,
+          "y": 472
         }
       ]
     }

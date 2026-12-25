@@ -16,7 +16,13 @@
           "id": "ammunition-m25-14",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 51,
@@ -58,7 +64,18 @@
           "id": "breakdown-27-m18",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 517,
           "y": 213
         },
@@ -66,7 +83,18 @@
           "id": "breakdown-38-m14",
           "type": "breakdown",
           "name": "Old Bedroll",
-          "description": "Gives 6 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 570,
           "y": 191
         },
@@ -74,7 +102,18 @@
           "id": "breakdown-51-m11",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 633,
           "y": 177
         },
@@ -82,7 +121,17 @@
           "id": "breakdown-m24-m7",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 261,
           "y": 154
         },
@@ -90,7 +139,22 @@
           "id": "breakdown-64-0",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 698,
           "y": 123
         },
@@ -98,7 +162,17 @@
           "id": "breakdown-m68-5",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 38,
           "y": 95
         },
@@ -106,7 +180,18 @@
           "id": "breakdown-24-12",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 501,
           "y": 61
         },
@@ -114,7 +199,29 @@
           "id": "clothing-m33-m14",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Running Shoes, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 215,
           "y": 192
@@ -123,7 +230,26 @@
           "id": "clothing-m65-m3",
           "type": "clothing",
           "name": "Trousers",
-          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Work Pants.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cargo Pants"
+                },
+                {
+                  "name": "Combat Pants"
+                },
+                {
+                  "name": "Jeans"
+                },
+                {
+                  "name": "Work Pants"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 52,
           "y": 134
@@ -132,7 +258,32 @@
           "id": "clothing-51-12",
           "type": "clothing",
           "name": "Sweater",
-          "description": "1 of: Cowichan Sweater, Fisherman's Sweater, Hoodie, Sweatshirt, Thick Wool Sweater, Thin Wool Sweater.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cowichan Sweater"
+                },
+                {
+                  "name": "Fisherman's Sweater"
+                },
+                {
+                  "name": "Hoodie"
+                },
+                {
+                  "name": "Sweatshirt"
+                },
+                {
+                  "name": "Thick Wool Sweater"
+                },
+                {
+                  "name": "Thin Wool Sweater"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 633,
           "y": 63
@@ -141,7 +292,41 @@
           "id": "clothing-m49-13",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Sports Socks, Wool Ear Wrap, Wool Socks.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Sports Socks"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Socks"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 134,
           "y": 56
@@ -151,7 +336,7 @@
           "type": "container",
           "name": "Backpack",
           "chance": 30,
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 75,
           "y": 211
         },
@@ -160,7 +345,7 @@
           "type": "container",
           "name": "Plastic Container",
           "chance": 30,
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 206,
           "y": 202
         },
@@ -177,7 +362,7 @@
           "type": "container",
           "name": "Plastic Container",
           "chance": 70,
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 696,
           "y": 128
         },
@@ -186,7 +371,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 70,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 572,
           "y": 41
         },
@@ -195,7 +380,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 30,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 161,
           "y": 40
         },
@@ -204,7 +389,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 30,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 206,
           "y": 38
         },
@@ -232,7 +417,29 @@
           "id": "food-26-m19",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 508,
           "y": 217
@@ -241,7 +448,26 @@
           "id": "food-23-m18",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 493,
           "y": 213
@@ -268,7 +494,23 @@
           "id": "food-m14-m14",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 311,
           "y": 189
@@ -286,7 +528,35 @@
           "id": "food-64-2",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Bandage, Beef Jerky, Cloth, Driving Gloves, Go! Energy Drink, Ketchup Chips, Newsprint Roll.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Newsprint Roll"
+                }
+              ]
+            }
+          ],
           "chance": 90,
           "x": 698,
           "y": 110
@@ -331,7 +601,20 @@
           "id": "supplies-m14-m14",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 308,
           "y": 192
@@ -340,7 +623,20 @@
           "id": "supplies-m25-m13",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 95,
           "x": 252,
           "y": 185
@@ -370,7 +666,29 @@
           "id": "tool-m27-18",
           "type": "tool",
           "name": "Tool",
-          "description": "1 of: Firearm Cleaning Kit, Hatchet, Heavy Hammer, Prybar, Snare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Firearm Cleaning Kit"
+                },
+                {
+                  "name": "Hatchet"
+                },
+                {
+                  "name": "Heavy Hammer"
+                },
+                {
+                  "name": "Prybar"
+                },
+                {
+                  "name": "Snare"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 245,
           "y": 31

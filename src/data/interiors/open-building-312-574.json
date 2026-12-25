@@ -13,11 +13,44 @@
       "stairs": [],
       "markers": [
         {
+          "id": "breakdown-3100-5725",
+          "type": "breakdown",
+          "name": "Work Bench",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 170,
+          "y": 532
+        },
+        {
           "id": "container-3098-5779",
           "type": "container",
           "name": "First Aid Kit",
-          "description": "Always holds: Emergency Stim (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "first-aid-kit-35e2f6",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Emergency Stim",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
+          "loot": "first-aid-kit-4c3e22",
           "x": 29,
           "y": 302
         },
@@ -44,7 +77,7 @@
             "interloper": 25,
             "misery": 25
           },
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 234,
           "y": 782
         },
@@ -52,7 +85,32 @@
           "id": "food-3096-5674",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "x": 276,
           "y": 768
@@ -65,10 +123,82 @@
           "y": 331
         },
         {
+          "id": "supplies-3094-5728",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 135,
+          "y": 532
+        },
+        {
+          "id": "supplies-3097-5731",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "chance": 65,
+          "x": 140,
+          "y": 516
+        },
+        {
           "id": "supplies-3109-5725",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 206,
           "y": 515
@@ -105,6 +235,20 @@
           "y": 770
         },
         {
+          "id": "tool-3094-5727",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 137,
+          "y": 537
+        },
+        {
           "id": "tool-3144-5710",
           "type": "tool",
           "name": "Woodworking Tools",
@@ -129,6 +273,13 @@
           },
           "x": 446,
           "y": 474
+        },
+        {
+          "id": "workbench-3100-5725",
+          "type": "workbench",
+          "name": "Workbench",
+          "x": 170,
+          "y": 532
         }
       ]
     }

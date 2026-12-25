@@ -86,7 +86,14 @@
           "id": "coal-m11712-m5808",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 6,
+              "days": [5, 10]
+            }
+          ],
           "x": 344,
           "y": 332
         },
@@ -106,7 +113,7 @@
             },
             "in": 1
           },
-          "loot": "plastic-box-3fbae3",
+          "loot": "plastic-box-8bf571",
           "x": 586,
           "y": 135
         },
@@ -114,7 +121,7 @@
           "id": "corpse-m11612-m5751",
           "type": "corpse",
           "name": "Corpse",
-          "loot": "human-corpse-80406f",
+          "loot": "human-corpse-1238f4",
           "x": 595,
           "y": 190
         },
@@ -122,7 +129,23 @@
           "id": "food-m11626-m5755",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -143,7 +166,26 @@
           "id": "medicine-m11604-m5737",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",

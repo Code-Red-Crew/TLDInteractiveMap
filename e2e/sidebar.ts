@@ -1,14 +1,19 @@
 import type { Page } from '@playwright/test';
-import { en as text } from '../src/text_resources/en';
+import type { TextResources } from '../src/text_resources';
+import { en } from '../src/text_resources/en';
 
-export const sidebarToggle = (page: Page) =>
+export const sidebarToggle = (page: Page, text: TextResources = en) =>
   page.getByRole('button', { name: text.sidebar.toggle });
 
 /** Opens the sidebar on phones, where it starts closed. Elsewhere it is always open. */
-export async function openSidebar(page: Page) {
-  const toggle = sidebarToggle(page);
+export async function openSidebar(page: Page, text: TextResources = en) {
+  const toggle = sidebarToggle(page, text);
   if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') {
     await toggle.click();
+    // It slides in from below, and a click on something that still moves can miss it.
+    await page
+      .locator('.sidebar')
+      .evaluate((panel) => Promise.all(panel.getAnimations().map(({ finished }) => finished)));
   }
 }
 

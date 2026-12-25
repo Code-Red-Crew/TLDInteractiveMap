@@ -69,7 +69,32 @@
           "id": "clothing-29090-19474",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 1026,
           "y": 315
@@ -78,7 +103,7 @@
           "id": "container-29086-19473",
           "type": "container",
           "name": "Plastic Container",
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 1015,
           "y": 317
         },
@@ -87,7 +112,7 @@
           "type": "corpse",
           "name": "Corpse",
           "chance": 50,
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 1073,
           "y": 294
         },
@@ -112,7 +137,29 @@
           "id": "food-29083-19474",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 55,
           "x": 1009,
           "y": 315
@@ -121,7 +168,26 @@
           "id": "food-29103-19496",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 1058,
           "y": 260
@@ -130,7 +196,14 @@
           "id": "stone-28900-19499",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 3-5 within 6 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 5],
+              "radius": 6,
+              "days": [7, 10]
+            }
+          ],
           "x": 550,
           "y": 252
         },
@@ -138,7 +211,14 @@
           "id": "supplies-29109-19483",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "x": 1073,
           "y": 294
         },
@@ -153,7 +233,13 @@
           "id": "wood-29095-19480",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 94,
             "voyageur": 90,

@@ -17,7 +17,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 50,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 164,
           "y": 63
         },
@@ -47,10 +47,30 @@
           "y": 218
         },
         {
+          "id": "supplies-5682-2672",
+          "type": "supplies",
+          "name": "Wilderness Kitchen",
+          "x": 198,
+          "y": 67
+        },
+        {
           "id": "tool-5646-2650",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 72,
           "y": 235

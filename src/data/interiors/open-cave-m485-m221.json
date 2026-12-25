@@ -23,7 +23,14 @@
           "id": "coal-m4901-m2238",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-2 within 6 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 2],
+              "radius": 6,
+              "days": [5, 10]
+            }
+          ],
           "x": 494,
           "y": 1612
         },
@@ -31,10 +38,26 @@
           "id": "container-m4851-m2170",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Survive the Outdoors!.",
-          "loot": "back-pack-42947c",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Survive the Outdoors!"
+                }
+              ]
+            }
+          ],
+          "loot": "back-pack-6a22d4",
           "x": 743,
           "y": 1277
+        },
+        {
+          "id": "wood-m4872-m2014",
+          "type": "limb",
+          "name": "Fir Limb",
+          "x": 641,
+          "y": 496
         },
         {
           "id": "tool-m4848-m2184",
@@ -57,16 +80,14 @@
           "id": "wood-m4852-m2186",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 741,
           "y": 1354
-        },
-        {
-          "id": "wood-m4872-m2014",
-          "type": "wood",
-          "name": "Fir Limb",
-          "x": 641,
-          "y": 496
         }
       ]
     }

@@ -57,11 +57,17 @@ test('a rope climb never disappears in a group', () => {
   expect(sizes(draw(ropes))).toEqual([1, 1, 1, 1]);
 });
 
-test('a group is maybe there only when all of its markers are', () => {
-  const chance = { chance: 50 };
-  const isRandom = (markers: Marker[]) => groupedMarkers(draw(markers), 0)[0]?.look.isRandom;
-  expect(isRandom([marker('a', 100, chance), marker('b', 101, chance)])).toBe(true);
-  expect(isRandom([marker('a', 100, chance), marker('b', 101)])).toBe(false);
+test('a group has a tag only when all of its markers have it', () => {
+  const look = (...markers: Marker[]) => groupedMarkers(draw(markers), 0)[0]?.look;
+  const maybe = marker('a', 100, { chance: 50, loot: 'list' });
+  expect(look(maybe, marker('b', 101, { chance: 20 }))).toMatchObject({
+    mayBeMissing: true,
+    hasRandomLoot: false,
+  });
+  expect(look(maybe, marker('c', 101, { loot: 'list' }))).toMatchObject({
+    mayBeMissing: false,
+    hasRandomLoot: true,
+  });
 });
 
 test('opening a group zooms in at least one level, and at most to where all are apart', () => {

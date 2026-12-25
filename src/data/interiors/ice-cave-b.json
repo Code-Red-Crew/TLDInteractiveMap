@@ -16,7 +16,13 @@
           "id": "ammunition-556-m82",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 51,
@@ -44,6 +50,171 @@
           "chance": 20,
           "x": 496,
           "y": 963
+        },
+        {
+          "id": "wood-1195-m244",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 1815,
+          "y": 1529
+        },
+        {
+          "id": "wood-724-m240",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 1344,
+          "y": 1525
+        },
+        {
+          "id": "wood-1740-m157",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 2360,
+          "y": 1442
+        },
+        {
+          "id": "wood-1097-m111",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 1717,
+          "y": 1396
+        },
+        {
+          "id": "wood-355-m74",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 975,
+          "y": 1359
+        },
+        {
+          "id": "wood-0-19",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 620,
+          "y": 1266
+        },
+        {
+          "id": "wood-1588-166",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 2208,
+          "y": 1119
+        },
+        {
+          "id": "wood-m99-199",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 521,
+          "y": 1086
+        },
+        {
+          "id": "wood-1650-208",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 2270,
+          "y": 1077
+        },
+        {
+          "id": "wood-m304-775",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 316,
+          "y": 510
+        },
+        {
+          "id": "wood-m214-1133",
+          "type": "branch",
+          "name": "Branch",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.2,
+              "days": [1.5, 3]
+            }
+          ],
+          "x": 406,
+          "y": 152
         },
         {
           "id": "campfire-709-m446",
@@ -145,7 +316,14 @@
           "id": "coal-644-m433",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 1264,
           "y": 1718
         },
@@ -153,7 +331,14 @@
           "id": "coal-1822-m226",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 2442,
           "y": 1512
         },
@@ -161,7 +346,14 @@
           "id": "coal-11-m154",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 631,
           "y": 1439
         },
@@ -169,7 +361,14 @@
           "id": "coal-553-m23",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 1173,
           "y": 1308
         },
@@ -177,7 +376,14 @@
           "id": "coal-1633-79",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 2253,
           "y": 1206
         },
@@ -185,7 +391,14 @@
           "id": "coal-m161-473",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 459,
           "y": 812
         },
@@ -193,7 +406,14 @@
           "id": "coal-m18-480",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 602,
           "y": 805
         },
@@ -201,7 +421,14 @@
           "id": "coal-m224-1226",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 396,
           "y": 59
         },
@@ -209,7 +436,28 @@
           "id": "container-1734-m271",
           "type": "container",
           "name": "Hidden Cache",
-          "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker), Wool Ear Wrap, Revolver (only in Pilgrim, Voyageur, Stalker), Peanut Butter (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Revolver",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Peanut Butter",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -229,7 +477,25 @@
           "id": "container-1752-m229",
           "type": "container",
           "name": "Hidden Cache",
-          "description": "Always holds: Can Opener, Wool Ear Wrap, Jeans, Pork and Beans.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Can Opener"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Jeans"
+                },
+                {
+                  "name": "Pork and Beans"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "random": {
             "kind": "spots",
@@ -248,7 +514,21 @@
           "id": "container-769-m174",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Climbing Socks (only in Pilgrim, Voyageur, Stalker), Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Climbing Socks",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Flare Shell",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "230efef3",
@@ -270,7 +550,26 @@
           "id": "container-1431-m154",
           "type": "container",
           "name": "Hidden Cache",
-          "description": "Always holds: Fishing Tackle (only in Pilgrim, Voyageur, Stalker), Rabbitskin Hat, Jeans, Salty Crackers.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Fishing Tackle",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Rabbitskin Hat"
+                },
+                {
+                  "name": "Jeans"
+                },
+                {
+                  "name": "Salty Crackers"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "random": {
             "kind": "spots",
@@ -289,7 +588,29 @@
           "id": "container-1431-m154-2",
           "type": "container",
           "name": "Hidden Cache",
-          "description": "Always holds: Revolver Ammunition (only in Pilgrim, Voyageur, Stalker), Balaclava (only in Pilgrim, Voyageur, Stalker), Revolver (only in Pilgrim, Voyageur, Stalker), Condensed Milk (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Balaclava",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Revolver",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Condensed Milk",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -321,7 +642,7 @@
             }
           },
           "chance": 40,
-          "loot": "back-pack-4adde4",
+          "loot": "back-pack-e5108c",
           "x": 55,
           "y": 1279
         },
@@ -329,7 +650,29 @@
           "id": "container-1616-63",
           "type": "container",
           "name": "Hidden Cache",
-          "description": "Always holds: Revolver (only in Pilgrim, Voyageur, Stalker), Rifle Ammunition (only in Pilgrim, Voyageur, Stalker), Long Wool Scarf (only in Pilgrim, Voyageur, Stalker), Military-Grade MRE (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Rifle Ammunition",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Long Wool Scarf",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Military-Grade MRE",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -349,7 +692,25 @@
           "id": "container-1545-104",
           "type": "container",
           "name": "Hidden Cache",
-          "description": "Always holds: Whetstone, Wool Ear Wrap, Combat Pants, Salty Crackers.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Whetstone"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Combat Pants"
+                },
+                {
+                  "name": "Salty Crackers"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "random": {
             "kind": "spots",
@@ -368,7 +729,16 @@
           "id": "container-m148-302",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Windbreaker.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Windbreaker"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "230efef3",
@@ -389,7 +759,20 @@
           "id": "corpse-813-m170",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Emergency Stim (only in Pilgrim, Voyageur, Stalker), Venison (Cooked).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Emergency Stim",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "Venison (Cooked)"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "230efef3",
@@ -403,7 +786,7 @@
             }
           },
           "chance": 40,
-          "loot": "human-corpse-9fb0fd",
+          "loot": "human-corpse-59980c",
           "x": 1433,
           "y": 1455
         },
@@ -411,7 +794,17 @@
           "id": "corpse-m564-7",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Hunting Knife (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Hunting Knife",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -452,7 +845,20 @@
           "id": "corpse-m125-410",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Lantern Fuel, Cardboard Matches (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Cardboard Matches",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "230efef3",
@@ -638,7 +1044,32 @@
           "id": "food-1746-m231",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 2366,
           "y": 1516
         },
@@ -741,10 +1172,50 @@
           "y": 930
         },
         {
+          "id": "wood-1662-203",
+          "type": "limb",
+          "name": "Fir Limb",
+          "x": 2282,
+          "y": 1082
+        },
+        {
+          "id": "wood-m29-406",
+          "type": "limb",
+          "name": "Cedar Limb",
+          "x": 591,
+          "y": 879
+        },
+        {
+          "id": "wood-m45-435",
+          "type": "limb",
+          "name": "Fir Limb",
+          "x": 575,
+          "y": 850
+        },
+        {
           "id": "medicine-1752-m237",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 2372,
           "y": 1522
@@ -805,10 +1276,182 @@
           "y": 769
         },
         {
+          "id": "wood-1195-m244-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 1815,
+          "y": 1529
+        },
+        {
+          "id": "wood-724-m240-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 1344,
+          "y": 1525
+        },
+        {
+          "id": "wood-1740-m157-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 2360,
+          "y": 1442
+        },
+        {
+          "id": "wood-1097-m111-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 1717,
+          "y": 1396
+        },
+        {
+          "id": "wood-355-m74-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 975,
+          "y": 1359
+        },
+        {
+          "id": "wood-0-19-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 620,
+          "y": 1266
+        },
+        {
+          "id": "wood-1588-164",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 2208,
+          "y": 1122
+        },
+        {
+          "id": "wood-m99-199-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 521,
+          "y": 1086
+        },
+        {
+          "id": "wood-1649-205",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 2269,
+          "y": 1080
+        },
+        {
+          "id": "wood-m304-775-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 316,
+          "y": 510
+        },
+        {
+          "id": "wood-m214-1133-2",
+          "type": "stick",
+          "name": "Stick",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [1.5, 2]
+            }
+          ],
+          "x": 406,
+          "y": 152
+        },
+        {
           "id": "stone-382-m336",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1002,
           "y": 1621
         },
@@ -816,7 +1459,14 @@
           "id": "stone-1259-m256",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1879,
           "y": 1541
         },
@@ -824,7 +1474,14 @@
           "id": "stone-727-m218",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1347,
           "y": 1503
         },
@@ -832,7 +1489,14 @@
           "id": "stone-1746-m152",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 2366,
           "y": 1437
         },
@@ -840,7 +1504,14 @@
           "id": "stone-3-m148",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 623,
           "y": 1433
         },
@@ -848,7 +1519,14 @@
           "id": "stone-806-m114",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1426,
           "y": 1399
         },
@@ -856,7 +1534,14 @@
           "id": "stone-1107-m72",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1727,
           "y": 1357
         },
@@ -864,7 +1549,14 @@
           "id": "stone-m528-m69",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 92,
           "y": 1354
         },
@@ -872,7 +1564,14 @@
           "id": "stone-357-m66",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 977,
           "y": 1351
         },
@@ -880,7 +1579,14 @@
           "id": "stone-m275-m57",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 345,
           "y": 1342
         },
@@ -888,7 +1594,14 @@
           "id": "stone-553-2",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1173,
           "y": 1283
         },
@@ -896,7 +1609,14 @@
           "id": "stone-m3-29",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 617,
           "y": 1256
         },
@@ -904,7 +1624,14 @@
           "id": "stone-1659-119",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 2279,
           "y": 1166
         },
@@ -912,7 +1639,14 @@
           "id": "stone-551-155",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 1171,
           "y": 1130
         },
@@ -920,7 +1654,14 @@
           "id": "stone-m109-196",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 511,
           "y": 1088
         },
@@ -928,7 +1669,14 @@
           "id": "stone-9-357",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 629,
           "y": 928
         },
@@ -936,7 +1684,14 @@
           "id": "stone-m137-472",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 483,
           "y": 813
         },
@@ -944,7 +1699,14 @@
           "id": "stone-m180-564",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 440,
           "y": 721
         },
@@ -952,7 +1714,14 @@
           "id": "stone-m209-761",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 411,
           "y": 524
         },
@@ -960,7 +1729,14 @@
           "id": "stone-m294-777",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 326,
           "y": 508
         },
@@ -968,7 +1744,14 @@
           "id": "stone-314-1129",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 934,
           "y": 156
         },
@@ -976,7 +1759,14 @@
           "id": "stone-73-1130",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 693,
           "y": 155
         },
@@ -984,7 +1774,14 @@
           "id": "stone-m202-1132",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 418,
           "y": 153
         },
@@ -992,7 +1789,20 @@
           "id": "supplies-722-m440",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 1342,
           "y": 1725
@@ -1001,7 +1811,12 @@
           "id": "supplies-m572-m11",
           "type": "supplies",
           "name": "Cured Rabbit Pelt",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "230efef3",
@@ -1042,7 +1857,12 @@
           "id": "supplies-m558-4",
           "type": "supplies",
           "name": "Rose Hip",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "230efef3",
@@ -1113,70 +1933,6 @@
           "y": 1266
         },
         {
-          "id": "wood-1195-m244",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 1815,
-          "y": 1529
-        },
-        {
-          "id": "wood-1195-m244-2",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 1815,
-          "y": 1529
-        },
-        {
-          "id": "wood-724-m240",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 1344,
-          "y": 1525
-        },
-        {
-          "id": "wood-724-m240-2",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 1344,
-          "y": 1525
-        },
-        {
-          "id": "wood-1740-m157",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 2360,
-          "y": 1442
-        },
-        {
-          "id": "wood-1740-m157-2",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 2360,
-          "y": 1442
-        },
-        {
-          "id": "wood-1097-m111",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 1717,
-          "y": 1396
-        },
-        {
-          "id": "wood-1097-m111-2",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 1717,
-          "y": 1396
-        },
-        {
           "id": "wood-537-m83",
           "type": "wood",
           "name": "Cedar Firewood",
@@ -1191,22 +1947,6 @@
           "y": 1368
         },
         {
-          "id": "wood-355-m74",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 975,
-          "y": 1359
-        },
-        {
-          "id": "wood-355-m74-2",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 975,
-          "y": 1359
-        },
-        {
           "id": "wood-562-m64",
           "type": "wood",
           "name": "Cedar Firewood",
@@ -1214,112 +1954,11 @@
           "y": 1349
         },
         {
-          "id": "wood-0-19",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 620,
-          "y": 1266
-        },
-        {
-          "id": "wood-0-19-2",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 620,
-          "y": 1266
-        },
-        {
-          "id": "wood-1588-164",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 2208,
-          "y": 1122
-        },
-        {
-          "id": "wood-1588-166",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 2208,
-          "y": 1119
-        },
-        {
-          "id": "wood-m99-199",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 521,
-          "y": 1086
-        },
-        {
-          "id": "wood-m99-199-2",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 521,
-          "y": 1086
-        },
-        {
-          "id": "wood-1662-203",
-          "type": "wood",
-          "name": "Fir Limb",
-          "x": 2282,
-          "y": 1082
-        },
-        {
-          "id": "wood-1649-205",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 2269,
-          "y": 1080
-        },
-        {
           "id": "wood-m286-207",
           "type": "wood",
           "name": "Cedar Firewood",
           "x": 334,
           "y": 1078
-        },
-        {
-          "id": "wood-1650-208",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 2270,
-          "y": 1077
-        },
-        {
-          "id": "wood-m29-406",
-          "type": "wood",
-          "name": "Cedar Limb",
-          "x": 591,
-          "y": 879
-        },
-        {
-          "id": "wood-m45-435",
-          "type": "wood",
-          "name": "Fir Limb",
-          "x": 575,
-          "y": 850
-        },
-        {
-          "id": "wood-m304-775",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 316,
-          "y": 510
-        },
-        {
-          "id": "wood-m304-775-2",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 316,
-          "y": 510
         },
         {
           "id": "wood-m124-859",
@@ -1343,26 +1982,16 @@
           "y": 404
         },
         {
-          "id": "wood-m214-1133",
-          "type": "wood",
-          "name": "Branch",
-          "description": "Scatter spot: 1-1 within 2.2 m, back 1.5-3 days after you take them, later the longer a run lasts.",
-          "x": 406,
-          "y": 152
-        },
-        {
-          "id": "wood-m214-1133-2",
-          "type": "wood",
-          "name": "Stick",
-          "description": "Scatter spot: 1-3 within 2 m, back 1.5-2 days after you take them, later the longer a run lasts.",
-          "x": 406,
-          "y": 152
-        },
-        {
           "id": "wood-m304-1238",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 88,
             "voyageur": 82,

@@ -7,10 +7,12 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { runSelect } from './choose';
 import { expect, test } from './fixtures';
+import { foundMark } from './mapActions';
 import { openSidebar } from './sidebar';
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: text.backup.title });
-const runs = (page: Page) => page.getByRole('option');
+/** The player's own ones, without the one for exploring. */
+const runs = (page: Page) => page.getByRole('option').filter({ hasNotText: text.explore.name });
 
 async function openBackup(page: Page) {
   await openSidebar(page);
@@ -26,7 +28,7 @@ async function importFile(page: Page, content: string | Buffer) {
 
 test('exported runs can be imported after the browser data is gone', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await (await foundMark(page)).check();
   await openBackup(page);
 
   const started = page.waitForEvent('download');

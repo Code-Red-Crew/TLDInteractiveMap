@@ -6,9 +6,11 @@ import { SearchResultKind } from '../enums/SearchResultKind';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
 import { containersInMode, possibleLoot } from './containers';
+import { factText } from './factText';
 import { foldText } from './foldText';
 import type { LootRow } from './lootChances';
 import { mayBeMissing } from './markers';
+import type { OwnedExpansions } from './ownedExpansions';
 import { placedId, placedMarkers, type PlacedMarker } from './placedMarkers';
 
 interface MarkerResult extends PlacedMarker {
@@ -49,8 +51,8 @@ export interface Searchable {
 interface SearchOptions {
   /** The player's difficulty: containers and chances are those that it has. */
   mode: ModeFilter;
-  /** Also find what only the expansion has. */
-  hasExpansion: boolean;
+  /** Also find what only these expansions have. */
+  owned: OwnedExpansions;
   openRegionId: string;
 }
 
@@ -101,8 +103,8 @@ function fittingContainers(
   // Hundreds of containers share a few lists, so each list is read once.
   const read = new Map<string, readonly FittingItem[]>();
   const itemsOf = (container: PlacedMarker) => {
-    const { loot: list, modes } = container.marker;
-    const key = [list, ...(modes ?? [])].join('/');
+    const { loot: list, modes, holds } = container.marker;
+    const key = holds ? holds.join('/') : [list, ...(modes ?? [])].join('/');
     const known = read.get(key);
     if (known) return known;
     const items = possibleLoot(container, loot, mode)
@@ -134,7 +136,10 @@ function findContainers(
     })
     .sort(
       (a, b) =>
-        b.item.max - a.item.max || Number(mayBeMissing(a.marker)) - Number(mayBeMissing(b.marker)),
+        // What is there for certain comes before what is likely.
+        Number(b.marker.holds !== undefined) - Number(a.marker.holds !== undefined) ||
+        b.item.max - a.item.max ||
+        Number(mayBeMissing(a.marker)) - Number(mayBeMissing(b.marker)),
     );
 }
 
@@ -173,13 +178,14 @@ function searchedText(result: MarkerResult | PlaceResult | ItemResult) {
       return { name: result.item, others: [] };
     case SearchResultKind.Marker: {
       const { marker, inside } = result;
-      const { type, description } = marker;
+      const { type, description, facts } = marker;
       return {
         name: marker.name,
         others: [
           text.types[type],
           text.groups[TYPE_GROUPS[type]],
           description,
+          factText(facts),
           inside?.building.name,
         ],
       };
@@ -206,10 +212,7 @@ export function searchMap(
   const { regions, interiors, loot } = searchable;
 
   const placed = new Map(
-    regions.map((region) => [
-      region,
-      placedMarkers(region.markers, interiors, options.hasExpansion),
-    ]),
+    regions.map((region) => [region, placedMarkers(region.markers, interiors, options.owned)]),
   );
   const containers = fittingContainers(placed, loot, options.mode, words);
   const markers = [...placed].flatMap(([region, inRegion]) =>

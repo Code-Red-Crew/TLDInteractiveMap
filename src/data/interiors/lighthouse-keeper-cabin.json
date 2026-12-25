@@ -1,0 +1,592 @@
+{
+  "id": "lighthouse-keeper-cabin",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/lighthouse-keeper-cabin/ground.svg",
+        "width": 340,
+        "height": 461
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-m16-m63",
+          "type": "ammunition",
+          "name": "Revolver Cartridge",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 91,
+          "y": 36
+        },
+        {
+          "id": "bed-m21-m105",
+          "type": "bed",
+          "name": "Bed",
+          "x": 65,
+          "y": 245
+        },
+        {
+          "id": "breakdown-24-m126",
+          "type": "breakdown",
+          "name": "Metal Pail",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 289,
+          "y": 353
+        },
+        {
+          "id": "breakdown-m27-m78",
+          "type": "breakdown",
+          "name": "Chair",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 37,
+          "y": 110
+        },
+        {
+          "id": "breakdown-m23-m66",
+          "type": "breakdown",
+          "name": "Table",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 5
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 57,
+          "y": 51
+        },
+        {
+          "id": "clothing-14-m117",
+          "type": "clothing",
+          "name": "Balaclava",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "09462ecf",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 240,
+          "y": 309
+        },
+        {
+          "id": "clothing-m15-m112",
+          "type": "clothing",
+          "name": "Sweatshirt",
+          "random": {
+            "kind": "layouts",
+            "group": "09462ecf",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 98,
+          "y": 280
+        },
+        {
+          "id": "clothing-m17-m110",
+          "type": "clothing",
+          "name": "Simple Parka",
+          "random": {
+            "kind": "layouts",
+            "group": "09462ecf",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 84,
+          "y": 270
+        },
+        {
+          "id": "clothing-m14-m96",
+          "type": "clothing",
+          "name": "Combat Pants",
+          "random": {
+            "kind": "layouts",
+            "group": "09462ecf",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 101,
+          "y": 201
+        },
+        {
+          "id": "clothing-m23-m92",
+          "type": "clothing",
+          "name": "T-Shirt",
+          "random": {
+            "kind": "layouts",
+            "group": "09462ecf",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "x": 58,
+          "y": 180
+        },
+        {
+          "id": "clothing-22-m62",
+          "type": "clothing",
+          "name": "Work Pants",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "09462ecf",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 282,
+          "y": 34
+        },
+        {
+          "id": "clothing-12-m61",
+          "type": "clothing",
+          "name": "Sports Socks",
+          "x": 232,
+          "y": 29
+        },
+        {
+          "id": "container-m3-m137",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "kitchen-drawer-vintage-d01c8d",
+          "x": 156,
+          "y": 408
+        },
+        {
+          "id": "container-5-m136",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "kitchen-drawer-vintage-6d67ab",
+          "x": 195,
+          "y": 401
+        },
+        {
+          "id": "container-11-m134",
+          "type": "container",
+          "name": "Drawer",
+          "loot": "kitchen-cupboard-vintage-005527",
+          "x": 225,
+          "y": 391
+        },
+        {
+          "id": "container-25-m131",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-vintage-8cde1b",
+          "x": 297,
+          "y": 376
+        },
+        {
+          "id": "container-25-m125",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-vintage-7f840a",
+          "x": 297,
+          "y": 346
+        },
+        {
+          "id": "container-25-m119",
+          "type": "container",
+          "name": "Cabinet",
+          "loot": "kitchen-cupboard-vintage-9c52f5",
+          "x": 297,
+          "y": 315
+        },
+        {
+          "id": "container-22-m118",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
+          "loot": "kitchen-drawer-vintage-d8fccf",
+          "x": 279,
+          "y": 310
+        },
+        {
+          "id": "container-23-m63",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "dresser-vintage-4123e0",
+          "x": 286,
+          "y": 37
+        },
+        {
+          "id": "container-14-m63",
+          "type": "container",
+          "name": "Drawer",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Cartridge",
+                  "count": 2,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
+          "loot": "dresser-vintage-21ce0a",
+          "x": 240,
+          "y": 37
+        },
+        {
+          "id": "door-28-m81",
+          "type": "door",
+          "name": "Way out",
+          "x": 311,
+          "y": 128
+        },
+        {
+          "id": "fire-and-light-21-m123",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1b8d85d4",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 278,
+          "y": 338
+        },
+        {
+          "id": "fire-and-light-20-m93",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1b8d85d4",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 272,
+          "y": 189
+        },
+        {
+          "id": "fire-and-light-m26-m77",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "1b8d85d4",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 43,
+          "y": 109
+        },
+        {
+          "id": "food-24-m140",
+          "type": "food",
+          "name": "Peanut Butter",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 292,
+          "y": 421
+        },
+        {
+          "id": "food-17-m136",
+          "type": "food",
+          "name": "Pinnacle Peaches",
+          "x": 255,
+          "y": 401
+        },
+        {
+          "id": "food-21-m117",
+          "type": "food",
+          "name": "Tin of Sardines",
+          "chance": {
+            "pilgrim": 65,
+            "voyageur": 59,
+            "stalker": 39,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 277,
+          "y": 307
+        },
+        {
+          "id": "food-m26-m78",
+          "type": "food",
+          "name": "Pork and Beans",
+          "x": 39,
+          "y": 113
+        },
+        {
+          "id": "knife-m3-m137",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45
+          },
+          "x": 154,
+          "y": 409
+        },
+        {
+          "id": "medicine-7-m110",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "chance": {
+            "pilgrim": 80,
+            "voyageur": 72,
+            "stalker": 48,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 207,
+          "y": 272
+        },
+        {
+          "id": "medicine-23-m110",
+          "type": "medicine",
+          "name": "Bandage",
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 288,
+          "y": 271
+        },
+        {
+          "id": "medicine-23-m109",
+          "type": "medicine",
+          "name": "Painkillers",
+          "chance": {
+            "pilgrim": 85,
+            "voyageur": 76,
+            "stalker": 51,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 287,
+          "y": 266
+        },
+        {
+          "id": "stove-m23-m137",
+          "type": "stove",
+          "name": "Stove Wood",
+          "x": 56,
+          "y": 406
+        },
+        {
+          "id": "supplies-m17-m140",
+          "type": "supplies",
+          "name": "Tinder Plug",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 84,
+          "y": 424
+        },
+        {
+          "id": "supplies-m10-m139",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 120,
+          "y": 417
+        },
+        {
+          "id": "supplies-m24-m124",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 51,
+          "y": 342
+        },
+        {
+          "id": "supplies-25-m105",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "x": 296,
+          "y": 247
+        },
+        {
+          "id": "supplies-m5-m68",
+          "type": "supplies",
+          "name": "Cloth",
+          "x": 147,
+          "y": 62
+        },
+        {
+          "id": "tool-m23-m140",
+          "type": "tool",
+          "name": "Cooking pot or can",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
+          "chance": 60,
+          "x": 58,
+          "y": 422
+        },
+        {
+          "id": "water-23-m131",
+          "type": "water",
+          "name": "Water",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
+          "x": 286,
+          "y": 375
+        },
+        {
+          "id": "water-22-m97",
+          "type": "water",
+          "name": "Toilet",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
+          "x": 281,
+          "y": 209
+        },
+        {
+          "id": "wood-m5-m138",
+          "type": "wood",
+          "name": "Firelog",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
+          "x": 148,
+          "y": 414
+        }
+      ]
+    }
+  ]
+}

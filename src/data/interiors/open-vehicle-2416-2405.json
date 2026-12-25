@@ -23,7 +23,38 @@
           "id": "clothing-24165-24043",
           "type": "clothing",
           "name": "Clothing",
-          "description": "1 of: Baseball Cap, Cardboard Matches, Cotton Scarf, Cotton Toque, Driving Gloves, Fishing Tackle, Fleece Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cardboard Matches"
+                },
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fishing Tackle"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 35,
           "x": 200,
           "y": 83
@@ -32,15 +63,76 @@
           "id": "container-24182-24038",
           "type": "container",
           "name": "Trunk",
-          "loot": "vehicle-trunk-a5447c",
+          "loot": "vehicle-trunk-f06c32",
           "x": 286,
           "y": 80
+        },
+        {
+          "id": "container-24150-24055",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-b2d0ac",
+          "x": 107,
+          "y": 54
+        },
+        {
+          "id": "fire-and-light-24150-24057",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
+          "chance": 20,
+          "x": 105,
+          "y": 47
         },
         {
           "id": "food-24148-24049",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Hook"
+                },
+                {
+                  "name": "Line"
+                },
+                {
+                  "name": "Revolver Cartridge"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 35,
           "x": 110,
           "y": 85
@@ -49,19 +141,163 @@
           "id": "food-24146-24051",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Can Opener"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Military-Grade MRE"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Sewing Kit"
+                }
+              ]
+            }
+          ],
           "chance": 35,
           "x": 99,
           "y": 78
         },
         {
+          "id": "food-24150-24058",
+          "type": "food",
+          "name": "Mixed items",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Painkillers"
+                },
+                {
+                  "name": "Recycled Can"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
+          "chance": 35,
+          "x": 103,
+          "y": 38
+        },
+        {
+          "id": "supplies-24134-24050",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 41,
+          "y": 104
+        },
+        {
           "id": "supplies-24160-24045",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Book, Cloth, Cured Leather, Firelog, Flare, Newsprint, Newsprint Roll, Scrap Metal, Water Purification Tablets.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Firelog"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Scrap Metal"
+                },
+                {
+                  "name": "Water Purification Tablets"
+                }
+              ]
+            }
+          ],
           "chance": 35,
           "x": 174,
           "y": 86
+        },
+        {
+          "id": "tool-24160-24048",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 168,
+          "y": 72
+        },
+        {
+          "id": "tool-24150-24055",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 107,
+          "y": 56
         }
       ]
     }

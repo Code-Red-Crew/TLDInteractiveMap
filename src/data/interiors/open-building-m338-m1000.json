@@ -16,7 +16,12 @@
           "id": "bed-m3394-m10003",
           "type": "bed",
           "name": "Bed",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 79,
           "y": 249
         },
@@ -24,7 +29,22 @@
           "id": "breakdown-m3398-m10008",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 72,
           "y": 280
         },
@@ -32,7 +52,17 @@
           "id": "breakdown-m3394-m10006",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 84,
           "y": 264
         },
@@ -40,7 +70,17 @@
           "id": "breakdown-m3366-m10011",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 226,
           "y": 240
         },
@@ -48,7 +88,22 @@
           "id": "breakdown-m3394-m9994",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 66,
           "y": 204
         },
@@ -56,7 +111,17 @@
           "id": "breakdown-m3362-m9997",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 221,
           "y": 167
         },
@@ -64,7 +129,21 @@
           "id": "breakdown-m3382-m9986",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 111,
           "y": 148
         },
@@ -72,7 +151,18 @@
           "id": "breakdown-m3361-m9989",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 213,
           "y": 128
         },
@@ -80,7 +170,41 @@
           "id": "clothing-m3390-m9998",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "1ed77b49",
@@ -102,7 +226,38 @@
           "id": "clothing-m3367-m9988",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Leather Shoes, Mukluks, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Mukluks"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Ski Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "1ed77b49",
@@ -124,7 +279,26 @@
           "id": "clothing-m3364-m9987",
           "type": "clothing",
           "name": "Scarf",
-          "description": "1 of: Cotton Scarf, Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Fleece Cowl"
+                },
+                {
+                  "name": "Long Wool Scarf"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "1ed77b49",
@@ -213,7 +387,7 @@
           "id": "container-m3377-m10022",
           "type": "container",
           "name": "First Aid Kit",
-          "loot": "first-aid-kit-224dff",
+          "loot": "first-aid-kit-b5a4e7",
           "x": 194,
           "y": 308
         },
@@ -234,7 +408,7 @@
             },
             "in": 1
           },
-          "loot": "metal-box-7a6ab9",
+          "loot": "metal-box-59bda8",
           "x": 100,
           "y": 278
         },
@@ -255,7 +429,7 @@
             },
             "in": 1
           },
-          "loot": "back-pack-dce8fc",
+          "loot": "back-pack-cd3293",
           "x": 79,
           "y": 273
         },
@@ -276,7 +450,7 @@
             },
             "in": 1
           },
-          "loot": "metal-box-7a6ab9",
+          "loot": "metal-box-59bda8",
           "x": 222,
           "y": 209
         },
@@ -297,7 +471,7 @@
             },
             "in": 1
           },
-          "loot": "plastic-box-3fbae3",
+          "loot": "plastic-box-8bf571",
           "x": 84,
           "y": 166
         },
@@ -318,7 +492,7 @@
             },
             "in": 1
           },
-          "loot": "back-pack-dce8fc",
+          "loot": "back-pack-cd3293",
           "x": 195,
           "y": 163
         },
@@ -339,7 +513,7 @@
             },
             "in": 1
           },
-          "loot": "plastic-box-3fbae3",
+          "loot": "plastic-box-8bf571",
           "x": 87,
           "y": 133
         },
@@ -360,7 +534,7 @@
             },
             "in": 1
           },
-          "loot": "potato-sack-62632c",
+          "loot": "potato-sack-215f7a",
           "x": 225,
           "y": 132
         },
@@ -368,7 +542,23 @@
           "id": "fire-and-light-m3383-m10017",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d7b8d727",
@@ -407,16 +597,80 @@
           "id": "fire-and-light-m3383-m9978",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare. Up to 3 of them here.",
-          "chance": 97,
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
+          "chance": 91,
           "x": 90,
           "y": 113
+        },
+        {
+          "id": "fire-and-light-m3349-m9971",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
+          "chance": 91,
+          "x": 238,
+          "y": 22
         },
         {
           "id": "food-m3392-m10015",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "30f4bc78",
@@ -438,7 +692,32 @@
           "id": "food-m3391-m10000",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "30f4bc78",
@@ -459,7 +738,26 @@
           "id": "food-m3386-m9995",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "ecf65e96",
@@ -481,7 +779,38 @@
           "id": "food-m3387-m9986",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "ecf65e96",
@@ -503,7 +832,43 @@
           "id": "food-m3386-m9985",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Maple Syrup, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup. Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Maple Syrup"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "30f4bc78",
@@ -517,7 +882,7 @@
             },
             "in": 2
           },
-          "chance": 98,
+          "chance": 94,
           "x": 90,
           "y": 150
         },
@@ -525,7 +890,32 @@
           "id": "food-m3362-m9992",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "ecf65e96",
@@ -546,7 +936,26 @@
           "id": "food-m3359-m9991",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "ecf65e96",
@@ -588,7 +997,26 @@
           "id": "medicine-m3382-m10020",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "a4956b6a",
@@ -610,7 +1038,26 @@
           "id": "medicine-m3389-m9990",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "a4956b6a",
@@ -680,7 +1127,23 @@
           "id": "supplies-m3387-m9988",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Newsprint, Newsprint Roll, Stack of Papers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "32e3669e",
@@ -702,7 +1165,13 @@
           "id": "supplies-m3385-m9983",
           "type": "supplies",
           "name": "Book",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "32e3669e",
@@ -716,7 +1185,7 @@
             },
             "in": 2
           },
-          "chance": 98,
+          "chance": 94,
           "x": 87,
           "y": 138
         },
@@ -826,7 +1295,20 @@
           "id": "tool-m3389-m10003",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "8d7ecbad",
@@ -848,7 +1330,20 @@
           "id": "tool-m3387-m9996",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "8d7ecbad",
@@ -924,7 +1419,23 @@
           "id": "wood-m3367-m10013",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d7b8d727",
@@ -946,7 +1457,23 @@
           "id": "wood-m3364-m10011",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "32e3669e",

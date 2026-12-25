@@ -64,12 +64,16 @@ const areasSchema = z.record(z.string(), z.array(areaSchema));
 const runFields = {
   id: z.string().min(1),
   name: z.string().min(1).max(MAX_RUN_NAME_LENGTH),
+  /** The player did not name it yet. Left out in runs from before the site had other languages. */
+  hasDefaultName: z.boolean().optional(),
   mode: z.union([z.enum(SurvivalMode), z.literal(ALL_MODES)]),
   found: foundMarkersSchema,
   notes: notesSchema.default({}),
   ownMarkers: ownMarkersSchema.default({}),
   routes: routesSchema.default({}),
   areas: areasSchema.default({}),
+  /** `seed` of the game's save that the run is for. Undefined when no save was opened in it. */
+  saveSeed: z.number().optional(),
 };
 
 export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;

@@ -1,0 +1,51 @@
+{
+  "id": "open-vehicle-1086-m696",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-1086-m696/ground.svg",
+        "width": 323,
+        "height": 372
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-10869-m6983",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["interloper", "misery"],
+          "random": {
+            "kind": "spots",
+            "group": "a17b28f3",
+            "of": 4,
+            "counts": {
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 200,
+          "y": 320
+        },
+        {
+          "id": "container-10878-m6964",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-trunk-59df50",
+          "x": 254,
+          "y": 249
+        },
+        {
+          "id": "container-10863-m6971",
+          "type": "container",
+          "name": "Hatch",
+          "loot": "vehicle-trunk-59df50",
+          "x": 171,
+          "y": 240
+        }
+      ]
+    }
+  ]
+}

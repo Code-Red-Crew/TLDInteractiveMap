@@ -17,7 +17,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 60,
-          "loot": "metal-box-988fae",
+          "loot": "metal-box-0de1ec",
           "x": 86,
           "y": 51
         },
@@ -25,7 +25,13 @@
           "id": "stone-3956-1040",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, they do not come back.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3
+            }
+          ],
           "x": 409,
           "y": 396
         },
@@ -68,13 +74,19 @@
           "id": "wood-3906-1030",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
-            "pilgrim": 94,
-            "voyageur": 90,
-            "stalker": 74,
-            "interloper": 17,
-            "misery": 17
+            "pilgrim": 84,
+            "voyageur": 79,
+            "stalker": 59,
+            "interloper": 12,
+            "misery": 12
           },
           "x": 197,
           "y": 540

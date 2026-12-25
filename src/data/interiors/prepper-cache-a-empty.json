@@ -1,0 +1,389 @@
+{
+  "id": "prepper-cache-a-empty",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/prepper-cache-a-empty/ground.svg",
+        "width": 456,
+        "height": 269
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "bed-m6-m14",
+          "type": "bed",
+          "name": "Bed",
+          "x": 194,
+          "y": 206
+        },
+        {
+          "id": "breakdown-0-m16",
+          "type": "breakdown",
+          "name": "Pillow",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
+          "x": 225,
+          "y": 213
+        },
+        {
+          "id": "breakdown-34-m15",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 394,
+          "y": 208
+        },
+        {
+          "id": "breakdown-m31-m12",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "x": 71,
+          "y": 193
+        },
+        {
+          "id": "breakdown-m9-m10",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 179,
+          "y": 182
+        },
+        {
+          "id": "breakdown-m1-10",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "x": 221,
+          "y": 85
+        },
+        {
+          "id": "breakdown-30-13",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 372,
+          "y": 70
+        },
+        {
+          "id": "breakdown-m35-18",
+          "type": "breakdown",
+          "name": "Cardboard Box",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "x": 48,
+          "y": 43
+        },
+        {
+          "id": "container-m22-m17",
+          "type": "container",
+          "name": "Plastic Container",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "13999ffe",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "cargo-drink-c-4fb554",
+          "x": 115,
+          "y": 221
+        },
+        {
+          "id": "container-m26-13",
+          "type": "container",
+          "name": "Backpack",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "13999ffe",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "back-pack-story-d96cf1",
+          "x": 92,
+          "y": 67
+        },
+        {
+          "id": "container-19-18",
+          "type": "container",
+          "name": "Plastic Container",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "13999ffe",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "loot": "cargo-food-c-ede2da",
+          "x": 317,
+          "y": 44
+        },
+        {
+          "id": "door-26-0",
+          "type": "door",
+          "name": "Way out",
+          "x": 356,
+          "y": 134
+        },
+        {
+          "id": "fire-and-light-36-m13",
+          "type": "fire-and-light",
+          "name": "Flare",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": {
+            "pilgrim": 20,
+            "voyageur": 18,
+            "stalker": 12
+          },
+          "x": 403,
+          "y": 197
+        },
+        {
+          "id": "food-27-m18",
+          "type": "food",
+          "name": "Food",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 359,
+          "y": 225
+        },
+        {
+          "id": "food-m40-m12",
+          "type": "food",
+          "name": "Drink",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 26,
+          "y": 195
+        },
+        {
+          "id": "supplies-14-m16",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 60,
+          "x": 294,
+          "y": 212
+        },
+        {
+          "id": "supplies-m26-0",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 94,
+          "y": 136
+        },
+        {
+          "id": "supplies-m12-15",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 60,
+          "x": 165,
+          "y": 59
+        },
+        {
+          "id": "supplies-m8-18",
+          "type": "supplies",
+          "name": "Materials",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "chance": 50,
+          "x": 182,
+          "y": 44
+        }
+      ]
+    }
+  ]
+}

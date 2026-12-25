@@ -79,7 +79,18 @@
           "id": "breakdown-m124-m224",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 86,
           "y": 547
         },
@@ -87,7 +98,22 @@
           "id": "breakdown-m115-m215",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 109,
           "y": 526
         },
@@ -95,7 +121,18 @@
           "id": "breakdown-m152-m204",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 15,
           "y": 497
         },
@@ -103,7 +140,22 @@
           "id": "breakdown-m125-m200",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 83,
           "y": 487
         },
@@ -111,7 +163,21 @@
           "id": "breakdown-m47-m195",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 4 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 277,
           "y": 476
         },
@@ -119,7 +185,18 @@
           "id": "breakdown-m122-m194",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 90,
           "y": 473
         },
@@ -127,7 +204,22 @@
           "id": "breakdown-m134-m186",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 60,
           "y": 453
         },
@@ -135,7 +227,26 @@
           "id": "breakdown-m112-m186",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 115,
           "y": 453
         },
@@ -143,7 +254,22 @@
           "id": "breakdown-m59-m178",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 247,
           "y": 433
         },
@@ -151,7 +277,22 @@
           "id": "breakdown-m86-m175",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 182,
           "y": 426
         },
@@ -159,7 +300,18 @@
           "id": "breakdown-m86-m175-2",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 181,
           "y": 426
         },
@@ -167,7 +319,21 @@
           "id": "breakdown-m95-m175",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 157,
           "y": 425
         },
@@ -175,7 +341,18 @@
           "id": "breakdown-m46-m171",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 281,
           "y": 416
         },
@@ -183,7 +360,22 @@
           "id": "breakdown-m50-m163",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 270,
           "y": 396
         },
@@ -191,7 +383,26 @@
           "id": "breakdown-m133-m155",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 64,
           "y": 377
         },
@@ -199,7 +410,26 @@
           "id": "breakdown-m99-m154",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 147,
           "y": 373
         },
@@ -207,7 +437,22 @@
           "id": "breakdown-m115-m126",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 109,
           "y": 304
         },
@@ -215,7 +460,17 @@
           "id": "breakdown-m101-m115",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 144,
           "y": 276
         },
@@ -223,7 +478,18 @@
           "id": "breakdown-m81-m114",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 193,
           "y": 273
         },
@@ -231,7 +497,22 @@
           "id": "breakdown-m57-m111",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 252,
           "y": 265
         },
@@ -239,7 +520,22 @@
           "id": "breakdown-m71-m110",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 219,
           "y": 264
         },
@@ -247,7 +543,18 @@
           "id": "breakdown-m100-m104",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 145,
           "y": 249
         },
@@ -255,7 +562,22 @@
           "id": "breakdown-m94-m92",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 162,
           "y": 217
         },
@@ -263,7 +585,22 @@
           "id": "breakdown-m120-m90",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 95,
           "y": 214
         },
@@ -271,7 +608,17 @@
           "id": "breakdown-m151-m78",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 1 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 19,
           "y": 183
         },
@@ -279,7 +626,18 @@
           "id": "breakdown-m53-m76",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 264,
           "y": 177
         },
@@ -287,7 +645,18 @@
           "id": "breakdown-m149-m71",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 22,
           "y": 165
         },
@@ -295,7 +664,22 @@
           "id": "breakdown-m47-m66",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 279,
           "y": 152
         },
@@ -303,7 +687,22 @@
           "id": "breakdown-m134-m57",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 61,
           "y": 131
         },
@@ -311,7 +710,22 @@
           "id": "breakdown-m109-m55",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 123,
           "y": 127
         },
@@ -319,7 +733,18 @@
           "id": "breakdown-m48-m53",
           "type": "breakdown",
           "name": "Broken Metal Door",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 276,
           "y": 122
         },
@@ -327,7 +752,18 @@
           "id": "breakdown-m82-m50",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 191,
           "y": 112
         },
@@ -335,7 +771,18 @@
           "id": "breakdown-m46-m49",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 280,
           "y": 111
         },
@@ -343,7 +790,18 @@
           "id": "breakdown-m117-m49",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 104,
           "y": 110
         },
@@ -351,7 +809,17 @@
           "id": "breakdown-m67-m14",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 229,
           "y": 24
         },
@@ -359,7 +827,18 @@
           "id": "breakdown-m60-m12",
           "type": "breakdown",
           "name": "Ladder",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 246,
           "y": 19
         },
@@ -407,7 +886,50 @@
           "id": "clothing-m138-m15",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Down Vest, Expedition Parka, Light Shell, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Old Fashioned Parka, Simple Parka, Ski Jacket, Sport Vest, Urban Parka, Windbreaker.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Down Vest"
+                },
+                {
+                  "name": "Expedition Parka"
+                },
+                {
+                  "name": "Light Shell"
+                },
+                {
+                  "name": "Mackinaw Jacket"
+                },
+                {
+                  "name": "Mariner's Pea Coat"
+                },
+                {
+                  "name": "Military Coat"
+                },
+                {
+                  "name": "Old Fashioned Parka"
+                },
+                {
+                  "name": "Simple Parka"
+                },
+                {
+                  "name": "Ski Jacket"
+                },
+                {
+                  "name": "Sport Vest"
+                },
+                {
+                  "name": "Urban Parka"
+                },
+                {
+                  "name": "Windbreaker"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 51,
           "y": 27
@@ -424,7 +946,12 @@
           "id": "container-m151-m224",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here. Always holds: Running Shoes, Light Shell. Always holds: Rifle Ammunition (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "locker-9c421b",
           "x": 19,
           "y": 548
@@ -433,7 +960,12 @@
           "id": "container-m123-m224",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 87,
           "y": 547
@@ -442,7 +974,6 @@
           "id": "container-m116-m223",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Candy Bar.",
           "x": 107,
           "y": 547
         },
@@ -457,7 +988,12 @@
           "id": "container-m126-m195",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 82,
           "y": 475
@@ -466,7 +1002,12 @@
           "id": "container-m151-m190",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here. Always holds: Stack of Papers.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 18,
           "y": 464
@@ -483,7 +1024,12 @@
           "id": "container-m151-m184",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here. Always holds: Stack of Papers, Book. Always holds: Herbal Tea, Newsprint.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 18,
           "y": 448
@@ -492,7 +1038,6 @@
           "id": "container-m126-m178",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Book, Stack of Papers.",
           "loot": "file-cabinet-582b82",
           "x": 81,
           "y": 433
@@ -509,7 +1054,7 @@
           "id": "container-m51-m168",
           "type": "container",
           "name": "Drawer",
-          "loot": "workbench-72531d",
+          "loot": "workbench-5951fb",
           "x": 268,
           "y": 409
         },
@@ -517,7 +1062,12 @@
           "id": "container-m94-m167",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 160,
           "y": 406
@@ -534,8 +1084,7 @@
           "id": "container-m149-m146",
           "type": "container",
           "name": "Locker",
-          "description": "Always holds: Sport Vest.",
-          "loot": "locker-cc1940",
+          "loot": "locker-a70aac",
           "x": 22,
           "y": 354
         },
@@ -543,8 +1092,13 @@
           "id": "container-m149-m121",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
-          "loot": "locker-ed7bdc",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-518834",
           "x": 22,
           "y": 291
         },
@@ -559,7 +1113,21 @@
           "id": "container-m82-m118",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here. Always holds: Cotton Toque, Newsprint Roll (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Newsprint Roll",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 190,
           "y": 284
@@ -568,7 +1136,12 @@
           "id": "container-m108-m118",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here. Always holds: Driving Gloves.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-f33b3c",
           "x": 125,
           "y": 284
@@ -577,7 +1150,6 @@
           "id": "container-m90-m118",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Candy Bar.",
           "loot": "file-cabinet-582b82",
           "x": 171,
           "y": 283
@@ -586,7 +1158,6 @@
           "id": "container-m99-m117",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Stacy's Grape Soda (only in Pilgrim, Voyageur, Stalker), Book.",
           "loot": "file-cabinet-a4314e",
           "x": 149,
           "y": 280
@@ -603,7 +1174,7 @@
           "id": "container-m152-m115",
           "type": "container",
           "name": "Medical Supply Locker",
-          "loot": "medical-supplies-703f21",
+          "loot": "medical-supplies-633223",
           "x": 16,
           "y": 276
         },
@@ -635,7 +1206,6 @@
           "id": "container-m83-m101",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Newsprint Roll (only in Pilgrim, Voyageur, Stalker), Tin of Coffee.",
           "loot": "file-cabinet-582b82",
           "x": 187,
           "y": 241
@@ -644,7 +1214,12 @@
           "id": "container-m100-m100",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-f33b3c",
           "x": 146,
           "y": 238
@@ -653,7 +1228,12 @@
           "id": "container-m127-m100",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-2d3018",
           "x": 79,
           "y": 237
@@ -662,7 +1242,6 @@
           "id": "container-m145-m97",
           "type": "container",
           "name": "File Cabinet",
-          "description": "Always holds: Stack of Papers.",
           "loot": "file-cabinet-1063d2",
           "x": 33,
           "y": 232
@@ -671,7 +1250,12 @@
           "id": "container-m150-m84",
           "type": "container",
           "name": "File Cabinet",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "loot": "file-cabinet-364b7b",
           "x": 21,
           "y": 198
@@ -680,7 +1264,12 @@
           "id": "container-m151-m78",
           "type": "container",
           "name": "File Cabinet",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "loot": "file-cabinet-364b7b",
           "x": 19,
           "y": 182
@@ -697,7 +1286,6 @@
           "id": "container-m146-m59",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Candy Bar.",
           "loot": "file-cabinet-5631d8",
           "x": 30,
           "y": 135
@@ -706,7 +1294,6 @@
           "id": "container-m94-m54",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Stack of Papers.",
           "loot": "file-cabinet-582b82",
           "x": 160,
           "y": 124
@@ -723,7 +1310,12 @@
           "id": "container-m78-m54",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here. Always holds: Cotton Toque.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 201,
           "y": 123
@@ -732,7 +1324,12 @@
           "id": "container-m146-m51",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-2d3018",
           "x": 30,
           "y": 115
@@ -808,7 +1405,12 @@
           "id": "machine-m147-m55",
           "type": "machine",
           "name": "Computer",
-          "description": "Its screen works during an aurora.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "aurora-screen"
+            }
+          ],
           "x": 29,
           "y": 126
         },
@@ -849,7 +1451,12 @@
           "id": "supplies-m153-m206",
           "type": "supplies",
           "name": "Book",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 13,
           "y": 503
         },
@@ -892,7 +1499,12 @@
           "id": "supplies-m110-m116",
           "type": "supplies",
           "name": "Stack of Papers",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 122,
           "y": 279
         },
@@ -914,7 +1526,12 @@
           "id": "supplies-m122-m49",
           "type": "supplies",
           "name": "Stack of Papers",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 92,
           "y": 110
         },
@@ -1206,7 +1823,17 @@
           "id": "breakdown-m234-m490",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 85,
           "y": 1327
         },
@@ -1214,7 +1841,18 @@
           "id": "breakdown-31-m489",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 747,
           "y": 1323
         },
@@ -1222,7 +1860,18 @@
           "id": "breakdown-m252-m488",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 40,
           "y": 1321
         },
@@ -1230,7 +1879,17 @@
           "id": "breakdown-m22-m486",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 614,
           "y": 1316
         },
@@ -1238,7 +1897,22 @@
           "id": "breakdown-m29-m457",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 598,
           "y": 1245
         },
@@ -1246,7 +1920,22 @@
           "id": "breakdown-m259-m450",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 23,
           "y": 1227
         },
@@ -1254,7 +1943,18 @@
           "id": "breakdown-m25-m422",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 607,
           "y": 1158
         },
@@ -1262,7 +1962,17 @@
           "id": "breakdown-m19-m343",
           "type": "breakdown",
           "name": "Cloth",
-          "description": "Gives 3 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 623,
           "y": 960
         },
@@ -1270,7 +1980,21 @@
           "id": "breakdown-m2-m343",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 664,
           "y": 960
         },
@@ -1278,7 +2002,22 @@
           "id": "breakdown-m253-m330",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 37,
           "y": 927
         },
@@ -1286,7 +2025,22 @@
           "id": "breakdown-m230-m310",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 4 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 95,
           "y": 878
         },
@@ -1294,7 +2048,18 @@
           "id": "breakdown-m260-m305",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 18,
           "y": 864
         },
@@ -1302,7 +2067,17 @@
           "id": "breakdown-m260-m302",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 18,
           "y": 858
         },
@@ -1310,7 +2085,18 @@
           "id": "breakdown-219-m296",
           "type": "breakdown",
           "name": "Broken Metal Door",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1218,
           "y": 842
         },
@@ -1318,7 +2104,22 @@
           "id": "breakdown-38-m291",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 765,
           "y": 828
         },
@@ -1326,7 +2127,18 @@
           "id": "breakdown-120-m279",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 970,
           "y": 798
         },
@@ -1334,7 +2146,18 @@
           "id": "breakdown-m108-m278",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 400,
           "y": 798
         },
@@ -1342,7 +2165,18 @@
           "id": "breakdown-214-m278",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1203,
           "y": 797
         },
@@ -1350,7 +2184,17 @@
           "id": "breakdown-m164-m277",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 258,
           "y": 794
         },
@@ -1358,7 +2202,22 @@
           "id": "breakdown-99-m267",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 916,
           "y": 770
         },
@@ -1366,7 +2225,17 @@
           "id": "breakdown-84-m257",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 880,
           "y": 743
         },
@@ -1374,7 +2243,22 @@
           "id": "breakdown-58-m255",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 815,
           "y": 740
         },
@@ -1382,7 +2266,18 @@
           "id": "breakdown-15-m231",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 707,
           "y": 680
         },
@@ -1390,7 +2285,18 @@
           "id": "breakdown-m102-m225",
           "type": "breakdown",
           "name": "Metal Table",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 415,
           "y": 666
         },
@@ -1398,7 +2304,22 @@
           "id": "breakdown-m99-m225",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 422,
           "y": 666
         },
@@ -1406,7 +2327,22 @@
           "id": "breakdown-37-m224",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool. 4 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 763,
           "y": 663
         },
@@ -1414,7 +2350,22 @@
           "id": "breakdown-37-m224-2",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 762,
           "y": 663
         },
@@ -1422,7 +2373,18 @@
           "id": "breakdown-57-m224",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 811,
           "y": 662
         },
@@ -1430,7 +2392,18 @@
           "id": "breakdown-23-m223",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 728,
           "y": 661
         },
@@ -1438,7 +2411,18 @@
           "id": "breakdown-m39-m222",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 572,
           "y": 656
         },
@@ -1446,7 +2430,18 @@
           "id": "breakdown-m124-m221",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 360,
           "y": 656
         },
@@ -1454,7 +2449,22 @@
           "id": "breakdown-98-m212",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 914,
           "y": 631
         },
@@ -1462,7 +2472,22 @@
           "id": "breakdown-24-m211",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 729,
           "y": 631
         },
@@ -1470,7 +2495,17 @@
           "id": "breakdown-m44-m196",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 559,
           "y": 592
         },
@@ -1478,7 +2513,22 @@
           "id": "breakdown-m107-m191",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 401,
           "y": 579
         },
@@ -1486,7 +2536,22 @@
           "id": "breakdown-77-m190",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 862,
           "y": 578
         },
@@ -1494,7 +2559,17 @@
           "id": "breakdown-m87-m189",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 452,
           "y": 574
         },
@@ -1502,7 +2577,22 @@
           "id": "breakdown-112-m187",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 949,
           "y": 570
         },
@@ -1510,7 +2600,18 @@
           "id": "breakdown-67-m187",
           "type": "breakdown",
           "name": "Metal Table",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 836,
           "y": 569
         },
@@ -1518,7 +2619,22 @@
           "id": "breakdown-90-m184",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 893,
           "y": 562
         },
@@ -1526,7 +2642,17 @@
           "id": "breakdown-m4-m182",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 659,
           "y": 558
         },
@@ -1534,7 +2660,18 @@
           "id": "breakdown-40-m181",
           "type": "breakdown",
           "name": "Metal Table",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 769,
           "y": 555
         },
@@ -1542,7 +2679,22 @@
           "id": "breakdown-m90-m171",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 444,
           "y": 530
         },
@@ -1550,7 +2702,21 @@
           "id": "breakdown-m105-m169",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 407,
           "y": 525
         },
@@ -1558,7 +2724,21 @@
           "id": "breakdown-m13-m161",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 637,
           "y": 506
         },
@@ -1566,7 +2746,18 @@
           "id": "breakdown-m23-m156",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 612,
           "y": 491
         },
@@ -1574,7 +2765,18 @@
           "id": "breakdown-m67-m151",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 502,
           "y": 480
         },
@@ -1582,7 +2784,21 @@
           "id": "breakdown-m101-m142",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 4 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 416,
           "y": 456
         },
@@ -1590,7 +2806,18 @@
           "id": "breakdown-m74-m141",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 484,
           "y": 454
         },
@@ -1598,7 +2825,18 @@
           "id": "breakdown-59-m131",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 817,
           "y": 429
         },
@@ -1606,7 +2844,17 @@
           "id": "breakdown-46-m120",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 784,
           "y": 401
         },
@@ -1614,7 +2862,18 @@
           "id": "breakdown-m39-m118",
           "type": "breakdown",
           "name": "Metal Table",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 572,
           "y": 397
         },
@@ -1622,7 +2881,17 @@
           "id": "breakdown-69-m118",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 841,
           "y": 396
         },
@@ -1630,7 +2899,21 @@
           "id": "breakdown-m16-m117",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 629,
           "y": 396
         },
@@ -1638,7 +2921,21 @@
           "id": "breakdown-m113-m117",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 386,
           "y": 394
         },
@@ -1646,7 +2943,22 @@
           "id": "breakdown-m82-m113",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 463,
           "y": 384
         },
@@ -1654,7 +2966,22 @@
           "id": "breakdown-m99-m112",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 422,
           "y": 381
         },
@@ -1662,7 +2989,18 @@
           "id": "breakdown-57-m105",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 811,
           "y": 365
         },
@@ -1670,7 +3008,18 @@
           "id": "breakdown-96-m104",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 910,
           "y": 363
         },
@@ -1678,7 +3027,21 @@
           "id": "breakdown-101-m104",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 921,
           "y": 363
         },
@@ -1686,7 +3049,18 @@
           "id": "breakdown-86-m104",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 885,
           "y": 362
         },
@@ -1694,7 +3068,18 @@
           "id": "breakdown-m125-m104",
           "type": "breakdown",
           "name": "Broken Metal Door",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 358,
           "y": 361
         },
@@ -1702,7 +3087,17 @@
           "id": "breakdown-m180-m103",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 218,
           "y": 360
         },
@@ -1710,7 +3105,22 @@
           "id": "breakdown-m61-m103",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 518,
           "y": 359
         },
@@ -1718,7 +3128,18 @@
           "id": "breakdown-m149-m100",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 297,
           "y": 351
         },
@@ -1726,7 +3147,22 @@
           "id": "breakdown-m42-m99",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 565,
           "y": 350
         },
@@ -1734,7 +3170,22 @@
           "id": "breakdown-m50-m99",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 6 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 545,
           "y": 349
         },
@@ -1742,7 +3193,18 @@
           "id": "breakdown-35-m99",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 757,
           "y": 349
         },
@@ -1750,7 +3212,21 @@
           "id": "breakdown-m80-m96",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 468,
           "y": 343
         },
@@ -1758,7 +3234,18 @@
           "id": "breakdown-115-m95",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 956,
           "y": 341
         },
@@ -1766,7 +3253,18 @@
           "id": "breakdown-116-m93",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 959,
           "y": 336
         },
@@ -1774,7 +3272,18 @@
           "id": "breakdown-m159-m86",
           "type": "breakdown",
           "name": "Broken Metal Light Fixture",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 271,
           "y": 317
         },
@@ -1782,7 +3291,18 @@
           "id": "breakdown-117-m83",
           "type": "breakdown",
           "name": "Broken Metal Door",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 962,
           "y": 310
         },
@@ -1790,7 +3310,18 @@
           "id": "breakdown-81-m80",
           "type": "breakdown",
           "name": "Metal Table",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 872,
           "y": 302
         },
@@ -1798,7 +3329,18 @@
           "id": "breakdown-m23-m61",
           "type": "breakdown",
           "name": "Broken Metal Door",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 611,
           "y": 255
         },
@@ -1806,7 +3348,18 @@
           "id": "breakdown-118-m61",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 964,
           "y": 254
         },
@@ -1814,7 +3367,17 @@
           "id": "breakdown-111-m60",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 947,
           "y": 251
         },
@@ -1822,7 +3385,18 @@
           "id": "breakdown-m130-m58",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 344,
           "y": 246
         },
@@ -1830,7 +3404,17 @@
           "id": "breakdown-m86-m56",
           "type": "breakdown",
           "name": "Cloth",
-          "description": "Gives 1 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 455,
           "y": 242
         },
@@ -1838,7 +3422,17 @@
           "id": "breakdown-m115-m55",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 382,
           "y": 240
         },
@@ -1846,7 +3440,22 @@
           "id": "breakdown-77-m55",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 861,
           "y": 239
         },
@@ -1854,7 +3463,22 @@
           "id": "breakdown-56-m54",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 810,
           "y": 236
         },
@@ -1862,7 +3486,18 @@
           "id": "breakdown-64-m51",
           "type": "breakdown",
           "name": "Metal Lamp",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 829,
           "y": 229
         },
@@ -1870,7 +3505,18 @@
           "id": "breakdown-m21-m50",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 617,
           "y": 228
         },
@@ -1878,7 +3524,18 @@
           "id": "breakdown-95-m50",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 907,
           "y": 228
         },
@@ -1886,7 +3543,17 @@
           "id": "breakdown-93-m50",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 902,
           "y": 227
         },
@@ -1894,7 +3561,18 @@
           "id": "breakdown-80-m48",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 870,
           "y": 222
         },
@@ -1902,7 +3580,21 @@
           "id": "breakdown-m147-m37",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 302,
           "y": 194
         },
@@ -1910,7 +3602,22 @@
           "id": "breakdown-m20-m32",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 620,
           "y": 183
         },
@@ -1918,7 +3625,18 @@
           "id": "breakdown-m152-m28",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 289,
           "y": 171
         },
@@ -1926,7 +3644,22 @@
           "id": "breakdown-55-m23",
           "type": "breakdown",
           "name": "Metal Chair",
-          "description": "Gives 4 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 806,
           "y": 161
         },
@@ -1934,7 +3667,17 @@
           "id": "breakdown-m62-m17",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 513,
           "y": 146
         },
@@ -1942,7 +3685,21 @@
           "id": "breakdown-m61-m17",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 518,
           "y": 145
         },
@@ -1950,7 +3707,18 @@
           "id": "breakdown-m70-m15",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 493,
           "y": 141
         },
@@ -1958,7 +3726,22 @@
           "id": "breakdown-57-m4",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 811,
           "y": 112
         },
@@ -1966,7 +3749,18 @@
           "id": "breakdown-m16-6",
           "type": "breakdown",
           "name": "Drawer",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 628,
           "y": 87
         },
@@ -1974,7 +3768,17 @@
           "id": "breakdown-36-6",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 760,
           "y": 87
         },
@@ -1982,7 +3786,18 @@
           "id": "breakdown-39-12",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 766,
           "y": 71
         },
@@ -1990,7 +3805,18 @@
           "id": "breakdown-m25-13",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 606,
           "y": 70
         },
@@ -1998,7 +3824,18 @@
           "id": "breakdown-m11-32",
           "type": "breakdown",
           "name": "Ladder",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 641,
           "y": 23
         },
@@ -2006,7 +3843,18 @@
           "id": "breakdown-39-32",
           "type": "breakdown",
           "name": "Drawer",
-          "description": "Gives 2 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 767,
           "y": 21
         },
@@ -2014,7 +3862,18 @@
           "id": "breakdown-43-33",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 777,
           "y": 20
         },
@@ -2022,7 +3881,29 @@
           "id": "clothing-m256-m287",
           "type": "clothing",
           "name": "Trousers",
-          "description": "1 of: Cargo Pants, Combat Pants, Jeans, Snow Pants, Work Pants.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cargo Pants"
+                },
+                {
+                  "name": "Combat Pants"
+                },
+                {
+                  "name": "Jeans"
+                },
+                {
+                  "name": "Snow Pants"
+                },
+                {
+                  "name": "Work Pants"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 30,
           "y": 819
@@ -2045,7 +3926,32 @@
           "id": "clothing-m52-m99",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Baseball Cap, Cotton Toque, Fleece Mittens, Gauntlets, Wool Mittens, Work Gloves.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Gauntlets"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Work Gloves"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 540,
           "y": 350
@@ -2075,7 +3981,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 60,
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 22,
           "y": 1309
         },
@@ -2083,8 +3989,7 @@
           "id": "container-233-m279",
           "type": "container",
           "name": "Locker",
-          "description": "Always holds: Lantern Fuel.",
-          "loot": "locker-1f0162",
+          "loot": "locker-c87b94",
           "x": 1252,
           "y": 801
         },
@@ -2100,7 +4005,12 @@
           "id": "container-113-m218",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-eea3f2",
           "x": 951,
           "y": 648
@@ -2117,7 +4027,12 @@
           "id": "container-m123-m207",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9e6e03",
           "x": 363,
           "y": 620
@@ -2134,7 +4049,12 @@
           "id": "container-m96-m198",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 429,
           "y": 597
@@ -2143,7 +4063,7 @@
           "id": "container-111-m192",
           "type": "container",
           "name": "Drawer",
-          "loot": "workbench-72531d",
+          "loot": "workbench-5951fb",
           "x": 947,
           "y": 583
         },
@@ -2167,7 +4087,12 @@
           "id": "container-m122-m180",
           "type": "container",
           "name": "File Cabinet",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "loot": "file-cabinet-9e6e03",
           "x": 365,
           "y": 551
@@ -2176,7 +4101,7 @@
           "id": "container-27-m175",
           "type": "container",
           "name": "First Aid Kit",
-          "loot": "first-aid-kit-9c0e6b",
+          "loot": "first-aid-kit-523c94",
           "x": 737,
           "y": 540
         },
@@ -2184,8 +4109,13 @@
           "id": "container-90-m168",
           "type": "container",
           "name": "Locker",
-          "description": "3 of them here. Always holds: 2 Flare Shell (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "locker-b7bd06",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
+          "loot": "locker-2fc8bc",
           "x": 894,
           "y": 521
         },
@@ -2209,7 +4139,7 @@
           "id": "container-107-m119",
           "type": "container",
           "name": "Plastic Container",
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 936,
           "y": 401
         },
@@ -2217,7 +4147,7 @@
           "id": "container-m103-m104",
           "type": "container",
           "name": "Metal Container",
-          "loot": "metal-box-00fbee",
+          "loot": "metal-box-24ebcb",
           "x": 411,
           "y": 362
         },
@@ -2225,7 +4155,7 @@
           "id": "container-m29-m104",
           "type": "container",
           "name": "Locker",
-          "loot": "locker-8dabd8",
+          "loot": "locker-b41c5e",
           "x": 596,
           "y": 362
         },
@@ -2233,8 +4163,13 @@
           "id": "container-90-m79",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
-          "loot": "tool-chest-drawer-68de8c",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "tool-chest-drawer-616d9d",
           "x": 893,
           "y": 301
         },
@@ -2250,8 +4185,7 @@
           "id": "container-62-m54",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Rifle Cartridge (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "workbench-72531d",
+          "loot": "workbench-5951fb",
           "x": 823,
           "y": 238
         },
@@ -2267,8 +4201,13 @@
           "id": "container-m92-m52",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
-          "loot": "locker-11cdca",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-cd89fd",
           "x": 439,
           "y": 232
         },
@@ -2276,7 +4215,12 @@
           "id": "container-42-m50",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 775,
           "y": 228
@@ -2285,7 +4229,12 @@
           "id": "container-m8-m40",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 650,
           "y": 201
         },
@@ -2293,8 +4242,13 @@
           "id": "container-55-m38",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here. Always holds: Down Vest.",
-          "loot": "locker-874de0",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "loot": "locker-96a738",
           "x": 807,
           "y": 197
         },
@@ -2326,7 +4280,7 @@
           "id": "container-m25-11",
           "type": "container",
           "name": "Briefcase",
-          "loot": "briefcase-9075ce",
+          "loot": "briefcase-23286e",
           "x": 608,
           "y": 74
         },
@@ -2335,7 +4289,7 @@
           "type": "container",
           "name": "Plastic Container",
           "chance": 60,
-          "loot": "plastic-box-501c29",
+          "loot": "plastic-box-e72984",
           "x": 769,
           "y": 22
         },
@@ -2430,7 +4384,23 @@
           "id": "fire-and-light-61-m261",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 822,
           "y": 755
@@ -2485,7 +4455,23 @@
           "id": "fire-and-light-116-m87",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 90,
           "x": 959,
           "y": 320
@@ -2530,7 +4516,23 @@
           "id": "food-m261-m477",
           "type": "food",
           "name": "Snack",
-          "description": "1 of: Beef Jerky, Energy Bar, Salty Crackers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Salty Crackers"
+                }
+              ]
+            }
+          ],
           "chance": 80,
           "x": 16,
           "y": 1296
@@ -2539,7 +4541,29 @@
           "id": "food-m257-m448",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 26,
           "y": 1221
@@ -2548,7 +4572,26 @@
           "id": "food-m39-m217",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 572,
           "y": 644
@@ -2557,7 +4600,23 @@
           "id": "food-67-m194",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 55,
           "x": 836,
           "y": 586
@@ -2593,7 +4652,26 @@
           "id": "medicine-m253-m483",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 37,
           "y": 1309
@@ -2640,8 +4718,7 @@
           "id": "safe-115-m267",
           "type": "safe",
           "name": "Safe",
-          "description": "Always holds: Cash, Stack of Papers, Magnifying Lens (only in Pilgrim, Voyageur, Stalker).",
-          "loot": "safe-9c514f",
+          "loot": "safe-fa1afd",
           "x": 956,
           "y": 770
         },
@@ -2976,7 +5053,12 @@
           "id": "water-m181-m135",
           "type": "water",
           "name": "Bathroom Toilet",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 217,
           "y": 440
         },
@@ -2984,7 +5066,12 @@
           "id": "water-m189-m89",
           "type": "water",
           "name": "Bathroom Toilet",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 196,
           "y": 323
         },
@@ -2992,7 +5079,12 @@
           "id": "water-m189-m66",
           "type": "water",
           "name": "Bathroom Toilet",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 196,
           "y": 267
         },
@@ -3093,7 +5185,12 @@
           "id": "ammunition-m100-m11",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -3113,7 +5210,18 @@
           "id": "breakdown-198-m470",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1165,
           "y": 1278
         },
@@ -3121,7 +5229,18 @@
           "id": "breakdown-m212-m469",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 139,
           "y": 1276
         },
@@ -3129,7 +5248,18 @@
           "id": "breakdown-m6-m469",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 655,
           "y": 1276
         },
@@ -3137,7 +5267,17 @@
           "id": "breakdown-m247-m465",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 51,
           "y": 1264
         },
@@ -3145,7 +5285,17 @@
           "id": "breakdown-m260-m457",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 19,
           "y": 1244
         },
@@ -3153,7 +5303,18 @@
           "id": "breakdown-m261-m453",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 17,
           "y": 1235
         },
@@ -3161,7 +5322,18 @@
           "id": "breakdown-247-m437",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1286,
           "y": 1195
         },
@@ -3169,7 +5341,17 @@
           "id": "breakdown-m190-m435",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 195,
           "y": 1188
         },
@@ -3177,7 +5359,22 @@
           "id": "breakdown-m254-m420",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 34,
           "y": 1152
         },
@@ -3185,7 +5382,22 @@
           "id": "breakdown-73-m418",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 853,
           "y": 1146
         },
@@ -3193,7 +5405,22 @@
           "id": "breakdown-m60-m417",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 518,
           "y": 1145
         },
@@ -3201,7 +5428,18 @@
           "id": "breakdown-m33-m414",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 588,
           "y": 1136
         },
@@ -3209,7 +5447,17 @@
           "id": "breakdown-11-m407",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 698,
           "y": 1120
         },
@@ -3217,7 +5465,21 @@
           "id": "breakdown-m125-m402",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 356,
           "y": 1107
         },
@@ -3225,7 +5487,21 @@
           "id": "breakdown-200-m401",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 1169,
           "y": 1105
         },
@@ -3233,7 +5509,18 @@
           "id": "breakdown-m1-m401",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 667,
           "y": 1104
         },
@@ -3241,7 +5528,18 @@
           "id": "breakdown-m226-m396",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 103,
           "y": 1092
         },
@@ -3249,7 +5547,18 @@
           "id": "breakdown-m260-m396",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 20,
           "y": 1091
         },
@@ -3257,7 +5566,22 @@
           "id": "breakdown-147-m394",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 1036,
           "y": 1087
         },
@@ -3265,7 +5589,17 @@
           "id": "breakdown-214-m385",
           "type": "breakdown",
           "name": "Cloth",
-          "description": "Gives 3 Cloth.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 1203,
           "y": 1064
         },
@@ -3273,7 +5607,18 @@
           "id": "breakdown-m242-m382",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 64,
           "y": 1058
         },
@@ -3281,7 +5626,18 @@
           "id": "breakdown-198-m380",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1164,
           "y": 1053
         },
@@ -3289,7 +5645,18 @@
           "id": "breakdown-178-m376",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1114,
           "y": 1043
         },
@@ -3297,7 +5664,18 @@
           "id": "breakdown-m258-m369",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 24,
           "y": 1025
         },
@@ -3305,7 +5683,17 @@
           "id": "breakdown-114-m366",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 954,
           "y": 1017
         },
@@ -3313,7 +5701,18 @@
           "id": "breakdown-148-m364",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1039,
           "y": 1013
         },
@@ -3321,7 +5720,18 @@
           "id": "breakdown-m150-m361",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 294,
           "y": 1004
         },
@@ -3329,7 +5739,18 @@
           "id": "breakdown-201-m359",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1171,
           "y": 1000
         },
@@ -3337,7 +5758,18 @@
           "id": "breakdown-114-m349",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 953,
           "y": 974
         },
@@ -3345,7 +5777,17 @@
           "id": "breakdown-m254-m330",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 33,
           "y": 926
         },
@@ -3353,7 +5795,18 @@
           "id": "breakdown-m46-m317",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 555,
           "y": 895
         },
@@ -3361,7 +5814,18 @@
           "id": "breakdown-m49-m314",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 546,
           "y": 888
         },
@@ -3369,7 +5833,18 @@
           "id": "breakdown-84-m312",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 878,
           "y": 883
         },
@@ -3377,7 +5852,18 @@
           "id": "breakdown-247-m310",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1286,
           "y": 878
         },
@@ -3385,7 +5871,22 @@
           "id": "breakdown-124-m302",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 978,
           "y": 856
         },
@@ -3393,7 +5894,17 @@
           "id": "breakdown-87-m301",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 886,
           "y": 855
         },
@@ -3401,7 +5912,18 @@
           "id": "breakdown-m102-m296",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 413,
           "y": 841
         },
@@ -3409,7 +5931,17 @@
           "id": "breakdown-227-m295",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 1237,
           "y": 840
         },
@@ -3417,7 +5949,17 @@
           "id": "breakdown-m116-m201",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 378,
           "y": 605
         },
@@ -3425,7 +5967,22 @@
           "id": "breakdown-m105-m20",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 406,
           "y": 152
         },
@@ -3433,7 +5990,22 @@
           "id": "breakdown-m64-m17",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 509,
           "y": 145
         },
@@ -3462,7 +6034,7 @@
           "type": "corpse",
           "name": "Corpse",
           "chance": 70,
-          "loot": "human-corpse-a1bb61",
+          "loot": "human-corpse-c6771a",
           "x": 913,
           "y": 567
         },
@@ -3505,7 +6077,23 @@
           "id": "fire-and-light-242-m362",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 1275,
           "y": 1008
@@ -3533,7 +6121,23 @@
           "id": "food-68-m381",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 55,
           "x": 838,
           "y": 1054
@@ -3542,7 +6146,26 @@
           "id": "food-245-m361",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 1281,
           "y": 1004
@@ -3591,7 +6214,23 @@
           "id": "supplies-93-m469",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 901,
           "y": 1276

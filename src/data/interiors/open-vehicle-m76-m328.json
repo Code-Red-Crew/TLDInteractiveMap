@@ -23,10 +23,68 @@
           "id": "container-m753-m3274",
           "type": "container",
           "name": "Glove Box",
-          "description": "Always holds: Cloth.",
-          "loot": "vehicle-glove-box-4a1b78",
+          "loot": "vehicle-glove-box-0fa69a",
           "x": 106,
           "y": 108
+        },
+        {
+          "id": "food-m756-m3273",
+          "type": "food",
+          "name": "Mixed items",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
+          "chance": 1,
+          "x": 91,
+          "y": 109
+        },
+        {
+          "id": "medicine-m758-m3272",
+          "type": "medicine",
+          "name": "Sewing Kit",
+          "random": {
+            "kind": "spots",
+            "group": "ff97becd",
+            "of": 4,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 78,
+          "y": 110
         },
         {
           "id": "supplies-m756-m3261",

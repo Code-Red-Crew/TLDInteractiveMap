@@ -23,7 +23,14 @@
           "id": "coal-m14049-6105",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 5-8 within 8.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [5, 8],
+              "radius": 8.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 683,
           "y": 488
         },
@@ -32,7 +39,7 @@
           "type": "corpse",
           "name": "Corpse",
           "chance": 40,
-          "loot": "human-corpse-80406f",
+          "loot": "human-corpse-1238f4",
           "x": 820,
           "y": 678
         },
@@ -63,7 +70,26 @@
           "id": "food-m14179-6221",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 360,
           "y": 196

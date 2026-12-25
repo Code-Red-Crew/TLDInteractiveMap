@@ -1,10 +1,23 @@
 /* Fonts ship with the site, so no request goes to a font service. */
 @import '@fontsource/big-shoulders-display/latin-800';
+@import '@fontsource/big-shoulders-display/latin-ext-800';
+/* Big Shoulders has no Cyrillic letters. Browsers only load the files whose letters are on the page. */
+@import '@fontsource/oswald/cyrillic-700';
 @import '@fontsource/caveat/latin-500';
+@import '@fontsource/caveat/latin-ext-500';
+@import '@fontsource/caveat/cyrillic-500';
 @import '@fontsource/ibm-plex-mono/latin-400';
+@import '@fontsource/ibm-plex-mono/latin-ext-400';
+@import '@fontsource/ibm-plex-mono/cyrillic-400';
 @import '@fontsource/ibm-plex-mono/latin-500';
+@import '@fontsource/ibm-plex-mono/latin-ext-500';
+@import '@fontsource/ibm-plex-mono/cyrillic-500';
 @import '@fontsource/ibm-plex-sans/latin-400';
+@import '@fontsource/ibm-plex-sans/latin-ext-400';
+@import '@fontsource/ibm-plex-sans/cyrillic-400';
 @import '@fontsource/ibm-plex-sans/latin-600';
+@import '@fontsource/ibm-plex-sans/latin-ext-600';
+@import '@fontsource/ibm-plex-sans/cyrillic-600';
 
 /*
  * "Survey map" look: dark ink panels beside a toned-down paper map. Square corners and hard
@@ -31,7 +44,7 @@
   --map-gap: 0.75rem;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a49c8e' stroke-width='2'/%3E%3C/svg%3E");
   --hard-shadow: 3px 3px 0 rgb(13 18 21 / 35%);
-  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-display: 'Big Shoulders Display', 'Oswald', 'Arial Narrow', sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-hand: 'Caveat', 'Segoe Print', cursive;
@@ -151,7 +164,19 @@ body {
 
 /* Smaller for a long word, such as "Desolation", which would be broken over two lines otherwise. */
 .region-select .region-name {
-  font-size: min(3.9rem, 33.5rem / var(--longest-word));
+  font-size: min(3.9rem, var(--word-room, 33.5rem) / var(--longest-word));
+}
+
+/* The Cyrillic letters are wider. */
+:root:is(:lang(uk), :lang(ru)) {
+  --word-room: 24rem;
+  --name-room: 25rem;
+}
+
+/* Each of these characters is as wide as it is high. */
+:root:is(:lang(ja), :lang(ko), :lang(zh)) {
+  --word-room: 14rem;
+  --name-room: 14rem;
 }
 
 .region-select > .select-menu:hover .region-change {
@@ -211,6 +236,16 @@ body {
   margin-top: -0.5rem;
 }
 
+/* In other languages the words can need a second line. */
+:root:not(:lang(en)) .run-select {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+:root:not(:lang(en)) .run-select > :last-child {
+  margin-left: auto;
+}
+
 .run-select .select-field {
   display: flex;
   flex: 0 1 auto;
@@ -250,6 +285,8 @@ body {
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Hidden texts for screen readers scroll along, instead of making the page longer. */
+  position: relative;
   gap: 1.25rem;
   padding: 1.25rem 1.75rem;
   overflow-y: auto;
@@ -465,7 +502,7 @@ input[type='checkbox']:checked {
 }
 
 /* The arrow stands at the right edge, in line with everything else that ends there. */
-.collapsible-header > button {
+.collapsible-toggle {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -477,7 +514,7 @@ input[type='checkbox']:checked {
   cursor: pointer;
 }
 
-.collapsible-header > button::before {
+.collapsible-toggle::before {
   content: '';
   width: 1rem;
   height: 1rem;
@@ -487,7 +524,7 @@ input[type='checkbox']:checked {
   background: var(--chevron) center / contain no-repeat;
 }
 
-.collapsible-header > button[aria-expanded='true']::before {
+.collapsible-toggle[aria-expanded='true']::before {
   rotate: 0deg;
 }
 
@@ -495,8 +532,44 @@ input[type='checkbox']:checked {
   padding: 0 var(--control) 0.5rem 1.6rem;
 }
 
-.collapsible-content .checkbox-field {
+.collapsible-content > .checkbox-field {
   min-height: 2.25rem;
+}
+
+/* A part of the sidebar under its heading. The whole row of the heading opens and closes it. */
+.sidebar-fold > .collapsible {
+  border-bottom: 0;
+}
+
+.sidebar-fold > .collapsible > .collapsible-header {
+  position: relative;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-fold > .collapsible > .collapsible-content {
+  padding: 0.5rem 0 0;
+}
+
+.sidebar-fold > .collapsible > .collapsible-header > .collapsible-toggle::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.sidebar-fold h3 {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Above the part of the arrow's button that covers the row. */
+.sidebar-fold .collapsible-header > .text-button {
+  position: relative;
+  z-index: 1;
 }
 
 /* The popup is an index card pinned to the map. */
@@ -584,6 +657,77 @@ input[type='checkbox']:checked {
 
 .marker-note {
   font: 1.25rem/1.2 var(--font-hand);
+}
+
+.save-text {
+  font-weight: 600;
+}
+
+.save-field p {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.save-field .save-state {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 3px solid var(--muted);
+  padding-left: 0.6rem;
+}
+
+.save-field .save-state[data-live='true'] {
+  border-color: #6fae7a;
+}
+
+.save-steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.8rem;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.save-steps code,
+.donation code {
+  display: block;
+  background: var(--ink-deep);
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.save-steps code {
+  margin: 0.3rem 0;
+}
+
+.save-field .save-drop {
+  display: grid;
+  gap: 0.3rem;
+  border: 2px dashed var(--flare);
+  padding: 0.8rem;
+  color: var(--text);
+}
+
+.save-field .save-drop strong {
+  color: var(--flare);
+  font-size: 0.9rem;
+}
+
+.save-field .save-drop[data-dropping='true'] {
+  border-style: solid;
+  background: var(--ink-raised);
+}
+
+.save-field p:empty {
+  display: none;
+}
+
+.save-field strong {
+  color: var(--text);
 }
 
 .group-button {
@@ -978,28 +1122,29 @@ input[type='checkbox']:checked {
   outline-offset: 3px;
 }
 
-/* Legend key of random markers: the "?" tag that `MarkerPainter` draws on them. */
-.random-badge {
-  position: relative;
+.random-loot-key {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
 }
 
-.random-badge::before {
-  /* Decorative: the popup and the legend say it in words. */
-  content: '?' / '';
-  position: absolute;
-  z-index: 1;
-  top: -22%;
-  right: -22%;
-  display: grid;
-  place-items: center;
-  width: 50%;
-  height: 50%;
-  border: 1px solid var(--card-ink);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--card-ink);
-  font: 700 0.6rem / 1 var(--font-mono);
-  pointer-events: none;
+.spawn-tag {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.spawn-tag {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--card);
+  stroke: var(--card-ink);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.spawn-tag path {
+  fill: none;
 }
 
 .color-swatch {
@@ -1028,22 +1173,6 @@ input[type='checkbox']:checked {
 /* Legend: the checkboxes are hidden; a row that is off is struck out and faded. */
 .marker-filter {
   position: relative;
-}
-
-.marker-filter-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font: 500 0.75rem var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.marker-filter-header > span {
-  flex: 1;
 }
 
 .preset-buttons {
@@ -1283,24 +1412,49 @@ dialog h2 {
 
 .run-list {
   display: grid;
-  gap: 1rem;
-  margin: 1.25rem 0;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
   padding: 0;
   list-style: none;
 }
 
 .run-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+}
+
+.run-list li[aria-current] {
+  border-left-color: var(--flare);
+}
+
+.run-list h3 {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
-  align-items: end;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.run-current {
+  color: var(--flare);
+  font: 0.75rem var(--font-mono);
 }
 
 .run-list p {
-  grid-column: 1 / -1;
   margin: 0;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.run-question {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .dialog-form {
@@ -1313,6 +1467,16 @@ dialog h2 {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.donation img {
+  justify-self: center;
+  box-sizing: content-box;
+  max-width: calc(100% - 3.5rem);
+  height: auto;
+  /* Cameras only find the code with a light margin around it, four of its squares wide. */
+  padding: 1.75rem;
+  background: #fff;
 }
 
 /* An empty line for messages takes no room. */
@@ -1415,6 +1579,17 @@ dialog h2 {
 .interior .highlight-bar {
   top: calc(var(--control) + 3 * var(--map-gap));
   left: calc(2 * var(--map-gap));
+}
+
+.highlight-bar.is-note {
+  padding: 0.6rem 0.9rem;
+}
+
+/* It stays while the building is open, so it has a line of its own and covers nothing. */
+.interior .highlight-bar.is-note {
+  position: static;
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .highlight-bar .close-button {
@@ -1543,10 +1718,6 @@ dialog h2 {
 /* Display settings in the sidebar: the same tabs, in a framed row. */
 .sidebar .segmented-field {
   flex-wrap: wrap;
-}
-
-.sidebar .segmented-field > legend {
-  width: 100%;
 }
 
 .sidebar .segmented-field label {
@@ -2067,6 +2238,13 @@ dialog h2 {
     left: var(--map-gap);
   }
 
+  /* Between the difficulties and the list of things. */
+  .interior .highlight-bar.is-note {
+    order: 1;
+    width: 100%;
+    box-shadow: none;
+  }
+
   /* A card needs the room. */
   .map-frame:has(.leaflet-popup) .highlight-bar {
     display: none;
@@ -2135,7 +2313,8 @@ dialog h2 {
   .summary-region {
     overflow: hidden;
     color: var(--text);
-    font: 800 1.9rem/1 var(--font-display);
+    /* Long names get smaller: some regions differ only in the number at the end. */
+    font: 800 min(1.9rem, var(--name-room, 32rem) / var(--letters)) / 1 var(--font-display);
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;
@@ -2191,10 +2370,6 @@ dialog h2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.25rem;
-  }
-
-  .marker-filter-header {
-    grid-column: 1 / -1;
   }
 
   .marker-filter .leader {

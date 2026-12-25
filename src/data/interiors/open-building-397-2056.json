@@ -87,7 +87,18 @@
           "id": "breakdown-3982-20572",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 108,
           "y": 39
         },
@@ -95,7 +106,41 @@
           "id": "clothing-3985-20565",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 142,
           "y": 56
@@ -105,7 +150,7 @@
           "type": "container",
           "name": "Backpack",
           "chance": 50,
-          "loot": "back-pack-42947c",
+          "loot": "back-pack-6a22d4",
           "x": 139,
           "y": 36
         },
@@ -127,7 +172,26 @@
           "id": "food-3985-20569",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Ketchup Chips.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 128,
           "y": 40
@@ -136,7 +200,26 @@
           "id": "supplies-3975-20577",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 65,
           "y": 41
@@ -164,13 +247,19 @@
           "id": "wood-3972-20553",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
-            "pilgrim": 82,
-            "voyageur": 77,
-            "stalker": 60,
-            "interloper": 12,
-            "misery": 12
+            "pilgrim": 70,
+            "voyageur": 65,
+            "stalker": 47,
+            "interloper": 9,
+            "misery": 9
           },
           "x": 127,
           "y": 143

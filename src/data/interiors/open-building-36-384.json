@@ -13,13 +13,92 @@
       "stairs": [],
       "markers": [
         {
+          "id": "ammunition-386-3837",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 141,
+          "y": 133
+        },
+        {
           "id": "clothing-367-3833",
           "type": "clothing",
           "name": "Shirt",
-          "description": "1 of: Dress Shirt, Plaid Shirt, T-Shirt, Wool Shirt.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dress Shirt"
+                },
+                {
+                  "name": "Plaid Shirt"
+                },
+                {
+                  "name": "T-Shirt"
+                },
+                {
+                  "name": "Wool Shirt"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 48,
           "y": 101
+        },
+        {
+          "id": "clothing-381-3850",
+          "type": "clothing",
+          "name": "Boots",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Mukluks"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Ski Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "7db3a0ac",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "chance": 70,
+          "x": 155,
+          "y": 67
         },
         {
           "id": "fire-and-light-375-3828",
@@ -58,6 +137,25 @@
           "y": 130
         },
         {
+          "id": "fire-and-light-385-3842",
+          "type": "fire-and-light",
+          "name": "Storm Lantern",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "7db3a0ac",
+            "of": 3,
+            "counts": {
+              "pilgrim": 2,
+              "voyageur": 2,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 152,
+          "y": 109
+        },
+        {
           "id": "fire-and-light-368-3849",
           "type": "fire-and-light",
           "name": "Flare",
@@ -69,7 +167,32 @@
           "id": "food-369-3827",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "4670c208",
@@ -85,6 +208,14 @@
           },
           "x": 42,
           "y": 133
+        },
+        {
+          "id": "knife-384-3847",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "x": 159,
+          "y": 86
         }
       ]
     }

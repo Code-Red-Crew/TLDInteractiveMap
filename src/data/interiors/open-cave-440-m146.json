@@ -16,7 +16,17 @@
           "id": "ammunition-4439-m1469",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "5-8 of: Flare Shell.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [5, 8],
+              "items": [
+                {
+                  "name": "Flare Shell"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 632,
           "y": 484
@@ -39,7 +49,16 @@
           "id": "corpse-4396-m1478",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Can Opener.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Can Opener"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "0d434096",
@@ -52,7 +71,7 @@
               "misery": 1
             }
           },
-          "loot": "human-corpse-9fb0fd",
+          "loot": "human-corpse-59980c",
           "x": 417,
           "y": 529
         },
@@ -60,7 +79,17 @@
           "id": "corpse-4444-m1471",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Flare Shell",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "0d434096",
@@ -73,7 +102,7 @@
               "misery": 1
             }
           },
-          "loot": "human-corpse-9fb0fd",
+          "loot": "human-corpse-59980c",
           "x": 656,
           "y": 494
         },
@@ -152,7 +181,14 @@
           "id": "supplies-4396-m1478",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "0d434096",
@@ -210,7 +246,12 @@
           "id": "wood-4437-m1499",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 620,
           "y": 632
         },

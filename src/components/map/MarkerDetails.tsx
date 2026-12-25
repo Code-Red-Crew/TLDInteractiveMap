@@ -4,6 +4,7 @@ import type { Marker } from '../../data/schema';
 import { RandomKind } from '../../enums/RandomKind';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
 import { text } from '../../text_resources';
+import { factText } from '../../utils/factText';
 import { chanceCounts, randomCounts, type RandomCount } from '../../utils/randomCounts';
 import { CheckboxField } from '../ui/CheckboxField';
 import { CloseButton } from '../ui/CloseButton';
@@ -14,6 +15,8 @@ interface MarkerDetailsProps {
   /** The player added it. */
   isOwn: boolean;
   note: string | undefined;
+  /** What the player's save says about it. */
+  saveText?: string;
   isFound: boolean;
   onToggleFound: () => void;
   onEdit: () => void;
@@ -31,9 +34,10 @@ interface MarkerDetailsProps {
 
 /** Index card of a marker: what it is, the player's note, and what they can do with it. */
 export function MarkerDetails({
-  marker: { name, type, description, modes, expansion, random, chance, climb },
+  marker: { name, type, description, facts, modes, expansion, random, chance, climb },
   isOwn,
   note,
+  saveText,
   isFound,
   onToggleFound,
   onEdit,
@@ -49,6 +53,7 @@ export function MarkerDetails({
     numbers.map(({ count, modes: inModes }) => ({ count, modes: modeNames(inModes) }));
   const group = random && randomCounts(random, modes);
   const counts = group && withNames(group.counts);
+  const about = description ?? factText(facts);
   const percents = chance === undefined ? undefined : chanceCounts(chance, modes);
 
   return (
@@ -58,11 +63,12 @@ export function MarkerDetails({
         <CloseButton label={text.marker.close} onClick={onClose} />
       </header>
       <strong>{name}</strong>
-      {description && <p className="marker-text">{description}</p>}
+      {saveText && <p className="marker-text save-text">{saveText}</p>}
+      {about && <p className="marker-text">{about}</p>}
       {climb && <p>{text.marker.climb(climb.height, climb.ledges ?? 0)}</p>}
       {climb && !climb.hasRope && <p>{text.marker.bringRope}</p>}
       {percents && <p>{text.marker.chance(withNames(percents))}</p>}
-      {expansion && <p>{text.marker.onlyWithExpansion}</p>}
+      {expansion && <p>{text.marker.onlyWithExpansion(text.expansions[expansion])}</p>}
       {modes && <p>{text.marker.onlyInModes(modes.map((mode) => text.modes[mode]))}</p>}
       {random && group && counts && (
         <p>

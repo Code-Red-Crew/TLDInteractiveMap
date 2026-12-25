@@ -18,10 +18,12 @@ export function LootTable({ loot, modes, mode }: LootTableProps) {
   return (
     <section className="loot" aria-label={text.loot.title}>
       <h3>{text.loot.title}</h3>
+      <p>{text.loot.count(items.length)}</p>
       {/* It scrolls, so the keyboard must be able to reach it. */}
       <ul tabIndex={0} aria-label={text.loot.title}>
-        {items.map(({ name, min, max }) => (
-          <li key={name}>
+        {items.map(({ name, min, max }, index) => (
+          // Two items can have the same name in some languages.
+          <li key={index}>
             <span>{name}</span>
             <span className="leader" />
             <span className="count">{text.loot.percent(min, max)}</span>
@@ -30,7 +32,7 @@ export function LootTable({ loot, modes, mode }: LootTableProps) {
       </ul>
       {empty.max > 0 && <p>{text.loot.empty(text.loot.percent(empty.min, empty.max))}</p>}
       <p>
-        {text.loot.hint(loot.withExpansion ?? false)}
+        {text.loot.hint(loot.expansion && text.expansions[loot.expansion])}
         {!mode && ` ${text.loot.chooseMode}`}
       </p>
     </section>

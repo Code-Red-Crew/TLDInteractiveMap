@@ -1,6 +1,6 @@
 import { FEEDBACK_FORM_URL, FEEDBACK_PLACE_FIELD } from '../constants/feedback';
 import type { Marker } from '../data/schema';
-import { idInInterior, type Inside } from './interiors';
+import { idInInterior, layoutSpot, type Inside } from './interiors';
 import { isOwnMarker } from './ownMarkers';
 import { selectionSearch } from './selection';
 
@@ -18,10 +18,16 @@ export function feedbackPlace(
   inside?: Inside,
 ): FeedbackPlace {
   if (inside) {
-    const { building, floor, item } = inside;
+    const { building, layout, floor, item } = inside;
     return {
-      names: [...(item ? [item.name] : []), building.name, region.name],
+      names: [
+        ...(item ? [item.name] : []),
+        ...(layout ? [layout.name] : []),
+        building.name,
+        region.name,
+      ],
       search: selectionSearch(region.id, building.id, {
+        ...layoutSpot(inside),
         floorId: floor.id,
         itemId: item && idInInterior(item.id),
       }),

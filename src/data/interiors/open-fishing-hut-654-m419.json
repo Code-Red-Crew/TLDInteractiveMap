@@ -23,7 +23,23 @@
           "id": "fire-and-light-6548-m4204",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 124,
           "y": 161
@@ -35,6 +51,13 @@
           "modes": ["interloper", "misery"],
           "x": 35,
           "y": 144
+        },
+        {
+          "id": "fishing-spot-6523-m4194",
+          "type": "fishing-spot",
+          "name": "Ice fishing hole",
+          "x": 51,
+          "y": 51
         },
         {
           "id": "hatchet-6556-m4184",

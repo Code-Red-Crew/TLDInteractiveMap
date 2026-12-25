@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MARKER_GROUPS, MARKER_TYPES } from '../../constants/markers';
+import { MARKER_GROUPS } from '../../constants/markers';
 import type { Marker } from '../../data/schema';
 import type { MarkerType } from '../../enums/MarkerType';
 import { text } from '../../text_resources';
@@ -33,25 +33,6 @@ export function MarkerFilter({
   return (
     <fieldset className="marker-filter">
       <legend className="visually-hidden">{text.sidebar.markers}</legend>
-      <div className="marker-filter-header">
-        <span aria-hidden="true">{text.sidebar.markers}</span>
-        <button
-          type="button"
-          className="text-button"
-          aria-label={text.sidebar.showAll}
-          onClick={() => onReplace(MARKER_TYPES)}
-        >
-          {text.sidebar.showAllShort}
-        </button>
-        <button
-          type="button"
-          className="text-button"
-          aria-label={text.sidebar.hideAll}
-          onClick={() => onReplace([])}
-        >
-          {text.sidebar.hideAllShort}
-        </button>
-      </div>
       <PresetButtons
         listed={groups.flatMap(({ types }) => types)}
         visible={visible}

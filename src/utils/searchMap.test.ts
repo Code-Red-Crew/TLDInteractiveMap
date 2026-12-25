@@ -2,6 +2,8 @@ import { expect, test } from 'vitest';
 import { MAX_SEARCH_RESULTS } from '../constants/search';
 import type { Interior } from '../data/interiorSchema';
 import type { Marker, Region } from '../data/schema';
+import { FactKind } from '../enums/FactKind';
+import { Expansion } from '../enums/Expansion';
 import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
 import { SearchResultKind } from '../enums/SearchResultKind';
@@ -44,7 +46,7 @@ const searchMarkers = (
 ) =>
   searchMap({ regions, interiors, loot: {} }, query, {
     mode: ALL_MODES,
-    hasExpansion: true,
+    owned: new Set(Object.values(Expansion)),
     openRegionId: '',
   }).filter((result) => result.kind === SearchResultKind.Marker);
 const find = (query: string) =>
@@ -107,8 +109,11 @@ test('shows every different name before repeating one', () => {
 });
 
 test('puts the best match first', () => {
-  const markers = [
-    { ...marker('note', 'Old box', MarkerType.Container), description: 'Always holds: Bow.' },
+  const markers: Marker[] = [
+    {
+      ...marker('note', 'Old box', MarkerType.Container),
+      facts: [{ kind: FactKind.Holds, items: [{ name: 'Bow' }] }],
+    },
     marker('elbow', 'Elbow pipe', MarkerType.Tool),
     marker('hunting-bow', 'Hunting bow', MarkerType.Archery),
     marker('bowl', 'Bowl', MarkerType.Tool),
@@ -191,7 +196,7 @@ const valley = region('valley', [
 const findIds = (query: string, mode: ModeFilter = ALL_MODES, openRegionId = 'lake') =>
   searchMap({ regions: [lake, valley], interiors: new Map([[hut.id, hut]]), loot }, query, {
     mode,
-    hasExpansion: true,
+    owned: new Set(Object.values(Expansion)),
     openRegionId,
   }).map(resultId);
 
@@ -210,7 +215,7 @@ test('shows an item in the open region, or in the one with the most containers',
     const [first] = searchMap(
       { regions: [lake, valley], interiors: new Map([[hut.id, hut]]), loot },
       item,
-      { mode: ALL_MODES, hasExpansion: true, openRegionId },
+      { mode: ALL_MODES, owned: new Set(Object.values(Expansion)), openRegionId },
     );
     return first?.kind === SearchResultKind.Item
       ? [first.region.id, first.containerCount]

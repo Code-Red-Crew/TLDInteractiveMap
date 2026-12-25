@@ -2,23 +2,38 @@ import type { Run } from '../../data/progress';
 import { text } from '../../text_resources';
 import type { ModeFilter } from '../../types/filters';
 import { Dialog } from '../ui/Dialog';
-import { NewRunForm } from './NewRunForm';
+import { EXPLORE_RUN_ID } from '../../constants/runs';
+import { isExploreRun } from '../../utils/runs';
+import { ExploreItem } from './ExploreItem';
+import { NewRun } from './NewRun';
 import { RunItem } from './RunItem';
 
 interface RunsDialogProps {
   open: boolean;
   runs: readonly Run[];
+  activeRunId: string;
+  onOpenRun: (runId: string) => void;
   onCreate: (name: string, mode: ModeFilter) => void;
-  onRename: (runId: string, name: string) => void;
+  onChange: (runId: string, changes: Pick<Run, 'name' | 'mode'>) => void;
   onDelete: (runId: string) => void;
   onClose: () => void;
 }
 
-export function RunsDialog({ open, runs, onCreate, onRename, onDelete, onClose }: RunsDialogProps) {
-  const create = (name: string, mode: ModeFilter) => {
-    onCreate(name, mode);
+export function RunsDialog({
+  open,
+  runs,
+  activeRunId,
+  onOpenRun,
+  onCreate,
+  onChange,
+  onDelete,
+  onClose,
+}: RunsDialogProps) {
+  const openRun = (runId: string) => {
+    onOpenRun(runId);
     onClose();
   };
+  const own = runs.filter((run) => !isExploreRun(run));
 
   return (
     <Dialog
@@ -28,17 +43,27 @@ export function RunsDialog({ open, runs, onCreate, onRename, onDelete, onClose }
       onClose={onClose}
     >
       <ul className="run-list">
-        {runs.map((run) => (
+        {own.map((run) => (
           <RunItem
             key={run.id}
             run={run}
-            canDelete={runs.length > 1}
-            onRename={(name) => onRename(run.id, name)}
+            isCurrent={run.id === activeRunId}
+            onOpen={() => openRun(run.id)}
+            onChange={(name, mode) => onChange(run.id, { name, mode })}
             onDelete={() => onDelete(run.id)}
           />
         ))}
+        <ExploreItem
+          isCurrent={activeRunId === EXPLORE_RUN_ID}
+          onOpen={() => openRun(EXPLORE_RUN_ID)}
+        />
       </ul>
-      <NewRunForm onCreate={create} />
+      <NewRun
+        onCreate={(name, mode) => {
+          onCreate(name, mode);
+          onClose();
+        }}
+      />
     </Dialog>
   );
 }

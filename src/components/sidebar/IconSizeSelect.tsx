@@ -12,6 +12,7 @@ export function IconSizeSelect({ value, onChange }: IconSizeSelectProps) {
   return (
     <SegmentedField
       label={text.settings.iconSize}
+      hideLabel
       options={ICON_SIZES.map((id) => ({ id, name: text.settings.iconSizes[id] }))}
       value={value}
       onChange={onChange}

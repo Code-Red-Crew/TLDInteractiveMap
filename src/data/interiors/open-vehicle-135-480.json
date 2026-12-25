@@ -23,7 +23,7 @@
           "id": "container-1367-4801",
           "type": "container",
           "name": "Glove Box",
-          "loot": "vehicle-glove-box-02543b",
+          "loot": "vehicle-glove-box-6951af",
           "x": 220,
           "y": 106
         },
@@ -31,10 +31,68 @@
           "id": "food-1366-4804",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 219,
           "y": 91
+        },
+        {
+          "id": "knife-1374-4797",
+          "type": "knife",
+          "name": "Improvised Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "91f96a23",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 249,
+          "y": 133
         },
         {
           "id": "supplies-1375-4812",

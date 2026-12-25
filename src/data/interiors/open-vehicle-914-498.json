@@ -1,0 +1,91 @@
+{
+  "id": "open-vehicle-914-498",
+  "pixelsPerMetre": 50,
+  "floors": [
+    {
+      "id": "ground",
+      "kind": "ground",
+      "plan": {
+        "src": "interiors/open-vehicle-914-498/ground.svg",
+        "width": 805,
+        "height": 315
+      },
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ammunition-9096-4947",
+          "type": "ammunition",
+          "name": "Rifle Ammunition",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "b3b23ff1",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 126,
+          "y": 147
+        },
+        {
+          "id": "bed-9186-4989",
+          "type": "bed",
+          "name": "Bedroll",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "b3b23ff1",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 616,
+          "y": 223
+        },
+        {
+          "id": "fire-and-light-9138-4950",
+          "type": "fire-and-light",
+          "name": "Magnifying Lens",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "b3b23ff1",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            }
+          },
+          "x": 311,
+          "y": 249
+        },
+        {
+          "id": "fire-and-light-9160-4999",
+          "type": "fire-and-light",
+          "name": "Vintage Accelerant",
+          "random": {
+            "kind": "spots",
+            "group": "b3b23ff1",
+            "of": 2,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "x": 541,
+          "y": 109
+        }
+      ]
+    }
+  ]
+}

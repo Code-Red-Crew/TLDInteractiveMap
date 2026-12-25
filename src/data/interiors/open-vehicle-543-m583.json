@@ -24,7 +24,7 @@
           "type": "container",
           "name": "Metal Container",
           "chance": 75,
-          "loot": "metal-box-7a6ab9",
+          "loot": "metal-box-59bda8",
           "x": 74,
           "y": 214
         },
@@ -32,7 +32,7 @@
           "id": "container-5445-m5819",
           "type": "container",
           "name": "Glove Box",
-          "loot": "vehicle-glove-box-02543b",
+          "loot": "vehicle-glove-box-6951af",
           "x": 106,
           "y": 108
         },
@@ -58,10 +58,64 @@
           "id": "food-5442-m5817",
           "type": "food",
           "name": "Mixed items",
-          "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 91,
           "y": 109
+        },
+        {
+          "id": "supplies-5443-m5805",
+          "type": "supplies",
+          "name": "Car Battery",
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 60,
+          "y": 60
         }
       ]
     }

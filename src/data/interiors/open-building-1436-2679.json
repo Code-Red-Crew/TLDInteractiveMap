@@ -13,6 +13,28 @@
       "stairs": [],
       "markers": [
         {
+          "id": "breakdown-14352-26771",
+          "type": "breakdown",
+          "name": "Crate",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
+          "x": 169,
+          "y": 233
+        },
+        {
           "id": "knife-14350-26774",
           "type": "knife",
           "name": "Hunting Knife",
@@ -38,10 +60,30 @@
           "y": 54
         },
         {
+          "id": "supplies-14358-26770",
+          "type": "supplies",
+          "name": "Small Arms Handbook",
+          "x": 198,
+          "y": 228
+        },
+        {
           "id": "tool-14339-26813",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 35,
           "y": 57
