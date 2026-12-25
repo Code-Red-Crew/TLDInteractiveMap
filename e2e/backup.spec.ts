@@ -10,7 +10,8 @@ import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: text.backup.title });
-const runs = (page: Page) => page.getByRole('option');
+/** The player's own ones, without the one for exploring. */
+const runs = (page: Page) => page.getByRole('option').filter({ hasNotText: text.explore.name });
 
 async function openBackup(page: Page) {
   await openSidebar(page);

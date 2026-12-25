@@ -791,8 +791,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
       <RunsDialog
         open={runsOpen}
         runs={runs}
+        activeRunId={run.id}
+        onOpenRun={progress.selectRun}
         onCreate={progress.addRun}
-        onRename={(id, name) => progress.changeRun(id, { name })}
+        onChange={progress.changeRun}
         onDelete={(id) => {
           progress.deleteRun(id);
           gameSave.forget(id);
