@@ -8,7 +8,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch, type IndoorSpot } from '../src/utils/selection';
 import { expect, test } from './fixtures';
-import { modeTab } from './mapActions';
+import { foundMark, modeTab } from './mapActions';
 import { sampleMarker } from './markers';
 import { inSidebar, openSidebar } from './sidebar';
 
@@ -108,7 +108,7 @@ test('what is found inside is remembered for this building only', async ({ page 
 
 test('reset inside a building leaves the map alone', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'deer-clearing'));
-  await page.getByRole('checkbox', { name: text.marker.found, exact: true }).check();
+  await (await foundMark(page)).check();
   await goInside(page, { floorId: 'ground', itemId: 'stove' });
   await foundBox(page).check();
 
