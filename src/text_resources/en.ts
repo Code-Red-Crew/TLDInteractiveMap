@@ -131,8 +131,8 @@ export const en = {
     hint: 'Choose a region to open its map.',
     map: 'World map',
     way: 'Direct way',
-    passage: 'Through a cave, mine or dam',
-    note: 'Regions have their true size. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
+    passage: 'Through a cave, mine or dam, or by boat',
+    note: 'Regions have their true size, apart from Port Remnant and Anna Island, which are drawn smaller. Their places are worked out from the exits that join them, so north can differ from the maps of the regions. The land between them and the coast are only drawn to fill the map.',
   },
   connections: {
     title: 'Regions and exits',

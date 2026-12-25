@@ -28,7 +28,7 @@ export const worldSchema = z.strictObject({
     z.strictObject({
       /** SVG path between the two exits. */
       path: z.string().startsWith('M'),
-      /** Leads through a cave, a mine or the dam. */
+      /** Leads through a cave, a mine or the dam, or over the sea. */
       isPassage: z.literal(true).optional(),
       ends: z.array(pointSchema.extend({ region: idSchema, marker: idSchema })).length(2),
     }),

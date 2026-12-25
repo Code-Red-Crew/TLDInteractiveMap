@@ -2,7 +2,7 @@
 
 A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
 
-It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Forlorn Muskeg, Broken Railroad, Desolation Point, Coastal Highway, Timberwolf Mountain, Hushed River Valley, Blackrock, Bleak Inlet and Ash Canyon. From the Tales from the Far Territory expansion it has Forsaken Airfield, Transfer Pass, Far Range Branch Line, Sundered Pass and Zone of Contamination. From the Iron Road expansion it has Port Remnant. It also has these places between them: the Ravine, Winding River, Crumbling Highway, Keeper’s Pass (South and North) and Blackrock Prison. You can:
+It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Forlorn Muskeg, Broken Railroad, Desolation Point, Coastal Highway, Timberwolf Mountain, Hushed River Valley, Blackrock, Bleak Inlet and Ash Canyon. From the Tales from the Far Territory expansion it has Forsaken Airfield, Transfer Pass, Far Range Branch Line, Sundered Pass and Zone of Contamination. From the Iron Road expansion it has Port Remnant and the six track sections of Anna Island. It also has these places between them: the Ravine, Winding River, Crumbling Highway, Keeper’s Pass (South and North) and Blackrock Prison. You can:
 
 - search and filter shelters, loot, items, plants, animals and more, for each difficulty
 - show only what you need, such as shelter, loot or hunting; the site remembers it
