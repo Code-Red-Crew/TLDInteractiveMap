@@ -281,9 +281,9 @@ export function useGameSave(
     },
     /** Set while the player has to say in which run the save goes that they opened. */
     question: asked && {
-      saveName: asked.read.save.name,
+      saveName: text.saveRun.save(asked.read.save.name, asked.read.save.fileName),
       newName: unusedName(
-        asked.read.save.name || text.runs.firstName,
+        asked.read.save.name || asked.read.save.fileName || text.runs.firstName,
         new Set(runs.map(({ name }) => name)),
       ),
       runs: asked.runs,

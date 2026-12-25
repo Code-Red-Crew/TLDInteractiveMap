@@ -6,7 +6,7 @@ import { Button } from '../ui/Button';
 import { TextField } from '../ui/TextField';
 
 export interface SaveRunFormProps {
-  /** What the game calls the save. */
+  /** The save, in words. */
   saveName: string;
   /** What a new run is called until the player changes it. */
   newName: string;

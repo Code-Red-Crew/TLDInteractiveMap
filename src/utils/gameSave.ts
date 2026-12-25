@@ -136,6 +136,7 @@ function insidesOfRun(packed: string | undefined): GameSave['insides'] {
 export function openGameSave(file: Uint8Array): GameSave {
   const {
     m_DisplayName: name,
+    m_InternalName: fileName,
     m_Timestamp: written,
     m_Dict: scenes,
   } = unpackJson(file, saveFileSchema);
@@ -149,6 +150,7 @@ export function openGameSave(file: Uint8Array): GameSave {
   const savedAt = new Date(written.replace(' ', 'T'));
   return {
     name,
+    fileName,
     savedAt: Number.isNaN(savedAt.getTime()) ? undefined : savedAt,
     seed: game?.m_SceneTransitionDataSerialized?.m_GameRandomSeed,
     mode,

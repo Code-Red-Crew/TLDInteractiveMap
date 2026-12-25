@@ -214,10 +214,13 @@ export const en = {
   saveRun: {
     titleNew: 'New run for your save',
     titleKnown: 'This save already has a run',
+    /** The name in the game, and the file that the player chose. */
+    save: (name: string, fileName: string) =>
+      `"${name || fileName}"${name && fileName ? ` (file ${fileName})` : ''}`,
     hint: (save: string) =>
-      `"${save}" gets a run of its own, which remembers the save and what you found.`,
+      `${save} gets a run of its own, which remembers the save and what you found.`,
     question: (save: string) =>
-      `You opened "${save}" before. Go on in its run, with what you found there, or start a new one?`,
+      `You opened ${save} before. Go on in its run, with what you found there, or start a new one?`,
     switchTo: (run: string) => `Switch to ${run}`,
     name: 'Name of the new run',
     create: 'Create new run',
@@ -367,6 +370,7 @@ export const en = {
     isNotLive: 'Does not update automatically.',
     savedAt: (time: Date) =>
       `Saved by the game: ${time.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`,
+    file: (fileName: string) => `File: ${fileName}`,
     refresh: 'Refresh save',
     chooseAgain: 'Choose file again',
     /** `mode` is left out for custom games. */

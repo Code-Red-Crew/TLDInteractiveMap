@@ -336,6 +336,7 @@ const rifle = { name: 'Rifle', x: 40, z: 50 };
 const winter = (savedAt: string, items: readonly (typeof rifle)[]) =>
   sampleSave({
     name: 'Long winter',
+    fileName: 'sandbox22',
     seed: 7,
     mode: SurvivalMode.Stalker,
     scene: links.scene,
@@ -355,7 +356,9 @@ test('a save gets a run of its own, which remembers it', async ({ page }) => {
   await openSave(page, winter('2026-03-22 20:00:00', [rifle]));
   // Called after the save, unless the player says otherwise.
   await expect(newRun(page).getByLabel(text.saveRun.name)).toHaveValue('Long winter');
+  await expect(newRun(page)).toContainText(text.saveRun.save('Long winter', 'sandbox22'));
   await createRun(page);
+  await expect(panel(page)).toContainText(text.save.file('sandbox22'));
   await expect(runSelect(page)).toContainText('Long winter');
   await expect(page.getByText(text.runs.mode(text.modes[SurvivalMode.Stalker]))).toBeVisible();
   const counts = await status(page).textContent();

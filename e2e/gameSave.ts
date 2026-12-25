@@ -38,6 +38,8 @@ interface SampleScene {
 
 interface SampleSave extends SampleScene {
   name?: string;
+  /** What the game calls the file. */
+  fileName?: string;
   /** In the way the game writes it: "2026-03-22 22:59:13". */
   savedAt?: string;
   /** The same in all saves of a run. */
@@ -134,6 +136,7 @@ function packedScene({
 /** A save file as the game writes it, with made-up content. */
 export function sampleSave({
   name = 'Sandbox',
+  fileName,
   savedAt = '',
   seed,
   mode = 'Custom',
@@ -151,6 +154,7 @@ export function sampleSave({
     }),
   };
   return pack({
+    m_InternalName: fileName,
     m_DisplayName: name,
     m_Timestamp: savedAt,
     m_Dict: {

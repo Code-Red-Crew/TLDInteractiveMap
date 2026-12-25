@@ -4,7 +4,10 @@ import type { SurvivalMode } from '../enums/SurvivalMode';
 
 /** A save of the game that the player opened. Its scenes are still packed. */
 export interface GameSave {
+  /** What the player sees in the game. */
   name: string;
+  /** What the game calls the file. Empty when it does not say. */
+  fileName: string;
   /** When the game wrote it. Undefined when it does not say. */
   savedAt: Date | undefined;
   /** The number that the game rolled for the run. It stays the same in all saves of the run. */
