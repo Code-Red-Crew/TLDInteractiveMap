@@ -301,7 +301,10 @@ test('what the player takes is marked as found and stays on the map', async ({ p
     savedAt: '2026-03-22 21:00:00',
     buildings: { 'SampleHollow_run-1': {} },
   });
-  await inSidebar(page, () => openSave(page, before));
+  await inSidebar(page, async () => {
+    await openSave(page, before);
+    await page.getByRole('button', { name: text.saveRun.create }).click();
+  });
   await page.goto(selectionSearch(region.id, 'old-rifle'));
   const card = page.locator('.leaflet-popup-content');
   const mark = page.getByRole('checkbox', { name: text.marker.found, exact: true });
@@ -324,7 +327,11 @@ test('what the player takes is marked as found and stays on the map', async ({ p
 
 const foundCount = (page: Page, count: number) =>
   page.getByText(text.found.bigCount(count), { exact: true });
-const question = (page: Page) => page.getByRole('dialog', { name: text.saveRun.title });
+const question = (page: Page, title: string = text.saveRun.titleKnown) =>
+  page.getByRole('dialog', { name: title });
+const newRun = (page: Page) => question(page, text.saveRun.titleNew);
+const createRun = (page: Page) =>
+  newRun(page).getByRole('button', { name: text.saveRun.create }).click();
 const rifle = { name: 'Rifle', x: 40, z: 50 };
 const winter = (savedAt: string, items: readonly (typeof rifle)[]) =>
   sampleSave({
@@ -346,13 +353,21 @@ test('a save gets a run of its own, which remembers it', async ({ page }) => {
   await openSidebar(page);
   await expect(runSelect(page)).toContainText(text.runs.firstName);
   await openSave(page, winter('2026-03-22 20:00:00', [rifle]));
+  // Called after the save, unless the player says otherwise.
+  await expect(newRun(page).getByLabel(text.saveRun.name)).toHaveValue('Long winter');
+  await createRun(page);
   await expect(runSelect(page)).toContainText('Long winter');
   await expect(page.getByText(text.runs.mode(text.modes[SurvivalMode.Stalker]))).toBeVisible();
   const counts = await status(page).textContent();
 
-  // Another game: another run, without a question.
+  // Another game: another run, here with a name of the player's own.
   await openSave(page, spring, text.save.chooseAgain);
-  await expect(runSelect(page)).toContainText('Spring');
+  const name = newRun(page).getByLabel(text.saveRun.name);
+  await name.fill('');
+  await expect(newRun(page).getByRole('button', { name: text.saveRun.create })).toBeDisabled();
+  await name.fill('Second try');
+  await name.press('Enter');
+  await expect(runSelect(page)).toContainText('Second try');
   await expect(panel(page)).toContainText('Spring');
 
   // Each run has its own save, also after a reload. The first run never had one.
@@ -404,6 +419,7 @@ test('the run that a save was opened in before is called after it', async ({ pag
 test('asks where a save goes that has a run already', async ({ page }) => {
   await openSidebar(page);
   await openSave(page, winter('2026-03-22 20:00:00', [rifle]));
+  await createRun(page);
   await expect(runSelect(page)).toContainText('Long winter');
   await choose(runSelect(page), text.runs.firstName);
   const later = winter('2026-03-22 21:00:00', []);

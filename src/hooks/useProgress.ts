@@ -111,12 +111,8 @@ const actions = {
     stored.update((progress) => withRun(progress, createRun(name, mode)));
   },
   /** Makes a run for a save of the game, and returns its id. */
-  addRunOfSave({ name, mode, seed }: Pick<GameSave, 'name' | 'mode' | 'seed'>): string {
-    const names = new Set(stored.get().runs.map((run) => run.name));
-    const run = {
-      ...createRun(unusedName(name || text.runs.firstName, names), mode ?? ALL_MODES),
-      saveSeed: seed,
-    };
+  addRunOfSave(name: string, { mode, seed }: Pick<GameSave, 'mode' | 'seed'>): string {
+    const run = { ...createRun(name, mode ?? ALL_MODES), saveSeed: seed };
     stored.update((progress) => withRun(progress, run));
     return run.id;
   },

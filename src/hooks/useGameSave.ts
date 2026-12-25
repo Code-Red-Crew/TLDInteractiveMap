@@ -17,6 +17,7 @@ import { savedLayouts, withSavedLayouts, type SavedLayouts } from '../utils/save
 import { savedSpots } from '../utils/savedSpots';
 import { isLaterInRun, takenThings } from '../utils/takenThings';
 import { scatteredPieces, withPieces } from '../utils/scatteredPieces';
+import { unusedName } from '../utils/unusedName';
 
 interface SaveReading {
   /** Undefined: the player was never in the region. */
@@ -126,22 +127,23 @@ interface RunsOfSaves {
   runs: readonly Run[];
   run: Run;
   /** Makes a run for the save, makes it the active one and returns its id. */
-  addRunOfSave: (save: GameSave) => string;
+  addRunOfSave: (name: string, save: GameSave) => string;
   selectRun: (runId: string) => void;
   linkRun: (runId: string, save: GameSave) => void;
   markFound: (markerIds: readonly string[]) => void;
 }
 
-/** A save that has a run already, but not the active one. The player says where it goes. */
+/** A save that is not the one of the active run. The player says in which run it goes. */
 interface AskedSave {
   read: ReadSave;
+  /** Those that it has already. */
   runs: readonly Run[];
 }
 
 /**
  * The save of the game that belongs to the active run, until the player closes it, and what it says about the markers. When
  * the browser allows it, the save is read again each time the game writes it. What the player took since the last one is
- * marked as found. A save that is new to the site gets a run of its own.
+ * marked as found. For a save of another game the player is asked in which run it goes.
  */
 export function useGameSave(
   markers: readonly Marker[],
@@ -252,8 +254,7 @@ export function useGameSave(
       const isOfRun = read.save.seed === undefined || read.save.seed === run.saveSeed;
       const others = runs.filter(({ saveSeed }) => saveSeed === read.save.seed);
       if (isOfRun) await openIn(runId, read);
-      else if (others.length > 0) setAsked({ read, runs: others });
-      else await openIn(addRunOfSave(read.save), read);
+      else setAsked({ read, runs: others });
     } catch (error) {
       console.warn(error);
       setFileProblem(SaveProblem.Unreadable);
@@ -281,18 +282,22 @@ export function useGameSave(
     /** Set while the player has to say in which run the save goes that they opened. */
     question: asked && {
       saveName: asked.read.save.name,
+      newName: unusedName(
+        asked.read.save.name || text.runs.firstName,
+        new Set(runs.map(({ name }) => name)),
+      ),
       runs: asked.runs,
-      async switchTo(target: string) {
+      async onSwitch(target: string) {
         setAsked(undefined);
         await openIn(target, asked.read);
         selectRun(target);
       },
-      async create() {
+      async onCreate(name: string) {
         setAsked(undefined);
-        await openIn(addRunOfSave(asked.read.save), asked.read);
+        await openIn(addRunOfSave(name, asked.read.save), asked.read);
       },
-      cancel: () => setAsked(undefined),
     },
+    dismissQuestion: () => setAsked(undefined),
     /** For a run that is deleted. */
     async forget(deletedRunId: string) {
       show(deletedRunId, undefined);

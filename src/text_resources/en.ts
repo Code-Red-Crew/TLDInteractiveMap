@@ -197,10 +197,14 @@ export const en = {
     create: 'Create run',
   },
   saveRun: {
-    title: 'This save already has a run',
+    titleNew: 'New run for your save',
+    titleKnown: 'This save already has a run',
+    hint: (save: string) =>
+      `"${save}" gets a run of its own, which remembers the save and what you found.`,
     question: (save: string) =>
       `You opened "${save}" before. Go on in its run, with what you found there, or start a new one?`,
     switchTo: (run: string) => `Switch to ${run}`,
+    name: 'Name of the new run',
     create: 'Create new run',
     cancel: 'Cancel',
   },

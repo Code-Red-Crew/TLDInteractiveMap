@@ -799,13 +799,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         }}
         onClose={() => setRunsOpen(false)}
       />
-      <SaveRunDialog
-        saveName={gameSave.question?.saveName ?? ''}
-        runs={gameSave.question?.runs ?? []}
-        onSwitch={(id) => gameSave.question?.switchTo(id)}
-        onCreate={() => gameSave.question?.create()}
-        onClose={() => gameSave.question?.cancel()}
-      />
+      <SaveRunDialog question={gameSave.question} onClose={gameSave.dismissQuestion} />
     </div>
   );
 }
