@@ -268,23 +268,6 @@
       "y": 4192
     },
     {
-      "id": "bed-1087-m698",
-      "type": "bed",
-      "name": "Bed",
-      "modes": ["interloper", "misery"],
-      "random": {
-        "kind": "spots",
-        "group": "a17b28f3",
-        "of": 4,
-        "counts": {
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 4270,
-      "y": 3654
-    },
-    {
       "id": "bed-16-m681",
       "type": "bed",
       "name": "Bed",
@@ -336,13 +319,6 @@
       },
       "x": 3429,
       "y": 3494
-    },
-    {
-      "id": "bed-m150-m383",
-      "type": "bed",
-      "name": "Bed in a vehicle",
-      "x": 2209,
-      "y": 3129
     },
     {
       "id": "bed-m1126-301",
@@ -1078,37 +1054,6 @@
       "description": "2 of them here.",
       "x": 3410,
       "y": 3448
-    },
-    {
-      "id": "breakdown-574-m573",
-      "type": "breakdown",
-      "name": "Cardboard Box",
-      "description": "Gives 3 Tinder Plug.",
-      "x": 3414,
-      "y": 3445
-    },
-    {
-      "id": "breakdown-573-m573",
-      "type": "breakdown",
-      "name": "Metal Barrel",
-      "description": "6 of them here.",
-      "x": 3413,
-      "y": 3445
-    },
-    {
-      "id": "breakdown-573-m570",
-      "type": "breakdown",
-      "name": "Fire Barrel",
-      "x": 3413,
-      "y": 3439
-    },
-    {
-      "id": "breakdown-573-m568",
-      "type": "breakdown",
-      "name": "Pallet",
-      "description": "Gives 3 Reclaimed Wood. Needs a tool.",
-      "x": 3414,
-      "y": 3437
     },
     {
       "id": "breakdown-562-m566",
@@ -4637,22 +4582,6 @@
       "y": 3657
     },
     {
-      "id": "container-1086-m697",
-      "type": "container",
-      "name": "Hatch",
-      "loot": "vehicle-trunk-59df50",
-      "x": 4269,
-      "y": 3652
-    },
-    {
-      "id": "container-1088-m696",
-      "type": "container",
-      "name": "Hatch",
-      "loot": "vehicle-trunk-59df50",
-      "x": 4271,
-      "y": 3651
-    },
-    {
       "id": "container-20-m685",
       "type": "container",
       "name": "Backpack",
@@ -5095,14 +5024,6 @@
       "y": 3127
     },
     {
-      "id": "container-m150-m382",
-      "type": "container",
-      "name": "Glove Box",
-      "loot": "vehicle-glove-box-0d743e",
-      "x": 2209,
-      "y": 3127
-    },
-    {
       "id": "container-351-m371",
       "type": "container",
       "name": "Metal Container",
@@ -5525,6 +5446,26 @@
       "loot": "back-pack-e14252",
       "x": 2788,
       "y": 1233
+    },
+    {
+      "id": "container-201-762",
+      "type": "container",
+      "name": "Metal Container",
+      "random": {
+        "kind": "spots",
+        "group": "ae3c741c",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "loot": "metal-box-f44135",
+      "x": 2794,
+      "y": 1220
     },
     {
       "id": "container-204-774",
@@ -6648,15 +6589,6 @@
       "y": 510
     },
     {
-      "id": "fire-and-light-m335-m997",
-      "type": "fire-and-light",
-      "name": "Flares",
-      "description": "1 of: Flare, Marine Flare. Up to 2 of them here.",
-      "chance": 91,
-      "x": 1900,
-      "y": 4152
-    },
-    {
       "id": "fire-and-light-m209-m803",
       "type": "fire-and-light",
       "name": "Fire Starters",
@@ -6947,6 +6879,27 @@
       "y": 3500
     },
     {
+      "id": "fire-and-light-561-m576",
+      "type": "fire-and-light",
+      "name": "Flares",
+      "description": "1 of: Flare, Marine Flare, Torch. Up to 2 of them here.",
+      "random": {
+        "kind": "spots",
+        "group": "96cc5f8f",
+        "of": 6,
+        "counts": {
+          "pilgrim": 5,
+          "voyageur": 4,
+          "stalker": 3,
+          "interloper": 3,
+          "misery": 3
+        }
+      },
+      "chance": 91,
+      "x": 3393,
+      "y": 3450
+    },
+    {
       "id": "fire-and-light-560-m561",
       "type": "fire-and-light",
       "name": "Flares",
@@ -7182,6 +7135,15 @@
       "name": "Marine Flare",
       "x": 2145,
       "y": 3070
+    },
+    {
+      "id": "fire-and-light-260-m50",
+      "type": "fire-and-light",
+      "name": "Flares",
+      "description": "1 of: Flare, Marine Flare.",
+      "chance": 70,
+      "x": 2891,
+      "y": 2574
     },
     {
       "id": "fire-and-light-298-m3",
@@ -8122,15 +8084,6 @@
       },
       "x": 3485,
       "y": 3140
-    },
-    {
-      "id": "food-m150-m382",
-      "type": "food",
-      "name": "Truck Loot",
-      "description": "1 of: Antiseptic, Bandage, Beef Jerky, Cedar Firewood, Cloth, Driving Gloves, Flare, Newsprint Roll, Rifle Cartridge, Salty Crackers, Stacy's Grape Soda.",
-      "chance": 40,
-      "x": 2209,
-      "y": 3127
     },
     {
       "id": "food-353-m368",
@@ -9311,6 +9264,27 @@
       "chance": 75,
       "x": 2798,
       "y": 1246
+    },
+    {
+      "id": "medicine-201-763",
+      "type": "medicine",
+      "name": "First Aid",
+      "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+      "random": {
+        "kind": "spots",
+        "group": "ae3c741c",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        }
+      },
+      "chance": 75,
+      "x": 2794,
+      "y": 1219
     },
     {
       "id": "moose-732-m804",
@@ -15354,20 +15328,6 @@
       "y": 3497
     },
     {
-      "id": "supplies-544-m581",
-      "type": "supplies",
-      "name": "Car Battery",
-      "chance": {
-        "pilgrim": 60,
-        "voyageur": 54,
-        "stalker": 36,
-        "interloper": 6,
-        "misery": 6
-      },
-      "x": 3365,
-      "y": 3458
-    },
-    {
       "id": "supplies-543-m579",
       "type": "supplies",
       "name": "Crow Feather",
@@ -16105,20 +16065,6 @@
       },
       "x": 3494,
       "y": 3148
-    },
-    {
-      "id": "supplies-m151-m381",
-      "type": "supplies",
-      "name": "Car Battery",
-      "chance": {
-        "pilgrim": 60,
-        "voyageur": 54,
-        "stalker": 36,
-        "interloper": 6,
-        "misery": 6
-      },
-      "x": 2207,
-      "y": 3125
     },
     {
       "id": "supplies-m126-m376",
@@ -17793,26 +17739,6 @@
       "y": 2587
     },
     {
-      "id": "tool-258-m51",
-      "type": "tool",
-      "name": "Cooking Pot",
-      "random": {
-        "kind": "layouts",
-        "group": "5631f307",
-        "of": 3,
-        "counts": {
-          "pilgrim": 2,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
-      "x": 2889,
-      "y": 2575
-    },
-    {
       "id": "tool-254-m47",
       "type": "tool",
       "name": "Cooking Skillet",
@@ -18093,6 +18019,7 @@
       "id": "vehicle-m150-m383",
       "type": "vehicle",
       "name": "Truck",
+      "interior": "open-vehicle-m150-m383",
       "x": 2209,
       "y": 3129
     },
@@ -19375,6 +19302,14 @@
       "name": "Workbench",
       "x": 3293,
       "y": 1412
+    },
+    {
+      "id": "vehicle-1086-m696",
+      "type": "vehicle",
+      "name": "Crashed Plane",
+      "interior": "open-vehicle-1086-m696",
+      "x": 4268,
+      "y": 3649
     },
     {
       "id": "fishing-hut-m478-m667",

@@ -13,12 +13,54 @@
       "stairs": [],
       "markers": [
         {
+          "id": "bed-m8120-m2610",
+          "type": "bed",
+          "name": "Bed",
+          "x": 80,
+          "y": 166
+        },
+        {
+          "id": "clothing-m8119-m2616",
+          "type": "clothing",
+          "name": "Clothing",
+          "description": "1 of: Baseball Cap, Cardboard Matches, Cotton Scarf, Cotton Toque, Driving Gloves, Fishing Tackle, Fleece Mittens, Wool Toque.",
+          "chance": 35,
+          "x": 78,
+          "y": 200
+        },
+        {
           "id": "container-m8114-m2633",
           "type": "container",
           "name": "Trunk",
           "loot": "vehicle-trunk-a5447c",
           "x": 81,
           "y": 286
+        },
+        {
+          "id": "container-m8118-m2597",
+          "type": "container",
+          "name": "Glove Box",
+          "loot": "vehicle-glove-box-4e01f7",
+          "x": 107,
+          "y": 107
+        },
+        {
+          "id": "fire-and-light-m8117-m2596",
+          "type": "fire-and-light",
+          "name": "Fire and light",
+          "description": "1 of: Flare, Marine Flare.",
+          "chance": 20,
+          "x": 114,
+          "y": 105
+        },
+        {
+          "id": "food-m8124-m2599",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Candy Bar, Energy Bar, Granola Bar, Hook, Line, Revolver Cartridge, Rifle Cartridge, Wood Matches.",
+          "chance": 35,
+          "x": 76,
+          "y": 110
         },
         {
           "id": "food-m8116-m2595",
@@ -28,6 +70,42 @@
           "chance": 35,
           "x": 123,
           "y": 103
+        },
+        {
+          "id": "food-m8124-m2597",
+          "type": "food",
+          "name": "Mixed items",
+          "description": "1 of: Beef Jerky, Book, Can Opener, Cloth, Ketchup Chips, Military-Grade MRE, Newsprint Roll, Sewing Kit.",
+          "chance": 35,
+          "x": 83,
+          "y": 99
+        },
+        {
+          "id": "knife-m8121-m2598",
+          "type": "knife",
+          "name": "Hunting Knife",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "63ad3e31",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 2
+            }
+          },
+          "x": 92,
+          "y": 108
+        },
+        {
+          "id": "supplies-m8121-m2611",
+          "type": "supplies",
+          "name": "Supplies",
+          "description": "1 of: Book, Cloth, Cured Leather, Firelog, Flare, Newsprint, Newsprint Roll, Scrap Metal, Water Purification Tablets.",
+          "chance": 35,
+          "x": 75,
+          "y": 174
         },
         {
           "id": "supplies-m8132-m2587",
@@ -42,6 +120,22 @@
           },
           "x": 57,
           "y": 41
+        },
+        {
+          "id": "tool-m8119-m2610",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 89,
+          "y": 168
+        },
+        {
+          "id": "tool-m8119-m2597",
+          "type": "tool",
+          "name": "Spray Paint",
+          "chance": 10,
+          "x": 105,
+          "y": 107
         }
       ]
     }

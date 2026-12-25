@@ -37,20 +37,6 @@
       "y": 546
     },
     {
-      "id": "bed-m127-63",
-      "type": "bed",
-      "name": "Bed in a vehicle",
-      "x": 558,
-      "y": 651
-    },
-    {
-      "id": "bed-m116-94",
-      "type": "bed",
-      "name": "Bed in a vehicle",
-      "x": 584,
-      "y": 575
-    },
-    {
       "id": "wood-m128-58",
       "type": "branch",
       "name": "Branch",
@@ -643,6 +629,14 @@
       "y": 536
     },
     {
+      "id": "breakdown-m146-112",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 4 Reclaimed Wood.",
+      "x": 509,
+      "y": 530
+    },
+    {
       "id": "breakdown-m131-113",
       "type": "breakdown",
       "name": "Bed Frame",
@@ -677,6 +671,14 @@
       "description": "Gives 3 Reclaimed Wood. Needs a tool.",
       "x": 547,
       "y": 524
+    },
+    {
+      "id": "breakdown-m127-119",
+      "type": "breakdown",
+      "name": "Shelf",
+      "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+      "x": 558,
+      "y": 513
     },
     {
       "id": "breakdown-m120-122",
@@ -922,32 +924,6 @@
       },
       "x": 331,
       "y": 661
-    },
-    {
-      "id": "container-m126-64",
-      "type": "container",
-      "name": "Glove Box",
-      "loot": "vehicle-glove-box-4a1b78",
-      "x": 561,
-      "y": 650
-    },
-    {
-      "id": "container-m224-65",
-      "type": "container",
-      "name": "Glove Box",
-      "description": "Always holds: Baseball Cap.",
-      "loot": "vehicle-glove-box-4a1b78",
-      "x": 316,
-      "y": 649
-    },
-    {
-      "id": "container-m116-95",
-      "type": "container",
-      "name": "Glove Box",
-      "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
-      "loot": "vehicle-glove-box-4a1b78",
-      "x": 585,
-      "y": 572
     },
     {
       "id": "wood-m84-180",
@@ -1232,50 +1208,6 @@
       "y": 275
     },
     {
-      "id": "supplies-m126-64",
-      "type": "supplies",
-      "name": "Truck Loot",
-      "description": "1 of: Cloth, Newsprint, Newsprint Roll, Wood Matches.",
-      "chance": 50,
-      "x": 561,
-      "y": 650
-    },
-    {
-      "id": "supplies-m126-65",
-      "type": "supplies",
-      "name": "Car Battery",
-      "chance": {
-        "pilgrim": 60,
-        "voyageur": 54,
-        "stalker": 36,
-        "interloper": 6,
-        "misery": 6
-      },
-      "x": 561,
-      "y": 647
-    },
-    {
-      "id": "supplies-m116-95",
-      "type": "supplies",
-      "name": "Cloth",
-      "x": 585,
-      "y": 573
-    },
-    {
-      "id": "supplies-m117-96",
-      "type": "supplies",
-      "name": "Car Battery",
-      "chance": {
-        "pilgrim": 60,
-        "voyageur": 54,
-        "stalker": 36,
-        "interloper": 6,
-        "misery": 6
-      },
-      "x": 582,
-      "y": 570
-    },
-    {
       "id": "supplies-m235-171",
       "type": "supplies",
       "name": "Materials",
@@ -1314,40 +1246,6 @@
       "y": 664
     },
     {
-      "id": "tool-m126-65",
-      "type": "tool",
-      "name": "Spray Paint",
-      "chance": 40,
-      "x": 560,
-      "y": 649
-    },
-    {
-      "id": "tool-m116-92",
-      "type": "tool",
-      "name": "Hacksaw",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "spots",
-        "group": "325d1909",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        }
-      },
-      "x": 585,
-      "y": 580
-    },
-    {
-      "id": "tool-m117-95",
-      "type": "tool",
-      "name": "Spray Paint",
-      "chance": 40,
-      "x": 583,
-      "y": 572
-    },
-    {
       "id": "tool-m235-172",
       "type": "tool",
       "name": "Hacksaw",
@@ -1377,6 +1275,7 @@
       "id": "vehicle-m127-63",
       "type": "vehicle",
       "name": "Truck",
+      "interior": "open-vehicle-m127-63",
       "x": 558,
       "y": 651
     },
@@ -1400,6 +1299,7 @@
       "id": "vehicle-m116-94",
       "type": "vehicle",
       "name": "Truck",
+      "interior": "open-vehicle-m116-94",
       "x": 584,
       "y": 575
     },

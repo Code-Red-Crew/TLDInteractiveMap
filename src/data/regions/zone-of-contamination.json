@@ -1175,13 +1175,6 @@
       "y": 2503
     },
     {
-      "id": "bed-m199-m246",
-      "type": "bed",
-      "name": "Bed in a vehicle",
-      "x": 1307,
-      "y": 1664
-    },
-    {
       "id": "bed-m153-83",
       "type": "bed",
       "name": "Bed in a vehicle",
@@ -5903,6 +5896,14 @@
       "y": 727
     },
     {
+      "id": "breakdown-m306-319",
+      "type": "breakdown",
+      "name": "Cardboard Box",
+      "description": "Gives 3 Tinder Plug.",
+      "x": 1129,
+      "y": 725
+    },
+    {
       "id": "breakdown-m301-319",
       "type": "breakdown",
       "name": "Cardboard Box",
@@ -5932,6 +5933,14 @@
       "description": "Gives 2 Reclaimed Wood. Needs a tool.",
       "x": 1132,
       "y": 721
+    },
+    {
+      "id": "breakdown-m309-322",
+      "type": "breakdown",
+      "name": "Crate",
+      "description": "Gives 6 Reclaimed Wood.",
+      "x": 1123,
+      "y": 720
     },
     {
       "id": "breakdown-m306-322",
@@ -9765,25 +9774,6 @@
       "y": 2012
     },
     {
-      "id": "clothing-m196-m249",
-      "type": "clothing",
-      "name": "Chemical Boots",
-      "random": {
-        "kind": "spots",
-        "group": "551b27ec",
-        "of": 3,
-        "counts": {
-          "pilgrim": 2,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "x": 1312,
-      "y": 1669
-    },
-    {
       "id": "clothing-m42-3",
       "type": "clothing",
       "name": "Hardhat",
@@ -10445,20 +10435,6 @@
       },
       "x": 2380,
       "y": 314
-    },
-    {
-      "id": "collectible-m198-m249",
-      "type": "collectible",
-      "name": "Postcard",
-      "x": 1309,
-      "y": 1669
-    },
-    {
-      "id": "collectible-m506-665",
-      "type": "collectible",
-      "name": "Note",
-      "x": 797,
-      "y": 150
     },
     {
       "id": "container-340-m911",
@@ -12176,27 +12152,6 @@
       "y": 918
     },
     {
-      "id": "corpse-438-222",
-      "type": "corpse",
-      "name": "Corpse",
-      "random": {
-        "kind": "layouts",
-        "group": "76f564e4",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
-      "loot": "human-corpse-fb74bb",
-      "x": 2365,
-      "y": 886
-    },
-    {
       "id": "corpse-m413-256",
       "type": "corpse",
       "name": "Corpse",
@@ -13368,15 +13323,6 @@
       "chance": 70,
       "x": 1157,
       "y": 686
-    },
-    {
-      "id": "fire-and-light-m215-347",
-      "type": "fire-and-light",
-      "name": "Flares",
-      "description": "1 of: Flare, Marine Flare, Torch.",
-      "chance": 70,
-      "x": 1280,
-      "y": 678
     },
     {
       "id": "fire-and-light-m232-397",
@@ -23745,32 +23691,6 @@
       "y": 1404
     },
     {
-      "id": "supplies-m243-m88",
-      "type": "supplies",
-      "name": "Car Battery",
-      "random": {
-        "kind": "spots",
-        "group": "07f622af",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        }
-      },
-      "chance": {
-        "pilgrim": 60,
-        "voyageur": 54,
-        "stalker": 36,
-        "interloper": 6,
-        "misery": 6
-      },
-      "x": 1234,
-      "y": 1402
-    },
-    {
       "id": "supplies-m265-m81",
       "type": "supplies",
       "name": "Scrap Metal",
@@ -24671,7 +24591,7 @@
       "id": "supplies-471-182",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
       "random": {
         "kind": "layouts",
         "group": "3662453c",
@@ -24683,7 +24603,7 @@
           "interloper": 1,
           "misery": 1
         },
-        "in": 1
+        "in": 2
       },
       "x": 2421,
       "y": 953
@@ -24899,7 +24819,7 @@
       "id": "supplies-426-203",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 2 such spots here.",
       "random": {
         "kind": "spots",
         "group": "7c8d3888",
@@ -24978,20 +24898,7 @@
       "id": "supplies-438-222",
       "type": "supplies",
       "name": "Crow Feather",
-      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
-      "random": {
-        "kind": "layouts",
-        "group": "76f564e4",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1,
-          "interloper": 1,
-          "misery": 1
-        },
-        "in": 1
-      },
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 3 such spots here.",
       "x": 2365,
       "y": 886
     },
@@ -26457,6 +26364,14 @@
       "y": 696
     },
     {
+      "id": "supplies-m212-339",
+      "type": "supplies",
+      "name": "Crow Feather",
+      "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts. 3 such spots here.",
+      "x": 1284,
+      "y": 691
+    },
+    {
       "id": "supplies-m113-339",
       "type": "supplies",
       "name": "Wires",
@@ -27730,6 +27645,7 @@
       "id": "vehicle-m199-m246",
       "type": "vehicle",
       "name": "Truck",
+      "interior": "open-vehicle-m199-m246",
       "x": 1307,
       "y": 1664
     },
@@ -29563,6 +29479,46 @@
       },
       "x": 1323,
       "y": 767
+    },
+    {
+      "id": "wood-m286-340",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "random": {
+        "kind": "layouts",
+        "group": "8cc205c6",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        },
+        "in": 1
+      },
+      "x": 1162,
+      "y": 691
+    },
+    {
+      "id": "wood-m288-341",
+      "type": "wood",
+      "name": "Reclaimed Wood",
+      "random": {
+        "kind": "layouts",
+        "group": "8cc205c6",
+        "of": 4,
+        "counts": {
+          "pilgrim": 2,
+          "voyageur": 2,
+          "stalker": 2,
+          "interloper": 2,
+          "misery": 2
+        },
+        "in": 1
+      },
+      "x": 1158,
+      "y": 689
     },
     {
       "id": "wood-m283-349",

@@ -107,20 +107,6 @@
       "y": 1296
     },
     {
-      "id": "ammunition-1111-974",
-      "type": "ammunition",
-      "name": "Rifle Cartridge",
-      "description": "Up to 2 of them here.",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "chance": {
-        "pilgrim": 75,
-        "voyageur": 70,
-        "stalker": 51
-      },
-      "x": 2080,
-      "y": 1282
-    },
-    {
       "id": "ammunition-188-1536",
       "type": "ammunition",
       "name": "Revolver Ammunition",
@@ -1188,6 +1174,14 @@
       "description": "Gives 7 Stick.",
       "x": 507,
       "y": 2783
+    },
+    {
+      "id": "breakdown-466-65",
+      "type": "breakdown",
+      "name": "Scrub Brush",
+      "description": "Gives 7 Stick.",
+      "x": 1016,
+      "y": 2782
     },
     {
       "id": "breakdown-556-72",
@@ -11597,6 +11591,26 @@
       "y": 2892
     },
     {
+      "id": "coal-468-53",
+      "type": "coal",
+      "name": "Coal",
+      "random": {
+        "kind": "layouts",
+        "group": "2170af04",
+        "of": 14,
+        "counts": {
+          "pilgrim": 10,
+          "voyageur": 8,
+          "stalker": 7,
+          "interloper": 6,
+          "misery": 6
+        },
+        "in": 1
+      },
+      "x": 1019,
+      "y": 2801
+    },
+    {
       "id": "coal-497-224",
       "type": "coal",
       "name": "Coal",
@@ -11669,26 +11683,6 @@
       },
       "x": 2097,
       "y": 1270
-    },
-    {
-      "id": "coal-1137-988",
-      "type": "coal",
-      "name": "Coal",
-      "random": {
-        "kind": "layouts",
-        "group": "740d2564",
-        "of": 12,
-        "counts": {
-          "pilgrim": 8,
-          "voyageur": 6,
-          "stalker": 6,
-          "interloper": 5,
-          "misery": 5
-        },
-        "in": 1
-      },
-      "x": 2123,
-      "y": 1259
     },
     {
       "id": "coal-1122-988",
@@ -12104,26 +12098,6 @@
       "loot": "metal-box-00fbee",
       "x": 2092,
       "y": 1268
-    },
-    {
-      "id": "container-1137-987",
-      "type": "container",
-      "name": "First Aid Kit",
-      "modes": ["pilgrim", "voyageur", "stalker"],
-      "random": {
-        "kind": "spots",
-        "group": "97547ab0",
-        "of": 3,
-        "counts": {
-          "pilgrim": 1,
-          "voyageur": 1,
-          "stalker": 1
-        }
-      },
-      "chance": 75,
-      "loot": "first-aid-kit-35e2f6",
-      "x": 2124,
-      "y": 1260
     },
     {
       "id": "container-1148-998",
@@ -14402,20 +14376,6 @@
       "description": "Its screen works during an aurora.",
       "x": 1407,
       "y": 433
-    },
-    {
-      "id": "medicine-1138-988",
-      "type": "medicine",
-      "name": "Antiseptic",
-      "chance": {
-        "pilgrim": 50,
-        "voyageur": 45,
-        "stalker": 30,
-        "interloper": 5,
-        "misery": 5
-      },
-      "x": 2125,
-      "y": 1260
     },
     {
       "id": "medicine-1137-1008",
@@ -22324,25 +22284,6 @@
       "y": 2843
     },
     {
-      "id": "supplies-479-56",
-      "type": "supplies",
-      "name": "Scrap Metal",
-      "random": {
-        "kind": "spots",
-        "group": "12372f47",
-        "of": 15,
-        "counts": {
-          "pilgrim": 10,
-          "voyageur": 8,
-          "stalker": 8,
-          "interloper": 6,
-          "misery": 6
-        }
-      },
-      "x": 1038,
-      "y": 2797
-    },
-    {
       "id": "supplies-461-59",
       "type": "supplies",
       "name": "Scrap Metal",
@@ -22359,25 +22300,6 @@
         }
       },
       "x": 1009,
-      "y": 2792
-    },
-    {
-      "id": "supplies-465-59",
-      "type": "supplies",
-      "name": "Scrap Metal",
-      "random": {
-        "kind": "spots",
-        "group": "12372f47",
-        "of": 15,
-        "counts": {
-          "pilgrim": 10,
-          "voyageur": 8,
-          "stalker": 8,
-          "interloper": 6,
-          "misery": 6
-        }
-      },
-      "x": 1015,
       "y": 2792
     },
     {
@@ -25973,20 +25895,6 @@
       "y": 2825
     },
     {
-      "id": "wood-477-58",
-      "type": "wood",
-      "name": "Reclaimed Wood",
-      "chance": {
-        "pilgrim": 75,
-        "voyageur": 68,
-        "stalker": 45,
-        "interloper": 8,
-        "misery": 8
-      },
-      "x": 1034,
-      "y": 2793
-    },
-    {
       "id": "wood-493-224",
       "type": "wood",
       "name": "Reclaimed Wood",
@@ -26425,6 +26333,14 @@
       "interior": "open-building-283-1038",
       "x": 714,
       "y": 1176
+    },
+    {
+      "id": "vehicle-1138-995",
+      "type": "vehicle",
+      "name": "Wagon",
+      "interior": "open-vehicle-1138-995",
+      "x": 2126,
+      "y": 1247
     },
     {
       "id": "vehicle-1115-977",

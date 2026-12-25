@@ -387,6 +387,14 @@
           "y": 1571
         },
         {
+          "id": "container-m4475-m5755",
+          "type": "container",
+          "name": "Coal Bin",
+          "loot": "coal-bin-4c195d",
+          "x": 354,
+          "y": 1282
+        },
+        {
           "id": "container-m4451-m5688",
           "type": "container",
           "name": "Backpack",
@@ -398,8 +406,8 @@
           "id": "container-m4598-m5642",
           "type": "container",
           "name": "Locker",
-          "description": "3 of them here.",
-          "loot": "locker-8aa489",
+          "description": "2 of them here.",
+          "loot": "locker-649dc5",
           "x": 319,
           "y": 448
         },
@@ -410,6 +418,26 @@
           "loot": "locker-1f0162",
           "x": 330,
           "y": 408
+        },
+        {
+          "id": "corpse-m4482-m5749",
+          "type": "corpse",
+          "name": "Corpse",
+          "random": {
+            "kind": "spots",
+            "group": "2716193d",
+            "of": 6,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 3,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            }
+          },
+          "loot": "human-corpse-a1bb61",
+          "x": 351,
+          "y": 1238
         },
         {
           "id": "fire-and-light-m4323-m5904",
@@ -456,6 +484,29 @@
           },
           "x": 1434,
           "y": 1623
+        },
+        {
+          "id": "fire-and-light-m4480-m5748",
+          "type": "fire-and-light",
+          "name": "Cardboard Matches",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "spots",
+            "group": "372abf13",
+            "of": 19,
+            "counts": {
+              "pilgrim": 9,
+              "voyageur": 7,
+              "stalker": 5
+            }
+          },
+          "chance": {
+            "pilgrim": 29,
+            "voyageur": 23,
+            "stalker": 16
+          },
+          "x": 362,
+          "y": 1242
         },
         {
           "id": "fire-and-light-m4445-m5689",
@@ -512,7 +563,7 @@
           "id": "food-m4518-m5470",
           "type": "food",
           "name": "Tin of Sardines",
-          "description": "5 of them here.",
+          "description": "3 of them here.",
           "x": 1212,
           "y": 120
         },
@@ -520,7 +571,7 @@
           "id": "food-m4512-m5456",
           "type": "food",
           "name": "Tin of Sardines",
-          "description": "7 of them here.",
+          "description": "4 of them here.",
           "x": 1283,
           "y": 97
         },
@@ -528,7 +579,7 @@
           "id": "food-m4528-m5468",
           "type": "food",
           "name": "Tin of Sardines",
-          "description": "5 of them here.",
+          "description": "3 of them here.",
           "x": 1181,
           "y": 80
         },

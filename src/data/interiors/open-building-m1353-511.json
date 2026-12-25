@@ -7,7 +7,7 @@
       "kind": "ground",
       "plan": {
         "src": "interiors/open-building-m1353-511/ground.svg",
-        "width": 1568,
+        "width": 1571,
         "height": 1286
       },
       "stairs": [],
@@ -57,6 +57,27 @@
           "loot": "back-pack-vintage-2abc43",
           "x": 664,
           "y": 1091
+        },
+        {
+          "id": "container-m13589-5109",
+          "type": "container",
+          "name": "Island Backpack",
+          "random": {
+            "kind": "layouts",
+            "group": "e946ee90",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "loot": "back-pack-vintage-2abc43",
+          "x": 543,
+          "y": 701
         },
         {
           "id": "container-m13371-5160",
@@ -179,6 +200,25 @@
           "y": 1098
         },
         {
+          "id": "hatchet-m13588-5112",
+          "type": "hatchet",
+          "name": "Hatchet",
+          "modes": ["pilgrim", "voyageur", "stalker"],
+          "random": {
+            "kind": "layouts",
+            "group": "e946ee90",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1
+            },
+            "in": 1
+          },
+          "x": 542,
+          "y": 683
+        },
+        {
           "id": "hatchet-m13391-5118",
           "type": "hatchet",
           "name": "Hatchet",
@@ -252,6 +292,33 @@
           "y": 820
         },
         {
+          "id": "medicine-m13589-5184",
+          "type": "medicine",
+          "name": "Vintage Antiseptic",
+          "random": {
+            "kind": "layouts",
+            "group": "945f078c",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 1
+          },
+          "chance": {
+            "pilgrim": 75,
+            "voyageur": 68,
+            "stalker": 45,
+            "interloper": 8,
+            "misery": 8
+          },
+          "x": 440,
+          "y": 339
+        },
+        {
           "id": "supplies-m13548-4979",
           "type": "supplies",
           "name": "Scrap Metal",
@@ -306,6 +373,66 @@
           "name": "Tinder Plug",
           "x": 198,
           "y": 895
+        },
+        {
+          "id": "supplies-m13607-5104",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "478b692a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 463,
+          "y": 750
+        },
+        {
+          "id": "supplies-m13577-5131",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "478b692a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 570,
+          "y": 580
+        },
+        {
+          "id": "supplies-m13524-5132",
+          "type": "supplies",
+          "name": "Scrap Metal",
+          "random": {
+            "kind": "layouts",
+            "group": "478b692a",
+            "of": 6,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 2,
+              "misery": 2
+            },
+            "in": 1
+          },
+          "x": 825,
+          "y": 500
         },
         {
           "id": "wood-m13627-5024",
@@ -432,6 +559,67 @@
           "y": 802
         },
         {
+          "id": "wood-m13405-5074",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "75b383c1",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1476,
+          "y": 616
+        },
+        {
+          "id": "wood-m13467-5114",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "75b383c1",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1123,
+          "y": 507
+        },
+        {
+          "id": "wood-m13592-5199",
+          "type": "wood",
+          "name": "Firewood",
+          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood. 2 of them here.",
+          "random": {
+            "kind": "layouts",
+            "group": "d2d5f78e",
+            "of": 6,
+            "counts": {
+              "pilgrim": 3,
+              "voyageur": 3,
+              "stalker": 2,
+              "interloper": 1,
+              "misery": 1
+            },
+            "in": 2
+          },
+          "x": 404,
+          "y": 274
+        },
+        {
           "id": "wood-m13603-5238",
           "type": "wood",
           "name": "Reclaimed Wood",
@@ -450,6 +638,26 @@
           },
           "x": 299,
           "y": 101
+        },
+        {
+          "id": "wood-m13404-5196",
+          "type": "wood",
+          "name": "Reclaimed Wood",
+          "random": {
+            "kind": "layouts",
+            "group": "75b383c1",
+            "of": 7,
+            "counts": {
+              "pilgrim": 4,
+              "voyageur": 4,
+              "stalker": 3,
+              "interloper": 3,
+              "misery": 3
+            },
+            "in": 1
+          },
+          "x": 1313,
+          "y": 26
         }
       ]
     }

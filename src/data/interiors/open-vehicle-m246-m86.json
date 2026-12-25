@@ -8,7 +8,7 @@
       "plan": {
         "src": "interiors/open-vehicle-m246-m86/ground.svg",
         "width": 320,
-        "height": 467
+        "height": 465
       },
       "stairs": [],
       "markers": [
@@ -16,8 +16,8 @@
           "id": "bed-m2464-m864",
           "type": "bed",
           "name": "Bed",
-          "x": 145,
-          "y": 240
+          "x": 148,
+          "y": 238
         },
         {
           "id": "clothing-m2449-m886",
@@ -35,8 +35,8 @@
               "misery": 1
             }
           },
-          "x": 174,
-          "y": 369
+          "x": 179,
+          "y": 367
         },
         {
           "id": "container-m2435-m898",
@@ -56,8 +56,8 @@
           },
           "chance": 75,
           "loot": "first-aid-kit-bacf1d",
-          "x": 219,
-          "y": 450
+          "x": 226,
+          "y": 447
         },
         {
           "id": "food-m2455-m887",
@@ -65,8 +65,34 @@
           "name": "Snack bar",
           "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
           "chance": 75,
-          "x": 146,
-          "y": 361
+          "x": 151,
+          "y": 359
+        },
+        {
+          "id": "supplies-m2428-m881",
+          "type": "supplies",
+          "name": "Car Battery",
+          "random": {
+            "kind": "spots",
+            "group": "07f622af",
+            "of": 3,
+            "counts": {
+              "pilgrim": 1,
+              "voyageur": 1,
+              "stalker": 1,
+              "interloper": 1,
+              "misery": 1
+            }
+          },
+          "chance": {
+            "pilgrim": 60,
+            "voyageur": 54,
+            "stalker": 36,
+            "interloper": 6,
+            "misery": 6
+          },
+          "x": 286,
+          "y": 377
         },
         {
           "id": "tool-m2430-m893",
@@ -83,8 +109,8 @@
               "stalker": 1
             }
           },
-          "x": 253,
-          "y": 435
+          "x": 259,
+          "y": 432
         }
       ]
     }
