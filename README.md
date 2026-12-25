@@ -16,7 +16,8 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 - see all the spots where the game can put a random item
 - tick off what you have found, separately for each run
 - add your own markers, notes, routes and areas, and share them with a link
-- install the site and save the maps you choose for use without internet
+- open your own save of the game and see what is really there in your run; the file stays on your device
+- use it in 19 languages: all those of the game
 
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
 
@@ -33,17 +34,18 @@ npm ci
 npm run dev
 ```
 
-| Command             | What it does                            |
-| ------------------- | --------------------------------------- |
-| `npm run dev`       | Start the development server            |
-| `npm run build`     | Build the site into `dist/`             |
-| `npm run preview`   | Serve the built site locally            |
-| `npm test`          | Run the tests, including map data check |
-| `npm run test:e2e`  | Run the browser tests                   |
-| `npm run lint`      | Run ESLint                              |
-| `npm run typecheck` | Run the TypeScript compiler             |
-| `npm run format`    | Format all files with Prettier          |
-| `npm run icons`     | Draw the app icons again                |
+| Command                  | What it does                            |
+| ------------------------ | --------------------------------------- |
+| `npm run dev`            | Start the development server            |
+| `npm run build`          | Build the site into `dist/`             |
+| `npm run preview`        | Serve the built site locally            |
+| `npm test`               | Run the tests, including map data check |
+| `npm run test:e2e`       | Run the browser tests                   |
+| `npm run lint`           | Run ESLint                              |
+| `npm run typecheck`      | Run the TypeScript compiler             |
+| `npm run format`         | Format all files with Prettier          |
+| `npm run icons`          | Draw the app icons again                |
+| `npm run social-preview` | Draw the link preview image again       |
 
 The browser tests need a one-time download: `npx playwright install chromium`.
 
@@ -60,10 +62,12 @@ src/constants/        Fixed values: colours, zoom limits, defaults
 src/data/             Data schema and loader
 src/data/regions/     One JSON file per region
 src/data/interiors/   One JSON file per building interior
+src/data/names/       Names of places and things, one file per language
+src/data/saveLinks/   What connects the markers with a save of the game
 src/enums/            Enums, one per file
 src/hooks/            Stateful logic
 src/styles/           CSS
-src/text_resources/   User-facing text, one file per language
+src/text_resources/   User-facing text: English, and the words of the other languages
 src/types/            Shared TypeScript types
 src/utils/            Pure helper functions
 ```
@@ -77,9 +81,11 @@ The site can be put on the home screen of a phone like an app (`public/manifest.
 The markers of the regions, the interiors and their plans are generated. Do not edit these files by hand, because the next update overwrites them:
 
 - `markers` and `places` in `src/data/regions/*.json`
+- the map images: `public/maps/<region-id>.webp` and `public/maps/<region-id>/`
 - `src/data/world.json`, `public/world.webp` and `public/world-small.webp`, the world map
 - `src/data/interiors/`
-- `src/data/loot.json`
+- `src/data/loot.json`, `src/data/itemNames.json` and `src/data/saveLinks/`
+- `src/data/names/`, the names in other languages
 - `public/interiors/`
 
 If a marker is missing or wrong, open an issue with the "Marker correction" form.
@@ -102,10 +108,12 @@ To add markers by hand to a new region, use the placement tool. Run `npm run dev
 
 If a marker exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
 
+What the map tells about a marker is in its `facts`, as data and not as a sentence: `src/data/factSchema.ts` lists the kinds, and each language has its own words for them.
+
 ### Adding a marker type to the legend
 
 1. Add the type to `src/enums/MarkerType.ts`. The legend follows the order of this file.
-2. Run `npm run typecheck`. It lists what is still missing: the group in `src/constants/markers.ts`, the icon in `src/constants/typeIcons.ts` and the label in `src/text_resources/en.ts`.
+2. Run `npm run typecheck`. It lists what is still missing: the group in `src/constants/markers.ts`, the icon in `src/constants/typeIcons.ts` and the label in `src/text_resources/en.ts`. The label in the other languages goes into `types` in `src/text_resources/words/*.json`; `npm test` lists those that lack it.
 3. Draw the icon yourself, as a line on a 24 by 24 grid. Do not copy artwork from the game.
 
 The legend only lists types that have markers in the open region. Never rename or remove a published type or marker id, because players' saved data refers to them.
@@ -117,6 +125,21 @@ A marker with an `interior` can be opened: its value is the id of a file in `src
 The game gives some prepper caches another inside in each run. Their markers have `layouts` instead: every inside that they can have, with its chance in each difficulty.
 
 An interior lists its floors from the top down, each with a plan from `public/interiors/`, the stairs to other floors and the markers on it. The plans of vehicles come from the drawings in `design/vehicles/`.
+
+## Languages
+
+The site follows the language of the browser, and players can choose another one. English is the source; a player only downloads the language they use.
+
+- `src/text_resources/en.ts` has the English texts.
+- `src/text_resources/words/<language>.json` has the words of every other language, without code. Values stand in braces, such as `{name}`. `src/text_resources/createTexts.ts` makes the texts from them.
+- `src/data/names/<language>.json` says what the places and things on the maps are called. It is generated: most names are the game's own translations.
+- `src/text_resources/mapNames/<language>.json` has the names that the game does not translate. After a change, `src/data/names/` has to be made again.
+
+A new text goes into `en.ts` and into every file in `words/`, and into `createTexts.ts` if it takes values. `npm test` fails when a language lacks a text, a value or a name. To correct a translation, change it in `words/` or `mapNames/`.
+
+The names cannot be put in another grammatical case, so keep them apart from the sentence: after a colon or in quotation marks.
+
+The legal notice (`legal.ts`) and the pages for search engines (`pages.ts`) are only in English.
 
 ## License
 
