@@ -5,7 +5,7 @@ import { TYPE_GROUPS } from '../src/constants/markers';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
-import { choose, runSelect } from './choose';
+import { choose, runSelect, openNewRun } from './choose';
 import { expect, test } from './fixtures';
 import { clickMap } from './mapActions';
 import { expectMarkers } from './markers';
@@ -48,7 +48,7 @@ async function addMarker(page: Page, name: string, { note = '', inAllRuns = fals
 async function startNewRun(page: Page) {
   await openSidebar(page);
   await page.getByRole('button', { name: text.runs.manage }).click();
-  const form = page.getByRole('group', { name: text.runs.newRun });
+  const form = await openNewRun(page);
   await form.getByLabel(text.runs.name).fill('Second');
   await choose(form.getByLabel(text.sidebar.mode), text.sidebar.allModes);
   await form.getByRole('button', { name: text.runs.create }).click();

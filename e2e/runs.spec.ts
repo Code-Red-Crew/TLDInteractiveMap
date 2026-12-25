@@ -5,7 +5,7 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
-import { choose, runSelect } from './choose';
+import { choose, openNewRun, runSelect } from './choose';
 import { expect, test } from './fixtures';
 import { modeTab } from './mapActions';
 import { openSidebar } from './sidebar';
@@ -24,7 +24,7 @@ async function openRuns(page: Page) {
 
 async function createRun(page: Page, name: string, mode: string) {
   await openRuns(page);
-  const form = dialog(page).getByRole('group', { name: text.runs.newRun });
+  const form = await openNewRun(page);
   await form.getByLabel(text.runs.name).fill(name);
   await choose(form.getByLabel(text.sidebar.mode), mode);
   await form.getByRole('button', { name: text.runs.create }).click();
@@ -62,14 +62,65 @@ test('changing the difficulty changes only the current run', async ({ page }) =>
   await expect(modeTab(page, SurvivalMode.Pilgrim)).toBeChecked();
 });
 
-test('renames a run, but never to an empty name', async ({ page }) => {
+/** The card of a run in the dialog. */
+const card = (page: Page, name: string) =>
+  dialog(page).getByRole('listitem').filter({ hasText: name });
+
+test('a run is edited on its card, and only changes when it is saved', async ({ page }) => {
+  const edit = (name: string) =>
+    dialog(page)
+      .getByRole('button', { name: text.runs.editNamed(name) })
+      .click();
+  const name = dialog(page).getByLabel(text.runs.name);
+  const save = dialog(page).getByRole('button', { name: text.runs.save, exact: true });
   await openRuns(page);
-  const name = dialog(page).getByRole('listitem').getByLabel(text.runs.name);
-  await name.fill('Winter');
+  await edit(text.runs.firstName);
+  await name.fill('Autumn');
+  await dialog(page).getByRole('button', { name: text.runs.cancel, exact: true }).click();
+  await expect(card(page, text.runs.firstName)).toBeVisible();
+
+  await edit(text.runs.firstName);
   await name.fill('  ');
+  await expect(save).toBeDisabled();
+  await name.fill('Winter');
+  await choose(dialog(page).getByLabel(text.sidebar.mode), text.modes[SurvivalMode.Interloper]);
+  await save.click();
+  await expect(card(page, 'Winter')).toContainText(text.modes[SurvivalMode.Interloper]);
   await page.keyboard.press('Escape');
-  await expect(dialog(page)).toBeHidden();
   await expect(runSelect(page)).toHaveText('Winter');
+  await expect(modeTab(page, SurvivalMode.Interloper)).toBeChecked();
+});
+
+test('shows which run is open, and opens another one', async ({ page }) => {
+  await createRun(page, 'Second', text.sidebar.allModes);
+  await openRuns(page);
+  await expect(card(page, 'Second')).toContainText(text.runs.current);
+  await expect(card(page, text.runs.firstName)).not.toContainText(text.runs.current);
+  await dialog(page)
+    .getByRole('button', { name: text.runs.openNamed(text.runs.firstName) })
+    .click();
+  await expect(dialog(page)).toBeHidden();
+  await expect(runSelect(page)).toHaveText(text.runs.firstName);
+});
+
+test('the map can be explored apart from the runs', async ({ page }) => {
+  await markFound(page, 'deer-clearing');
+  await openSidebar(page);
+  await modeTab(page, SurvivalMode.Interloper).check();
+  await choose(runSelect(page), text.explore.name);
+  await expect(foundCount(page, 0)).toBeAttached();
+  await expect(modeTab(page, ALL_MODES)).toBeChecked();
+
+  // It is not one of the runs to edit or delete, and there is only one.
+  await openRuns(page);
+  await expect(card(page, text.explore.name)).toContainText(text.runs.current);
+  await expect(card(page, text.explore.name).getByRole('button')).toHaveCount(0);
+  await expect(dialog(page).getByRole('listitem')).toHaveCount(2);
+  await dialog(page)
+    .getByRole('button', { name: text.runs.openNamed(text.runs.firstName) })
+    .click();
+  await expect(modeTab(page, SurvivalMode.Interloper)).toBeChecked();
+  await expect(foundCount(page, 1, total - 1)).toBeAttached();
 });
 
 test('a late report about a closed dialog does not close an open one', async ({ page }) => {
@@ -85,23 +136,27 @@ test('a late report about a closed dialog does not close an open one', async ({ 
   await openRuns(page);
 });
 
-test('deletes a run after confirmation, but not the last one', async ({ page }) => {
-  await openRuns(page);
-  const deleteRun = (name: string) =>
-    dialog(page).getByRole('button', { name: text.runs.deleteNamed(name) });
-  await expect(deleteRun(text.runs.firstName)).toBeDisabled();
-  await page.keyboard.press('Escape');
+test('deletes a run after a question, and starts afresh after the last one', async ({ page }) => {
+  const askToDelete = (name: string) =>
+    dialog(page)
+      .getByRole('button', { name: text.runs.deleteNamed(name) })
+      .click();
+  const answer = (name: string) => dialog(page).getByRole('button', { name, exact: true }).click();
+  await markFound(page, 'deer-clearing');
   await createRun(page, 'Second', text.sidebar.allModes);
   await openRuns(page);
+  await askToDelete('Second');
+  await answer(text.runs.keep);
+  await expect(card(page, 'Second')).toBeVisible();
+  await askToDelete('Second');
+  await answer(text.runs.confirm);
+  await expect(card(page, 'Second')).toHaveCount(0);
 
-  page.once('dialog', (question) => question.dismiss());
-  await deleteRun('Second').click();
-  await expect(dialog(page).getByRole('listitem')).toHaveCount(2);
-
-  page.once('dialog', (question) => question.accept());
-  await deleteRun('Second').click();
-  await expect(dialog(page).getByRole('listitem')).toHaveCount(1);
-  await expect(deleteRun(text.runs.firstName)).toBeDisabled();
+  await askToDelete(text.runs.firstName);
+  await answer(text.runs.confirm);
+  await expect(card(page, text.runs.firstName)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(foundCount(page, 0)).toBeAttached();
 });
 
 test.describe('progress saved before there were runs', () => {

@@ -1,45 +1,83 @@
 import { useState } from 'react';
 import { ALL_MODES } from '../../constants/modes';
-import { MAX_RUN_NAME_LENGTH } from '../../constants/runs';
 import type { Run } from '../../data/progress';
+import { RunItemView } from '../../enums/RunItemView';
 import { text } from '../../text_resources';
+import type { ModeFilter } from '../../types/filters';
 import { Button } from '../ui/Button';
-import { TextField } from '../ui/TextField';
+import { RunForm } from './RunForm';
 
 interface RunItemProps {
   run: Run;
-  canDelete: boolean;
-  onRename: (name: string) => void;
+  /** The player is in it. */
+  isCurrent: boolean;
+  onOpen: () => void;
+  onChange: (name: string, mode: ModeFilter) => void;
   onDelete: () => void;
 }
 
-export function RunItem({ run, canDelete, onRename, onDelete }: RunItemProps) {
-  // May be empty while typing. The run keeps its last usable name until then.
-  const [name, setName] = useState(run.name);
+/** The card of a run: what it is, and what can be done with it. */
+export function RunItem({ run, isCurrent, onOpen, onChange, onDelete }: RunItemProps) {
+  const [view, setView] = useState(RunItemView.Summary);
+  const showSummary = () => setView(RunItemView.Summary);
   const mode = run.mode === ALL_MODES ? text.sidebar.allModes : text.modes[run.mode];
   const foundCount = Object.values(run.found).flat().length;
 
-  const rename = (value: string) => {
-    setName(value);
-    if (value.trim()) onRename(value.trim());
-  };
-
-  const confirmDelete = () => {
-    if (window.confirm(text.runs.confirmDelete(run.name))) onDelete();
-  };
+  if (view === RunItemView.Editing) {
+    return (
+      <li>
+        <RunForm
+          title={text.runs.editNamed(run.name)}
+          start={run}
+          saveLabel={text.runs.save}
+          onSave={(name, newMode) => {
+            onChange(name, newMode);
+            showSummary();
+          }}
+          onCancel={showSummary}
+        />
+      </li>
+    );
+  }
 
   return (
-    <li>
-      <TextField
-        label={text.runs.name}
-        value={name}
-        maxLength={MAX_RUN_NAME_LENGTH}
-        onChange={rename}
-      />
-      <Button disabled={!canDelete} label={text.runs.deleteNamed(run.name)} onClick={confirmDelete}>
-        {text.runs.delete}
-      </Button>
-      <p>{text.runs.summary(mode, foundCount)}</p>
+    <li aria-current={isCurrent || undefined}>
+      <h3>
+        {run.name}
+        {isCurrent && <span className="run-current">{text.runs.current}</span>}
+      </h3>
+      <p>{text.runs.summary(mode, foundCount, run.saveSeed !== undefined)}</p>
+      {view === RunItemView.Deleting ? (
+        <div role="alert" className="run-question">
+          <p>{text.runs.confirmDelete(run.name)}</p>
+          <div className="button-row">
+            <Button isPrimary onClick={onDelete}>
+              {text.runs.confirm}
+            </Button>
+            <Button onClick={showSummary}>{text.runs.keep}</Button>
+          </div>
+        </div>
+      ) : (
+        <div className="button-row">
+          {!isCurrent && (
+            <Button isPrimary label={text.runs.openNamed(run.name)} onClick={onOpen}>
+              {text.runs.open}
+            </Button>
+          )}
+          <Button
+            label={text.runs.editNamed(run.name)}
+            onClick={() => setView(RunItemView.Editing)}
+          >
+            {text.runs.edit}
+          </Button>
+          <Button
+            label={text.runs.deleteNamed(run.name)}
+            onClick={() => setView(RunItemView.Deleting)}
+          >
+            {text.runs.delete}
+          </Button>
+        </div>
+      )}
     </li>
   );
 }

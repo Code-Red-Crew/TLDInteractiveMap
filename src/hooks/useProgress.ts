@@ -32,7 +32,7 @@ import {
   withImportedRuns,
 } from '../utils/progressFile';
 import { ownMarkers, withNote } from '../utils/ownMarkers';
-import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
+import { activeRun, withoutRun, withRun, withRunChanged, withRunSelected } from '../utils/runs';
 import { unusedName } from '../utils/unusedName';
 import { withShare } from '../utils/withShare';
 import { createStoredValue } from './createStoredValue';
@@ -131,13 +131,15 @@ const actions = {
     });
   },
   selectRun(runId: string) {
-    stored.update((progress) => ({ ...progress, activeRunId: runId }));
+    stored.update((progress) => withRunSelected(progress, runId, text.explore.name));
   },
   changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode'>>) {
     stored.update((progress) => withRunChanged(progress, runId, () => changes));
   },
   deleteRun(runId: string) {
-    stored.update((progress) => withoutRun(progress, runId));
+    stored.update((progress) =>
+      withoutRun(progress, runId, createRun(text.runs.firstName, ALL_MODES)),
+    );
   },
   exportRuns() {
     downloadText(progressFileName(new Date()), progressFileText(stored.get()));

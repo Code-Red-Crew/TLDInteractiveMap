@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
-import { choose, runSelect } from './choose';
+import { choose, openNewRun, runSelect } from './choose';
 import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
@@ -24,14 +24,15 @@ test('the buttons on the map are the same size and in one column', async ({ page
   for (const box of others) expect(box).toEqual(first);
 });
 
-test('the short buttons of a dialog are the same size and in one column', async ({ page }) => {
+test('the buttons of a run are the same size', async ({ page }) => {
   await openSidebar(page);
   await page.getByRole('button', { name: text.runs.manage }).click();
   const dialog = page.getByRole('dialog', { name: text.runs.dialogTitle });
-  const [close] = await boxes(dialog.getByRole('button', { name: text.runs.close }));
+  const [edit] = await boxes(dialog.getByText(text.runs.edit, { exact: true }));
   const [remove] = await boxes(dialog.getByText(text.runs.delete, { exact: true }));
-  expect(close).toBeDefined();
-  expect(remove).toEqual(close);
+  expect(edit).toBeDefined();
+  expect(remove?.width).toBe(edit?.width);
+  expect(remove?.height).toBe(edit?.height);
 });
 
 test('every row of the legend ends at the same edge', async ({ page }) => {
@@ -46,7 +47,7 @@ test('every row of the legend ends at the same edge', async ({ page }) => {
 test('a list opens in the look of the site, and choosing from it works', async ({ page }) => {
   await openSidebar(page);
   await page.getByRole('button', { name: text.runs.manage }).click();
-  const form = page.getByRole('group', { name: text.runs.newRun });
+  const form = await openNewRun(page);
   const mode = form.getByLabel(text.sidebar.mode);
   const [name] = await boxes(form.getByLabel(text.runs.name));
   expect(await boxes(mode)).toEqual([name]);
@@ -59,6 +60,7 @@ test('a list can be used with the keyboard, and Escape closes only the list', as
   await openSidebar(page);
   await page.getByRole('button', { name: text.runs.manage }).click();
   const dialog = page.getByRole('dialog', { name: text.runs.dialogTitle });
+  await openNewRun(page);
   const mode = dialog.getByLabel(text.sidebar.mode);
   const list = page.getByRole('listbox', { name: text.sidebar.mode });
 

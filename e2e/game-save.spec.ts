@@ -413,7 +413,8 @@ test('the run that a save was opened in before is called after it', async ({ pag
   await expect(runSelect(page)).toContainText('Long winter');
   await expect(page.getByText(text.runs.mode(text.modes[SurvivalMode.Stalker]))).toBeVisible();
   await runSelect(page).click();
-  await expect(page.getByRole('option')).toHaveCount(1);
+  // And the one for exploring.
+  await expect(page.getByRole('option')).toHaveCount(2);
 });
 
 test('asks where a save goes that has a run already', async ({ page }) => {
