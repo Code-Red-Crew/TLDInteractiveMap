@@ -174,6 +174,13 @@ test('a spot of one of several items tells which one lies there', () => {
   expect(spotsIn({}, links).get('spot')?.state).toBe(SpotState.Gone);
 });
 
+test('an item behind a closed door is there', () => {
+  const links = { key: [{ item: ['Key', 1, 2] }] } satisfies MarkerLinks;
+  const key = { name: 'Key', x: 1, z: 2 };
+  expect(spotsIn({ closedItems: [key] }, links).get('key')?.state).toBe(SpotState.Here);
+  expect(spotsIn({}, links).get('key')?.state).toBe(SpotState.Gone);
+});
+
 test('buildings that share a plan are told apart by their doors', () => {
   const save = openGameSave(
     sampleSave({

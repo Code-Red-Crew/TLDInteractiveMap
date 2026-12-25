@@ -21,6 +21,8 @@ interface SampleScene {
     isActive?: boolean;
   }[];
   items?: readonly { name: string; x: number; z: number; wasTaken?: boolean }[];
+  /** Items behind something closed, such as a locker door. */
+  closedItems?: readonly { name: string; x: number; z: number }[];
   picks?: readonly { group: string; name: string; x?: number; z?: number }[];
   plants?: readonly { id: string; isHarvested?: boolean }[];
   /** Limbs, furniture and so on. What was scattered has no id, but lies at `x`. */
@@ -50,9 +52,20 @@ interface SampleSave extends SampleScene {
 const jsonList = (values: readonly unknown[]) =>
   JSON.stringify({ strings: values.map((value) => JSON.stringify(value)) });
 
+const looseItems = (items: NonNullable<SampleScene['items']>) => ({
+  m_SerializedItems: items.map((item) => ({
+    m_PrefabName: `GEAR_${item.name}`,
+    m_SearializedGear: JSON.stringify({
+      m_Position: [item.x, 0, item.z],
+      ...(item.wasTaken && { m_BeenInPlayerInventoryProxy: true }),
+    }),
+  })),
+});
+
 function packedScene({
   containers = [],
   items = [],
+  closedItems = [],
   picks = [],
   plants = [],
   breakDowns = [],
@@ -72,15 +85,10 @@ function packedScene({
         }),
       })),
     }),
-    m_GearManagerSerialized: JSON.stringify({
-      m_SerializedItems: items.map((item) => ({
-        m_PrefabName: `GEAR_${item.name}`,
-        m_SearializedGear: JSON.stringify({
-          m_Position: [item.x, 0, item.z],
-          ...(item.wasTaken && { m_BeenInPlayerInventoryProxy: true }),
-        }),
-      })),
-    }),
+    m_GearManagerSerialized: JSON.stringify(looseItems(items)),
+    m_GearItemInteractabilityControlSerialized: JSON.stringify([
+      { m_GearSaveList: looseItems(closedItems) },
+    ]),
     m_LoadSceneTriggersSerialized: jsonList(
       Object.entries(doors).map(([m_GameGuid, m_GUID]) => ({ m_GameGuid, m_GUID })),
     ),
