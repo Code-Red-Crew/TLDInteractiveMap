@@ -6,6 +6,7 @@ import type { Run } from '../data/progress';
 import type { SaveLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import { SaveProblem } from '../enums/SaveProblem';
+import { text } from '../text_resources';
 import type { GameSave, SavedRegion, SavedSpots } from '../types/gameSave';
 import type { SaveSource } from '../types/saveSource';
 import { useSaveLinks } from './useSaveLinks';
@@ -127,7 +128,7 @@ interface RunsOfSaves {
   /** Makes a run for the save, makes it the active one and returns its id. */
   addRunOfSave: (save: GameSave) => string;
   selectRun: (runId: string) => void;
-  changeRun: (runId: string, changes: Pick<Run, 'saveSeed'>) => void;
+  linkRun: (runId: string, save: GameSave) => void;
   markFound: (markerIds: readonly string[]) => void;
 }
 
@@ -146,7 +147,7 @@ export function useGameSave(
   markers: readonly Marker[],
   interiors: ReadonlyMap<string, Interior>,
   saveLinksSrc: string | undefined,
-  { runs, run, addRunOfSave, selectRun, changeRun, markFound }: RunsOfSaves,
+  { runs, run, addRunOfSave, selectRun, linkRun, markFound }: RunsOfSaves,
 ) {
   const [allOpened, setAllOpened] = useState(openedByRun);
   const [asked, setAsked] = useState<AskedSave>();
@@ -204,11 +205,11 @@ export function useGameSave(
       });
   }, [runId, show]);
 
-  const isLinked = run.saveSeed !== undefined;
+  const isLinked = run.saveSeed !== undefined && run.name !== text.runs.firstName;
   useEffect(() => {
     // Its save was opened before runs were linked to saves. This also stores the first run, which has no lasting id before.
-    if (save && !isLinked) changeRun(runId, { saveSeed: save.seed });
-  }, [save, isLinked, runId, changeRun]);
+    if (save && !isLinked) linkRun(runId, save);
+  }, [save, isLinked, runId, linkRun]);
 
   useEffect(() => {
     if (!opened?.source?.isLive) return;

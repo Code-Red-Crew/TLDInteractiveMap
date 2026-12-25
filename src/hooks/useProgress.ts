@@ -120,10 +120,24 @@ const actions = {
     stored.update((progress) => withRun(progress, run));
     return run.id;
   },
+  /** Says that the run is for this save. One that the player did not name yet is called after it. */
+  linkRun(runId: string, { name, mode, seed }: Pick<GameSave, 'name' | 'mode' | 'seed'>) {
+    stored.update((progress) => {
+      const names = new Set(progress.runs.map((run) => run.name));
+      return withRunChanged(progress, runId, (run) => ({
+        saveSeed: seed,
+        ...(name &&
+          run.name === text.runs.firstName && {
+            name: unusedName(name, names),
+            mode: run.mode === ALL_MODES ? (mode ?? ALL_MODES) : run.mode,
+          }),
+      }));
+    });
+  },
   selectRun(runId: string) {
     stored.update((progress) => ({ ...progress, activeRunId: runId }));
   },
-  changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode' | 'saveSeed'>>) {
+  changeRun(runId: string, changes: Partial<Pick<Run, 'name' | 'mode'>>) {
     stored.update((progress) => withRunChanged(progress, runId, () => changes));
   },
   deleteRun(runId: string) {
