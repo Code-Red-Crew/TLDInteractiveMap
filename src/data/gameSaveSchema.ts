@@ -54,6 +54,13 @@ const looseItemSchema = z.object({
   m_BeenInPlayerInventoryProxy: z.boolean().default(false),
 });
 
+/** Items that lie around. */
+const looseItemsSchema = z.object({
+  m_SerializedItems: z
+    .array(z.object({ m_PrefabName: z.string(), m_SearializedGear: jsonText(looseItemSchema) }))
+    .default([]),
+});
+
 /** A list of things that the game writes one by one as JSON. */
 const jsonList = <T extends z.ZodType>(schema: T) =>
   jsonText(z.object({ strings: z.array(jsonText(schema)).default([]) })).default({ strings: [] });
@@ -72,13 +79,11 @@ export const savedSceneSchema = z.object({
         .default([]),
     }),
   ),
-  m_GearManagerSerialized: jsonText(
-    z.object({
-      m_SerializedItems: z
-        .array(z.object({ m_PrefabName: z.string(), m_SearializedGear: jsonText(looseItemSchema) }))
-        .default([]),
-    }),
-  ),
+  m_GearManagerSerialized: jsonText(looseItemsSchema),
+  /** Items behind something closed, such as a locker door. They are not among the other ones until it is opened. */
+  m_GearItemInteractabilityControlSerialized: jsonText(
+    z.array(z.object({ m_GearSaveList: looseItemsSchema })),
+  ).default([]),
   m_LoadSceneTriggersSerialized: jsonList(
     z.object({ m_GUID: z.string().default(''), m_GameGuid: z.string().default('') }),
   ),

@@ -170,6 +170,10 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
   }
 
   const scattered = scatteredThings(saved);
+  const looseItems = [
+    saved.m_GearManagerSerialized,
+    ...saved.m_GearItemInteractabilityControlSerialized.map((closed) => closed.m_GearSaveList),
+  ].flatMap((list) => list.m_SerializedItems);
   return {
     containers: new Map(
       saved.m_ContainerManagerSerialized.m_SerializedContainers.map((one) => {
@@ -188,7 +192,7 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
         ];
       }),
     ),
-    items: saved.m_GearManagerSerialized.m_SerializedItems.flatMap((item) => {
+    items: looseItems.flatMap((item) => {
       const { m_Position, m_BeenInPlayerInventoryProxy: wasTaken } = item.m_SearializedGear;
       const [x, , z] = m_Position;
       return wasTaken ? [] : [{ name: itemName(item.m_PrefabName), x, z }];
