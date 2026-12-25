@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest';
-import { withMarkerToggled, withoutBuilding, withoutRegion } from './foundMarkers';
+import {
+  withMarkersFound,
+  withMarkerToggled,
+  withoutBuilding,
+  withoutRegion,
+} from './foundMarkers';
 
 test('marks and unmarks a marker without touching other regions', () => {
   const start = { lake: ['cabin'] };
@@ -8,6 +13,13 @@ test('marks and unmarks a marker without touching other regions', () => {
   expect(marked).toEqual({ lake: ['cabin'], valley: ['cabin'] });
   expect(withMarkerToggled(marked, 'lake', 'cabin')).toEqual({ lake: [], valley: ['cabin'] });
   expect(start).toEqual({ lake: ['cabin'] });
+});
+
+test('marks several markers, and those that were found already only once', () => {
+  expect(withMarkersFound({ lake: ['cabin'] }, 'lake', ['cabin', 'cabin/stove'])).toEqual({
+    lake: ['cabin', 'cabin/stove'],
+  });
+  expect(withMarkersFound({}, 'valley', ['cave'])).toEqual({ valley: ['cave'] });
 });
 
 test('resets only the given region', () => {

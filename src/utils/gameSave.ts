@@ -141,15 +141,16 @@ export function openGameSave(file: Uint8Array): GameSave {
   } = unpackJson(file, saveFileSchema);
   const global = scenes.global;
   if (global === undefined) throw new Error('The save has no global data');
-  const { m_CurrentModeType: played } = unpackJson(
-    fromBase64(global),
-    savedGlobalSchema,
-  ).m_ExperienceModeManagerSerialized;
+  const {
+    m_ExperienceModeManagerSerialized: { m_CurrentModeType: played },
+    m_GameManagerSerialized: game,
+  } = unpackJson(fromBase64(global), savedGlobalSchema);
   const mode = Object.values(SurvivalMode).find((one) => one === played.toLowerCase());
   const savedAt = new Date(written.replace(' ', 'T'));
   return {
     name,
     savedAt: Number.isNaN(savedAt.getTime()) ? undefined : savedAt,
+    seed: game?.m_SceneTransitionDataSerialized?.m_GameRandomSeed,
     mode,
     insides: insidesOfRun(scenes[SAVED_RUN]),
     scenes,

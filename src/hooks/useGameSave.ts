@@ -13,6 +13,7 @@ import { openGameSave, readSavedBuilding, readSavedScene } from '../utils/gameSa
 import { sameBytes } from '../utils/sameBytes';
 import { savedLayouts, withSavedLayouts, type SavedLayouts } from '../utils/savedLayouts';
 import { savedSpots } from '../utils/savedSpots';
+import { isLaterInRun, takenThings } from '../utils/takenThings';
 import { scatteredPieces, withPieces } from '../utils/scatteredPieces';
 
 interface SaveReading {
@@ -75,6 +76,18 @@ interface OpenedSave {
   source?: SaveSource;
   /** The file as it was read. */
   content: ArrayBuffer;
+  /** By the scene of a region: the save that the region was last compared with. */
+  compared: Map<string, GameSave>;
+  /** The first one of this run that was opened. Regions that were not shown since then are compared with it. */
+  first: GameSave;
+}
+
+/** What is new about a save, beside what is known from an earlier one of the same run. */
+function withHistory(opened: Pick<OpenedSave, 'save' | 'source' | 'content'>): OpenedSave {
+  const { save } = opened;
+  return lastOpened && isLaterInRun(lastOpened.save, save)
+    ? { ...opened, first: lastOpened.first, compared: lastOpened.compared }
+    : { ...opened, first: save, compared: new Map() };
 }
 
 /** Also there after the player was on the world map, which takes the place of the region. */
@@ -82,7 +95,7 @@ let lastOpened: OpenedSave | undefined;
 
 /** Reads the save, and keeps a copy for the next visit. */
 async function openContent(content: ArrayBuffer, source: SaveSource): Promise<OpenedSave> {
-  const opened = { save: openGameSave(new Uint8Array(content)), source, content };
+  const opened = withHistory({ save: openGameSave(new Uint8Array(content)), source, content });
   // It still works without a copy, for example when the browser is out of space.
   await keptFiles.keep(KEPT_SAVE, { content }).catch(console.warn);
   return opened;
@@ -91,7 +104,7 @@ async function openContent(content: ArrayBuffer, source: SaveSource): Promise<Op
 async function readKeptSave(): Promise<OpenedSave | undefined> {
   try {
     const kept = await keptFiles.read(KEPT_SAVE);
-    return kept && { ...kept, save: openGameSave(new Uint8Array(kept.content)) };
+    return kept && withHistory({ ...kept, save: openGameSave(new Uint8Array(kept.content)) });
   } catch (error) {
     console.warn(error);
     return undefined;
@@ -100,12 +113,14 @@ async function readKeptSave(): Promise<OpenedSave | undefined> {
 
 /**
  * A save of the game that the player opened, until they close it, and what it says about the markers. When the browser
- * allows it, the save is read again each time the game writes it.
+ * allows it, the save is read again each time the game writes it. `onTaken` gets the ids of the markers whose things the
+ * player took since the last save.
  */
 export function useGameSave(
   markers: readonly Marker[],
   interiors: ReadonlyMap<string, Interior>,
   saveLinksSrc: string | undefined,
+  onTaken: (markerIds: readonly string[]) => void,
 ) {
   const [opened, setOpened] = useState(lastOpened);
   const show = (next: OpenedSave | undefined) => {
@@ -124,6 +139,17 @@ export function useGameSave(
     (): SaveReading => (save && links ? readRegion(save, known, interiors, links, layouts) : {}),
     [save, known, interiors, links, layouts],
   );
+
+  useEffect(() => {
+    // Without markers the region is still loading.
+    if (!opened || !links || !reading.region || known.length === 0) return;
+    const before = opened.compared.get(links.scene) ?? opened.first;
+    if (before === opened.save) return;
+    opened.compared.set(links.scene, opened.save);
+    const { region } = readRegion(before, known, interiors, links, layouts);
+    const taken = region ? takenThings(region, reading.region) : [];
+    if (taken.length > 0) onTaken(taken);
+  }, [opened, links, reading, known, interiors, layouts, onTaken]);
 
   useEffect(() => {
     if (lastOpened) return;

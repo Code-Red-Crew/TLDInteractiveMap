@@ -16,7 +16,12 @@ import type { Marker } from '../data/schema';
 import type { Share } from '../data/share';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
-import { withMarkerToggled, withoutBuilding, withoutRegion } from '../utils/foundMarkers';
+import {
+  withMarkersFound,
+  withMarkerToggled,
+  withoutBuilding,
+  withoutRegion,
+} from '../utils/foundMarkers';
 import { ownAreas, ownRoutes } from '../utils/drawings';
 import { downloadText } from '../utils/downloadText';
 import {
@@ -62,6 +67,9 @@ function changeFound(change: (found: FoundMarkers) => FoundMarkers) {
 const actions = {
   toggleFound(regionId: string, markerId: string) {
     changeFound((found) => withMarkerToggled(found, regionId, markerId));
+  },
+  markFound(regionId: string, markerIds: readonly string[]) {
+    changeFound((found) => withMarkersFound(found, regionId, markerIds));
   },
   resetFound(regionId: string) {
     changeFound((found) => withoutRegion(found, regionId));

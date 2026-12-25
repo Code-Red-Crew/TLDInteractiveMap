@@ -359,6 +359,7 @@ export const en = {
       `In your save: this one is ${name.charAt(0).toLowerCase()}${name.slice(1)}.${wasInside ? '' : ' You have not been inside yet, so what is there by chance is not known.'}`,
     neverInsideHere:
       'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
+    taken: 'What you take in the game while your save is open here is marked as found.',
     onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',
     problems: {
       [SaveProblem.TooLarge]: 'This file is too large for a save.',
@@ -367,13 +368,13 @@ export const en = {
       [SaveProblem.NotLoaded]:
         'The save could not be compared with the map. Check your connection, then reload the page.',
     } satisfies Record<SaveProblem, string>,
+    /** Nothing for what is there: that it is on the map says so. */
     states: {
-      [SpotState.Here]: 'In your save: it is here.',
       [SpotState.Possible]:
         'In your save: the game picked this spot, but it can still be empty by chance.',
       [SpotState.LeftOut]: 'In your save: not in this run.',
       [SpotState.Gone]: 'In your save: not here. It was taken or used up, or the game left it out.',
-    } satisfies Record<SpotState, string>,
+    } satisfies Record<Exclude<SpotState, SpotState.Here>, string>,
     lies: (items: readonly string[]) => `In your save:\n${bulletList(items)}`,
     searched: (items: readonly string[]) =>
       items.length > 0

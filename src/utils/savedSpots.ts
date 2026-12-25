@@ -169,14 +169,22 @@ export function markerInRun(
   return { ...marker, description, random: undefined, chance: undefined, loot, holds };
 }
 
-/** The markers as they are in the player's run. With `hideMissing` without those that are not there. */
+/**
+ * The markers as they are in the player's run. With `hideMissing` without those that are not there, except what the player
+ * found: that was there, and they took it.
+ */
 export const markersInRun = (
   markers: readonly Marker[],
   spots: SavedSpots | undefined,
   hideMissing: boolean,
+  isFound: (markerId: string) => boolean = () => false,
 ): Marker[] =>
   markers
-    .filter(({ id }) => !(hideMissing && isMissing(spots?.get(id))))
+    .filter(({ id }) => {
+      const spot = spots?.get(id);
+      const wasTaken = spot?.state === SpotState.Gone && isFound(id);
+      return !hideMissing || !isMissing(spot) || wasTaken;
+    })
     .map((marker) => markerInRun(marker, spots?.get(marker.id)));
 
 interface RegionContents {
@@ -192,10 +200,13 @@ export function regionInRun(
   { markers, interiors }: RegionContents,
   saved: SavedRegion | undefined,
   hideMissing: boolean,
+  foundIds: ReadonlySet<string> = new Set(),
 ): RegionContents {
   if (!saved) return { markers, interiors };
   const own = new Map(interiors);
-  const outdoors = markersInRun(markers, saved.spots, hideMissing).flatMap((marker) => {
+  const outdoors = markersInRun(markers, saved.spots, hideMissing, (id) =>
+    foundIds.has(id),
+  ).flatMap((marker) => {
     const scattered = saved.scattered.get(marker.id);
     if (!scattered) return [marker];
     return scattered.isAll ? scattered.pieces : [marker, ...scattered.pieces];
@@ -207,7 +218,9 @@ export function regionInRun(
     const ownId = interiorOfBuilding(interior.id, marker.id);
     const floors = interior.floors.map((floor) => ({
       ...floor,
-      markers: markersInRun(floor.markers, spots, hideMissing),
+      markers: markersInRun(floor.markers, spots, hideMissing, (id) =>
+        foundIds.has(indoorId(marker.id, id)),
+      ),
     }));
     own.set(ownId, { ...interior, floors });
     return { ...marker, interior: ownId };

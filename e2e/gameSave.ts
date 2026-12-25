@@ -40,6 +40,8 @@ interface SampleSave extends SampleScene {
   name?: string;
   /** In the way the game writes it: "2026-03-22 22:59:13". */
   savedAt?: string;
+  /** The same in all saves of a run. */
+  seed?: number;
   mode?: SurvivalMode | 'Custom';
   /** Undefined: the player was never there. */
   scene?: string;
@@ -133,6 +135,7 @@ function packedScene({
 export function sampleSave({
   name = 'Sandbox',
   savedAt = '',
+  seed,
   mode = 'Custom',
   scene,
   insides,
@@ -142,6 +145,9 @@ export function sampleSave({
   const global = {
     m_ExperienceModeManagerSerialized: JSON.stringify({
       m_CurrentModeType: mode.charAt(0).toUpperCase() + mode.slice(1),
+    }),
+    m_GameManagerSerialized: JSON.stringify({
+      m_SceneTransitionDataSerialized: JSON.stringify({ m_GameRandomSeed: seed }),
     }),
   };
   return pack({

@@ -259,6 +259,40 @@ test('buildings with one plan each get their own things', () => {
   expect(counts).toEqual([0, 1]);
 });
 
+test('what the player found stays when it is gone, but not what was never there', () => {
+  const [taken, unseen, leftOut, hut] = ['taken', 'unseen', 'left-out', 'hut'].map(marker);
+  if (!taken || !unseen || !leftOut || !hut) throw new Error('unreachable');
+  const plan = { src: 'interiors/cabin.svg', width: 9, height: 9 };
+  const markers = [marker('knife'), marker('coat')];
+  const floor = { id: 'ground', kind: FloorKind.Ground, plan, stairs: [], markers };
+  const interiors = new Map([['cabin', { id: 'cabin', pixelsPerMetre: 1, floors: [floor] }]]);
+  const gone = { state: SpotState.Gone };
+  const saved = {
+    wasOutdoors: true,
+    spots: new Map<string, SavedSpot>([
+      ['taken', gone],
+      ['unseen', gone],
+      ['left-out', { state: SpotState.LeftOut }],
+    ]),
+    indoors: new Map([
+      [
+        'hut',
+        new Map([
+          ['knife', gone],
+          ['coat', gone],
+        ]),
+      ],
+    ]),
+    scattered: new Map(),
+    unvisited: new Set<string>(),
+  };
+  const contents = { markers: [taken, unseen, leftOut, { ...hut, interior: 'cabin' }], interiors };
+  const inRun = regionInRun(contents, saved, true, new Set(['taken', 'left-out', 'hut/knife']));
+  expect(inRun.markers.map(({ id }) => id)).toEqual(['taken', 'hut']);
+  const inside = inRun.interiors.get(inRun.markers[1]?.interior ?? '');
+  expect(inside?.floors[0]?.markers.map(({ id }) => id)).toEqual(['knife']);
+});
+
 test('finds the containers with nothing in them', () => {
   const holding = (items: string[]) => ({
     state: SpotState.Here,
