@@ -123,8 +123,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const address = useUrlSearch();
   const page = pagesText.region(summary.name, summary.markerCount);
   const { settings, changeSettings } = useSettings();
-  const { hideFound, showRandom, hideMissing, markEmpty } = settings;
-  const owned = useMemo(() => ownedExpansions(settings), [settings]);
+  const { hideFound, showRandom, hideMissing, markEmpty, showExpansion, showIronRoad } = settings;
+  // The same set until one of its switches changes: new markers would move the map back to the open card.
+  const owned = useMemo(
+    () => ownedExpansions({ showExpansion, showIronRoad }),
+    [showExpansion, showIronRoad],
+  );
   const regionData = useRegionData(summary, owned);
   const canReadSaves = summary.saveLinksSrc !== undefined;
   const gameSave = useGameSave(regionData.markers, regionData.interiors, summary.saveLinksSrc);
