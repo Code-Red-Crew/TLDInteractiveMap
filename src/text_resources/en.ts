@@ -113,8 +113,7 @@ export const en = {
     // The page says the same before this file has loaded: see index.html.
     loading: 'Loading the map…',
     loadingDetails: 'Loading details…',
-    loadFailed:
-      'The map could not be loaded. Check your connection, then reload the page. Without internet, only saved maps open.',
+    loadFailed: 'The map could not be loaded. Check your connection, then reload the page.',
     markerCount: (markers: number) =>
       `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
     markerGroup: (type: string, markers: number) => `${type}: ${markers} here, zoom in`,
