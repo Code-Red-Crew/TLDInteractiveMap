@@ -1,23 +1,23 @@
 import { DEFAULT_LOCALE } from '../constants/locale';
 import { Locale } from '../enums/Locale';
+import { createTexts, type Words } from './createTexts';
 import { en } from './en';
 
-/** English defines the shape; the compiler reports any key another language is missing. */
+/** English defines the shape. The other languages are made from their words, by `createTexts`. */
 export type TextResources = typeof en;
 
-interface Language {
-  text: TextResources;
-  /** What the places and things on the maps are called, by their English name. */
-  names: Readonly<Record<string, string>>;
-}
+// Each is a file of its own, so players only download the language that they use.
+const wordFiles = import.meta.glob<Words>('./words/*.json', { import: 'default' });
+/** What the places and things on the maps are called, by their English name. */
+const nameFiles = import.meta.glob<Record<string, string>>('../data/names/*.json', {
+  import: 'default',
+});
 
-/** Each is a file of its own, so players only download the language that they use. */
-const languages: Record<Exclude<Locale, Locale.English>, () => Promise<Language>> = {
-  [Locale.Ukrainian]: async () => {
-    const [{ uk }, names] = await Promise.all([import('./uk'), import('../data/names/uk.json')]);
-    return { text: uk, names: names.default };
-  },
-};
+function load<T>(files: Record<string, () => Promise<T>>, path: string): Promise<T> {
+  const file = files[path];
+  if (!file) throw new Error(`There is no file ${path}`);
+  return file();
+}
 
 export let text: TextResources = en;
 export let locale: Locale = DEFAULT_LOCALE;
@@ -29,8 +29,11 @@ export const nameOf = (englishName: string) => names.get(englishName) ?? english
 /** Must be done before the rest of the site is imported, which reads `text` right away. */
 export async function loadLocale(wanted: Locale): Promise<void> {
   if (wanted === Locale.English) return;
-  const language = await languages[wanted]();
-  text = language.text;
-  names = new Map(Object.entries(language.names));
+  const [words, translated] = await Promise.all([
+    load(wordFiles, `./words/${wanted}.json`),
+    load(nameFiles, `../data/names/${wanted}.json`),
+  ]);
+  text = createTexts(wanted, words);
+  names = new Map(Object.entries(translated));
   locale = wanted;
 }

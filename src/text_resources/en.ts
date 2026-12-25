@@ -19,6 +19,7 @@ import { MarkerNote } from '../enums/MarkerNote';
 import { SURVIVAL_MODES } from '../constants/modes';
 import type { FactItem } from '../data/factSchema';
 import type { FactTexts } from '../types/factTexts';
+import { bulletList, percentRange, twoDigits } from './formats';
 import { legalText } from './legal';
 import { pagesText } from './pages';
 
@@ -43,8 +44,6 @@ const countList = (counts: readonly RandomCountText[]) =>
 
 const unknownModes = (modes: readonly string[]) =>
   modes.length > 0 ? ` Not known for ${modes.join(', ')}.` : '';
-
-const bulletList = (items: readonly string[]) => items.map((item) => `• ${item}`).join('\n');
 
 const modeNames = {
   [SurvivalMode.Pilgrim]: 'Pilgrim',
@@ -482,9 +481,9 @@ export const en = {
   found: {
     progress: (found: number, total: number) => `Found: ${found} of ${total}`,
     /** Large figure for the eye, beside `ofTotal`. Screen readers get `progress`. */
-    bigCount: (found: number) => String(found).padStart(2, '0'),
+    bigCount: (found: number) => twoDigits(found),
     ofTotal: (total: number) => `/ ${total} found`,
-    shortCount: (found: number, total: number) => `${String(found).padStart(2, '0')}/${total}`,
+    shortCount: (found: number, total: number) => `${twoDigits(found)}/${total}`,
     hide: 'Hide found markers',
     reset: 'Reset',
     confirmReset: (place: string) => `Mark everything in ${place} as not found?`,
@@ -581,11 +580,7 @@ export const en = {
   loot: {
     title: 'Can hold, by chance',
     count: (items: number) => `${items} possible ${items === 1 ? 'item' : 'items'}`,
-    /** Percent, the lowest and the highest. */
-    percent: (min: number, max: number) => {
-      const short = (value: number) => (value > 0 && value < 1 ? '<1' : String(Math.round(value)));
-      return short(min) === short(max) ? `${short(max)}%` : `${short(min)}–${short(max)}%`;
-    },
+    percent: percentRange,
     empty: (percent: string) => `None of these: ${percent}`,
     hint: (expansion: string | undefined) =>
       `Estimated from the game files, ${expansion ? `with items of the ${expansion} expansion` : 'without items of the expansions'}.`,

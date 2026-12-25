@@ -1,15 +1,17 @@
 import type { Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
+import ukrainianWords from '../src/text_resources/words/uk.json' with { type: 'json' };
 import ukrainianNames from '../src/data/names/uk.json' with { type: 'json' };
 import { Locale } from '../src/enums/Locale';
 import { en } from '../src/text_resources/en';
+import { createTexts } from '../src/text_resources/createTexts';
 import { languageNames } from '../src/text_resources/languageNames';
-import { uk } from '../src/text_resources/uk';
 import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { openSidebar } from './sidebar';
 
+const uk = createTexts(Locale.Ukrainian, ukrainianWords);
 const lake = 'Mystery Lake';
 const html = (page: Page) => page.locator('html');
 const select = (page: Page, label: string) =>
