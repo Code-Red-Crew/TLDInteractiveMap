@@ -70,6 +70,8 @@ const runFields = {
   ownMarkers: ownMarkersSchema.default({}),
   routes: routesSchema.default({}),
   areas: areasSchema.default({}),
+  /** `seed` of the game's save that the run is for. Undefined when no save was opened in it. */
+  saveSeed: z.number().optional(),
 };
 
 export type FoundMarkers = Readonly<z.infer<typeof foundMarkersSchema>>;

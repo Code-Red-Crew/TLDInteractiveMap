@@ -16,6 +16,7 @@ import type { Marker } from '../data/schema';
 import type { Share } from '../data/share';
 import { text } from '../text_resources';
 import type { ModeFilter } from '../types/filters';
+import type { GameSave } from '../types/gameSave';
 import {
   withMarkersFound,
   withMarkerToggled,
@@ -32,6 +33,7 @@ import {
 } from '../utils/progressFile';
 import { ownMarkers, withNote } from '../utils/ownMarkers';
 import { activeRun, withoutRun, withRun, withRunChanged } from '../utils/runs';
+import { unusedName } from '../utils/unusedName';
 import { withShare } from '../utils/withShare';
 import { createStoredValue } from './createStoredValue';
 
@@ -107,6 +109,26 @@ const actions = {
   },
   addRun(name: string, mode: ModeFilter) {
     stored.update((progress) => withRun(progress, createRun(name, mode)));
+  },
+  /** Makes a run for a save of the game, and returns its id. */
+  addRunOfSave(name: string, { mode, seed }: Pick<GameSave, 'mode' | 'seed'>): string {
+    const run = { ...createRun(name, mode ?? ALL_MODES), saveSeed: seed };
+    stored.update((progress) => withRun(progress, run));
+    return run.id;
+  },
+  /** Says that the run is for this save. One that the player did not name yet is called after it. */
+  linkRun(runId: string, { name, mode, seed }: Pick<GameSave, 'name' | 'mode' | 'seed'>) {
+    stored.update((progress) => {
+      const names = new Set(progress.runs.map((run) => run.name));
+      return withRunChanged(progress, runId, (run) => ({
+        saveSeed: seed,
+        ...(name &&
+          run.name === text.runs.firstName && {
+            name: unusedName(name, names),
+            mode: run.mode === ALL_MODES ? (mode ?? ALL_MODES) : run.mode,
+          }),
+      }));
+    });
   },
   selectRun(runId: string) {
     stored.update((progress) => ({ ...progress, activeRunId: runId }));

@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MAX_SAVE_BYTES, SAVE_CHECK_MILLISECONDS } from '../constants/gameSave';
-import { KEPT_SAVE } from '../constants/storage';
+import { KEPT_SAVE, keptSaveOf } from '../constants/storage';
 import type { Interior } from '../data/interiorSchema';
+import type { Run } from '../data/progress';
 import type { SaveLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
 import { SaveProblem } from '../enums/SaveProblem';
+import { text } from '../text_resources';
 import type { GameSave, SavedRegion, SavedSpots } from '../types/gameSave';
 import type { SaveSource } from '../types/saveSource';
 import { useSaveLinks } from './useSaveLinks';
@@ -15,6 +17,7 @@ import { savedLayouts, withSavedLayouts, type SavedLayouts } from '../utils/save
 import { savedSpots } from '../utils/savedSpots';
 import { isLaterInRun, takenThings } from '../utils/takenThings';
 import { scatteredPieces, withPieces } from '../utils/scatteredPieces';
+import { unusedName } from '../utils/unusedName';
 
 interface SaveReading {
   /** Undefined: the player was never in the region. */
@@ -82,51 +85,93 @@ interface OpenedSave {
   first: GameSave;
 }
 
-/** What is new about a save, beside what is known from an earlier one of the same run. */
-function withHistory(opened: Pick<OpenedSave, 'save' | 'source' | 'content'>): OpenedSave {
-  const { save } = opened;
-  return lastOpened && isLaterInRun(lastOpened.save, save)
-    ? { ...opened, first: lastOpened.first, compared: lastOpened.compared }
-    : { ...opened, first: save, compared: new Map() };
+type ReadSave = Pick<OpenedSave, 'save' | 'source' | 'content'>;
+
+const readContent = (content: ArrayBuffer, source?: SaveSource): ReadSave => ({
+  save: openGameSave(new Uint8Array(content)),
+  source,
+  content,
+});
+
+/** What is new about a save, beside what is known from the one that its run had before. */
+function withHistory(read: ReadSave, before: OpenedSave | undefined): OpenedSave {
+  return before && isLaterInRun(before.save, read.save)
+    ? { ...read, first: before.first, compared: before.compared }
+    : { ...read, first: read.save, compared: new Map() };
 }
 
-/** Also there after the player was on the world map, which takes the place of the region. */
-let lastOpened: OpenedSave | undefined;
+/** By run id. Also there after the player was on the world map, which takes the place of the region. */
+let openedByRun: ReadonlyMap<string, OpenedSave> = new Map();
 
-/** Reads the save, and keeps a copy for the next visit. */
-async function openContent(content: ArrayBuffer, source: SaveSource): Promise<OpenedSave> {
-  const opened = withHistory({ save: openGameSave(new Uint8Array(content)), source, content });
-  // It still works without a copy, for example when the browser is out of space.
-  await keptFiles.keep(KEPT_SAVE, { content }).catch(console.warn);
-  return opened;
-}
-
-async function readKeptSave(): Promise<OpenedSave | undefined> {
+/** The copy of the run's save from an earlier visit. */
+async function readKeptSave(runId: string): Promise<OpenedSave | undefined> {
   try {
-    const kept = await keptFiles.read(KEPT_SAVE);
-    return kept && withHistory({ ...kept, save: openGameSave(new Uint8Array(kept.content)) });
+    const kept = await keptFiles.read(keptSaveOf(runId));
+    return kept && withHistory(readContent(kept.content), undefined);
   } catch (error) {
     console.warn(error);
     return undefined;
   }
 }
 
+/** Gives the one save that was kept before each run had its own to the run that the player is in. */
+async function moveOldSave(runId: string): Promise<void> {
+  const old = await keptFiles.read(KEPT_SAVE);
+  if (!old) return;
+  if (!(await keptFiles.read(keptSaveOf(runId)))) await keptFiles.keep(keptSaveOf(runId), old);
+  await keptFiles.remove(KEPT_SAVE);
+}
+
+/** The player's runs, and what a save can do with them. */
+interface RunsOfSaves {
+  runs: readonly Run[];
+  run: Run;
+  /** Makes a run for the save, makes it the active one and returns its id. */
+  addRunOfSave: (name: string, save: GameSave) => string;
+  selectRun: (runId: string) => void;
+  linkRun: (runId: string, save: GameSave) => void;
+  markFound: (markerIds: readonly string[]) => void;
+}
+
+/** A save that is not the one of the active run. The player says in which run it goes. */
+interface AskedSave {
+  read: ReadSave;
+  /** Those that it has already. */
+  runs: readonly Run[];
+}
+
 /**
- * A save of the game that the player opened, until they close it, and what it says about the markers. When the browser
- * allows it, the save is read again each time the game writes it. `onTaken` gets the ids of the markers whose things the
- * player took since the last save.
+ * The save of the game that belongs to the active run, until the player closes it, and what it says about the markers. When
+ * the browser allows it, the save is read again each time the game writes it. What the player took since the last one is
+ * marked as found. For a save of another game the player is asked in which run it goes.
  */
 export function useGameSave(
   markers: readonly Marker[],
   interiors: ReadonlyMap<string, Interior>,
   saveLinksSrc: string | undefined,
-  onTaken: (markerIds: readonly string[]) => void,
+  { runs, run, addRunOfSave, selectRun, linkRun, markFound }: RunsOfSaves,
 ) {
-  const [opened, setOpened] = useState(lastOpened);
-  const show = (next: OpenedSave | undefined) => {
-    lastOpened = next;
-    setOpened(next);
-  };
+  const [allOpened, setAllOpened] = useState(openedByRun);
+  const [asked, setAsked] = useState<AskedSave>();
+  const runId = run.id;
+  const opened = allOpened.get(runId);
+  const show = useCallback((inRun: string, next: OpenedSave | undefined) => {
+    const changed = new Map(openedByRun);
+    if (next) changed.set(inRun, next);
+    else changed.delete(inRun);
+    openedByRun = changed;
+    setAllOpened(changed);
+  }, []);
+  /** Shows the save in the run, and keeps a copy for the next visit. */
+  const openIn = useCallback(
+    async (inRun: string, read: ReadSave) => {
+      const before = openedByRun.get(inRun) ?? (await readKeptSave(inRun));
+      // It still works without a copy, for example when the browser is out of space.
+      await keptFiles.keep(keptSaveOf(inRun), { content: read.content }).catch(console.warn);
+      show(inRun, withHistory(read, before));
+    },
+    [show],
+  );
   const [fileProblem, setFileProblem] = useState<SaveProblem>();
   const save = opened?.save;
   const { links, hasFailed } = useSaveLinks(saveLinksSrc, save !== undefined);
@@ -148,16 +193,25 @@ export function useGameSave(
     opened.compared.set(links.scene, opened.save);
     const { region } = readRegion(before, known, interiors, links, layouts);
     const taken = region ? takenThings(region, reading.region) : [];
-    if (taken.length > 0) onTaken(taken);
-  }, [opened, links, reading, known, interiors, layouts, onTaken]);
+    if (taken.length > 0) markFound(taken);
+  }, [opened, links, reading, known, interiors, layouts, markFound]);
 
   useEffect(() => {
-    if (lastOpened) return;
-    readKeptSave().then((kept) => {
-      // The player can have opened one in the meantime.
-      if (kept && !lastOpened) show(kept);
-    });
-  }, []);
+    if (openedByRun.has(runId)) return;
+    moveOldSave(runId)
+      .catch(console.warn)
+      .then(() => readKeptSave(runId))
+      .then((kept) => {
+        // The player can have opened one in the meantime.
+        if (kept && !openedByRun.has(runId)) show(runId, kept);
+      });
+  }, [runId, show]);
+
+  const isLinked = run.saveSeed !== undefined && run.name !== text.runs.firstName;
+  useEffect(() => {
+    // Its save was opened before runs were linked to saves. This also stores the first run, which has no lasting id before.
+    if (save && !isLinked) linkRun(runId, save);
+  }, [save, isLinked, runId, linkRun]);
 
   useEffect(() => {
     if (!opened?.source?.isLive) return;
@@ -168,9 +222,10 @@ export function useGameSave(
         // Not the date of the file: Firefox goes on giving the one from when it was opened.
         const now = await (await source.read()).arrayBuffer();
         if (!isCurrent || sameBytes(now, content)) return;
-        const next = await openContent(now, source);
-        if (!isCurrent) return;
-        show(next);
+        const next = readContent(now, source);
+        // The player can start another game in the place of this one.
+        if (next.save.seed !== opened.save.seed) return;
+        await openIn(runId, next);
         setFileProblem(undefined);
       } catch (error) {
         // The game may be writing it at this moment: the next check tries again, and until then the old one stays.
@@ -185,7 +240,7 @@ export function useGameSave(
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', check);
     };
-  }, [opened]);
+  }, [opened, runId, openIn]);
 
   const open = async (source: SaveSource) => {
     try {
@@ -194,8 +249,12 @@ export function useGameSave(
         setFileProblem(SaveProblem.TooLarge);
         return;
       }
-      show(await openContent(await file.arrayBuffer(), source));
+      const read = readContent(await file.arrayBuffer(), source);
       setFileProblem(undefined);
+      const isOfRun = read.save.seed === undefined || read.save.seed === run.saveSeed;
+      const others = runs.filter(({ saveSeed }) => saveSeed === read.save.seed);
+      if (isOfRun) await openIn(runId, read);
+      else setAsked({ read, runs: others });
     } catch (error) {
       console.warn(error);
       setFileProblem(SaveProblem.Unreadable);
@@ -216,9 +275,33 @@ export function useGameSave(
     refresh: liveSource && (() => open(liveSource)),
     async close() {
       // First the copy, or a reload right after it would bring the save back.
-      await keptFiles.remove(KEPT_SAVE).catch(console.warn);
-      show(undefined);
+      await keptFiles.remove(keptSaveOf(runId)).catch(console.warn);
+      show(runId, undefined);
       setFileProblem(undefined);
+    },
+    /** Set while the player has to say in which run the save goes that they opened. */
+    question: asked && {
+      saveName: asked.read.save.name,
+      newName: unusedName(
+        asked.read.save.name || text.runs.firstName,
+        new Set(runs.map(({ name }) => name)),
+      ),
+      runs: asked.runs,
+      async onSwitch(target: string) {
+        setAsked(undefined);
+        await openIn(target, asked.read);
+        selectRun(target);
+      },
+      async onCreate(name: string) {
+        setAsked(undefined);
+        await openIn(addRunOfSave(name, asked.read.save), asked.read);
+      },
+    },
+    dismissQuestion: () => setAsked(undefined),
+    /** For a run that is deleted. */
+    async forget(deletedRunId: string) {
+      show(deletedRunId, undefined);
+      await keptFiles.remove(keptSaveOf(deletedRunId)).catch(console.warn);
     },
   };
 }
