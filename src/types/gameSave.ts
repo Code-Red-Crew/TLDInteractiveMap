@@ -17,6 +17,8 @@ export interface GameSave {
 
 /** What a save says about the markers of a region that it knows. */
 export interface SavedRegion {
+  /** False: the player was only inside its buildings, so the save knows nothing of what is outdoors. */
+  wasOutdoors: boolean;
   /** By marker id. */
   spots: SavedSpots;
   /** Of the things inside: by the id of the building's marker, and then by their id in the interior. */

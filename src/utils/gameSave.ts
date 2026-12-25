@@ -202,14 +202,17 @@ export function readSavedScene({ scenes }: GameSave, scene: string): SavedScene 
   };
 }
 
-/** What the save knows of the scene behind these doors of a region. Undefined when the player was never inside. */
+/**
+ * What the save knows of the scene behind these doors of a region. Undefined when the player was never inside.
+ * `region` is undefined when the player was never outdoors there: a boat can lead straight into a building.
+ */
 export function readSavedBuilding(
   save: GameSave,
-  { doors }: SavedScene,
+  region: Pick<SavedScene, 'doors'> | undefined,
   building: SavedBuilding,
 ): SavedScene | undefined {
   // Scenes that several buildings share have the id of the door in their name; others only their own.
-  const names = building.doors.map((door) => `${building.scene}_${doors.get(door) ?? ''}`);
+  const names = building.doors.map((door) => `${building.scene}_${region?.doors.get(door) ?? ''}`);
   const name = [...names, building.scene].find((one) => save.scenes[one] !== undefined);
   const entrance = name === undefined ? undefined : readSavedScene(save, name);
   if (!entrance || !building.behind) return entrance;

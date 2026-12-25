@@ -53,8 +53,12 @@ export function SaveField({
   const all = region ? [region.spots, ...region.indoors.values()] : [];
   const known = all.flatMap((spots) => [...spots.values()]);
   const here = known.filter(({ state }) => state === SpotState.Here).length;
+  const missing = known.filter(isMissing).length;
   const unknown = isLoading ? text.save.loading : text.save.notVisited(regionName);
-  const summary = region ? text.save.counts(here, known.filter(isMissing).length) : unknown;
+  const counts = region?.wasOutdoors
+    ? text.save.counts(here, missing)
+    : text.save.onlyInside(regionName, here, missing);
+  const summary = region ? counts : unknown;
 
   return (
     <fieldset className="save-field">

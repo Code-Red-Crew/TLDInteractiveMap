@@ -30,7 +30,6 @@ function readRegion(
 ): SaveReading {
   try {
     const scene = readSavedScene(save, links.scene);
-    if (!scene) return {};
     const indoors = new Map<string, SavedSpots>();
     const unvisited = new Set<string>();
     for (const { id, interior = '' } of markers) {
@@ -41,13 +40,27 @@ function readRegion(
       if (inside) {
         const items = interiors.get(interior)?.floors.flatMap((floor) => floor.markers) ?? [];
         indoors.set(id, savedSpots(items, itemLinks, inside, save.mode, links.itemNames));
-      } else {
+      } else if (building) {
         unvisited.add(id);
       }
     }
+    if (!scene) {
+      if (indoors.size === 0) return {};
+      return {
+        region: { wasOutdoors: false, spots: new Map(), indoors, scattered: new Map(), unvisited },
+      };
+    }
     const spots = savedSpots(markers, links.markers, scene, save.mode, links.itemNames);
     const scattered = scatteredPieces(markers, links.markers, scene, links);
-    return { region: { spots: withPieces(spots, scattered), indoors, scattered, unvisited } };
+    return {
+      region: {
+        wasOutdoors: true,
+        spots: withPieces(spots, scattered),
+        indoors,
+        scattered,
+        unvisited,
+      },
+    };
   } catch (error) {
     console.warn(error);
     return { problem: SaveProblem.Unreadable };

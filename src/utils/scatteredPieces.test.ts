@@ -54,7 +54,13 @@ test('the area stays while a part of it is not scattered yet', () => {
     const scattered = piecesIn({ scatter: { one: [5] } }, links);
     const spots = withPieces(new Map([['area', { state: SpotState.Here }]]), scattered);
     expect([...spots.keys()]).toEqual(['area~50~0']);
-    const saved = { spots, indoors: new Map(), scattered, unvisited: new Set<string>() };
+    const saved = {
+      wasOutdoors: true,
+      spots,
+      indoors: new Map(),
+      scattered,
+      unvisited: new Set<string>(),
+    };
     return regionInRun({ markers: [area], interiors: new Map() }, saved, true).markers;
   };
   expect(inRun({ area: [{ scatter: ['one'] }] }).map(({ id }) => id)).toEqual(['area~50~0']);

@@ -195,6 +195,14 @@ test('buildings that share a plan are told apart by their doors', () => {
   expect(itemsBehind('Office', ['door-1'])).toEqual(['Cloth']);
 });
 
+test('a building is known when the player was never outdoors in the region', () => {
+  const save = openGameSave(sampleSave({ buildings: { Lighthouse: {}, 'Cabin_run-1': {} } }));
+  const doors = ['door-1'];
+  expect(readSavedBuilding(save, undefined, { scene: 'Lighthouse', doors })).toBeDefined();
+  // Which of the cabins it was, only the region says.
+  expect(readSavedBuilding(save, undefined, { scene: 'Cabin', doors })).toBeUndefined();
+});
+
 test('things in a basement are looked up in its own scene', () => {
   const rope = { name: 'Rope', x: 1, z: 1 };
   const save = openGameSave(
@@ -231,6 +239,7 @@ test('buildings with one plan each get their own things', () => {
   const interiors = new Map([['cabin', { id: 'cabin', pixelsPerMetre: 1, floors: [floor] }]]);
   const indoors = new Map([['a', new Map([['box', { state: SpotState.Gone }]])]]);
   const saved = {
+    wasOutdoors: true,
     spots: new Map(),
     indoors,
     scattered: new Map(),
@@ -254,7 +263,13 @@ test('finds the containers with nothing in them', () => {
     ['gone', { state: SpotState.LeftOut }],
   ]);
   const indoors = new Map([['hut', new Map([['drawer', holding([])]])]]);
-  const found = emptyContainers({ spots, indoors, scattered: new Map(), unvisited: new Set() });
+  const found = emptyContainers({
+    wasOutdoors: true,
+    spots,
+    indoors,
+    scattered: new Map(),
+    unvisited: new Set(),
+  });
   expect([...found]).toEqual(['empty', 'hut/drawer']);
 });
 
