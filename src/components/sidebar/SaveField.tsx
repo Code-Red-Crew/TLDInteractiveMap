@@ -89,7 +89,8 @@ export function SaveField({
       {save && (
         <p className="save-state" data-live={isLive}>
           <strong>{isLive ? text.save.isLive : text.save.isNotLive}</strong>
-          {save.savedAt && text.save.savedAt(save.savedAt)}
+          {save.savedAt && <span>{text.save.savedAt(save.savedAt)}</span>}
+          {save.fileName && <span>{text.save.file(save.fileName)}</span>}
         </p>
       )}
       {/* Who has a save open already chose how. A file can still be dropped. */}
