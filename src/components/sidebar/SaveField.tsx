@@ -82,6 +82,7 @@ export function SaveField({
           <CheckboxField checked={markEmpty} onChange={onToggleEmpty}>
             {text.save.markEmpty(emptyCount)}
           </CheckboxField>
+          <p>{text.save.taken}</p>
           <p>{text.save.onlyVisited}</p>
         </>
       )}

@@ -30,6 +30,13 @@ export const savedGlobalSchema = z.object({
   m_ExperienceModeManagerSerialized: jsonText(
     z.object({ m_CurrentModeType: z.string().default('') }),
   ),
+  m_GameManagerSerialized: jsonText(
+    z.object({
+      m_SceneTransitionDataSerialized: jsonText(
+        z.object({ m_GameRandomSeed: z.number().optional() }),
+      ).optional(),
+    }),
+  ).optional(),
 });
 
 /** What the game decided for the whole run when it started. */

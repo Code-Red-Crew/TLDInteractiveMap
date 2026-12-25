@@ -7,6 +7,8 @@ export interface GameSave {
   name: string;
   /** When the game wrote it. Undefined when it does not say. */
   savedAt: Date | undefined;
+  /** The number that the game rolled for the run. It stays the same in all saves of the run. */
+  seed: number | undefined;
   /** Undefined for a custom game or a challenge. */
   mode: SurvivalMode | undefined;
   /** Which scene each bunker that the game shuffles got as its inside, by the bunker's id. */

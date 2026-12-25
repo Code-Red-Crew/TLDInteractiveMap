@@ -131,7 +131,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   );
   const regionData = useRegionData(summary, owned);
   const canReadSaves = summary.saveLinksSrc !== undefined;
-  const gameSave = useGameSave(regionData.markers, regionData.interiors, summary.saveLinksSrc);
+  const gameSave = useGameSave(
+    regionData.markers,
+    regionData.interiors,
+    summary.saveLinksSrc,
+    (markerIds) => progress.markFound(summary.id, markerIds),
+  );
   const isDropping = useFileDrop(canReadSaves, (dropped) => {
     const source = droppedFile(dropped);
     if (source) gameSave.open(source);
@@ -163,10 +168,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
 
   const { id, name, image } = summary;
   const hasHeights = image.heights !== undefined;
+  const foundIds = new Set(progress.run.found[id]);
   const inRun = regionInRun(
     { markers: gameSave.markers, interiors: regionData.interiors },
     gameSave.region,
     hideMissing,
+    foundIds,
   );
   const { interiors } = inRun;
   const emptyIds = gameSave.region && emptyContainers(gameSave.region);
@@ -192,7 +199,6 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const allMarkers = markersInMode(region.markers, run.mode);
   const markers = inGame(allMarkers);
   const notes = run.notes[region.id] ?? {};
-  const foundIds = new Set(run.found[region.id]);
   const mapMarkers = markers.filter((marker) => !isOwnMarker(marker));
   const isFound = ({ id }: Marker) => foundIds.has(id);
   const isWanted = (marker: Marker) =>

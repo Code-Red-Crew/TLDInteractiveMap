@@ -281,6 +281,52 @@ test('says where saves are, and that only dragging keeps the map up to date', as
   await expect(panel(page)).toContainText(text.save.dropNow);
 });
 
+test('what the player takes is marked as found and stays on the map', async ({ page }) => {
+  const run = { seed: 7, scene: links.scene, doors: { 'cave-door': 'run-1' } };
+  const rifle = { name: 'Rifle', x: 40, z: 50 };
+  const bedroll = { name: 'BedRoll', x: 1, z: 2 };
+  const before = sampleSave({
+    ...run,
+    savedAt: '2026-03-22 20:00:00',
+    items: [rifle],
+    buildings: { 'SampleHollow_run-1': { items: [bedroll] } },
+  });
+  const after = sampleSave({
+    ...run,
+    savedAt: '2026-03-22 21:00:00',
+    buildings: { 'SampleHollow_run-1': {} },
+  });
+  await inSidebar(page, () => openSave(page, before));
+  await page.goto(selectionSearch(region.id, 'old-rifle'));
+  const card = page.locator('.leaflet-popup-content');
+  const mark = page.getByRole('checkbox', { name: text.marker.found, exact: true });
+  await expect(mark).not.toBeChecked();
+
+  // The page was opened again since the first one, so it compares with the copy that it kept.
+  await inSidebar(page, () => openSave(page, after, text.save.chooseAgain));
+  await page.goto(selectionSearch(region.id, 'old-rifle'));
+  await expect(card).toContainText(text.save.states[SpotState.Gone]);
+  await expect(mark).toBeChecked();
+  await page.goto(
+    selectionSearch(region.id, 'hillside-cave', { floorId: 'ground', itemId: 'bedroll' }),
+  );
+  await expect(mark).toBeChecked();
+
+  // The player has the last word: without the mark it is one of the things that are not there, which are hidden.
+  await mark.click();
+  await expect(mark).toHaveCount(0);
+  // Another run says nothing about this one.
+  await inSidebar(page, () =>
+    openSave(
+      page,
+      sampleSave({ ...run, seed: 8, savedAt: '2026-03-22 22:00:00' }),
+      text.save.chooseAgain,
+    ),
+  );
+  await page.goto(selectionSearch(region.id, 'old-rifle'));
+  await expect(mark).toBeChecked();
+});
+
 test('a building is known before the player was outdoors in the region', async ({ page }) => {
   await inSidebar(page, async () => {
     // Both caves lead there. The bedroll is gone.

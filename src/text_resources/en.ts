@@ -359,6 +359,7 @@ export const en = {
       `In your save: this one is ${name.charAt(0).toLowerCase()}${name.slice(1)}.${wasInside ? '' : ' You have not been inside yet, so what is there by chance is not known.'}`,
     neverInsideHere:
       'Your save does not have this building yet, so everything that could be here is shown. Go inside in the game, save, and open the save again.',
+    taken: 'What you take in the game while your save is open here is marked as found.',
     onlyVisited: 'Buildings with a loading screen are in the save once you have been inside.',
     problems: {
       [SaveProblem.TooLarge]: 'This file is too large for a save.',
