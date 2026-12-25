@@ -391,7 +391,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         onOpenChange={setSidebarOpen}
         summary={
           <>
-            <span className="summary-region">{place.name}</span>
+            <span className="summary-region" style={{ '--letters': place.name.length }}>
+              {place.name}
+            </span>
             <span className="summary-count">
               {text.found.shortCount(placeFound, counted.length)}
             </span>
