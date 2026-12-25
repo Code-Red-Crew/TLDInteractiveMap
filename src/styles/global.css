@@ -242,6 +242,10 @@ body {
   row-gap: 0;
 }
 
+:root:not(:lang(en)) .run-select > :last-child {
+  margin-left: auto;
+}
+
 .run-select .select-field {
   display: flex;
   flex: 0 1 auto;
