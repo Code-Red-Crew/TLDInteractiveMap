@@ -52,7 +52,14 @@
           "id": "coal-14238-13046",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 4.2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4.2,
+              "days": [5, 10]
+            }
+          ],
           "x": 264,
           "y": 761
         },
@@ -60,7 +67,16 @@
           "id": "container-14222-13081",
           "type": "container",
           "name": "Lock Box",
-          "description": "Always holds: Cured Black Bear Hide.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Cured Black Bear Hide"
+                }
+              ]
+            }
+          ],
           "x": 224,
           "y": 673
         },
@@ -76,7 +92,17 @@
           "id": "corpse-14334-13067",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Flare Shell (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Flare Shell",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -121,7 +147,14 @@
           "id": "supplies-14334-13067",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -176,7 +209,12 @@
           "id": "wood-14373-13100",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 602,
           "y": 626
         }

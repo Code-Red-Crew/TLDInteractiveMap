@@ -24,7 +24,12 @@
           "id": "container-3269-m7654",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "fishing-drawer-f32022",
           "x": 149,
           "y": 137
@@ -41,7 +46,17 @@
           "id": "fire-and-light-3273-m7665",
           "type": "fire-and-light",
           "name": "Flare",
-          "description": "1-3 of: Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Flare"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 3,
           "x": 163,
@@ -58,7 +73,35 @@
           "id": "food-3273-m7660",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Cup of Coffee, Cup of Herbal Tea, Go! Energy Drink, Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Cup of Herbal Tea"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 164,
           "y": 169
@@ -67,7 +110,38 @@
           "id": "food-3271-m7660",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Beef Jerky, Candy Bar, Energy Bar, Granola Bar, Ketchup Chips, Pinnacle Peaches, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 157,
           "y": 166
@@ -76,7 +150,38 @@
           "id": "food-3264-m7635",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Salty Crackers, Tin of Coffee, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Tin of Coffee"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 134,
           "y": 36
@@ -110,7 +215,38 @@
           "id": "supplies-3246-m7660",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Book, Flare Shell, Fleece Mittens, Marine Flare, Newsprint Roll, Revolver Cartridge, Tinder Plug, Work Gloves.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Flare Shell"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Revolver Cartridge"
+                },
+                {
+                  "name": "Tinder Plug"
+                },
+                {
+                  "name": "Work Gloves"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 31,
           "y": 151
@@ -119,7 +255,17 @@
           "id": "supplies-3272-m7655",
           "type": "supplies",
           "name": "Newsprint Roll",
-          "description": "1-3 of: Newsprint Roll.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Newsprint Roll"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 22,
           "x": 161,
@@ -129,7 +275,20 @@
           "id": "supplies-3270-m7650",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1-3 of: Cardboard Matches, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cardboard Matches"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 36,
           "x": 157,
           "y": 114
@@ -138,7 +297,17 @@
           "id": "supplies-3249-m7639",
           "type": "supplies",
           "name": "Tinder Plug",
-          "description": "1-3 of: Tinder Plug.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Tinder Plug"
+                }
+              ]
+            }
+          ],
           "chance": 14,
           "x": 58,
           "y": 48
@@ -147,7 +316,29 @@
           "id": "tool-3263-m7644",
           "type": "tool",
           "name": "Tool",
-          "description": "1-3 of: Cloth, Fishing Tackle, Hook, Line, Rifle Cartridge.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Fishing Tackle"
+                },
+                {
+                  "name": "Hook"
+                },
+                {
+                  "name": "Line"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                }
+              ]
+            }
+          ],
           "chance": 64,
           "x": 126,
           "y": 83
@@ -156,7 +347,17 @@
           "id": "wood-3250-m7635",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "1-3 of: Cedar Firewood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                }
+              ]
+            }
+          ],
           "chance": 43,
           "x": 65,
           "y": 31
@@ -165,7 +366,17 @@
           "id": "wood-3268-m7632",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "1-3 of: Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 155,
           "y": 24

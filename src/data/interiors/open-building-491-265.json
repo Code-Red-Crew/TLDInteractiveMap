@@ -16,7 +16,18 @@
           "id": "breakdown-5033-2575",
           "type": "breakdown",
           "name": "Pallets",
-          "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 16
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 1100,
           "y": 1113
         },
@@ -24,7 +35,18 @@
           "id": "breakdown-4833-2740",
           "type": "breakdown",
           "name": "Pallets",
-          "description": "Gives 16 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 16
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 383,
           "y": 30
         },
@@ -73,7 +95,14 @@
           "id": "stone-4966-2524",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-4 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 702,
           "y": 1261
         },
@@ -81,7 +110,14 @@
           "id": "stone-4811-2624",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 107,
           "y": 555
         },
@@ -89,7 +125,26 @@
           "id": "supplies-5031-2655",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 1204,
           "y": 727

@@ -362,7 +362,20 @@
           "id": "supplies-m13608-5070",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 506,
           "y": 913
@@ -478,7 +491,23 @@
           "id": "wood-m13681-5060",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d2d5f78e",
@@ -499,7 +528,23 @@
           "id": "wood-m13676-5086",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d2d5f78e",
@@ -520,7 +565,23 @@
           "id": "wood-m13667-5098",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d2d5f78e",
@@ -541,7 +602,23 @@
           "id": "wood-m13423-5040",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d2d5f78e",
@@ -602,7 +679,27 @@
           "id": "wood-m13592-5199",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "layouts",
             "group": "d2d5f78e",

@@ -16,7 +16,13 @@
           "id": "ammunition-m19-m78",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 51,
@@ -43,7 +49,18 @@
           "id": "breakdown-m10-m77",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 127,
           "y": 624
         },
@@ -69,7 +86,12 @@
           "id": "container-m21-m56",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "locker-ac033f",
           "x": 68,
           "y": 518
@@ -144,7 +166,13 @@
           "id": "fire-and-light-9-m40",
           "type": "fire-and-light",
           "name": "Accelerant",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 51,
             "voyageur": 47,
@@ -217,7 +245,20 @@
           "id": "food-m13-m76",
           "type": "food",
           "name": "Hot drink",
-          "description": "1 of: Cup of Coffee, Cup of Herbal Tea.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Cup of Herbal Tea"
+                }
+              ]
+            }
+          ],
           "chance": 25,
           "x": 112,
           "y": 620
@@ -254,7 +295,13 @@
           "id": "food-m26-m35",
           "type": "food",
           "name": "Water Bottle",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 58,
@@ -268,7 +315,13 @@
           "id": "food-m25-m35",
           "type": "food",
           "name": "Summit Soda",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 58,
             "voyageur": 53,
@@ -297,7 +350,13 @@
           "id": "food-m24-m32",
           "type": "food",
           "name": "Stacy's Grape Soda",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 58,
@@ -311,7 +370,13 @@
           "id": "food-13-m8",
           "type": "food",
           "name": "Candy Bar",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 58,
             "voyageur": 53,
@@ -340,7 +405,13 @@
           "id": "food-m16-m3",
           "type": "food",
           "name": "Pinnacle Peaches",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 58,
             "voyageur": 53,
@@ -368,7 +439,12 @@
           "id": "food-m26-m3",
           "type": "food",
           "name": "Go! Energy Drink",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -415,7 +491,13 @@
           "id": "food-m22-4",
           "type": "food",
           "name": "Dog Food",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 65,
             "voyageur": 60,
@@ -430,7 +512,13 @@
           "id": "food-m28-4",
           "type": "food",
           "name": "Salty Crackers",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 58,
             "voyageur": 53,
@@ -548,7 +636,13 @@
           "id": "food-m30-22",
           "type": "food",
           "name": "Beef Jerky",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 51,
             "voyageur": 47,
@@ -577,7 +671,12 @@
           "id": "food-27-28",
           "type": "food",
           "name": "Go! Energy Drink",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "layouts",
@@ -624,7 +723,13 @@
           "id": "food-28-34",
           "type": "food",
           "name": "Orange Soda",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 71,
@@ -638,7 +743,13 @@
           "id": "food-27-34",
           "type": "food",
           "name": "Summit Soda",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 71,
             "voyageur": 66,
@@ -667,7 +778,12 @@
           "id": "machine-14-14",
           "type": "machine",
           "name": "Computer",
-          "description": "Its screen works during an aurora.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "aurora-screen"
+            }
+          ],
           "x": 245,
           "y": 168
         },
@@ -878,7 +994,13 @@
           "id": "supplies-m27-m19",
           "type": "supplies",
           "name": "Newsprint",
-          "description": "Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 88,
             "voyageur": 84,
@@ -1021,7 +1143,12 @@
           "id": "container-3-m48",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["interloper", "misery"],
           "expansion": "far-territory",
           "loot": "vegetable-cart-carrot-cbd4ff",
@@ -1032,7 +1159,12 @@
           "id": "container-3-m48-2",
           "type": "container",
           "name": "Drawer",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "expansion": "far-territory",
           "loot": "vegetable-cart-carrot-cbd4ff",
@@ -1166,7 +1298,25 @@
           "id": "supplies-4-m47",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Carrot, Potato. Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Carrot"
+                },
+                {
+                  "name": "Potato"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "expansion": "far-territory",
           "chance": 88,
@@ -1177,7 +1327,25 @@
           "id": "supplies-4-m47-2",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Carrot, Potato. Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Carrot"
+                },
+                {
+                  "name": "Potato"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["interloper", "misery"],
           "expansion": "far-territory",
           "chance": 50,
@@ -1230,7 +1398,12 @@
           "id": "supplies-13-m9",
           "type": "supplies",
           "name": "Potato",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "expansion": "far-territory",
           "random": {
             "kind": "layouts",

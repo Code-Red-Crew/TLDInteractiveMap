@@ -23,7 +23,29 @@
           "id": "clothing-12467-12999",
           "type": "clothing",
           "name": "Coat",
-          "description": "1 of: Expedition Parka, Mackinaw Jacket, Mariner's Pea Coat, Military Coat, Ski Jacket.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Expedition Parka"
+                },
+                {
+                  "name": "Mackinaw Jacket"
+                },
+                {
+                  "name": "Mariner's Pea Coat"
+                },
+                {
+                  "name": "Military Coat"
+                },
+                {
+                  "name": "Ski Jacket"
+                }
+              ]
+            }
+          ],
           "x": 956,
           "y": 465
         },
@@ -31,7 +53,14 @@
           "id": "coal-12391-12954",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 3-5 within 10.9 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 5],
+              "radius": 10.9,
+              "days": [5, 10]
+            }
+          ],
           "x": 765,
           "y": 577
         },
@@ -113,7 +142,32 @@
           "id": "food-12466-12989",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Military-Grade MRE, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Military-Grade MRE"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "x": 954,
           "y": 490
         },
@@ -121,7 +175,32 @@
           "id": "food-12468-12990",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 957,
           "y": 487
         },
@@ -129,7 +208,23 @@
           "id": "food-12486-12996",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 1003,
           "y": 472
@@ -145,7 +240,29 @@
           "id": "tool-12473-12994",
           "type": "tool",
           "name": "Mixed items",
-          "description": "1 of: Firestriker, Hunting Knife, Prybar, Sewing Kit, Whetstone.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Firestriker"
+                },
+                {
+                  "name": "Hunting Knife"
+                },
+                {
+                  "name": "Prybar"
+                },
+                {
+                  "name": "Sewing Kit"
+                },
+                {
+                  "name": "Whetstone"
+                }
+              ]
+            }
+          ],
           "x": 971,
           "y": 477
         }

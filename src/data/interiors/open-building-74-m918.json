@@ -40,7 +40,18 @@
           "id": "breakdown-727-m9188",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 149,
           "y": 266
         },
@@ -48,7 +59,18 @@
           "id": "breakdown-735-m9175",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 213,
           "y": 224
         },
@@ -56,7 +78,17 @@
           "id": "breakdown-713-m9152",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 168,
           "y": 72
         },
@@ -113,7 +145,20 @@
           "id": "tool-758-m9194",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 279,
           "y": 361

@@ -23,7 +23,18 @@
           "id": "breakdown-7557-m1665",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 114,
           "y": 329
         },
@@ -31,7 +42,18 @@
           "id": "breakdown-7603-m1631",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 396,
           "y": 295
         },
@@ -39,7 +61,18 @@
           "id": "breakdown-7601-m1614",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 427,
           "y": 214
         },
@@ -47,7 +80,32 @@
           "id": "clothing-7592-m1645",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 315,
           "y": 328
@@ -56,7 +114,13 @@
           "id": "coal-7598-m1616",
           "type": "coal",
           "name": "Coal",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 75,
             "voyageur": 70,
@@ -79,7 +143,16 @@
           "id": "corpse-7599-m1622",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Sewing Kit.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Sewing Kit"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "71b4c914",
@@ -100,7 +173,29 @@
           "id": "food-7581-m1616",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 336,
           "y": 172
@@ -109,7 +204,32 @@
           "id": "food-7579-m1615",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 329,
           "y": 167
@@ -165,7 +285,20 @@
           "id": "tool-7581-m1613",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 346,
           "y": 161
@@ -228,7 +361,13 @@
           "id": "wood-7574-m1616",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 75,
             "voyageur": 70,

@@ -25,7 +25,13 @@
           "id": "stone-3956-1040",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, they do not come back.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3
+            }
+          ],
           "x": 409,
           "y": 396
         },
@@ -68,7 +74,13 @@
           "id": "wood-3906-1030",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 84,
             "voyageur": 79,

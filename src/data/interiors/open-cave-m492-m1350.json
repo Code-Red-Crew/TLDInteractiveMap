@@ -23,7 +23,14 @@
           "id": "coal-m4944-m13441",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 7,
+              "days": [5, 10]
+            }
+          ],
           "x": 706,
           "y": 1168
         },
@@ -48,7 +55,32 @@
           "id": "food-m5029-m13505",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 281,
           "y": 1490
         }

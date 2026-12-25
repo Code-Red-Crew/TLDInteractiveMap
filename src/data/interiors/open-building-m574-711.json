@@ -16,7 +16,13 @@
           "id": "ammunition-m5728-7097",
           "type": "ammunition",
           "name": "Rifle Shell Casing",
-          "description": "Up to 3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 97,

@@ -16,7 +16,26 @@
           "id": "clothing-6742-17372",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Gauntlets, Ski Gloves, Wool Mittens, Work Gloves.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Gauntlets"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Work Gloves"
+                }
+              ]
+            }
+          ],
           "x": 642,
           "y": 615
         },
@@ -24,7 +43,16 @@
           "id": "corpse-6734-17412",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Wood Matches.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "loot": "human-corpse-c6771a",
           "x": 623,
@@ -54,7 +82,23 @@
           "id": "food-6738-17333",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 633,
           "y": 710
@@ -63,7 +107,14 @@
           "id": "stone-6628-17162",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-2 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 356,
           "y": 1139
         },
@@ -71,7 +122,14 @@
           "id": "stone-6673-17258",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-4 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 469,
           "y": 899
         },
@@ -79,7 +137,14 @@
           "id": "supplies-6734-17412",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-3 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "modes": ["interloper", "misery"],
           "x": 623,
           "y": 514
@@ -103,7 +168,13 @@
           "id": "wood-6743-17376",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": 1,
           "x": 644,
           "y": 604

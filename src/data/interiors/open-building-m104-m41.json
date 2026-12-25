@@ -23,7 +23,22 @@
           "id": "breakdown-m1163-m550",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 607,
           "y": 1695
         },
@@ -31,7 +46,18 @@
           "id": "breakdown-m1175-m531",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 533,
           "y": 1605
         },
@@ -39,7 +65,22 @@
           "id": "breakdown-m1110-m524",
           "type": "breakdown",
           "name": "Work Bench",
-          "description": "Gives 1 Workbench Vice, 10 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Workbench Vice",
+                  "count": 1
+                },
+                {
+                  "name": "Scrap Metal",
+                  "count": 10
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 856,
           "y": 1534
         },
@@ -47,7 +88,22 @@
           "id": "breakdown-m1199-m486",
           "type": "breakdown",
           "name": "Pallet",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 386,
           "y": 1399
         },
@@ -55,7 +111,18 @@
           "id": "breakdown-m1158-m438",
           "type": "breakdown",
           "name": "Plank",
-          "description": "Gives 2 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 564,
           "y": 1136
         },
@@ -63,7 +130,22 @@
           "id": "breakdown-m1249-m426",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 101,
           "y": 1133
         },
@@ -71,7 +153,18 @@
           "id": "breakdown-m1179-m402",
           "type": "breakdown",
           "name": "Planks",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 436,
           "y": 971
         },
@@ -87,7 +180,17 @@
           "id": "container-m1062-m529",
           "type": "container",
           "name": "Whale Meat Crate",
-          "description": "Always holds: 3 Canned Whale Meat.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Canned Whale Meat",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "loot": "metal-box-vintage-5638cb",
           "x": 1094,
           "y": 1526
@@ -178,7 +281,23 @@
           "id": "supplies-m1143-m525",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1 of: Newsprint, Newsprint Roll, Stack of Papers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Stack of Papers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 692,
           "y": 1557
@@ -222,7 +341,13 @@
           "id": "supplies-m1030-m527",
           "type": "supplies",
           "name": "Whale Oil Can",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 95,
             "voyageur": 90,
@@ -279,7 +404,41 @@
           "id": "supplies-m1107-m361",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Newsprint Roll, Replacement Fuse, Scrap Lead, Scrap Metal, Stack of Papers, Water Purification Tablets.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Replacement Fuse"
+                },
+                {
+                  "name": "Scrap Lead"
+                },
+                {
+                  "name": "Scrap Metal"
+                },
+                {
+                  "name": "Stack of Papers"
+                },
+                {
+                  "name": "Water Purification Tablets"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 769,
           "y": 722

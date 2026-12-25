@@ -16,7 +16,13 @@
           "id": "ammunition-15-28",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 44,
@@ -37,7 +43,18 @@
           "id": "breakdown-m23-m34",
           "type": "breakdown",
           "name": "Broom",
-          "description": "Gives 1 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 27,
           "y": 364
         },
@@ -45,7 +62,18 @@
           "id": "breakdown-m14-m33",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 73,
           "y": 360
         },
@@ -53,7 +81,21 @@
           "id": "breakdown-22-m33",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 252,
           "y": 357
         },
@@ -61,7 +103,17 @@
           "id": "breakdown-m21-m33",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 37,
           "y": 357
         },
@@ -69,7 +121,21 @@
           "id": "breakdown-m24-m23",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 25,
           "y": 308
         },
@@ -77,7 +143,21 @@
           "id": "breakdown-24-m12",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 264,
           "y": 257
         },
@@ -85,7 +165,18 @@
           "id": "breakdown-22-m11",
           "type": "breakdown",
           "name": "Stool",
-          "description": "Gives 6 Fir Firewood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Fir Firewood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 252,
           "y": 249
         },
@@ -93,7 +184,22 @@
           "id": "breakdown-24-m1",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 8 Reclaimed Wood, 1 Tinder Plug. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 8
+                },
+                {
+                  "name": "Tinder Plug",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 261,
           "y": 197
         },
@@ -101,7 +207,18 @@
           "id": "breakdown-m21-11",
           "type": "breakdown",
           "name": "Pillow",
-          "description": "Gives 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 39,
           "y": 137
         },
@@ -109,7 +226,18 @@
           "id": "breakdown-m21-17",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 4 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 38,
           "y": 110
         },
@@ -117,7 +245,21 @@
           "id": "breakdown-m24-22",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 25,
           "y": 85
         },
@@ -125,7 +267,21 @@
           "id": "breakdown-24-22",
           "type": "breakdown",
           "name": "Curtain",
-          "description": "Gives 2 Cloth. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 264,
           "y": 83
         },
@@ -133,7 +289,18 @@
           "id": "breakdown-23-31",
           "type": "breakdown",
           "name": "Metal Pail",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 256,
           "y": 40
         },
@@ -141,7 +308,18 @@
           "id": "breakdown-2-33",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 154,
           "y": 28
         },
@@ -149,7 +327,18 @@
           "id": "breakdown-2-35",
           "type": "breakdown",
           "name": "Shelf",
-          "description": "Gives 6 Fir Firewood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Fir Firewood",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 152,
           "y": 18
         },
@@ -252,7 +441,23 @@
           "id": "fire-and-light-m16-m33",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 63,
           "y": 358
@@ -261,7 +466,13 @@
           "id": "fire-and-light-22-7",
           "type": "fire-and-light",
           "name": "Flare",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 75,
@@ -275,7 +486,26 @@
           "id": "food-m19-30",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Canned Whale Meat, Pork and Beans, Sunshine Canned Peaches, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Canned Whale Meat"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Sunshine Canned Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 48,
           "y": 45

@@ -34,7 +34,12 @@
           "id": "ammunition-4745-5876",
           "type": "ammunition",
           "name": "Rifle Cartridge",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "random": {
             "kind": "spots",
@@ -125,7 +130,23 @@
           "id": "clothing-4767-5916",
           "type": "clothing",
           "name": "Scarf",
-          "description": "1 of: Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Fleece Cowl"
+                },
+                {
+                  "name": "Long Wool Scarf"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
           "random": {
             "kind": "spots",
@@ -145,7 +166,29 @@
           "id": "clothing-4736-5922",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
           "random": {
             "kind": "spots",
@@ -205,7 +248,17 @@
           "id": "container-4734-5929",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Emergency Stim (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Emergency Stim",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
           "random": {
             "kind": "spots",
@@ -246,7 +299,21 @@
           "id": "container-4851-5945",
           "type": "container",
           "name": "Metal Container",
-          "description": "Always holds: 3 Rabbit (Cooked), 2 Venison (Cooked).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Rabbit (Cooked)",
+                  "count": 3
+                },
+                {
+                  "name": "Venison (Cooked)",
+                  "count": 2
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
           "random": {
             "kind": "spots",
@@ -375,7 +442,23 @@
           "id": "food-4769-5922",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "b07dca01",
@@ -395,7 +478,23 @@
           "id": "food-4761-5929",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Pork and Beans, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
           "random": {
             "kind": "spots",
@@ -415,7 +514,23 @@
           "id": "food-4760-5930",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Peanut Butter, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker", "interloper"],
           "random": {
             "kind": "spots",
@@ -435,7 +550,26 @@
           "id": "food-4761-5931",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Dog Food, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "b07dca01",
@@ -493,7 +627,13 @@
           "id": "stone-4836-5910",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 2 m, they do not come back.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 2
+            }
+          ],
           "x": 573,
           "y": 237
         },
@@ -609,7 +749,12 @@
           "id": "wood-4777-5905",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 275,
           "y": 232
         },

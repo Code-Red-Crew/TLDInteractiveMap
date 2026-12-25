@@ -54,7 +54,26 @@
           "id": "clothing-14925-17419",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Insulated Boots, Running Shoes, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -74,7 +93,35 @@
           "id": "clothing-14895-17492",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -94,7 +141,14 @@
           "id": "coal-14975-17479",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-3 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 681,
           "y": 709
         },
@@ -102,7 +156,14 @@
           "id": "coal-15010-17584",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-4 within 3.5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 3.5,
+              "days": [5, 10]
+            }
+          ],
           "x": 769,
           "y": 446
         },
@@ -110,7 +171,26 @@
           "id": "container-14930-17419",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Cargo Pants (only in Pilgrim, Voyageur, Stalker), A Sewing Primer, Sewing Kit, Cloth.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Cargo Pants",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                },
+                {
+                  "name": "A Sewing Primer"
+                },
+                {
+                  "name": "Sewing Kit"
+                },
+                {
+                  "name": "Cloth"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -130,7 +210,21 @@
           "id": "corpse-14850-17438",
           "type": "corpse",
           "name": "Corpse",
-          "description": "Always holds: Field Dressing Your Kill, Vol. I, 2 Flare (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Field Dressing Your Kill, Vol. I"
+                },
+                {
+                  "name": "Flare",
+                  "count": 2,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -213,7 +307,23 @@
           "id": "food-14905-17485",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -287,7 +397,14 @@
           "id": "supplies-14850-17438",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -307,7 +424,14 @@
           "id": "supplies-14891-17478",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 6 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 6,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -327,7 +451,20 @@
           "id": "supplies-14906-17483",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -419,7 +556,12 @@
           "id": "supplies-15050-17614",
           "type": "supplies",
           "name": "Cured Gut",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "446a0fe5",
@@ -490,7 +632,12 @@
           "id": "wood-14910-17460",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 520,
           "y": 755
         }

@@ -16,7 +16,14 @@
           "id": "coal-20043-28671",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 3-4 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 4],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 626,
           "y": 621
         },
@@ -58,7 +65,14 @@
           "id": "stone-20094-28481",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 881,
           "y": 1569
         }

@@ -23,7 +23,18 @@
           "id": "breakdown-m1172-523",
           "type": "breakdown",
           "name": "Hand Cart",
-          "description": "Gives 4 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 4
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 462,
           "y": 970
         },
@@ -31,7 +42,18 @@
           "id": "breakdown-m1218-556",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 181,
           "y": 958
         },
@@ -39,7 +61,17 @@
           "id": "breakdown-m1168-526",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 476,
           "y": 949
         },
@@ -47,7 +79,18 @@
           "id": "breakdown-m1231-577",
           "type": "breakdown",
           "name": "Broken Metal Control Box",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 68,
           "y": 905
         },
@@ -70,7 +113,12 @@
           "id": "container-m1143-557",
           "type": "container",
           "name": "Locker",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "locker-96a738",
           "x": 493,
           "y": 753
@@ -79,7 +127,12 @@
           "id": "container-m1192-620",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "fishing-drawer-89277a",
           "x": 116,
           "y": 619
@@ -96,7 +149,26 @@
           "id": "food-m1157-538",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 486,
           "y": 867
@@ -105,7 +177,12 @@
           "id": "machine-m1148-615",
           "type": "machine",
           "name": "Keypad",
-          "description": "Opens a lock with a code.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "keypad"
+            }
+          ],
           "x": 313,
           "y": 522
         },
@@ -148,7 +225,26 @@
           "id": "supplies-m1176-578",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 298,
           "y": 753
@@ -164,7 +260,20 @@
           "id": "tool-m1150-552",
           "type": "tool",
           "name": "Tools",
-          "description": "1 of: Quality Tools, Simple Tools.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Quality Tools"
+                },
+                {
+                  "name": "Simple Tools"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 478,
           "y": 792

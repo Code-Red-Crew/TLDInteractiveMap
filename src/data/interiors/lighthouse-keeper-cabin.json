@@ -16,7 +16,12 @@
           "id": "ammunition-m16-m63",
           "type": "ammunition",
           "name": "Revolver Cartridge",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "x": 91,
           "y": 36
@@ -32,7 +37,18 @@
           "id": "breakdown-24-m126",
           "type": "breakdown",
           "name": "Metal Pail",
-          "description": "Gives 1 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 289,
           "y": 353
         },
@@ -40,7 +56,18 @@
           "id": "breakdown-m27-m78",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 37,
           "y": 110
         },
@@ -48,7 +75,18 @@
           "id": "breakdown-m23-m66",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 5 Reclaimed Wood. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 5
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 57,
           "y": 51
         },
@@ -189,7 +227,12 @@
           "id": "container-5-m136",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "kitchen-drawer-vintage-6d67ab",
           "x": 195,
           "y": 401
@@ -230,7 +273,12 @@
           "id": "container-22-m118",
           "type": "container",
           "name": "Drawer",
-          "description": "5 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 5
+            }
+          ],
           "loot": "kitchen-drawer-vintage-d8fccf",
           "x": 279,
           "y": 310
@@ -239,7 +287,12 @@
           "id": "container-23-m63",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "dresser-vintage-4123e0",
           "x": 286,
           "y": 37
@@ -248,7 +301,18 @@
           "id": "container-14-m63",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: 2 Revolver Cartridge (only in Pilgrim, Voyageur, Stalker).",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Revolver Cartridge",
+                  "count": 2,
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            }
+          ],
           "loot": "dresser-vintage-21ce0a",
           "x": 240,
           "y": 37
@@ -424,7 +488,12 @@
           "id": "supplies-m17-m140",
           "type": "supplies",
           "name": "Tinder Plug",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 84,
           "y": 424
         },
@@ -460,7 +529,20 @@
           "id": "tool-m23-m140",
           "type": "tool",
           "name": "Cooking pot or can",
-          "description": "1 of: Cooking Pot, Recycled Can.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cooking Pot"
+                },
+                {
+                  "name": "Recycled Can"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 58,
           "y": 422
@@ -469,7 +551,12 @@
           "id": "water-23-m131",
           "type": "water",
           "name": "Water",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 286,
           "y": 375
         },
@@ -477,7 +564,12 @@
           "id": "water-22-m97",
           "type": "water",
           "name": "Toilet",
-          "description": "Holds water that has to be boiled or purified.",
+          "facts": [
+            {
+              "kind": "note",
+              "note": "unsafe-water"
+            }
+          ],
           "x": 281,
           "y": 209
         },
@@ -485,7 +577,12 @@
           "id": "wood-m5-m138",
           "type": "wood",
           "name": "Firelog",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 148,
           "y": 414
         }

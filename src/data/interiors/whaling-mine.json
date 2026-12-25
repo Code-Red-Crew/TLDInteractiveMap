@@ -29,7 +29,17 @@
           "id": "breakdown-m525-m165",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "beb68c21",
@@ -49,7 +59,18 @@
           "id": "breakdown-m563-m151",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 34,
           "y": 878
         },
@@ -57,7 +78,17 @@
           "id": "breakdown-m400-228",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 197,
           "y": 499
         },
@@ -65,7 +96,17 @@
           "id": "breakdown-m406-237",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "beb68c21",
@@ -85,7 +126,17 @@
           "id": "breakdown-m397-245",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 201,
           "y": 483
         },
@@ -93,7 +144,18 @@
           "id": "breakdown-m428-259",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 169,
           "y": 469
         },
@@ -101,7 +163,17 @@
           "id": "breakdown-m438-272",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 159,
           "y": 455
         },
@@ -109,7 +181,17 @@
           "id": "breakdown-m52-277",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 6 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                }
+              ]
+            }
+          ],
           "x": 546,
           "y": 450
         },
@@ -117,7 +199,17 @@
           "id": "breakdown-m66-283",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 4 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 4
+                }
+              ]
+            }
+          ],
           "x": 532,
           "y": 445
         },
@@ -125,7 +217,18 @@
           "id": "breakdown-m152-293",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 8 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 8
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 446,
           "y": 435
         },
@@ -133,7 +236,17 @@
           "id": "breakdown-m138-294",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "x": 460,
           "y": 434
         },
@@ -141,7 +254,21 @@
           "id": "breakdown-m159-319",
           "type": "breakdown",
           "name": "Bench",
-          "description": "Gives 2 Reclaimed Wood. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 438,
           "y": 409
         },
@@ -149,7 +276,22 @@
           "id": "breakdown-m156-328",
           "type": "breakdown",
           "name": "Table",
-          "description": "Gives 6 Reclaimed Wood, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 441,
           "y": 400
         },
@@ -157,7 +299,17 @@
           "id": "breakdown-m77-336",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "beb68c21",
@@ -177,7 +329,41 @@
           "id": "clothing-m159-318",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Baseball Cap, Cotton Toque, Driving Gloves, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Baseball Cap"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Driving Gloves"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 439,
           "y": 409
@@ -186,7 +372,12 @@
           "id": "coal-m526-m164",
           "type": "coal",
           "name": "Coal",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "beb68c21",
@@ -206,7 +397,14 @@
           "id": "coal-m508-m53",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 89,
           "y": 781
         },
@@ -214,7 +412,14 @@
           "id": "coal-m406-44",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-4 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 191,
           "y": 683
         },
@@ -222,7 +427,14 @@
           "id": "coal-m346-233",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 252,
           "y": 494
         },
@@ -230,7 +442,12 @@
           "id": "coal-m405-239",
           "type": "coal",
           "name": "Coal",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "beb68c21",
@@ -250,7 +467,12 @@
           "id": "coal-m75-337",
           "type": "coal",
           "name": "Coal",
-          "description": "3 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "beb68c21",
@@ -270,7 +492,14 @@
           "id": "coal-m117-359",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 4 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 4,
+              "days": [5, 10]
+            }
+          ],
           "x": 481,
           "y": 368
         },
@@ -278,7 +507,14 @@
           "id": "coal-m442-387",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 155,
           "y": 340
         },
@@ -286,7 +522,14 @@
           "id": "coal-m56-514",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-3 within 2.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 542,
           "y": 213
         },
@@ -294,7 +537,14 @@
           "id": "coal-m372-547",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 225,
           "y": 180
         },
@@ -302,7 +552,14 @@
           "id": "coal-25-568",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-4 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 622,
           "y": 160
         },
@@ -310,7 +567,14 @@
           "id": "coal-m128-605",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 470,
           "y": 123
         },
@@ -318,7 +582,14 @@
           "id": "coal-m352-608",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 245,
           "y": 120
         },
@@ -326,7 +597,14 @@
           "id": "coal-m234-683",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-1 within 2.7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 1],
+              "radius": 2.7,
+              "days": [5, 10]
+            }
+          ],
           "x": 364,
           "y": 45
         },
@@ -386,7 +664,23 @@
           "id": "fire-and-light-m565-m156",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 33,
           "y": 884
@@ -432,7 +726,23 @@
           "id": "fire-and-light-m147-292",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Lantern Fuel, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Lantern Fuel"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 451,
           "y": 436
@@ -471,7 +781,32 @@
           "id": "food-m422-249",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "x": 176,
           "y": 478
         },
@@ -479,7 +814,32 @@
           "id": "food-m431-262",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 167,
           "y": 466
@@ -488,7 +848,26 @@
           "id": "food-m161-323",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 50,
           "x": 437,
           "y": 404
@@ -497,7 +876,23 @@
           "id": "food-m158-333",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 440,
           "y": 395
@@ -506,7 +901,26 @@
           "id": "medicine-m425-253",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 172,
           "y": 475
@@ -515,7 +929,14 @@
           "id": "stone-m539-m146",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 59,
           "y": 874
         },
@@ -523,7 +944,14 @@
           "id": "stone-m386-99",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 212,
           "y": 629
         },
@@ -531,7 +959,14 @@
           "id": "stone-m348-196",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 249,
           "y": 531
         },
@@ -539,7 +974,14 @@
           "id": "stone-m401-298",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 196,
           "y": 430
         },
@@ -547,7 +989,14 @@
           "id": "stone-m78-310",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-4 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 4],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 519,
           "y": 417
         },
@@ -555,7 +1004,14 @@
           "id": "stone-m94-433",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 503,
           "y": 294
         },
@@ -563,7 +1019,14 @@
           "id": "stone-m412-484",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 186,
           "y": 244
         },
@@ -571,7 +1034,14 @@
           "id": "stone-m88-569",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 510,
           "y": 159
         },
@@ -579,7 +1049,14 @@
           "id": "stone-m306-666",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 2 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 2,
+              "days": [7, 10]
+            }
+          ],
           "x": 291,
           "y": 61
         },
@@ -587,7 +1064,26 @@
           "id": "supplies-m565-m156",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 60,
           "x": 33,
           "y": 884
@@ -638,7 +1134,26 @@
           "id": "supplies-m429-260",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 168,
           "y": 467
@@ -724,7 +1239,23 @@
           "id": "supplies-m157-295",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 441,
           "y": 433
@@ -747,7 +1278,26 @@
           "id": "supplies-24-592",
           "type": "supplies",
           "name": "Materials",
-          "description": "1 of: Cloth, Cured Leather, Newsprint, Scrap Metal.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Cured Leather"
+                },
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 622,
           "y": 136
@@ -806,7 +1356,12 @@
           "id": "salt-42-584",
           "type": "salt",
           "name": "Salt deposit",
-          "description": "10 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 10
+            }
+          ],
           "expansion": "far-territory",
           "x": 640,
           "y": 143

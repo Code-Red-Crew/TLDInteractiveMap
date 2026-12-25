@@ -53,7 +53,35 @@
           "id": "clothing-18325-10792",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Leather Shoes, Running Shoes, Ski Boots, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Leather Shoes"
+                },
+                {
+                  "name": "Running Shoes"
+                },
+                {
+                  "name": "Ski Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "3d162c60",
@@ -74,7 +102,16 @@
           "id": "container-18288-10700",
           "type": "container",
           "name": "Briefcase",
-          "description": "Always holds: Polaroid.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Polaroid"
+                }
+              ]
+            }
+          ],
           "x": 776,
           "y": 412
         },
@@ -82,7 +119,16 @@
           "id": "container-18278-10767",
           "type": "container",
           "name": "Backpack",
-          "description": "Always holds: Polaroid.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Polaroid"
+                }
+              ]
+            }
+          ],
           "x": 751,
           "y": 244
         },
@@ -90,7 +136,29 @@
           "id": "food-18305-10774",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "3d162c60",
@@ -111,7 +179,26 @@
           "id": "food-18322-10793",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "3d162c60",
@@ -150,7 +237,26 @@
           "id": "medicine-18306-10780",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "3d162c60",
@@ -171,7 +277,14 @@
           "id": "stone-18307-10740",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 4 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 4,
+              "days": [7, 10]
+            }
+          ],
           "x": 823,
           "y": 312
         },

@@ -112,7 +112,12 @@
           "id": "cliff-climb-2045-m963",
           "type": "cliff-climb",
           "name": "Cliff climb",
-          "description": "Can be climbed without a rope, about 5 m.",
+          "facts": [
+            {
+              "kind": "climb",
+              "height": 5
+            }
+          ],
           "x": 2947,
           "y": 1618
         },
@@ -120,7 +125,35 @@
           "id": "clothing-m588-m2240",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Cotton Toque, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -140,7 +173,35 @@
           "id": "clothing-m4-m1551",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Balaclava, Cotton Toque, Fleece Mittens, Ski Gloves, Wool Ear Wrap, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Balaclava"
+                },
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Ear Wrap"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -160,7 +221,26 @@
           "id": "clothing-m122-235",
           "type": "clothing",
           "name": "Scarf",
-          "description": "1 of: Cotton Scarf, Fleece Cowl, Long Wool Scarf, Wool Scarf.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Scarf"
+                },
+                {
+                  "name": "Fleece Cowl"
+                },
+                {
+                  "name": "Long Wool Scarf"
+                },
+                {
+                  "name": "Wool Scarf"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -181,7 +261,14 @@
           "id": "coal-198-m2353",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 1100,
           "y": 3008
         },
@@ -189,7 +276,14 @@
           "id": "coal-m337-m1634",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 565,
           "y": 2289
         },
@@ -197,7 +291,14 @@
           "id": "coal-108-m1614",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 2],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 1010,
           "y": 2270
         },
@@ -205,7 +306,14 @@
           "id": "coal-m307-m978",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 595,
           "y": 1633
         },
@@ -213,7 +321,14 @@
           "id": "coal-m253-m503",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 2 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 2,
+              "days": [5, 10]
+            }
+          ],
           "x": 649,
           "y": 1158
         },
@@ -221,7 +336,14 @@
           "id": "coal-m162-m201",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-2 within 3 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 2],
+              "radius": 3,
+              "days": [5, 10]
+            }
+          ],
           "x": 740,
           "y": 856
         },
@@ -422,7 +544,20 @@
           "id": "fire-and-light-1107-m2305",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 2009,
           "y": 2960
@@ -431,7 +566,23 @@
           "id": "fire-and-light-1096-m2283",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "x": 1999,
           "y": 2938
         },
@@ -458,7 +609,23 @@
           "id": "fire-and-light-m269-m1627",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 634,
           "y": 2282
@@ -467,7 +634,20 @@
           "id": "fire-and-light-m16-m1605",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 887,
           "y": 2260
@@ -476,7 +656,23 @@
           "id": "fire-and-light-m22-m1604",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 880,
           "y": 2259
@@ -504,7 +700,23 @@
           "id": "fire-and-light-m175-m785",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 728,
           "y": 1440
@@ -513,7 +725,20 @@
           "id": "fire-and-light-m72-m49",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 830,
           "y": 704
@@ -522,7 +747,23 @@
           "id": "fire-and-light-m72-225",
           "type": "fire-and-light",
           "name": "Fire and light",
-          "description": "1 of: Flare, Marine Flare, Torch.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Flare"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Torch"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 831,
           "y": 430
@@ -550,7 +791,32 @@
           "id": "food-m595-m2253",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -589,7 +855,36 @@
           "id": "food-m18-m1559",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup. 2 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -629,7 +924,23 @@
           "id": "food-m173-m786",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 730,
           "y": 1441
@@ -638,7 +949,23 @@
           "id": "food-235-60",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 1138,
           "y": 595
@@ -647,7 +974,32 @@
           "id": "food-m132-214",
           "type": "food",
           "name": "Food",
-          "description": "1 of: Candy Bar, Dog Food, Granola Bar, Ketchup Chips, Summit Soda, Tin of Sardines.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Tin of Sardines"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -667,7 +1019,32 @@
           "id": "food-m130-218",
           "type": "food",
           "name": "Canned food",
-          "description": "1 of: Condensed Milk, Dog Food, Peanut Butter, Pinnacle Peaches, Pork and Beans, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Peanut Butter"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "d55bc2dc",
@@ -706,7 +1083,26 @@
           "id": "medicine-m238-m480",
           "type": "medicine",
           "name": "First aid",
-          "description": "1 of: Antibiotics, Antiseptic, Bandage, Painkillers.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Antibiotics"
+                },
+                {
+                  "name": "Antiseptic"
+                },
+                {
+                  "name": "Bandage"
+                },
+                {
+                  "name": "Painkillers"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 665,
           "y": 1135
@@ -730,7 +1126,14 @@
           "id": "stone-1122-m2887",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 2025,
           "y": 3542
         },
@@ -738,7 +1141,14 @@
           "id": "stone-80-m2455",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 982,
           "y": 3110
         },
@@ -746,7 +1156,14 @@
           "id": "stone-158-m2394",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 1060,
           "y": 3049
         },
@@ -754,7 +1171,14 @@
           "id": "stone-303-m2312",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 1206,
           "y": 2967
         },
@@ -762,7 +1186,14 @@
           "id": "stone-1118-m2306",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 2021,
           "y": 2961
         },
@@ -770,7 +1201,14 @@
           "id": "stone-m623-m2282",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 280,
           "y": 2937
         },
@@ -778,7 +1216,14 @@
           "id": "stone-897-m2242",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 1800,
           "y": 2897
         },
@@ -786,7 +1231,14 @@
           "id": "stone-m278-m2233",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 624,
           "y": 2888
         },
@@ -794,7 +1246,14 @@
           "id": "stone-1274-m1950",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 2177,
           "y": 2605
         },
@@ -802,7 +1261,14 @@
           "id": "stone-m280-m1617",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 622,
           "y": 2272
         },
@@ -810,7 +1276,14 @@
           "id": "stone-m76-m1575",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 827,
           "y": 2230
         },
@@ -818,7 +1291,14 @@
           "id": "stone-1506-m1464",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 2408,
           "y": 2119
         },
@@ -826,7 +1306,14 @@
           "id": "stone-1708-m1178",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 2610,
           "y": 1833
         },
@@ -834,7 +1321,14 @@
           "id": "stone-m111-m1097",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 792,
           "y": 1752
         },
@@ -842,7 +1336,14 @@
           "id": "stone-m189-m748",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 714,
           "y": 1403
         },
@@ -850,7 +1351,14 @@
           "id": "stone-m156-m558",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 747,
           "y": 1213
         },
@@ -858,7 +1366,14 @@
           "id": "stone-88-m398",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 991,
           "y": 1053
         },
@@ -866,7 +1381,14 @@
           "id": "stone-321-m294",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 1224,
           "y": 949
         },
@@ -874,7 +1396,14 @@
           "id": "stone-40-m156",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 943,
           "y": 811
         },
@@ -882,7 +1411,14 @@
           "id": "stone-267-m58",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 1169,
           "y": 713
         },
@@ -890,7 +1426,14 @@
           "id": "stone-m41-m8",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 862,
           "y": 663
         },
@@ -898,7 +1441,14 @@
           "id": "stone-m99-189",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 803,
           "y": 466
         },
@@ -906,7 +1456,14 @@
           "id": "stone-m109-274",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 1-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 794,
           "y": 381
         },
@@ -914,7 +1471,20 @@
           "id": "wood-m617-m2258",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                }
+              ]
+            }
+          ],
           "x": 286,
           "y": 2913
         },
@@ -922,7 +1492,20 @@
           "id": "wood-m265-m1589",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                }
+              ]
+            }
+          ],
           "x": 637,
           "y": 2244
         },
@@ -930,7 +1513,20 @@
           "id": "wood-m278-m1578",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                }
+              ]
+            }
+          ],
           "x": 625,
           "y": 2233
         },
@@ -938,7 +1534,20 @@
           "id": "wood-12-m1553",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                }
+              ]
+            }
+          ],
           "x": 914,
           "y": 2208
         },
@@ -946,7 +1555,23 @@
           "id": "wood-16-m1550",
           "type": "wood",
           "name": "Firewood",
-          "description": "1 of: Cedar Firewood, Fir Firewood, Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                },
+                {
+                  "name": "Fir Firewood"
+                },
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "x": 919,
           "y": 2205
         }

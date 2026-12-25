@@ -23,7 +23,14 @@
           "id": "coal-10284-13934",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 1-3 within 5.5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 3],
+              "radius": 5.5,
+              "days": [5, 10]
+            }
+          ],
           "x": 709,
           "y": 904
         },
@@ -31,7 +38,16 @@
           "id": "container-10171-14021",
           "type": "container",
           "name": "Plastic Container",
-          "description": "Always holds: Polaroid.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Polaroid"
+                }
+              ]
+            }
+          ],
           "x": 428,
           "y": 684
         },
@@ -94,7 +110,14 @@
           "id": "stone-10194-14065",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 486,
           "y": 575
         },
@@ -102,7 +125,14 @@
           "id": "stone-10070-14196",
           "type": "stone",
           "name": "Stone",
-          "description": "Scatter spot: 2-3 within 3 m, back 7-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 3,
+              "days": [7, 10]
+            }
+          ],
           "x": 174,
           "y": 248
         },
@@ -136,7 +166,12 @@
           "id": "wood-10200-14031",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 500,
           "y": 660
         }

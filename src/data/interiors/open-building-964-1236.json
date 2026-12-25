@@ -16,7 +16,13 @@
           "id": "ammunition-9639-12346",
           "type": "ammunition",
           "name": "Flare Shell",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": {
             "pilgrim": 51,
@@ -65,7 +71,18 @@
           "id": "breakdown-9686-12353",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 410,
           "y": 318
         },
@@ -73,7 +90,17 @@
           "id": "breakdown-9658-12339",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 254,
           "y": 303
         },
@@ -81,7 +108,22 @@
           "id": "breakdown-9619-12325",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 53,
           "y": 258
         },
@@ -89,7 +131,21 @@
           "id": "breakdown-9674-12364",
           "type": "breakdown",
           "name": "Cardboard Box",
-          "description": "Gives 3 Tinder Plug. 2 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Tinder Plug",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 387,
           "y": 239
         },
@@ -97,7 +153,21 @@
           "id": "breakdown-9637-12351",
           "type": "breakdown",
           "name": "Crate",
-          "description": "Gives 1 Reclaimed Wood. 3 of them here.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 3
+            }
+          ],
           "x": 199,
           "y": 194
         },
@@ -105,7 +175,17 @@
           "id": "breakdown-9670-12382",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 3 Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Reclaimed Wood",
+                  "count": 3
+                }
+              ]
+            }
+          ],
           "x": 419,
           "y": 151
         },
@@ -113,7 +193,22 @@
           "id": "breakdown-9608-12346",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 2 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 2
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 63,
           "y": 140
         },
@@ -121,7 +216,22 @@
           "id": "breakdown-9653-12377",
           "type": "breakdown",
           "name": "Chair",
-          "description": "Gives 6 Scrap Metal, 1 Cloth. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                },
+                {
+                  "name": "Cloth",
+                  "count": 1
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 332,
           "y": 129
         },
@@ -129,7 +239,18 @@
           "id": "breakdown-9619-12377",
           "type": "breakdown",
           "name": "Metal Shelf",
-          "description": "Gives 6 Scrap Metal. Needs a tool.",
+          "facts": [
+            {
+              "kind": "gives",
+              "items": [
+                {
+                  "name": "Scrap Metal",
+                  "count": 6
+                }
+              ],
+              "needsTool": true
+            }
+          ],
           "x": 186,
           "y": 37
         },
@@ -137,7 +258,29 @@
           "id": "clothing-9646-12336",
           "type": "clothing",
           "name": "Hat or gloves",
-          "description": "1 of: Cotton Toque, Fleece Mittens, Ski Gloves, Wool Mittens, Wool Toque.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cotton Toque"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Ski Gloves"
+                },
+                {
+                  "name": "Wool Mittens"
+                },
+                {
+                  "name": "Wool Toque"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 193,
           "y": 281
@@ -146,7 +289,29 @@
           "id": "clothing-9643-12339",
           "type": "clothing",
           "name": "Boots",
-          "description": "1 of: Combat Boots, Insulated Boots, Ski Boots, Trail Boots, Work Boots.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Combat Boots"
+                },
+                {
+                  "name": "Insulated Boots"
+                },
+                {
+                  "name": "Ski Boots"
+                },
+                {
+                  "name": "Trail Boots"
+                },
+                {
+                  "name": "Work Boots"
+                }
+              ]
+            }
+          ],
           "chance": 70,
           "x": 189,
           "y": 260
@@ -171,7 +336,20 @@
           "id": "container-9652-12393",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here. Always holds: Granola Bar.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "loot": "file-cabinet-c48c5e",
           "x": 370,
           "y": 58
@@ -188,7 +366,16 @@
           "id": "container-9638-12384",
           "type": "container",
           "name": "Drawer",
-          "description": "Always holds: Field Dressing Your Kill, Vol. I.",
+          "facts": [
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Field Dressing Your Kill, Vol. I"
+                }
+              ]
+            }
+          ],
           "loot": "file-cabinet-582b82",
           "x": 288,
           "y": 56
@@ -197,7 +384,32 @@
           "id": "container-9660-12400",
           "type": "container",
           "name": "File Cabinet",
-          "description": "4 of them here. Always holds: Newsprint, Flare Shell (only in Pilgrim, Voyageur, Stalker). Always holds: Scrap Metal.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Newsprint"
+                },
+                {
+                  "name": "Flare Shell",
+                  "modes": ["pilgrim", "voyageur", "stalker"]
+                }
+              ]
+            },
+            {
+              "kind": "holds",
+              "items": [
+                {
+                  "name": "Scrap Metal"
+                }
+              ]
+            }
+          ],
           "loot": "file-cabinet-9b9fc7",
           "x": 421,
           "y": 50
@@ -215,7 +427,20 @@
           "id": "fire-and-light-9634-12384",
           "type": "fire-and-light",
           "name": "Fire starter",
-          "description": "1 of: Accelerant, Wood Matches.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Accelerant"
+                },
+                {
+                  "name": "Wood Matches"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 273,
           "y": 49
@@ -242,7 +467,23 @@
           "id": "food-9657-12388",
           "type": "food",
           "name": "Snack bar",
-          "description": "1 of: Candy Bar, Energy Bar, Granola Bar.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 378,
           "y": 91
@@ -251,7 +492,23 @@
           "id": "food-9606-12365",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 100,
           "y": 53
@@ -260,7 +517,28 @@
           "id": "food-9610-12369",
           "type": "food",
           "name": "Drink",
-          "description": "1 of: Orange Soda, Stacy's Grape Soda, Summit Soda. Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": 94,
           "x": 130,
           "y": 48
@@ -283,7 +561,20 @@
           "id": "supplies-9666-12348",
           "type": "supplies",
           "name": "Book or newsprint",
-          "description": "1 of: Book, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 75,
           "x": 310,
           "y": 286

@@ -16,7 +16,14 @@
           "id": "coal-5370-5496",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 3-4 within 7 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [3, 4],
+              "radius": 7,
+              "days": [5, 10]
+            }
+          ],
           "x": 527,
           "y": 532
         },
@@ -67,7 +74,14 @@
           "id": "supplies-5424-5438",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "random": {
             "kind": "spots",
             "group": "c4914573",
@@ -94,7 +108,12 @@
           "id": "wood-5438-5446",
           "type": "wood",
           "name": "Fir Firewood",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "x": 867,
           "y": 785
         },

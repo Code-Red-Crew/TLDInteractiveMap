@@ -31,7 +31,14 @@
           "id": "coal-9343-m8090",
           "type": "coal",
           "name": "Coal",
-          "description": "Scatter spot: 2-3 within 5 m, back 5-10 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [2, 3],
+              "radius": 5,
+              "days": [5, 10]
+            }
+          ],
           "x": 589,
           "y": 632
         },

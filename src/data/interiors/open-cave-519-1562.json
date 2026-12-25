@@ -78,7 +78,14 @@
           "id": "supplies-5204-15746",
           "type": "supplies",
           "name": "Crow Feather",
-          "description": "Scatter spot: 1-4 within 8 m, back 2-4 days after you take them, later the longer a run lasts.",
+          "facts": [
+            {
+              "kind": "scatter",
+              "count": [1, 4],
+              "radius": 8,
+              "days": [2, 4]
+            }
+          ],
           "modes": ["pilgrim", "voyageur"],
           "random": {
             "kind": "spots",
@@ -96,7 +103,13 @@
           "id": "wood-5172-15731",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "Up to 2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2,
+              "upTo": true
+            }
+          ],
           "chance": {
             "pilgrim": 88,
             "voyageur": 82,

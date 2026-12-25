@@ -25,7 +25,12 @@
           "id": "container-m1887-5462",
           "type": "container",
           "name": "Drawer",
-          "description": "2 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 2
+            }
+          ],
           "loot": "fishing-drawer-f32022",
           "x": 80,
           "y": 150
@@ -34,7 +39,12 @@
           "id": "container-m1887-5462-2",
           "type": "container",
           "name": "Drawer",
-          "description": "8 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 8
+            }
+          ],
           "loot": "fishing-drawer-9610d4",
           "x": 80,
           "y": 150
@@ -43,7 +53,12 @@
           "id": "container-m1873-5472",
           "type": "container",
           "name": "Cupboard",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "loot": "fishing-drawer-3d98b8",
           "x": 166,
           "y": 138
@@ -60,7 +75,22 @@
           "id": "fire-and-light-m1896-5454",
           "type": "fire-and-light",
           "name": "Flare",
-          "description": "1-3 of: Flare. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Flare"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 11,
           "x": 25,
@@ -70,7 +100,17 @@
           "id": "fire-and-light-m1896-5454-2",
           "type": "fire-and-light",
           "name": "Flare",
-          "description": "1-3 of: Flare.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Flare"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 3,
           "x": 25,
@@ -80,7 +120,12 @@
           "id": "fishing-spot-m1901-5477",
           "type": "fishing-spot",
           "name": "Ice fishing hole",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 54,
           "y": 50
         },
@@ -95,7 +140,40 @@
           "id": "food-m1892-5456",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Cup of Coffee, Cup of Herbal Tea, Go! Energy Drink, Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Cup of Herbal Tea"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 87,
           "x": 48,
           "y": 164
@@ -104,7 +182,35 @@
           "id": "food-m1892-5456-2",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Cup of Coffee, Cup of Herbal Tea, Go! Energy Drink, Orange Soda, Stacy's Grape Soda, Summit Soda, Water Bottle.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Cup of Coffee"
+                },
+                {
+                  "name": "Cup of Herbal Tea"
+                },
+                {
+                  "name": "Go! Energy Drink"
+                },
+                {
+                  "name": "Orange Soda"
+                },
+                {
+                  "name": "Stacy's Grape Soda"
+                },
+                {
+                  "name": "Summit Soda"
+                },
+                {
+                  "name": "Water Bottle"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 48,
           "y": 164
@@ -113,7 +219,43 @@
           "id": "food-m1892-5458",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Beef Jerky, Candy Bar, Energy Bar, Granola Bar, Ketchup Chips, Pinnacle Peaches, Tin of Sardines, Tomato Soup. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 87,
           "x": 51,
           "y": 157
@@ -122,7 +264,38 @@
           "id": "food-m1892-5458-2",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Beef Jerky, Candy Bar, Energy Bar, Granola Bar, Ketchup Chips, Pinnacle Peaches, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Beef Jerky"
+                },
+                {
+                  "name": "Candy Bar"
+                },
+                {
+                  "name": "Energy Bar"
+                },
+                {
+                  "name": "Granola Bar"
+                },
+                {
+                  "name": "Ketchup Chips"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 51,
           "y": 157
@@ -131,7 +304,43 @@
           "id": "food-m1871-5473",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Salty Crackers, Tin of Coffee, Tin of Sardines, Tomato Soup. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Tin of Coffee"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 87,
           "x": 181,
           "y": 138
@@ -140,7 +349,38 @@
           "id": "food-m1871-5473-2",
           "type": "food",
           "name": "Food or drink",
-          "description": "1 of: Condensed Milk, Dog Food, Pinnacle Peaches, Pork and Beans, Salty Crackers, Tin of Coffee, Tin of Sardines, Tomato Soup.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Condensed Milk"
+                },
+                {
+                  "name": "Dog Food"
+                },
+                {
+                  "name": "Pinnacle Peaches"
+                },
+                {
+                  "name": "Pork and Beans"
+                },
+                {
+                  "name": "Salty Crackers"
+                },
+                {
+                  "name": "Tin of Coffee"
+                },
+                {
+                  "name": "Tin of Sardines"
+                },
+                {
+                  "name": "Tomato Soup"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 181,
           "y": 138
@@ -156,7 +396,12 @@
           "id": "stove-m1881-5488-2",
           "type": "stove",
           "name": "Pot Belly Stove",
-          "description": "4 of them here.",
+          "facts": [
+            {
+              "kind": "pile",
+              "count": 4
+            }
+          ],
           "x": 174,
           "y": 48
         },
@@ -164,7 +409,22 @@
           "id": "supplies-m1887-5459",
           "type": "supplies",
           "name": "Newsprint Roll",
-          "description": "1-3 of: Newsprint Roll. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Newsprint Roll"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 64,
           "x": 74,
@@ -174,7 +434,17 @@
           "id": "supplies-m1887-5459-2",
           "type": "supplies",
           "name": "Newsprint Roll",
-          "description": "1-3 of: Newsprint Roll.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Newsprint Roll"
+                }
+              ]
+            }
+          ],
           "modes": ["pilgrim", "voyageur", "stalker"],
           "chance": 22,
           "x": 74,
@@ -184,7 +454,25 @@
           "id": "supplies-m1882-5462",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1-3 of: Cardboard Matches, Newsprint. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cardboard Matches"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 84,
           "x": 103,
           "y": 158
@@ -193,7 +481,20 @@
           "id": "supplies-m1882-5462-2",
           "type": "supplies",
           "name": "Supplies",
-          "description": "1-3 of: Cardboard Matches, Newsprint.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cardboard Matches"
+                },
+                {
+                  "name": "Newsprint"
+                }
+              ]
+            }
+          ],
           "chance": 36,
           "x": 103,
           "y": 158
@@ -202,7 +503,22 @@
           "id": "supplies-m1880-5486",
           "type": "supplies",
           "name": "Tinder Plug",
-          "description": "1-3 of: Tinder Plug. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Tinder Plug"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 45,
           "x": 172,
           "y": 62
@@ -211,7 +527,17 @@
           "id": "supplies-m1880-5486-2",
           "type": "supplies",
           "name": "Tinder Plug",
-          "description": "1-3 of: Tinder Plug.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Tinder Plug"
+                }
+              ]
+            }
+          ],
           "chance": 14,
           "x": 172,
           "y": 62
@@ -227,7 +553,43 @@
           "id": "supplies-m1900-5481",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Book, Flare Shell, Fleece Mittens, Marine Flare, Newsprint Roll, Revolver Cartridge, Tinder Plug, Work Gloves. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Flare Shell"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Revolver Cartridge"
+                },
+                {
+                  "name": "Tinder Plug"
+                },
+                {
+                  "name": "Work Gloves"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 87,
           "x": 71,
           "y": 32
@@ -236,7 +598,38 @@
           "id": "supplies-m1900-5481-2",
           "type": "supplies",
           "name": "Mixed items",
-          "description": "1 of: Book, Flare Shell, Fleece Mittens, Marine Flare, Newsprint Roll, Revolver Cartridge, Tinder Plug, Work Gloves.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 1],
+              "items": [
+                {
+                  "name": "Book"
+                },
+                {
+                  "name": "Flare Shell"
+                },
+                {
+                  "name": "Fleece Mittens"
+                },
+                {
+                  "name": "Marine Flare"
+                },
+                {
+                  "name": "Newsprint Roll"
+                },
+                {
+                  "name": "Revolver Cartridge"
+                },
+                {
+                  "name": "Tinder Plug"
+                },
+                {
+                  "name": "Work Gloves"
+                }
+              ]
+            }
+          ],
           "chance": 40,
           "x": 71,
           "y": 32
@@ -281,7 +674,34 @@
           "id": "tool-m1880-5471",
           "type": "tool",
           "name": "Tool",
-          "description": "1-3 of: Cloth, Fishing Tackle, Hook, Line, Rifle Cartridge. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Fishing Tackle"
+                },
+                {
+                  "name": "Hook"
+                },
+                {
+                  "name": "Line"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 98,
           "x": 135,
           "y": 129
@@ -290,7 +710,29 @@
           "id": "tool-m1880-5471-2",
           "type": "tool",
           "name": "Tool",
-          "description": "1-3 of: Cloth, Fishing Tackle, Hook, Line, Rifle Cartridge.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cloth"
+                },
+                {
+                  "name": "Fishing Tackle"
+                },
+                {
+                  "name": "Hook"
+                },
+                {
+                  "name": "Line"
+                },
+                {
+                  "name": "Rifle Cartridge"
+                }
+              ]
+            }
+          ],
           "chance": 64,
           "x": 135,
           "y": 129
@@ -299,7 +741,22 @@
           "id": "wood-m1866-5471",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "1-3 of: Reclaimed Wood. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 98,
           "x": 193,
           "y": 160
@@ -308,7 +765,17 @@
           "id": "wood-m1866-5471-2",
           "type": "wood",
           "name": "Reclaimed Wood",
-          "description": "1-3 of: Reclaimed Wood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Reclaimed Wood"
+                }
+              ]
+            }
+          ],
           "chance": 65,
           "x": 193,
           "y": 160
@@ -317,7 +784,22 @@
           "id": "wood-m1876-5486",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "1-3 of: Cedar Firewood. Up to 4 of them here.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                }
+              ]
+            },
+            {
+              "kind": "pile",
+              "count": 4,
+              "upTo": true
+            }
+          ],
           "chance": 90,
           "x": 189,
           "y": 69
@@ -326,7 +808,17 @@
           "id": "wood-m1876-5486-2",
           "type": "wood",
           "name": "Cedar Firewood",
-          "description": "1-3 of: Cedar Firewood.",
+          "facts": [
+            {
+              "kind": "some-of",
+              "count": [1, 3],
+              "items": [
+                {
+                  "name": "Cedar Firewood"
+                }
+              ]
+            }
+          ],
           "chance": 43,
           "x": 189,
           "y": 69
