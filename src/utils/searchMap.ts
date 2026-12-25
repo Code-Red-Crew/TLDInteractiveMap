@@ -9,6 +9,7 @@ import { containersInMode, possibleLoot } from './containers';
 import { foldText } from './foldText';
 import type { LootRow } from './lootChances';
 import { mayBeMissing } from './markers';
+import type { OwnedExpansions } from './ownedExpansions';
 import { placedId, placedMarkers, type PlacedMarker } from './placedMarkers';
 
 interface MarkerResult extends PlacedMarker {
@@ -49,8 +50,8 @@ export interface Searchable {
 interface SearchOptions {
   /** The player's difficulty: containers and chances are those that it has. */
   mode: ModeFilter;
-  /** Also find what only the expansion has. */
-  hasExpansion: boolean;
+  /** Also find what only these expansions have. */
+  owned: OwnedExpansions;
   openRegionId: string;
 }
 
@@ -209,10 +210,7 @@ export function searchMap(
   const { regions, interiors, loot } = searchable;
 
   const placed = new Map(
-    regions.map((region) => [
-      region,
-      placedMarkers(region.markers, interiors, options.hasExpansion),
-    ]),
+    regions.map((region) => [region, placedMarkers(region.markers, interiors, options.owned)]),
   );
   const containers = fittingContainers(placed, loot, options.mode, words);
   const markers = [...placed].flatMap(([region, inRegion]) =>

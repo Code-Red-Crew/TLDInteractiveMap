@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { sampleSave } from '../../e2e/gameSave';
 import type { MarkerLinks } from '../data/saveLinksSchema';
 import type { Marker } from '../data/schema';
+import { Expansion } from '../enums/Expansion';
 import { FloorKind } from '../enums/FloorKind';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
@@ -99,8 +100,12 @@ describe('containers', () => {
 
   test.each([
     ['always there', {}, SpotState.LeftOut],
-    ['of the expansion', { expansion: true }, undefined],
-    ['of the expansion with a chance', { expansion: true, chance: 60 }, SpotState.LeftOut],
+    ['of the expansion', { expansion: Expansion.FarTerritory }, undefined],
+    [
+      'of the expansion with a chance',
+      { expansion: Expansion.FarTerritory, chance: 60 },
+      SpotState.LeftOut,
+    ],
     ['a supply cache', { type: MarkerType.SupplyCache }, undefined],
   ] as const)('that the save does not have, and are %s', (_, facts, state) => {
     const spots = spotsIn({}, links, [{ ...marker('box'), ...facts }]);

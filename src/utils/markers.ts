@@ -1,9 +1,11 @@
+import { SPECIAL_ITEMS_EXPANSION } from '../constants/expansions';
 import { MARKER_TYPES, TYPE_GROUPS } from '../constants/markers';
 import { ALL_MODES } from '../constants/modes';
 import type { Marker } from '../data/schema';
 import type { MarkerGroup } from '../enums/MarkerGroup';
 import type { MarkerType } from '../enums/MarkerType';
 import type { ModeFilter } from '../types/filters';
+import type { OwnedExpansions } from './ownedExpansions';
 
 export function typesInGroup(group: MarkerGroup): MarkerType[] {
   return MARKER_TYPES.filter((type) => TYPE_GROUPS[type] === group);
@@ -33,17 +35,19 @@ export function markersInMode(markers: readonly Marker[], mode: ModeFilter): Mar
   return markers.filter((marker) => isInMode(marker, mode));
 }
 
-/** Whether the player's game has the marker: some are only there with the expansion. */
-export const isInGame = ({ expansion }: Pick<Marker, 'expansion'>, hasExpansion: boolean) =>
-  hasExpansion || !expansion;
+/** Whether the player's game has the marker: some are only there with an expansion. */
+export const isInGame = ({ expansion }: Pick<Marker, 'expansion'>, owned: OwnedExpansions) =>
+  !expansion || owned.has(expansion);
 
 /** The markers, each called after what the player's game has there. */
 export const namedForGame = <T extends Pick<Marker, 'name' | 'expansionName'>>(
   markers: readonly T[],
-  hasExpansion: boolean,
+  owned: OwnedExpansions,
 ): T[] =>
   markers.map((marker) =>
-    hasExpansion && marker.expansionName ? { ...marker, name: marker.expansionName } : marker,
+    marker.expansionName && owned.has(SPECIAL_ITEMS_EXPANSION)
+      ? { ...marker, name: marker.expansionName }
+      : marker,
   );
 
 /** Whether a run can be without the marker: the game picks its spot, or rolls a chance for it. */

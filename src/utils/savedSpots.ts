@@ -107,7 +107,7 @@ function savedSpot(
 const hasChanceIn = ({ chance }: Marker, mode: SurvivalMode | undefined) =>
   typeof chance === 'object' && mode ? (chance[mode] ?? 100) < 100 : chance !== undefined;
 
-/** Not known of what the expansion adds: no save with it was seen yet. */
+/** Not known of what expansions add: no save with it was seen yet. */
 const isAlwaysSaved = ({ type, expansion }: Marker) =>
   type !== MarkerType.SupplyCache && !expansion;
 

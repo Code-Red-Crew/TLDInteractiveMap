@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { ALL_MODES } from '../constants/modes';
 import type { IndexedInterior, IndexedMarker } from '../data/searchIndex';
+import { Expansion } from '../enums/Expansion';
 import { MarkerType } from '../enums/MarkerType';
 import { RandomKind } from '../enums/RandomKind';
 import { SurvivalMode } from '../enums/SurvivalMode';
@@ -38,7 +39,7 @@ const placed = placedMarkers(
     interior('hut', [thing('hammer', 'tools')]),
     interior('cabin', [thing('bed-1', 'beds'), thing('bed-2', 'beds')]),
   ]),
-  true,
+  new Set(Object.values(Expansion)),
 );
 const idsOf = (id: string, mode: SurvivalMode | typeof ALL_MODES = ALL_MODES) =>
   randomGroupOf(id, placed, mode).map(placedId);
@@ -66,7 +67,7 @@ test('gives only markers of the same name when there are others', () => {
   const spots = placedMarkers(
     [rifle('one'), thing('ammunition', 'guns'), rifle('two')],
     new Map(),
-    true,
+    new Set(Object.values(Expansion)),
   );
   const idsFrom = (id: string) => randomGroupOf(id, spots, ALL_MODES).map(placedId);
   expect(idsFrom('one')).toEqual(['one', 'two']);

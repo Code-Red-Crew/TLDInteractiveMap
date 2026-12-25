@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { Expansion } from '../enums/Expansion';
 import { idSchema, pointSchema } from './schema';
 
 /** Everything is in pixels of `image.width` by `image.height`; the file itself may be smaller. */
@@ -19,8 +20,8 @@ export const worldSchema = z.strictObject({
       label: pointSchema,
       /** Needs a smaller name. */
       isSmall: z.literal(true).optional(),
-      /** Only in the game with the expansion. */
-      expansion: z.literal(true).optional(),
+      /** Only in the game with this expansion. */
+      expansion: z.enum(Expansion).optional(),
     }),
   ),
   ways: z.array(

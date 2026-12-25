@@ -109,7 +109,7 @@ export const FADED_OPACITY = 0.2;
 
 /** Legend key of markers that may not be there: the muted ink of the cards. */
 export const RANDOM_KEY_COLOR = '#5a5247';
-/** Legend key of what only the expansion has: more land. */
+/** Legend key of what only an expansion has: more land. */
 export const EXPANSION_KEY_ICON = 'M3 19 9 8l4 7 2-3 6 7ZM18 3v6M15 6h6';
 export const EXPANSION_KEY_COLOR = '#5a5247';
 

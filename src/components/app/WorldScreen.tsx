@@ -5,6 +5,7 @@ import { followExit, selectionActions } from '../../hooks/selectionActions';
 import { useSettings } from '../../hooks/useSettings';
 import { text } from '../../text_resources';
 import { pagesText } from '../../text_resources/pages';
+import { ownedExpansions } from '../../utils/ownedExpansions';
 import { AboutMap } from '../sidebar/AboutMap';
 import { WorldKey } from '../world/WorldKey';
 import { WorldMap } from '../world/WorldMap';
@@ -35,7 +36,7 @@ export function WorldScreen() {
             <WorldMap
               world={world}
               regions={regions}
-              hasExpansion={settings.showExpansion}
+              owned={ownedExpansions(settings)}
               onOpen={selectionActions.select}
             />
           </div>
