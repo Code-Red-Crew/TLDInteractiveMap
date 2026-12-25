@@ -9,6 +9,10 @@ export async function openSidebar(page: Page) {
   const toggle = sidebarToggle(page);
   if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') {
     await toggle.click();
+    // It slides in from below, and a click on something that still moves can miss it.
+    await page
+      .locator('.sidebar')
+      .evaluate((panel) => Promise.all(panel.getAnimations().map(({ finished }) => finished)));
   }
 }
 
