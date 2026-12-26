@@ -96,9 +96,9 @@ test('a vehicle on a bridge is over the land', () => {
 test('the door of a building is on the side of its marker', () => {
   const flat = {
     ...empty,
-    houses: [{ box: [50, 50, 20, 10, 0] as TerrainBox, kind: BuildingKind.Cabin }],
+    houses: [{ box: [50, 50, 20, 10, 0] as TerrainBox, kind: BuildingKind.Blind, top: 16 }],
   };
-  // How far things on the ground reach: the steps, which only the side with the door has, go past the walls.
+  // How far things on the ground reach: the stairs, which only the side with the door has, go past the legs.
   const reach = (door: [number, number]) => {
     const [house] = flat.houses;
     const shapes = standingShapes({ ...flat, houses: house ? [{ ...house, door }] : [] }, land);

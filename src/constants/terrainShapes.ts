@@ -1,3 +1,4 @@
+import { BuildingKind } from '../enums/BuildingKind';
 import { VehicleKind } from '../enums/VehicleKind';
 
 /** Colours of our own shapes, in the inks of the drawn map. */
@@ -26,7 +27,6 @@ export const SHAPE_COLORS = {
   door: '#4b3a2e',
   doorMetal: '#8d9491',
   pipe: '#5b5550',
-  tank: '#d4d3cb',
   siding: '#d8d3c4',
   sheet: '#8f9a97',
   sheetDark: '#6d7775',
@@ -40,7 +40,6 @@ export const SHAPE_COLORS = {
   rustDark: '#5d382e',
   metal: '#c9c4b7',
   mast: '#a5483a',
-  flag: '#a33b32',
   speeder: '#b59443',
   truck: '#a87a58',
   plane: '#a9665a',
@@ -86,46 +85,27 @@ export const SHAPE_SIZES = {
   /** Of snow: thick, and hanging over the walls. */
   roof: { part: 0.42, overhang: 0.45, thickness: 0.3 },
   railing: { height: 0.85, gap: 1.7 },
-  cabin: { deck: 0.4, wall: 2.3, porch: 1.5, side: 1 },
-  deckCabin: { deck: 0.5, wall: 2.4, around: 1.35 },
-  homestead: { wall: 3.6, rise: 0.75, room: 2.1, roomWidth: 2.3, roomWall: 2.7 },
-  office: {
-    base: 0.7,
-    wall: 4.3,
-    rise: 0.55,
-    porch: 1.3,
-    annex: 2.8,
-    annexWidth: 3.4,
-    storey: 2.3,
-  },
-  trailer: { lift: 0.6, wall: 2.9 },
-  barn: { wall: 4, rise: 0.36, strips: 9 },
   hut: { wall: 2.5, rise: 0.22, pipe: 0.24 },
   blind: { floor: 2, wall: 2.3, half: 1.15, leg: 0.17, stairs: 2 },
   lookout: { floor: 13.5, wall: 2.6, leg: 0.34, stairs: 3, levels: 4, cabin: 6 },
   tunnel: { height: 6.5 },
-  watchTower: { height: 9, top: 2.8 },
-  waterTower: { legs: 9, tank: 5 },
+  /** `least` and `most` are its radius. */
+  waterTower: { height: 15, tank: 6, least: 1.6, most: 3.4 },
   /** Metres, or how many times its radius. */
   silo: { height: 13 },
   tank: { perRadius: 1.3 },
   /** Metres over the land under it. */
   wall: { height: 1.3, below: 1 },
-  burntHouse: { wall: 2.9, chimney: 6.4 },
-  ruin: { wall: 3.6, rise: 0.8 },
-  house: { wall: 4.7, storey: 2.4, rise: 0.36, porch: 1.6 },
-  farmhouse: { wall: 5.2, storey: 2.6, rise: 0.4, porch: 2.1 },
-  church: { wall: 5, rise: 0.6, tower: 3.4, spire: 6 },
-  shop: { wall: 3.9, front: 0.7 },
-  station: { wall: 3.6, rise: 0.4, platform: 2.2 },
-  shelter: { wall: 2.6, rise: 0.25 },
-  /** Higher for wider ones, up to `most`. */
-  hall: { wall: 5, perWidth: 0.16, most: 13, rise: 0.16 },
-  concrete: { wall: 4, perWidth: 0.13, most: 12, storey: 3.2 },
   lighthouse: { height: 15, lamp: 2.4 },
-  ship: { hull: 8, bow: 0.3 },
-  tower: { height: 17, top: 3.4 },
-  mast: { height: 50, foot: 4.5, top: 0.8, levels: 9 },
+  /** `band` is the painted part of the hull under its deck. */
+  ship: { hull: 8, bow: 0.3, band: 2.2 },
+  mast: { height: 50, foot: 4.6, top: 2.6, levels: 11, antenna: 4 },
+  /** Metres over the land from which something stands on a rock or a roof. */
+  raisedFrom: 1.5,
+  /** Of a pylon, at these parts of its height. */
+  pylon: { arms: [0.92, 0.995], longerThanWide: 1.5 },
+  steps: { railing: 0.85, thickness: 0.2 },
+  cart: { wheel: 0.45, bed: 0.25 },
   block: { heightPart: 0.22, min: 2.8, max: 9 },
   /** Walls at least this long have pillars, such as those of the dam. */
   pillar: { from: 8, gap: 5.5, width: 1.1, depth: 0.8, below: 1.4 },
@@ -185,8 +165,160 @@ export const SHAPE_WHEELS = {
 /** Walls of the houses of a village. */
 export const HOUSE_COLORS = ['#d8d3c4', '#8fa3a8', '#a9b08c', '#b98f7a', '#c9b98f', '#7f8f96'];
 
+/** Metres. How buildings of measured blocks are drawn: the roof and how far it goes over the walls are part of a block. */
+export const BLOCK_SIZES = {
+  roof: 0.28,
+  overhang: 0.35,
+  /** A flat block lower than this over the land is a floor or a platform. */
+  floorUnder: 1.5,
+  chimney: { widest: 1.9, from: 2.5 },
+  posts: 3.6,
+  ribs: 4,
+  storey: 2.7,
+  sill: 1,
+  railingFrom: 0.5,
+  thinnestWithWindows: 2.4,
+} as const;
+
+/** What the blocks of a kind of building are made of. */
+export interface BlockStyle {
+  /** One of them for each building. */
+  walls: readonly string[];
+  windows?: boolean;
+  /** Of its corners. */
+  trim?: string;
+  ribs?: string;
+  /** Around the bottom of the walls. */
+  foot?: string;
+  floor?: string;
+  /** Null where a thin high block is a piece of a wall. */
+  chimney?: string | null;
+  legs?: string;
+  /** Null for what has none. */
+  door?: string | null;
+  wheels?: boolean;
+}
+
+const { doorMetal, frame, stoneDark, woodDark } = SHAPE_COLORS;
+
+export const BLOCK_STYLES: Partial<Record<BuildingKind, BlockStyle>> & { plain: BlockStyle } = {
+  plain: { walls: [SHAPE_COLORS.woodNatural], door: null },
+  [BuildingKind.Cabin]: { walls: [SHAPE_COLORS.woodBrown], windows: true, trim: woodDark },
+  [BuildingKind.DeckCabin]: { walls: [SHAPE_COLORS.woodBrown], windows: true, trim: woodDark },
+  [BuildingKind.Homestead]: { walls: [SHAPE_COLORS.woodGreen], windows: true, foot: woodDark },
+  [BuildingKind.House]: { walls: HOUSE_COLORS, windows: true, trim: frame, foot: stoneDark },
+  [BuildingKind.Farmhouse]: { walls: HOUSE_COLORS, windows: true, trim: frame, foot: stoneDark },
+  [BuildingKind.StoneHut]: { walls: [SHAPE_COLORS.stone], windows: true, trim: stoneDark },
+  [BuildingKind.Office]: { walls: [SHAPE_COLORS.woodNatural], windows: true, trim: woodDark },
+  [BuildingKind.Trailer]: {
+    walls: [SHAPE_COLORS.trailer],
+    windows: true,
+    foot: SHAPE_COLORS.trailerStripe,
+    door: doorMetal,
+  },
+  [BuildingKind.Barn]: { walls: [SHAPE_COLORS.woodNatural], trim: woodDark },
+  [BuildingKind.Church]: {
+    walls: [SHAPE_COLORS.siding],
+    windows: true,
+    trim: frame,
+    foot: stoneDark,
+  },
+  [BuildingKind.Shop]: {
+    walls: [SHAPE_COLORS.brick, SHAPE_COLORS.siding],
+    windows: true,
+    trim: frame,
+  },
+  [BuildingKind.Station]: {
+    walls: [SHAPE_COLORS.woodRed],
+    windows: true,
+    trim: woodDark,
+    foot: stoneDark,
+  },
+  [BuildingKind.Shelter]: { walls: [SHAPE_COLORS.woodNatural], trim: woodDark, door: null },
+  [BuildingKind.GuardHut]: { walls: [SHAPE_COLORS.siding], windows: true, trim: frame },
+  [BuildingKind.Hall]: {
+    walls: [SHAPE_COLORS.sheet, SHAPE_COLORS.woodRed],
+    windows: true,
+    ribs: SHAPE_COLORS.sheetDark,
+    foot: stoneDark,
+    floor: stoneDark,
+    chimney: SHAPE_COLORS.pipe,
+    door: doorMetal,
+  },
+  [BuildingKind.Concrete]: {
+    walls: [SHAPE_COLORS.stone],
+    windows: true,
+    trim: stoneDark,
+    floor: stoneDark,
+    chimney: SHAPE_COLORS.pipe,
+    door: doorMetal,
+  },
+  [BuildingKind.Tower]: {
+    walls: [SHAPE_COLORS.stone],
+    windows: true,
+    trim: stoneDark,
+    legs: SHAPE_COLORS.sheetDark,
+    chimney: SHAPE_COLORS.pipe,
+    door: doorMetal,
+  },
+  [BuildingKind.WatchTower]: {
+    walls: [SHAPE_COLORS.stone],
+    windows: true,
+    trim: stoneDark,
+    legs: SHAPE_COLORS.sheetDark,
+    chimney: SHAPE_COLORS.stone,
+    door: null,
+  },
+  [BuildingKind.Hut]: { walls: [SHAPE_COLORS.woodOld], trim: woodDark, chimney: SHAPE_COLORS.pipe },
+  [BuildingKind.MineEntrance]: {
+    walls: [SHAPE_COLORS.woodDark],
+    trim: SHAPE_COLORS.woodOld,
+    door: SHAPE_COLORS.hollow,
+  },
+  [BuildingKind.Ruin]: {
+    chimney: null,
+    walls: [SHAPE_COLORS.woodGreen],
+    trim: SHAPE_COLORS.woodNatural,
+    door: null,
+  },
+  [BuildingKind.FallenLookout]: {
+    walls: [SHAPE_COLORS.woodRed],
+    trim: SHAPE_COLORS.burnt,
+    chimney: null,
+    door: null,
+  },
+  [BuildingKind.Bus]: { walls: [SHAPE_COLORS.shipHouse], windows: true, wheels: true, door: null },
+  [BuildingKind.Quonset]: {
+    walls: [SHAPE_COLORS.sheet],
+    windows: true,
+    trim: SHAPE_COLORS.sheetDark,
+    door: doorMetal,
+  },
+  [BuildingKind.BurntHouse]: {
+    walls: [SHAPE_COLORS.burnt],
+    floor: stoneDark,
+    door: null,
+  },
+};
+
 /** The sides of a box: the front is the one towards positive v, see `ShapeFrame`. */
 export const SHAPE_SIDES = ['front', 'back', 'left', 'right'] as const;
+
+/** The way out of a box through each side, along it and across it. */
+export const SIDE_OUTSIDE: Record<(typeof SHAPE_SIDES)[number], readonly [number, number]> = {
+  front: [0, 1],
+  back: [0, -1],
+  left: [-1, 0],
+  right: [1, 0],
+};
+
+/** How many quarters the front has to be turned to be another side. */
+export const SIDE_QUARTERS: Record<(typeof SHAPE_SIDES)[number], number> = {
+  front: 0,
+  left: 1,
+  back: 2,
+  right: 3,
+};
 
 /** The ways to turn a box by a quarter, in degrees. */
 export const QUARTER_TURNS = [0, 90, 180, 270] as const;

@@ -54,4 +54,8 @@ export enum BuildingKind {
   /** Of a radio station. */
   Mast = 'mast',
   Steps = 'steps',
+  /** For hay: a bed on wheels. */
+  Cart = 'cart',
+  /** Left behind. */
+  Bus = 'bus',
 }

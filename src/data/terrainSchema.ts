@@ -1,4 +1,6 @@
 import * as z from 'zod';
+import { SHAPE_SIDES } from '../constants/terrainShapes';
+import { BlockRoof } from '../enums/BlockRoof';
 import { BuildingKind } from '../enums/BuildingKind';
 import { VehicleKind } from '../enums/VehicleKind';
 
@@ -10,12 +12,47 @@ const boxSchema = z.tuple([z.number(), z.number(), z.number(), z.number(), z.num
 
 const spotSchema = z.tuple([z.number(), z.number()]);
 
+/**
+ * A part of a building as large as it is in the game. Heights are metres, as those of the land. The angle goes all the way
+ * around, as the back of a block can be higher than its front.
+ */
+const blockSchema = z
+  .strictObject({
+    box: boxSchema,
+    roof: z.enum(BlockRoof),
+    /** Of the lowest edge of the roof, and its highest line if it is not flat. Both are the top of it. */
+    eaves: z.number(),
+    ridge: z.number().optional(),
+    /** Where its walls begin, if it stands on legs. */
+    base: z.number().optional(),
+    /** Only a roof on posts, perhaps with a floor under it and walls on some sides. */
+    open: z.literal(true).optional(),
+    walls: z.array(z.enum(SHAPE_SIDES)).optional(),
+    floor: z.number().optional(),
+    /**
+     * Burnt down: how high its walls still are at its corners and between them, clockwise from the back left, around a
+     * heap as high as `floor`.
+     */
+    rim: z.array(z.number()).length(8).optional(),
+  })
+  .refine(
+    ({ roof, eaves, ridge }) =>
+      roof === BlockRoof.Flat ? ridge === undefined : (ridge ?? -Infinity) >= eaves,
+    'a roof that is not flat needs a ridge over its eaves',
+  );
+
 const houseSchema = z.strictObject({
   box: boxSchema,
   /** Left out for buildings that the map has no marker for: a plain shed. */
   kind: z.enum(BuildingKind).optional(),
-  /** The spot of its marker, which is at the entrance. */
+  /** The spot of its marker, which is at the entrance. Of a ship that of its mast. */
   door: spotSchema.optional(),
+  /** How it is built, if it is made of boxes. Others, such as towers, are drawn after their kind. */
+  blocks: z.array(blockSchema).min(1).optional(),
+  /** How high its top is, for those without blocks: metres, as the land. */
+  top: z.number().optional(),
+  /** And where its foot is, which can be on something that is not land. */
+  base: z.number().optional(),
 });
 
 const vehicleSchema = z.strictObject({
@@ -86,6 +123,7 @@ export const terrainSchema = z
 
 export type Terrain = z.infer<typeof terrainSchema>;
 export type TerrainBox = z.infer<typeof boxSchema>;
+export type TerrainBlock = z.infer<typeof blockSchema>;
 export type TerrainHouse = z.infer<typeof houseSchema>;
 export type TerrainVehicle = z.infer<typeof vehicleSchema>;
 export type TerrainOutline = z.infer<typeof outlineSchema>;

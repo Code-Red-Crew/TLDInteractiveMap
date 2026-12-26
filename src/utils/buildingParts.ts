@@ -1,8 +1,4 @@
-import {
-  SHAPE_COLORS as COLORS,
-  SHAPE_SIDES,
-  SHAPE_SIZES as SIZES,
-} from '../constants/terrainShapes';
+import { SHAPE_COLORS as COLORS, SHAPE_SIZES as SIZES } from '../constants/terrainShapes';
 import type { ShapeFrame, Side, Span } from './shapeFrame';
 
 /** What a building is drawn from. Its door is in the front wall. */
@@ -15,12 +11,11 @@ export interface BuildingPlan {
   high: number;
   /** Where the door is along the front: 0 is the middle. */
   door: number;
+  /** Metres from the highest ground to its top, where that is known. */
+  height?: number | undefined;
 }
 
 export type Footprint = readonly [length: number, width: number];
-
-const lengthOf = (side: Side, [length, width]: Footprint) =>
-  side === 'front' || side === 'back' ? length : width;
 
 export const within = (value: number, most: number) =>
   Math.min(Math.max(value, -Math.max(most, 0)), Math.max(most, 0));
@@ -82,25 +77,6 @@ export function addWindow(
   frame.onWall(side, size, wide(0), [sill, sill + height], 0.08, COLORS.glass);
 }
 
-/** Windows on some sides, without one where the door is. */
-export function addWindows(
-  frame: ShapeFrame,
-  size: Footprint,
-  floor: number,
-  { door, sides = SHAPE_SIDES }: { door?: number; sides?: readonly Side[] } = {},
-) {
-  const { width, sill, gap } = SIZES.window;
-  for (const side of sides) {
-    const length = lengthOf(side, size);
-    const count = Math.max(1, Math.floor(length / gap));
-    for (let i = 0; i < count; i++) {
-      const at = ((i + 0.5) / count - 0.5) * length;
-      const isDoor = side === 'front' && door !== undefined && Math.abs(at - door) < width + 0.3;
-      if (!isDoor) addWindow(frame, side, size, at, floor + sill);
-    }
-  }
-}
-
 /** Colours of a roof under snow, over walls of one colour. */
 export const snowRoof = (wall: string) => ({
   top: COLORS.snow,
@@ -151,23 +127,4 @@ export function addSteps(
       COLORS.snow,
     );
   }
-}
-
-/** A stove pipe with a cap. */
-export function addPipe(
-  frame: ShapeFrame,
-  u: number,
-  v: number,
-  [bottom, top]: Span,
-  width: number,
-) {
-  const half = width / 2;
-  frame.box([u - half, u + half], [v - half, v + half], [bottom, top], COLORS.pipe);
-  frame.box(
-    [u - half - 0.1, u + half + 0.1],
-    [v - half - 0.1, v + half + 0.1],
-    [top, top + 0.14],
-    COLORS.pipe,
-    COLORS.snow,
-  );
 }

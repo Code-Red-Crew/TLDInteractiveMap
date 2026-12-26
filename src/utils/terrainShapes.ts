@@ -13,6 +13,7 @@ import type {
   TerrainVehicle,
 } from '../data/terrainSchema';
 import type { Land, Position3 } from '../types/space';
+import { addBlocks } from './blockShapes';
 import { addBuilding, addCaveMouth } from './buildingShapes';
 import { groundAt, heightAt } from './land';
 import { addTrack, onTrackAt, readTracks, trackOver, type Track } from './railwayShapes';
@@ -72,9 +73,28 @@ function groundUnder(land: Land, outline: Outline) {
   return { low: Math.min(...heights), high: Math.max(...heights) };
 }
 
+/** The same under all of a box: the land under a dam is far lower than at its ends. */
+function groundAlong(land: Land, { spot }: ReturnType<typeof placedBox>) {
+  const parts = [-1, -0.5, 0, 0.5, 1];
+  return groundUnder(
+    land,
+    parts.flatMap((along) => parts.map((across) => spot(along, across))),
+  );
+}
+
 /** A building, turned so that its door is in the front. */
-function addHouse(mesh: ShapeMesh, land: Land, { box, kind, door }: TerrainHouse) {
+function addHouse(
+  mesh: ShapeMesh,
+  land: Land,
+  { box, kind, door, blocks, top, base }: TerrainHouse,
+) {
   const { metresPerPixel } = land;
+  if (blocks) {
+    addBlocks(mesh, { box, blocks, kind, door, top }, metresPerPixel, (part) =>
+      groundAlong(land, placedBox(part, land)),
+    );
+    return;
+  }
   const { length, width, spot, outline } = placedBox(box, land);
   const { x, z } = spot(0, 0);
   // How far the door is from the middle, along the box and across it.
@@ -91,10 +111,14 @@ function addHouse(mesh: ShapeMesh, land: Land, { box, kind, door }: TerrainHouse
     (best, one) => (inside(one) < inside(best) ? one : best),
     0,
   );
+  const under = groundUnder(land, outline());
+  const isRaised = base !== undefined && base > under.high + SHAPE_SIZES.raisedFrom;
+  const ground = isRaised ? { low: base, high: base } : under;
   addBuilding(new ShapeFrame(mesh, { x, z, angle: box[4] + quarter }), kind, {
     ...sizeAt(quarter),
-    ...groundUnder(land, outline()),
+    ...ground,
     door: doorAt(quarter).x,
+    height: top === undefined ? undefined : Math.max(top - ground.high, 1),
   });
 }
 
