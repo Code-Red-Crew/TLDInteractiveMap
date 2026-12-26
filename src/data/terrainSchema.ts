@@ -64,6 +64,8 @@ export const terrainSchema = z
     /** Low walls beside roads, and rubble. */
     walls: z.array(outlineSchema),
     vehicles: z.array(vehicleSchema),
+    /** Large pieces of something that crashed. */
+    wrecks: z.array(outlineSchema),
     /** Fallen trees and piles of logs. */
     logs: z.array(boxSchema),
     /** Docks and bridges. */

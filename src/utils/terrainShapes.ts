@@ -153,8 +153,13 @@ function addTunnel(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
   mesh.lid(outline, block.triangles, top, SHAPE_COLORS.snow);
 }
 
-/** Follows the land. */
-function addWall(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
+/** Low, and follows the land. */
+function addLow(
+  mesh: ShapeMesh,
+  land: Land,
+  block: TerrainOutline,
+  { side, top }: { side: string; top: string },
+) {
   const { height, below } = SHAPE_SIZES.wall;
   const outline = outlineOf(block, land);
   const heights = groundUnderEach(land, outline);
@@ -169,7 +174,7 @@ function addWall(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
       at(index, height),
       at(index + 1, height),
       at(index + 1, -below),
-      SHAPE_COLORS.woodDark,
+      side,
     );
   });
   const { triangles } = block;
@@ -178,7 +183,7 @@ function addWall(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
       at(triangles[i], height),
       at(triangles[i + 2], height),
       at(triangles[i + 1], height),
-      SHAPE_COLORS.snow,
+      top,
     );
   }
 }
@@ -302,7 +307,9 @@ export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   terrain.houses.forEach((house) => addHouse(mesh, land, house));
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
   terrain.tunnels.forEach((tunnel) => addTunnel(mesh, land, tunnel));
-  terrain.walls.forEach((wall) => addWall(mesh, land, wall));
+  const { woodDark, snow, airliner, metal } = SHAPE_COLORS;
+  terrain.walls.forEach((wall) => addLow(mesh, land, wall, { side: woodDark, top: snow }));
+  terrain.wrecks.forEach((wreck) => addLow(mesh, land, wreck, { side: airliner, top: metal }));
   terrain.slabs.forEach((slab) => addSlab(mesh, land, slab));
   terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, vehicle));
   terrain.logs.forEach((box) => addLogs(mesh, land, box));
