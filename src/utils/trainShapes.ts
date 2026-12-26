@@ -4,7 +4,7 @@ import {
   SHAPE_SIZES as SIZES,
   SHAPE_WHEELS as WHEELS,
 } from '../constants/terrainShapes';
-import { around } from './buildingParts';
+import { around } from './shapeParts';
 import type { ShapeFrame, Side, Span } from './shapeFrame';
 import type { VehiclePlan } from './vehicleParts';
 

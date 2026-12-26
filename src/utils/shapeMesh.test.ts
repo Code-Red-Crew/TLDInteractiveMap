@@ -1,3 +1,4 @@
+import { CORNER_NUMBERS } from '../constants/terrainShapes';
 import { describe, expect, test } from 'vitest';
 import { colorParts, ShapeMesh, type Outline } from './shapeMesh';
 
@@ -11,9 +12,9 @@ const square: Outline = [
 /** The position and the direction of each corner. */
 const corners = (mesh: ShapeMesh) => {
   const data = [...mesh.data()];
-  return Array.from({ length: data.length / 9 }, (_, i) => ({
-    position: data.slice(9 * i, 9 * i + 3),
-    normal: data.slice(9 * i + 3, 9 * i + 6),
+  return Array.from({ length: data.length / CORNER_NUMBERS }, (_, i) => ({
+    position: data.slice(CORNER_NUMBERS * i, CORNER_NUMBERS * i + 3),
+    normal: data.slice(CORNER_NUMBERS * i + 3, CORNER_NUMBERS * i + 6),
   }));
 };
 

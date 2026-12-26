@@ -1,23 +1,11 @@
 import { EDGE_DEPTH } from '../constants/terrain';
-import {
-  QUARTER_TURNS,
-  RAIL_VEHICLES,
-  SHAPE_COLORS,
-  SHAPE_SIZES,
-} from '../constants/terrainShapes';
-import type {
-  Terrain,
-  TerrainBox,
-  TerrainHouse,
-  TerrainOutline,
-  TerrainVehicle,
-} from '../data/terrainSchema';
+import { RAIL_VEHICLES, SHAPE_COLORS, SHAPE_SIZES } from '../constants/terrainShapes';
+import type { Terrain, TerrainBox, TerrainOutline, TerrainVehicle } from '../data/terrainSchema';
 import type { Land, Position3 } from '../types/space';
-import { addBlocks } from './blockShapes';
-import { addBuilding, addCaveMouth } from './buildingShapes';
+import { addBuilding } from './buildingShapes';
+import { addCaveMouth } from './caveMouth';
 import { groundAt, heightAt } from './land';
 import { addTrack, onTrackAt, readTracks, trackOver, type Track } from './railwayShapes';
-import { rotatePoint } from './rotation';
 import { ShapeFrame } from './shapeFrame';
 import { ShapeMesh, type Outline } from './shapeMesh';
 import { addVehicle } from './vehicleShapes';
@@ -80,46 +68,6 @@ function groundAlong(land: Land, { spot }: ReturnType<typeof placedBox>) {
     land,
     parts.flatMap((along) => parts.map((across) => spot(along, across))),
   );
-}
-
-/** A building, turned so that its door is in the front. */
-function addHouse(
-  mesh: ShapeMesh,
-  land: Land,
-  { box, kind, door, blocks, top, base }: TerrainHouse,
-) {
-  const { metresPerPixel } = land;
-  if (blocks) {
-    addBlocks(mesh, { box, blocks, kind, door, top }, metresPerPixel, (part) =>
-      groundAlong(land, placedBox(part, land)),
-    );
-    return;
-  }
-  const { length, width, spot, outline } = placedBox(box, land);
-  const { x, z } = spot(0, 0);
-  // How far the door is from the middle, along the box and across it.
-  const away = door && {
-    x: door[0] * metresPerPixel - x,
-    y: door[1] * metresPerPixel - z,
-  };
-  const sizeAt = (quarter: number) =>
-    quarter % 180 === 0 ? { length, width } : { length: width, width: length };
-  const doorAt = (quarter: number) => rotatePoint(away ?? { x: 0, y: 0 }, -box[4] - quarter);
-  // How far the door is from each wall, inside it. The front is where that is least.
-  const inside = (quarter: number) => sizeAt(quarter).width / 2 - doorAt(quarter).y;
-  const quarter = QUARTER_TURNS.reduce<number>(
-    (best, one) => (inside(one) < inside(best) ? one : best),
-    0,
-  );
-  const under = groundUnder(land, outline());
-  const isRaised = base !== undefined && base > under.high + SHAPE_SIZES.raisedFrom;
-  const ground = isRaised ? { low: base, high: base } : under;
-  addBuilding(new ShapeFrame(mesh, { x, z, angle: box[4] + quarter }), kind, {
-    ...sizeAt(quarter),
-    ...ground,
-    door: doorAt(quarter).x,
-    height: top === undefined ? undefined : Math.max(top - ground.high, 1),
-  });
 }
 
 const outlineOf = ({ points }: TerrainOutline, { metresPerPixel }: Land): Outline =>
@@ -383,7 +331,8 @@ function addPole(mesh: ShapeMesh, land: Land, x: number, z: number) {
 /** Everything that stands on the land apart from the trees, as our own simple shapes. */
 export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
-  terrain.houses.forEach((house) => addHouse(mesh, land, house));
+  const under = (box: TerrainBox) => groundAlong(land, placedBox(box, land));
+  terrain.houses.forEach((house) => addBuilding(mesh, house, land.metresPerPixel, under));
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
   terrain.tunnels.forEach((tunnel) => addTunnel(mesh, land, tunnel));
   const { woodDark, snow, airliner, metal } = SHAPE_COLORS;

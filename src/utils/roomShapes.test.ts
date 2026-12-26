@@ -1,3 +1,4 @@
+import { CORNER_NUMBERS } from '../constants/terrainShapes';
 import { describe, expect, test } from 'vitest';
 import { ROOM_SIZES } from '../constants/rooms';
 import type { Room } from '../data/roomsSchema';
@@ -21,10 +22,10 @@ const empty: Room = {
 /** Every corner of what is drawn. */
 const corners = (room: Partial<Room>) => {
   const data = roomShapes({ ...empty, ...room }, land);
-  return Array.from({ length: data.length / 9 }, (_, i) => ({
-    x: data[9 * i] ?? NaN,
-    y: data[9 * i + 1] ?? NaN,
-    z: data[9 * i + 2] ?? NaN,
+  return Array.from({ length: data.length / CORNER_NUMBERS }, (_, i) => ({
+    x: data[CORNER_NUMBERS * i] ?? NaN,
+    y: data[CORNER_NUMBERS * i + 1] ?? NaN,
+    z: data[CORNER_NUMBERS * i + 2] ?? NaN,
   }));
 };
 const highest = (room: Partial<Room>) => Math.max(...corners(room).map(({ y }) => y));

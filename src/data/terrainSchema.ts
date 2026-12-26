@@ -1,7 +1,7 @@
 import * as z from 'zod';
-import { SHAPE_SIDES } from '../constants/terrainShapes';
+import { PIECE_NUMBERS } from '../constants/terrainShapes';
 import { BlockRoof } from '../enums/BlockRoof';
-import { BuildingKind } from '../enums/BuildingKind';
+import { Pattern } from '../enums/Pattern';
 import { VehicleKind } from '../enums/VehicleKind';
 
 /** Pixels of the map from its top-left corner, as x and y one after the other. */
@@ -12,9 +12,21 @@ const boxSchema = z.tuple([z.number(), z.number(), z.number(), z.number(), z.num
 
 const spotSchema = z.tuple([z.number(), z.number()]);
 
+/** A colour as one number, a `Pattern` and how strong it is, in hundredths. */
+const paintSchema = z.tuple([z.number().int(), z.enum(Pattern), z.number().int().min(0).max(99)]);
+
+/** Paints from the bottom up: the height of the upper edge of each, null for the last one, and the paint. */
+const bandsSchema = z.array(z.tuple([z.number().nullable(), ...paintSchema.def.items])).min(1);
+
+/** One side of a block: how far it is under the edge of the roof, and its paints from the bottom up. */
+const wallSchema = z.strictObject({
+  inset: z.number().nonnegative(),
+  bands: bandsSchema,
+});
+
 /**
- * A part of a building as large as it is in the game. Heights are metres, as those of the land. The angle goes all the way
- * around, as the back of a block can be higher than its front.
+ * A part of a building with a roof, as large as it is in the game. Heights are metres, as those of the land. The angle goes
+ * all the way around, as the back of a block can be higher than its front.
  */
 const blockSchema = z
   .strictObject({
@@ -23,17 +35,27 @@ const blockSchema = z
     /** Of the lowest edge of the roof, and its highest line if it is not flat. Both are the top of it. */
     eaves: z.number(),
     ridge: z.number().optional(),
-    /** Where its walls begin, if it stands on legs. */
+    /** Where its walls begin, if that is not on the land. */
     base: z.number().optional(),
-    /** Only a roof on posts, perhaps with a floor under it and walls on some sides. */
-    open: z.literal(true).optional(),
-    walls: z.array(z.enum(SHAPE_SIDES)).optional(),
-    floor: z.number().optional(),
+    /** The front, left, back and right one, seen from above. Null where it is open. */
+    walls: z.array(wallSchema.nullable()).length(4),
+    /** The paint of the roof. */
+    cover: paintSchema.optional(),
     /**
-     * Burnt down: how high its walls still are at its corners and between them, clockwise from the back left, around a
-     * heap as high as `floor`.
+     * Snow on a part of the roof. The grid says how much of it is around spots, from 0 to 9: `across` of them from the left
+     * to the right in each row, and the rows from the back to the front.
      */
-    rim: z.array(z.number()).length(8).optional(),
+    snow: z
+      .strictObject({
+        paint: paintSchema,
+        across: z.number().int().min(2),
+        grid: z.string().regex(/^\d+$/),
+      })
+      .refine(
+        ({ across, grid }) => grid.length % across === 0,
+        'the rows must be as long as each other',
+      )
+      .optional(),
   })
   .refine(
     ({ roof, eaves, ridge }) =>
@@ -41,18 +63,28 @@ const blockSchema = z
     'a roof that is not flat needs a ridge over its eaves',
   );
 
+/** Upright and round, such as a tank. Centimetres from the middle of its building, heights as those of the land. */
+const roundSchema = z.strictObject({
+  at: spotSchema,
+  /** From the bottom up: a height and how far the wall is from the middle there. */
+  levels: z.array(spotSchema).min(2),
+  bands: bandsSchema,
+  top: paintSchema,
+});
+
 const houseSchema = z.strictObject({
   box: boxSchema,
-  /** Left out for buildings that the map has no marker for: a plain shed. */
-  kind: z.enum(BuildingKind).optional(),
-  /** The spot of its marker, which is at the entrance. Of a ship that of its mast. */
-  door: spotSchema.optional(),
-  /** How it is built, if it is made of boxes. Others, such as towers, are drawn after their kind. */
-  blocks: z.array(blockSchema).min(1).optional(),
-  /** How high its top is, for those without blocks: metres, as the land. */
-  top: z.number().optional(),
-  /** And where its foot is, which can be on something that is not land. */
-  base: z.number().optional(),
+  blocks: z.array(blockSchema).optional(),
+  /**
+   * Beams, boards, windows, doors and other parts that are a box, `PIECE_NUMBERS` numbers for each, one after the other:
+   * the middle from that of the building and its height over the sea in centimetres, length, height and depth in
+   * centimetres, three turns in tenths of a degree, the colour, and the pattern times 100 with its strength.
+   */
+  pieces: z
+    .array(z.number().int())
+    .refine((list) => list.length % PIECE_NUMBERS === 0, 'each piece needs all of its numbers')
+    .optional(),
+  rounds: z.array(roundSchema).optional(),
 });
 
 const vehicleSchema = z.strictObject({
@@ -124,6 +156,9 @@ export const terrainSchema = z
 export type Terrain = z.infer<typeof terrainSchema>;
 export type TerrainBox = z.infer<typeof boxSchema>;
 export type TerrainBlock = z.infer<typeof blockSchema>;
+export type TerrainPaint = z.infer<typeof paintSchema>;
+export type TerrainBands = z.infer<typeof bandsSchema>;
+export type TerrainRound = z.infer<typeof roundSchema>;
 export type TerrainHouse = z.infer<typeof houseSchema>;
 export type TerrainVehicle = z.infer<typeof vehicleSchema>;
 export type TerrainOutline = z.infer<typeof outlineSchema>;

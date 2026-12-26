@@ -1,6 +1,6 @@
 import { SHAPE_COLORS, WHEEL_HUB, WHEEL_SIDES, type SHAPE_SIDES } from '../constants/terrainShapes';
 import type { Position3 } from '../types/space';
-import type { ShapeMesh } from './shapeMesh';
+import type { ShapeMesh, Tone } from './shapeMesh';
 
 /** From one number to another. */
 export type Span = readonly [from: number, to: number];
@@ -62,7 +62,7 @@ export class ShapeFrame {
   }
 
   /** A box. Its top can be smaller by `taper` metres on each side, as of a rock. */
-  box([u0, u1]: Span, [v0, v1]: Span, [y0, y1]: Span, color: string, top = color, taper = 0) {
+  box([u0, u1]: Span, [v0, v1]: Span, [y0, y1]: Span, color: Tone, top = color, taper = 0) {
     const low = [
       this.at(u0, v0, y0),
       this.at(u1, v0, y0),
@@ -126,7 +126,7 @@ export class ShapeFrame {
     [s0, s1]: Span,
     heights: Span,
     out: number,
-    color: string,
+    color: Tone,
   ) {
     const inside = 0.05;
     const [halfLength, halfWidth] = [length / 2, width / 2];
@@ -159,7 +159,7 @@ export class ShapeFrame {
   prism(
     corners: readonly (readonly [u: number, v: number])[],
     [y0, y1]: Span,
-    color: string,
+    color: Tone,
     top = color,
   ) {
     const middle = corners.reduce(
@@ -187,7 +187,7 @@ export class ShapeFrame {
     [length, width]: readonly [number, number],
     [eaves, ridge]: Span,
     { overhang, thickness, along }: { overhang: number; thickness: number; along?: 'u' | 'v' },
-    colors: { top: string; edge: string; wall: string },
+    colors: { top: Tone; edge: Tone; wall: Tone },
   ) {
     const isAlong = along === undefined ? length >= width : along === 'u';
     const [half, halfWidth] = isAlong ? [length / 2, width / 2] : [width / 2, length / 2];
@@ -228,7 +228,7 @@ export class ShapeFrame {
   }
 
   /** A beam between two points, square and `thickness` wide. */
-  beam(from: Position3, to: Position3, thickness: number, color: string) {
+  beam(from: Position3, to: Position3, thickness: number, color: Tone) {
     const half = thickness / 2;
     const isUpright = Math.abs(to.y - from.y) > Math.hypot(to.x - from.x, to.z - from.z);
     // Around an upright beam to the sides, around the others up and to the side.

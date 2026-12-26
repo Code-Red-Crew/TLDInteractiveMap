@@ -1,6 +1,6 @@
+import { CORNER_NUMBERS } from '../constants/terrainShapes';
 import { expect, test } from 'vitest';
 import type { Terrain, TerrainBox } from '../data/terrainSchema';
-import { BuildingKind } from '../enums/BuildingKind';
 import { VehicleKind } from '../enums/VehicleKind';
 import { readLand } from './land';
 import { landShape, pairs, standingShapes, treePlaces } from './terrainShapes';
@@ -25,7 +25,8 @@ const empty: Terrain = {
   slabs: [],
 };
 const land = readLand(empty, { width: 100, height: 100 });
-const heightsOf = (data: Float32Array) => [...data].filter((_, index) => index % 9 === 1);
+const heightsOf = (data: Float32Array) =>
+  [...data].filter((_, index) => index % CORNER_NUMBERS === 1);
 
 test('takes a list two at a time', () => {
   expect(pairs([1, 2, 3, 4])).toEqual([
@@ -55,10 +56,7 @@ const triangle = { points: [10, 10, 30, 10, 20, 30], triangles: [0, 1, 2] };
 const box: TerrainBox = [30, 30, 12, 8, 20];
 
 test.each([
-  ...[undefined, ...Object.values(BuildingKind)].map((kind): [string, Partial<Terrain>] => [
-    `a ${kind ?? 'shed'}`,
-    { houses: [{ box, kind }] },
-  ]),
+  ['a building that was not measured', { houses: [{ box }] }],
   ...Object.values(VehicleKind).map((kind): [string, Partial<Terrain>] => [
     `a ${kind}`,
     { vehicles: [{ box, kind }] },
@@ -91,31 +89,4 @@ test('a vehicle on a bridge is over the land', () => {
   };
   expect(lowest(40)).toBeGreaterThan(39);
   expect(lowest()).toBeLessThan(12);
-});
-
-test('the door of a building is on the side of its marker', () => {
-  const flat = {
-    ...empty,
-    houses: [{ box: [50, 50, 20, 10, 0] as TerrainBox, kind: BuildingKind.Blind, top: 16 }],
-  };
-  // How far things on the ground reach: the stairs, which only the side with the door has, go past the legs.
-  const reach = (door: [number, number]) => {
-    const [house] = flat.houses;
-    const shapes = standingShapes({ ...flat, houses: house ? [{ ...house, door }] : [] }, land);
-    const inner = [...shapes]
-      .flatMap((value, i) =>
-        i % 9 === 0 ? [{ x: value, y: shapes[i + 1] ?? 0, z: shapes[i + 2] ?? 0 }] : [],
-      )
-      .filter(({ x, y, z }) => y < 10.3 && Math.hypot(x - 50, z - 50) < 20);
-    return {
-      west: 50 - Math.min(...inner.map(({ x }) => x)),
-      east: Math.max(...inner.map(({ x }) => x)) - 50,
-      north: 50 - Math.min(...inner.map(({ z }) => z)),
-      south: Math.max(...inner.map(({ z }) => z)) - 50,
-    };
-  };
-  const south = reach([50, 56]);
-  expect(south.south).toBeGreaterThan(south.north + 0.2);
-  const west = reach([39, 50]);
-  expect(west.west).toBeGreaterThan(west.east + 0.2);
 });

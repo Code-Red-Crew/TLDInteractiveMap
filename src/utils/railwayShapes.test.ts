@@ -1,3 +1,4 @@
+import { CORNER_NUMBERS } from '../constants/terrainShapes';
 import { expect, test } from 'vitest';
 import { RAILWAY_SIZES } from '../constants/terrainShapes';
 import { flatLand } from './land';
@@ -55,7 +56,7 @@ test('lies on gravel on the land, and only on its sleepers on a bridge', () => {
     readTracks([[0, 50, height, 100, 50, height]], land).forEach((track) =>
       addTrack(mesh, land, track),
     );
-    return Math.min(...[...mesh.data()].filter((_, index) => index % 9 === 1));
+    return Math.min(...[...mesh.data()].filter((_, index) => index % CORNER_NUMBERS === 1));
   };
   expect(lowest(0.2)).toBeCloseTo(0.2 - RAILWAY_SIZES.bed.depth);
   // Over a chasm, too high for a trestle.

@@ -1,3 +1,4 @@
+import { CORNER_NUMBERS } from '../constants/terrainShapes';
 import { expect, test } from 'vitest';
 import { FloorShape } from '../enums/FloorShape';
 import { VehicleInside } from '../enums/VehicleInside';
@@ -10,7 +11,8 @@ const extent = (vehicle: VehicleInside, turn: number) => {
     { shape: FloorShape.Vehicle, id: 'ground', vehicle, middle: [500, 500], turn },
     land,
   );
-  const along = (offset: number) => [...data].filter((_, index) => index % 9 === offset);
+  const along = (offset: number) =>
+    [...data].filter((_, index) => index % CORNER_NUMBERS === offset);
   const size = (offset: number) => Math.max(...along(offset)) - Math.min(...along(offset));
   return {
     wide: size(0),

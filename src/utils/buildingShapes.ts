@@ -1,443 +1,418 @@
-import { SHAPE_COLORS as COLORS, SHAPE_SIZES as SIZES } from '../constants/terrainShapes';
-import { BuildingKind } from '../enums/BuildingKind';
 import {
-  addRailing,
-  around,
-  chanceOf,
-  cornersOf,
-  eachSide,
-  snowRoof,
-  type BuildingPlan,
-  type Footprint,
-} from './buildingParts';
-import { addFallenLighthouse, addLighthouse, addSilo, addTank, addWaterTower } from './largeShapes';
-import type { ShapeFrame, Span } from './shapeFrame';
+  BUILDING_SIZES as SIZES,
+  PIECE_NUMBERS,
+  SHAPE_COLORS,
+  TENTHS_IN_RADIANS,
+} from '../constants/terrainShapes';
+import type {
+  TerrainBands,
+  TerrainBlock,
+  TerrainHouse,
+  TerrainPaint,
+  TerrainRound,
+} from '../data/terrainSchema';
+import { BlockRoof } from '../enums/BlockRoof';
+import type { Position3 } from '../types/space';
+import { around } from './shapeParts';
+import { ShapeFrame } from './shapeFrame';
+import type { Paint, ShapeMesh, Tone } from './shapeMesh';
 
-/** The ridge of a roof over a footprint whose walls end at `top`. */
-const ridgeOver = (size: Footprint, top: number, part: number = SIZES.roof.part) =>
-  top + Math.min(...size) * part;
+/** The lowest and the highest land under a box of the map. */
+export type GroundUnder = (box: TerrainBlock['box']) => { low: number; high: number };
 
-/** Legs that go on as the posts of a cabin with low walls, and stairs at one end. */
-function addBlind(frame: ShapeFrame, plan: BuildingPlan) {
-  // A measured one has its front where the stairs are.
-  const isAlong = !plan.height && plan.length >= plan.width;
-  const turned = isAlong ? frame.quarterTurned() : frame;
-  const [length, width] = isAlong ? [plan.width, plan.length] : [plan.length, plan.width];
-  const { low, high } = plan;
-  const { wall, half, leg, stairs } = SIZES.blind;
-  const floor = plan.height ? plan.height - wall - 0.7 : SIZES.blind.floor;
-  // An outline of the drawn map has the stairs too, which are at the front here. A measured one does not.
-  const long = plan.height ? width : Math.max(width - stairs, 2.6);
-  const blind = turned.moved(0, (long - width) / 2);
-  const size = [length - 0.3, long - 0.3] as const;
-  const [u, v] = [size[0] / 2, size[1] / 2];
-  const base = high + floor;
-  const top = base + wall;
-  eachSide(size, (from, to) => {
-    blind.beam(blind.at(...from, low - 0.2), blind.at(...from, top), leg, COLORS.woodOld);
-    blind.beam(
-      blind.at(...from, low + 0.2),
-      blind.at(...to, base - 0.2),
-      leg * 0.7,
-      COLORS.woodOld,
-    );
-    blind.beam(
-      blind.at(...to, low + 0.2),
-      blind.at(...from, base - 0.2),
-      leg * 0.7,
-      COLORS.woodOld,
-    );
-  });
-  blind.box(around(length), around(long), [base - 0.15, base], COLORS.woodOld, COLORS.snow);
-  blind.onWall('back', size, [-u, u], [base, top], 0.05, COLORS.woodOld);
-  blind.onWall('left', size, [-v, v], [base, base + half], 0.05, COLORS.woodOld);
-  blind.onWall('right', size, [-v, v], [base, base + half], 0.05, COLORS.woodOld);
-  // The front is open where the stairs come up.
-  blind.onWall('front', size, [-u, -0.4], [base, base + half], 0.05, COLORS.woodOld);
-  blind.onWall('front', size, [0.6, u], [base, top], 0.05, COLORS.woodOld);
-  blind.roof(size, [top, top + 0.5], { ...SIZES.roof, overhang: 0.4 }, snowRoof(COLORS.woodOld));
-  addStairs(
-    blind,
-    { u: 0.1, from: v + stairs, to: v, low, high: base, width: 0.95 },
-    COLORS.woodOld,
-  );
-}
+/** A colour that is one number, with its pattern. */
+export const readPaint = ([color, pattern, strength]: TerrainPaint): Paint => ({
+  color: [(color >> 16) / 255, ((color >> 8) & 255) / 255, (color & 255) / 255],
+  pattern,
+  strength: strength / 100,
+});
 
-/** Open stairs along v: two beams with treads. */
-function addStairs(
-  frame: ShapeFrame,
-  {
-    u,
-    from,
-    to,
-    low,
-    high,
-    width,
-  }: { u: number; from: number; to: number; low: number; high: number; width: number },
-  color: string,
-) {
-  for (const side of [-width / 2, width / 2]) {
-    frame.beam(frame.at(u + side, from, low), frame.at(u + side, to, high), 0.14, color);
-  }
-  const treads = Math.max(3, Math.round((high - low) / 0.33));
-  for (let tread = 1; tread < treads; tread++) {
-    const part = tread / treads;
-    const v = from + (to - from) * part;
-    const y = low + (high - low) * part;
-    frame.box(
-      [u - width / 2, u + width / 2],
-      [v - 0.14, v + 0.14],
-      [y - 0.05, y + 0.03],
-      color,
-      COLORS.snow,
-    );
-  }
-}
+/** From the back to the front of a block: how far from its middle, and how high its roof is there. */
+type Profile = readonly (readonly [across: number, height: number])[];
 
-/** A cabin high up on posts, with stairs that go back and forth in a tower of their own beside it. */
-function addLookout(frame: ShapeFrame, plan: BuildingPlan) {
-  const isAlong = plan.length >= plan.width;
-  // The stairs are at one end of the longer side, here at the back.
-  const tower = isAlong ? frame.quarterTurned() : frame;
-  const size = isAlong
-    ? ([plan.width, plan.length] as const)
-    : ([plan.length, plan.width] as const);
-  const { low, high } = plan;
-  const { wall, leg, stairs, levels, cabin } = SIZES.lookout;
-  const floor = plan.height ? plan.height - wall - 2 : SIZES.lookout.floor;
-  const wood = COLORS.woodRed;
-  const [u, v] = [size[0] / 2 - 0.2, size[1] / 2 - 0.2];
-  const base = high + floor;
-  const split = -v + stairs;
-  const ground = low - 0.3;
-  for (const post of [-v, split, v]) {
-    for (const side of [-u, u])
-      tower.beam(tower.at(side, post, ground), tower.at(side, post, base), leg, wood);
-  }
-  for (const height of [0.62, 0.97]) {
-    const y = high + floor * height;
-    tower.beam(tower.at(-u, v, y), tower.at(u, v, y), 0.2, wood);
-    for (const side of [-u, u])
-      tower.beam(tower.at(side, split, y), tower.at(side, v, y), 0.2, wood);
-  }
-  // Short beams from the posts up to the deck.
-  for (const side of [-1, 1]) {
-    tower.beam(tower.at(side * u, v, base - 2.6), tower.at(side * (u - 2.4), v, base), 0.18, wood);
-    tower.beam(tower.at(side * u, v, base - 2.6), tower.at(side * u, v - 2.4, base), 0.18, wood);
-    tower.beam(
-      tower.at(side * u, split, base - 2.6),
-      tower.at(side * u, split + 2.4, base),
-      0.18,
-      wood,
-    );
-  }
-
-  const climb = (base - high) / levels;
-  const landing = 1.3;
-  for (let level = 0; level < levels; level++) {
-    const way = level % 2 ? -1 : 1;
-    const lane = -v + (level % 2 ? stairs * 0.72 : stairs * 0.28);
-    const [bottom, top] = [high + level * climb, high + (level + 1) * climb];
-    // Along u, so in a frame that is turned.
-    const flight = tower.moved(0, lane).quarterTurned();
-    addStairs(
-      flight,
-      {
-        u: 0,
-        from: way * (u - landing),
-        to: -way * (u - landing),
-        low: bottom,
-        high: top,
-        width: 1.1,
-      },
-      wood,
-    );
-    if (level === levels - 1) continue;
-    const end: Span = way > 0 ? [u - landing, u] : [-u, landing - u];
-    tower.box(end, [-v, split], [top - 0.12, top], wood, COLORS.snow);
-    addRailing(tower, [way * u, -v], [way * u, split], top, wood);
-    addRailing(tower, [end[0], -v], [end[1], -v], top, wood);
-  }
-
-  tower.box([-u - 0.15, u + 0.15], [split - 0.6, v + 0.15], [base - 0.25, base], wood, COLORS.snow);
-  tower.box([-u - 0.15, landing - u], [-v, split], [base - 0.25, base], wood, COLORS.snow);
-  addRailing(tower, [-u, v], [u, v], base, wood);
-  addRailing(tower, [-u, -v], [-u, v], base, wood);
-  addRailing(tower, [u, split - 0.5], [u, v], base, wood);
-  addRailing(tower, [landing - u, split - 0.5], [u, split - 0.5], base, wood);
-
-  const side = Math.min(cabin, 2 * u - 1.6);
-  const room = tower.moved(0, v - 0.9 - side / 2);
-  const walls = [side, side] as const;
-  const top = base + wall;
-  room.box(around(side), around(side), [base, top], wood);
-  for (const wallSide of ['front', 'back', 'left', 'right'] as const) {
-    room.onWall(
-      wallSide,
-      walls,
-      around(side - 0.5),
-      [base + 1.15, base + 2.15],
-      0.05,
-      COLORS.frame,
-    );
-    for (const part of [-0.36, -0.12, 0.12, 0.36]) {
-      const at = part * (side - 0.5);
-      room.onWall(
-        wallSide,
-        walls,
-        [at - 0.55, at + 0.55],
-        [base + 1.25, base + 2.05],
-        0.08,
-        COLORS.glass,
-      );
-    }
-  }
-  const eaves = side / 2 + 0.65;
-  room.box([-eaves, eaves], [-eaves, eaves], [top, top + 0.28], COLORS.snowEdge, COLORS.snow);
-  room.box(
-    [-eaves, eaves],
-    [-eaves, eaves],
-    [top + 0.28, top + 2.1],
-    COLORS.snow,
-    COLORS.snow,
-    eaves - 0.15,
-  );
-  // Aerials of its radio.
-  room.beam(
-    room.at(side / 2, side / 2, top),
-    room.at(side / 2, side / 2, top + 4),
-    0.08,
-    COLORS.metal,
-  );
-  room.beam(
-    room.at(-side / 2, side / 2, top),
-    room.at(-side / 2, side / 2, top + 2.6),
-    0.07,
-    COLORS.metal,
-  );
-}
-
-/** The stairs of a lookout without its cabin: posts of different heights, and two landings with railings. */
-function addBrokenStairs(frame: ShapeFrame, plan: BuildingPlan, height: number) {
-  const { length, width, low, high } = plan;
-  const wood = COLORS.woodRed;
-  const size = [length - 0.4, width - 0.4] as const;
-  cornersOf(size).forEach(([u, v], index) => {
-    const top = high + height * (0.92 + 0.16 * chanceOf(plan, index));
-    frame.beam(frame.at(u, v, low - 0.3), frame.at(u, v, top), 0.34, wood);
-  });
-  const isAlong = length >= width;
-  const stairs = isAlong ? frame.quarterTurned() : frame;
-  const [wide, long] = isAlong ? [size[1], size[0]] : size;
-  let from = high;
-  for (const part of [0.34, 0.68]) {
-    const floor = high + height * part;
-    frame.box(around(size[0]), around(size[1]), [floor - 0.2, floor], wood, COLORS.snow);
-    eachSide(size, (start, end) => addRailing(frame, start, end, floor, wood));
-    const way = part < 0.5 ? 1 : -1;
-    addStairs(
-      stairs.moved((way * wide) / 4, 0),
-      { u: 0, from: (way * long) / 2.4, to: (-way * long) / 2.4, low: from, high: floor, width: 1 },
-      wood,
-    );
-    from = floor;
-  }
-}
-
-/** What is left of a lookout: broken posts, and the cabin on its side. */
-function addFallenLookout(frame: ShapeFrame, plan: BuildingPlan) {
-  const { length, width, low, high } = plan;
-  if (plan.height && plan.height > SIZES.lookout.floor / 2) {
-    addBrokenStairs(frame, plan, plan.height);
-    return;
-  }
-  const wood = COLORS.woodRed;
-  const [u, v] = [length / 2 - 0.3, width / 2 - 0.3];
-  cornersOf([2 * u, 2 * v]).forEach(([a, b], index) => {
-    const height = 1.5 + 4 * chanceOf(plan, index);
-    const lean = 0.8 * (chanceOf(plan, index + 5) - 0.5);
-    frame.beam(
-      frame.at(a, b, low - 0.3),
-      frame.at(a + lean, b - lean, high + height),
-      0.3,
-      index % 2 ? COLORS.burnt : wood,
-    );
-  });
-  // Its floor and two of its walls, leaning, as rows of boards with gaps.
-  const boards = 8;
-  for (let board = 0; board < boards; board++) {
-    if (chanceOf(plan, board + 20) < 0.2) continue;
-    const at = (board / (boards - 1) - 0.5) * 1.5 * v;
-    const color = board % 3 ? wood : COLORS.burnt;
-    frame.beam(
-      frame.at(-u * 0.9, at, high + 0.2),
-      frame.at(u * 0.35, at * 0.9, high + 2.9),
-      0.24,
-      color,
-    );
-    frame.beam(
-      frame.at(u * 0.35, at * 0.9, high + 2.9),
-      frame.at(u * 0.95, at, high + 0.1),
-      0.24,
-      color,
-    );
-  }
-  frame.beam(
-    frame.at(-u * 0.95, -v * 0.8, high + 0.3),
-    frame.at(-u * 0.85, v * 0.8, high + 0.4),
-    0.26,
-    wood,
-  );
-  frame.beam(
-    frame.at(u * 0.35, -v * 0.8, high + 3),
-    frame.at(u * 0.35, v * 0.8, high + 2.9),
-    0.26,
-    wood,
-  );
-  frame.beam(
-    frame.at(-u, v * 0.5, high + 0.2),
-    frame.at(u * 1.2, -v * 1.2, high + 0.5),
-    0.2,
-    COLORS.burnt,
-  );
-}
-
-/** It carries wires: four legs that lean towards each other, with arms across. */
-function addPylon(frame: ShapeFrame, { length, width, low, high, height = 0 }: BuildingPlan) {
-  const { arms } = SIZES.pylon;
-  const levels = Math.max(4, Math.round(height / 3.4));
-  const end = high + height;
-  const sizeAt = (level: number) => {
-    const part = 1 - 0.55 * (level / levels);
-    return [Math.min(width, length) * part, Math.min(width, length) * part] as const;
-  };
-  for (let level = 0; level < levels; level++) {
-    const [bottom, top] = [level, level + 1].map((at) => high + (height * at) / levels) as [
-      number,
-      number,
-    ];
-    const upper = cornersOf(sizeAt(level + 1));
-    eachSide(sizeAt(level), (from, to, side) => {
-      const [above, next] = [upper[side] ?? from, upper[(side + 1) % 4] ?? to];
-      const foot = level === 0 ? low - 0.4 : bottom;
-      frame.beam(frame.at(...from, foot), frame.at(...above, top), 0.26, COLORS.sheetDark);
-      frame.beam(frame.at(...from, bottom), frame.at(...next, top), 0.13, COLORS.sheetDark);
-      frame.beam(frame.at(...above, top), frame.at(...next, top), 0.16, COLORS.sheetDark);
-    });
-  }
-  for (const arm of arms) {
-    const y = high + height * arm;
-    for (const v of [-0.6, 0.6]) {
-      frame.beam(frame.at(-length / 2, v, y), frame.at(length / 2, v, y), 0.2, COLORS.sheetDark);
-    }
-  }
-  frame.beam(frame.at(0, 0, end - 0.5), frame.at(0, 0, end), 0.2, COLORS.sheetDark);
-}
-
-/** Of steel beams, red and white in turn, with a light on top. */
-function addMast(frame: ShapeFrame, plan: BuildingPlan) {
-  const { low, high, length, width } = plan;
-  if (plan.height && length > width * SIZES.pylon.longerThanWide) {
-    addPylon(frame, plan);
-    return;
-  }
-  const { foot, top, levels } = SIZES.mast;
-  const { antenna } = SIZES.mast;
-  const height = (plan.height ?? SIZES.mast.height) - antenna;
-  // Each level is lower than the one below it, as the mast gets thinner.
-  const heightAt = (level: number) => high + height * (1 - (1 - level / levels) ** 1.35);
-  const sizeAt = (level: number) => foot + (top - foot) * (1 - (1 - level / levels) ** 1.35);
-  for (let level = 0; level < levels; level++) {
-    const color = level % 2 ? COLORS.metal : COLORS.mast;
-    const [bottom, up] = [level === 0 ? low - 0.4 : heightAt(level), heightAt(level + 1)];
-    const lower = cornersOf([sizeAt(level), sizeAt(level)]);
-    const upper = cornersOf([sizeAt(level + 1), sizeAt(level + 1)]);
-    lower.forEach((corner, index) => {
-      const above = upper[index] ?? corner;
-      const nextAbove = upper[(index + 1) % 4] ?? corner;
-      const next = lower[(index + 1) % 4] ?? corner;
-      frame.beam(frame.at(...corner, bottom), frame.at(...above, up), 0.24, color);
-      frame.beam(frame.at(...corner, bottom), frame.at(...nextAbove, up), 0.12, color);
-      frame.beam(frame.at(...next, bottom), frame.at(...above, up), 0.12, color);
-      frame.beam(frame.at(...above, up), frame.at(...nextAbove, up), 0.12, color);
-    });
-  }
-  const end = high + height;
-  // Antennas or wires hang on arms that are as wide as its outline.
-  for (const y of [end - 0.3, end - 2.2]) {
-    eachSide([length, width], (from, to) =>
-      frame.beam(frame.at(...from, y), frame.at(...to, y), 0.22, COLORS.metal),
-    );
-    for (const part of [-0.5, -0.17, 0.17, 0.5]) {
-      frame.beam(
-        frame.at(part * length, -width / 2, y),
-        frame.at(part * length, width / 2, y),
-        0.18,
-        COLORS.metal,
-      );
-    }
-  }
-  for (const [u, v] of cornersOf([length, width])) {
-    frame.beam(frame.at(u, v, end - 2.2), frame.at(u, v, end + antenna / 2), 0.2, COLORS.metal);
-  }
-  frame.beam(frame.at(0, 0, end), frame.at(0, 0, end + antenna), 0.14, COLORS.metal);
-  frame.box([-0.25, 0.25], [-0.25, 0.25], [end, end + 0.6], COLORS.mast);
-}
-
-/** What is not made of boxes. */
-const buildings: Partial<Record<BuildingKind, (frame: ShapeFrame, plan: BuildingPlan) => void>> = {
-  [BuildingKind.Lighthouse]: addLighthouse,
-  [BuildingKind.FallenLighthouse]: addFallenLighthouse,
-  [BuildingKind.WaterTower]: addWaterTower,
-  [BuildingKind.Silo]: addSilo,
-  [BuildingKind.Tank]: addTank,
-  [BuildingKind.Blind]: addBlind,
-  [BuildingKind.Lookout]: addLookout,
-  [BuildingKind.FallenLookout]: addFallenLookout,
-  [BuildingKind.Mast]: addMast,
-};
-
-/** A building that the map says nothing about: walls and a roof. */
-function addShed(frame: ShapeFrame, { length, width, low, high }: BuildingPlan) {
-  const size = [length, width] as const;
-  const top = high + SIZES.hut.wall;
-  frame.box(around(length), around(width), [low - 0.2, top + 0.1], COLORS.woodNatural);
-  frame.roof(size, [top, ridgeOver(size, top)], SIZES.roof, snowRoof(COLORS.woodNatural));
-}
-
-/** A building without measured blocks: drawn in the way of its kind, or as a shed. */
-export function addBuilding(frame: ShapeFrame, kind: BuildingKind | undefined, plan: BuildingPlan) {
-  const add = (kind && buildings[kind]) ?? addShed;
-  add(frame, plan);
-}
-
-/** Rocks around a dark opening, whose front is the way out. */
-export function addCaveMouth(frame: ShapeFrame, ground: number) {
-  const { width, height } = SIZES.cave;
+function profileOf({ roof, eaves, ridge = eaves }: TerrainBlock, width: number): Profile {
   const half = width / 2;
-  frame.box([-half, half], [-1.5, 0], [ground - 2, ground + height], COLORS.hollow);
-  frame.box(
-    [-half - 2.2, -half + 0.2],
-    [-2.6, 0.9],
-    [ground - 2, ground + height + 0.3],
-    COLORS.rock,
-    COLORS.snow,
-    0.45,
+  if (roof === BlockRoof.Gable) {
+    return [
+      [-half, eaves],
+      [0, ridge],
+      [half, eaves],
+    ];
+  }
+  if (roof === BlockRoof.Shed) {
+    return [
+      [-half, ridge],
+      [half, eaves],
+    ];
+  }
+  if (roof === BlockRoof.Arch) {
+    return Array.from({ length: SIZES.archParts + 1 }, (_, part) => {
+      const angle = (part / SIZES.archParts) * Math.PI;
+      return [-Math.cos(angle) * half, eaves + Math.sin(angle) * (ridge - eaves)] as const;
+    });
+  }
+  return [
+    [-half, eaves],
+    [half, eaves],
+  ];
+}
+
+/** How high a roof is at a distance from the middle. */
+function heightAt(profile: Profile, across: number): number {
+  const next = Math.max(
+    1,
+    profile.findIndex(([at]) => at >= across),
   );
-  frame.box(
-    [half - 0.2, half + 1.8],
-    [-2.4, 0.7],
-    [ground - 2, ground + height - 0.4],
-    COLORS.rockDark,
-    COLORS.snow,
-    0.4,
+  const [from, to] = [profile[next - 1], profile[next]];
+  if (!from || !to) return profile[0]?.[1] ?? 0;
+  const part = Math.min(Math.max((across - from[0]) / (to[0] - from[0] || 1), 0), 1);
+  return from[1] + (to[1] - from[1]) * part;
+}
+
+/** Spots along a wall between which its top is straight and in one band. */
+function cutsAlong(profile: Profile, [from, to]: readonly [number, number], heights: number[]) {
+  const cuts = [from, to, ...profile.map(([across]) => across)];
+  profile.slice(1).forEach(([across, height], index) => {
+    const [before, low] = profile[index] ?? [across, height];
+    for (const at of heights) {
+      if ((at - low) * (at - height) < 0) {
+        cuts.push(before + ((across - before) * (at - low)) / (height - low));
+      }
+    }
+  });
+  return cuts.filter((cut) => cut >= from && cut <= to).sort((a, b) => a - b);
+}
+
+type Spot = (along: number, y: number) => Position3;
+
+/** One wall with a paint for each of its bands. `at` gives the spots of it, going clockwise around the building. */
+function addWall(
+  mesh: ShapeMesh,
+  at: Spot,
+  span: readonly [number, number],
+  profile: Profile,
+  bottom: number,
+  bands: TerrainBands,
+) {
+  let low = bottom;
+  for (const [upper, ...paint] of bands) {
+    const high = upper ?? Infinity;
+    if (high <= low) continue;
+    const cuts = cutsAlong(profile, span, [low, high]);
+    cuts.slice(1).forEach((end, index) => {
+      const start = cuts[index] ?? end;
+      if (end - start < 0.001) return;
+      const topOf = (along: number) => Math.min(Math.max(heightAt(profile, along), low), high);
+      const [from, to] = [topOf(start), topOf(end)];
+      if (from <= low && to <= low) return;
+      mesh.quad(at(start, low), at(start, from), at(end, to), at(end, low), readPaint(paint));
+    });
+    low = high;
+  }
+}
+
+function addRoof(
+  frame: ShapeFrame,
+  block: TerrainBlock,
+  size: readonly [number, number],
+  tone: Tone,
+) {
+  const { mesh } = frame;
+  const [half, halfWidth] = [size[0] / 2, size[1] / 2];
+  const { eaves, ridge = eaves, roof } = block;
+  const thick = Math.min(SIZES.roof, Math.min(...size) * 0.08);
+  if (roof === BlockRoof.Hip) {
+    frame.box(around(size[0]), around(size[1]), [eaves - thick, eaves], tone);
+    const taper = Math.min(half, halfWidth) - 0.02;
+    frame.box(around(size[0]), around(size[1]), [eaves, ridge], tone, tone, taper);
+    return;
+  }
+  const profile = profileOf(block, size[1]);
+  profile.slice(1).forEach(([to, toHeight], index) => {
+    const [from, fromHeight] = profile[index] ?? [to, toHeight];
+    const top = (u: number, isEnd: boolean, lower = 0) =>
+      frame.at(u, isEnd ? to : from, (isEnd ? toHeight : fromHeight) - lower);
+    mesh.quad(top(-half, false), top(-half, true), top(half, true), top(half, false), tone);
+    mesh.quad(
+      top(half, false, thick),
+      top(half, true, thick),
+      top(-half, true, thick),
+      top(-half, false, thick),
+      tone,
+    );
+    mesh.quad(
+      top(half, false, thick),
+      top(half, false),
+      top(half, true),
+      top(half, true, thick),
+      tone,
+    );
+    mesh.quad(
+      top(-half, true, thick),
+      top(-half, true),
+      top(-half, false),
+      top(-half, false, thick),
+      tone,
+    );
+  });
+  const [back, front] = [profile[0]?.[1] ?? eaves, profile.at(-1)?.[1] ?? eaves];
+  mesh.quad(
+    frame.at(-half, -halfWidth, back - thick),
+    frame.at(-half, -halfWidth, back),
+    frame.at(half, -halfWidth, back),
+    frame.at(half, -halfWidth, back - thick),
+    tone,
   );
-  frame.box(
-    [-half - 1.4, half + 1.1],
-    [-2.8, 0.5],
-    [ground + height - 0.5, ground + height + 1.3],
-    COLORS.rock,
-    COLORS.snow,
-    0.6,
+  mesh.quad(
+    frame.at(half, halfWidth, front - thick),
+    frame.at(half, halfWidth, front),
+    frame.at(-half, halfWidth, front),
+    frame.at(-half, halfWidth, front - thick),
+    tone,
   );
+}
+
+/** How high the roof of a block is at a spot of it. */
+function roofAt(block: TerrainBlock, [length, width]: readonly [number, number], profile: Profile) {
+  const { eaves, ridge = eaves, roof } = block;
+  const short = Math.min(length, width) / 2;
+  return (u: number, v: number) => {
+    if (roof !== BlockRoof.Hip) return heightAt(profile, v);
+    const inside = Math.min(length / 2 - Math.abs(u), width / 2 - Math.abs(v), short);
+    return eaves + ((ridge - eaves) * inside) / short;
+  };
+}
+
+/** Snow that lies on a part of a roof, with an edge that goes between the spots of the grid that have some and those that do not. */
+function addSnow(
+  frame: ShapeFrame,
+  { paint, across, grid }: NonNullable<TerrainBlock['snow']>,
+  [length, width]: readonly [number, number],
+  heightOf: (u: number, v: number) => number,
+) {
+  const rows = grid.length / across;
+  const tone = readPaint(paint);
+  const amountAt = (column: number, row: number) =>
+    Number(grid[row * across + column] ?? 0) - SIZES.leastSnow;
+  const spot = (column: number, row: number): Position3 => {
+    const u = (column / (across - 1) - 0.5) * length;
+    const v = (row / (rows - 1) - 0.5) * width;
+    return frame.at(u, v, heightOf(u, v) + SIZES.snow);
+  };
+  for (let row = 0; row < rows - 1; row++) {
+    for (let column = 0; column < across - 1; column++) {
+      const corners = [
+        [column, row],
+        [column, row + 1],
+        [column + 1, row + 1],
+        [column + 1, row],
+      ] as const;
+      // Its corners that have snow, and the spots between them where it ends.
+      const outline = corners.flatMap((from, index) => {
+        const to = corners[(index + 1) % 4] ?? from;
+        const [here, there] = [amountAt(...from), amountAt(...to)];
+        const part = here / (here - there);
+        const edge = [
+          from[0] + (to[0] - from[0]) * part,
+          from[1] + (to[1] - from[1]) * part,
+        ] as const;
+        return [...(here > 0 ? [from] : []), ...(here > 0 !== there > 0 ? [edge] : [])];
+      });
+      const [first, ...others] = outline.map((at) => spot(...at));
+      others.slice(1).forEach((corner, index) => {
+        const before = others[index];
+        if (first && before) frame.mesh.triangle(first, before, corner, tone);
+      });
+    }
+  }
+}
+
+function addBlock(
+  mesh: ShapeMesh,
+  block: TerrainBlock,
+  metresPerPixel: number,
+  groundUnder: GroundUnder,
+) {
+  const { box, walls, cover, eaves, ridge = eaves, roof } = block;
+  const [length, width] = [box[2] * metresPerPixel, box[3] * metresPerPixel];
+  const frame = new ShapeFrame(mesh, {
+    x: box[0] * metresPerPixel,
+    z: box[1] * metresPerPixel,
+    angle: box[4],
+  });
+  const bottom = block.base ?? groundUnder(box).low - SIZES.below;
+  const [front, left, back, right] = walls;
+  const insetOf = (wall: TerrainBlock['walls'][number] | undefined) => wall?.inset ?? SIZES.inset;
+  const [half, halfWidth] = [length / 2, width / 2];
+  const profile = profileOf(block, width);
+  /** The top of a wall that is as high all along. */
+  const levelAt = (inset: number, across: number): Profile => {
+    const rise = ((ridge - eaves) * Math.min(inset, halfWidth, half)) / Math.min(half, halfWidth);
+    const height = roof === BlockRoof.Hip ? eaves + rise : heightAt(profile, across);
+    return [
+      [-half, height],
+      [half, height],
+    ];
+  };
+  const acrossOf = (inset: number): Profile =>
+    roof === BlockRoof.Hip
+      ? levelAt(inset, 0).map(([at, y]) => [Math.sign(at) * halfWidth, y])
+      : profile;
+  const [fromU, toU] = [insetOf(left) - half, half - insetOf(right)];
+  const [fromV, toV] = [insetOf(back) - halfWidth, halfWidth - insetOf(front)];
+  if (back) {
+    addWall(
+      mesh,
+      (u, y) => frame.at(u, fromV, y),
+      [fromU, toU],
+      levelAt(back.inset, fromV),
+      bottom,
+      back.bands,
+    );
+  }
+  if (front) {
+    // The other way along, so that its outer side is the one that is lit.
+    addWall(
+      mesh,
+      (u, y) => frame.at(-u, toV, y),
+      [-toU, -fromU],
+      levelAt(front.inset, toV),
+      bottom,
+      front.bands,
+    );
+  }
+  if (right) {
+    addWall(
+      mesh,
+      (v, y) => frame.at(toU, v, y),
+      [fromV, toV],
+      acrossOf(right.inset),
+      bottom,
+      right.bands,
+    );
+  }
+  if (left) {
+    const mirrored = acrossOf(left.inset)
+      .map(([v, y]) => [-v, y] as const)
+      .reverse();
+    addWall(mesh, (v, y) => frame.at(fromU, -v, y), [-toV, -fromV], mirrored, bottom, left.bands);
+  }
+  const size = [length, width] as const;
+  addRoof(frame, block, size, cover ? readPaint(cover) : SHAPE_COLORS.snow);
+  if (block.snow) addSnow(frame, block.snow, size, roofAt(block, size, profile));
+}
+
+/** Beams, boards, windows and doors: `PIECE_NUMBERS` numbers for each, as in the files of the 3D maps. */
+function addPieces(mesh: ShapeMesh, pieces: readonly number[], origin: { x: number; z: number }) {
+  for (let i = 0; i < pieces.length; i += PIECE_NUMBERS) {
+    const [x = 0, y = 0, z = 0, length = 0, height = 0, depth = 0, yaw = 0, pitch = 0, roll = 0] =
+      pieces.slice(i, i + 9);
+    const [color = 0, made = 0] = pieces.slice(i + 9, i + PIECE_NUMBERS);
+    const [cosYaw, sinYaw] = [Math.cos(yaw * TENTHS_IN_RADIANS), Math.sin(yaw * TENTHS_IN_RADIANS)];
+    const [cosPitch, sinPitch] = [
+      Math.cos(pitch * TENTHS_IN_RADIANS),
+      Math.sin(pitch * TENTHS_IN_RADIANS),
+    ];
+    const [cosRoll, sinRoll] = [
+      Math.cos(roll * TENTHS_IN_RADIANS),
+      Math.sin(roll * TENTHS_IN_RADIANS),
+    ];
+    const level = [-sinYaw, 0, cosYaw] as const;
+    const steep = [-cosYaw * sinPitch, cosPitch, -sinYaw * sinPitch] as const;
+    const along = [cosYaw * cosPitch, sinPitch, sinYaw * cosPitch] as const;
+    const at = (a: number, b: number, c: number): Position3 => {
+      const [up, out] = [b * cosRoll - c * sinRoll, b * sinRoll + c * cosRoll];
+      const spot = (axis: 0 | 1 | 2) =>
+        (a * length * along[axis] + up * steep[axis] + out * level[axis]) / 200;
+      return {
+        x: origin.x + x / 100 + spot(0),
+        y: y / 100 + spot(1),
+        z: origin.z + z / 100 + spot(2),
+      };
+    };
+    const pattern = Math.floor(made / 100);
+    mesh.solid((a, b, c) => at(a, b * height, c * depth), readPaint([color, pattern, made % 100]));
+  }
+}
+
+/** Rings on top of each other, such as those of a tank or a lighthouse. */
+function addRound(
+  mesh: ShapeMesh,
+  { at, levels, bands, top }: TerrainRound,
+  origin: { x: number; z: number },
+) {
+  const { roundSides: sides } = SIZES;
+  const [x, z] = [origin.x + at[0] / 100, origin.z + at[1] / 100];
+  const known = levels.map(([height, radius]) => [height / 100, radius / 100] as const);
+  // A ring ends where its colour does.
+  const edges = bands.flatMap(([upper]) => (upper === null ? [] : [upper]));
+  const [lowest, last] = [known[0], known.at(-1)];
+  if (!lowest || !last) return;
+  const rings = [
+    ...known,
+    ...edges
+      .filter((edge) => edge > lowest[0] && edge < last[0])
+      .map((edge) => [edge, heightAt(known, edge)] as const),
+  ].sort((a, b) => a[0] - b[0]);
+  const spot = (part: number, [height, radius]: readonly [number, number]): Position3 => {
+    const angle = (part / sides) * 2 * Math.PI;
+    return { x: x + Math.cos(angle) * radius, y: height, z: z + Math.sin(angle) * radius };
+  };
+  rings.slice(1).forEach((upper, index) => {
+    const lower = rings[index] ?? upper;
+    const isLevel = Math.abs(upper[1] - lower[1]) > 1.4 * Math.abs(upper[0] - lower[0]);
+    const middle = (upper[0] + lower[0]) / 2;
+    const [, ...side] = bands.find(([edge]) => edge === null || edge >= middle) ?? [null, ...top];
+    for (let part = 0; part < sides; part++) {
+      mesh.quad(
+        spot(part, lower),
+        spot(part, upper),
+        spot(part + 1, upper),
+        spot(part + 1, lower),
+        readPaint(isLevel ? top : side),
+      );
+    }
+  });
+  const middle = { x, y: last[0], z };
+  for (let part = 0; part < sides; part++) {
+    mesh.triangle(spot(part, last), middle, spot(part + 1, last), readPaint(top));
+  }
+}
+
+/** A building that nobody has measured: walls and a flat roof. */
+function addShed(
+  mesh: ShapeMesh,
+  box: TerrainBlock['box'],
+  metresPerPixel: number,
+  { low, high }: { low: number; high: number },
+) {
+  const frame = new ShapeFrame(mesh, {
+    x: box[0] * metresPerPixel,
+    z: box[1] * metresPerPixel,
+    angle: box[4],
+  });
+  const [length, width] = [box[2] * metresPerPixel, box[3] * metresPerPixel];
+  frame.box(
+    around(length),
+    around(width),
+    [low - SIZES.below, high + SIZES.shed],
+    SHAPE_COLORS.woodDark,
+    SHAPE_COLORS.snow,
+  );
+}
+
+/** A building of what was measured in the game: blocks with roofs, parts that are boxes, and what is round. */
+export function addBuilding(
+  mesh: ShapeMesh,
+  { box, blocks = [], pieces = [], rounds = [] }: TerrainHouse,
+  metresPerPixel: number,
+  groundUnder: GroundUnder,
+) {
+  const origin = { x: box[0] * metresPerPixel, z: box[1] * metresPerPixel };
+  if (blocks.length + pieces.length + rounds.length === 0) {
+    addShed(mesh, box, metresPerPixel, groundUnder(box));
+  }
+  for (const block of blocks) addBlock(mesh, block, metresPerPixel, groundUnder);
+  addPieces(mesh, pieces, origin);
+  for (const round of rounds) addRound(mesh, round, origin);
 }

@@ -4,7 +4,7 @@ import {
   SHAPE_WHEELS as WHEELS,
 } from '../constants/terrainShapes';
 import { VehicleKind } from '../enums/VehicleKind';
-import { around } from './buildingParts';
+import { around } from './shapeParts';
 import type { ShapeFrame } from './shapeFrame';
 import {
   addFlatWagon,

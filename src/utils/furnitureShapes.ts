@@ -1,7 +1,7 @@
 import { ROOM_COLORS as COLORS, ROOM_SIZES, RUG_COLORS } from '../constants/rooms';
 import type { Furniture } from '../data/roomsSchema';
 import { FurnitureKind } from '../enums/FurnitureKind';
-import { around, cornersOf } from './buildingParts';
+import { around, cornersOf } from './shapeParts';
 import type { ShapeFrame, Span } from './shapeFrame';
 
 /** One piece of furniture. Its front is towards positive v; its back is mostly at a wall. */

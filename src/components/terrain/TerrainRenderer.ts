@@ -1,3 +1,4 @@
+import { CORNER_NUMBERS, SHAPE_INPUTS } from '../../constants/terrainShapes';
 import { HAZE_PARTS } from '../../constants/terrain';
 import { LAND_SHADERS, SHAPE_SHADERS, TREE_SHADERS } from '../../constants/terrainShaders';
 import type { Size } from '../../types/geometry';
@@ -157,11 +158,11 @@ export class TerrainRenderer {
     const { gl } = this;
     const corners = gl.createVertexArray();
     gl.bindVertexArray(corners);
-    this.inputs(list, [3, 3, 3]);
+    this.inputs(list, SHAPE_INPUTS);
     return {
       program: this.program(SHAPE_SHADERS),
       corners,
-      draw: () => gl.drawArrays(gl.TRIANGLES, 0, list.length / 9),
+      draw: () => gl.drawArrays(gl.TRIANGLES, 0, list.length / CORNER_NUMBERS),
     };
   }
 
@@ -170,12 +171,13 @@ export class TerrainRenderer {
     const tree = treeShape();
     const corners = gl.createVertexArray();
     gl.bindVertexArray(corners);
-    this.inputs(tree, [3, 3, 3]);
-    this.inputs(places, [4], 3, 1);
+    this.inputs(tree, SHAPE_INPUTS);
+    this.inputs(places, [4], SHAPE_INPUTS.length, 1);
     return {
       program: this.program(TREE_SHADERS),
       corners,
-      draw: () => gl.drawArraysInstanced(gl.TRIANGLES, 0, tree.length / 9, places.length / 4),
+      draw: () =>
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, tree.length / CORNER_NUMBERS, places.length / 4),
     };
   }
 }

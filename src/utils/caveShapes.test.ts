@@ -1,3 +1,4 @@
+import { CORNER_NUMBERS } from '../constants/terrainShapes';
 import { describe, expect, test } from 'vitest';
 import { CAVE_SIZES } from '../constants/rooms';
 import { CAVE_SCALE } from '../constants/terrain';
@@ -28,8 +29,11 @@ const land = readLand({ ...cave, metresPerPixel: 0.1 }, { width: 400, height: 40
 
 const corners = (change: Partial<Cave> = {}) => {
   const data = caveShapes({ ...cave, ...change }, land);
-  return Array.from({ length: data.length / 9 }, (_, i) => {
-    const [x = 0, y = 0, z = 0, across = 0, up = 0, down = 0] = data.slice(9 * i, 9 * i + 6);
+  return Array.from({ length: data.length / CORNER_NUMBERS }, (_, i) => {
+    const [x = 0, y = 0, z = 0, across = 0, up = 0, down = 0] = data.slice(
+      CORNER_NUMBERS * i,
+      CORNER_NUMBERS * i + 6,
+    );
     return { x, y, z, across, up, down };
   });
 };

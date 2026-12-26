@@ -27,8 +27,7 @@ vec3 inHaze(vec3 color, vec3 position) {
 }
 `;
 
-/** Snow, rock, earth and ice, told apart by how the land is painted. All of it is made up from noise: there is no picture of it. */
-const DETAIL = `
+const NOISE = `
 float chance(vec2 cell) {
   vec3 p = fract(vec3(cell.xyx) * 0.1031);
   p += dot(p, p.yzx + 33.33);
@@ -52,6 +51,10 @@ float seen(float metres, float grain) {
   return 1.0 - smoothstep(metres * 0.2, metres * 0.6, grain);
 }
 
+`;
+
+/** Snow, rock, earth and ice, told apart by how the land is painted. All of it is made up from noise: there is no picture of it. */
+const DETAIL = `
 /** Thin lines that wind through each other. */
 float cracks(vec2 p, float width) {
   vec2 bent = p + 0.7 * vec2(noise(p * 1.7), noise(p * 1.7 + 19.0));
@@ -159,7 +162,7 @@ uniform vec2 size;
 /** 1 for land outdoors, 0 for floors, whose picture has all there is. */
 uniform float detail;
 out vec4 color;
-${DETAIL}
+${NOISE}${DETAIL}
 void main() {
   vec3 normal = normalize(facing);
   // Metres that one pixel shows. What is smaller than that is left out, or it would flicker.
@@ -174,14 +177,85 @@ void main() {
 }`,
 };
 
-/** Shapes of one colour for each side. */
+/**
+ * What the sides of shapes are made of, by the numbers of Pattern. p is in metres: along the side, and up it. Each is
+ * about 0 in the middle and 1 away from it where it is strongest.
+ */
+const PATTERNS = `
+/** Rows of boards: some paler, some darker, with dark gaps and grain along them. */
+float boards(vec2 p, float wide, float grain) {
+  float row = floor(p.y / wide);
+  float part = fract(p.y / wide);
+  float shade = (chance(vec2(row, 3.0)) - 0.5) * 2.2;
+  float gap = 1.0 - smoothstep(0.0, 0.16, min(part, 1.0 - part));
+  float veins = (noise(vec2(p.x * 1.1 + row * 7.0, p.y * 26.0)) - 0.5) * 2.4;
+  float worn = (noise(p * vec2(0.7, 2.0) + 5.0) - 0.5) * 2.0;
+  float rough = (noise(p * 8.0) - 0.5) * seen(0.13, grain);
+  return (shade * 0.6 - gap * 1.6 + 0.33) * seen(wide, grain) + veins * 0.7 * seen(0.12, grain) + worn * 0.5 + rough;
+}
+
+float tiles(vec2 p, vec2 size, float grain) {
+  float row = floor(p.y / size.y);
+  float column = floor(p.x / size.x + 0.5 * mod(row, 2.0));
+  vec2 part = fract(vec2(p.x / size.x + 0.5 * mod(row, 2.0), p.y / size.y));
+  float edge = max(1.0 - smoothstep(0.0, 0.2, part.y), 1.0 - smoothstep(0.0, 0.09, part.x));
+  float shade = (chance(vec2(column, row)) - 0.5) * 2.4;
+  float rough = (noise(p * 9.0) - 0.5) * 1.6 * seen(0.12, grain);
+  return (shade - edge * 1.7 + 0.4) * seen(size.y, grain) + (noise(p * 0.8) - 0.5) * 1.3 + rough;
+}
+
+float blotches(vec2 p, float grain) {
+  return (noise(p * 0.9) - 0.5) * 2.0 + (noise(p * 3.7) - 0.5) * 2.1 * seen(0.27, grain)
+    + (noise(p * 11.0) - 0.5) * 2.4 * seen(0.12, grain);
+}
+
+float patternAt(int kind, vec2 p, float grain) {
+  if (kind == 1) return boards(p, 0.21, grain);
+  if (kind == 2) return boards(p.yx, 0.19, grain);
+  if (kind == 3) return tiles(p, vec2(0.34, 0.27), grain);
+  if (kind == 4) return tiles(p, vec2(0.36, 0.15), grain);
+  if (kind == 5) {
+    vec2 part = abs(fract(p / vec2(3.1, 2.6)) - 0.5);
+    float joint = smoothstep(0.485, 0.497, max(part.x, part.y)) * seen(0.4, grain);
+    return blotches(p, grain) - joint;
+  }
+  if (kind == 6) return sin(p.x * 28.0) * 1.5 * seen(0.22, grain) + blotches(p * 0.6, grain) * 0.8;
+  if (kind == 7) return (noise(p * 0.75) - 0.5) * 2.2 + (noise(p * 1.9 + 8.0) - 0.5) * 1.8 + (noise(p * 6.0) - 0.5) * 0.7 * seen(0.16, grain);
+  if (kind == 8) {
+    vec2 part = abs(fract(p / vec2(0.5, 0.55)) - 0.5);
+    return smoothstep(0.4, 0.46, max(part.x, part.y)) * 1.6 - 0.5 + (noise(p * 5.0) - 0.5);
+  }
+  return blotches(p * 1.3, grain);
+}
+`;
+
+/** Shapes with a colour and a pattern for each side. */
 const SHAPE_FRAGMENT = `${HEADER}${LIGHT_AND_HAZE}
 in vec3 at;
 in vec3 facing;
 in vec3 tone;
+flat in float made;
 out vec4 color;
+${NOISE}${PATTERNS}
 void main() {
-  color = vec4(inHaze(tone * light(normalize(facing)), at), 1.0);
+  vec3 normal = normalize(facing);
+  vec3 paint = tone;
+  float strength = fract(made);
+  if (strength > 0.0) {
+    vec3 along = abs(normal.y) > 0.999 ? vec3(1.0, 0.0, 0.0) : normalize(vec3(-normal.z, 0.0, normal.x));
+    vec2 p = vec2(dot(at, along), dot(at, cross(normal, along)));
+    float grain = max(length(dFdx(at)), length(dFdy(at)));
+    int kind = int(made);
+    float value = patternAt(kind, p, grain) * strength;
+    if (kind == 7) {
+      // Folds that catch the light.
+      vec2 fold = vec2(noise(p * 0.85 + 3.0) - noise(p * 0.85 + vec2(3.35, 3.0)), noise(p * 0.85 + 21.0) - noise(p * 0.85 + vec2(21.0, 21.35)));
+      normal = normalize(normal + along * fold.x * 0.9 + cross(normal, along) * fold.y * 0.9);
+    }
+    // Where snow is thin it is more blue.
+    paint *= max(1.0 + value * (kind == 7 ? vec3(1.3, 0.95, 0.75) : vec3(1.0)), 0.12);
+  }
+  color = vec4(inHaze(paint * light(normal), at), 1.0);
 }`;
 
 export const SHAPE_SHADERS = {
@@ -190,10 +264,13 @@ uniform mat4 view;
 layout(location = 0) in vec3 position;
 layout(location = 1) in vec3 normal;
 layout(location = 2) in vec3 paint;
+layout(location = 3) in float pattern;
 out vec3 at;
 out vec3 facing;
 out vec3 tone;
+flat out float made;
 void main() {
+  made = pattern;
   at = position;
   facing = normal;
   tone = paint;
@@ -209,11 +286,14 @@ uniform mat4 view;
 layout(location = 0) in vec3 position;
 layout(location = 1) in vec3 normal;
 layout(location = 2) in vec3 paint;
-layout(location = 3) in vec4 place;
+layout(location = 3) in float pattern;
+layout(location = 4) in vec4 place;
 out vec3 at;
 out vec3 facing;
 out vec3 tone;
+flat out float made;
 void main() {
+  made = pattern;
   // Each one is turned, and thicker or thinner than its neighbour.
   float chance = fract(place.w * 37.0);
   float turn = chance * 6.2832;
