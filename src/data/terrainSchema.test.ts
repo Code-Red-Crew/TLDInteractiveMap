@@ -34,6 +34,7 @@ const terrain = {
   blocks: [{ points: [0, 0, 1, 0, 1, 1], triangles: [0, 1, 2] }],
   vehicles: [],
   logs: [],
+  tunnels: [],
   walls: [],
   slabs: [],
 };

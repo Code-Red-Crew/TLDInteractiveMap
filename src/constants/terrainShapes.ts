@@ -85,6 +85,12 @@ export const SHAPE_SIZES = {
   hut: { wall: 2.5, rise: 0.22, pipe: 0.24 },
   blind: { floor: 2, wall: 2.3, half: 1.15, leg: 0.17, stairs: 2 },
   lookout: { floor: 13.5, wall: 2.6, leg: 0.34, stairs: 3, levels: 4, cabin: 6 },
+  tunnel: { height: 6.5 },
+  watchTower: { height: 9, top: 2.8 },
+  waterTower: { legs: 9, tank: 5 },
+  /** Metres, or how many times its radius. */
+  silo: { height: 13 },
+  tank: { perRadius: 1.3 },
   /** Metres over the land under it. */
   wall: { height: 1.3, below: 1 },
   burntHouse: { wall: 2.9, chimney: 6.4 },
@@ -110,7 +116,11 @@ export const SHAPE_SIZES = {
   truck: { wheel: 0.75, bed: 0.85, cab: 1.6, rack: 1.75 },
   wagon: { from: 8.5, lift: 1.1, wall: 3.4 },
   speeder: { lift: 0.9, wall: 2.8, cupola: 1.3 },
-  lorry: { from: 7.5, box: 2.6 },
+  lorry: { box: 2.6 },
+  container: { height: 2.6 },
+  boat: { height: 0.65 },
+  /** What is not known. */
+  junk: { height: 0.6 },
   plane: { height: 1.7, span: 9 },
   airliner: { height: 3.6 },
   log: { heightPart: 0.4, min: 0.6, max: 2.4, trunk: 1.4 },

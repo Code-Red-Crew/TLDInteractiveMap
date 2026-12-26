@@ -23,7 +23,12 @@ import {
   addLighthouse,
   addQuonset,
   addShip,
+  addMineEntrance,
+  addSilo,
+  addTank,
   addTower,
+  addWatchTower,
+  addWaterTower,
 } from './largeShapes';
 import type { ShapeFrame, Side, Span } from './shapeFrame';
 import {
@@ -792,6 +797,11 @@ const buildings: Record<BuildingKind, (frame: ShapeFrame, plan: BuildingPlan) =>
   [BuildingKind.FallenLighthouse]: addFallenLighthouse,
   [BuildingKind.Ship]: addShip,
   [BuildingKind.Tower]: addTower,
+  [BuildingKind.WatchTower]: addWatchTower,
+  [BuildingKind.WaterTower]: addWaterTower,
+  [BuildingKind.Silo]: addSilo,
+  [BuildingKind.Tank]: addTank,
+  [BuildingKind.MineEntrance]: addMineEntrance,
   [BuildingKind.Office]: addOffice,
   [BuildingKind.Trailer]: addTrailer,
   [BuildingKind.Barn]: addBarn,

@@ -352,3 +352,131 @@ export function addTower(frame: ShapeFrame, plan: BuildingPlan) {
     COLORS.metal,
   );
 }
+
+/** Its size is that of the thinner side of its outline: what lies around it is part of that too. */
+const radiusOf = ({ length, width }: BuildingPlan) => Math.min(length, width) / 2;
+
+/** Round, with a pointed roof. */
+export function addSilo(frame: ShapeFrame, plan: BuildingPlan) {
+  const radius = Math.min(radiusOf(plan), 3.2);
+  const top = plan.high + SIZES.silo.height;
+  addRound(frame, [
+    { radius: radius + 0.15, y: plan.low - 0.3, color: COLORS.stoneDark },
+    { radius: radius + 0.15, y: plan.high + 0.6, color: COLORS.sheet },
+    { radius, y: top * 0.55 + plan.high * 0.45, color: COLORS.metal },
+    { radius, y: top, color: COLORS.snowEdge },
+    { radius: 0.4, y: top + radius * 0.6, color: COLORS.sheetDark },
+    { radius: 0.4, y: top + radius * 0.6 + 0.4, color: COLORS.snow },
+  ]);
+}
+
+/** Round and wide, with a flat roof. */
+export function addTank(frame: ShapeFrame, plan: BuildingPlan) {
+  const radius = radiusOf(plan);
+  const top = plan.high + radius * SIZES.tank.perRadius;
+  addRound(frame, [
+    { radius, y: plan.low - 0.3, color: COLORS.rustDark },
+    { radius, y: plan.high + 0.7, color: COLORS.rust },
+    { radius, y: top - 0.4, color: COLORS.rustDark },
+    { radius: radius + 0.12, y: top, color: COLORS.snow },
+    { radius: radius * 0.3, y: top + 0.5, color: COLORS.snow },
+  ]);
+}
+
+/** A round tank on four legs. */
+export function addWaterTower(frame: ShapeFrame, plan: BuildingPlan) {
+  const { legs, tank } = SIZES.waterTower;
+  const radius = Math.min(Math.max(radiusOf(plan), 2), 3.4);
+  const top = plan.high + legs;
+  const foot = radius * 0.85;
+  for (const [u, v] of cornersOf([2 * foot, 2 * foot])) {
+    frame.beam(
+      frame.at(u, v, plan.low - 0.2),
+      frame.at(u * 0.8, v * 0.8, top),
+      0.32,
+      COLORS.woodDark,
+    );
+    frame.beam(
+      frame.at(u, v, plan.high + 0.8),
+      frame.at(-u * 0.85, v * 0.85, top - 1),
+      0.14,
+      COLORS.metal,
+    );
+    frame.beam(
+      frame.at(u, v, plan.high + 0.8),
+      frame.at(u * 0.85, -v * 0.85, top - 1),
+      0.14,
+      COLORS.metal,
+    );
+  }
+  frame.box(around(2 * radius), around(2 * radius), [top, top + 0.25], COLORS.woodDark);
+  addRound(frame, [
+    { radius, y: top + 0.25, color: COLORS.woodRed },
+    { radius, y: top + tank * 0.5, color: COLORS.woodDark },
+    { radius: radius + 0.05, y: top + tank * 0.56, color: COLORS.woodRed },
+    { radius, y: top + tank, color: COLORS.snow },
+    { radius: 0.1, y: top + tank + radius * 0.55, color: COLORS.snow },
+  ]);
+}
+
+/** Of a prison: a narrow tower with a room that has windows all around. */
+export function addWatchTower(frame: ShapeFrame, plan: BuildingPlan) {
+  const { height, top: room } = SIZES.watchTower;
+  const side = Math.min(2 * radiusOf(plan), 5);
+  const top = plan.high + height;
+  frame.box(around(side * 0.7), around(side * 0.7), [plan.low - 0.3, top], COLORS.stone);
+  addDoor(frame, [side * 0.7, side * 0.7], 0, plan.high + 0.05, COLORS.doorMetal);
+  frame.box(
+    around(side + 1.4),
+    around(side + 1.4),
+    [top, top + 0.25],
+    COLORS.stoneDark,
+    COLORS.snow,
+  );
+  frame.box(around(side), around(side), [top + 0.25, top + room], COLORS.siding);
+  for (const wall of SHAPE_SIDES) {
+    frame.onWall(
+      wall,
+      [side, side],
+      around(side - 0.4),
+      [top + 1.1, top + 2.3],
+      0.06,
+      COLORS.glass,
+    );
+  }
+  frame.box(
+    around(side + 0.7),
+    around(side + 0.7),
+    [top + room, top + room + 0.35],
+    COLORS.snowEdge,
+    COLORS.snow,
+    0.15,
+  );
+  eachSide([side + 1.3, side + 1.3], (from, to) =>
+    addRailing(frame, from, to, top + 0.25, COLORS.metal),
+  );
+}
+
+/** Beams around a dark opening, whose front is the way out. */
+export function addMineEntrance(frame: ShapeFrame, { length, width, low, high }: BuildingPlan) {
+  const [u, v] = [Math.min(length, 5) / 2, width / 2];
+  const top = high + 3.4;
+  frame.box([-u, u], [-v, v - 0.5], [low - 0.5, top], COLORS.hollow, COLORS.snow);
+  for (const side of [-1, 1]) {
+    frame.box(
+      [side * u - 0.25, side * u + 0.25],
+      [-v, v],
+      [low - 0.5, top + 0.1],
+      COLORS.woodDark,
+      COLORS.snow,
+    );
+  }
+  frame.box(
+    [-u - 0.7, u + 0.7],
+    [v - 0.6, v - 0.1],
+    [top - 0.5, top + 0.15],
+    COLORS.woodNatural,
+    COLORS.snow,
+  );
+  frame.box([-u - 0.4, u + 0.4], [-v, v], [top, top + 0.3], COLORS.woodDark, COLORS.snow);
+}

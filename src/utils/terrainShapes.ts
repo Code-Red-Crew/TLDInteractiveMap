@@ -9,7 +9,7 @@ import type {
 } from '../data/terrainSchema';
 import type { Land } from '../types/space';
 import { addBuilding, addCaveMouth } from './buildingShapes';
-import { groundAt } from './land';
+import { groundAt, heightAt } from './land';
 import { rotatePoint } from './rotation';
 import { ShapeFrame } from './shapeFrame';
 import { ShapeMesh, type Outline } from './shapeMesh';
@@ -52,9 +52,17 @@ function placedBox([x, y, length, width, angle]: TerrainBox, { metresPerPixel }:
   };
 }
 
-/** The lowest and the highest land under the corners of an outline. */
+/** The land under the corners of an outline. A corner over the edge of the land gets the lowest of the others. */
+function groundUnderEach(land: Land, outline: Outline): number[] {
+  const heights = outline.map(({ x, z }) => heightAt(land, x, z));
+  const known = heights.filter((height) => !Number.isNaN(height));
+  const instead = known.length > 0 ? Math.min(...known) : land.lowest;
+  return heights.map((height) => (Number.isNaN(height) ? instead : height));
+}
+
+/** The lowest and the highest of it. */
 function groundUnder(land: Land, outline: Outline) {
-  const heights = outline.map(({ x, z }) => groundAt(land, x, z));
+  const heights = groundUnderEach(land, outline);
   return { low: Math.min(...heights), high: Math.max(...heights) };
 }
 
@@ -136,10 +144,21 @@ function addBlock(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
   });
 }
 
+/** Of concrete under snow, without windows. */
+function addTunnel(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
+  const outline = outlineOf(block, land);
+  const { low } = groundUnder(land, outline);
+  const top = low + SHAPE_SIZES.tunnel.height;
+  mesh.walls(outline, low - 1, top, SHAPE_COLORS.stoneDark);
+  mesh.lid(outline, block.triangles, top, SHAPE_COLORS.snow);
+}
+
 /** Follows the land. */
 function addWall(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
   const { height, below } = SHAPE_SIZES.wall;
-  const corners = outlineOf(block, land).map(({ x, z }) => ({ x, y: groundAt(land, x, z), z }));
+  const outline = outlineOf(block, land);
+  const heights = groundUnderEach(land, outline);
+  const corners = outline.map(({ x, z }, index) => ({ x, y: heights[index] ?? 0, z }));
   const at = (index: number | undefined, lift: number) => {
     const { x, y, z } = corners[(index ?? 0) % corners.length] ?? { x: 0, y: 0, z: 0 };
     return { x, y: y + lift, z };
@@ -282,6 +301,7 @@ export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
   terrain.houses.forEach((house) => addHouse(mesh, land, house));
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
+  terrain.tunnels.forEach((tunnel) => addTunnel(mesh, land, tunnel));
   terrain.walls.forEach((wall) => addWall(mesh, land, wall));
   terrain.slabs.forEach((slab) => addSlab(mesh, land, slab));
   terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, vehicle));

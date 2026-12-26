@@ -618,6 +618,124 @@ function addWreck(frame: ShapeFrame, { length, width, middle }: VehiclePlan) {
   );
 }
 
+function addFlatWagon(frame: ShapeFrame, plan: VehiclePlan) {
+  const width = wagonWidth(plan);
+  const floor = addUndercarriage(frame, plan, width);
+  frame.box(
+    around(plan.length),
+    around(width),
+    [floor - 0.1, floor + 0.1],
+    COLORS.rustDark,
+    COLORS.deck,
+  );
+  const posts = 5;
+  for (let post = 0; post <= posts; post++) {
+    const u = (post / posts - 0.5) * (plan.length - 0.3);
+    for (const v of [-width / 2, width / 2]) {
+      frame.box([u - 0.06, u + 0.06], [v - 0.06, v + 0.06], [floor, floor + 0.7], COLORS.rust);
+    }
+  }
+}
+
+/** Of a steam train: a boiler with a chimney before a cab. */
+function addLocomotive(frame: ShapeFrame, plan: VehiclePlan) {
+  const width = wagonWidth(plan);
+  const floor = addUndercarriage(frame, plan, width);
+  const [u, v] = [plan.length / 2, width / 2];
+  const thick = Math.min(width * 0.72, 2.1);
+  const middle = floor + thick / 2 + 0.25;
+  frame.box([-u, u], [-v, v], [floor - 0.1, floor + 0.12], COLORS.wheel, COLORS.snow);
+  frame.beam(frame.at(-u * 0.35, 0, middle), frame.at(u * 0.92, 0, middle), thick, COLORS.wheel);
+  for (const part of [-0.1, 0.25, 0.6, 0.9]) {
+    frame.beam(
+      frame.at(u * part, 0, middle),
+      frame.at(u * part + 0.14, 0, middle),
+      thick + 0.12,
+      COLORS.metal,
+    );
+  }
+  frame.box(
+    [u * 0.68, u * 0.68 + 0.6],
+    [-0.3, 0.3],
+    [middle + thick / 2 - 0.1, middle + thick / 2 + 1.1],
+    COLORS.wheel,
+  );
+  frame.box(
+    [u * 0.15, u * 0.15 + 0.9],
+    [-0.4, 0.4],
+    [middle + thick / 2 - 0.1, middle + thick / 2 + 0.6],
+    COLORS.wheel,
+    COLORS.snow,
+    0.1,
+  );
+  frame.box([-u * 0.85, -u * 0.32], [-v, v], [floor, floor + 2.6], COLORS.rustDark);
+  frame.box(
+    [-u * 0.75, -u * 0.42],
+    [-v - 0.03, v + 0.03],
+    [floor + 1.3, floor + 2.1],
+    COLORS.glass,
+  );
+  frame.box(
+    [-u * 0.95, -u * 0.26],
+    [-v - 0.15, v + 0.15],
+    [floor + 2.6, floor + 2.8],
+    COLORS.snowEdge,
+    COLORS.snow,
+    0.06,
+  );
+}
+
+function addContainer(frame: ShapeFrame, { length, width, low, high }: VehiclePlan) {
+  const size = [length, Math.min(width, 2.8)] as const;
+  const top = high + SIZES.container.height;
+  frame.box(around(size[0]), around(size[1]), [low - 0.1, top], COLORS.woodRed, COLORS.snow);
+  const ribs = Math.round(length / 0.8);
+  for (const side of ['front', 'back'] as const) {
+    for (let rib = 0; rib <= ribs; rib++) {
+      const at = (rib / ribs - 0.5) * (length - 0.2);
+      frame.onWall(side, size, [at - 0.12, at + 0.12], [high + 0.1, top - 0.1], 0.07, COLORS.rust);
+    }
+  }
+  frame.onWall('right', size, [-0.04, 0.04], [high + 0.1, top - 0.1], 0.06, COLORS.rustDark);
+}
+
+function addBoat(frame: ShapeFrame, { length, width, middle }: VehiclePlan) {
+  const [u, v] = [length / 2, Math.min(width / 2, 0.85)];
+  const top = middle + SIZES.boat.height;
+  const outline = (size: number) =>
+    [
+      [-u * size, -v * 0.75 * size],
+      [u * 0.4 * size, -v * size],
+      [u * size, 0],
+      [u * 0.4 * size, v * size],
+      [-u * size, v * 0.75 * size],
+    ] as const;
+  frame.prism(outline(1), [middle - 0.2, top - 0.2], COLORS.woodGreen, COLORS.woodDark);
+  frame.prism(outline(0.8), [top - 0.2, top], COLORS.woodGreen, COLORS.snow);
+  frame.box([-u * 0.8, u * 0.8], [-0.06, 0.06], [top, top + 0.1], COLORS.woodDark);
+}
+
+/** Something of metal that is not known. */
+function addJunk(frame: ShapeFrame, { length, width, middle }: VehiclePlan) {
+  const top = middle + SIZES.junk.height;
+  frame.box(
+    around(length),
+    around(width * 0.8),
+    [middle - 0.4, top],
+    COLORS.rust,
+    COLORS.rustDark,
+    0.15,
+  );
+  frame.box(
+    [-length * 0.3, length * 0.2],
+    around(width * 0.4),
+    [top, top + 0.3],
+    COLORS.rustDark,
+    COLORS.snow,
+    0.1,
+  );
+}
+
 const vehicles: Record<VehicleKind, (frame: ShapeFrame, plan: VehiclePlan) => void> = {
   [VehicleKind.Car]: addCar,
   [VehicleKind.Truck]: addTruck,
@@ -629,12 +747,16 @@ const vehicles: Record<VehicleKind, (frame: ShapeFrame, plan: VehiclePlan) => vo
   [VehicleKind.AirlinerPart]: (frame, plan) => addTube(frame, plan, false),
   [VehicleKind.Wagon]: addWagon,
   [VehicleKind.LogWagon]: addLogWagon,
+  [VehicleKind.FlatWagon]: addFlatWagon,
+  [VehicleKind.Locomotive]: addLocomotive,
+  [VehicleKind.Container]: addContainer,
+  [VehicleKind.Boat]: addBoat,
   [VehicleKind.Speeder]: addSpeeder,
   [VehicleKind.Plane]: addPlane,
   [VehicleKind.Wreck]: addWreck,
 };
 
 export function addVehicle(frame: ShapeFrame, kind: VehicleKind | undefined, plan: VehiclePlan) {
-  const byLength = plan.length >= SIZES.lorry.from ? VehicleKind.Lorry : VehicleKind.Car;
-  vehicles[kind ?? byLength](frame, plan);
+  if (kind === undefined) addJunk(frame, plan);
+  else vehicles[kind](frame, plan);
 }

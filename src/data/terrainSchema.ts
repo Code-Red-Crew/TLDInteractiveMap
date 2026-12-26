@@ -20,7 +20,7 @@ const houseSchema = z.strictObject({
 
 const vehicleSchema = z.strictObject({
   box: boxSchema,
-  /** Left out when it is not known: then its length decides between a car and a wagon. */
+  /** Left out when it is not known: junk. */
   kind: z.enum(VehicleKind).optional(),
 });
 
@@ -60,7 +60,8 @@ export const terrainSchema = z
     caves: pointList,
     /** Buildings that are no box, such as the dam. */
     blocks: z.array(outlineSchema),
-    /** Low walls beside roads. */
+    tunnels: z.array(outlineSchema),
+    /** Low walls beside roads, and rubble. */
     walls: z.array(outlineSchema),
     vehicles: z.array(vehicleSchema),
     /** Fallen trees and piles of logs. */

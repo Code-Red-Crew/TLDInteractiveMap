@@ -33,6 +33,13 @@ export enum BuildingKind {
   Ship = 'ship',
   /** Of an airfield or a mine. */
   Tower = 'tower',
+  /** Of a prison. */
+  WatchTower = 'watch-tower',
+  WaterTower = 'water-tower',
+  Silo = 'silo',
+  /** For oil. */
+  Tank = 'tank',
+  MineEntrance = 'mine-entrance',
   /** For ice fishing. */
   Hut = 'hut',
   /** Of a hunter: a small one on legs. */

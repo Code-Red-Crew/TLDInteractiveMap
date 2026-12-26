@@ -7,6 +7,13 @@ export enum VehicleKind {
   Tractor = 'tractor',
   Wagon = 'wagon',
   LogWagon = 'log-wagon',
+  /** Nothing is on it. */
+  FlatWagon = 'flat-wagon',
+  Locomotive = 'locomotive',
+  /** For goods, on the ground. */
+  Container = 'container',
+  /** With oars, upside down on the shore. */
+  Boat = 'boat',
   Speeder = 'speeder',
   Plane = 'plane',
   BushPlane = 'bush-plane',
