@@ -77,9 +77,8 @@ export function addSedan(frame: ShapeFrame, color: string, isWreck = false) {
 export function addTractor(frame: ShapeFrame) {
   const color = COLORS.tractor;
   wheels(frame, [-0.83, 0.83], [-1.74], 0.95, -0.95);
+  wheels(frame, [-1.19, 1.19], [1.15], 1.8, -0.95, 0.54);
   for (const side of [-1, 1]) {
-    const across: Span = side < 0 ? [-1.46, -0.92] : [0.92, 1.46];
-    frame.box(across, [0.2, 2.1], [-0.95, 0.75], COLORS.tyre, COLORS.tyre, 0.14);
     frame.box(side < 0 ? [-1.2, -0.86] : [0.86, 1.2], [0.34, 1.36], [0.75, 0.86], color);
     // Posts of its cabin, and its low sides.
     const wall: Span = side < 0 ? [-0.86, -0.76] : [0.76, 0.86];

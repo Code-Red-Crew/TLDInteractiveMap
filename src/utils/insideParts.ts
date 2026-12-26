@@ -10,17 +10,12 @@ export const wheels = (
   vs: readonly number[],
   size: number,
   bottom: number,
+  width = 0.26,
 ) => {
   for (const u of us) {
     for (const v of vs) {
-      frame.box(
-        [u - 0.13, u + 0.13],
-        [v - size / 2, v + size / 2],
-        [bottom, bottom + size],
-        COLORS.tyre,
-        COLORS.tyre,
-        0.06,
-      );
+      // The drawing has the front at the top, so the axle goes along u.
+      frame.quarterTurned().wheel([v, -u], bottom + size / 2, { radius: size / 2, width });
     }
   }
 };

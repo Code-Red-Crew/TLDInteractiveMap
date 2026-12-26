@@ -36,6 +36,7 @@ const terrain = {
   wrecks: [],
   logs: [],
   tunnels: [],
+  rails: [],
   walls: [],
   slabs: [],
 };

@@ -44,10 +44,16 @@ export class ShapeMesh {
 
   /** Fills an outline at one height, seen from above. `triangles` names its points, three at a time. */
   lid(outline: Outline, triangles: readonly number[], height: number, color: string) {
-    const point = (index: number | undefined) => ({
-      ...(outline[index ?? 0] ?? { x: 0, z: 0 }),
-      y: height,
-    });
+    this.cover(
+      outline.map(({ x, z }) => ({ x, y: height, z })),
+      triangles,
+      color,
+    );
+  }
+
+  /** The same for corners that each have their own height. */
+  cover(corners: readonly Position3[], triangles: readonly number[], color: string) {
+    const point = (index: number | undefined) => corners[index ?? 0] ?? { x: 0, y: 0, z: 0 };
     for (let i = 0; i < triangles.length; i += 3) {
       this.triangle(point(triangles[i]), point(triangles[i + 2]), point(triangles[i + 1]), color);
     }

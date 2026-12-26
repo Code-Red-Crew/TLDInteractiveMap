@@ -20,6 +20,7 @@ const empty: Terrain = {
   wrecks: [],
   logs: [],
   tunnels: [],
+  rails: [],
   walls: [],
   slabs: [],
 };
@@ -66,6 +67,7 @@ test.each([
   ['a cave', { caves: [30, 30] }],
   ['a dock', { slabs: [triangle] }],
   ['a piece of a wreck', { wrecks: [triangle] }],
+  ['a track', { rails: [[10, 50, 11, 90, 50, 12]] }],
   ['a tunnel', { tunnels: [triangle] }],
   ['a wall beside a road', { walls: [triangle] }],
   ['a fallen tree', { logs: [[30, 30, 9, 1, 0]] }],

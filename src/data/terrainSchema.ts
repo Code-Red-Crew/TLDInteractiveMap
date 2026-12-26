@@ -26,6 +26,11 @@ const vehicleSchema = z.strictObject({
   height: z.number().optional(),
 });
 
+/** A track: x and y in map pixels and the height of its bed in metres, one point after the other. */
+const railSchema = z
+  .array(z.number())
+  .refine((list) => list.length % 3 === 0 && list.length >= 6, 'must be points with heights');
+
 /** An outline that is not a box, clockwise on the map. */
 const outlineSchema = z
   .strictObject({
@@ -63,6 +68,7 @@ export const terrainSchema = z
     /** Buildings that are no box, such as the dam. */
     blocks: z.array(outlineSchema),
     tunnels: z.array(outlineSchema),
+    rails: z.array(railSchema),
     /** Low walls beside roads, and rubble. */
     walls: z.array(outlineSchema),
     vehicles: z.array(vehicleSchema),

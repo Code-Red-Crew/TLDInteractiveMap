@@ -1,4 +1,4 @@
-import type { SHAPE_SIDES } from '../constants/terrainShapes';
+import { SHAPE_COLORS, WHEEL_HUB, WHEEL_SIDES, type SHAPE_SIDES } from '../constants/terrainShapes';
 import type { Position3 } from '../types/space';
 import type { ShapeMesh } from './shapeMesh';
 
@@ -12,6 +12,13 @@ export interface FramePlace {
   x: number;
   z: number;
   angle: number;
+  /** For a slope: how much higher it is for each metre to the east and to the south of a spot. */
+  tilt?: { x: number; z: number; east: number; south: number };
+}
+
+export interface Wheel {
+  radius: number;
+  width: number;
 }
 
 /**
@@ -30,7 +37,11 @@ export class ShapeFrame {
   at(u: number, v: number, y: number): Position3 {
     const turn = (this.place.angle * Math.PI) / 180;
     const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
-    return { x: this.place.x + u * cos - v * sin, y, z: this.place.z + u * sin + v * cos };
+    const { tilt } = this.place;
+    const x = this.place.x + u * cos - v * sin;
+    const z = this.place.z + u * sin + v * cos;
+    const higher = tilt ? (x - tilt.x) * tilt.east + (z - tilt.z) * tilt.south : 0;
+    return { x, y: y + higher, z };
   }
 
   /** The same middle, turned by a quarter more: what was along the shape is now across it. */
@@ -71,6 +82,41 @@ export class ShapeFrame {
     this.mesh.quad(c, g, h, d, color);
     this.mesh.quad(d, h, e, a, color);
     this.mesh.quad(e, h, g, f, top);
+  }
+
+  /** A round wheel whose axle goes across the shape, with its middle at a height. */
+  wheel([u, v]: readonly [u: number, v: number], y: number, { radius, width }: Wheel) {
+    const at = (part: number, size: number, side: number) => {
+      const angle = (part / WHEEL_SIDES) * 2 * Math.PI;
+      const out = v + side * (width / 2);
+      return this.at(u + Math.cos(angle) * size, out, y + Math.sin(angle) * size);
+    };
+    const hub = radius * WHEEL_HUB;
+    for (let part = 0; part < WHEEL_SIDES; part++) {
+      this.mesh.quad(
+        at(part + 1, radius, -1),
+        at(part + 1, radius, 1),
+        at(part, radius, 1),
+        at(part, radius, -1),
+        SHAPE_COLORS.wheel,
+      );
+      for (const side of [-1, 1]) {
+        const [from, to] = side > 0 ? [part, part + 1] : [part + 1, part];
+        this.mesh.quad(
+          at(from, radius, side),
+          at(to, radius, side),
+          at(to, hub, side),
+          at(from, hub, side),
+          SHAPE_COLORS.wheel,
+        );
+        this.mesh.triangle(
+          at(from, hub, side),
+          at(to, hub, side),
+          at(0, 0, side),
+          SHAPE_COLORS.hub,
+        );
+      }
+    }
   }
 
   /** Something flat on a wall of a box of `length` by `width`: from `s0` to `s1` along the wall, as thick as `out`. */

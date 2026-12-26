@@ -1,9 +1,13 @@
+import { VehicleKind } from '../enums/VehicleKind';
+
 /** Colours of our own shapes, in the inks of the drawn map. */
 export const SHAPE_COLORS = {
   edge: '#8d7a5f',
   trunk: '#5b4634',
-  needles: '#5d7157',
-  needlesTop: '#7f9079',
+  needles: '#6b8263',
+  needlesTop: '#aebaab',
+  needlesSnow: '#fbfdfb',
+  needlesUnder: '#4c5f4b',
   snow: '#efece2',
   /** Where snow ends at an edge, such as over the eaves. */
   snowEdge: '#d3d2cb',
@@ -48,6 +52,10 @@ export const SHAPE_COLORS = {
   shipHouse: '#d6d2c4',
   lamp: '#e8cf7a',
   wheel: '#2f2c29',
+  hub: '#8f8b84',
+  bed: '#a39b8e',
+  sleeper: '#5a4736',
+  rail: '#6f6660',
   log: '#7a5d40',
   logPale: '#967650',
   logEnd: '#b39468',
@@ -60,7 +68,17 @@ export const SHAPE_COLORS = {
  * to look right, apart from `floor`: that is how high the things on the floor lie over the ground.
  */
 export const SHAPE_SIZES = {
-  tree: { height: 9.5, radius: 2.7, sides: 7, trunk: 1.4, trunkRadius: 0.35 },
+  tree: {
+    sides: 8,
+    trunk: 1.4,
+    trunkRadius: 0.3,
+    /** From the lowest to the highest: where their branches end, and where they meet at the trunk. */
+    whorls: [
+      { from: 1.3, to: 5, radius: 2.75 },
+      { from: 3.5, to: 7.4, radius: 2.1 },
+      { from: 5.9, to: 9.8, radius: 1.35 },
+    ],
+  },
   /** Trees differ in size by up to this part. */
   treeVariation: 0.35,
   door: { width: 0.95, height: 2 },
@@ -112,13 +130,16 @@ export const SHAPE_SIZES = {
   /** Walls at least this long have pillars, such as those of the dam. */
   pillar: { from: 8, gap: 5.5, width: 1.1, depth: 0.8, below: 1.4 },
   cave: { width: 3.2, height: 2.7 },
-  car: { wheel: 0.6, body: 0.9, cabin: 0.65 },
-  truck: { wheel: 0.75, bed: 0.85, cab: 1.6, rack: 1.75 },
+  /** `wheel` is its radius. */
+  car: { wheel: 0.34, body: 0.8, cabin: 0.65 },
+  truck: { wheel: 0.4, bed: 0.85, cab: 1.6, rack: 1.75 },
   wagon: { from: 8.5, lift: 1.1, wall: 3.4 },
   speeder: { lift: 0.9, wall: 2.8, cupola: 1.3 },
   lorry: { box: 2.6 },
-  /** How far the land under a vehicle may be from that under its middle. */
-  vehicle: { under: 1.2, over: 0.8 },
+  locomotive: { hood: 2.3, cab: 2.9 },
+  oreWagon: { wall: 2.3 },
+  /** The steepest that a vehicle leans, as height per length, and how far bumps under it may lift it. */
+  vehicle: { steepest: 0.45, bump: 0.35 },
   container: { height: 2.6 },
   boat: { height: 0.65 },
   /** What is not known. */
@@ -130,6 +151,37 @@ export const SHAPE_SIZES = {
   pole: { height: 9, width: 0.35, bar: 2.6 },
 } as const;
 
+/** Metres between the rails of a track. */
+export const RAIL_GAUGE = 1.5;
+
+/** Metres. The sleepers are fewer than in truth: more could not be told apart from far. */
+export const RAILWAY_SIZES = {
+  bed: { top: 2.9, bottom: 4.6, depth: 0.7 },
+  sleeper: { every: 1.3, length: 2.5, width: 0.32, height: 0.12 },
+  rail: { width: 0.12, height: 0.17 },
+  /** `half` is from the middle to a post at its top, `spread` how much further it is out for each metre down. */
+  trestle: { every: 7, half: 1.4, spread: 0.09, beam: 6, post: 0.34, highest: 100 },
+  /** Higher over the land than this it is on a bridge, without a bed. */
+  bridgeFrom: 1,
+  /** How near the middle of a train is to a track that it stands on, and how far it may be turned from it, in degrees. */
+  onTrack: { reach: 1.6, turn: 14 },
+} as const;
+
+/** How round a wheel is, and which part of it is not tyre. */
+export const WHEEL_SIDES = 12;
+export const WHEEL_HUB = 0.52;
+
+/** Metres. */
+export const SHAPE_WHEELS = {
+  car: { radius: 0.34, width: 0.24 },
+  railway: { radius: 0.42, width: 0.13 },
+  steam: { radius: 0.72, width: 0.13 },
+  tractorBack: { radius: 0.85, width: 0.5 },
+  tractorFront: { radius: 0.55, width: 0.3 },
+  plane: { radius: 0.32, width: 0.2 },
+  dumpTruck: { radius: 1.05, width: 0.75 },
+} as const;
+
 /** Walls of the houses of a village. */
 export const HOUSE_COLORS = ['#d8d3c4', '#8fa3a8', '#a9b08c', '#b98f7a', '#c9b98f', '#7f8f96'];
 
@@ -138,3 +190,14 @@ export const SHAPE_SIDES = ['front', 'back', 'left', 'right'] as const;
 
 /** The ways to turn a box by a quarter, in degrees. */
 export const QUARTER_TURNS = [0, 90, 180, 270] as const;
+
+/** Those that run on a track. */
+export const RAIL_VEHICLES: ReadonlySet<VehicleKind> = new Set([
+  VehicleKind.Wagon,
+  VehicleKind.LogWagon,
+  VehicleKind.FlatWagon,
+  VehicleKind.OreWagon,
+  VehicleKind.Speeder,
+  VehicleKind.Locomotive,
+  VehicleKind.SteamLocomotive,
+]);

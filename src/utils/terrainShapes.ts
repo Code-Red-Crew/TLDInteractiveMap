@@ -1,5 +1,10 @@
 import { EDGE_DEPTH } from '../constants/terrain';
-import { QUARTER_TURNS, SHAPE_COLORS, SHAPE_SIZES } from '../constants/terrainShapes';
+import {
+  QUARTER_TURNS,
+  RAIL_VEHICLES,
+  SHAPE_COLORS,
+  SHAPE_SIZES,
+} from '../constants/terrainShapes';
 import type {
   Terrain,
   TerrainBox,
@@ -7,9 +12,10 @@ import type {
   TerrainOutline,
   TerrainVehicle,
 } from '../data/terrainSchema';
-import type { Land } from '../types/space';
+import type { Land, Position3 } from '../types/space';
 import { addBuilding, addCaveMouth } from './buildingShapes';
 import { groundAt, heightAt } from './land';
+import { addTrack, onTrackAt, readTracks, trackOver, type Track } from './railwayShapes';
 import { rotatePoint } from './rotation';
 import { ShapeFrame } from './shapeFrame';
 import { ShapeMesh, type Outline } from './shapeMesh';
@@ -177,15 +183,11 @@ function addLow(
       side,
     );
   });
-  const { triangles } = block;
-  for (let i = 0; i < triangles.length; i += 3) {
-    mesh.triangle(
-      at(triangles[i], height),
-      at(triangles[i + 2], height),
-      at(triangles[i + 1], height),
-      top,
-    );
-  }
+  mesh.cover(
+    corners.map(({ x, y, z }) => ({ x, y: y + height, z })),
+    block.triangles,
+    top,
+  );
 }
 
 /** Opens downhill, where players come from. */
@@ -199,17 +201,31 @@ function addCave(mesh: ShapeMesh, land: Land, x: number, z: number) {
   addCaveMouth(new ShapeFrame(mesh, { x, z, angle }), groundAt(land, x, z));
 }
 
-/** A dock or bridge, level with its highest end. Where the land falls away below it, it has supports. */
-function addSlab(mesh: ShapeMesh, land: Land, slab: TerrainOutline) {
+/**
+ * A dock or bridge, level with its highest end. One that a track goes over is as high as that at each corner. Where the
+ * land falls away below it, it has supports.
+ */
+function addSlab(mesh: ShapeMesh, land: Land, tracks: readonly Track[], slab: TerrainOutline) {
   const { over, thickness, support, supportFrom } = SHAPE_SIZES.slab;
   const outline = outlineOf(slab, land);
-  const top = groundUnder(land, outline).high + over;
-  mesh.walls(outline, top - thickness, top, SHAPE_COLORS.slab);
-  mesh.lid(outline, slab.triangles, top, SHAPE_COLORS.slab);
-  for (const { x, z } of outline) {
+  const level = groundUnder(land, outline).high + over;
+  const trackAt = trackOver(tracks, outline);
+  const corners = outline.map(({ x, z }) => ({ x, y: trackAt?.({ x, z }) ?? level, z }));
+  corners.forEach((from, index) => {
+    const to = corners[(index + 1) % corners.length] ?? from;
+    mesh.quad(
+      { ...from, y: from.y - thickness },
+      from,
+      to,
+      { ...to, y: to.y - thickness },
+      SHAPE_COLORS.slab,
+    );
+  });
+  mesh.cover(corners, slab.triangles, SHAPE_COLORS.slab);
+  for (const { x, y, z } of corners) {
     const ground = groundAt(land, x, z);
-    if (top - ground < supportFrom) continue;
-    mesh.walls(squareAround(x, z, support), ground, top - thickness, SHAPE_COLORS.pole);
+    if (y - ground < supportFrom) continue;
+    mesh.walls(squareAround(x, z, support), ground, y - thickness, SHAPE_COLORS.pole);
   }
 }
 
@@ -223,21 +239,54 @@ const squareAround = (x: number, z: number, side: number): Outline => {
   ];
 };
 
-function placeVehicle(mesh: ShapeMesh, land: Land, { box, kind, height }: TerrainVehicle) {
-  const { length, width, spot, outline } = placedBox(box, land);
-  const { x, z } = spot(0, 0);
-  const middle = height ?? groundAt(land, x, z);
-  const { low, high } =
-    height === undefined ? groundUnder(land, outline()) : { low: height, high: height };
-  // On a steep slope it would get long legs.
-  const { under, over } = SHAPE_SIZES.vehicle;
-  addVehicle(new ShapeFrame(mesh, { x, z, angle: box[4] }), kind, {
-    length,
-    width,
-    low: Math.max(low, middle - under),
-    high: Math.min(high, middle + over),
-    middle,
-  });
+/** How the land leans under a box, and the height of its middle. Bumps between its ends lift it. */
+function leanOf(land: Land, { spot, length, width }: ReturnType<typeof placedBox>) {
+  const { steepest, bump } = SHAPE_SIZES.vehicle;
+  const wheels = 0.7;
+  const middle = spot(0, 0);
+  const instead = groundAt(land, middle.x, middle.z);
+  const heightOf = (along: number, across: number) => {
+    const { x, z } = spot(along * wheels, across * wheels);
+    const height = heightAt(land, x, z);
+    return Number.isNaN(height) ? instead : height;
+  };
+  const [a, b, c, d] = [heightOf(-1, -1), heightOf(1, -1), heightOf(1, 1), heightOf(-1, 1)];
+  const lean = (rise: number, metres: number) =>
+    between(rise / (metres * wheels), -steepest, steepest);
+  const mean = (a + b + c + d) / 4;
+  return {
+    along: lean((b + c - a - d) / 2, length),
+    across: lean((c + d - a - b) / 2, width),
+    ground: between(instead, mean, mean + bump),
+  };
+}
+
+/** A train stands on its track, the others lean as the land does. One on a bridge has its own height. */
+function placeVehicle(
+  mesh: ShapeMesh,
+  land: Land,
+  tracks: readonly Track[],
+  { box, kind, height }: TerrainVehicle,
+) {
+  const placed = placedBox(box, land);
+  const { length, width } = placed;
+  const [middle, angle] = [placed.spot(0, 0), box[4]];
+  const track =
+    kind && RAIL_VEHICLES.has(kind) ? onTrackAt(tracks, { ...middle, angle }) : undefined;
+  const lean =
+    height === undefined ? leanOf(land, placed) : { along: 0, across: 0, ground: height };
+  const { x, z } = track?.spot ?? middle;
+  const turned = track?.angle ?? angle;
+  const [cos, sin] = [Math.cos((turned * Math.PI) / 180), Math.sin((turned * Math.PI) / 180)];
+  const { along, across } = track ? { along: track.slope, across: 0 } : lean;
+  const tilt = {
+    x,
+    z,
+    east: along * cos - across * sin,
+    south: along * sin + across * cos,
+  };
+  const ground = track?.spot.y ?? lean.ground;
+  addVehicle(new ShapeFrame(mesh, { x, z, angle: turned, tilt }), kind, { length, width, ground });
 }
 
 /** One log, or a pile of them side by side. It lies along the slope: each end on its own land. */
@@ -316,8 +365,11 @@ export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const { woodDark, snow, airliner, metal } = SHAPE_COLORS;
   terrain.walls.forEach((wall) => addLow(mesh, land, wall, { side: woodDark, top: snow }));
   terrain.wrecks.forEach((wreck) => addLow(mesh, land, wreck, { side: airliner, top: metal }));
-  terrain.slabs.forEach((slab) => addSlab(mesh, land, slab));
-  terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, vehicle));
+  const tracks = readTracks(terrain.rails, land);
+  terrain.slabs.forEach((slab) => addSlab(mesh, land, tracks, slab));
+  const decks = terrain.slabs.map((slab) => outlineOf(slab, land));
+  tracks.forEach((track) => addTrack(mesh, land, track, decks));
+  terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, tracks, vehicle));
   terrain.logs.forEach((box) => addLogs(mesh, land, box));
   for (const { x, y } of pairs(terrain.caves)) {
     addCave(mesh, land, x * land.metresPerPixel, y * land.metresPerPixel);
@@ -351,18 +403,44 @@ function addEdge(mesh: ShapeMesh, { columns, rows, stepX, stepZ, heights, lowest
   });
 }
 
-/** One tree around the origin. */
+/** One tree around the origin: whorls of branches that hang, with snow on them. */
 export function treeShape(): Float32Array {
-  const { height, radius, sides, trunk, trunkRadius } = SHAPE_SIZES.tree;
+  const { sides, trunk, trunkRadius, whorls } = SHAPE_SIZES.tree;
   const mesh = new ShapeMesh();
   mesh.cone(
-    { radius: trunkRadius, topRadius: trunkRadius, sides: 4 },
+    { radius: trunkRadius, topRadius: trunkRadius * 0.6, sides: 5 },
     -1,
-    trunk,
+    trunk + 1,
     SHAPE_COLORS.trunk,
   );
-  mesh.cone({ radius, sides }, trunk, height * 0.72, SHAPE_COLORS.needles);
-  mesh.cone({ radius: radius * 0.68, sides }, height * 0.45, height, SHAPE_COLORS.needlesTop);
+  whorls.forEach(({ from, to, radius }, whorl) => {
+    /** Every other branch is shorter, and those of the next whorl stand between them. */
+    const at = (side: number, part: number): Position3 => {
+      const angle = ((side + whorl * 0.5) / sides) * 2 * Math.PI;
+      const reach = radius * part * (side % 2 === 0 ? 1 : 0.7);
+      const drop = part === 1 && side % 2 === 0 ? 0.35 : 0;
+      return {
+        x: Math.cos(angle) * reach,
+        y: to - (to - from) * part - drop,
+        z: Math.sin(angle) * reach,
+      };
+    };
+    const top = { x: 0, y: to, z: 0 };
+    const under = { x: 0, y: from + (to - from) * 0.25, z: 0 };
+    const snowTo = 0.62;
+    for (let side = 0; side < sides; side++) {
+      const next = side + 1 === sides ? 0 : side + 1;
+      const [a, b, c, d] = [at(side, 1), at(next, 1), at(next, snowTo), at(side, snowTo)];
+      mesh.triangle(
+        d,
+        top,
+        c,
+        whorl === whorls.length - 1 ? SHAPE_COLORS.needlesSnow : SHAPE_COLORS.needlesTop,
+      );
+      mesh.quad(a, d, c, b, SHAPE_COLORS.needles);
+      mesh.triangle(b, under, a, SHAPE_COLORS.needlesUnder);
+    }
+  });
   return mesh.data();
 }
 
