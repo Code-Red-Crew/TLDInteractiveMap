@@ -92,6 +92,11 @@ test('floors are listed from the top down, and the plan stays in place between t
   await floorTab(page, FloorKind.Loft).check();
   await expect(plan(page)).toHaveAttribute('src', /loft\.svg\?v=/);
   expect(await plan(page).boundingBox()).toEqual(before);
+  // Drawn for its size and not stretched, or the lines would be blurred.
+  const width = await plan(page).evaluate((image: HTMLElement) =>
+    Number.parseFloat(image.style.width),
+  );
+  expect(Math.abs(width - (before?.width ?? 0))).toBeLessThan(1);
 });
 
 test('what is found inside is remembered for this building only', async ({ page }) => {

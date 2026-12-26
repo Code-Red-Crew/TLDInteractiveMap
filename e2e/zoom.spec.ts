@@ -170,3 +170,28 @@ test('a marker can be opened while the map still zooms', async ({ page, isMobile
   await page.mouse.click(x, y);
   await expect(page.locator('.leaflet-popup-content')).toContainText(marker.name);
 });
+
+test('the map and its markers move together when a click on a group zooms in', async ({ page }) => {
+  const [left, right] = ['flat-stones', 'round-stones'].map(sampleMarker);
+  if (!left || !right) throw new Error('The sample region has no group');
+  const spot = await onScreen(page, { x: (left.x + right.x) / 2, y: left.y });
+  // The widths of the map image on the way, and its last one.
+  const widths = await page.evaluateHandle(() => {
+    const seen: number[] = [];
+    const look = () => {
+      seen.push(document.querySelector('.leaflet-image-layer')?.getBoundingClientRect().width ?? 0);
+      requestAnimationFrame(look);
+    };
+    look();
+    return seen;
+  });
+  const before = (await mapImageBox(page)).width;
+  await page.mouse.click(spot.x, spot.y);
+  await expect.poll(async () => (await mapImageBox(page)).width).toBeGreaterThan(before * 1.5);
+  await page.waitForTimeout(500);
+  const after = (await mapImageBox(page)).width;
+  const seen = await widths.jsonValue();
+  // It grows from the one to the other, and never jumps past them.
+  expect(Math.min(...seen)).toBeGreaterThan(before - 2);
+  expect(Math.max(...seen)).toBeLessThan(after + 2);
+});

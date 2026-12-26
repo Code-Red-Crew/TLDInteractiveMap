@@ -1,12 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import mysteryLake from '../src/data/regions/mystery-lake.json' with { type: 'json' };
 import pleasantValley from '../src/data/regions/pleasant-valley.json' with { type: 'json' };
+import { TILES_AHEAD_DELAY } from '../src/constants/map';
 import { MapFeature } from '../src/enums/MapFeature';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { gameRegions } from './gameRegions';
+import { holdBack } from './holdBack';
 import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
@@ -59,6 +61,67 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
     })
     .toBe(0);
   await expect(mapImage(page)).toBeVisible();
+});
+
+test('loads tiles only when the map is neither zoomed nor dragged', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones have no wheel');
+  await page.goto(selectionSearch(mysteryLake.id));
+  await expect(mapImage(page)).toHaveJSProperty('complete', true);
+  const tiles = page.locator('img.leaflet-tile');
+  const frame = await page.locator('.map-frame').boundingBox();
+  if (!frame) throw new Error('The map is not visible');
+  const [x, y] = [frame.x + frame.width / 2, frame.y + frame.height / 2];
+  // How many tiles were added while the map glides.
+  const addedInZoom = await page.evaluateHandle(() => {
+    const counter = { tiles: 0 };
+    const panes = document.querySelector('.leaflet-tile-pane');
+    if (!panes) throw new Error('The map has no tiles');
+    new MutationObserver((changes) => {
+      const added = changes.flatMap(({ addedNodes }) => [...addedNodes]);
+      if (document.querySelector('.map.is-gliding')) {
+        counter.tiles += added.filter((node) => node instanceof HTMLImageElement).length;
+      }
+    }).observe(panes, { childList: true, subtree: true });
+    return counter;
+  });
+
+  await page.mouse.move(x, y);
+  for (let turn = 0; turn < 5; turn++) {
+    await page.mouse.wheel(0, -100);
+    await page.waitForTimeout(40);
+  }
+  await expect(tiles.first()).toBeVisible();
+  await expect(page.locator('.map')).not.toHaveClass(/is-gliding/);
+  expect(await addedInZoom.jsonValue()).toEqual({ tiles: 0 });
+
+  const sources = () =>
+    tiles.evaluateAll((images) => images.map((image) => image.getAttribute('src')));
+  // They load one after another.
+  await expect.poll(async () => (await sources()).includes(null)).toBe(false);
+  const before = await sources();
+  await page.mouse.down();
+  await page.mouse.move(x - frame.width / 2 + 10, y - frame.height / 2 + 10, { steps: 10 });
+  // Longer than Leaflet waits between two updates of a map that is dragged.
+  await page.waitForTimeout(400);
+  expect(await sources()).toEqual(before);
+  await page.mouse.up();
+  await expect.poll(async () => (await sources()).some((src) => !before.includes(src))).toBe(true);
+});
+
+test('loads the rest of the map once what is in view is there', async ({ page }) => {
+  const asked = new Set<string>();
+  page.on('request', (request) => {
+    const file = /maps\/mystery-lake\/(\d+_\d+)\.svg/.exec(request.url())?.[1];
+    if (file) asked.add(file);
+  });
+  const showImage = await holdBack(page, `**/${mysteryLake.image.src}?*`);
+  await page.goto(selectionSearch(mysteryLake.id), { waitUntil: 'commit' });
+  await expect(page.locator('.marker-canvas')).toBeAttached();
+  await page.waitForTimeout(2 * TILES_AHEAD_DELAY);
+  expect(asked.size).toBe(0);
+
+  showImage();
+  await expect.poll(() => asked.size, { timeout: 20_000 }).toBe(mysteryLake.image.tiles.count ** 2);
 });
 
 test('puts the tiles of a map that is not square in the right place', async ({ page }) => {

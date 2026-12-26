@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { allTileSrcs, tileBackground, tileSrc } from './tiles';
+import { allTiles, allTileSrcs, tileBackground, tileDistance, tileSrc } from './tiles';
 
 const grid = { src: 'maps/lake/{column}_{row}.svg', count: 10 };
 
@@ -28,4 +28,15 @@ test('lists every tile once', () => {
     'maps/lake/0_1.svg',
     'maps/lake/1_1.svg',
   ]);
+});
+
+test('knows which tile is closest to a spot, also on a map that is not square', () => {
+  const image = { width: 400, height: 100 };
+  const small = { ...grid, count: 2 };
+  const closest = (x: number, y: number) =>
+    allTiles(small).toSorted(
+      (a, b) => tileDistance(a, { x, y }, small, image) - tileDistance(b, { x, y }, small, image),
+    )[0]?.src;
+  expect(closest(390, 10)).toBe('maps/lake/1_0.svg');
+  expect(closest(20, 95)).toBe('maps/lake/0_1.svg');
 });

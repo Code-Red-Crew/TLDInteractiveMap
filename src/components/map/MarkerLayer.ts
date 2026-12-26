@@ -14,7 +14,12 @@ import {
   CANVAS_MARGIN,
   KEYBOARD_PAN_PADDING,
 } from '../../constants/markerCanvas';
-import { GROUP_ZOOM_STEP, UNGROUPED_ZOOM } from '../../constants/markerGroups';
+import {
+  GROUP_AHEAD_DELAY,
+  GROUP_STEPS_AHEAD,
+  GROUP_ZOOM_STEP,
+  UNGROUPED_ZOOM,
+} from '../../constants/markerGroups';
 import type { Marker } from '../../data/schema';
 import type { DrawnMarker } from '../../types/drawnMarker';
 import type { Point as Position, Size } from '../../types/geometry';
@@ -83,6 +88,7 @@ export class MarkerLayer extends Layer {
   private rotation = 0;
   private targetRotation = 0;
   private turnFrame = 0;
+  private aheadTimer: ReturnType<typeof setTimeout> | undefined;
   private onSelect: (marker: Marker) => void = () => undefined;
 
   constructor(image: Size, texts: MarkerLayerTexts) {
@@ -104,6 +110,7 @@ export class MarkerLayer extends Layer {
     const count = markers.filter(({ climbTop }) => !climbTop).length;
     this.canvas.setAttribute('aria-label', this.texts.count(count));
     this.redraw();
+    this.arrangeAhead();
     // The keyboard can be here before the markers are.
     if (document.activeElement === this.keyboardButton) this.handleFocus();
   }
@@ -132,11 +139,13 @@ export class MarkerLayer extends Layer {
     this.keyboardButton.addEventListener('keydown', this.handleKey);
     this.keyboardButton.addEventListener('click', this.handleKeyboardClick);
     this.redraw();
+    this.arrangeAhead();
     return this;
   }
 
   override onRemove(map: LeafletMap): this {
     cancelAnimationFrame(this.turnFrame);
+    clearTimeout(this.aheadTimer);
     const frame = this.frameOf(map);
     frame.removeEventListener('click', this.handleClick, true);
     frame.removeEventListener('dblclick', this.handleDoubleClick, true);
@@ -158,7 +167,11 @@ export class MarkerLayer extends Layer {
       viewreset: update,
       zoom: follow,
       move: follow,
-      moveend: update,
+      movestart: () => clearTimeout(this.aheadTimer),
+      moveend: () => {
+        this.update();
+        this.arrangeAhead();
+      },
       resize: update,
       zoomanim: (event) => this.animateZoom(event as ZoomAnimEvent),
     };
@@ -290,6 +303,24 @@ export class MarkerLayer extends Layer {
       this.arrangements.set(step, arrangement);
     }
     return arrangement;
+  }
+
+  /** Finds out what to draw at the zoom levels around this one, one after another while the map is at rest. */
+  private arrangeAhead() {
+    // Leaflet has no map here before the layer is added, which calls this again.
+    if (!this._map) return;
+    clearTimeout(this.aheadTimer);
+    this.aheadTimer = setTimeout(() => {
+      const map = this._map;
+      const now = Math.floor(map.getZoom() / GROUP_ZOOM_STEP);
+      const next = GROUP_STEPS_AHEAD.map((steps) => (now + steps) * GROUP_ZOOM_STEP).find(
+        (zoom) =>
+          zoom >= map.getMinZoom() && zoom <= map.getMaxZoom() && !this.arrangements.has(zoom),
+      );
+      if (next === undefined) return;
+      for (const { look } of this.arrangementAt(next).markers) this.painter.badge(look);
+      this.arrangeAhead();
+    }, GROUP_AHEAD_DELAY);
   }
 
   /** The badge that stands for the same marker now, which can be in another group than before. */

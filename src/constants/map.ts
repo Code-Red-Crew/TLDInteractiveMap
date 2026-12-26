@@ -18,10 +18,13 @@ export const POINTER_REST_PIXELS = 3;
 export const WHEEL_LINE_PIXELS = 33;
 /** Milliseconds in which a zoom covers about two thirds of the way that is left. */
 export const ZOOM_GLIDE_TIME = 70;
-/** After this many milliseconds without zooming further, the zoom settles on a whole `ZOOM_SNAP` step. */
-export const ZOOM_IDLE_TIME = 120;
-/** After this many, the zoom ends. Only then are the markers and tiles drawn for it, which is too slow on the way. */
-export const ZOOM_END_TIME = 150;
+/**
+ * After this many milliseconds without zooming further, the zoom settles on a whole `ZOOM_SNAP` step and ends
+ * there. Only then are the markers and tiles drawn for it, which is too slow on the way.
+ */
+export const ZOOM_IDLE_TIME = 50;
+/** A zoom with less than this part of a level left goes there at once: the rest is hard to see but takes as long again. */
+export const ZOOM_REST = 0.02;
 
 /** The same as Leaflet's own zoom animation (leaflet.css), so the markers stay on their spots of the map. */
 export const ZOOM_ANIMATION = { duration: 250, easing: 'cubic-bezier(0, 0, 0.25, 1)' };
@@ -32,6 +35,14 @@ export const ZOOM_ANIMATION = { duration: 250, easing: 'cubic-bezier(0, 0, 0.25,
  * about 30 ms, where one SVG of the whole map took 200 ms or more. Leaflet rounds the zoom for this check.
  */
 export const TILES_MIN_ZOOM = -0.5;
+/**
+ * After this many milliseconds without moving or zooming the map, the tiles load and are drawn sharply, one every
+ * `TILE_STEP_TIME`. All at once would keep the graphics card busy for many frames.
+ */
+export const TILES_REST_DELAY = 300;
+export const TILE_STEP_TIME = 25;
+/** After this many, the tiles that are not in view load as well. */
+export const TILES_AHEAD_DELAY = 2 * TILES_REST_DELAY;
 
 /**
  * How far the map can be moved past its edges, as a part of its size. Popups and panels
