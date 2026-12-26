@@ -4,11 +4,12 @@ import { Expansion } from '../enums/Expansion';
 import { FactKind } from '../enums/FactKind';
 import { FloorKind } from '../enums/FloorKind';
 import type { Locale } from '../enums/Locale';
+import { OfflineState } from '../enums/OfflineState';
 import type { SurvivalMode } from '../enums/SurvivalMode';
 import { fillText as fill } from '../utils/fillText';
 import { pluralFor, type PluralForms } from '../utils/plural';
 import type { TextResources } from '.';
-import { bulletList, percentRange, twoDigits } from './formats';
+import { bulletList, megabytes, percentRange, twoDigits } from './formats';
 import type words from './words/uk.json';
 
 /** The words of a language: a file in `words`. Those of Ukrainian define what every language needs. */
@@ -156,6 +157,25 @@ export function createTexts(locale: Locale, words: Words): TextResources {
       ...words.share,
       receivedFor: (region) => fill(words.share.receivedFor, { region }),
       addTo: (run) => fill(words.share.addTo, { run }),
+    },
+    offlineMaps: {
+      ...words.offlineMaps,
+      summary: (saved, total) => fill(words.offlineMaps.summary, { saved, total }),
+      save: words.runs.save,
+      saveNamed: (name) => fill(words.offlineMaps.saveNamed, { name }),
+      remove: words.runs.delete,
+      removeNamed: (name) => fill(words.runs.deleteNamed, { name }),
+      states: {
+        [OfflineState.NotSaved]: (bytes) => megabytes(locale, bytes),
+        [OfflineState.Saving]: (bytes, part) =>
+          fill(words.offlineMaps.states.saving, {
+            percent: Math.floor(part * 100),
+            size: megabytes(locale, bytes),
+          }),
+        [OfflineState.Saved]: (bytes) =>
+          fill(words.offlineMaps.states.saved, { size: megabytes(locale, bytes) }),
+        [OfflineState.Failed]: () => words.offlineMaps.states.failed,
+      },
     },
     feedback: {
       ...words.feedback,

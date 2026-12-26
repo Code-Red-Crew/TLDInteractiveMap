@@ -7,6 +7,7 @@ import { text } from '../../text_resources';
 import { ownedExpansions } from '../../utils/ownedExpansions';
 import { AboutMap } from '../sidebar/AboutMap';
 import { LanguageSelect } from '../sidebar/LanguageSelect';
+import { OfflineMaps } from '../sidebar/OfflineMaps';
 import { WorldKey } from '../world/WorldKey';
 import { WorldMap } from '../world/WorldMap';
 import { DataUse } from './DataUse';
@@ -52,6 +53,7 @@ export function WorldScreen() {
             onOpenExit={selectionActions.select}
             onFollow={followExit}
           />
+          <OfflineMaps regions={regions} />
           <AboutMap
             description={text.pages.home.description}
             links={regions.map(({ id, name }) => ({

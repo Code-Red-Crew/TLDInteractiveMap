@@ -17,6 +17,7 @@ It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Fo
 - tick off what you have found, separately for each run
 - add your own markers, notes, routes and areas, and share them with a link
 - open your own save of the game and see what is really there in your run; the file stays on your device
+- save the maps you choose and open them without internet
 - use it in 19 languages: all those of the game
 
 Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
@@ -74,7 +75,7 @@ src/utils/            Pure helper functions
 
 ESLint reports hardcoded text, enums and constants that are outside their folders.
 
-The site can be put on the home screen of a phone like an app (`public/manifest.webmanifest`), but it needs internet. It once stored itself with a service worker; `public/sw.js` removes that copy from the browsers that still have it, so do not delete the file.
+The site can be put on the home screen of a phone like an app (`public/manifest.webmanifest`), and it opens without internet once the player has saved a map under "Offline maps". `src/data/offlineMaps.ts` stores the maps, `src/data/offlineSite.ts` stores the site that opens them (`vite.siteFiles.ts` lists its files), and the service worker `public/sw.js` answers with both. With internet, the pages always come from the server. An earlier worker stored the site for every visitor; `public/sw.js` also removes that copy, so never move or delete the file. `npm run dev` has no offline maps; use `npm run build` and `npm run preview` to try them.
 
 ## Map data
 
