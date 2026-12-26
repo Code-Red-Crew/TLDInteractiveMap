@@ -54,7 +54,16 @@ test('translates every name of a region, and leaves the ids', () => {
 
 test('translates the region list with its exits', () => {
   const exit = { id: 'door', name: 'Hatch', leadsTo };
-  const summary = { id: 'lake', name: 'Lake', image, dataSrc: '', exits: [exit], markerCount: 1 };
+  const summary = {
+    id: 'lake',
+    name: 'Lake',
+    image,
+    dataSrc: '',
+    exits: [exit],
+    markerCount: 1,
+    version: '',
+    bytes: 1,
+  };
   expect(translateSummary(summary, nameOf)).toEqual({
     ...summary,
     name: '*Lake',

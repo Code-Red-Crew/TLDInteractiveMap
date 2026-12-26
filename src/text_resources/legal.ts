@@ -35,12 +35,13 @@ const sections: readonly LegalSection[] = [
   {
     title: 'What is saved in your browser',
     paragraphs: [
-      'The site saves the following on your device, because it cannot remember your progress otherwise:',
+      'The site saves the following on your device, because it cannot remember your progress or open without internet otherwise:',
     ],
     points: [
       'your runs, with found markers, notes, and your own markers, routes and areas',
       'how you want the map to look, what the legend shows, and that you closed the welcome message',
       'a copy of the save of the game that you open on a map, until you close it there',
+      'the maps you choose under "Offline maps", with a copy of the site to open them, until you remove them there',
     ],
     more: [
       'None of this is sent to us. It stays until you delete it: remove single things on the map, or clear the data of this site in the settings of your browser. Clearing it also deletes your runs, so export them under "Backup" first if you want to keep them.',
@@ -126,7 +127,7 @@ export const legalText = {
   title: 'Privacy and legal notice',
   description:
     'What TLD Interactive Map saves in your browser, how visits are counted, and who runs the site.',
-  updated: 'Last updated: 25 December 2026',
+  updated: 'Last updated: 26 December 2026',
   back: 'Open the map',
   disclaimer:
     'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',

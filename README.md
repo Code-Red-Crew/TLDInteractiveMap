@@ -92,7 +92,7 @@ Everything is saved in your browser. Use **Backup** to keep a copy or move it to
 
 ### On your phone and in your language
 
-Open the map on your phone and keep it next to you while you play. You can also add it to your home screen like an app. It needs an internet connection.
+Open the map on your phone and keep it next to you while you play. You can also add it to your home screen like an app. It needs an internet connection, unless you save the maps you need: click **choose** beside "Offline maps", on the first page or in the side panel of a map.
 
 The map opens in the language of your browser if it has it. To change it, use **Language** on the first page or in the side panel of a map. If you see a mistake in your language, please tell us with **send feedback** on the map.
 
@@ -207,7 +207,7 @@ src/utils/            Pure helper functions
 
 ESLint reports hardcoded text, enums and constants that are outside their folders.
 
-The site can be put on the home screen of a phone like an app (`public/manifest.webmanifest`), but it needs internet. It once stored itself with a service worker; `public/sw.js` removes that copy from the browsers that still have it, so do not delete the file.
+The site can be put on the home screen of a phone like an app (`public/manifest.webmanifest`), and it opens without internet once the player has saved a map under "Offline maps". `src/data/offlineMaps.ts` stores the maps, `src/data/offlineSite.ts` stores the site that opens them (`vite.siteFiles.ts` lists its files), and the service worker `public/sw.js` answers with both. With internet, the pages always come from the server. An earlier worker stored the site for every visitor; `public/sw.js` also removes that copy, so never move or delete the file. `npm run dev` has no offline maps; use `npm run build` and `npm run preview` to try them.
 
 ## Map data
 

@@ -16,6 +16,10 @@ export interface RegionSummary extends Pick<Region, 'id' | 'name' | 'image'> {
   saveLinksSrc?: string;
   exits: readonly RegionExit[];
   markerCount: number;
+  /** Changes with anything in the region. */
+  version: string;
+  /** Size of all its files together. */
+  bytes: number;
 }
 
 const regionDataSchema = z.strictObject({

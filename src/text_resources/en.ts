@@ -8,6 +8,8 @@ import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { MarkerType } from '../enums/MarkerType';
 import { LoadState } from '../enums/LoadState';
+import { Locale } from '../enums/Locale';
+import { OfflineState } from '../enums/OfflineState';
 import { SaveProblem } from '../enums/SaveProblem';
 import { SpotState } from '../enums/SpotState';
 import { DrawingColor } from '../enums/DrawingColor';
@@ -19,7 +21,7 @@ import { MarkerNote } from '../enums/MarkerNote';
 import { SURVIVAL_MODES } from '../constants/modes';
 import type { FactItem } from '../data/factSchema';
 import type { FactTexts } from '../types/factTexts';
-import { bulletList, percentRange, twoDigits } from './formats';
+import { bulletList, megabytes, percentRange, twoDigits } from './formats';
 import { legalText } from './legal';
 import { pagesText } from './pages';
 
@@ -367,6 +369,25 @@ export const en = {
       [MapBrightness.Dim]: 'Dim',
       [MapBrightness.Dark]: 'Dark',
     } satisfies Record<MapBrightness, string>,
+  },
+  offlineMaps: {
+    title: 'Offline maps',
+    summary: (saved: number, total: number) => `Offline maps: ${saved} of ${total}`,
+    choose: 'choose',
+    hint: 'Saved maps open without internet, with their buildings. They are kept in this browser. The first one also saves the site itself, a few megabytes more.',
+    saveAll: (bytes: number) => `Save all (${megabytes(Locale.English, bytes)})`,
+    save: 'Save',
+    saveNamed: (region: string) => `Save ${region}`,
+    remove: 'Remove',
+    removeNamed: (region: string) => `Remove ${region}`,
+    states: {
+      [OfflineState.NotSaved]: (bytes) => megabytes(Locale.English, bytes),
+      [OfflineState.Saving]: (bytes, part) =>
+        `Saving: ${Math.floor(part * 100)}% of ${megabytes(Locale.English, bytes)}`,
+      [OfflineState.Saved]: (bytes) => `Saved, ${megabytes(Locale.English, bytes)}`,
+      [OfflineState.Failed]: () =>
+        'Could not be saved. Check your connection and the free space, then try again.',
+    } satisfies Record<OfflineState, (bytes: number, part: number) => string>,
   },
   feedback: {
     question: 'Found a mistake?',

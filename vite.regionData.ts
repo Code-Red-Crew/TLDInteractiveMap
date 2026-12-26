@@ -34,7 +34,7 @@ const VIRTUAL_SEARCH_INDEX = 'virtual:search-index';
 const VERSION_LENGTH = 10;
 const SAVE_LINKS_ENDING = '.save.json';
 
-const versionOf = (...contents: (Buffer | string)[]) => {
+export const versionOf = (...contents: (Buffer | string)[]) => {
   const hash = createHash('sha256');
   contents.forEach((content) => hash.update(content));
   return hash.digest('hex').slice(0, VERSION_LENGTH);
@@ -128,6 +128,11 @@ function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): Bu
     loot,
   });
   const saveLinks = readSaveLinks(folder, region.id);
+  const files = [json, ...(saveLinks === undefined ? [] : [saveLinks])];
+  const bytes = [...contents.values(), ...files].reduce(
+    (sum, content) => sum + Buffer.byteLength(content),
+    0,
+  );
   return {
     summary: {
       id: region.id,
@@ -141,6 +146,8 @@ function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): Bu
         leadsTo ? [{ id, name, leadsTo }] : [],
       ),
       markerCount: region.markers.length,
+      version: versionOf(...files),
+      bytes,
     },
     json,
     saveLinks,
