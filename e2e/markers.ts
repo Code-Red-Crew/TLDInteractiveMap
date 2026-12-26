@@ -13,7 +13,7 @@ export const expectMarkers = (page: Page, count: number) =>
     text.map.markerCount(count),
   );
 
-/** The map image's box, once the map has stopped moving. */
+/** The map image's box, once the map has stopped moving and the markers are drawn for its zoom. */
 async function settledImageBox(page: Page) {
   let box = await mapImageBox(page);
   await expect(async () => {
@@ -21,6 +21,7 @@ async function settledImageBox(page: Page) {
     await page.waitForTimeout(60);
     box = await mapImageBox(page);
     expect(box).toEqual(before);
+    await expect(page.locator('.map')).not.toHaveClass(/is-gliding/);
   }).toPass();
   return box;
 }

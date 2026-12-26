@@ -153,10 +153,11 @@ export class MarkerLayer extends Layer {
 
   override getEvents(): Record<string, LeafletEventHandlerFn> {
     const update = () => this.update();
+    const follow = () => this.follow();
     return {
       viewreset: update,
-      zoom: update,
-      move: update,
+      zoom: follow,
+      move: follow,
       moveend: update,
       resize: update,
       zoomanim: (event) => this.animateZoom(event as ZoomAnimEvent),
@@ -184,12 +185,38 @@ export class MarkerLayer extends Layer {
     return { zoom: this._map.getZoom(), origin: this._map.getPixelOrigin() };
   }
 
+  /** Whether the markers are drawn for another zoom than that of the map, which is so until a zoom ends. */
+  private isStretched(): boolean {
+    const { zoom, origin } = this.currentView();
+    return this.view !== undefined && !(this.view.zoom === zoom && this.view.origin.equals(origin));
+  }
+
+  /** How to get from pane pixels as they were drawn to those of now: times `scale`, plus `shift`. */
+  private stretch(): { scale: number; shift: Point } {
+    const { zoom, origin } = this.currentView();
+    const drawn = this.view ?? { zoom, origin };
+    const scale = this._map.getZoomScale(zoom, drawn.zoom);
+    return { scale, shift: drawn.origin.multiplyBy(scale).subtract(origin) };
+  }
+
+  /** While the map zooms, the drawn markers are stretched with it: drawing over a thousand takes longer than a frame. */
+  private follow() {
+    const pane = this.markerPane();
+    if (!pane) return;
+    if (this.isStretched()) {
+      const { scale, shift } = this.stretch();
+      DomUtil.setTransform(pane, shift, scale);
+    } else {
+      pane.style.transform = '';
+      this.update();
+    }
+  }
+
   /** Draws again only if the map zoomed or moved past what is drawn. Panes move with the map by themselves. */
   private update() {
-    const { zoom, origin } = this.currentView();
     const isCurrent =
-      this.view?.zoom === zoom &&
-      this.view.origin.equals(origin) &&
+      this.view !== undefined &&
+      !this.isStretched() &&
       this.pixelRatio === window.devicePixelRatio &&
       this.area?.contains(this.visibleArea(0));
     if (!isCurrent) this.redraw();
@@ -209,6 +236,8 @@ export class MarkerLayer extends Layer {
     const area = this.visibleArea(CANVAS_MARGIN);
     this.view = view;
     this.area = area;
+    const pane = this.markerPane();
+    if (pane) pane.style.transform = '';
     const { markers, offsets } = this.arrangementAt(view.zoom);
     this.placed = markers.map((drawn) => this.place(drawn, view, offsets.get(drawn)));
     this.focused = this.sameAgain(this.focused);
@@ -358,7 +387,8 @@ export class MarkerLayer extends Layer {
     // The keyboard's button, or one that lies on the map, such as stairs.
     if (target.closest('button')) return undefined;
 
-    const point = this._map.mouseEventToLayerPoint(event);
+    const { scale, shift } = this.stretch();
+    const point = this._map.mouseEventToLayerPoint(event).subtract(shift).divideBy(scale);
     // It was drawn on top, so it is also the one that is picked.
     if (this.hovered && badgeAt([this.hovered], point, this.rotation)) return this.hovered;
     return badgeAt(this.placed, point, this.rotation);
@@ -374,6 +404,8 @@ export class MarkerLayer extends Layer {
   }
 
   private readonly handlePointer = (event: MouseEvent) => {
+    // Showing the marker under the pointer means drawing, which waits until the zoom ends.
+    if (this.isStretched()) return;
     const before = this.hovered;
     // While the map is dragged the markers move with the pointer.
     if (event.buttons === 0) this.setHovered(this.markerUnder(event));
@@ -383,7 +415,7 @@ export class MarkerLayer extends Layer {
   private readonly handlePointerLeave = () => {
     if (!this.hovered) return;
     this.setHovered(undefined);
-    this.redraw();
+    if (!this.isStretched()) this.redraw();
   };
 
   private readonly handleClick = (event: MouseEvent) => {

@@ -20,6 +20,8 @@ export const WHEEL_LINE_PIXELS = 33;
 export const ZOOM_GLIDE_TIME = 70;
 /** After this many milliseconds without zooming further, the zoom settles on a whole `ZOOM_SNAP` step. */
 export const ZOOM_IDLE_TIME = 120;
+/** After this many, the zoom ends. Only then are the markers and tiles drawn for it, which is too slow on the way. */
+export const ZOOM_END_TIME = 150;
 
 /** The same as Leaflet's own zoom animation (leaflet.css), so the markers stay on their spots of the map. */
 export const ZOOM_ANIMATION = { duration: 250, easing: 'cubic-bezier(0, 0, 0.25, 1)' };

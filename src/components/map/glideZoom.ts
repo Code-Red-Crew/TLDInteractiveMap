@@ -8,6 +8,7 @@ import {
 } from 'leaflet';
 import {
   POINTER_REST_PIXELS,
+  ZOOM_END_TIME,
   ZOOM_GLIDE_TIME,
   ZOOM_IDLE_TIME,
   ZOOM_PER_WHEEL_PIXEL,
@@ -99,7 +100,7 @@ export function glideZoom(map: LeafletMap): () => void {
     const zoom = glide(map.getZoom(), target, elapsed, ZOOM_GLIDE_TIME);
     const isThere = Math.abs(zoom - target) < 0.002;
     show(isThere ? target : zoom);
-    if (isThere && time - lastInput > ZOOM_IDLE_TIME) finish();
+    if (isThere && time - lastInput > ZOOM_END_TIME) finish();
     else frame = requestAnimationFrame(step);
   };
 
@@ -123,7 +124,6 @@ export function glideZoom(map: LeafletMap): () => void {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       target = settled(target);
       show(target);
-      finish();
     }
   };
 
@@ -151,6 +151,8 @@ export function glideZoom(map: LeafletMap): () => void {
   const onTouch = (event: TouchEvent) => {
     if (event.touches.length > 1) finish();
   };
+  // A zoom of Leaflet's own, such as to a group of markers. It also sends this for ours, before there is an anchor.
+  map.on('zoomstart', finish);
   container.addEventListener('wheel', onWheel, { passive: false });
   container.addEventListener('pointerdown', onPress, true);
   // Also outside the map, and before Leaflet hears of it.
@@ -172,6 +174,7 @@ export function glideZoom(map: LeafletMap): () => void {
   return () => {
     onRelease();
     finish();
+    map.off('zoomstart', finish);
     window.removeEventListener('pointerup', onRelease, true);
     window.removeEventListener('pointercancel', onRelease, true);
     container.removeEventListener('wheel', onWheel);
