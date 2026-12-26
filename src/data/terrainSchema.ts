@@ -22,6 +22,8 @@ const vehicleSchema = z.strictObject({
   box: boxSchema,
   /** Left out when it is not known: junk. */
   kind: z.enum(VehicleKind).optional(),
+  /** Metres, for one that stands over the land: on a bridge. */
+  height: z.number().optional(),
 });
 
 /** An outline that is not a box, clockwise on the map. */

@@ -223,14 +223,20 @@ const squareAround = (x: number, z: number, side: number): Outline => {
   ];
 };
 
-function placeVehicle(mesh: ShapeMesh, land: Land, { box, kind }: TerrainVehicle) {
+function placeVehicle(mesh: ShapeMesh, land: Land, { box, kind, height }: TerrainVehicle) {
   const { length, width, spot, outline } = placedBox(box, land);
   const { x, z } = spot(0, 0);
+  const middle = height ?? groundAt(land, x, z);
+  const { low, high } =
+    height === undefined ? groundUnder(land, outline()) : { low: height, high: height };
+  // On a steep slope it would get long legs.
+  const { under, over } = SHAPE_SIZES.vehicle;
   addVehicle(new ShapeFrame(mesh, { x, z, angle: box[4] }), kind, {
     length,
     width,
-    ...groundUnder(land, outline()),
-    middle: groundAt(land, x, z),
+    low: Math.max(low, middle - under),
+    high: Math.min(high, middle + over),
+    middle,
   });
 }
 

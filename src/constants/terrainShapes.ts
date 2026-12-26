@@ -117,6 +117,8 @@ export const SHAPE_SIZES = {
   wagon: { from: 8.5, lift: 1.1, wall: 3.4 },
   speeder: { lift: 0.9, wall: 2.8, cupola: 1.3 },
   lorry: { box: 2.6 },
+  /** How far the land under a vehicle may be from that under its middle. */
+  vehicle: { under: 1.2, over: 0.8 },
   container: { height: 2.6 },
   boat: { height: 0.65 },
   /** What is not known. */

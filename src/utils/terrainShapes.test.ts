@@ -79,6 +79,18 @@ test.each([
   expect([...shapes].every(Number.isFinite)).toBe(true);
 });
 
+test('a vehicle on a bridge is over the land', () => {
+  const lowest = (height?: number) => {
+    const edge = standingShapes(empty, land).length;
+    const vehicles = [{ box, kind: VehicleKind.Wagon, height }];
+    return Math.min(
+      ...heightsOf(standingShapes({ ...empty, vehicles }, land).slice(0, -edge || undefined)),
+    );
+  };
+  expect(lowest(40)).toBeGreaterThan(39);
+  expect(lowest()).toBeLessThan(12);
+});
+
 test('the door of a building is on the side of its marker', () => {
   const flat = {
     ...empty,
