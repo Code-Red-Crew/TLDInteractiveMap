@@ -12,7 +12,10 @@ test.each(withTerrain)('$name: the files of the 3D map fit', ({ image, files }) 
   expect(existsSync(`public/${files.surface}`)).toBe(true);
   expect(statSync(`public/${files.surface}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
   const terrain = terrainSchema.parse(JSON.parse(readFileSync(`public/${files.src}`, 'utf8')));
-  for (const [x = 0, y = 0] of [...terrain.houses, ...terrain.vehicles, ...terrain.logs]) {
+  for (const [x = 0, y = 0] of [
+    ...[...terrain.houses, ...terrain.vehicles].map(({ box }) => box),
+    ...terrain.logs,
+  ]) {
     expect(x).toBeLessThanOrEqual(image.width);
     expect(y).toBeLessThanOrEqual(image.height);
   }
@@ -27,6 +30,7 @@ const terrain = {
   trees: [1, 2],
   poles: [],
   houses: [],
+  caves: [],
   blocks: [{ points: [0, 0, 1, 0, 1, 1], triangles: [0, 1, 2] }],
   vehicles: [],
   logs: [],

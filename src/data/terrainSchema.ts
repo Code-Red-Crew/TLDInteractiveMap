@@ -1,10 +1,28 @@
 import * as z from 'zod';
+import { BuildingKind } from '../enums/BuildingKind';
+import { VehicleKind } from '../enums/VehicleKind';
 
 /** Pixels of the map from its top-left corner, as x and y one after the other. */
 const pointList = z.array(z.number()).refine((list) => list.length % 2 === 0, 'must be pairs');
 
 /** The middle, the long and the short side in map pixels, and how far the long side is turned, in degrees. */
 const boxSchema = z.tuple([z.number(), z.number(), z.number(), z.number(), z.number()]);
+
+const spotSchema = z.tuple([z.number(), z.number()]);
+
+const houseSchema = z.strictObject({
+  box: boxSchema,
+  /** Left out for buildings that the map has no marker for: a plain shed. */
+  kind: z.enum(BuildingKind).optional(),
+  /** The spot of its marker, which is at the entrance. */
+  door: spotSchema.optional(),
+});
+
+const vehicleSchema = z.strictObject({
+  box: boxSchema,
+  /** Left out when it is not known: then its length decides between a car and a wagon. */
+  kind: z.enum(VehicleKind).optional(),
+});
 
 /** An outline that is not a box, clockwise on the map. */
 const outlineSchema = z
@@ -37,10 +55,12 @@ export const terrainSchema = z
     heights: z.array(z.number().int().nullable()),
     trees: pointList,
     poles: pointList,
-    houses: z.array(boxSchema),
+    houses: z.array(houseSchema),
+    /** Mouths of caves. */
+    caves: pointList,
     /** Buildings that are no box, such as the dam. */
     blocks: z.array(outlineSchema),
-    vehicles: z.array(boxSchema),
+    vehicles: z.array(vehicleSchema),
     /** Fallen trees and piles of logs. */
     logs: z.array(boxSchema),
     /** Docks and bridges. */
@@ -53,4 +73,6 @@ export const terrainSchema = z
 
 export type Terrain = z.infer<typeof terrainSchema>;
 export type TerrainBox = z.infer<typeof boxSchema>;
+export type TerrainHouse = z.infer<typeof houseSchema>;
+export type TerrainVehicle = z.infer<typeof vehicleSchema>;
 export type TerrainOutline = z.infer<typeof outlineSchema>;

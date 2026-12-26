@@ -1,8 +1,19 @@
-import { EDGE_DEPTH, SHAPE_COLORS, SHAPE_SIZES } from '../constants/terrain';
-import type { Terrain, TerrainBox, TerrainOutline } from '../data/terrainSchema';
+import { EDGE_DEPTH } from '../constants/terrain';
+import { QUARTER_TURNS, SHAPE_COLORS, SHAPE_SIZES } from '../constants/terrainShapes';
+import type {
+  Terrain,
+  TerrainBox,
+  TerrainHouse,
+  TerrainOutline,
+  TerrainVehicle,
+} from '../data/terrainSchema';
 import type { Land } from '../types/space';
+import { addBuilding, addCaveMouth } from './buildingShapes';
 import { groundAt } from './land';
+import { rotatePoint } from './rotation';
+import { ShapeFrame } from './shapeFrame';
 import { ShapeMesh, type Outline } from './shapeMesh';
+import { addVehicle } from './vehicleShapes';
 
 const between = (value: number, least: number, most: number) =>
   Math.min(Math.max(value, least), most);
@@ -47,28 +58,30 @@ function groundUnder(land: Land, outline: Outline) {
   return { low: Math.min(...heights), high: Math.max(...heights) };
 }
 
-function addHouse(mesh: ShapeMesh, land: Land, box: TerrainBox) {
-  const { wallPart, minWall, maxWall, roofPart, overhang, chimney } = SHAPE_SIZES.house;
-  const { width, spot, outline } = placedBox(box, land);
-  const { low, high } = groundUnder(land, outline());
-  const top = high + between(width * wallPart, minWall, maxWall);
-  const ridge = top + width * roofPart;
-  mesh.walls(outline(), low, top, SHAPE_COLORS.wall);
-
-  const at = (along: number, across: number, y: number, extra = 0) => ({
-    ...spot(along, across, extra),
-    y,
+/** A building, turned so that its door is in the front. */
+function addHouse(mesh: ShapeMesh, land: Land, { box, kind, door }: TerrainHouse) {
+  const { metresPerPixel } = land;
+  const { length, width, spot, outline } = placedBox(box, land);
+  const { x, z } = spot(0, 0);
+  // How far the door is from the middle, along the box and across it.
+  const away = door && {
+    x: door[0] * metresPerPixel - x,
+    y: door[1] * metresPerPixel - z,
+  };
+  const sizeAt = (quarter: number) =>
+    quarter % 180 === 0 ? { length, width } : { length: width, width: length };
+  const doorAt = (quarter: number) => rotatePoint(away ?? { x: 0, y: 0 }, -box[4] - quarter);
+  // How far the door is from each wall, inside it. The front is where that is least.
+  const inside = (quarter: number) => sizeAt(quarter).width / 2 - doorAt(quarter).y;
+  const quarter = QUARTER_TURNS.reduce<number>(
+    (best, one) => (inside(one) < inside(best) ? one : best),
+    0,
+  );
+  addBuilding(new ShapeFrame(mesh, { x, z, angle: box[4] + quarter }), kind, {
+    ...sizeAt(quarter),
+    ...groundUnder(land, outline()),
+    door: doorAt(quarter).x,
   });
-  mesh.triangle(at(-1, 1, top), at(-1, 0, ridge), at(-1, -1, top), SHAPE_COLORS.gable);
-  mesh.triangle(at(1, -1, top), at(1, 0, ridge), at(1, 1, top), SHAPE_COLORS.gable);
-  // The eaves hang as low as the slope of the roof takes them.
-  const eaves = top - overhang * 2 * roofPart;
-  const eave = (along: number, across: number) => at(along, across, eaves, overhang);
-  const end = (along: number) => at(along, 0, ridge, overhang);
-  mesh.quad(eave(-1, -1), end(-1), end(1), eave(1, -1), SHAPE_COLORS.roof);
-  mesh.quad(eave(1, 1), end(1), end(-1), eave(-1, 1), SHAPE_COLORS.roof);
-  const { x, z } = spot(0.5, 0.3);
-  mesh.box(squareAround(x, z, chimney), top, ridge + chimney, SHAPE_COLORS.chimney);
 }
 
 const outlineOf = ({ points }: TerrainOutline, { metresPerPixel }: Land): Outline =>
@@ -83,13 +96,46 @@ const areaOf = (outline: Outline) =>
     }, 0) / 2,
   );
 
+/** A building that is no box: walls with pillars where they are long, and an edge around the roof. */
 function addBlock(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
   const { heightPart, min, max } = SHAPE_SIZES.block;
+  const { from, gap, width, depth, below } = SHAPE_SIZES.pillar;
   const outline = outlineOf(block, land);
   const { low, high } = groundUnder(land, outline);
   const top = high + between(Math.sqrt(areaOf(outline)) * heightPart, min, max);
-  mesh.walls(outline, low, top, SHAPE_COLORS.block);
-  mesh.lid(outline, block.triangles, top, SHAPE_COLORS.blockRoof);
+  mesh.walls(outline, low, top, SHAPE_COLORS.stone);
+  mesh.lid(outline, block.triangles, top, SHAPE_COLORS.snow);
+  outline.forEach((start, index) => {
+    const end = outline[(index + 1) % outline.length] ?? start;
+    const long = Math.hypot(end.x - start.x, end.z - start.z);
+    const angle = (Math.atan2(end.z - start.z, end.x - start.x) * 180) / Math.PI;
+    const middle = { x: (start.x + end.x) / 2, z: (start.z + end.z) / 2 };
+    // Outside is to the left of the way around, which is the back of this frame.
+    const wall = new ShapeFrame(mesh, { ...middle, angle });
+    wall.box([-long / 2, long / 2], [-0.3, 0.1], [top - 0.5, top + 0.4], SHAPE_COLORS.stoneDark);
+    if (long < from) return;
+    const count = Math.floor(long / gap);
+    for (let i = 0; i < count; i++) {
+      const at = ((i + 0.5) / count - 0.5) * long;
+      wall.box(
+        [at - width / 2, at + width / 2],
+        [-depth, 0],
+        [low, top - below],
+        SHAPE_COLORS.stoneDark,
+      );
+    }
+  });
+}
+
+/** Opens downhill, where players come from. */
+function addCave(mesh: ShapeMesh, land: Land, x: number, z: number) {
+  const around = 6;
+  const slope = {
+    x: groundAt(land, x - around, z) - groundAt(land, x + around, z),
+    z: groundAt(land, x, z - around) - groundAt(land, x, z + around),
+  };
+  const angle = (Math.atan2(slope.z, slope.x) * 180) / Math.PI - 90;
+  addCaveMouth(new ShapeFrame(mesh, { x, z, angle }), groundAt(land, x, z));
 }
 
 /** A dock or bridge, level with its highest end. Where the land falls away below it, it has supports. */
@@ -116,22 +162,15 @@ const squareAround = (x: number, z: number, side: number): Outline => {
   ];
 };
 
-/** A car with a cabin, or if it is as long as one, a railway wagon. */
-function addVehicle(mesh: ShapeMesh, land: Land, box: TerrainBox) {
-  const { body, cabin, cabinPart, wagonLength, wagon } = SHAPE_SIZES.vehicle;
-  const { length, outline } = placedBox(box, land);
-  const { low, high } = groundUnder(land, outline());
-  const isWagon = length >= wagonLength;
-  const top = high + (isWagon ? wagon : body);
-  mesh.box(outline(), low, top, SHAPE_COLORS.vehicle, SHAPE_COLORS.vehicleTop);
-  if (isWagon) return;
-  mesh.box(
-    outline(-cabinPart, cabinPart),
-    top,
-    top + cabin,
-    SHAPE_COLORS.vehicle,
-    SHAPE_COLORS.vehicleTop,
-  );
+function placeVehicle(mesh: ShapeMesh, land: Land, { box, kind }: TerrainVehicle) {
+  const { length, width, spot, outline } = placedBox(box, land);
+  const { x, z } = spot(0, 0);
+  addVehicle(new ShapeFrame(mesh, { x, z, angle: box[4] }), kind, {
+    length,
+    width,
+    ...groundUnder(land, outline()),
+    middle: groundAt(land, x, z),
+  });
 }
 
 /** One log, or a pile of them side by side. It lies along the slope: each end on its own land. */
@@ -149,12 +188,12 @@ function addLogs(mesh: ShapeMesh, land: Land, box: TerrainBox) {
     ...spot(along, across),
     y: (along < 0 ? start : end) + lift,
   });
-  const color = SHAPE_COLORS.log;
   // The gaps between the logs of a pile are not seen to the ground.
   const gap = count > 1 ? height * 0.7 : -min;
   for (let log = 0; log < count; log++) {
     const [left, middle, right] = [log, log + 0.5, log + 1].map((n) => (2 * n) / count - 1);
     if (left === undefined || middle === undefined || right === undefined) continue;
+    const color = log % 2 ? SHAPE_COLORS.logPale : SHAPE_COLORS.log;
     mesh.quad(
       at(-1, left, gap),
       at(-1, middle, height),
@@ -180,8 +219,8 @@ function addLogs(mesh: ShapeMesh, land: Land, box: TerrainBox) {
   if (count === 1) return;
   const side = (from: readonly [-1 | 1, number], to: readonly [-1 | 1, number], tone: string) =>
     mesh.quad(at(...from, -min), at(...from, gap), at(...to, gap), at(...to, -min), tone);
-  side([-1, -1], [1, -1], color);
-  side([1, 1], [-1, 1], color);
+  side([-1, -1], [1, -1], SHAPE_COLORS.log);
+  side([1, 1], [-1, 1], SHAPE_COLORS.log);
   side([-1, 1], [-1, -1], SHAPE_COLORS.logEnd);
   side([1, -1], [1, 1], SHAPE_COLORS.logEnd);
 }
@@ -204,11 +243,14 @@ function addPole(mesh: ShapeMesh, land: Land, x: number, z: number) {
 /** Everything that stands on the land apart from the trees, as our own simple shapes. */
 export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
-  terrain.houses.forEach((box) => addHouse(mesh, land, box));
+  terrain.houses.forEach((house) => addHouse(mesh, land, house));
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
   terrain.slabs.forEach((slab) => addSlab(mesh, land, slab));
-  terrain.vehicles.forEach((box) => addVehicle(mesh, land, box));
+  terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, vehicle));
   terrain.logs.forEach((box) => addLogs(mesh, land, box));
+  for (const { x, y } of pairs(terrain.caves)) {
+    addCave(mesh, land, x * land.metresPerPixel, y * land.metresPerPixel);
+  }
   for (const { x, y } of pairs(terrain.poles)) {
     addPole(mesh, land, x * land.metresPerPixel, y * land.metresPerPixel);
   }

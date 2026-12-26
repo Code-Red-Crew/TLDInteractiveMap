@@ -18,6 +18,8 @@ export const CAMERA_LIMITS = {
   /** The eye stays this far over the land. */
   clearance: 6,
 };
+/** Spots between an eye beside the map and its target that are looked at to find the edge of the map. */
+export const EDGE_STEPS = 60;
 /** Haze begins this far behind the middle of the view, and is thickest at the second. As parts of the map's longer side. */
 export const HAZE_PARTS = { from: 0.35, to: 1.9 };
 /** Height of the picture as an angle. */
@@ -63,39 +65,6 @@ export const SMALL_SURFACE_PIXELS = 2048;
 
 /** Of the screen: more only costs time. */
 export const MAX_PIXEL_RATIO = 2;
-
-/** Colours of our own shapes, in the inks of the drawn map. */
-export const SHAPE_COLORS = {
-  edge: '#8d7a5f',
-  trunk: '#5b4634',
-  needles: '#5d7157',
-  needlesTop: '#7f9079',
-  wall: '#8b6a4b',
-  roof: '#ece7da',
-  gable: '#75573c',
-  chimney: '#6d6660',
-  block: '#a59d90',
-  blockRoof: '#dcd6c8',
-  vehicle: '#7f4b3c',
-  vehicleTop: '#c9c4b7',
-  log: '#7a5d40',
-  logEnd: '#b39468',
-  slab: '#a97a49',
-  pole: '#4c3c2e',
-} as const;
-
-/** Sizes that the drawn map does not say. They are made up, and only have to look right. */
-export const SHAPE_SIZES = {
-  tree: { height: 9.5, radius: 2.7, sides: 7, trunk: 1.4, trunkRadius: 0.35 },
-  /** Trees differ in size by up to this part. */
-  treeVariation: 0.35,
-  house: { wallPart: 0.38, minWall: 2.6, maxWall: 6, roofPart: 0.42, overhang: 0.5, chimney: 1 },
-  block: { heightPart: 0.22, min: 2.8, max: 9 },
-  vehicle: { body: 1, cabin: 0.75, cabinPart: 0.5, wagonLength: 8.5, wagon: 3.1 },
-  log: { heightPart: 0.4, min: 0.6, max: 2.4, trunk: 1.4 },
-  slab: { over: 0.5, thickness: 0.5, support: 0.45, supportFrom: 1.8 },
-  pole: { height: 9, width: 0.35, bar: 2.6 },
-} as const;
 
 /** How far over the land routes and areas are drawn, so that it does not hide them. */
 export const LINE_CLEARANCE = 1.5;

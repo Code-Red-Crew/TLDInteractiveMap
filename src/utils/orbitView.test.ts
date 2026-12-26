@@ -98,6 +98,18 @@ describe('withinLimits', () => {
     expect(distance).toBe(CAMERA_LIMITS.minDistance);
   });
 
+  test('looks over a hill at the edge of the map from beside it', () => {
+    const hill = readLand(
+      { metresPerPixel: 1, columns: 2, rows: 3, heightStep: 1, heights: [0, 0, 0, 0, 200, 0] },
+      { width: 1000, height: 1000 },
+    );
+    const target = { x: 500, y: 100, z: 750 };
+    const near = { ...view, target, distance: 400 };
+    expect(withinLimits({ ...near, tilt: 10 }, hill).tilt).toBeGreaterThan(20);
+    expect(withinLimits({ ...near, tilt: 70 }, hill).tilt).toBe(70);
+    expect(withinLimits({ ...near, tilt: 10, bearing: 180 }, hill).tilt).toBe(10);
+  });
+
   test('keeps the eye over the land', () => {
     const low = withinLimits({ ...view, target: { ...view.target, y: -200 }, tilt: 0 }, land);
     const eye = eyeOf(low);

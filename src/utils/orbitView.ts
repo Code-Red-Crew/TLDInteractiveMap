@@ -1,5 +1,6 @@
 import {
   CAMERA_LIMITS,
+  EDGE_STEPS,
   FIELD_OF_VIEW,
   GLIDE_REST,
   GLIDE_TIME,
@@ -43,6 +44,21 @@ export function eyeOf(view: OrbitView): Position3 {
 /** Screen pixels for a metre that is one metre away. */
 export const focalLength = ({ height }: Size) => height / 2 / Math.tan(radians(FIELD_OF_VIEW / 2));
 
+/** Whether the edge of the map does not hide the target from an eye beside the map. */
+function seesOverEdge(view: OrbitView, land: Land): boolean {
+  const eye = eyeOf(view);
+  const { target } = view;
+  for (let step = 0; step < EDGE_STEPS; step++) {
+    const part = step / EDGE_STEPS;
+    const x = eye.x + (target.x - eye.x) * part;
+    const z = eye.z + (target.z - eye.z) * part;
+    if (x < 0 || z < 0 || x > land.width || z > land.depth) continue;
+    // The first spot over the map. An eye that is over it all the way has no edge before it.
+    return step === 0 || eye.y + (target.y - eye.y) * part > groundAt(land, x, z);
+  }
+  return true;
+}
+
 /** The same view within its limits: over the map, not too near or far, and not under the land. */
 export function withinLimits(view: OrbitView, land: Land): OrbitView {
   const limited: OrbitView = {
@@ -55,9 +71,9 @@ export function withinLimits(view: OrbitView, land: Land): OrbitView {
     bearing: view.bearing,
     tilt: clamp(view.tilt, CAMERA_LIMITS.minTilt, CAMERA_LIMITS.maxTilt),
   };
+  while (limited.tilt < CAMERA_LIMITS.maxTilt && !seesOverEdge(limited, land)) limited.tilt += 1;
   const eye = eyeOf(limited);
-  const isOverMap = eye.x >= 0 && eye.z >= 0 && eye.x <= land.width && eye.z <= land.depth;
-  const missing = isOverMap ? groundAt(land, eye.x, eye.z) + CAMERA_LIMITS.clearance - eye.y : 0;
+  const missing = groundAt(land, eye.x, eye.z) + CAMERA_LIMITS.clearance - eye.y;
   if (missing <= 0) return limited;
   return { ...limited, target: { ...limited.target, y: limited.target.y + missing } };
 }
