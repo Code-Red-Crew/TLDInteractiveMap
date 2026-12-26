@@ -35,7 +35,10 @@ async function onTurnedScreen(page: Page, spot: Point, degrees: number) {
   const box = await mapImageBox(page);
   const width = await page
     .locator('img.leaflet-image-layer')
-    .evaluate((node: HTMLElement) => node.offsetWidth);
+    // The image is stretched to its size on the screen, and turned with the map around it.
+    .evaluate(
+      (node: HTMLElement) => node.offsetWidth * new DOMMatrix(getComputedStyle(node).transform).a,
+    );
   const scale = width / region.image.width;
   const turned = rotatePoint(
     { x: (spot.x - region.image.width / 2) * scale, y: (spot.y - region.image.height / 2) * scale },

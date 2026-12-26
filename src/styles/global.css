@@ -1028,10 +1028,13 @@ input[type='checkbox']:checked {
 }
 
 /* While the map glides to another zoom, the image and tiles are only stretched; drawing them sharply at
-   every size on the way takes most of the graphics card's time. They are drawn again when it stops. */
+   every size on the way takes most of the graphics card's time. They are drawn again when it stops, and the
+   tiles, which take longest, one by one once it has been at rest for a moment. A map that is
+   a picture and not a vector drawing can be shown at any size, so it is never drawn again. */
 .map.is-gliding .leaflet-image-layer,
 .map.is-gliding .paper-grain,
-.map.is-gliding .leaflet-tile-container {
+.map .stretched-image,
+.region-tiles .leaflet-tile:not(.is-sharp) {
   will-change: transform;
 }
 

@@ -1,5 +1,11 @@
 import { GROUP_ICONS } from '../constants/groupIcons';
-import { FAR_GROUP_REACH, FAR_ZOOM, GROUP_REACH, UNGROUPED_ZOOM } from '../constants/markerGroups';
+import {
+  FAR_GROUP_REACH,
+  FAR_ZOOM,
+  GROUP_REACH,
+  NEIGHBOURS,
+  UNGROUPED_ZOOM,
+} from '../constants/markerGroups';
 import { TYPE_GROUPS } from '../constants/markers';
 import type { DrawnMarker } from '../types/drawnMarker';
 import type { Point, Size } from '../types/geometry';
@@ -59,11 +65,15 @@ export function groupedMarkers(
     const reach = (marker.look.size * (isFar ? FAR_GROUP_REACH : GROUP_REACH)) / scale;
     const { x, y } = marker.spot;
     const [column, row] = [Math.floor(x / reach), Math.floor(y / reach)];
-    const keyAt = (across: number, down: number) =>
-      [kindOf(marker, isFar), column + across, row + down].join('|');
-    const near = [-1, 0, 1]
-      .flatMap((across) => [-1, 0, 1].flatMap((down) => squares.get(keyAt(across, down)) ?? []))
-      .find(([{ spot }]) => Math.hypot(spot.x - x, spot.y - y) <= reach);
+    const kind = kindOf(marker, isFar);
+    const keyAt = (across: number, down: number) => `${kind}|${column + across}|${row + down}`;
+    let near: [DrawnMarker, ...DrawnMarker[]] | undefined;
+    for (const [across, down] of NEIGHBOURS) {
+      near = squares
+        .get(keyAt(across, down))
+        ?.find(([{ spot }]) => Math.hypot(spot.x - x, spot.y - y) <= reach);
+      if (near) break;
+    }
     if (near) {
       near.push(marker);
       groups.delete(near);

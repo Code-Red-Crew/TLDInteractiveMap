@@ -13,6 +13,7 @@ export function PaperGrain({ width, height }: Size) {
     const overlay = new StretchedImageOverlay(EMPTY_IMAGE, imageBounds({ width, height }), {
       pane: PAPER_PANE.name,
       className: 'paper-grain',
+      isRedrawn: true,
     });
     overlay.addTo(map);
     // It is not a map image, which the brightness setting dims.
