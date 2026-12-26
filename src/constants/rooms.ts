@@ -16,6 +16,26 @@ export const ROOM_SIZES = {
   slab: 0.18,
 };
 
+/** Metres. The rock around a cave is cut off as well. */
+export const CAVE_SIZES = {
+  /** Over the ground beside it, and how much that differs. */
+  wall: 1.7,
+  uneven: 0.7,
+  /** How far the rock goes outwards. */
+  thick: 1.3,
+  /** Its face leans out by this much. */
+  lean: 0.45,
+  /** Between two edges of the rock. */
+  piece: 1.1,
+  /** Around a way out it is open, down to this height. */
+  way: 2.4,
+  open: 0.12,
+  /** Below the lowest ground. */
+  base: 0.8,
+};
+/** Pixels of the picture of the ground of a cave, and how many spots it has. */
+export const CAVE_PICTURE = { pixels: 1024, spots: 2600, largest: 34 };
+
 /** Pixels for each metre of the picture of a floor, and the most on its longer side. */
 export const FLOOR_PICTURE = { pixelsPerMetre: 90, most: 4096 };
 
@@ -45,6 +65,22 @@ export const ROOM_COLORS = {
   barrel: '#54707c',
   pot: '#9a5f42',
   leaves: '#66794f',
+  ground: '#8f8a81',
+  groundDark: 'rgb(70 66 62 / 16%)',
+  groundPale: 'rgb(214 212 204 / 16%)',
+  rock: '#76736d',
+  rockOther: '#6a6762',
+  rockTop: '#4d4a46',
+  tyre: '#2f2c29',
+  wagon: '#8a5f4b',
+  speeder: '#b99a55',
+  truck: '#ad7f5c',
+  plane: '#a9665a',
+  glass: '#9fb4b6',
+  seat: '#cfc4a6',
+  seatBack: '#bdb08f',
+  cover: '#b89f62',
+  lampRed: '#a8503c',
 } as const;
 
 /** Rugs differ, always the same way for one rug. */

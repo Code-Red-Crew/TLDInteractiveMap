@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { flatLand } from '../utils/land';
-import { roomShapes } from '../utils/roomShapes';
+import { floorShapes } from '../utils/floorModel';
 import { allInteriors } from './allFiles';
 import { roomsSchema } from './roomsSchema';
 
@@ -20,7 +19,7 @@ test.each(withRooms)('$id: every floor has its rooms, and they can be drawn', (i
   expect(floors.map(({ id }) => id)).toEqual(interior.floors.map(({ id }) => id));
   floors.forEach((room, index) => {
     const plan = interior.floors[index]?.plan ?? { width: 0, height: 0 };
-    const shapes = roomShapes(room, flatLand(plan, interior.pixelsPerMetre));
+    const { shapes } = floorShapes(room, plan, interior.pixelsPerMetre);
     expect(shapes.length).toBeGreaterThan(0);
     expect(shapes.every(Number.isFinite)).toBe(true);
   });

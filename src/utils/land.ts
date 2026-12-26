@@ -12,10 +12,8 @@ export function readLand(
     heights,
     metresPerPixel,
   }: Pick<Terrain, 'columns' | 'rows' | 'heightStep' | 'heights' | 'metresPerPixel'>,
-  image: {
-    width: number;
-    height: number;
-  },
+  image: Size,
+  scale = LAND_SCALE,
 ): Land {
   const read = new Float32Array(heights.length);
   let lowest = Infinity;
@@ -44,7 +42,7 @@ export function readLand(
     heights: read,
     lowest,
     highest,
-    scale: LAND_SCALE,
+    scale,
   };
 }
 

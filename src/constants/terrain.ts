@@ -33,6 +33,13 @@ export const CAMERA_LIMITS = {
 export const EDGE_STEPS = 60;
 /** Haze begins this far behind the middle of the view, and is thickest at the second. As parts of the map's longer side. */
 export const HAZE_PARTS = { from: 0.35, to: 1.9 };
+/** Of a cave: larger than a room, with ground that is not level. */
+export const CAVE_SCALE: ViewScale = {
+  minDistance: 4,
+  clearance: 1,
+  showDistance: 16,
+  startTilt: 58,
+};
 /** Height of the picture as an angle. */
 export const FIELD_OF_VIEW = 42;
 

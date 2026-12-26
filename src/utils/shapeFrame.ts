@@ -35,7 +35,13 @@ export class ShapeFrame {
 
   /** The same middle, turned by a quarter more: what was along the shape is now across it. */
   quarterTurned(): ShapeFrame {
-    return new ShapeFrame(this.mesh, { ...this.place, angle: this.place.angle + 90 });
+    return this.turned(Math.PI / 2);
+  }
+
+  /** The same middle, turned clockwise by more radians. */
+  turned(radians: number): ShapeFrame {
+    const angle = this.place.angle + (radians * 180) / Math.PI;
+    return new ShapeFrame(this.mesh, { ...this.place, angle });
   }
 
   /** The same direction, with its middle moved. */
@@ -98,6 +104,33 @@ export class ShapeFrame {
     };
     const [u, v] = spans[side];
     this.box(u, v, heights, color);
+  }
+
+  /**
+   * A shape with the same outline at every height. Its corners go clockwise as seen from above, and all of them can be
+   * seen from its middle.
+   */
+  prism(
+    corners: readonly (readonly [u: number, v: number])[],
+    [y0, y1]: Span,
+    color: string,
+    top = color,
+  ) {
+    const middle = corners.reduce(
+      ([sumU, sumV], [u, v]) => [sumU + u / corners.length, sumV + v / corners.length] as const,
+      [0, 0] as const,
+    );
+    corners.forEach((from, index) => {
+      const to = corners[(index + 1) % corners.length] ?? from;
+      this.mesh.quad(
+        this.at(...from, y0),
+        this.at(...from, y1),
+        this.at(...to, y1),
+        this.at(...to, y0),
+        color,
+      );
+      this.mesh.triangle(this.at(...from, y1), this.at(...middle, y1), this.at(...to, y1), top);
+    });
   }
 
   /**

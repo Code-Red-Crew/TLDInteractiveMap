@@ -1,5 +1,7 @@
 import * as z from 'zod';
+import { FloorShape } from '../enums/FloorShape';
 import { FurnitureKind } from '../enums/FurnitureKind';
+import { VehicleInside } from '../enums/VehicleInside';
 import { idSchema } from './schema';
 
 const four = z.tuple([z.number(), z.number(), z.number(), z.number()]);
@@ -15,6 +17,7 @@ const furnitureSchema = z.strictObject({
 });
 
 const roomSchema = z.strictObject({
+  shape: z.literal(FloorShape.Rooms),
   /** That of the floor. */
   id: idSchema,
   /** Rectangles that the floor is made of, from corner to corner. */
@@ -29,8 +32,45 @@ const roomSchema = z.strictObject({
   stairs: z.array(z.strictObject({ from: spot, to: spot, rise: z.number() })),
 });
 
-/** The floors of a building in 3D. Positions are pixels of the plans. */
-export const roomsSchema = z.strictObject({ floors: z.array(roomSchema).min(1) });
+const caveSchema = z
+  .strictObject({
+    shape: z.literal(FloorShape.Cave),
+    id: idSchema,
+    /** Points of the grid of heights, which reaches from edge to edge of the plan. */
+    columns: z.number().int().min(2),
+    rows: z.number().int().min(2),
+    /** Metres that one step of `heights` stands for. */
+    heightStep: z.number().positive(),
+    /** Over the lowest ground, written as in `terrainSchema`. */
+    heights: z.array(z.number().int().nullable()),
+    /** Lines around the ground and around pillars. Walking along one, the ground is on the left. */
+    rims: z.array(z.array(spot).min(3)),
+    /** Where the cave can be left: there is no rock there. */
+    ways: z.array(spot),
+  })
+  .refine(
+    ({ columns, rows, heights }) => heights.length === columns * rows,
+    'the grid needs a height for each of its points',
+  );
+
+const vehicleInsideSchema = z.strictObject({
+  shape: z.literal(FloorShape.Vehicle),
+  id: idSchema,
+  vehicle: z.enum(VehicleInside),
+  /** Where the point 0, 0 of our drawing is, and how far it is turned clockwise, in degrees. */
+  middle: spot,
+  turn: z.number(),
+});
+
+/** The floors of a building, cave or vehicle in 3D. Positions are pixels of the plans. */
+export const roomsSchema = z.strictObject({
+  floors: z
+    .array(z.discriminatedUnion('shape', [roomSchema, caveSchema, vehicleInsideSchema]))
+    .min(1),
+});
 
 export type Room = z.infer<typeof roomSchema>;
+export type Cave = z.infer<typeof caveSchema>;
+export type InsideVehicle = z.infer<typeof vehicleInsideSchema>;
+export type FloorIn3D = z.infer<typeof roomsSchema>['floors'][number];
 export type Furniture = z.infer<typeof furnitureSchema>;

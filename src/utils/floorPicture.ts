@@ -1,4 +1,4 @@
-import { FLOOR_PICTURE, ROOM_COLORS, ROOM_SIZES } from '../constants/rooms';
+import { CAVE_PICTURE, FLOOR_PICTURE, ROOM_COLORS, ROOM_SIZES } from '../constants/rooms';
 import type { Room } from '../data/roomsSchema';
 import type { Size } from '../types/geometry';
 
@@ -32,6 +32,43 @@ export function floorPicture(
     for (let end = ((row * 4) % 9) * board; end < plan.width; end += length) {
       context.fillRect(end, row * board, board * 0.06, board);
     }
+  }
+  return canvas;
+}
+
+function square(pixels: number) {
+  const canvas = document.createElement('canvas');
+  canvas.width = pixels;
+  canvas.height = pixels;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('This browser cannot draw on a canvas');
+  return { canvas, context };
+}
+
+/** Nothing: for what has a floor of its own. */
+export const emptyPicture = () => square(1).canvas;
+
+/** Stone with darker and paler spots, always the same. */
+export function cavePicture(): HTMLCanvasElement {
+  const { pixels, spots, largest } = CAVE_PICTURE;
+  const { canvas, context } = square(pixels);
+  context.fillStyle = ROOM_COLORS.ground;
+  context.fillRect(0, 0, pixels, pixels);
+  const chance = (number: number) => Math.abs(Math.sin(number * 12.9898) * 43758.5453) % 1;
+  for (let spot = 0; spot < spots; spot++) {
+    context.fillStyle = spot % 2 ? ROOM_COLORS.groundDark : ROOM_COLORS.groundPale;
+    context.beginPath();
+    const size = 3 + chance(spot + 0.3) ** 3 * largest;
+    context.ellipse(
+      chance(spot) * pixels,
+      chance(spot + 0.6) * pixels,
+      size,
+      size * (0.4 + 0.6 * chance(spot + 0.9)),
+      chance(spot + 0.1) * Math.PI,
+      0,
+      2 * Math.PI,
+    );
+    context.fill();
   }
   return canvas;
 }

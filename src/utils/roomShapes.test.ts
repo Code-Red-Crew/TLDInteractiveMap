@@ -1,12 +1,14 @@
 import { describe, expect, test } from 'vitest';
 import { ROOM_SIZES } from '../constants/rooms';
 import type { Room } from '../data/roomsSchema';
+import { FloorShape } from '../enums/FloorShape';
 import { FurnitureKind } from '../enums/FurnitureKind';
 import { flatLand } from './land';
 import { roomShapes } from './roomShapes';
 
 const land = flatLand({ width: 500, height: 400 }, 50);
 const empty: Room = {
+  shape: FloorShape.Rooms,
   id: 'ground',
   boards: [[0, 0, 500, 400]],
   low: [],
