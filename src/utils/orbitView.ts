@@ -6,7 +6,6 @@ import {
   GLIDE_TIME,
   START_DISTANCE_STEP,
   START_MARGIN,
-  START_VIEW,
 } from '../constants/terrain';
 import type { Point, Size } from '../types/geometry';
 import type { Land, Matrix, OrbitView, Position3 } from '../types/space';
@@ -67,13 +66,13 @@ export function withinLimits(view: OrbitView, land: Land): OrbitView {
       y: view.target.y,
       z: clamp(view.target.z, 0, land.depth),
     },
-    distance: clamp(view.distance, CAMERA_LIMITS.minDistance, farthest(land)),
+    distance: clamp(view.distance, land.scale.minDistance, farthest(land)),
     bearing: view.bearing,
     tilt: clamp(view.tilt, CAMERA_LIMITS.minTilt, CAMERA_LIMITS.maxTilt),
   };
   while (limited.tilt < CAMERA_LIMITS.maxTilt && !seesOverEdge(limited, land)) limited.tilt += 1;
   const eye = eyeOf(limited);
-  const missing = groundAt(land, eye.x, eye.z) + CAMERA_LIMITS.clearance - eye.y;
+  const missing = groundAt(land, eye.x, eye.z) + land.scale.clearance - eye.y;
   if (missing <= 0) return limited;
   return { ...limited, target: { ...limited.target, y: limited.target.y + missing } };
 }
@@ -92,7 +91,7 @@ export function projection(view: OrbitView, screen: Size) {
       const z = position.z - eye.z;
       const { forward, right, up } = axes;
       const away = x * forward.x + y * forward.y + z * forward.z;
-      if (away <= 1) return undefined;
+      if (away <= 0.05) return undefined;
       return {
         x: screen.width / 2 + ((x * right.x + z * right.z) * focal) / away,
         y: screen.height / 2 - ((x * up.x + y * up.y + z * up.z) * focal) / away,
@@ -118,7 +117,11 @@ export function projection(view: OrbitView, screen: Size) {
 /** As near as possible with all of the map in view. */
 export function startView(land: Land, screen: Size): OrbitView {
   const middle = { x: land.width / 2, z: land.depth / 2 };
-  const view = { ...START_VIEW, target: { ...middle, y: groundAt(land, middle.x, middle.z) } };
+  const view = {
+    bearing: 0,
+    tilt: land.scale.startTilt,
+    target: { ...middle, y: groundAt(land, middle.x, middle.z) },
+  };
   const corners = [0, land.width].flatMap((x) =>
     [0, land.depth].map((z) => ({ x, y: groundAt(land, x, z), z })),
   );
@@ -131,7 +134,7 @@ export function startView(land: Land, screen: Size): OrbitView {
       return Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5)) <= 0.5 - START_MARGIN;
     });
   };
-  let distance = CAMERA_LIMITS.minDistance;
+  let distance = land.scale.minDistance;
   while (distance < farthest(land) && !isWhole(distance)) distance *= START_DISTANCE_STEP;
   return withinLimits({ ...view, distance }, land);
 }
@@ -157,7 +160,7 @@ export function anchored(view: OrbitView, land: Land, screen: Size): OrbitView {
   const eye = eyeOf(view);
   const distance = Math.hypot(target.x - eye.x, target.y - eye.y, target.z - eye.z);
   // Nearer or farther than the view may be, the picture would jump.
-  if (distance < CAMERA_LIMITS.minDistance || distance > farthest(land)) return view;
+  if (distance < land.scale.minDistance || distance > farthest(land)) return view;
   return { ...view, target, distance };
 }
 
@@ -189,7 +192,7 @@ export function dragged(
 
 /** `factor` times nearer. `spot` stays where it is on the screen. */
 export function zoomed(view: OrbitView, land: Land, factor: number, spot = view.target): OrbitView {
-  const distance = clamp(view.distance / factor, CAMERA_LIMITS.minDistance, farthest(land));
+  const distance = clamp(view.distance / factor, land.scale.minDistance, farthest(land));
   const part = 1 - distance / view.distance;
   const { target } = view;
   return {
@@ -231,7 +234,7 @@ export function glided(view: OrbitView, goal: OrbitView, milliseconds: number): 
 
 /** What WebGL needs to draw a view. */
 export function viewMatrix(view: OrbitView, screen: Size, land: Land): Matrix {
-  const near = Math.max(view.distance / 100, 1);
+  const near = view.distance / 100;
   const far = view.distance + 3 * Math.max(land.width, land.depth);
   return product(
     perspective(FIELD_OF_VIEW, screen.width / screen.height, near, far),

@@ -1,10 +1,9 @@
-import { MAX_PIXEL_RATIO, SHOW_DISTANCE, SHOWN_PART } from '../../constants/terrain';
+import { MAX_PIXEL_RATIO, SHOWN_PART } from '../../constants/terrain';
 import type { Marker, Place } from '../../data/schema';
-import type { Terrain } from '../../data/terrainSchema';
 import type { DrawnMarker } from '../../types/drawnMarker';
 import type { Point, Size } from '../../types/geometry';
-import type { Land, OrbitView } from '../../types/space';
-import { isInSight, onLand, readLand } from '../../utils/land';
+import type { Land, OrbitView, SceneModel } from '../../types/space';
+import { isInSight, onLand } from '../../utils/land';
 import { zoomToSplit } from '../../utils/markerGroups';
 import { focalLength, projection } from '../../utils/orbitView';
 import { OrbitControls } from './OrbitControls';
@@ -31,14 +30,14 @@ interface Stage {
 /** A 3D map: joins its picture, what is drawn over it and the controls. Draws only when something changed. */
 export class TerrainScene {
   readonly land: Land;
-  private readonly terrain: Terrain;
+  private readonly model: SceneModel;
   private stage: Stage | undefined;
   private frame = 0;
   private handlers: SceneHandlers = { onSelect: () => undefined, onClickLand: () => undefined };
 
-  constructor(terrain: Terrain, image: Size) {
-    this.terrain = terrain;
-    this.land = readLand(terrain, image);
+  constructor(model: SceneModel) {
+    this.model = model;
+    this.land = model.land;
   }
 
   /** Puts the map into an element. `onRefused` is called when this browser cannot draw it, or stops doing so. */
@@ -50,7 +49,7 @@ export class TerrainScene {
     picture.className = 'terrain-picture';
     let renderer: TerrainRenderer;
     try {
-      renderer = new TerrainRenderer(picture, this.terrain, this.land);
+      renderer = new TerrainRenderer(picture, this.model);
     } catch (error) {
       console.error(error);
       onRefused();
@@ -115,12 +114,6 @@ export class TerrainScene {
     this.redraw();
   }
 
-  /** Lays a picture of the whole map over the land. */
-  setSurface(picture: TexImageSource) {
-    this.stage?.renderer.setSurface(picture);
-    this.redraw();
-  }
-
   /** Goes to a spot of the map, unless it can be seen well already: not below the `lowest` part of the screen. */
   show(spot: Point, lowest: number) {
     const { stage } = this;
@@ -132,14 +125,18 @@ export class TerrainScene {
     const at = place(target);
     const isSeen =
       at !== undefined &&
-      at.away < 4 * SHOW_DISTANCE &&
+      at.away < 4 * this.land.scale.showDistance &&
       at.x > screen.width * SHOWN_PART.least &&
       at.x < screen.width * SHOWN_PART.most &&
       at.y > screen.height * SHOWN_PART.least &&
       at.y < screen.height * lowest &&
       isInSight(this.land, eye, target);
     if (isSeen) return;
-    stage.controls.goTo({ ...view, target, distance: Math.min(view.distance, SHOW_DISTANCE) });
+    stage.controls.goTo({
+      ...view,
+      target,
+      distance: Math.min(view.distance, this.land.scale.showDistance),
+    });
   }
 
   private screen({ host }: Stage): Size {

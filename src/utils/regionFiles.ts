@@ -16,7 +16,10 @@ export function regionFiles(image: Region['image'], interiors: readonly Interior
       ...(image.heights ? [image.heights.src, image.heights.plainMap] : []),
       ...(image.tiles ? allTileSrcs(image.tiles) : []),
       ...(image.terrain ? [image.terrain.src, image.terrain.surface] : []),
-      ...interiors.flatMap(({ floors }) => floors.map(({ plan }) => plan.src)),
+      ...interiors.flatMap(({ floors, rooms }) => [
+        ...floors.map(({ plan }) => plan.src),
+        ...(rooms === undefined ? [] : [rooms]),
+      ]),
     ]),
   ];
 }

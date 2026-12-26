@@ -1,10 +1,9 @@
 import { HAZE_PARTS } from '../../constants/terrain';
 import { LAND_SHADERS, SHAPE_SHADERS, TREE_SHADERS } from '../../constants/terrainShaders';
-import type { Terrain } from '../../data/terrainSchema';
 import type { Size } from '../../types/geometry';
-import type { Land, OrbitView } from '../../types/space';
+import type { Land, OrbitView, SceneModel } from '../../types/space';
 import { eyeOf, viewMatrix } from '../../utils/orbitView';
-import { landShape, standingShapes, treePlaces, treeShape } from '../../utils/terrainShapes';
+import { landShape, treeShape } from '../../utils/terrainShapes';
 import { colorParts } from '../../utils/shapeMesh';
 
 /** Bytes of one number in a list for the graphics card. */
@@ -20,30 +19,24 @@ interface Part {
 export class TerrainRenderer {
   private readonly gl: WebGL2RenderingContext;
   private readonly land: Land;
+  private readonly hasHaze: boolean;
   private readonly parts: readonly Part[];
   private readonly surface: WebGLTexture;
 
   /** Throws when the browser has no WebGL 2, or the graphics card refuses. */
-  constructor(canvas: HTMLCanvasElement, terrain: Terrain, land: Land) {
+  constructor(canvas: HTMLCanvasElement, { land, surface, shapes, trees, hasHaze }: SceneModel) {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
     if (!gl) throw new Error('This browser has no WebGL 2');
     this.gl = gl;
     this.land = land;
-    this.surface = this.emptySurface();
+    this.hasHaze = hasHaze;
+    this.surface = this.surfaceOf(surface);
     this.parts = [
       this.landPart(),
-      this.shapePart(standingShapes(terrain, land)),
-      this.treePart(treePlaces(terrain, land)),
+      this.shapePart(shapes),
+      ...(trees.length > 0 ? [this.treePart(trees)] : []),
     ];
     gl.enable(gl.DEPTH_TEST);
-  }
-
-  /** Shows a picture of the whole map on the land. */
-  setSurface(picture: TexImageSource) {
-    const { gl } = this;
-    gl.bindTexture(gl.TEXTURE_2D, this.surface);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
-    this.finishSurface();
   }
 
   /** `haze` is the colour behind the land, into which far land fades. */
@@ -55,7 +48,8 @@ export class TerrainRenderer {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const matrix = viewMatrix(view, screen, land);
     const eye = eyeOf(view);
-    const side = Math.max(land.width, land.depth);
+    // Without haze it begins farther away than anything is.
+    const side = Math.max(land.width, land.depth) * (this.hasHaze ? 1 : 100);
     for (const { program, corners, draw } of this.parts) {
       const at = (name: string) => gl.getUniformLocation(program, name);
       gl.useProgram(program);
@@ -81,13 +75,11 @@ export class TerrainRenderer {
     this.gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 
-  /** One pixel in the colour of paper. */
-  private emptySurface(): WebGLTexture {
+  private surfaceOf(picture: TexImageSource): WebGLTexture {
     const { gl } = this;
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
-    const pixel = new Uint8Array([206, 195, 170, 255]);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
     this.finishSurface();
     return texture;
   }

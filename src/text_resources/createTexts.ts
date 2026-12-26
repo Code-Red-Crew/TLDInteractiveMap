@@ -79,6 +79,10 @@ export function createTexts(locale: Locale, words: Words): TextResources {
       markerCount: (count) => fill(words.map.markerCount, { markers: counted('markers', count) }),
       markerGroup: (type, count) => fill(words.map.markerGroup, { type, count }),
     },
+    terrain: {
+      ...words.terrain,
+      stairsTo: (floor, isUp) => `${isUp ? '↑' : '↓'} ${floor}`,
+    },
     sidebar: {
       ...words.sidebar,
       count: (found, total) => (total === 0 ? '0' : `${found}/${total}`),

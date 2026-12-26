@@ -118,6 +118,7 @@ function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): Bu
   };
   const versionedInteriors = interiors.map((interior) => ({
     ...interior,
+    ...(interior.rooms !== undefined && { rooms: versioned(interior.rooms) }),
     floors: interior.floors.map((floor) => ({
       ...floor,
       plan: { ...floor.plan, src: versioned(floor.plan.src) },

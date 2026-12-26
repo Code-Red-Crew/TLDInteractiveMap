@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { CAMERA_LIMITS } from '../constants/terrain';
+import { LAND_SCALE } from '../constants/terrain';
 import type { OrbitView } from '../types/space';
 import { heightAt, readLand } from './land';
 import {
@@ -95,7 +95,7 @@ describe('withinLimits', () => {
     const far = { ...view, target: { x: -50, y: 20, z: 5000 }, distance: 1 };
     const { target, distance } = withinLimits(far, land);
     expect(target).toMatchObject({ x: 0, z: 1000 });
-    expect(distance).toBe(CAMERA_LIMITS.minDistance);
+    expect(distance).toBe(LAND_SCALE.minDistance);
   });
 
   test('looks over a hill at the edge of the map from beside it', () => {
@@ -113,7 +113,7 @@ describe('withinLimits', () => {
   test('keeps the eye over the land', () => {
     const low = withinLimits({ ...view, target: { ...view.target, y: -200 }, tilt: 0 }, land);
     const eye = eyeOf(low);
-    expect(eye.y).toBeCloseTo(heightAt(land, eye.x, eye.z) + CAMERA_LIMITS.clearance);
+    expect(eye.y).toBeCloseTo(heightAt(land, eye.x, eye.z) + LAND_SCALE.clearance);
   });
 });
 

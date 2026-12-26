@@ -6,6 +6,7 @@ import { regionFiles } from './regionFiles';
 const interior = (id: string): Interior => ({
   id,
   pixelsPerMetre: 50,
+  rooms: `interiors/${id}/rooms.json`,
   floors: [
     {
       id: 'ground',
@@ -30,6 +31,8 @@ test('lists the image, its heights, the tiles, the 3D land and each plan once', 
     'maps/lake/terrain.json',
     'maps/lake/surface.webp',
     'interiors/shared.svg',
+    'interiors/a/rooms.json',
+    'interiors/b/rooms.json',
   ]);
 });
 

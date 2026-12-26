@@ -1,6 +1,6 @@
-import { SIGHT_SLACK, SIGHT_STEP } from '../constants/terrain';
+import { FLAT_POINTS, LAND_SCALE, ROOM_SCALE, SIGHT_SLACK, SIGHT_STEP } from '../constants/terrain';
 import type { Terrain } from '../data/terrainSchema';
-import type { Point } from '../types/geometry';
+import type { Point, Size } from '../types/geometry';
 import type { Land, Position3 } from '../types/space';
 
 /** Reads the grid of heights of a 3D map. */
@@ -44,6 +44,25 @@ export function readLand(
     heights: read,
     lowest,
     highest,
+    scale: LAND_SCALE,
+  };
+}
+
+/** The ground of a floor plan: level, at a height of 0. */
+export function flatLand({ width, height }: Size, pixelsPerMetre: number): Land {
+  const [metresWide, metresDeep] = [width / pixelsPerMetre, height / pixelsPerMetre];
+  return {
+    columns: FLAT_POINTS,
+    rows: FLAT_POINTS,
+    stepX: metresWide / (FLAT_POINTS - 1),
+    stepZ: metresDeep / (FLAT_POINTS - 1),
+    width: metresWide,
+    depth: metresDeep,
+    metresPerPixel: 1 / pixelsPerMetre,
+    heights: new Float32Array(FLAT_POINTS * FLAT_POINTS),
+    lowest: 0,
+    highest: 0,
+    scale: ROOM_SCALE,
   };
 }
 

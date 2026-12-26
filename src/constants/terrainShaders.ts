@@ -53,7 +53,9 @@ in vec3 facing;
 in vec2 spot;
 out vec4 color;
 void main() {
-  color = vec4(inHaze(texture(surface, spot).rgb * light(folded(normalize(facing), at)), at), 1.0);
+  vec4 texel = texture(surface, spot);
+  if (texel.a < 0.5) discard;
+  color = vec4(inHaze(texel.rgb * light(folded(normalize(facing), at)), at), 1.0);
 }`,
 };
 

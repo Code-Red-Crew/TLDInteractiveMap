@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { INDOOR_ICON_SIZE } from '../../constants/interiors';
 import { PHONE_QUERY } from '../../constants/layout';
 import { FLOORS_PAN_PADDING_RIGHT } from '../../constants/map';
@@ -18,13 +18,18 @@ import { KeepWhole } from '../map/KeepWhole';
 import { LootTable } from '../map/LootTable';
 import { MapView } from '../map/MapView';
 import { MarkerDetails } from '../map/MarkerDetails';
-import type { GoThrough } from '../map/MarkerCard';
+import { MarkerCard, type GoThrough } from '../map/MarkerCard';
+import { MapPanel } from '../map/MapPanel';
+import { IconButton } from '../ui/IconButton';
 import { CloseButton } from '../ui/CloseButton';
 import { SegmentedField } from '../ui/SegmentedField';
 import { DoorLink } from './DoorLink';
 import { IndoorList } from './IndoorList';
 import { ScaleBar } from './ScaleBar';
 import { StairsButton } from './StairsButton';
+
+// Only for players who open it.
+const RoomView = lazy(async () => ({ default: (await import('./RoomView')).RoomView }));
 
 interface InteriorViewProps {
   regionId: string;
@@ -59,6 +64,11 @@ interface InteriorViewProps {
   onHideType: (type: MarkerType) => void;
   onReport: () => void;
   onGoThrough: GoThrough;
+  /** The player wants to see rooms in 3D, where there are any. */
+  is3D: boolean;
+  onToggle3D: () => void;
+  showHint: boolean;
+  onHideHint: () => void;
   onLeave: () => void;
   /** Controls along the top. */
   children: ReactNode;
@@ -88,6 +98,10 @@ export function InteriorView({
   onHideType,
   onReport,
   onGoThrough,
+  is3D,
+  onToggle3D,
+  showHint,
+  onHideHint,
   onLeave,
   children,
 }: InteriorViewProps) {
@@ -97,6 +111,7 @@ export function InteriorView({
   // Degrees the plan is turned clockwise. Every floor is turned the same way.
   const [rotation, setRotation] = useState(0);
   const { plan } = floor;
+  const rooms = is3D ? interior.rooms : undefined;
   const markers = shownOn(floor);
   const itemLoot = item?.loot === undefined ? undefined : loot[item.loot];
 
@@ -123,57 +138,120 @@ export function InteriorView({
     >
       {children}
       <div ref={sheet} className="interior-sheet" tabIndex={-1}>
-        <MapView
-          // Floors with plans of one size lie exactly over each other, so the view stays as it is.
-          key={`${plan.width}x${plan.height}`}
-          region={{ id: regionId, image: plan }}
-          markers={markers}
-          selected={item}
-          highlightedIds={highlightedIds}
-          hidePopup={isPhone}
-          popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
-          foundIds={foundIds}
-          emptyIds={emptyIds}
-          iconSize={INDOOR_ICON_SIZE[iconSize]}
-          groupMarkers={groupMarkers}
-          notes={notes}
-          saveText={saveText}
-          loot={loot}
-          mode={mode}
-          showGrain={showGrain}
-          showHeights={false}
-          rotation={rotation}
-          rotationButtons={{
-            upright: text.interior.planUpright,
-            uprightIcon: TOOL_ICONS.planTop,
-            left: text.interior.turnLeft,
-            right: text.interior.turnRight,
-          }}
-          onRotate={setRotation}
-          onSelect={onSelect}
-          onClose={onCloseItem}
-          onToggleFound={onToggleFound}
-          onEdit={onEdit}
-          onShowGroup={onShowGroup}
-          onHideType={onHideType}
-          onReport={onReport}
-          onGoThrough={onGoThrough}
-        >
-          <KeepWhole image={plan} rotation={rotation} />
-          {floor.stairs.map(({ to, x, y }) => (
-            <StairsButton
-              key={`${floor.id}/${to}/${x}/${y}`}
-              position={{ x, y }}
-              plan={plan}
-              rotation={rotation}
-              floorName={nameOf(to)}
-              isUp={levelOf(to) < levelOf(floor.id)}
-              isArrival={to === cameFrom}
-              onClick={() => goTo(to, floor.id)}
-            />
-          ))}
-          <ScaleBar pixelsPerMetre={interior.pixelsPerMetre} />
-        </MapView>
+        <div className="interior-plan">
+          {rooms && (
+            <Suspense>
+              <RoomView
+                // Each floor starts with all of it in view.
+                key={floor.id}
+                src={rooms}
+                floorId={floor.id}
+                plan={plan}
+                pixelsPerMetre={interior.pixelsPerMetre}
+                markers={markers}
+                selected={item}
+                highlightedIds={highlightedIds}
+                foundIds={foundIds}
+                emptyIds={emptyIds}
+                iconSize={INDOOR_ICON_SIZE[iconSize]}
+                groupMarkers={groupMarkers}
+                stairs={floor.stairs.map(({ to, x, y }) => ({
+                  x,
+                  y,
+                  name: text.terrain.stairsTo(nameOf(to), levelOf(to) < levelOf(floor.id)),
+                }))}
+                showHint={showHint}
+                onHideHint={onHideHint}
+                onSelect={onSelect}
+                onCloseMarker={onCloseItem}
+                onLeave={onToggle3D}
+                card={
+                  item &&
+                  !isPhone && (
+                    <MarkerCard
+                      key={item.id}
+                      regionId={regionId}
+                      marker={item}
+                      note={notes[item.id]}
+                      saveText={saveText}
+                      loot={itemLoot}
+                      mode={mode}
+                      isFound={foundIds.has(item.id)}
+                      onToggleFound={onToggleFound}
+                      onEdit={onEdit}
+                      onShowGroup={onShowGroup}
+                      onHideType={onHideType}
+                      onReport={onReport}
+                      onGoThrough={onGoThrough}
+                      onClose={onCloseItem}
+                    />
+                  )
+                }
+              />
+            </Suspense>
+          )}
+          <MapView
+            // Floors with plans of one size lie exactly over each other, so the view stays as it is.
+            key={`${plan.width}x${plan.height}`}
+            region={{ id: regionId, image: plan }}
+            markers={markers}
+            selected={item}
+            highlightedIds={highlightedIds}
+            isCovered={rooms !== undefined}
+            hidePopup={isPhone || rooms !== undefined}
+            popupRoomRight={floors.length > 1 ? FLOORS_PAN_PADDING_RIGHT : undefined}
+            foundIds={foundIds}
+            emptyIds={emptyIds}
+            iconSize={INDOOR_ICON_SIZE[iconSize]}
+            groupMarkers={groupMarkers}
+            notes={notes}
+            saveText={saveText}
+            loot={loot}
+            mode={mode}
+            showGrain={showGrain}
+            showHeights={false}
+            rotation={rotation}
+            rotationButtons={{
+              upright: text.interior.planUpright,
+              uprightIcon: TOOL_ICONS.planTop,
+              left: text.interior.turnLeft,
+              right: text.interior.turnRight,
+            }}
+            onRotate={setRotation}
+            onSelect={onSelect}
+            onClose={onCloseItem}
+            onToggleFound={onToggleFound}
+            onEdit={onEdit}
+            onShowGroup={onShowGroup}
+            onHideType={onHideType}
+            onReport={onReport}
+            onGoThrough={onGoThrough}
+          >
+            <KeepWhole image={plan} rotation={rotation} />
+            {floor.stairs.map(({ to, x, y }) => (
+              <StairsButton
+                key={`${floor.id}/${to}/${x}/${y}`}
+                position={{ x, y }}
+                plan={plan}
+                rotation={rotation}
+                floorName={nameOf(to)}
+                isUp={levelOf(to) < levelOf(floor.id)}
+                isArrival={to === cameFrom}
+                onClick={() => goTo(to, floor.id)}
+              />
+            ))}
+            <ScaleBar pixelsPerMetre={interior.pixelsPerMetre} />
+            {interior.rooms && !is3D && (
+              <MapPanel className="map-tools">
+                <IconButton
+                  label={text.terrain.rooms}
+                  path={TOOL_ICONS.terrain}
+                  onClick={onToggle3D}
+                />
+              </MapPanel>
+            )}
+          </MapView>
+        </div>
         <div className={floors.length > 1 ? 'interior-rail' : 'interior-rail is-floating'}>
           <CloseButton label={text.interior.close} onClick={onLeave} />
           {floors.length > 1 && (

@@ -1,7 +1,21 @@
+import type { ViewScale } from '../types/space';
+
 /** Metres and degrees unless another unit is named. */
 
-/** Where a 3D map starts: seen from the south, all of the map in view. */
-export const START_VIEW = { bearing: 0, tilt: 48 };
+/** Of a region. It starts seen from the south, with all of the map in view. */
+export const LAND_SCALE: ViewScale = {
+  minDistance: 22,
+  clearance: 3,
+  showDistance: 320,
+  startTilt: 48,
+};
+/** Of a floor of a building. */
+export const ROOM_SCALE: ViewScale = {
+  minDistance: 2.5,
+  clearance: 0.4,
+  showDistance: 7,
+  startTilt: 56,
+};
 
 /** The start view keeps this part of the screen free on each side. */
 export const START_MARGIN = 0.03;
@@ -12,11 +26,8 @@ export const START_DISTANCE_STEP = 1.04;
 export const CAMERA_LIMITS = {
   minTilt: 8,
   maxTilt: 88,
-  minDistance: 22,
   /** As a part of the map's longer side. */
   maxDistancePart: 4,
-  /** The eye stays this far over the land. */
-  clearance: 3,
 };
 /** Spots between an eye beside the map and its target that are looked at to find the edge of the map. */
 export const EDGE_STEPS = 60;
@@ -51,9 +62,6 @@ export const GLIDE_TIME = 110;
 /** A view this near its goal is there. As a part of the distance. */
 export const GLIDE_REST = 0.0005;
 
-/** The view goes at least this near to a marker or place that is opened from elsewhere. */
-export const SHOW_DISTANCE = 320;
-
 /** A marker or place in this part of the screen is seen well. Further down, a phone shows the card of the marker. */
 export const SHOWN_PART = { least: 0.15, most: 0.85, overCard: 0.5 };
 
@@ -87,6 +95,8 @@ export const NAME_PIXELS = { far: 20, near: 30, nearDistance: 700 };
 export const FAR_BADGE_PART = 0.62;
 /** Of the way from the eye to a marker: land in the last part, such as the slope that it stands on, does not hide it. */
 export const SIGHT_SLACK = 4;
+/** Points on each side of the grid of a level floor. */
+export const FLAT_POINTS = 17;
 /** Between the points of the land that are looked at to see whether it is in the way. */
 export const SIGHT_STEP = 9;
 /** Pixels around the screen in which markers are still drawn. */

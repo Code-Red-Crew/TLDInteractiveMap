@@ -23,6 +23,11 @@ export const interiorSchema = z
   .strictObject({
     id: idSchema,
     pixelsPerMetre: z.number().positive(),
+    /** File with the floors in 3D, as in `roomsSchema`. Left out when there is none. */
+    rooms: z
+      .string()
+      .regex(/^interiors\//, 'must start with interiors/')
+      .optional(),
     /** From the top of the building down. */
     floors: z.array(floorSchema).min(1),
   })

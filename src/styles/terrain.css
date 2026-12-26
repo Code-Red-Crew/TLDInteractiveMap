@@ -137,3 +137,31 @@
     display: none;
   }
 }
+
+/* Rooms in 3D lie over the plan, on the paper of the sheet. */
+.interior-plan > .terrain {
+  --haze: #cec3aa;
+  position: absolute;
+  height: 100%;
+  inset: 0;
+}
+
+/* The other side has the floors, or the button that closes the sheet. */
+.interior-sheet .map-tools {
+  top: var(--map-gap);
+  right: auto;
+  left: var(--map-gap);
+}
+
+.interior-sheet .terrain-card {
+  right: auto;
+  left: calc(var(--control) + 2 * var(--map-gap));
+}
+
+@media (max-width: 700px) {
+  .interior-sheet .terrain-hint {
+    top: var(--map-gap);
+    left: calc(var(--control) + 2 * var(--map-gap));
+    max-width: calc(100% - 2 * var(--control) - 4 * var(--map-gap));
+  }
+}

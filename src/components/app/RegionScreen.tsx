@@ -153,7 +153,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
-  // Kept when the region changes, for those that have a 3D map.
+  // Maps, and the rooms of buildings, in 3D where they have that. Kept when the region changes.
   const [wantsTerrain, setWantsTerrain] = useState(false);
   const [highlight, setHighlight] = useState<Highlight>();
   // Always the same function; see `MarkerPopup`.
@@ -786,6 +786,10 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           onHideType={indoorTypes.remove}
           onReport={openFeedback}
           onGoThrough={goThrough}
+          is3D={wantsTerrain}
+          onToggle3D={() => setWantsTerrain(!wantsTerrain)}
+          showHint={settings.showTerrainHint}
+          onHideHint={() => changeSettings({ showTerrainHint: false })}
           onLeave={leaveBuilding}
         >
           {topControls}

@@ -122,6 +122,9 @@ export const en = {
   terrain: {
     open: '3D map',
     close: 'Back to the flat map',
+    rooms: 'Rooms in 3D',
+    plan: 'Back to the flat plan',
+    stairsTo: (floor: string, isUp: boolean) => `${isUp ? '↑' : '↓'} ${floor}`,
     label:
       '3D map. Move it with the arrow keys, turn and tilt it with Shift and the arrow keys, zoom with + and -.',
     hint: 'Drag to move. Turn and tilt with the right mouse button, or with two fingers.',

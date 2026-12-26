@@ -4,7 +4,6 @@ import {
   FINGER_TILT_SLACK,
   FINGER_TURN_SLACK,
   KEY_MOVE_PART,
-  START_VIEW,
   TILT_PER_PIXEL,
   TILT_STEP,
   TOP_TILT,
@@ -114,7 +113,10 @@ export class OrbitControls {
     const view = this.settled();
     this.goTo({
       ...view,
-      tilt: view.tilt > (TOP_TILT + START_VIEW.tilt) / 2 ? START_VIEW.tilt : TOP_TILT,
+      tilt:
+        view.tilt > (TOP_TILT + this.land.scale.startTilt) / 2
+          ? this.land.scale.startTilt
+          : TOP_TILT,
     });
   }
 
