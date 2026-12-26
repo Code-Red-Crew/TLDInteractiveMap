@@ -63,6 +63,7 @@ export class TerrainRenderer {
         view.distance + side * HAZE_PARTS.to,
       );
       gl.uniform2f(at('size'), land.width, land.depth);
+      gl.uniform1f(at('detail'), this.hasHaze ? 1 : 0);
       gl.bindVertexArray(corners);
       gl.bindTexture(gl.TEXTURE_2D, this.surface);
       draw();
