@@ -1,32 +1,163 @@
 # TLD Interactive Map
 
-A fan-made interactive map for [The Long Dark](https://www.thelongdark.com/), built with React, TypeScript and Leaflet.
+A free fan-made interactive map for [The Long Dark](https://www.thelongdark.com/). All regions, with Tales from the Far Territory and Iron Road: loot, shelters, animals, plants and the inside of buildings. Open your save to see what is really there in your own game. In 19 languages.
 
-It covers these regions so far: Mystery Lake, Pleasant Valley, Mountain Town, Forlorn Muskeg, Broken Railroad, Desolation Point, Coastal Highway, Timberwolf Mountain, Hushed River Valley, Blackrock, Bleak Inlet and Ash Canyon. From the Tales from the Far Territory expansion it has Forsaken Airfield, Transfer Pass, Far Range Branch Line, Sundered Pass and Zone of Contamination. From the Iron Road expansion it has Port Remnant and the six track sections of Anna Island. It also has these places between them: the Ravine, Winding River, Crumbling Highway, Keeper’s Pass (South and North) and Blackrock Prison. You can:
+[![TLD Interactive Map, a free fan-made map for The Long Dark](docs/images/banner.jpg)](https://code-red-crew.github.io/TLDInteractiveMap/)
 
-- search and filter shelters, loot, items, plants, animals and more, for each difficulty
-- show only what you need, such as shelter, loot or hunting; the site remembers it
-- look inside buildings, huts and vehicles, floor by floor
-- see every inside that a prepper cache can have, and how likely each is
-- fold the sections of the sidebar that you do not use
-- see what a container can hold, and how likely, for each difficulty
-- search for a place, or for an item to see which containers can hold it
-- start on a world map that shows how the regions are connected
-- follow the exits of a region to the next map
-- see all the spots where the game can put a random item
-- tick off what you have found, separately for each run
-- add your own markers, notes, routes and areas, and share them with a link
-- open your own save of the game and see what is really there in your run; the file stays on your device
-- save the maps you choose and open them without internet
-- use it in 19 languages: all those of the game
+**[Open the interactive map](https://code-red-crew.github.io/TLDInteractiveMap/)**
 
-Everything you add is saved in your browser. Use Backup on the site to keep a copy or move it to another device.
+It runs in your browser, on a computer or a phone. It is free, with no ads and nothing to install. You don't need an account.
+
+- 30 maps: every region, the places between them, and the Far Territory and Iron Road expansions
+- More than 30,000 markers outdoors: shelter, loot, tools, plants, animals, rope climbs and more
+- More than 600 buildings, caves and vehicles that you can look inside
+- Markers for each difficulty: Pilgrim, Voyageur, Stalker, Interloper and Misery
+
+**Spoiler warning:** the map shows where things are. If you want to explore on your own first, show only "Shelter and travel".
+
+There is also a [guide on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861434596).
+
+## How to use the map
+
+### 1. Pick a region
+
+![The world map, which shows how the regions connect](docs/images/regions.jpg)
+
+The first page shows all of Great Bear Island and how the regions connect. A solid line is a direct way. A dotted line goes through a cave, a mine or a dam, or by boat.
+
+On a region's map, click an exit to see where it leads and go on to the next map.
+
+### 2. Show only what you need
+
+![The buttons under the legend show shelter, loot, hunting and gathering in turn](docs/images/filters.gif)
+
+All markers at once are a lot. Use the buttons under "Legend":
+
+- **Shelter and travel:** places to stay, climbs and exits
+- **Loot:** containers, caches and items
+- **Hunting:** animals and fishing spots
+- **Gathering:** plants, wood and other resources
+
+A marker with a **?** may not be there in your game, because the game leaves some of them out of each run. Open your save (step 5) to find out.
+
+You can also search. Type an item, such as "rifle", to see which containers can hold it.
+
+### 3. Look inside buildings
+
+![The plan of the Camp Office opens, and changes from one floor to the other](docs/images/inside.gif)
+
+Click a building, cave or vehicle and choose **Look inside**. You get a plan of each floor with its beds, containers, items and doors. Use the stairs on the plan to change floors. For a prepper cache you see every inside that it can have, and how likely each is.
+
+### 4. See what a container can hold
+
+![The list of what a file cabinet can hold changes with the difficulty](docs/images/loot.gif)
+
+Click a container to see what it can hold and how likely each item is. Choose your difficulty first, because the chances differ.
+
+The chances are estimates. To see what is really in there in your own game, open your save.
+
+### 5. Open your save
+
+![A save file is dragged onto the page, and the Camp Office then shows only what is really there](docs/images/save.gif)
+
+The map can read your survival save and show what is really there in your own game:
+
+- Which of the random items, animals and places are in your run
+- What is inside containers, even those you have not searched yet
+- What you already took, and which containers are empty
+
+How to open it on Windows:
+
+1. On the map of a region, find "Your game save" in the side panel and click **Copy folder**.
+2. Paste it into the address bar of File Explorer. This is the folder: `%LOCALAPPDATA%\Hinterland\TheLongDark\Survival`
+3. Find your save: `sandbox1`, `sandbox2` and so on. The newest file is the game you played last.
+4. Drag that file onto the map and click **Create new run**.
+
+**Drag the file, don't choose it with the button.** Then the map follows your game each time it saves. If you choose it with the button, you may have to choose it again after every save.
+
+Each save gets its own run, which remembers the save and your progress. The save only knows the regions you have been to. Buildings with a loading screen are in it once you have been inside.
+
+Your save stays on your device. The map only reads it and never changes it.
+
+### 6. Plan and share your run
+
+![A route is drawn on the map, named and saved](docs/images/routes.gif)
+
+- Draw a route or circle an area
+- Add your own markers and notes
+- Keep a separate list of what you found for each run, by hand or from your save
+- Send your markers, routes and areas to a friend with a link
+
+Everything is saved in your browser. Use **Backup** to keep a copy or move it to another device.
+
+### On your phone and in your language
+
+Open the map on your phone and keep it next to you while you play. You can also add it to your home screen like an app. It needs an internet connection, unless you save the maps you need: click **choose** beside "Offline maps", on the first page or in the side panel of a map.
+
+The map opens in the language of your browser if it has it. To change it, use **Language** on the first page or in the side panel of a map. If you see a mistake in your language, please tell us with **send feedback** on the map.
+
+### All maps
+
+<details>
+<summary>Links to all 30 maps</summary>
+
+**Regions**
+
+- [Mystery Lake](https://code-red-crew.github.io/TLDInteractiveMap/mystery-lake/)
+- [Mountain Town](https://code-red-crew.github.io/TLDInteractiveMap/mountain-town/)
+- [Coastal Highway](https://code-red-crew.github.io/TLDInteractiveMap/coastal-highway/)
+- [Pleasant Valley](https://code-red-crew.github.io/TLDInteractiveMap/pleasant-valley/)
+- [Desolation Point](https://code-red-crew.github.io/TLDInteractiveMap/desolation-point/)
+- [Timberwolf Mountain](https://code-red-crew.github.io/TLDInteractiveMap/timberwolf-mountain/)
+- [Forlorn Muskeg](https://code-red-crew.github.io/TLDInteractiveMap/forlorn-muskeg/)
+- [Broken Railroad](https://code-red-crew.github.io/TLDInteractiveMap/broken-railroad/)
+- [Hushed River Valley](https://code-red-crew.github.io/TLDInteractiveMap/hushed-river-valley/)
+- [Bleak Inlet](https://code-red-crew.github.io/TLDInteractiveMap/bleak-inlet/)
+- [Ash Canyon](https://code-red-crew.github.io/TLDInteractiveMap/ash-canyon/)
+- [Blackrock](https://code-red-crew.github.io/TLDInteractiveMap/blackrock/)
+
+**Between the regions**
+
+- [Ravine](https://code-red-crew.github.io/TLDInteractiveMap/ravine/)
+- [Winding River](https://code-red-crew.github.io/TLDInteractiveMap/winding-river/)
+- [Crumbling Highway](https://code-red-crew.github.io/TLDInteractiveMap/crumbling-highway/)
+- [Keeper’s Pass South](https://code-red-crew.github.io/TLDInteractiveMap/keepers-pass-south/)
+- [Keeper’s Pass North](https://code-red-crew.github.io/TLDInteractiveMap/keepers-pass-north/)
+- [Blackrock Prison](https://code-red-crew.github.io/TLDInteractiveMap/blackrock-prison/)
+
+**Tales from the Far Territory**
+
+- [Forsaken Airfield](https://code-red-crew.github.io/TLDInteractiveMap/forsaken-airfield/)
+- [Transfer Pass](https://code-red-crew.github.io/TLDInteractiveMap/transfer-pass/)
+- [Far Range Branch Line](https://code-red-crew.github.io/TLDInteractiveMap/far-range-branch-line/)
+- [Zone of Contamination](https://code-red-crew.github.io/TLDInteractiveMap/zone-of-contamination/)
+- [Sundered Pass](https://code-red-crew.github.io/TLDInteractiveMap/sundered-pass/)
+
+**Iron Road**
+
+- [Port Remnant](https://code-red-crew.github.io/TLDInteractiveMap/port-remnant/)
+- [Anna Island Track Section 1](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-1/)
+- [Anna Island Track Section 2](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-2/)
+- [Anna Island Track Section 3](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-3/)
+- [Anna Island Track Section 4](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-4/)
+- [Anna Island Track Section 5](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-5/)
+- [Anna Island Track Section 6](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-6/)
+
+Don't have an expansion? Some older maps also show what it adds. Turn that off under the legend, for example with "Far Territory expansion".
+
+</details>
+
+## Privacy and donations
 
 Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://code-red-crew.github.io/TLDInteractiveMap/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
 
 The site shows a wallet address for voluntary donations. It is in `src/constants/donations.ts`; `public/donation-qr.png` holds the same address, so always change both together.
 
-## Getting started
+## Development
+
+The site is built with React, TypeScript and Leaflet.
+
+### Getting started
 
 You need Node.js 24 or newer.
 
@@ -54,6 +185,7 @@ The browser tests need a one-time download: `npx playwright install chromium`.
 
 ```
 design/               Source of the link preview image and the vehicle drawings
+docs/images/          Pictures of this README
 e2e/                  Browser tests
 public/maps/          Map images, each as one WebP and a grid of SVG tiles
 public/interiors/     Plans of the floors of buildings
