@@ -379,6 +379,233 @@ function addPlane(frame: ShapeFrame, plan: VehiclePlan) {
   frame.beam(frame.at(nose, 0.95, hub - 0.3), frame.at(nose, -0.95, hub + 0.3), 0.12, COLORS.wheel);
 }
 
+/** A cab with a box for goods behind it. */
+function addLorry(frame: ShapeFrame, plan: VehiclePlan) {
+  const { length, high } = plan;
+  const width = Math.min(Math.max(plan.width, 2.2), 2.8);
+  const [u, v] = [length / 2, width / 2];
+  const floor = high + 0.8;
+  const top = floor + SIZES.lorry.box;
+  addWheels(frame, { ...plan, width }, { at: [-0.72, -0.5, 0.68], size: 1, top: floor + 0.1 });
+  frame.box([-u, u], [-v + 0.1, v - 0.1], [floor - 0.25, floor], COLORS.wheel);
+  frame.box([-u, u - 2.3], [-v, v], [floor, top], COLORS.siding, COLORS.snow, 0.03);
+  frame.box(
+    [u - 2.1, u],
+    [-v + 0.05, v - 0.05],
+    [floor - 0.2, floor + 1.7],
+    COLORS.woodRed,
+    COLORS.snow,
+    0.08,
+  );
+  frame.box([u - 1.4, u + 0.02], [-v + 0.15, v - 0.15], [floor + 0.75, floor + 1.45], COLORS.glass);
+}
+
+function addTractor(frame: ShapeFrame, plan: VehiclePlan) {
+  const { length, high, low } = plan;
+  const [u, v] = [length / 2, Math.min(plan.width / 2, 1.4)];
+  const base = high + 0.7;
+  for (const side of [-1, 1]) {
+    const back = side * (v - 0.25);
+    frame.box(
+      [-u * 0.9, -u * 0.1],
+      [back - 0.25, back + 0.25],
+      [low - 0.05, high + 1.7],
+      COLORS.wheel,
+      COLORS.wheel,
+      0.2,
+    );
+    const front = side * (v - 0.55);
+    frame.box(
+      [u * 0.45, u * 0.95],
+      [front - 0.16, front + 0.16],
+      [low - 0.05, high + 0.95],
+      COLORS.wheel,
+      COLORS.wheel,
+      0.12,
+    );
+  }
+  frame.box(
+    [-u * 0.2, u],
+    [-0.36, 0.36],
+    [base - 0.2, base + 0.95],
+    COLORS.tractor,
+    COLORS.snow,
+    0.04,
+  );
+  frame.box([-u * 0.85, -u * 0.05], [-0.78, 0.78], [base, base + 0.7], COLORS.tractor);
+  frame.box([-u * 0.8, -u * 0.1], [-0.74, 0.74], [base + 0.7, base + 1.75], COLORS.glass);
+  frame.box([-u * 0.9, 0], [-0.85, 0.85], [base + 1.75, base + 1.92], COLORS.tractor, COLORS.snow);
+  frame.box([u * 0.45, u * 0.45 + 0.12], [0.4, 0.52], [base + 0.5, base + 1.9], COLORS.pipe);
+}
+
+/** In one piece, on its wheels or skis. */
+function addBushPlane(frame: ShapeFrame, plan: VehiclePlan) {
+  const { middle } = plan;
+  const long = Math.max(plan.length, plan.width) >= 6 ? 9.5 : 7;
+  const isAlong = plan.length >= plan.width;
+  // The wings are longer than the body, so its outline lies across it.
+  const plane = isAlong ? frame.quarterTurned() : frame;
+  const [floor, u] = [middle + 0.9, long / 2];
+  const color = COLORS.plane;
+  plane.box([-u * 0.15, u * 0.55], [-0.72, 0.72], [floor, floor + 1.5], color, COLORS.snow, 0.1);
+  plane.box([-u, -u * 0.12], [-0.4, 0.4], [floor + 0.45, floor + 1.15], color, COLORS.snow, 0.15);
+  plane.box(
+    [u * 0.52, u * 0.88],
+    [-0.58, 0.58],
+    [floor + 0.12, floor + 1],
+    COLORS.metal,
+    COLORS.snow,
+    0.1,
+  );
+  plane.box(
+    [u * 0.12, u * 0.52],
+    [-0.74, 0.74],
+    [floor + 0.85, floor + 1.35],
+    COLORS.glass,
+    COLORS.glass,
+    0.05,
+  );
+  plane.box([-u * 0.02, u * 0.36], [-7.3, 7.3], [floor + 1.5, floor + 1.66], color, COLORS.snow);
+  plane.box([-u, -u * 0.8], [-2.3, 2.3], [floor + 0.95, floor + 1.07], color, COLORS.snow);
+  plane.box([-u, -u * 0.8], [-0.06, 0.06], [floor + 1, floor + 2.3], color);
+  plane.beam(
+    plane.at(u * 0.9, -0.9, floor + 0.3),
+    plane.at(u * 0.9, 0.9, floor + 0.85),
+    0.12,
+    COLORS.wheel,
+  );
+  for (const side of [-1, 1]) {
+    plane.beam(
+      plane.at(u * 0.3, side * 0.7, floor + 0.2),
+      plane.at(u * 0.17, side * 3.6, floor + 1.5),
+      0.09,
+      COLORS.metal,
+    );
+    plane.beam(
+      plane.at(u * 0.3, side * 0.5, floor),
+      plane.at(u * 0.36, side * 1.1, middle + 0.3),
+      0.12,
+      COLORS.metal,
+    );
+    plane.box(
+      [u * 0.28, u * 0.46],
+      [side * 1.1 - 0.12, side * 1.1 + 0.12],
+      [middle - 0.05, middle + 0.55],
+      COLORS.wheel,
+      COLORS.wheel,
+      0.08,
+    );
+  }
+}
+
+function addHelicopter(frame: ShapeFrame, { middle }: VehiclePlan) {
+  const floor = middle + 0.7;
+  const color = COLORS.helicopter;
+  frame.box([-1.6, 2], [-0.9, 0.9], [floor, floor + 1.7], color, COLORS.snow, 0.2);
+  frame.box(
+    [1.1, 2.6],
+    [-0.75, 0.75],
+    [floor + 0.1, floor + 1.35],
+    COLORS.glass,
+    COLORS.glass,
+    0.3,
+  );
+  frame.box([-0.6, 0.9], [-0.93, 0.93], [floor + 0.75, floor + 1.35], COLORS.glass);
+  frame.box([-1.8, 0.4], [-0.5, 0.5], [floor + 1.7, floor + 2.25], color, COLORS.snow, 0.15);
+  frame.beam(frame.at(-1.5, 0, floor + 1.2), frame.at(-8, 0, floor + 1.5), 0.4, color);
+  frame.box([-8.3, -7.3], [-0.06, 0.06], [floor + 1.3, floor + 2.9], color);
+  frame.box([-6.4, -5.8], [-1.3, 1.3], [floor + 1.4, floor + 1.5], color);
+  for (const [u, v] of [
+    [5.6, 2.2],
+    [-2.2, 5.6],
+    [-5.6, -2.2],
+    [2.2, -5.6],
+  ] as const) {
+    frame.beam(
+      frame.at(-0.6, 0, floor + 2.5),
+      frame.at(u - 0.6, v, floor + 2.35),
+      0.13,
+      COLORS.wheel,
+    );
+  }
+  for (const side of [-1.2, 1.2]) {
+    frame.beam(
+      frame.at(-1.9, side, middle + 0.12),
+      frame.at(2.3, side, middle + 0.12),
+      0.12,
+      COLORS.wheel,
+    );
+    for (const u of [-1, 1.2])
+      frame.beam(
+        frame.at(u, side, middle + 0.12),
+        frame.at(u, side * 0.6, floor + 0.1),
+        0.09,
+        COLORS.wheel,
+      );
+  }
+}
+
+/** A tube with windows. The front of one has its nose at one end. */
+function addTube(frame: ShapeFrame, plan: VehiclePlan, hasNose: boolean) {
+  const isAlong = plan.length >= plan.width;
+  const tube = isAlong ? frame : frame.quarterTurned();
+  const length = isAlong ? plan.length : plan.width;
+  const { middle } = plan;
+  const radius = 1.75;
+  const parts = 10;
+  const u = length / 2;
+  const at = (part: number, along: number, size = radius) => {
+    const angle = (part / parts) * 2 * Math.PI;
+    return tube.at(
+      along,
+      Math.cos(angle) * size,
+      middle + SIZES.airliner.height * 0.4 + Math.sin(angle) * size,
+    );
+  };
+  const cuts = hasNose
+    ? ([
+        [-u, radius],
+        [u * 0.7, radius],
+        [u * 0.88, radius * 0.75],
+        [u, radius * 0.25],
+      ] as const)
+    : ([
+        [-u, radius],
+        [u, radius],
+      ] as const);
+  cuts.slice(1).forEach(([to, sizeTo], index) => {
+    const [from, sizeFrom] = cuts[index] ?? [to, sizeTo];
+    for (let part = 0; part < parts; part++) {
+      const color = part > 0 && part < 4 ? COLORS.snow : COLORS.airliner;
+      tube.mesh.quad(
+        at(part, from, sizeFrom),
+        at(part, to, sizeTo),
+        at(part + 1, to, sizeTo),
+        at(part + 1, from, sizeFrom),
+        color,
+      );
+    }
+  });
+  // Torn open.
+  tube.box(
+    [-u - 0.02, -u + 0.05],
+    [-radius * 0.8, radius * 0.8],
+    [middle, middle + 2.6],
+    COLORS.hollow,
+  );
+  for (const side of [-1, 1]) {
+    for (let along = -u + 1; along < u * (hasNose ? 0.65 : 0.95); along += 1.1) {
+      const out = side * (radius + 0.02);
+      tube.box(
+        [along, along + 0.4],
+        [out - 0.04, out + 0.04],
+        [middle + 1.45, middle + 1.95],
+        COLORS.glass,
+      );
+    }
+  }
+}
+
 /** Flat on the ground. */
 function addWreck(frame: ShapeFrame, { length, width, middle }: VehiclePlan) {
   frame.box(
@@ -394,6 +621,12 @@ function addWreck(frame: ShapeFrame, { length, width, middle }: VehiclePlan) {
 const vehicles: Record<VehicleKind, (frame: ShapeFrame, plan: VehiclePlan) => void> = {
   [VehicleKind.Car]: addCar,
   [VehicleKind.Truck]: addTruck,
+  [VehicleKind.Lorry]: addLorry,
+  [VehicleKind.Tractor]: addTractor,
+  [VehicleKind.BushPlane]: addBushPlane,
+  [VehicleKind.Helicopter]: addHelicopter,
+  [VehicleKind.Airliner]: (frame, plan) => addTube(frame, plan, true),
+  [VehicleKind.AirlinerPart]: (frame, plan) => addTube(frame, plan, false),
   [VehicleKind.Wagon]: addWagon,
   [VehicleKind.LogWagon]: addLogWagon,
   [VehicleKind.Speeder]: addSpeeder,
@@ -402,6 +635,6 @@ const vehicles: Record<VehicleKind, (frame: ShapeFrame, plan: VehiclePlan) => vo
 };
 
 export function addVehicle(frame: ShapeFrame, kind: VehicleKind | undefined, plan: VehiclePlan) {
-  const byLength = plan.length >= SIZES.wagon.from ? VehicleKind.Wagon : VehicleKind.Car;
+  const byLength = plan.length >= SIZES.lorry.from ? VehicleKind.Lorry : VehicleKind.Car;
   vehicles[kind ?? byLength](frame, plan);
 }

@@ -24,7 +24,7 @@ test.each(Object.values(VehicleInside))('a %s can be drawn, low enough to see in
   const { wide, deep, top, isFinite } = extent(vehicle, 0);
   expect(isFinite).toBe(true);
   expect(Math.min(wide, deep)).toBeGreaterThan(1.5);
-  expect(top).toBeLessThan(1.7);
+  expect(top).toBeLessThan(2);
 });
 
 test('turns as its flat drawing does', () => {

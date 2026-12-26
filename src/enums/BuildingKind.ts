@@ -5,9 +5,34 @@ export enum BuildingKind {
   DeckCabin = 'deck-cabin',
   /** Long and high, with a small room before its door. */
   Homestead = 'homestead',
+  /** Of a village: two storeys with siding, in one of several colours. */
+  House = 'house',
+  Farmhouse = 'farmhouse',
+  /** Of stone, on a mountain. */
+  StoneHut = 'stone-hut',
   Office = 'office',
   Trailer = 'trailer',
   Barn = 'barn',
+  Church = 'church',
+  /** With a flat roof and large windows. */
+  Shop = 'shop',
+  /** Long and low, with a roof that reaches over a platform. */
+  Station = 'station',
+  /** A roof on posts. */
+  Shelter = 'shelter',
+  GuardHut = 'guard-hut',
+  /** Half a tube of metal. */
+  Quonset = 'quonset',
+  /** Large, of metal sheets: for work and goods. */
+  Hall = 'hall',
+  /** Large, of concrete, with a flat roof. */
+  Concrete = 'concrete',
+  Lighthouse = 'lighthouse',
+  FallenLighthouse = 'fallen-lighthouse',
+  /** Stranded. */
+  Ship = 'ship',
+  /** Of an airfield or a mine. */
+  Tower = 'tower',
   /** For ice fishing. */
   Hut = 'hut',
   /** Of a hunter: a small one on legs. */

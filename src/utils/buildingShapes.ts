@@ -16,7 +16,25 @@ import {
   type BuildingPlan,
   type Footprint,
 } from './buildingParts';
+import {
+  addConcrete,
+  addFallenLighthouse,
+  addHall,
+  addLighthouse,
+  addQuonset,
+  addShip,
+  addTower,
+} from './largeShapes';
 import type { ShapeFrame, Side, Span } from './shapeFrame';
+import {
+  addChurch,
+  addGuardHut,
+  addShelter,
+  addShop,
+  addStation,
+  addStoneHut,
+  addVillageHouse,
+} from './villageShapes';
 
 /** The ridge of a roof over a footprint whose walls end at `top`. */
 const ridgeOver = (size: Footprint, top: number, part: number = SIZES.roof.part) =>
@@ -758,6 +776,21 @@ const buildings: Record<BuildingKind, (frame: ShapeFrame, plan: BuildingPlan) =>
   [BuildingKind.Cabin]: addCabin,
   [BuildingKind.DeckCabin]: addDeckCabin,
   [BuildingKind.Homestead]: addHomestead,
+  [BuildingKind.House]: (frame, plan) => addVillageHouse(frame, plan, SIZES.house),
+  [BuildingKind.Farmhouse]: (frame, plan) => addVillageHouse(frame, plan, SIZES.farmhouse),
+  [BuildingKind.StoneHut]: addStoneHut,
+  [BuildingKind.Church]: addChurch,
+  [BuildingKind.Shop]: addShop,
+  [BuildingKind.Station]: addStation,
+  [BuildingKind.Shelter]: addShelter,
+  [BuildingKind.GuardHut]: addGuardHut,
+  [BuildingKind.Quonset]: addQuonset,
+  [BuildingKind.Hall]: addHall,
+  [BuildingKind.Concrete]: addConcrete,
+  [BuildingKind.Lighthouse]: addLighthouse,
+  [BuildingKind.FallenLighthouse]: addFallenLighthouse,
+  [BuildingKind.Ship]: addShip,
+  [BuildingKind.Tower]: addTower,
   [BuildingKind.Office]: addOffice,
   [BuildingKind.Trailer]: addTrailer,
   [BuildingKind.Barn]: addBarn,

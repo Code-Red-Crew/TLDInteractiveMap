@@ -23,6 +23,10 @@ export const SHAPE_COLORS = {
   doorMetal: '#8d9491',
   pipe: '#5b5550',
   tank: '#d4d3cb',
+  siding: '#d8d3c4',
+  sheet: '#8f9a97',
+  sheetDark: '#6d7775',
+  brick: '#8f6353',
   stone: '#98998c',
   stoneDark: '#7e8075',
   rock: '#83817c',
@@ -36,6 +40,13 @@ export const SHAPE_COLORS = {
   speeder: '#b59443',
   truck: '#a87a58',
   plane: '#a9665a',
+  tractor: '#7f8d58',
+  helicopter: '#a14e3c',
+  airliner: '#cfd2c9',
+  ship: '#7a4538',
+  shipDark: '#4d4a48',
+  shipHouse: '#d6d2c4',
+  lamp: '#e8cf7a',
   wheel: '#2f2c29',
   log: '#7a5d40',
   logPale: '#967650',
@@ -75,6 +86,18 @@ export const SHAPE_SIZES = {
   blind: { floor: 2, wall: 2.3, half: 1.15, leg: 0.17, stairs: 2 },
   lookout: { floor: 13.5, wall: 2.6, leg: 0.34, stairs: 3, levels: 4, cabin: 6 },
   ruin: { wall: 3.6, rise: 0.8 },
+  house: { wall: 4.7, storey: 2.4, rise: 0.36, porch: 1.6 },
+  farmhouse: { wall: 5.2, storey: 2.6, rise: 0.4, porch: 2.1 },
+  church: { wall: 5, rise: 0.6, tower: 3.4, spire: 6 },
+  shop: { wall: 3.9, front: 0.7 },
+  station: { wall: 3.6, rise: 0.4, platform: 2.2 },
+  shelter: { wall: 2.6, rise: 0.25 },
+  /** Higher for wider ones, up to `most`. */
+  hall: { wall: 5, perWidth: 0.16, most: 13, rise: 0.16 },
+  concrete: { wall: 4, perWidth: 0.13, most: 12, storey: 3.2 },
+  lighthouse: { height: 15, lamp: 2.4 },
+  ship: { hull: 8, bow: 0.3 },
+  tower: { height: 17, top: 3.4 },
   mast: { height: 50, foot: 4.5, top: 0.8, levels: 9 },
   block: { heightPart: 0.22, min: 2.8, max: 9 },
   /** Walls at least this long have pillars, such as those of the dam. */
@@ -84,11 +107,16 @@ export const SHAPE_SIZES = {
   truck: { wheel: 0.75, bed: 0.85, cab: 1.6, rack: 1.75 },
   wagon: { from: 8.5, lift: 1.1, wall: 3.4 },
   speeder: { lift: 0.9, wall: 2.8, cupola: 1.3 },
+  lorry: { from: 7.5, box: 2.6 },
   plane: { height: 1.7, span: 9 },
+  airliner: { height: 3.6 },
   log: { heightPart: 0.4, min: 0.6, max: 2.4, trunk: 1.4 },
   slab: { over: 0.5, thickness: 0.5, support: 0.45, supportFrom: 1.8 },
   pole: { height: 9, width: 0.35, bar: 2.6 },
 } as const;
+
+/** Walls of the houses of a village. */
+export const HOUSE_COLORS = ['#d8d3c4', '#8fa3a8', '#a9b08c', '#b98f7a', '#c9b98f', '#7f8f96'];
 
 /** The sides of a box: the front is the one towards positive v, see `ShapeFrame`. */
 export const SHAPE_SIDES = ['front', 'back', 'left', 'right'] as const;

@@ -2,10 +2,17 @@
 export enum VehicleKind {
   Car = 'car',
   Truck = 'truck',
+  /** With a box for goods. */
+  Lorry = 'lorry',
+  Tractor = 'tractor',
   Wagon = 'wagon',
   LogWagon = 'log-wagon',
   Speeder = 'speeder',
   Plane = 'plane',
+  BushPlane = 'bush-plane',
+  Helicopter = 'helicopter',
+  Airliner = 'airliner',
+  AirlinerPart = 'airliner-part',
   /** A part that broke off. */
   Wreck = 'wreck',
 }
