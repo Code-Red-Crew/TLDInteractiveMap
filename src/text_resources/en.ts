@@ -119,6 +119,21 @@ export const en = {
     markerGroup: (type: string, markers: number) => `${type}: ${markers} here, zoom in`,
     markerKeys: 'Markers. Move between them with the arrow keys.',
   },
+  terrain: {
+    open: '3D map',
+    close: 'Back to the flat map',
+    label:
+      '3D map. Move it with the arrow keys, turn and tilt it with Shift and the arrow keys, zoom with + and -.',
+    hint: 'Drag to move. Turn and tilt with the right mouse button, or with two fingers.',
+    hideHint: 'Hide this tip',
+    topView: 'Look from above or from the side',
+    fit: 'Show the whole map',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    loading: 'Building the 3D map…',
+    failed:
+      'The 3D map could not be shown. Your browser or graphics card may not support it. The flat map still works.',
+  },
   sidebar: {
     toggle: 'Search and filters',
     hide: 'Hide sidebar',

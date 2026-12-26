@@ -10,13 +10,15 @@ import { IconButton } from '../ui/IconButton';
 interface MapToolbarProps {
   editor: Editor;
   onChange: (editor: Editor) => void;
+  /** Opens the 3D map. Left out when the region has none. */
+  onOpenTerrain?: () => void;
 }
 
 /**
- * Buttons on the map for adding markers, routes and areas. While the player picks a spot or
+ * Buttons on the map for adding markers, routes and areas, and for the 3D map. While the player picks a spot or
  * draws, a bar with a hint and the steps takes their place.
  */
-export function MapToolbar({ editor, onChange }: MapToolbarProps) {
+export function MapToolbar({ editor, onChange, onOpenTerrain }: MapToolbarProps) {
   const cancel = (
     <Button onClick={() => onChange({ kind: EditorKind.Closed })}>{text.editor.cancel}</Button>
   );
@@ -85,6 +87,9 @@ export function MapToolbar({ editor, onChange }: MapToolbarProps) {
         isDashed
         onClick={() => onChange({ kind: EditorKind.DrawingArea })}
       />
+      {onOpenTerrain && (
+        <IconButton label={text.terrain.open} path={TOOL_ICONS.terrain} onClick={onOpenTerrain} />
+      )}
     </MapPanel>
   );
 }

@@ -18,7 +18,7 @@ import { KeepWhole } from '../map/KeepWhole';
 import { LootTable } from '../map/LootTable';
 import { MapView } from '../map/MapView';
 import { MarkerDetails } from '../map/MarkerDetails';
-import type { GoThrough } from '../map/MarkerPopup';
+import type { GoThrough } from '../map/MarkerCard';
 import { CloseButton } from '../ui/CloseButton';
 import { SegmentedField } from '../ui/SegmentedField';
 import { DoorLink } from './DoorLink';

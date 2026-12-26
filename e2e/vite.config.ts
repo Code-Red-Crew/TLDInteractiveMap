@@ -4,9 +4,13 @@ import { mergeConfig, type Plugin } from 'vite';
 import { siteConfig } from '../vite.config.ts';
 
 const samples = { data: 'e2e', images: 'e2e/public' };
-const types: Record<string, string> = { '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const types: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.json': 'application/json',
+};
 
-/** The images of the samples, by their path on the site. */
+/** The images of the samples and the land of the 3D map, by their path on the site. */
 const images = readdirSync(samples.images, { recursive: true, encoding: 'utf8' })
   .map((path) => ({ path: path.replaceAll('\\', '/'), type: types[extname(path)] }))
   .flatMap(({ path, type }) =>

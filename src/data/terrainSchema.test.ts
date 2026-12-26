@@ -1,0 +1,49 @@
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
+import { allRegions } from './allFiles';
+import { terrainSchema } from './terrainSchema';
+
+const withTerrain = allRegions.flatMap(({ name, image }) =>
+  image.terrain ? [{ name, image, files: image.terrain }] : [],
+);
+
+test.each(withTerrain)('$name: the files of the 3D map fit', ({ image, files }) => {
+  expect(existsSync(`public/${files.surface}`)).toBe(true);
+  expect(statSync(`public/${files.surface}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
+  const terrain = terrainSchema.parse(JSON.parse(readFileSync(`public/${files.src}`, 'utf8')));
+  for (const [x = 0, y = 0] of [...terrain.houses, ...terrain.vehicles, ...terrain.logs]) {
+    expect(x).toBeLessThanOrEqual(image.width);
+    expect(y).toBeLessThanOrEqual(image.height);
+  }
+});
+
+const terrain = {
+  metresPerPixel: 1,
+  columns: 2,
+  rows: 2,
+  heightStep: 1,
+  heights: [0, 0, null, 0],
+  trees: [1, 2],
+  poles: [],
+  houses: [],
+  blocks: [{ points: [0, 0, 1, 0, 1, 1], triangles: [0, 1, 2] }],
+  vehicles: [],
+  logs: [],
+  slabs: [],
+};
+
+test('accepts a small map', () => {
+  expect(terrainSchema.safeParse(terrain).success).toBe(true);
+});
+
+test.each([
+  ['a grid that misses a height', { heights: [0, 0, 0] }],
+  ['half a spot', { trees: [1] }],
+  [
+    'a triangle of points that are not there',
+    { blocks: [{ points: [0, 0], triangles: [0, 1, 2] }] },
+  ],
+])('rejects %s', (_, change) => {
+  expect(terrainSchema.safeParse({ ...terrain, ...change }).success).toBe(false);
+});

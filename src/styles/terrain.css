@@ -1,0 +1,139 @@
+/* The 3D map of a region, over the flat one. */
+.terrain {
+  /* The winter sky behind the land, into which far land fades. */
+  --haze: #aebcc3;
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  grid-column: -2 / -1;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: clip;
+  container-type: size;
+  isolation: isolate;
+  background: var(--haze);
+}
+
+.terrain-host,
+.terrain-host > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.terrain-host {
+  cursor: grab;
+  /* Fingers move the map, not the page. */
+  touch-action: none;
+  user-select: none;
+}
+
+.terrain-host:active {
+  cursor: grabbing;
+}
+
+.terrain-host.is-over-marker {
+  cursor: pointer;
+}
+
+.terrain-host:focus-visible {
+  outline-offset: -3px;
+}
+
+.app[data-map-brightness='dim'] .terrain-picture {
+  filter: brightness(0.8);
+}
+
+.app[data-map-brightness='dark'] .terrain-picture {
+  filter: brightness(0.55) saturate(0.85);
+}
+
+/* Turn and zoom buttons, where the flat map has them. */
+.terrain-turn {
+  position: absolute;
+  right: var(--map-gap);
+  bottom: var(--map-gap);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--map-gap);
+}
+
+.terrain-hint {
+  position: absolute;
+  bottom: var(--map-gap);
+  left: 50%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: max-content;
+  /* Clear of the world map on the left and the buttons on the right. */
+  max-width: calc(100% - 23rem);
+  margin: 0;
+  padding-left: 0.9rem;
+  translate: -50%;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  font-size: 0.9rem;
+}
+
+.terrain-hint .close-button {
+  flex-shrink: 0;
+  width: var(--control);
+  height: var(--control);
+  margin: 0;
+  color: inherit;
+}
+
+/* The card of the open marker, beside the tool buttons. */
+.terrain-card {
+  position: absolute;
+  top: var(--map-gap);
+  right: calc(var(--control) + 2 * var(--map-gap));
+  z-index: 1001;
+  box-sizing: border-box;
+  width: 19rem;
+  max-height: calc(100% - 2 * var(--map-gap));
+  font: 0.9rem/1.45 var(--font-body);
+  overflow-y: auto;
+  padding: 0.8rem 1.1rem;
+  border: 1.5px solid var(--card-ink);
+  background: var(--card);
+  box-shadow: var(--hard-shadow);
+  color: var(--card-ink);
+}
+
+@media (max-width: 700px) {
+  .terrain {
+    height: calc(100% - var(--panel-header));
+  }
+
+  .terrain-hint {
+    top: calc(2 * var(--control) + 3 * var(--map-gap));
+    bottom: auto;
+    left: var(--map-gap);
+    width: auto;
+    max-width: calc(100% - var(--control) - 3 * var(--map-gap));
+    translate: none;
+  }
+
+  /* The lower half, so that the marker is seen above it. */
+  .terrain-card {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 48%;
+    border-width: 1.5px 0 0;
+  }
+
+  /* The card needs the room. */
+  .terrain:has(.terrain-card) .world-button,
+  .terrain:has(.terrain-card) .terrain-turn {
+    display: none;
+  }
+}

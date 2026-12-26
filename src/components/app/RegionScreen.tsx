@@ -10,6 +10,7 @@ import { HighlightBar } from '../map/HighlightBar';
 import { MapClicks } from '../map/MapClicks';
 import { MapGrid } from '../map/MapGrid';
 import { MapView } from '../map/MapView';
+import { MarkerCard } from '../map/MarkerCard';
 import { ModeTabs } from '../map/ModeTabs';
 import { PassageLines } from '../map/PassageLines';
 import { PhoneSearch } from '../map/PhoneSearch';
@@ -108,6 +109,11 @@ const PlacementTool = import.meta.env.DEV
     }))
   : null;
 
+// Only for players who open it.
+const TerrainView = lazy(async () => ({
+  default: (await import('../terrain/TerrainView')).TerrainView,
+}));
+
 const { select, clearMarker, leaveBuilding, clearItem, goThrough, openWorld } = selectionActions;
 
 // Always the same object; see `MarkerPopup`.
@@ -147,6 +153,8 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
+  // Kept when the region changes, for those that have a 3D map.
+  const [wantsTerrain, setWantsTerrain] = useState(false);
   const [highlight, setHighlight] = useState<Highlight>();
   // Always the same function; see `MarkerPopup`.
   const showGroup = useCallback(
@@ -166,6 +174,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const indoorTypes = useTypeFilter('indoor');
 
   const { id, name, image } = summary;
+  const terrain = wantsTerrain ? image.terrain : undefined;
   const hasHeights = image.heights !== undefined;
   const foundIds = new Set(progress.run.found[id]);
   const inRun = regionInRun(
@@ -388,6 +397,11 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     </>
   );
 
+  const interiorOfOpen =
+    selected?.interior === undefined ? undefined : interiors.get(selected.interior);
+  const phoneSearch = <PhoneSearch {...search} onOpenMenu={() => setSidebarOpen(true)} />;
+  const worldButton = <WorldButton world={world} regionId={region.id} onClick={openWorld} />;
+
   return (
     <div
       className="app"
@@ -604,12 +618,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         dataState={regionData.state}
         markers={shown}
         // It opens again when the player comes back out.
-        selected={inside ? undefined : selected}
+        selected={inside || terrain ? undefined : selected}
         highlightedIds={highlightedIds}
-        interior={selected?.interior === undefined ? undefined : interiors.get(selected.interior)}
+        interior={interiorOfOpen}
         onLookInside={select}
         exitLinks={exitLinks}
-        isCovered={inside !== undefined}
+        isCovered={inside !== undefined || terrain !== undefined}
         foundIds={foundIds}
         emptyIds={markedAsEmpty}
         iconSize={settings.iconSize}
@@ -669,18 +683,76 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             }}
           />
         )}
-        <PhoneSearch {...search} onOpenMenu={() => setSidebarOpen(true)} />
+        {!terrain && phoneSearch}
         {shownPlace && <ShowPlace place={shownPlace} image={image} />}
-        {!inside && topControls}
-        <MapToolbar editor={editor} onChange={changeTool} />
+        {!inside && !terrain && topControls}
+        <MapToolbar
+          editor={editor}
+          onChange={changeTool}
+          onOpenTerrain={image.terrain && (() => setWantsTerrain(true))}
+        />
         {/* While drawing, a tap in its corner would leave the map and lose the drawing. */}
-        {!isPicking && <WorldButton world={world} regionId={region.id} onClick={openWorld} />}
+        {!isPicking && worldButton}
         {PlacementTool && (
           <Suspense>
             <PlacementTool region={region} />
           </Suspense>
         )}
       </MapView>
+      {terrain && (
+        <Suspense>
+          <TerrainView
+            key={region.id}
+            image={image}
+            files={terrain}
+            markers={shown}
+            selected={inside ? undefined : selected}
+            highlightedIds={highlightedIds}
+            foundIds={foundIds}
+            emptyIds={markedAsEmpty}
+            iconSize={settings.iconSize}
+            groupMarkers={settings.groupMarkers}
+            places={settings.showPlaceNames ? region.places : []}
+            shownPlace={shownPlace}
+            routes={showRoutes ? routes : []}
+            areas={showAreas ? areas : []}
+            showHint={settings.showTerrainHint}
+            onHideHint={() => changeSettings({ showTerrainHint: false })}
+            onSelect={(marker) => select(region.id, marker.id)}
+            onCloseMarker={clearMarker}
+            onLeave={() => setWantsTerrain(false)}
+            isCovered={inside !== undefined}
+            card={
+              selected &&
+              !inside && (
+                <MarkerCard
+                  key={selected.id}
+                  regionId={region.id}
+                  marker={selected}
+                  note={notes[selected.id]}
+                  saveText={openSaveText}
+                  loot={selected.loot === undefined ? undefined : regionData.loot[selected.loot]}
+                  mode={mode}
+                  isFound={isFound(selected)}
+                  onToggleFound={progress.toggleFound}
+                  onEdit={setEditor}
+                  onShowGroup={hasGroup ? showGroup : undefined}
+                  onHideType={outdoorTypes.remove}
+                  onReport={openFeedback}
+                  interior={interiorOfOpen}
+                  onLookInside={select}
+                  exitLinks={exitLinks}
+                  onClose={clearMarker}
+                />
+              )
+            }
+          >
+            {phoneSearch}
+            {!inside && topControls}
+            {worldButton}
+          </TerrainView>
+        </Suspense>
+      )}
       {inside && (
         <InteriorView
           key={`${inside.building.id}/${inside.layout?.interior ?? ''}`}

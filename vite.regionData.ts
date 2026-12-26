@@ -102,7 +102,7 @@ function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): Bu
   const versioned = (src: string, files = [src]) =>
     `${src}?v=${versionOf(...files.map((name) => contents.get(name) ?? ''))}`;
 
-  const { src, heights, tiles, ...size } = region.image;
+  const { src, heights, tiles, terrain, ...size } = region.image;
   const image = {
     src: versioned(src),
     ...size,
@@ -111,6 +111,9 @@ function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): Bu
     }),
     ...(tiles && {
       tiles: { ...tiles, src: versioned(tiles.src, allTileSrcs(tiles)) },
+    }),
+    ...(terrain && {
+      terrain: { src: versioned(terrain.src), surface: versioned(terrain.surface) },
     }),
   };
   const versionedInteriors = interiors.map((interior) => ({

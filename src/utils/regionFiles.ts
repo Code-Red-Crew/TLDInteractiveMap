@@ -8,13 +8,14 @@ export const interiorIdsOf = ({ interior, layouts }: Pick<Marker, 'interior' | '
   ...(layouts ?? []).map((layout) => layout.interior),
 ];
 
-/** Every image that a region needs, with the plans of its buildings. Each file once. */
+/** Every file of public/ that a region needs, with the plans of its buildings. Each file once. */
 export function regionFiles(image: Region['image'], interiors: readonly Interior[]): string[] {
   return [
     ...new Set([
       image.src,
       ...(image.heights ? [image.heights.src, image.heights.plainMap] : []),
       ...(image.tiles ? allTileSrcs(image.tiles) : []),
+      ...(image.terrain ? [image.terrain.src, image.terrain.surface] : []),
       ...interiors.flatMap(({ floors }) => floors.map(({ plan }) => plan.src)),
     ]),
   ];

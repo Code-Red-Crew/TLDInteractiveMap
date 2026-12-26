@@ -168,6 +168,16 @@ export const regionSchema = z
           count: z.number().int().positive(),
         })
         .optional(),
+
+      /** For the 3D map. Left out when the region has none. */
+      terrain: z
+        .strictObject({
+          /** The land and what stands on it, as in `terrainSchema`. */
+          src: z.string().regex(/^maps\//, 'must start with maps/'),
+          /** A picture of the whole map that lies on the land: without symbols, as things have shapes there. */
+          surface: z.string().regex(/^maps\//, 'must start with maps/'),
+        })
+        .optional(),
     }),
     /** The largest first: its name stays where two have no room. */
     places: z.array(placeSchema).default([]),

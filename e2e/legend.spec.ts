@@ -9,6 +9,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { climbOffset, climbSize } from '../src/utils/climbOffset';
 import { typesInGroup } from '../src/utils/markers';
+import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { mapImageBox, modeTab } from './mapActions';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
@@ -91,7 +92,8 @@ test('draws the bottom of a rope climb and opens the climb from it', async ({ pa
 });
 
 test('lists items lying in the world in their own group', async ({ page }) => {
-  await clickMarker(page, 'old-rifle');
+  // On a phone the buttons lie over its spot.
+  await page.goto(selectionSearch(region.id, 'old-rifle'));
   const kind = text.marker.kind(text.groups[MarkerGroup.Items], text.types[MarkerType.Firearm]);
   await expect(page.locator('.leaflet-popup-content')).toContainText(kind);
 

@@ -19,7 +19,8 @@ test('the buttons on the map are the same size and in one column', async ({ page
   const [first, ...others] = await boxes(
     page.locator('.map-tools button, .map-rotation button, .leaflet-bar a'),
   );
-  expect(others).toHaveLength(7);
+  // Three that draw, the 3D map, three that turn and two that zoom.
+  expect(others).toHaveLength(8);
   expect(first?.width).toBe(first?.height);
   for (const box of others) expect(box).toEqual(first);
 });

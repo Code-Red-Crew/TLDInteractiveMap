@@ -26,6 +26,8 @@ export const settingsSchema = z.object({
   showPaperGrain: z.boolean().catch(true),
   showHeights: z.boolean().catch(true),
   groupMarkers: z.boolean().catch(true),
+  /** How to move the 3D map, until the player closes it. */
+  showTerrainHint: z.boolean().catch(true),
   /** Only for larger screens. On small ones the sidebar is a panel that starts closed. */
   isSidebarHidden: z.boolean().catch(false),
   /** Parts of the sidebar that the player folded. What they do goes on as it was. */
