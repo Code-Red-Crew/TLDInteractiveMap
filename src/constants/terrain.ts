@@ -12,11 +12,11 @@ export const START_DISTANCE_STEP = 1.04;
 export const CAMERA_LIMITS = {
   minTilt: 8,
   maxTilt: 88,
-  minDistance: 45,
+  minDistance: 22,
   /** As a part of the map's longer side. */
   maxDistancePart: 4,
   /** The eye stays this far over the land. */
-  clearance: 6,
+  clearance: 3,
 };
 /** Spots between an eye beside the map and its target that are looked at to find the edge of the map. */
 export const EDGE_STEPS = 60;

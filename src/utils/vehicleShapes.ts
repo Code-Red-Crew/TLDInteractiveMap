@@ -1,10 +1,7 @@
-import {
-  SHAPE_COLORS as COLORS,
-  SHAPE_SIDES,
-  SHAPE_SIZES as SIZES,
-} from '../constants/terrainShapes';
+import { SHAPE_COLORS as COLORS, SHAPE_SIZES as SIZES } from '../constants/terrainShapes';
 import { VehicleKind } from '../enums/VehicleKind';
-import type { ShapeFrame, Side } from './shapeFrame';
+import { around } from './buildingParts';
+import type { ShapeFrame, Side, Span } from './shapeFrame';
 
 export interface VehiclePlan {
   /** Metres. */
@@ -56,146 +53,330 @@ function addCar(frame: ShapeFrame, plan: VehiclePlan) {
   );
 }
 
+/** A pickup that runs on rails, with a rack over its bed. */
 function addTruck(frame: ShapeFrame, plan: VehiclePlan) {
-  const { wheel, bed, cab } = SIZES.truck;
-  const { length, width, high } = plan;
+  const { wheel, bed, cab, rack } = SIZES.truck;
+  const { length, high } = plan;
+  const width = Math.max(plan.width, 2);
   const [u, v] = [length / 2, width / 2];
-  const floor = high + wheel / 2;
-  addWheels(frame, plan, { at: [-0.65, 0.6], size: wheel, top: floor + 0.3 });
-  frame.box([-u, u], [-v, v], [floor, floor + bed], COLORS.rustDark, COLORS.snow);
-  const size = [length * 0.3, width] as const;
-  const start = length * 0.05;
+  const floor = high + wheel * 0.7;
+  const side = floor + bed;
+  addWheels(frame, { ...plan, width }, { at: [-0.62, 0.62], size: wheel, top: floor + 0.25 });
+  // The bed is open: a floor and three low walls.
+  frame.box([-u, 0], [-v, v], [floor, floor + 0.25], COLORS.truck, COLORS.snow);
+  frame.box([-u, 0], [-v, -v + 0.1], [floor, side], COLORS.truck);
+  frame.box([-u, 0], [v - 0.1, v], [floor, side], COLORS.truck);
+  frame.box([-u, -u + 0.1], [-v, v], [floor, side], COLORS.truck);
+  frame.box([0, u], [-v, v], [floor, side], COLORS.truck);
   frame.box(
-    [start, start + size[0]],
-    [-v, v],
-    [floor + bed, floor + cab],
-    COLORS.rust,
+    [u * 0.55, u * 0.98],
+    [-v + 0.08, v - 0.08],
+    [side, side + 0.16],
+    COLORS.snowEdge,
+    COLORS.snow,
+    0.06,
+  );
+  frame.box(
+    [0, u * 0.55],
+    [-v + 0.05, v - 0.05],
+    [side, floor + cab],
+    COLORS.glass,
+    COLORS.snow,
+    0.16,
+  );
+  frame.box(
+    [0.1, u * 0.48],
+    [-v + 0.12, v - 0.12],
+    [floor + cab, floor + cab + 0.14],
+    COLORS.snowEdge,
+    COLORS.snow,
+    0.06,
+  );
+  const height = floor + rack;
+  for (const edge of [-v + 0.05, v - 0.05]) {
+    frame.beam(
+      frame.at(-u + 0.05, edge, side),
+      frame.at(-u + 0.05, edge, height),
+      0.07,
+      COLORS.wheel,
+    );
+    frame.beam(frame.at(0, edge, side), frame.at(0, edge, height), 0.07, COLORS.wheel);
+    frame.beam(
+      frame.at(-u + 0.05, edge, height),
+      frame.at(u * 0.5, edge, height),
+      0.07,
+      COLORS.wheel,
+    );
+  }
+  frame.beam(frame.at(-u + 0.05, -v, height), frame.at(-u + 0.05, v, height), 0.07, COLORS.wheel);
+  frame.box([u, u + 0.12], [-v + 0.1, v - 0.1], [floor, floor + 0.3], COLORS.wheel);
+}
+
+/** What every railway wagon stands on: a frame with buffers, on two sets of wheels. Returns the height of its floor. */
+function addUndercarriage(frame: ShapeFrame, { length, low, high }: VehiclePlan, width: number) {
+  const { lift } = SIZES.wagon;
+  const [u, v] = [length / 2, width / 2];
+  const floor = high + lift;
+  for (const end of [-0.66, 0.66]) {
+    for (const axle of [-0.75, 0.75]) {
+      for (const side of [-1, 1]) {
+        const [x, z] = [end * u + axle, side * (v - 0.55)];
+        frame.box(
+          [x - 0.42, x + 0.42],
+          [z - 0.1, z + 0.1],
+          [low - 0.05, floor - 0.25],
+          COLORS.wheel,
+          COLORS.wheel,
+          0.05,
+        );
+      }
+    }
+  }
+  frame.box([-u, u], [-v + 0.1, v - 0.1], [floor - 0.35, floor], COLORS.rustDark);
+  for (const end of [-1, 1]) {
+    frame.beam(
+      frame.at(end * u, 0, floor - 0.2),
+      frame.at(end * (u + 0.5), 0, floor - 0.2),
+      0.25,
+      COLORS.wheel,
+    );
+  }
+  return floor;
+}
+
+/** Two that lie side by side have one outline. */
+const wagonWidth = ({ width }: VehiclePlan) => Math.min(width, 4);
+
+/** Closed, for goods: ribs and slanting beams on its walls, a low roof, and one door that stands open. */
+function addWagon(frame: ShapeFrame, plan: VehiclePlan) {
+  const width = wagonWidth(plan);
+  const { length } = plan;
+  const size = [length, width] as const;
+  const [u, v] = [length / 2, width / 2];
+  const floor = addUndercarriage(frame, plan, width);
+  const top = floor + SIZES.wagon.wall;
+  frame.box([-u, u], [-v, v], [floor, top], COLORS.rust);
+  const sides: readonly Side[] = ['front', 'back'];
+  const panels = 6;
+  const door = 1.25;
+  for (const side of sides) {
+    const out = side === 'front' ? v + 0.06 : -v - 0.06;
+    for (let rib = 0; rib <= panels; rib++) {
+      const at = (rib / panels - 0.5) * (length - 0.1);
+      frame.onWall(side, size, [at - 0.06, at + 0.06], [floor, top], 0.09, COLORS.rustDark);
+      // One slanting beam in the panels beside the doors.
+      if (rib !== 1 && rib !== 4) continue;
+      const next = at + length / panels;
+      const [low, high] = rib === 1 ? [at, next] : [next, at];
+      frame.beam(
+        frame.at(low, out, floor + 0.1),
+        frame.at(high, out, top - 0.1),
+        0.1,
+        COLORS.rustDark,
+      );
+    }
+    for (const y of [floor + 0.05, top - 0.12]) {
+      frame.onWall(side, size, [-u, u], [y, y + 0.12], 0.1, COLORS.rustDark);
+    }
+    frame.onWall(side, size, [-door, door], [floor + 0.1, top - 0.2], 0.05, COLORS.hollow);
+    // The door slid half aside.
+    frame.onWall(side, size, [-0.1, 2 * door], [floor + 0.1, top - 0.2], 0.13, COLORS.rustDark);
+    for (const bar of [0.35, 0.65]) {
+      const y = floor + bar * (top - floor);
+      frame.onWall(side, size, [-0.1, 2 * door], [y, y + 0.08], 0.17, COLORS.rust);
+    }
+  }
+  frame.roof(
+    size,
+    [top, top + 0.55],
+    { overhang: 0.12, thickness: 0.16 },
+    { top: COLORS.snow, edge: COLORS.snowEdge, wall: COLORS.rust },
+  );
+}
+
+/** Flat, with stakes that hold a load of logs. */
+function addLogWagon(frame: ShapeFrame, plan: VehiclePlan) {
+  const width = Math.min(wagonWidth(plan), 3.2);
+  const [u, v] = [plan.length / 2, width / 2];
+  const floor = addUndercarriage(frame, plan, width);
+  const thick = 0.62;
+  const across = Math.floor((width - 0.3) / thick);
+  for (let row = 0; row < 3; row++) {
+    const count = across - row;
+    for (let log = 0; log < count; log++) {
+      const at = (log - (count - 1) / 2) * thick;
+      const y = floor + thick / 2 + row * thick * 0.86;
+      const color = (log + row) % 2 ? COLORS.logPale : COLORS.log;
+      const reach = u - 0.35 - ((log * 7 + row * 3) % 4) * 0.12;
+      frame.beam(frame.at(-reach, at, y), frame.at(reach, at, y), thick * 0.94, color);
+      for (const end of [-1, 1]) {
+        frame.beam(
+          frame.at(end * reach, at, y),
+          frame.at(end * (reach + 0.03), at, y),
+          thick * 0.8,
+          COLORS.logEnd,
+        );
+      }
+    }
+    if (row === 2)
+      frame.box(
+        [-u + 0.8, u - 0.8],
+        around(count * thick * 0.9),
+        [floor + 0.05 + (row + 1) * thick * 0.88, floor + 0.2 + (row + 1) * thick * 0.88],
+        COLORS.snowEdge,
+        COLORS.snow,
+        0.12,
+      );
+  }
+  for (const part of [-0.85, -0.3, 0.3, 0.85]) {
+    for (const side of [-v, v]) {
+      frame.beam(
+        frame.at(part * u, side, floor - 0.2),
+        frame.at(part * u, side, floor + 1.7),
+        0.12,
+        COLORS.rustDark,
+      );
+    }
+  }
+}
+
+/** A rail car for people, with a raised cabin in the middle of its roof. */
+function addSpeeder(frame: ShapeFrame, plan: VehiclePlan) {
+  const { wall, cupola } = SIZES.speeder;
+  // Its outline has what lies around it too.
+  const size = [plan.length * 0.92, Math.min(plan.width, 3.4)] as const;
+  const [u, v] = [size[0] / 2, size[1] / 2];
+  const floor = addUndercarriage(frame, { ...plan, length: size[0] }, size[1]);
+  const top = floor + wall;
+  const color = COLORS.speeder;
+  frame.box([-u, u], [-v, v], [floor - 0.2, top], color);
+  frame.box(
+    [-u - 0.02, u + 0.02],
+    [-v - 0.02, v + 0.02],
+    [floor + 0.35, floor + 0.55],
+    COLORS.rustDark,
+  );
+  const glass = (
+    length: number,
+    count: number,
+    side: Side,
+    on: readonly [number, number],
+    heights: Span,
+  ) => {
+    for (let i = 0; i < count; i++) {
+      const at = ((i + 0.5) / count - 0.5) * length;
+      const half = length / count / 2 - 0.16;
+      frame.onWall(side, on, [at - half, at + half], heights, 0.05, COLORS.glass);
+    }
+  };
+  const row: Span = [floor + 1.15, floor + 2.05];
+  for (const side of ['front', 'back'] as const) glass(size[0] - 0.6, 5, side, size, row);
+  for (const side of ['left', 'right'] as const) glass(size[1] - 0.3, 2, side, size, row);
+  frame.onWall(
+    'front',
+    size,
+    [-u * 0.62, -u * 0.62 + 0.9],
+    [floor, floor + 2.1],
+    0.08,
+    COLORS.hollow,
+  );
+  frame.box([-u, u], [-v, v], [top, top + 0.3], color, COLORS.snow, 0.35);
+
+  const raised = [3.4, size[1] - 0.5] as const;
+  const roof = top + 0.2 + cupola;
+  frame.box(around(raised[0]), around(raised[1]), [top, roof], color);
+  for (const side of ['front', 'back'] as const)
+    glass(raised[0] - 0.2, 2, side, raised, [top + 0.45, roof - 0.2]);
+  for (const side of ['left', 'right'] as const)
+    glass(raised[1] - 0.2, 2, side, raised, [top + 0.45, roof - 0.2]);
+  frame.box(
+    around(raised[0] + 0.3),
+    around(raised[1] + 0.3),
+    [roof, roof + 0.2],
+    COLORS.snowEdge,
+    COLORS.snow,
+    0.1,
+  );
+  // A ladder at one end.
+  for (const side of [0.55, 1.05]) {
+    frame.beam(
+      frame.at(u + 0.08, side, floor),
+      frame.at(u + 0.08, side, top + 0.9),
+      0.06,
+      COLORS.wheel,
+    );
+  }
+  for (let rung = 0.4; rung < wall; rung += 0.45) {
+    frame.beam(
+      frame.at(u + 0.08, 0.55, floor + rung),
+      frame.at(u + 0.08, 1.05, floor + rung),
+      0.05,
+      COLORS.wheel,
+    );
+  }
+}
+
+/** A small one that crashed: its tail and one wing broke off. */
+function addPlane(frame: ShapeFrame, plan: VehiclePlan) {
+  const { height, span } = SIZES.plane;
+  const { length, middle } = plan;
+  // On a mountain: it hangs over the slope instead of reaching down to it.
+  const floor = middle + 0.15;
+  const top = floor + height;
+  const u = length / 2;
+  const v = 0.72;
+  const color = COLORS.plane;
+  frame.box([-u * 0.45, u * 0.62], [-v, v], [floor, top], color, COLORS.snow, 0.12);
+  // Thinner to the back, where it is torn open, and to the engine.
+  frame.box(
+    [-u * 1.1, -u * 0.4],
+    [-v * 0.72, v * 0.72],
+    [floor + 0.3, top - 0.3],
+    color,
     COLORS.snow,
     0.1,
   );
   frame.box(
-    [start - 0.04, start + size[0] + 0.04],
-    [-v + 0.2, v - 0.2],
-    [floor + bed + 0.5, floor + cab - 0.15],
-    COLORS.glass,
+    [-u * 1.12, -u * 1.05],
+    [-v * 0.55, v * 0.55],
+    [floor + 0.45, top - 0.5],
+    COLORS.hollow,
   );
   frame.box(
-    [start + size[0], u],
-    [-v + 0.1, v - 0.1],
-    [floor + bed, floor + bed + 0.35],
-    COLORS.rust,
-    COLORS.snow,
-  );
-}
-
-/** Of a railway: a closed one for goods. */
-function addWagon(frame: ShapeFrame, plan: VehiclePlan) {
-  const { lift, wall } = SIZES.wagon;
-  const { length, low, high } = plan;
-  // Two that lie side by side have one outline.
-  const width = Math.min(plan.width, 4.2);
-  const [u, v] = [length / 2, width / 2];
-  const floor = high + lift;
-  const top = floor + wall;
-  for (const end of [-0.62, 0.62]) {
-    frame.box(
-      [end * u - 1.1, end * u + 1.1],
-      [-v + 0.35, v - 0.35],
-      [low - 0.1, floor],
-      COLORS.wheel,
-    );
-  }
-  frame.box([-u, u], [-v, v], [floor, top], COLORS.rust);
-  const size = [length, width] as const;
-  const sides: readonly Side[] = ['front', 'back'];
-  for (const side of sides) {
-    for (let rib = -u + 0.1; rib <= u; rib += (length - 0.2) / 8) {
-      frame.onWall(side, size, [rib - 0.07, rib + 0.07], [floor, top], 0.08, COLORS.rustDark);
-    }
-    frame.onWall(side, size, [-1.2, 1.2], [floor + 0.15, top - 0.2], 0.14, COLORS.rustDark);
-  }
-  frame.box(
-    [-u - 0.1, u + 0.1],
-    [-v - 0.1, v + 0.1],
-    [top, top + 0.35],
-    COLORS.metal,
-    COLORS.snow,
-    0.3,
-  );
-}
-
-/** A small rail car that carries people. */
-function addSpeeder(frame: ShapeFrame, plan: VehiclePlan) {
-  const { lift, wall } = SIZES.speeder;
-  const { length, width, high } = plan;
-  const floor = high + lift;
-  const top = floor + wall;
-  // Its outline has what lies around it too.
-  const size = [length * 0.8, Math.min(width, 3)] as const;
-  const [u, v] = [size[0] / 2, size[1] / 2];
-  addWheels(frame, { ...plan, width: size[1] }, { at: [-0.5, 0.5], size: 0.8, top: floor });
-  frame.box([-u - 0.4, u + 0.4], [-v, v], [floor - 0.25, floor], COLORS.wheel);
-  frame.box([-u, u], [-v, v], [floor, top], COLORS.plane);
-  for (const side of SHAPE_SIDES) {
-    const half = (side === 'front' || side === 'back' ? u : v) - 0.3;
-    const count = side === 'front' || side === 'back' ? 4 : 1;
-    for (let i = 0; i < count; i++) {
-      const [from, to] = [i, i + 1].map((n) => (n / count) * 2 * half - half);
-      if (from === undefined || to === undefined) continue;
-      frame.onWall(
-        side,
-        size,
-        [from + 0.12, to - 0.12],
-        [floor + 0.85, top - 0.3],
-        0.05,
-        COLORS.glass,
-      );
-    }
-  }
-  frame.box(
-    [-u - 0.15, u + 0.15],
-    [-v - 0.1, v + 0.1],
-    [top, top + 0.2],
+    [u * 0.6, u * 1.05],
+    [-v * 0.85, v * 0.85],
+    [floor + 0.12, top - 0.45],
     COLORS.metal,
     COLORS.snow,
     0.12,
   );
-}
-
-/** A small one that crashed: a body with a window, a tail and one wing. */
-function addPlane(frame: ShapeFrame, plan: VehiclePlan) {
-  const { height, span } = SIZES.plane;
-  const { length, middle } = plan;
-  const [u, v] = [length / 2, 0.75];
-  // On a mountain: it hangs over the slope instead of reaching down to it.
-  const floor = middle + 0.1;
-  const top = floor + height;
-  frame.box([-u, u], [-v, v], [floor - 0.5, top], COLORS.plane, COLORS.metal, 0.15);
   frame.box(
-    [u - 0.1, u + 1.1],
-    [-v + 0.15, v - 0.15],
-    [floor + 0.2, top - 0.5],
-    COLORS.wheel,
-    COLORS.wheel,
-    0.2,
-  );
-  frame.box(
-    [u * 0.25, u * 0.85],
+    [-u * 0.1, u * 0.56],
     [-v - 0.03, v + 0.03],
-    [top - 0.7, top - 0.15],
+    [top - 0.8, top - 0.22],
     COLORS.glass,
-    COLORS.metal,
-    0.1,
+    COLORS.glass,
+    0.08,
   );
+  frame.box([u * 0.5, u * 0.64], [-v + 0.12, v - 0.12], [top - 0.72, top - 0.18], COLORS.glass);
+  // The wing on one side, and the stub of the other.
   frame.box(
-    [-u - 2.4, -u + 0.1],
-    [-0.35, 0.35],
-    [floor + 0.4, top - 0.35],
-    COLORS.plane,
+    [-u * 0.2, u * 0.42],
+    [-v - 0.4, span * 0.52],
+    [top - 0.02, top + 0.16],
+    color,
+    COLORS.snow,
+  );
+  frame.beam(
+    frame.at(u * 0.1, v, floor + 0.3),
+    frame.at(u * 0.1, span * 0.27, top),
+    0.09,
     COLORS.metal,
   );
-  frame.box([-u - 2.4, -u - 1.4], [-0.08, 0.08], [top - 0.4, top + 1], COLORS.plane);
-  frame.box([-0.2, 1.2], [-v, span / 2], [top, top + 0.16], COLORS.plane, COLORS.snow);
+  const nose = u * 1.05 + 0.12;
+  const hub = floor + 0.62;
+  frame.beam(frame.at(nose, -0.25, hub - 1), frame.at(nose, 0.25, hub + 1), 0.12, COLORS.wheel);
+  frame.beam(frame.at(nose, 0.95, hub - 0.3), frame.at(nose, -0.95, hub + 0.3), 0.12, COLORS.wheel);
 }
 
 /** Flat on the ground. */
@@ -214,6 +395,7 @@ const vehicles: Record<VehicleKind, (frame: ShapeFrame, plan: VehiclePlan) => vo
   [VehicleKind.Car]: addCar,
   [VehicleKind.Truck]: addTruck,
   [VehicleKind.Wagon]: addWagon,
+  [VehicleKind.LogWagon]: addLogWagon,
   [VehicleKind.Speeder]: addSpeeder,
   [VehicleKind.Plane]: addPlane,
   [VehicleKind.Wreck]: addWreck,

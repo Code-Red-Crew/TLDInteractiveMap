@@ -123,6 +123,15 @@ function addBlock(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
         [low, top - below],
         SHAPE_COLORS.stoneDark,
       );
+      // High windows between them.
+      if (i === count - 1) continue;
+      const next = at + long / count / 2;
+      wall.box(
+        [next - 0.8, next + 0.8],
+        [-0.12, 0],
+        [top - below - 2.6, top - below - 0.8],
+        SHAPE_COLORS.glass,
+      );
     }
   });
 }

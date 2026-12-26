@@ -78,13 +78,15 @@ test('the door of a building is on the side of its marker', () => {
     ...empty,
     houses: [{ box: [50, 50, 20, 10, 0] as TerrainBox, kind: BuildingKind.Cabin }],
   };
-  // How far a porch, which only the side with the door has, reaches past the walls and the roof.
+  // How far things on the ground reach: the steps, which only the side with the door has, go past the walls.
   const reach = (door: [number, number]) => {
     const [house] = flat.houses;
     const shapes = standingShapes({ ...flat, houses: house ? [{ ...house, door }] : [] }, land);
     const inner = [...shapes]
-      .flatMap((value, i) => (i % 9 === 0 ? [{ x: value, z: shapes[i + 2] ?? 0 }] : []))
-      .filter(({ x, z }) => Math.hypot(x - 50, z - 50) < 20);
+      .flatMap((value, i) =>
+        i % 9 === 0 ? [{ x: value, y: shapes[i + 1] ?? 0, z: shapes[i + 2] ?? 0 }] : [],
+      )
+      .filter(({ x, y, z }) => y < 10.3 && Math.hypot(x - 50, z - 50) < 20);
     return {
       west: 50 - Math.min(...inner.map(({ x }) => x)),
       east: Math.max(...inner.map(({ x }) => x)) - 50,
@@ -93,7 +95,7 @@ test('the door of a building is on the side of its marker', () => {
     };
   };
   const south = reach([50, 56]);
-  expect(south.south).toBeGreaterThan(south.north + 0.5);
+  expect(south.south).toBeGreaterThan(south.north + 0.2);
   const west = reach([39, 50]);
-  expect(west.west).toBeGreaterThan(west.east + 0.5);
+  expect(west.west).toBeGreaterThan(west.east + 0.2);
 });

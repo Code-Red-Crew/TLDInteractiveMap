@@ -33,6 +33,17 @@ export class ShapeFrame {
     return { x: this.place.x + u * cos - v * sin, y, z: this.place.z + u * sin + v * cos };
   }
 
+  /** The same middle, turned by a quarter more: what was along the shape is now across it. */
+  quarterTurned(): ShapeFrame {
+    return new ShapeFrame(this.mesh, { ...this.place, angle: this.place.angle + 90 });
+  }
+
+  /** The same direction, with its middle moved. */
+  moved(u: number, v: number): ShapeFrame {
+    const { x, z } = this.at(u, v, 0);
+    return new ShapeFrame(this.mesh, { ...this.place, x, z });
+  }
+
   /** A box. Its top can be smaller by `taper` metres on each side, as of a rock. */
   box([u0, u1]: Span, [v0, v1]: Span, [y0, y1]: Span, color: string, top = color, taper = 0) {
     const low = [
@@ -91,15 +102,15 @@ export class ShapeFrame {
 
   /**
    * A roof with two slopes on a box of `length` by `width`, and the walls below it at both ends. The ridge goes along
-   * the longer side.
+   * the longer side, or along u or v when `along` says so.
    */
   roof(
     [length, width]: readonly [number, number],
     [eaves, ridge]: Span,
-    { overhang, thickness }: { overhang: number; thickness: number },
+    { overhang, thickness, along }: { overhang: number; thickness: number; along?: 'u' | 'v' },
     colors: { top: string; edge: string; wall: string },
   ) {
-    const isAlong = length >= width;
+    const isAlong = along === undefined ? length >= width : along === 'u';
     const [half, halfWidth] = isAlong ? [length / 2, width / 2] : [width / 2, length / 2];
     const at = (along: number, across: number, y: number) =>
       isAlong ? this.at(along, across, y) : this.at(-across, along, y);

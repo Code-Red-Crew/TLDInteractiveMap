@@ -3,6 +3,7 @@ export enum VehicleKind {
   Car = 'car',
   Truck = 'truck',
   Wagon = 'wagon',
+  LogWagon = 'log-wagon',
   Speeder = 'speeder',
   Plane = 'plane',
   /** A part that broke off. */
