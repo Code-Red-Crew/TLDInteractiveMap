@@ -11,6 +11,7 @@ It runs in your browser, on a computer or a phone. It is free, with no ads and n
 - 30 maps: every region, the places between them, and the Far Territory and Iron Road expansions
 - More than 30,000 markers outdoors: shelter, loot, tools, plants, animals, rope climbs and more
 - More than 600 buildings, caves and vehicles that you can look inside
+- Every map in 3D too, and almost every inside of a building, cave or vehicle
 - Markers for each difficulty: Pilgrim, Voyageur, Stalker, Interloper and Misery
 
 **Spoiler warning:** the map shows where things are. If you want to explore on your own first, show only "Shelter and travel".
