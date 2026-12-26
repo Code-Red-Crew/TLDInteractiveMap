@@ -13,7 +13,7 @@ interface OfflineMapsProps {
 
 /** One line: how many maps open without internet, with a button to choose them. Nothing where that is impossible. */
 export function OfflineMaps({ regions }: OfflineMapsProps) {
-  const { maps, save, remove } = useOfflineMaps();
+  const { maps, save, saveAll, remove } = useOfflineMaps();
   const [isOpen, setIsOpen] = useState(false);
   if (maps.size === 0) return null;
   const savedCount = [...maps.values()].filter(({ state }) => state === OfflineState.Saved).length;
@@ -31,7 +31,13 @@ export function OfflineMaps({ regions }: OfflineMapsProps) {
         closeLabel={text.editor.close}
         onClose={() => setIsOpen(false)}
       >
-        <OfflineMapList regions={regions} maps={maps} onSave={save} onRemove={remove} />
+        <OfflineMapList
+          regions={regions}
+          maps={maps}
+          onSave={save}
+          onSaveAll={saveAll}
+          onRemove={remove}
+        />
       </Dialog>
     </>
   );

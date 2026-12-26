@@ -5,7 +5,9 @@ import { LEGAL_PATH } from '../src/constants/url';
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { REGION_COUNT } from './gameRegions';
+import { openSave, sampleSave, savePanel } from './gameSave';
 import { expectMarkers } from './markers';
+import links from './saveLinks/sample-region.json' with { type: 'json' };
 import { openSidebar } from './sidebar';
 import { startSiteServer } from './siteServer';
 import { skipWelcome } from './welcome';
@@ -31,9 +33,15 @@ async function openRegion(page: Page) {
 const summary = (page: Page, savedCount: number) =>
   page.getByText(offlineMaps.summary(savedCount, REGION_COUNT));
 
+/** On a phone, the sidebar can only be opened once the page is there. */
+async function openLoadedSidebar(page: Page) {
+  await expect(page.getByText(/^Offline maps:/)).toBeAttached();
+  await openSidebar(page);
+}
+
 /** Opens the list of maps that can be saved. */
 async function openMapList(page: Page) {
-  await openSidebar(page);
+  await openLoadedSidebar(page);
   await page.getByRole('button', { name: offlineMaps.choose, exact: true }).click();
   return page.getByRole('dialog', { name: offlineMaps.title });
 }
@@ -158,4 +166,59 @@ test('with internet, a new version of the site opens right away and is stored', 
   await site.stop();
   await page.reload();
   await expect(page.getByText(newTitle)).toBeAttached();
+});
+
+test('opens a game save without internet, and keeps what is found then', async ({
+  page,
+  context,
+}) => {
+  const place = site.url + selectionSearch(region.id, 'dropped-backpack');
+  await page.goto(place);
+  await saveMap(page, region.name);
+
+  await context.setOffline(true);
+  await page.reload();
+  await openLoadedSidebar(page);
+  await openSave(
+    page,
+    sampleSave({
+      name: 'Long winter',
+      scene: links.scene,
+      containers: [{ id: 'backpack-1', items: ['CandyBar'] }],
+    }),
+  );
+  await expect(savePanel(page)).toContainText('Long winter');
+  await page.goto(place);
+  const found = page.getByRole('checkbox', { name: text.marker.found, exact: true });
+  await found.check();
+  await page.reload();
+  await expect(found).toBeChecked();
+
+  await context.setOffline(false);
+  await page.reload();
+  await expect(found).toBeChecked();
+});
+
+test('saves all maps one after the other, and keeps those that are done when it fails', async ({
+  page,
+  context,
+}) => {
+  await page.goto(site.url);
+  const list = await openMapList(page);
+  const saveAll = list.getByRole('button', { name: /^Save all/ });
+  const removeButtons = list.getByRole('button', { name: /^Remove / });
+  const sizeOfAll = await saveAll.textContent();
+  await saveAll.click();
+  await expect(saveAll).toBeDisabled();
+  await expect(removeButtons.nth(1)).toBeVisible({ timeout: SAVE_TIMEOUT });
+
+  await context.setOffline(true);
+  await expect(saveAll).toBeEnabled({ timeout: SAVE_TIMEOUT });
+  // The button now offers only the rest.
+  await expect(saveAll).not.toHaveText(sizeOfAll ?? '');
+  const savedCount = await removeButtons.count();
+  await expect(list.getByText(offlineMaps.states.failed())).toHaveCount(REGION_COUNT - savedCount);
+  await context.setOffline(false);
+  await page.reload();
+  await expect(summary(page, savedCount)).toBeVisible();
 });

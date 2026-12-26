@@ -375,6 +375,7 @@ export const en = {
     summary: (saved: number, total: number) => `Offline maps: ${saved} of ${total}`,
     choose: 'choose',
     hint: 'Saved maps open without internet, with their buildings. They are kept in this browser. The first one also saves the site itself, a few megabytes more.',
+    saveAll: (bytes: number) => `Save all (${megabytes(Locale.English, bytes)})`,
     save: 'Save',
     saveNamed: (region: string) => `Save ${region}`,
     remove: 'Remove',

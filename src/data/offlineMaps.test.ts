@@ -42,13 +42,16 @@ function createCaches() {
 
 let fetched: string[];
 let broken: string | undefined;
+let slow: string | undefined;
 
 beforeEach(() => {
   fetched = [];
   broken = undefined;
+  slow = undefined;
   vi.stubGlobal('caches', createCaches());
   vi.stubGlobal('fetch', async (url: string) => {
     fetched.push(url);
+    if (slow && url.includes(slow)) await new Promise((resolve) => setTimeout(resolve, 20));
     if (broken && url.includes(broken)) return new Response(null, { status: 404 });
     return new Response(url.includes('.json') ? JSON.stringify(data) : 'image');
   });
@@ -75,6 +78,22 @@ test('leaves nothing behind when saving fails', async () => {
   broken = 'lake.webp';
   await expect(saveMap(summary('a'), ignore)).rejects.toThrow('404');
   expect(await savedMap(summary('a'))).toEqual({ isWanted: false, isComplete: false });
+});
+
+test('reports no progress any more once saving has failed', async () => {
+  broken = 'lake.webp';
+  slow = 'lake.save.json';
+  let hasFailed = false;
+  const lateParts: number[] = [];
+  const onProgress = (part: number) => {
+    if (hasFailed) lateParts.push(part);
+  };
+  await saveMap(summary('a'), onProgress).catch(() => {
+    hasFailed = true;
+  });
+  await new Promise((resolve) => setTimeout(resolve, 40));
+  expect(hasFailed).toBe(true);
+  expect(lateParts).toEqual([]);
 });
 
 test('a new version downloads only what changed, and the old one stays until it is removed', async () => {

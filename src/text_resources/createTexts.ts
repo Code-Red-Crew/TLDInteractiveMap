@@ -161,6 +161,7 @@ export function createTexts(locale: Locale, words: Words): TextResources {
     offlineMaps: {
       ...words.offlineMaps,
       summary: (saved, total) => fill(words.offlineMaps.summary, { saved, total }),
+      saveAll: (bytes) => fill(words.offlineMaps.saveAll, { size: megabytes(locale, bytes) }),
       save: words.runs.save,
       saveNamed: (name) => fill(words.offlineMaps.saveNamed, { name }),
       remove: words.runs.delete,

@@ -21,14 +21,24 @@ export async function storeFiles(
 ) {
   const waiting = files.values();
   let done = 0;
+  let hasFailed = false;
   const download = async () => {
     for (const src of waiting) {
-      await cache.put(addressOf(src), await readFile(src));
+      if (hasFailed) return;
+      try {
+        await cache.put(addressOf(src), await readFile(src));
+      } catch (error) {
+        hasFailed = true;
+        throw error;
+      }
       done++;
       onProgress?.(done / files.length);
     }
   };
-  await Promise.all(Array.from({ length: OFFLINE_DOWNLOADS }, download));
+  // Waits for all of them, so that nothing is stored or reported any more once this has failed.
+  const downloads = await Promise.allSettled(Array.from({ length: OFFLINE_DOWNLOADS }, download));
+  const failed = downloads.find((one) => one.status === 'rejected');
+  if (failed) throw failed.reason;
 }
 
 /** Deletes the caches whose names start like this, except one. */

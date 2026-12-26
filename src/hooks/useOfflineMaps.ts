@@ -51,6 +51,12 @@ async function store(chosen: readonly RegionSummary[]) {
 
 const saveOfflineMap = (region: RegionSummary) => store([region]);
 
+/** One after the other, so that the first ones can be used when the player leaves before the end. */
+async function saveOfflineMaps(regions: readonly RegionSummary[]) {
+  change(regions, OfflineState.Saving);
+  for (const region of regions) await store([region]);
+}
+
 async function removeOfflineMap(region: RegionSummary) {
   await removeMap(region);
   if (!(await hasSavedMaps())) await removeSite();
@@ -78,9 +84,10 @@ export async function updateOfflineMaps(regions: readonly RegionSummary[]) {
   }
 }
 
-/** The maps by region id, and functions to save and remove one. Empty in browsers that cannot save maps. */
+/** The maps by region id, and functions to save and remove them. Empty in browsers that cannot save maps. */
 export const useOfflineMaps = () => ({
   maps: useSyncExternalStore(subscribe, () => maps),
   save: saveOfflineMap,
+  saveAll: saveOfflineMaps,
   remove: removeOfflineMap,
 });
