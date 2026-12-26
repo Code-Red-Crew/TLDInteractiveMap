@@ -27,6 +27,7 @@ import { RegionImage } from './RegionImage';
 import { RotationControls, type RotationButtons } from './RotationControls';
 import { SmoothZoom } from './SmoothZoom';
 import { StartView } from './StartView';
+import { TilesAhead } from './TilesAhead';
 
 interface MapViewProps {
   region: Pick<Region, 'id' | 'image'>;
@@ -178,6 +179,14 @@ export function MapView({
           onStateChange={setImageState}
           onTilesLoadingChange={setTilesLoading}
         />
+        {image.tiles && (
+          <TilesAhead
+            grid={image.tiles}
+            width={image.width}
+            height={image.height}
+            canLoad={imageState === LoadState.Ready && !areTilesLoading}
+          />
+        )}
         <Pane name={PAPER_PANE.name} style={{ zIndex: PAPER_PANE.zIndex }}>
           {showGrain && <PaperGrain width={image.width} height={image.height} />}
         </Pane>

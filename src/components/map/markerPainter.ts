@@ -118,7 +118,8 @@ export class MarkerPainter {
     context.fill();
   }
 
-  private badge(look: MarkerLook): HTMLCanvasElement {
+  /** The badge of a look, drawn the first time it is asked for. */
+  badge(look: MarkerLook): HTMLCanvasElement {
     const key = Object.values(look).join('|');
     const existing = this.badges.get(key);
     if (existing) return existing;

@@ -11,6 +11,7 @@ import {
   ZOOM_GLIDE_TIME,
   ZOOM_IDLE_TIME,
   ZOOM_PER_WHEEL_PIXEL,
+  ZOOM_REST,
 } from '../../constants/map';
 import { centerWithSpotAt, glide, settledZoom, wheelPixels } from '../../utils/smoothZoom';
 
@@ -93,13 +94,12 @@ export function glideZoom(map: LeafletMap): () => void {
     const elapsed = Math.max(time - lastTime, 0);
     lastTime = time;
     // Stop at a whole step, where the map image is sharpest, once the player has stopped.
-    if (time - lastInput > ZOOM_IDLE_TIME) {
-      target = settled(target);
-    }
+    const isIdle = time - lastInput > ZOOM_IDLE_TIME;
+    if (isIdle) target = settled(target);
     const zoom = glide(map.getZoom(), target, elapsed, ZOOM_GLIDE_TIME);
-    const isThere = Math.abs(zoom - target) < 0.002;
+    const isThere = isIdle && Math.abs(zoom - target) < ZOOM_REST;
     show(isThere ? target : zoom);
-    if (isThere && time - lastInput > ZOOM_IDLE_TIME) finish();
+    if (isThere) finish();
     else frame = requestAnimationFrame(step);
   };
 
@@ -123,7 +123,6 @@ export function glideZoom(map: LeafletMap): () => void {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       target = settled(target);
       show(target);
-      finish();
     }
   };
 
@@ -151,6 +150,8 @@ export function glideZoom(map: LeafletMap): () => void {
   const onTouch = (event: TouchEvent) => {
     if (event.touches.length > 1) finish();
   };
+  // A zoom of Leaflet's own, such as to a group of markers. It also sends this for ours, before there is an anchor.
+  map.on('zoomstart', finish);
   container.addEventListener('wheel', onWheel, { passive: false });
   container.addEventListener('pointerdown', onPress, true);
   // Also outside the map, and before Leaflet hears of it.
@@ -172,6 +173,7 @@ export function glideZoom(map: LeafletMap): () => void {
   return () => {
     onRelease();
     finish();
+    map.off('zoomstart', finish);
     window.removeEventListener('pointerup', onRelease, true);
     window.removeEventListener('pointercancel', onRelease, true);
     container.removeEventListener('wheel', onWheel);

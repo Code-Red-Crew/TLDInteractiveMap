@@ -13,6 +13,12 @@ export const UNGROUPED_ZOOM = 2;
 
 /** The zoom counts in steps of this size for the groups, so they do not change in every frame of a zoom. */
 export const GROUP_ZOOM_STEP = 0.5;
+/**
+ * How many of those steps from the present zoom the groups are made ahead, in this order, so a zoom does not have
+ * to wait for them when it ends. One each time the map has been at rest for so many milliseconds.
+ */
+export const GROUP_STEPS_AHEAD = [1, -1, 2, -2];
+export const GROUP_AHEAD_DELAY = 100;
 
 /** The tag with the number of markers, on the bottom right corner of a badge. Parts of the badge's size. */
 export const COUNT_TAG = {

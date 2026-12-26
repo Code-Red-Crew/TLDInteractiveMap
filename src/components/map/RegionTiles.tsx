@@ -1,15 +1,32 @@
-import { Point, TileLayer, type Coords, type DoneCallback, type TileLayerOptions } from 'leaflet';
+import {
+  Point,
+  TileLayer,
+  type Coords,
+  type DoneCallback,
+  type LatLng,
+  type LeafletEventHandlerFn,
+  type Map as LeafletMap,
+  type TileLayerOptions,
+  type ZoomAnimEvent,
+} from 'leaflet';
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
-import { TILES_MIN_ZOOM } from '../../constants/map';
+import { TILE_STEP_TIME, TILES_MIN_ZOOM, TILES_REST_DELAY } from '../../constants/map';
 import type { Size } from '../../types/geometry';
 import { imageBounds } from '../../utils/coordinates';
 import { tileBackground, tileSrc, type TileGrid } from '../../utils/tiles';
 
-/** Leaflet's tile layer, with the tile files named by column and row from the top-left. */
+/**
+ * Leaflet's tile layer, with the tile files named by column and row from the top-left. Until the map
+ * has been at rest for a moment, it only stretches and moves the tiles that are there. Then it loads or sharpens
+ * one after another, and stops when the map moves again. Leaflet's own options for this do not hold back a zoom
+ * that glides.
+ */
 class GridTileLayer extends TileLayer {
   private readonly grid: TileGrid;
   private readonly baseUrl: string;
+  /** Until the next tile is loaded or drawn sharply. */
+  private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(grid: TileGrid, baseUrl: string, options: TileLayerOptions) {
     super('', options);
@@ -17,14 +34,70 @@ class GridTileLayer extends TileLayer {
     this.baseUrl = baseUrl;
   }
 
+  override getEvents(): Record<string, LeafletEventHandlerFn> {
+    const stretchTo = (center: LatLng, zoom: number) => {
+      // Read by the CSS that keeps the browser from drawing the tiles sharply at each size.
+      for (const { el } of Object.values(this._tiles)) el.classList.remove('is-sharp');
+      this._setZoomTransforms(center, zoom);
+    };
+    const stretch = () => stretchTo(this._map.getCenter(), this._map.getZoom());
+    return {
+      ...super.getEvents?.(),
+      viewreset: stretch,
+      zoom: stretch,
+      zoomanim: (event) => {
+        const { center, zoom } = event as ZoomAnimEvent;
+        stretchTo(center, zoom);
+      },
+      movestart: () => clearTimeout(this.timer),
+      moveend: () => {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => {
+          this._resetView();
+          this.sharpenNext();
+        }, TILES_REST_DELAY);
+      },
+    };
+  }
+
+  override onAdd(map: LeafletMap): this {
+    super.onAdd(map);
+    this.sharpenNext();
+    return this;
+  }
+
+  override onRemove(map: LeafletMap): this {
+    clearTimeout(this.timer);
+    return super.onRemove(map);
+  }
+
   override getTileUrl(coords: Coords): string {
     return this.baseUrl + tileSrc(this.grid, coords);
   }
 
   override createTile(coords: Coords, done: DoneCallback): HTMLElement {
-    const tile = super.createTile(coords, done);
+    const tile = document.createElement('img');
+    tile.alt = '';
+    tile.onload = () => done(undefined, tile);
+    tile.onerror = () => done(new Error(`The tile ${this.getTileUrl(coords)} did not load`), tile);
     Object.assign(tile.style, tileBackground(this.grid, coords));
     return tile;
+  }
+
+  /** Loads the tile closest to the middle of the view, or draws it sharply if it is there, and goes on with the next. */
+  private sharpenNext() {
+    const { lat, lng } = this._map.getCenter();
+    const { x: width, y: height } = this.getTileSize();
+    const distance = ({ x, y }: Coords) =>
+      Math.hypot(x + 0.5 - lng / width, y + 0.5 + lat / height);
+    const [next] = Object.values(this._tiles)
+      .filter(({ el }) => !el.classList.contains('is-sharp'))
+      .toSorted((a, b) => distance(a.coords) - distance(b.coords));
+    if (!next) return;
+    const { el, coords } = next;
+    if (!el.hasAttribute('src')) el.setAttribute('src', this.getTileUrl(coords));
+    el.classList.add('is-sharp');
+    this.timer = setTimeout(() => this.sharpenNext(), TILE_STEP_TIME);
   }
 }
 
@@ -49,8 +122,8 @@ export function RegionTiles({ grid, width, height, onLoadingChange }: RegionTile
       minZoom: TILES_MIN_ZOOM,
       minNativeZoom: 0,
       maxNativeZoom: 0,
-      // Redraw the tiles when a zoom ends, not at every step of it: each redraw rasterizes the SVG again.
-      updateWhenZooming: false,
+      // Not while the map is dragged.
+      updateWhenIdle: true,
       // Above the whole image, which shares the tile pane, also when that is replaced while the tiles are there.
       zIndex: 2,
       bounds: imageBounds({ width, height }),
