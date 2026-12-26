@@ -30,7 +30,7 @@ function surfaceOf(floor: FloorIn3D, plan: Size, pixelsPerMetre: number) {
     case FloorShape.Rooms:
       return floorPicture(floor, plan, pixelsPerMetre);
     case FloorShape.Cave:
-      return cavePicture();
+      return cavePicture(floor, plan, pixelsPerMetre);
     case FloorShape.Vehicle:
       return emptyPicture();
   }

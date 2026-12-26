@@ -2,7 +2,8 @@
 export const ROOM_SIZES = {
   wall: 1.55,
   sill: 0.95,
-  thickness: 0.13,
+  /** Where the building was cut for the lower and the higher lines of its walls. */
+  cuts: [0.55, 1.3],
   /** The thinnest post. */
   post: 0.06,
   /** Stairs to a higher floor end at this height, as cut off as the walls. */
@@ -14,7 +15,7 @@ export const ROOM_SIZES = {
   /** Of the boards of the floor. */
   board: 0.24,
   slab: 0.18,
-};
+} as const;
 
 /** Metres. The rock around a cave is cut off as well. */
 export const CAVE_SIZES = {
@@ -34,7 +35,21 @@ export const CAVE_SIZES = {
   base: 0.8,
 };
 /** Pixels of the picture of the ground of a cave, and how many spots it has. */
-export const CAVE_PICTURE = { pixels: 1024, spots: 2600, largest: 34 };
+/** Which walls lean, as under a roof. Lengths are metres. */
+export const LEANING_WALLS = {
+  /** The steps of stairs lean as well, but are narrower. */
+  shortest: 2.6,
+  /** Between the lower and the higher line. */
+  farthest: 1.25,
+  /** The shares of a wall that count as nearly nothing and as nearly all of it. */
+  little: 0.3,
+  most: 0.7,
+  /** The sine of the angle between two walls that still count as parallel. */
+  turned: 0.1,
+} as const;
+
+/** `underRock`: metres that the ground goes on under the rock around it. */
+export const CAVE_PICTURE = { pixels: 1024, spots: 2600, largest: 34, underRock: 0.8 };
 
 /** Pixels for each metre of the picture of a floor, and the most on its longer side. */
 export const FLOOR_PICTURE = { pixelsPerMetre: 90, most: 4096 };

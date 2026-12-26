@@ -1,5 +1,5 @@
 import { CAVE_PICTURE, FLOOR_PICTURE, ROOM_COLORS, ROOM_SIZES } from '../constants/rooms';
-import type { Room } from '../data/roomsSchema';
+import type { Cave, Room } from '../data/roomsSchema';
 import type { Size } from '../types/geometry';
 
 /** The boards of a floor, on a picture as large as its plan. It is see-through where there is no floor. */
@@ -48,9 +48,12 @@ function square(pixels: number) {
 /** Nothing: for what has a floor of its own. */
 export const emptyPicture = () => square(1).canvas;
 
-/** Stone with darker and paler spots, always the same. */
-export function cavePicture(): HTMLCanvasElement {
-  const { pixels, spots, largest } = CAVE_PICTURE;
+/**
+ * Stone with darker and paler spots, always the same. It ends under the rock around the cave: the grid of heights of a large
+ * cave has wide steps, and its ground would be seen again behind the rock.
+ */
+export function cavePicture({ rims }: Cave, plan: Size, pixelsPerMetre: number): HTMLCanvasElement {
+  const { pixels, spots, largest, underRock } = CAVE_PICTURE;
   const { canvas, context } = square(pixels);
   context.fillStyle = ROOM_COLORS.ground;
   context.fillRect(0, 0, pixels, pixels);
@@ -70,5 +73,22 @@ export function cavePicture(): HTMLCanvasElement {
     );
     context.fill();
   }
+
+  context.globalCompositeOperation = 'destination-in';
+  const ground = square(pixels);
+  ground.context.scale(pixels / plan.width, pixels / plan.height);
+  ground.context.lineWidth = 2 * underRock * pixelsPerMetre;
+  ground.context.lineJoin = 'round';
+  ground.context.beginPath();
+  for (const rim of rims) {
+    const [start, ...others] = rim;
+    if (!start) continue;
+    ground.context.moveTo(...start);
+    for (const point of others) ground.context.lineTo(...point);
+    ground.context.closePath();
+  }
+  ground.context.fill();
+  ground.context.stroke();
+  context.drawImage(ground.canvas, 0, 0);
   return canvas;
 }

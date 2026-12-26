@@ -5,6 +5,8 @@ import { VehicleInside } from '../enums/VehicleInside';
 import { idSchema } from './schema';
 
 const four = z.tuple([z.number(), z.number(), z.number(), z.number()]);
+/** From a spot to another, and the thickness. */
+const wall = z.tuple([z.number(), z.number(), z.number(), z.number(), z.number().positive()]);
 const spot = z.tuple([z.number(), z.number()]);
 
 const furnitureSchema = z.strictObject({
@@ -22,9 +24,12 @@ const roomSchema = z.strictObject({
   id: idSchema,
   /** Rectangles that the floor is made of, from corner to corner. */
   boards: z.array(four),
-  /** Lines where walls stand under the height of windows, and at that height. Where only the first has one is a window. */
-  low: z.array(four),
-  high: z.array(four),
+  /**
+   * The middle lines of the walls and their thickness, under the height of windows and at that height. Where only the
+   * first has one is a window.
+   */
+  low: z.array(wall),
+  high: z.array(wall),
   /** Of railings and pillars: the spot, how thick it is, and whether it is as high as the walls (1) or a railing (0). */
   posts: z.array(z.tuple([z.number(), z.number(), z.number(), z.literal([0, 1])])),
   furniture: z.array(furnitureSchema),

@@ -31,15 +31,28 @@ const highest = (room: Partial<Room>) => Math.max(...corners(room).map(({ y }) =
 
 describe('walls', () => {
   test('are open over the sill where only the lower line is', () => {
-    expect(highest({ low: [[0, 0, 100, 0]] })).toBeCloseTo(ROOM_SIZES.sill);
-    expect(highest({ low: [[0, 0, 100, 0]], high: [[0, 0, 100, 0]] })).toBeCloseTo(ROOM_SIZES.wall);
+    expect(highest({ low: [[0, 0, 100, 0, 8]] })).toBeCloseTo(ROOM_SIZES.sill);
+    expect(highest({ low: [[0, 0, 100, 0, 8]], high: [[0, 0, 100, 0, 8]] })).toBeCloseTo(
+      ROOM_SIZES.wall,
+    );
   });
 
-  test('stand along their line, in metres', () => {
-    const xs = corners({ low: [[50, 100, 150, 100]] }).map(({ x }) => x);
-    expect(Math.min(...xs)).toBeCloseTo(1 - ROOM_SIZES.thickness / 2);
-    expect(Math.max(...xs)).toBeCloseTo(3 + ROOM_SIZES.thickness / 2);
+  test('stand along their line and are as thick as it says, in metres', () => {
+    const found = corners({ low: [[50, 100, 150, 100, 20]] });
+    const [xs, zs] = [found.map(({ x }) => x), found.map(({ z }) => z)];
+    expect(Math.min(...xs)).toBeCloseTo(1);
+    expect(Math.max(...xs)).toBeCloseTo(3);
+    expect(Math.min(...zs)).toBeCloseTo(1.8);
+    expect(Math.max(...zs)).toBeCloseTo(2.2);
   });
+});
+
+test('a wall under a sloping roof leans from its lower line through the higher one', () => {
+  const found = corners({ low: [[0, 0, 500, 0, 6]], high: [[0, 40, 500, 40, 6]] });
+  const headZs = found.filter(({ y }) => y > ROOM_SIZES.wall - 0.01).map(({ z }) => z);
+  expect(Math.min(...headZs)).toBeGreaterThan(0.8);
+  // Nothing stands in the air: the wall goes on from the top of the low one.
+  expect(found.some(({ y }) => Math.abs(y - ROOM_SIZES.sill) < 0.01)).toBe(false);
 });
 
 test('a post of a railing is lower than one of a wall', () => {

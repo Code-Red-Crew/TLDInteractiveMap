@@ -3,21 +3,49 @@ import type { Room } from '../data/roomsSchema';
 import type { Point } from '../types/geometry';
 import type { Land } from '../types/space';
 import { addFurniture } from './furnitureShapes';
+import { findLeaning, type LeaningWall } from './leaningWalls';
 import { ShapeFrame, type Span } from './shapeFrame';
 import { ShapeMesh } from './shapeMesh';
 
-type Line = Room['low'][number];
+type Wall = Room['low'][number];
 
-/** A piece of wall along a line, a little longer than it, so that corners are closed. */
-function addWall(mesh: ShapeMesh, line: Line, heights: Span, metresPerPixel: number) {
-  const [fromX, fromY, toX, toY] = line;
+/** The middle of a wall as a frame that goes along it, and half of its length and thickness. */
+function wallFrame(mesh: ShapeMesh, wall: Wall, metresPerPixel: number) {
+  const [fromX, fromY, toX, toY, thickness] = wall;
   const [x0, y0] = [fromX * metresPerPixel, fromY * metresPerPixel];
   const [x1, y1] = [toX * metresPerPixel, toY * metresPerPixel];
-  const half = SIZES.thickness / 2;
-  const reach = Math.hypot(x1 - x0, y1 - y0) / 2 + half;
+  const half = (thickness * metresPerPixel) / 2;
+  const reach = Math.hypot(x1 - x0, y1 - y0) / 2;
   const angle = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
   const frame = new ShapeFrame(mesh, { x: (x0 + x1) / 2, z: (y0 + y1) / 2, angle });
+  return { frame, reach, half };
+}
+
+function addWall(mesh: ShapeMesh, wall: Wall, heights: Span, metresPerPixel: number) {
+  const { frame, reach, half } = wallFrame(mesh, wall, metresPerPixel);
   frame.box([-reach, reach], [-half, half], heights, COLORS.wall, COLORS.wallTop);
+}
+
+/** A wall that goes from its lower line through its higher one, up to where the walls are cut off. */
+function addLeaning(mesh: ShapeMesh, { top, out }: LeaningWall, metresPerPixel: number) {
+  const { frame, reach, half } = wallFrame(mesh, top, metresPerPixel);
+  const [low, high] = SIZES.cuts;
+  const foot = out * metresPerPixel;
+  const head = (-foot * (SIZES.wall - high)) / (high - low);
+  const ring = (v: number, y: number) =>
+    [
+      frame.at(-reach, v - half, y),
+      frame.at(reach, v - half, y),
+      frame.at(reach, v + half, y),
+      frame.at(-reach, v + half, y),
+    ] as const;
+  const [a, b, c, d] = ring(foot, low);
+  const [e, f, g, h] = ring(head, SIZES.wall);
+  mesh.quad(a, e, f, b, COLORS.wall);
+  mesh.quad(b, f, g, c, COLORS.wall);
+  mesh.quad(c, g, h, d, COLORS.wall);
+  mesh.quad(d, h, e, a, COLORS.wall);
+  mesh.quad(e, h, g, f, COLORS.wallTop);
 }
 
 /**
@@ -64,8 +92,13 @@ function addStairs(mesh: ShapeMesh, { from, to, rise }: Room['stairs'][number], 
 export function roomShapes(room: Room, land: Land): Float32Array {
   const mesh = new ShapeMesh();
   const { metresPerPixel } = land;
-  for (const line of room.low) addWall(mesh, line, [-SIZES.slab, SIZES.sill], metresPerPixel);
-  for (const line of room.high) addWall(mesh, line, [SIZES.sill, SIZES.wall], metresPerPixel);
+  const { leaning, knees, upright } = findLeaning(room, 1 / metresPerPixel);
+  for (const wall of room.low) {
+    const top = knees.has(wall) ? SIZES.cuts[0] : SIZES.sill;
+    addWall(mesh, wall, [-SIZES.slab, top], metresPerPixel);
+  }
+  for (const wall of upright) addWall(mesh, wall, [SIZES.sill, SIZES.wall], metresPerPixel);
+  for (const wall of leaning) addLeaning(mesh, wall, metresPerPixel);
   for (const [x, y, size, isHigh] of room.posts) {
     const half = Math.max(size * metresPerPixel, SIZES.post) / 2;
     const frame = new ShapeFrame(mesh, { x: x * metresPerPixel, z: y * metresPerPixel, angle: 0 });
