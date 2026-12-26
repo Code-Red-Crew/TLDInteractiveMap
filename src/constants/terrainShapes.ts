@@ -85,6 +85,9 @@ export const SHAPE_SIZES = {
   hut: { wall: 2.5, rise: 0.22, pipe: 0.24 },
   blind: { floor: 2, wall: 2.3, half: 1.15, leg: 0.17, stairs: 2 },
   lookout: { floor: 13.5, wall: 2.6, leg: 0.34, stairs: 3, levels: 4, cabin: 6 },
+  /** Metres over the land under it. */
+  wall: { height: 1.3, below: 1 },
+  burntHouse: { wall: 2.9, chimney: 6.4 },
   ruin: { wall: 3.6, rise: 0.8 },
   house: { wall: 4.7, storey: 2.4, rise: 0.36, porch: 1.6 },
   farmhouse: { wall: 5.2, storey: 2.6, rise: 0.4, porch: 2.1 },

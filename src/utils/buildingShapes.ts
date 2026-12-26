@@ -27,6 +27,7 @@ import {
 } from './largeShapes';
 import type { ShapeFrame, Side, Span } from './shapeFrame';
 import {
+  addBurntHouse,
   addChurch,
   addGuardHut,
   addShelter,
@@ -799,6 +800,7 @@ const buildings: Record<BuildingKind, (frame: ShapeFrame, plan: BuildingPlan) =>
   [BuildingKind.Lookout]: addLookout,
   [BuildingKind.FallenLookout]: addFallenLookout,
   [BuildingKind.Ruin]: addRuin,
+  [BuildingKind.BurntHouse]: addBurntHouse,
   [BuildingKind.Mast]: addMast,
   [BuildingKind.Steps]: addFlight,
 };

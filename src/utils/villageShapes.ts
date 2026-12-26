@@ -1,6 +1,7 @@
 import {
   HOUSE_COLORS,
   SHAPE_COLORS as COLORS,
+  SHAPE_SIDES,
   SHAPE_SIZES as SIZES,
 } from '../constants/terrainShapes';
 import {
@@ -304,4 +305,54 @@ export function addGuardHut(frame: ShapeFrame, { length, width, low, high, door 
     COLORS.snow,
     0.12,
   );
+}
+
+/** A chimney, black pieces of its walls, and beams that fell. */
+export function addBurntHouse(frame: ShapeFrame, plan: BuildingPlan) {
+  const { length, width, low, high } = plan;
+  const { wall, chimney } = SIZES.burntHouse;
+  const size = [length, width] as const;
+  frame.box(around(length), around(width), [low - 0.3, high + 0.35], COLORS.stoneDark, COLORS.snow);
+  const pieces = 0.9;
+  SHAPE_SIDES.forEach((side, sideIndex) => {
+    const long = side === 'front' || side === 'back' ? length : width;
+    const count = Math.max(3, Math.round(long / pieces));
+    for (let piece = 0; piece < count; piece++) {
+      // Higher towards the corners, which hold longest.
+      const part = Math.abs((piece + 0.5) / count - 0.5) * 2;
+      const height =
+        wall * (0.15 + part * 0.85) * (0.45 + 0.55 * chanceOf(plan, piece + 20 * sideIndex));
+      const span: Span = [(piece / count - 0.5) * long, ((piece + 1) / count - 0.5) * long - 0.04];
+      frame.onWall(
+        side,
+        [length - 0.4, width - 0.4],
+        span,
+        [high, high + height],
+        0.15,
+        COLORS.burnt,
+      );
+    }
+  });
+  frame.box([length * 0.18, length * 0.18 + 1.3], [-0.5, 0.5], [high, high + 2.2], COLORS.brick);
+  frame.box(
+    [length * 0.18 + 0.2, length * 0.18 + 1.1],
+    [-0.4, 0.4],
+    [high + 2.2, high + chimney],
+    COLORS.brick,
+    COLORS.snow,
+  );
+  for (const [from, to] of [
+    [-0.4, -0.05],
+    [-0.15, 0.12],
+    [0.1, 0.42],
+  ] as const) {
+    const v = (chanceOf(plan, from * 100) - 0.5) * width * 0.5;
+    frame.beam(
+      frame.at(length * from, v, high + 0.4),
+      frame.at(length * to, -v * 0.6, high + 1.3),
+      0.22,
+      COLORS.burnt,
+    );
+  }
+  addSteps(frame, { at: 0, v: size[1] / 2, floor: high + 0.35, ground: low });
 }

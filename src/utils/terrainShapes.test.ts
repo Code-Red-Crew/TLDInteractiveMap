@@ -18,6 +18,7 @@ const empty: Terrain = {
   blocks: [],
   vehicles: [],
   logs: [],
+  walls: [],
   slabs: [],
 };
 const land = readLand(empty, { width: 100, height: 100 });
@@ -62,6 +63,7 @@ test.each([
   ['a block', { blocks: [triangle] }],
   ['a cave', { caves: [30, 30] }],
   ['a dock', { slabs: [triangle] }],
+  ['a wall beside a road', { walls: [triangle] }],
   ['a fallen tree', { logs: [[30, 30, 9, 1, 0]] }],
   ['a pile of logs', { logs: [[30, 30, 9, 6, 0]] }],
   ['a pole', { poles: [30, 30] }],

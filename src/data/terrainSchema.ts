@@ -60,6 +60,8 @@ export const terrainSchema = z
     caves: pointList,
     /** Buildings that are no box, such as the dam. */
     blocks: z.array(outlineSchema),
+    /** Low walls beside roads. */
+    walls: z.array(outlineSchema),
     vehicles: z.array(vehicleSchema),
     /** Fallen trees and piles of logs. */
     logs: z.array(boxSchema),

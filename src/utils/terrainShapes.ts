@@ -136,6 +136,34 @@ function addBlock(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
   });
 }
 
+/** Follows the land. */
+function addWall(mesh: ShapeMesh, land: Land, block: TerrainOutline) {
+  const { height, below } = SHAPE_SIZES.wall;
+  const corners = outlineOf(block, land).map(({ x, z }) => ({ x, y: groundAt(land, x, z), z }));
+  const at = (index: number | undefined, lift: number) => {
+    const { x, y, z } = corners[(index ?? 0) % corners.length] ?? { x: 0, y: 0, z: 0 };
+    return { x, y: y + lift, z };
+  };
+  corners.forEach((_, index) => {
+    mesh.quad(
+      at(index, -below),
+      at(index, height),
+      at(index + 1, height),
+      at(index + 1, -below),
+      SHAPE_COLORS.woodDark,
+    );
+  });
+  const { triangles } = block;
+  for (let i = 0; i < triangles.length; i += 3) {
+    mesh.triangle(
+      at(triangles[i], height),
+      at(triangles[i + 2], height),
+      at(triangles[i + 1], height),
+      SHAPE_COLORS.snow,
+    );
+  }
+}
+
 /** Opens downhill, where players come from. */
 function addCave(mesh: ShapeMesh, land: Land, x: number, z: number) {
   const around = 6;
@@ -254,6 +282,7 @@ export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
   terrain.houses.forEach((house) => addHouse(mesh, land, house));
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
+  terrain.walls.forEach((wall) => addWall(mesh, land, wall));
   terrain.slabs.forEach((slab) => addSlab(mesh, land, slab));
   terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, vehicle));
   terrain.logs.forEach((box) => addLogs(mesh, land, box));

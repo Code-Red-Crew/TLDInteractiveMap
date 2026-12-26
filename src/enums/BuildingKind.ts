@@ -42,6 +42,8 @@ export enum BuildingKind {
   FallenLookout = 'fallen-lookout',
   /** One end of a house that broke apart: open towards its marker. */
   Ruin = 'ruin',
+  /** What a fire left: a chimney and pieces of black walls. */
+  BurntHouse = 'burnt-house',
   /** Of a radio station. */
   Mast = 'mast',
   Steps = 'steps',
