@@ -28,7 +28,7 @@ test('can be put on the home screen', async ({ page }) => {
   const address = new URL(href ?? '', page.url()).href;
   const manifest = await (await page.request.get(address)).json();
   expect(manifest.display).toBe('standalone');
-  expect(new URL(manifest.start_url, address).pathname).toBe('/');
+  expect(new URL(manifest.start_url, address).pathname).toBe('/TLDInteractiveMap/');
   for (const { src, sizes } of manifest.icons) {
     const [width, height] = await page.evaluate(imageSize, new URL(src, address).href);
     expect(`${width}x${height}`).toBe(sizes);
@@ -58,7 +58,7 @@ test('every region has a page for search engines, which opens its map', async ({
   expect(html).toContain(description);
   expect(html).toContain(`<link rel="canonical" href="${SITE_URL}${region.id}/"`);
 
-  await expect(page).toHaveURL(new RegExp(`/\\${selectionSearch(region.id)}$`));
+  await expect(page).toHaveURL(new RegExp(`/TLDInteractiveMap/\\${selectionSearch(region.id)}$`));
   await expect(page).toHaveTitle(title);
   await expect(page.locator('img.leaflet-image-layer').first()).toBeVisible();
 });

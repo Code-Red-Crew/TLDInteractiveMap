@@ -477,18 +477,6 @@ export const en = {
       [ImportProblem.Damaged]: 'Nothing was imported: this is not a runs file, or it is damaged.',
     } satisfies Record<ImportProblem, string>,
   },
-  /** For players who come from the old address of the site. */
-  move: {
-    title: 'The map has a new address',
-    taken: 'Your runs are here, as you left them. If you have a bookmark, save it again.',
-    question:
-      'There are already runs in this browser at the new address. Add those from the old address to them? Nothing is replaced.',
-    add: 'Add runs',
-    saveMissing: 'Your game save is too large to bring along. Open it on the map again.',
-    failed:
-      'Your runs could not be brought along. They are still saved at the old address: download them there, then import the file here under "Backup".',
-    openOld: 'Open the old address',
-  },
   found: {
     progress: (found: number, total: number) => `Found: ${found} of ${total}`,
     /** Large figure for the eye, beside `ofTotal`. Screen readers get `progress`. */

@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const port = 4173;
 const devPort = 4174;
 const devTests = /\.dev\.spec\.ts$/;
+const basePath = '/TLDInteractiveMap/';
 // Separate from dist/, so the tests can run at the same time as a normal build.
 // The tests of the old stored site read it too.
 const outDir = 'node_modules/.cache/e2e-site';
@@ -13,7 +14,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: `http://localhost:${port}/`,
+    baseURL: `http://localhost:${port}${basePath}`,
     actionTimeout: 5000,
     trace: 'retain-on-failure',
   },
@@ -29,10 +30,11 @@ export default defineConfig({
   ],
   webServer: [
     {
+      // Same subpath as GitHub Pages, so wrong asset paths are caught here.
       command: `vite build --config e2e/vite.config.ts --outDir ${outDir} && vite preview --outDir ${outDir} --port ${port} --strictPort`,
       // Its own cache, because Vite refuses to run two builds that share one.
-      env: { CACHE_DIR: 'node_modules/.cache/e2e-build' },
-      url: `http://localhost:${port}/`,
+      env: { BASE_PATH: basePath, CACHE_DIR: 'node_modules/.cache/e2e-build' },
+      url: `http://localhost:${port}${basePath}`,
     },
     {
       command: `vite --config e2e/vite.config.ts --port ${devPort} --strictPort`,

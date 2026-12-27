@@ -8,10 +8,7 @@ export const ITEM_PARAM = 'item';
 export const LAYOUT_PARAM = 'layout';
 
 /** Address of the live site. Search engines and link previews need full addresses. */
-export const SITE_URL = 'https://tldinteractivemap.com/';
-
-/** Where the site was until the end of 2026. With this ending, the page there stays open and offers the runs as a file. */
-export const OLD_SITE_URL = 'https://code-red-crew.github.io/TLDInteractiveMap/#stay';
+export const SITE_URL = 'https://code-red-crew.github.io/TLDInteractiveMap/';
 
 /** Path of the privacy and legal notice. It needs the slash at the end, or the stored site opens the map instead. */
 export const LEGAL_PATH = 'privacy/';
