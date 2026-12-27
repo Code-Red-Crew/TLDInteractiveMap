@@ -2,9 +2,9 @@
 
 A free fan-made interactive map for [The Long Dark](https://www.thelongdark.com/). All regions, with Tales from the Far Territory and Iron Road: loot, shelters, animals, plants and the inside of buildings. Open your save to see what is really there in your own game. In 19 languages.
 
-[![TLD Interactive Map, a free fan-made map for The Long Dark](docs/images/banner.jpg)](https://tldinteractivemap.com/)
+[![TLD Interactive Map, a free fan-made map for The Long Dark](docs/images/banner.jpg)](https://code-red-crew.github.io/TLDInteractiveMap/)
 
-**[Open the interactive map](https://tldinteractivemap.com/)**
+**[Open the interactive map](https://code-red-crew.github.io/TLDInteractiveMap/)**
 
 It runs in your browser, on a computer or a phone. It is free, with no ads and nothing to install. You don't need an account.
 
@@ -103,45 +103,45 @@ The map opens in the language of your browser if it has it. To change it, use **
 
 **Regions**
 
-- [Mystery Lake](https://tldinteractivemap.com/mystery-lake/)
-- [Mountain Town](https://tldinteractivemap.com/mountain-town/)
-- [Coastal Highway](https://tldinteractivemap.com/coastal-highway/)
-- [Pleasant Valley](https://tldinteractivemap.com/pleasant-valley/)
-- [Desolation Point](https://tldinteractivemap.com/desolation-point/)
-- [Timberwolf Mountain](https://tldinteractivemap.com/timberwolf-mountain/)
-- [Forlorn Muskeg](https://tldinteractivemap.com/forlorn-muskeg/)
-- [Broken Railroad](https://tldinteractivemap.com/broken-railroad/)
-- [Hushed River Valley](https://tldinteractivemap.com/hushed-river-valley/)
-- [Bleak Inlet](https://tldinteractivemap.com/bleak-inlet/)
-- [Ash Canyon](https://tldinteractivemap.com/ash-canyon/)
-- [Blackrock](https://tldinteractivemap.com/blackrock/)
+- [Mystery Lake](https://code-red-crew.github.io/TLDInteractiveMap/mystery-lake/)
+- [Mountain Town](https://code-red-crew.github.io/TLDInteractiveMap/mountain-town/)
+- [Coastal Highway](https://code-red-crew.github.io/TLDInteractiveMap/coastal-highway/)
+- [Pleasant Valley](https://code-red-crew.github.io/TLDInteractiveMap/pleasant-valley/)
+- [Desolation Point](https://code-red-crew.github.io/TLDInteractiveMap/desolation-point/)
+- [Timberwolf Mountain](https://code-red-crew.github.io/TLDInteractiveMap/timberwolf-mountain/)
+- [Forlorn Muskeg](https://code-red-crew.github.io/TLDInteractiveMap/forlorn-muskeg/)
+- [Broken Railroad](https://code-red-crew.github.io/TLDInteractiveMap/broken-railroad/)
+- [Hushed River Valley](https://code-red-crew.github.io/TLDInteractiveMap/hushed-river-valley/)
+- [Bleak Inlet](https://code-red-crew.github.io/TLDInteractiveMap/bleak-inlet/)
+- [Ash Canyon](https://code-red-crew.github.io/TLDInteractiveMap/ash-canyon/)
+- [Blackrock](https://code-red-crew.github.io/TLDInteractiveMap/blackrock/)
 
 **Between the regions**
 
-- [Ravine](https://tldinteractivemap.com/ravine/)
-- [Winding River](https://tldinteractivemap.com/winding-river/)
-- [Crumbling Highway](https://tldinteractivemap.com/crumbling-highway/)
-- [Keeper’s Pass South](https://tldinteractivemap.com/keepers-pass-south/)
-- [Keeper’s Pass North](https://tldinteractivemap.com/keepers-pass-north/)
-- [Blackrock Prison](https://tldinteractivemap.com/blackrock-prison/)
+- [Ravine](https://code-red-crew.github.io/TLDInteractiveMap/ravine/)
+- [Winding River](https://code-red-crew.github.io/TLDInteractiveMap/winding-river/)
+- [Crumbling Highway](https://code-red-crew.github.io/TLDInteractiveMap/crumbling-highway/)
+- [Keeper’s Pass South](https://code-red-crew.github.io/TLDInteractiveMap/keepers-pass-south/)
+- [Keeper’s Pass North](https://code-red-crew.github.io/TLDInteractiveMap/keepers-pass-north/)
+- [Blackrock Prison](https://code-red-crew.github.io/TLDInteractiveMap/blackrock-prison/)
 
 **Tales from the Far Territory**
 
-- [Forsaken Airfield](https://tldinteractivemap.com/forsaken-airfield/)
-- [Transfer Pass](https://tldinteractivemap.com/transfer-pass/)
-- [Far Range Branch Line](https://tldinteractivemap.com/far-range-branch-line/)
-- [Zone of Contamination](https://tldinteractivemap.com/zone-of-contamination/)
-- [Sundered Pass](https://tldinteractivemap.com/sundered-pass/)
+- [Forsaken Airfield](https://code-red-crew.github.io/TLDInteractiveMap/forsaken-airfield/)
+- [Transfer Pass](https://code-red-crew.github.io/TLDInteractiveMap/transfer-pass/)
+- [Far Range Branch Line](https://code-red-crew.github.io/TLDInteractiveMap/far-range-branch-line/)
+- [Zone of Contamination](https://code-red-crew.github.io/TLDInteractiveMap/zone-of-contamination/)
+- [Sundered Pass](https://code-red-crew.github.io/TLDInteractiveMap/sundered-pass/)
 
 **Iron Road**
 
-- [Port Remnant](https://tldinteractivemap.com/port-remnant/)
-- [Anna Island Track Section 1](https://tldinteractivemap.com/anna-island-track-section-1/)
-- [Anna Island Track Section 2](https://tldinteractivemap.com/anna-island-track-section-2/)
-- [Anna Island Track Section 3](https://tldinteractivemap.com/anna-island-track-section-3/)
-- [Anna Island Track Section 4](https://tldinteractivemap.com/anna-island-track-section-4/)
-- [Anna Island Track Section 5](https://tldinteractivemap.com/anna-island-track-section-5/)
-- [Anna Island Track Section 6](https://tldinteractivemap.com/anna-island-track-section-6/)
+- [Port Remnant](https://code-red-crew.github.io/TLDInteractiveMap/port-remnant/)
+- [Anna Island Track Section 1](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-1/)
+- [Anna Island Track Section 2](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-2/)
+- [Anna Island Track Section 3](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-3/)
+- [Anna Island Track Section 4](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-4/)
+- [Anna Island Track Section 5](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-5/)
+- [Anna Island Track Section 6](https://code-red-crew.github.io/TLDInteractiveMap/anna-island-track-section-6/)
 
 Don't have an expansion? Some older maps also show what it adds. Turn that off under the legend, for example with "Far Territory expansion".
 
@@ -149,7 +149,7 @@ Don't have an expansion? Some older maps also show what it adds. Turn that off u
 
 ## Privacy and donations
 
-Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://tldinteractivemap.com/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
+Visits to the live site are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/). Nothing you add to the map is sent. The [privacy and legal notice](https://code-red-crew.github.io/TLDInteractiveMap/privacy/) has the details; its text is in `src/text_resources/legal.ts`. Update it in the same change when the site starts to save, send or load something new.
 
 The site shows a wallet address for voluntary donations. It is in `src/constants/donations.ts`; `public/donation-qr.png` holds the same address, so always change both together.
 
@@ -235,7 +235,7 @@ A large map can also have `image.tiles`, a square grid of SVG files shown when z
 
 `vite.regionData.ts` splits the data when the site is built. The page starts with a short list of the regions; the markers and interiors of a region are loaded when it is opened, and the search has an index of its own. Files of a map get a version in their address, so a changed one is always loaded again.
 
-The build also gives every region a page of its own, such as `mystery-lake/`, with a title and description for search engines, and lists the pages and map images in `sitemap.xml`. New regions are added by themselves. The code is in `vite.searchPages.ts` and the text in `src/text_resources/pages.ts`. `public/_headers` tells Cloudflare how long browsers may keep the files. After each deployment the pages are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/); `public/indexnow.txt` is its public key. Google does not use it.
+The build also gives every region a page of its own, such as `mystery-lake/`, with a title and description for search engines, and lists the pages and map images in `sitemap.xml`. New regions are added by themselves. The code is in `vite.searchPages.ts` and the text in `src/text_resources/pages.ts`. After each deployment the pages are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/); `public/indexnow.txt` is its public key. Google does not use it.
 
 To add markers by hand to a new region, use the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
 

@@ -4,6 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { extname, join } from 'node:path';
 
 const siteFolder = 'node_modules/.cache/e2e-site';
+const basePath = '/TLDInteractiveMap/';
 const contentTypes: Record<string, string> = {
   '.css': 'text/css',
   '.html': 'text/html',
@@ -20,7 +21,7 @@ const contentTypes: Record<string, string> = {
 export async function startSiteServer(replaced: Map<string, string>) {
   const server = createServer(async (request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-    const name = pathname.slice(1) || 'index.html';
+    const name = pathname.replace(basePath, '') || 'index.html';
     try {
       const body = replaced.get(name) ?? (await readFile(join(siteFolder, name)));
       response.setHeader('Content-Type', contentTypes[extname(name)] ?? 'text/plain');
@@ -35,7 +36,7 @@ export async function startSiteServer(replaced: Map<string, string>) {
   const { port } = server.address() as AddressInfo;
 
   return {
-    url: `http://localhost:${port}/`,
+    url: `http://localhost:${port}${basePath}`,
     stop: async () => {
       server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));

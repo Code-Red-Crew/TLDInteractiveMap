@@ -1,9 +1,0 @@
-# Read by Cloudflare. These files have their content in their name, so browsers can keep them.
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-# Browsers ask for these again after ten minutes, as they can change with a release.
-/maps/*
-  Cache-Control: public, max-age=600
-/interiors/*
-  Cache-Control: public, max-age=600

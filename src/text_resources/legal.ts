@@ -73,9 +73,7 @@ const sections: readonly LegalSection[] = [
   {
     title: 'Hosting',
     paragraphs: [
-      'The site is hosted by Cloudflare. To send you the site and keep it safe, Cloudflare processes the IP address of every visitor and details of each request. Its privacy policy, linked above, says how.',
-      'The old address of the site, code-red-crew.github.io, is hosted on GitHub Pages and leads here. GitHub logs and stores the IP address of everyone who opens it, for security. We have no access to these logs and do not decide how long they are kept.',
-      'If you open the old address in a browser that has your runs from there, it brings your runs and settings along to this one. They are in the part of the address after "#", which is not sent to Cloudflare, GitHub or the visit counter.',
+      'The site is hosted on GitHub Pages. GitHub logs and stores the IP address of every visitor for security. We have no access to these logs and do not decide how long they are kept.',
     ],
     links: [
       {
@@ -128,7 +126,7 @@ export const legalText = {
   title: 'Privacy and legal notice',
   description:
     'What TLD Interactive Map saves in your browser, how visits are counted, and who runs the site.',
-  updated: 'Last updated: 27 December 2026',
+  updated: 'Last updated: 25 December 2026',
   back: 'Open the map',
   disclaimer:
     'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',

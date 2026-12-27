@@ -9,16 +9,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy
+  group: pages
   cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
-      name: production
-      url: https://tldinteractivemap.com/
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,24 +31,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # What is deployed, and where, is in wrangler.jsonc.
-      - uses: cloudflare/wrangler-action@v4
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: '4.177.0'
-          command: deploy
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
       # Bing, Yandex and others look at the pages soon after this. Google does not take part.
       # The key is public: search engines compare it with the copy on the site.
       - name: Tell search engines about the new version
         continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          pages=$(grep -oP '<loc>\K[^<]+' dist/sitemap.xml)
-          site=$(head -n 1 <<< "$pages")
-          while read -r url; do
+          grep -oP '<loc>\K[^<]+' dist/sitemap.xml | while read -r url; do
             curl --get --fail-with-body --silent --show-error --max-time 30 \
               --data-urlencode "url=$url" \
               --data-urlencode "key=$(cat public/indexnow.txt)" \
-              --data-urlencode "keyLocation=${site}indexnow.txt" \
+              --data-urlencode "keyLocation=${SITE_URL}indexnow.txt" \
               https://api.indexnow.org/indexnow
-          done <<< "$pages"
+          done

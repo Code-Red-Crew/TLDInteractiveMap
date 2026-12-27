@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { MovedDialog } from './components/app/MovedDialog';
 import { WelcomeDialog } from './components/app/WelcomeDialog';
 import { regions } from './data/regions';
 import { regionPageSearch } from './utils/selection';
@@ -19,7 +18,6 @@ export function startApp(root: HTMLElement) {
     <StrictMode>
       <App />
       <WelcomeDialog />
-      <MovedDialog />
     </StrictMode>,
   );
 }
