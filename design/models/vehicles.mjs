@@ -648,3 +648,54 @@ export function car(room, { paint = 0x46607c, bed = false, snow = true } = {}) {
     ...both(X(0.022, 0.032), [belly + 0.26, belly + 0.42], 0.6, 0.92, 0x8a3a34),
   ];
 }
+/** A rowing boat along x: a floor, sides that lean out, a pointed bow at +x, and benches. */
+export function rowBoat(room) {
+  const [paint, inside] = [0xb06f4a, 0x9a5f40];
+  const m = mid(room.z);
+  const long = room.x[1] - room.x[0];
+  const half = (room.z[1] - room.z[0]) / 2;
+  const [low, rim] = room.y;
+  /** Along the boat: how wide it is at the rim and at the floor, and how high the rim. */
+  const ribs = [
+    [0, 0.66, 0.42, 0.9],
+    [0.3, 0.98, 0.62, 0.82],
+    [0.62, 0.92, 0.56, 0.84],
+    [0.85, 0.55, 0.28, 0.93],
+    [1, 0.04, 0.02, 1],
+  ].map(([at, top, floor, high]) => {
+    const x = room.x[0] + at * long;
+    const y = low + (rim - low) * high;
+    return [-1, 1].map((s) => ({
+      top: [x, y, m + s * half * top],
+      floor: [x - at * 0.1 * long * 0.6, low + 0.06 + at ** 4 * 0.2, m + s * half * floor],
+    }));
+  });
+  const board = (...corners) => {
+    const x = corners.reduce((sum, c) => sum + c[0], 0) / corners.length;
+    return [
+      ...side(paint, corners, [x, rim, m]),
+      ...side(paint, corners, [x, rim, m]).map(({ p }) => ({ color: inside, p: [...p].reverse() })),
+    ];
+  };
+  return [
+    ...ribs.slice(1).flatMap(([left, right], i) => {
+      const [l, r] = ribs[i];
+      return [
+        ...board(l.floor, left.floor, left.top, l.top),
+        ...board(right.floor, r.floor, r.top, right.top),
+        ...board(r.floor, right.floor, left.floor, l.floor),
+        ...beam(l.top, left.top, 0.06, paint),
+        ...beam(r.top, right.top, 0.06, paint),
+      ];
+    }),
+    ...board(ribs[0][1].floor, ribs[0][0].floor, ribs[0][0].top, ribs[0][1].top),
+    ...[0.12, 0.42, 0.7].flatMap((at) =>
+      block(
+        [room.x[0] + at * long, room.x[0] + at * long + 0.28],
+        [low + (rim - low) * 0.55, low + (rim - low) * 0.6],
+        [m - half * 0.78, m + half * 0.78],
+        inside,
+      ),
+    ),
+  ];
+}

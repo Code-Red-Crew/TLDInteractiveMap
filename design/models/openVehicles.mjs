@@ -370,3 +370,99 @@ export function openPlane(room) {
     ...tube([X(2.3), 0.62, m + 0.5], [X(2.2), 0.1, m + 0.6], 0.09, 0.09, 6, grey),
   ];
 }
+/** A car that the player looks into, with its front at -x: a saloon, or with a `bed` a pickup. */
+export function openCar(room, { paint = 0x46607c, bed = false } = {}) {
+  const long = size(room.x);
+  const at = (part) => room.x[0] + part * long;
+  const X = (a, b) => [at(a), at(b)];
+  const m = mid(room.z);
+  const w = size(room.z) / 2 - 0.08;
+  const tall = size(room.y) - 0.02;
+  const Y = (part) => room.y[0] + tall * part;
+  const [belly, belt, roof] = [Y(0.2), Y(bed ? 0.62 : 0.59), Y(1)];
+  const [seat, trim, floor] = [0x9a9b9c, 0x3f4346, belly + 0.07];
+  const wide = (k) => [m - w * k, m + w * k];
+  /** Where the cabin begins and ends, and where its roof does. */
+  const cab = bed ? [0.3, 0.58] : [0.3, 0.81];
+  const top = bed ? [0.4, 0.57] : [0.41, 0.69];
+  const both = (x, y, a, b, color, more) => [
+    ...block(x, y, [m + w * a, m + w * b], color, more),
+    ...block(x, y, [m - w * b, m - w * a], color, more),
+  ];
+  const seats = (x, z) => [
+    ...block([at(x), at(x) + 0.5], [floor, floor + 0.26], z, seat),
+    ...block(
+      [at(x) + 0.44, at(x) + 0.58],
+      [floor + 0.2, belt + 0.12],
+      z,
+      mix(seat, 0xffffff, 0.08),
+    ),
+  ];
+  const post = (from, to, thick) =>
+    [-1, 1].flatMap((s) =>
+      beam(
+        [at(from), belt, m + s * w * 0.94],
+        [at(to), roof - 0.04, m + s * w * 0.78],
+        thick,
+        paint,
+      ),
+    );
+  return [
+    ...block(X(0.04, 0.97), [belly - 0.1, belly], wide(0.8), COLORS.dark),
+    // The bonnet, with bumper and lamps.
+    ...block(X(0.03, cab[0]), [belly, belt - 0.03], wide(1), paint, {
+      top: { x: X(0.05, cab[0]), z: wide(0.92) },
+    }),
+    ...block(X(0.07, cab[0] - 0.02), [belt - 0.04, belt + 0.02], wide(0.78), COLORS.snowBlue),
+    ...both(X(0.022, 0.034), [belly + 0.24, belly + 0.4], 0.55, 0.9, 0xb9c4c6),
+    ...[0.03, 0.975].flatMap((a) =>
+      block([at(a) - 0.07, at(a) + 0.07], [belly - 0.02, belly + 0.18], wide(1.02), COLORS.dark),
+    ),
+    // The cabin is hollow: a floor, sides, the dashboard with the wheel, and seats.
+    ...block(X(...cab), [belly, floor], wide(0.98), trim),
+    ...both(X(...cab), [belly, belt], 0.94, 1, paint),
+    ...block(X(cab[0], cab[0] + 0.05), [floor, belt - 0.02], wide(0.93), trim),
+    ...tube(
+      [at(cab[0] + 0.06), belt - 0.02, m + w * 0.45],
+      [at(cab[0] + 0.068), belt, m + w * 0.45],
+      0.18,
+      0.18,
+      8,
+      COLORS.dark,
+    ),
+    ...[wide(0.45)[0], wide(0.45)[1]].flatMap((z) =>
+      seats(bed ? 0.43 : 0.44, [z - w * 0.3, z + w * 0.3]),
+    ),
+    ...(bed ? [] : seats(0.67, wide(0.82))),
+    ...block([at(cab[1]) - 0.05, at(cab[1])], [belly, belt], wide(0.95), paint),
+    // Behind it a boot, or the open bed.
+    ...(bed
+      ? box(X(cab[1], 0.985), [belly, belt - 0.02], wide(1), 0.07, paint, { inner: paint })
+      : block(X(cab[1], 0.97), [belly, belt - 0.02], wide(1), paint, {
+          top: { x: X(cab[1], 0.96), z: wide(0.92) },
+        })),
+    ...both(X(0.968, 0.98), [belly + 0.24, belly + 0.4], 0.62, 0.92, 0x8a3a34),
+    // The roof and the posts that carry it.
+    ...block(X(...top), [roof - 0.06, roof], wide(0.82), paint),
+    ...post(cab[0] + 0.01, top[0], 0.07),
+    ...post(cab[1] - 0.01, top[1], bed ? 0.14 : 0.08),
+    ...(bed ? [] : post(0.555, 0.55, 0.07)),
+    ...[0.18, 0.82].flatMap((a) =>
+      [-1, 1].flatMap((s) => [
+        ...wheel(
+          [at(a), room.y[0] + 0.34],
+          s > 0 ? [m + w - 0.2, m + w + 0.03] : [m - w - 0.03, m - w + 0.2],
+          0.34,
+          0x2f3234,
+          0x8b8f90,
+        ),
+        ...block(
+          [at(a) - 0.42, at(a) + 0.42],
+          [belly - 0.02, belly + 0.34],
+          s > 0 ? [m + w - 0.02, m + w + 0.012] : [m - w - 0.012, m - w + 0.02],
+          COLORS.dark,
+        ),
+      ]),
+    ),
+  ];
+}
