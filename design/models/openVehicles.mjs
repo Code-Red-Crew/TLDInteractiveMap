@@ -127,21 +127,22 @@ export function openRailcar(room) {
   const floor = 1.3;
   const top = 4.8;
   const m = mid(z);
-  const doorX = mid(x) + 2.35;
+  /** The doors are not across from each other. */
+  const doors = [mid(x) + 1.9, mid(x)];
   const wallOf = (from, to, s, i) =>
     block([from, to], [floor - 0.1, 2.95], i ? [s - 0.08, s] : [s, s + 0.08], paint);
   return [
     ...block(x, [floor - 0.12, floor], z, 0x57524a, { lid: 0x6a655c }),
     ...z.flatMap((s, i) => [
-      ...wallOf(x[0], doorX - 0.65, s, i),
-      ...wallOf(doorX + 0.65, x[1], s, i),
+      ...wallOf(x[0], doors[i] - 0.65, s, i),
+      ...wallOf(doors[i] + 0.65, x[1], s, i),
       ...block(
-        [doorX - 0.75, doorX + 0.75],
+        [doors[i] - 0.75, doors[i] + 0.75],
         [0.8, 0.92],
         i ? [s, room.z[1]] : [room.z[0], s],
         0x4a4236,
       ),
-      ...[doorX - 0.65, doorX + 0.65].flatMap((d) =>
+      ...[doors[i] - 0.65, doors[i] + 0.65].flatMap((d) =>
         block(
           [d - 0.05, d + 0.05],
           [floor, top],
@@ -150,12 +151,13 @@ export function openRailcar(room) {
         ),
       ),
       ...block(x, [2.95, 3.03], i ? [s - 0.12, s + 0.03] : [s - 0.03, s + 0.12], edge),
-      ...[...steps(x[0], doorX - 0.65, 1.7), ...steps(doorX + 0.65, x[1], 1.7)].flatMap(([a, b]) =>
-        pane({ axis: 'z', at: s, way: i ? 1 : -1 }, (a + b) / 2, 3.7, [b - a - 0.2, 1.2], {
-          frame: 0x5b4227,
-          glass: 0x5c6a72,
-          cross: false,
-        }),
+      ...[...steps(x[0], doors[i] - 0.65, 1.7), ...steps(doors[i] + 0.65, x[1], 1.7)].flatMap(
+        ([a, b]) =>
+          pane({ axis: 'z', at: s, way: i ? 1 : -1 }, (a + b) / 2, 3.7, [b - a - 0.2, 1.2], {
+            frame: 0x5b4227,
+            glass: 0x5c6a72,
+            cross: false,
+          }),
       ),
     ]),
     ...x.flatMap((at, i) => [
@@ -178,11 +180,16 @@ export function openRailcar(room) {
         block([at - 0.09, at + 0.09], [floor - 0.1, top], [s - 0.09, s + 0.09], edge),
       ),
     ]),
-    ...block([mid(x) - 0.75, mid(x) + 0.45], [floor, floor + 1.45], [m - 0.6, m + 0.6], 0x8a857b),
     ...block(
-      [mid(x) + 0.45, mid(x) + 0.47],
+      [mid(x) - 1.1, mid(x) + 0.4],
+      [floor, floor + 1.45],
+      [z[0] + 0.15, z[0] + 1.95],
+      0x8a857b,
+    ),
+    ...block(
+      [mid(x) + 0.4, mid(x) + 0.42],
       [floor + 0.15, floor + 1.2],
-      [m - 0.45, m + 0.45],
+      [z[0] + 0.3, z[0] + 1.8],
       0x55524b,
     ),
     ...block([x[0] - 0.1, x[1] + 0.1], [top, top + 0.14], [z[0] - 0.08, z[1] + 0.08], 0xc6995f),

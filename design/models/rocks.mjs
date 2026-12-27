@@ -99,8 +99,11 @@ export function ice(room, { seed = 1, count = 2, color = 0xd0d7da } = {}) {
   }).flat();
 }
 
-/** A cliff to climb: an even face at -z, just behind the line where a rope hangs, and a level top. */
-export function climbCliff(room, { seed = 1, face = -13, top = room.y[1] - 1.7 } = {}) {
+/**
+ * A cliff to climb: an even face at -z, just behind the line where a rope hangs, and a level top. The top can stand out over
+ * the face by `lip` metres.
+ */
+export function climbCliff(room, { seed = 1, face = -13, top = room.y[1] - 1.7, lip = 0 } = {}) {
   const next = chance(seed);
   const [x0, x1] = room.x;
   const back = room.z[1];
@@ -122,7 +125,9 @@ export function climbCliff(room, { seed = 1, face = -13, top = room.y[1] - 1.7 }
       outline.map(([x, z], i) => [
         x * (1 - 0.02 * n) + (next() - 0.5) * 1.6,
         n === 0 || n === 4 ? y : y + (next() - 0.5) * 3,
-        i < 6 ? z + next() * 1.6 : z * (1 - 0.06 * n) + (next() - 0.5) * 2,
+        i < 6
+          ? z + next() * 1.6 - lip * [0.6, 0.3, 0, 0, 1][n]
+          : z * (1 - 0.06 * n) + (next() - 0.5) * 2,
       ]),
     ),
     { seed },

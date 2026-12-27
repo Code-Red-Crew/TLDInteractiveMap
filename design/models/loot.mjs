@@ -1,4 +1,17 @@
-import { along, beam, between, block, COLORS, mid, mix, ring, size, tip, tube } from './kit.mjs';
+import {
+  along,
+  beam,
+  between,
+  block,
+  COLORS,
+  mid,
+  mix,
+  plate,
+  ring,
+  size,
+  tip,
+  tube,
+} from './kit.mjs';
 
 const SNOW = COLORS.snowBlue;
 /** Joints of a body, as [x, y, z] with a thickness: every pair becomes a limb. */
@@ -252,6 +265,41 @@ export function roll(room, color, { face = color, bands, sides = 8 } = {}) {
   ];
 }
 export const box = (room, color, more) => block(room.x, room.y, room.z, color, more);
+/** Scrap metal: a bent sheet over two pipes, and a nut. */
+export const scrap = (room) => {
+  const [x, y, z] = [room.x, room.y, room.z];
+  const [w, h, d] = [size(x), size(y), size(z)];
+  const iron = 0x6f6654;
+  return [
+    ...beam(
+      [x[0] + w * 0.1, y[0] + h * 0.2, z[0] + d * 0.15],
+      [x[1] - w * 0.15, y[0] + h * 0.2, z[1] - d * 0.1],
+      h * 0.4,
+      0x4f4738,
+    ),
+    ...beam(
+      [x[0] + w * 0.2, y[0] + h * 0.18, z[1] - d * 0.2],
+      [x[1] - w * 0.1, y[0] + h * 0.18, z[0] + d * 0.25],
+      h * 0.36,
+      0x5a5242,
+    ),
+    ...plate(
+      [x[0] + w * 0.15, mid(x) + w * 0.1],
+      [z[0], y[0] + h * 0.45],
+      [mid(z), y[1] - h * 0.1],
+      h * 0.08,
+      0x8d846f,
+    ),
+    ...plate(
+      [x[0] + w * 0.15, mid(x) + w * 0.1],
+      [mid(z), y[1] - h * 0.1],
+      [z[1] - d * 0.15, y[0] + h * 0.5],
+      h * 0.08,
+      0x7f7662,
+    ),
+    ...block([x[1] - w * 0.25, x[1]], [y[0], y[0] + h * 0.3], [mid(z), mid(z) + d * 0.22], iron),
+  ];
+};
 export const sheet = (room, color) => {
   const h = Math.max(size(room.y), 0.012);
   return block(room.x, [room.y[0], room.y[0] + h * 0.6], room.z, color);

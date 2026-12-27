@@ -147,8 +147,29 @@ function chassis(room, floor) {
     ]),
   ];
 }
-/** A closed wagon with a sliding door open on both sides. */
-export function boxcar(room) {
+/** What is left of a closed wagon: its floor and wheels, with a door that still stands at one side, and the ends of its walls if they are there too. */
+export function bareWagon(room, { ends = false } = {}) {
+  const floor = 1.95;
+  const [x0, x1] = [room.x[0] + 0.75, room.x[1] - 0.75];
+  const Z = 2.2;
+  const door = [-1.9, 1.8];
+  return [
+    ...chassis(room, floor),
+    ...block([x0, x1], [floor - 0.05, floor + 0.12], [-Z, Z], RUST_DARK),
+    ...block(door, [floor, floor + 4.4], [Z - 0.12, Z], 0x5d4d4b),
+    ...[-1.8, 0, 1.7].flatMap((x) =>
+      block([x - 0.1, x + 0.1], [floor, floor + 4.4], [Z, Z + 0.1], RUST),
+    ),
+    ...(ends
+      ? [
+          [x0, door[0] - 0.3],
+          [door[1] + 0.3, x1],
+        ].flatMap((x) => block(x, [floor, floor + 4.6], [-Z, Z - 0.2], 0x554c4d))
+      : []),
+  ];
+}
+/** A closed wagon with a sliding door open on both sides. One that is `torn` has lost a half of its roof. */
+export function boxcar(room, { torn = false } = {}) {
   const [x0, x1] = [room.x[0] + 0.75, room.x[1] - 0.75];
   const floor = 1.95;
   const high = 7;
@@ -206,7 +227,7 @@ export function boxcar(room) {
         block([x[0] - 0.05, x[1] + 0.05], [floor, high], [z - 0.07, z + 0.07], RUST),
       ),
     ]),
-    ...[1, -1].flatMap((s) =>
+    ...(torn ? [1] : [1, -1]).flatMap((s) =>
       plate([x0 - 0.2, x1 + 0.2], [0, roofLine[2][1]], [s * (Z + 0.2), high - 0.02], 0.1, RUST),
     ),
     ...Array.from({ length: 9 }, (_, i) => x0 + ((x1 - x0) * i) / 8).flatMap((x) =>

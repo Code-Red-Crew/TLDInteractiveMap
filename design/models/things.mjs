@@ -211,6 +211,38 @@ export function logPile(room, { rows = [5, 3, 1], seed = 1, color = COLORS.log }
     }).flat(),
   );
 }
+/** Trunks that lie as they fell: each from one end to the other, with how thick it is. */
+export const looseTrunks = (trunks, { seed = 1, color = 0x566274 } = {}) => {
+  const next = chance(seed);
+  return trunks.flatMap(({ from, to, thick }) => [
+    ...tube(from, to, thick, thick * 0.9, 7, mix(color, 0x3f4754, next() * 0.7), {
+      face: 0x7a6c62,
+    }),
+    ...(Math.abs(to[1] - from[1]) < Math.hypot(to[0] - from[0], to[2] - from[2]) * 0.4
+      ? beam(
+          along(from, to, 0.12 + next() * 0.15).map((v, k) => v + (k === 1 ? thick * 0.88 : 0)),
+          along(from, to, 0.6 + next() * 0.25).map((v, k) => v + (k === 1 ? thick * 0.88 : 0)),
+          thick,
+          SNOW,
+          thick * 0.25,
+        )
+      : []),
+  ]);
+};
+/** The stand of a railway switch: an iron foot, a rod and a target on it. */
+export const trackSwitch = (room) => {
+  const [low, high] = room.y;
+  const tall = high - low;
+  const iron = 0x4a6a70;
+  const foot = (y, far) => ring(8, low + tall * y, size(room.x) * far, 0.5);
+  return [
+    ...between(foot(0, 0.5), foot(0.06, 0.5), { sides: 0x35535a }),
+    ...between(foot(0.06, 0.34), foot(0.33, 0.24), { sides: iron }),
+    ...between(foot(0.33, 0.34), foot(0.4, 0.26), { sides: SNOW }),
+    ...block([-0.05, 0.05], [low + tall * 0.38, high - 0.25], [-0.05, 0.05], iron),
+    ...block([-0.05, 0.05], [high - tall * 0.2, high], [-0.24, 0.24], 0x1f4554),
+  ];
+};
 export const barrel = (room, color = 0x5a4d50) => {
   const r = size(room.x) / 2;
   const at = [mid(room.x), mid(room.z)];

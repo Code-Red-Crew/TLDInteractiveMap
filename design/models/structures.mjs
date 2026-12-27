@@ -712,8 +712,32 @@ export function tunnel() {
     ...beam([-1.5, 12.55, at[0] - 0.2], [2.4, 12.45, at[0] - 0.2], 0.7, COLORS.snowBlue, 0.3),
   ];
 }
-/** A railway bridge: a deck on trusses that stand on piers. */
-export function railBridge(room) {
+/** The deck of a short railway bridge, on beams that lie across. */
+export function bridgeDeck(room) {
+  const [low, top] = room.y;
+  const steel = 0x5f7b82;
+  const [z0, z1] = room.z;
+  const floor = top - 0.7;
+  return [
+    ...block(room.x, [low + 1.1, floor], [z0 + 0.4, z1 - 0.4], steel, { lid: 0x88aeb6 }),
+    ...[z0 + 0.3, z1 - 0.3].flatMap((z) => [
+      ...block(room.x, [floor - 0.3, top - 0.12], [z - 0.3, z + 0.3], steel),
+      ...beam(
+        [room.x[0] + 9, top - 0.06, z],
+        [room.x[1] - 6, top - 0.06, z],
+        0.7,
+        COLORS.snowBlue,
+        0.12,
+      ),
+    ]),
+    ...[-0.72, -0.24, 0.24, 0.72].flatMap((part) => {
+      const x = mid(room.x) + ((room.x[1] - room.x[0]) / 2) * part;
+      return block([x - 0.8, x + 0.8], [low, low + 1.1], [z0 + 0.8, z1 - 0.8], 0x4f6a72);
+    }),
+  ];
+}
+/** A railway bridge: a deck on trusses that stand on piers, or on piers that are there already. */
+export function railBridge(room, { piers = true } = {}) {
   const X = [room.x[0], room.x[1]];
   const steel = 0x5f7b82;
   const deck = 0x88aeb6;
@@ -745,11 +769,13 @@ export function railBridge(room) {
       ),
     ]),
     ...[-42, -21, 0, 21, 42].flatMap((at) => [
-      ...between(
-        ring(8, room.y[0], 1, 0.5).map(([x, y, z]) => [at + x * 2.9, y, z * 8.6]),
-        ring(8, 7.5, 1, 0.5).map(([x, y, z]) => [at + x * 2.6, y, z * 8.2]),
-        { sides: stone },
-      ),
+      ...(piers
+        ? between(
+            ring(8, room.y[0], 1, 0.5).map(([x, y, z]) => [at + x * 2.9, y, z * 8.6]),
+            ring(8, 7.5, 1, 0.5).map(([x, y, z]) => [at + x * 2.6, y, z * 8.2]),
+            { sides: stone },
+          )
+        : []),
       ...block([at - 0.8, at + 0.8], [7.5, 9], [room.z[0], room.z[1]], steel),
       ...block([at - 0.8, at + 0.8], [9, 9.35], [7.6, room.z[1]], COLORS.snowBlue),
     ]),
