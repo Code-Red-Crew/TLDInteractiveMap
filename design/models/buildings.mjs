@@ -412,7 +412,7 @@ export function boardHut() {
   const next = chance(3);
   const roofAt = (u) => 3.35 + ((u - x[0]) / size(x)) * 0.75;
   return [
-    ...z.flatMap((at) =>
+    ...z.slice(1).flatMap((at) =>
       steps(...x, 0.68).flatMap(([a, b]) =>
         wall(
           'z',
@@ -439,7 +439,9 @@ export function boardHut() {
     ),
     ...x.flatMap((px) => z.flatMap((pz) => post(px * 0.95, pz * 0.95, [0, 0.3], 0.2, 0x46372f))),
     ...z.flatMap((at) => beam([x[0] - 0.35, 3.05, at], [x[1] + 0.2, 3.05, at], 0.24, 0x4d3c34)),
-    ...door(rear(z[0] - 0.06), -1.9, 0.12, { frame: 0x46372f, leaf: 0x6b574d, wide: 1, high: 2.2 }),
+    // It is open at -z, under a beam.
+    ...x.flatMap((px) => post(px * 0.97, z[0], [0.1, roofAt(px)], 0.2, 0x46372f)),
+    ...beam([x[0], roofAt(x[0]) - 0.1, z[0]], [x[1], roofAt(x[1]) - 0.1, z[0]], 0.18, 0x46372f),
     ...crossed(plate([-2.35, 2.35], [3.45, 4.25], [-3.55, 3.4], 0.14, 0x4d3c34)),
     ...crossed(plate([-2.5, 2.5], [3.6, 4.4], [-1.3, 3.8], 0.5, COLORS.snow)),
     ...crossed(plate([-0.5, 2.4], [-1.3, 3.8], [-2.9, 3.58], 0.3, COLORS.snow)),
