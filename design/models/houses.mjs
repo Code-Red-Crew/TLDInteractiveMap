@@ -20,13 +20,13 @@ import {
 } from './kit.mjs';
 import { drift } from './rocks.mjs';
 
-const front = (at) => ({ axis: 'z', at, way: 1 });
-const rear = (at) => ({ axis: 'z', at, way: -1 });
-const right = (at) => ({ axis: 'x', at, way: 1 });
-const left = (at) => ({ axis: 'x', at, way: -1 });
+export const front = (at) => ({ axis: 'z', at, way: 1 });
+export const rear = (at) => ({ axis: 'z', at, way: -1 });
+export const right = (at) => ({ axis: 'x', at, way: 1 });
+export const left = (at) => ({ axis: 'x', at, way: -1 });
 
 /** Four walls with gables under a ridge along x. */
-function shell([x0, x1], [z0, z1], [y0, eaves, ridge], color, gable = color) {
+export function shell([x0, x1], [z0, z1], [y0, eaves, ridge], color, gable = color) {
   const thick = 0.14;
   const zm = (z0 + z1) / 2;
   return [
@@ -61,7 +61,7 @@ function shell([x0, x1], [z0, z1], [y0, eaves, ridge], color, gable = color) {
   ];
 }
 /** Both sides of a roof with snow over them. `out` is how far they reach past the walls at the front and at the back. */
-function roof(
+export function roof(
   x,
   [z0, z1],
   [eaves, ridge],
@@ -86,7 +86,7 @@ function roof(
     ];
   });
 }
-const chimney = (x, y, z, color = COLORS.dark) => [
+export const chimney = (x, y, z, color = COLORS.dark) => [
   ...tube([x, y[0], z], [x, y[1] - 0.12, z], 0.1, 0.1, 6, color),
   ...tube([x, y[1] - 0.16, z], [x, y[1], z], 0.24, 0.08, 6, COLORS.snow),
 ];

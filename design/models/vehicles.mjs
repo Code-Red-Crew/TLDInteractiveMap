@@ -649,8 +649,8 @@ export function car(room, { paint = 0x46607c, bed = false, snow = true } = {}) {
   ];
 }
 /** A rowing boat along x: a floor, sides that lean out, a pointed bow at +x, and benches. */
-export function rowBoat(room) {
-  const [paint, inside] = [0xb06f4a, 0x9a5f40];
+export function rowBoat(room, { paint = 0xb06f4a, snow = false } = {}) {
+  const inside = 0x9a5f40;
   const m = mid(room.z);
   const long = room.x[1] - room.x[0];
   const half = (room.z[1] - room.z[0]) / 2;
@@ -689,6 +689,34 @@ export function rowBoat(room) {
       ];
     }),
     ...board(ribs[0][1].floor, ribs[0][0].floor, ribs[0][0].top, ribs[0][1].top),
+    ...(snow
+      ? [
+          ...block(
+            [room.x[0] + long * 0.06, room.x[0] + long * 0.4],
+            [low + 0.1, low + (rim - low) * 0.62],
+            [m - half * 0.6, m + half * 0.6],
+            COLORS.snowBlue,
+            {
+              top: {
+                x: [room.x[0] + long * 0.12, room.x[0] + long * 0.34],
+                z: [m - half * 0.4, m + half * 0.45],
+              },
+            },
+          ),
+          ...block(
+            [room.x[0] + long * 0.55, room.x[0] + long * 0.88],
+            [low + 0.1, low + (rim - low) * 0.7],
+            [m - half * 0.45, m + half * 0.45],
+            COLORS.snowBlue,
+            {
+              top: {
+                x: [room.x[0] + long * 0.6, room.x[0] + long * 0.82],
+                z: [m - half * 0.3, m + half * 0.2],
+              },
+            },
+          ),
+        ]
+      : []),
     ...[0.12, 0.42, 0.7].flatMap((at) =>
       block(
         [room.x[0] + at * long, room.x[0] + at * long + 0.28],

@@ -101,7 +101,12 @@ export const footbridge = (room) => {
       ]),
       ...beam([room.x[1] - 0.1, -0.3, at], [room.x[1] - 0.1, room.y[1], at], 0.13, w),
     ]),
-    ...[-4.5, -1.5, 1.5, 4.5].flatMap((x) => [
+    ...(size(room.x) < 16
+      ? [-4.5, -1.5, 1.5, 4.5]
+      : steps(room.x[0] + 1.5, room.x[1] - 1.5, 3.1).flatMap(([from, to], i) =>
+          i ? [from] : [from, to],
+        )
+    ).flatMap((x) => [
       ...beam([x, -0.5, room.z[0]], [x, -0.5, room.z[1]], 0.22, w),
       ...z.flatMap((at) => beam([x, -0.5, at], [x, room.y[0], at], 0.24, w)),
     ]),
