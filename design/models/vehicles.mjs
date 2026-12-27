@@ -1,0 +1,548 @@
+import {
+  along,
+  beam,
+  block,
+  chance,
+  COLORS,
+  door,
+  leaning,
+  mid,
+  mix,
+  moved,
+  onWall,
+  pane,
+  plate,
+  rail,
+  side,
+  tube,
+  wall,
+} from './kit.mjs';
+
+const wheel = ([x, y], z, radius, color, face, sides = 8) =>
+  tube([x, y, z[0]], [x, y, z[1]], radius, radius, sides, color, { face });
+/** A square pickup with a rack that runs on rails. The front is at +x. */
+export function pickup(room) {
+  const long = room.x[1] - room.x[0];
+  const at = (part) => room.x[0] + part * long;
+  const m = mid(room.z) - 0.02;
+  const w = 0.98;
+  const paint = 0x676b6d;
+  const z = [m - w, m + w];
+  const [belly, bonnet, sill, roof] = [0.62, 1.22, 1.3, 1.98];
+  const X = (a, b) => [at(a), at(b)];
+  const rack = room.y[1] - 0.03;
+  const wheels = [0.215, 0.79];
+  const pairs = (x, y, [a, b], color, more) => [
+    ...block(x, y, [m + a, m + b], color, more),
+    ...block(x, y, [m - b, m - a], color, more),
+  ];
+  return [
+    ...block(X(0.03, 0.95), [belly - 0.2, belly], [m - 0.62, m + 0.62], COLORS.dark),
+    ...block(X(0.66, 0.94), [belly, bonnet], z, paint, { top: { x: X(0.66, 0.925) } }),
+    ...block(
+      X(0.68, 0.91),
+      [bonnet, bonnet + 0.09],
+      [m - w * 0.86, m + w * 0.86],
+      COLORS.snowBlue,
+      { top: { x: X(0.7, 0.89), z: [m - w * 0.72, m + w * 0.72] } },
+    ),
+    ...block(X(0.42, 0.66), [belly, sill], z, paint),
+    ...block(X(0.43, 0.67), [sill, roof], [m - w * 0.95, m + w * 0.95], 0x4d5c66, {
+      top: { x: X(0.44, 0.59), z: [m - w * 0.82, m + w * 0.82] },
+    }),
+    ...pairs(X(0.425, 0.465), [sill, roof], [w * 0.8, w * 0.96], paint),
+    ...pairs(X(0.555, 0.565), [belly + 0.05, sill], [w, w + 0.01], COLORS.dark),
+    ...pairs(X(0.46, 0.49), [1.12, 1.17], [w, w + 0.03], COLORS.dark),
+    ...block(X(0.43, 0.6), [roof, roof + 0.06], [m - w * 0.86, m + w * 0.86], paint),
+    ...block(
+      X(0.44, 0.58),
+      [roof + 0.06, roof + 0.2],
+      [m - w * 0.7, m + w * 0.7],
+      COLORS.snowBlue,
+      { top: { x: X(0.46, 0.56), z: [m - w * 0.5, m + w * 0.5] } },
+    ),
+    ...tube([at(0.5), roof + 0.18, m], [at(0.5), roof + 0.38, m], 0.1, 0.08, 8, 0xc56a1c),
+    ...pairs(X(0.585, 0.6), [roof + 0.05, roof + 0.25], [0.35, 0.6], COLORS.dark),
+    ...pairs(X(0.655, 0.675), [1.32, 1.5], [w, w + 0.14], COLORS.dark),
+    // The bed with its rack.
+    ...block(X(0.01, 0.4), [belly, belly + 0.12], z, 0x3f4346),
+    ...pairs(X(0.01, 0.4), [belly + 0.12, 1.2], [w - 0.07, w], paint),
+    ...[0.01, 0.388].flatMap((a) => block([at(a), at(a) + 0.07], [belly + 0.12, 1.2], z, paint)),
+    ...[0.015, 0.2, 0.385].flatMap((a) =>
+      pairs([at(a), at(a) + 0.06], [1.2, rack], [w - 0.07, w - 0.01], COLORS.dark),
+    ),
+    ...pairs(X(0.015, 0.43), [rack - 0.06, rack], [w - 0.07, w - 0.01], COLORS.dark),
+    ...pairs(X(0.015, 0.39), [1.62, 1.67], [w - 0.06, w - 0.02], COLORS.dark),
+    ...[0.015, 0.385].flatMap((a) =>
+      block([at(a), at(a) + 0.06], [rack - 0.06, rack], [m - w + 0.07, m + w - 0.07], COLORS.dark),
+    ),
+    // Bumper, grille, lights, wheels with dark arches, and the small wheels that hold it on the rails.
+    ...block(X(0.94, 0.965), [belly - 0.12, belly + 0.14], z, COLORS.dark),
+    ...block(X(0.93, 0.942), [belly + 0.2, bonnet - 0.12], [m - 0.5, m + 0.5], COLORS.dark),
+    ...pairs(X(0.93, 0.944), [belly + 0.24, bonnet - 0.14], [0.58, 0.88], 0xa9bcc4),
+    ...rail(
+      [at(0.955), belly + 0.1, m - 0.6],
+      [at(0.955), belly + 0.1, m + 0.6],
+      0.5,
+      COLORS.dark,
+      { every: 0.6, thick: 0.05 },
+    ),
+    ...wheels.flatMap((a) =>
+      [-1, 1].flatMap((s) => [
+        ...wheel(
+          [at(a), 0.45],
+          s > 0 ? [m + w - 0.2, m + w + 0.06] : [m - w - 0.06, m - w + 0.2],
+          0.43,
+          0x2f3234,
+          0x777b7d,
+        ),
+        ...wheel(
+          [at(a), 0.45],
+          s > 0 ? [m + w + 0.06, m + w + 0.08] : [m - w - 0.08, m - w - 0.06],
+          0.2,
+          0x4a4e50,
+          0x4a4e50,
+        ),
+        ...block(
+          [at(a) - 0.52, at(a) + 0.52],
+          [0.9, 1],
+          s > 0 ? [m + w - 0.02, m + w + 0.05] : [m - w - 0.05, m - w + 0.02],
+          COLORS.dark,
+        ),
+      ]),
+    ),
+    ...[0.06, 0.985].flatMap((a) => [
+      ...[-0.72, 0.72].flatMap((d) => [
+        ...wheel([at(a), 0.15], [m + d - 0.05, m + d + 0.05], 0.15, COLORS.dark, 0x55585a),
+        ...beam([at(a), 0.15, m + d], [at(a < 0.5 ? 0.08 : 0.95), belly, m + d], 0.07, COLORS.dark),
+      ]),
+      ...beam([at(a), 0.15, m - 0.72], [at(a), 0.15, m + 0.72], 0.06, COLORS.dark),
+    ]),
+  ];
+}
+const RUST = 0x4b2a25;
+const RUST_DARK = 0x3a211d;
+/** The frame of a wagon with two bogies, couplings and buffers; it stands on rails along x. */
+function chassis(room, floor) {
+  const [x0, x1] = room.x;
+  const bogies = [x0 + 2.4, x1 - 2.4];
+  return [
+    ...block([x0 + 0.45, x1 - 0.45], [floor - 0.35, floor], [-2.1, 2.1], RUST),
+    ...block([x0 + 1, x1 - 1], [floor - 0.75, floor - 0.35], [-0.5, 0.5], RUST_DARK),
+    ...[
+      [x0, x0 + 0.5],
+      [x1 - 0.5, x1],
+    ].flatMap((x) => block(x, [floor - 0.75, floor - 0.35], [-0.35, 0.35], RUST_DARK)),
+    ...bogies.flatMap((b) => [
+      ...[-1.25, 1.25].flatMap((z) =>
+        block([b - 1.35, b + 1.35], [0.55, 0.85], [z - 0.12, z + 0.12], RUST),
+      ),
+      ...block([b - 0.3, b + 0.3], [0.7, floor - 0.35], [-1.2, 1.2], RUST_DARK),
+      ...[-0.85, 0.85].flatMap((d) => [
+        ...[-1.05, 1.05].flatMap((z) =>
+          wheel([b + d, 0.46], [z - 0.09, z + 0.09], 0.46, 0x40302e, 0x5d4541),
+        ),
+        ...tube([b + d, 0.46, -1], [b + d, 0.46, 1], 0.08, 0.08, 4, RUST_DARK),
+      ]),
+    ]),
+  ];
+}
+/** A closed wagon with a sliding door open on both sides. */
+export function boxcar(room) {
+  const [x0, x1] = [room.x[0] + 0.75, room.x[1] - 0.75];
+  const floor = 1.95;
+  const high = 7;
+  const Z = 2.2;
+  const grey = 0x554c4d;
+  const gap = [-2, 1.7];
+  const xm = mid(room.x);
+  const skin = [-Z, Z].flatMap((z) => {
+    const deep = z > 0 ? [Z - 0.12, Z] : [-Z, -Z + 0.12];
+    const face = { axis: 'z', at: z, way: Math.sign(z) };
+    return [
+      ...block([x0, xm + gap[0]], [floor, high], deep, grey),
+      ...block([xm + gap[1], x1], [floor, high], deep, grey),
+      ...block([xm + gap[0], xm + gap[1]], [high - 0.45, high], deep, grey),
+      ...[x0 + 0.1, xm + gap[0] - 0.12, xm + gap[1] + 0.12, x1 - 0.1].flatMap((u) =>
+        onWall(face, [u - 0.12, u + 0.12], [floor, high], 0.08, RUST),
+      ),
+      ...[floor + 0.1, high - 0.12].flatMap((y) =>
+        onWall(face, [x0, x1], [y - 0.1, y + 0.1], 0.07, RUST),
+      ),
+      ...[
+        [x0 + 0.2, xm + gap[0] - 0.2],
+        [x1 - 0.2, xm + gap[1] + 0.2],
+      ].flatMap(([a, b]) =>
+        beam([a, high - 0.3, z * 1.015], [b, floor + 0.3, z * 1.015], 0.14, RUST),
+      ),
+    ];
+  });
+  const roofLine = [
+    [-Z - 0.2, high],
+    [Z + 0.2, high],
+    [0, high + 0.65],
+  ];
+  return [
+    ...chassis(room, floor),
+    ...block([x0, x1], [floor - 0.05, floor + 0.08], [-Z, Z], 0x594a45),
+    ...skin,
+    ...[
+      [x0, x0 + 0.12],
+      [x1 - 0.12, x1],
+    ].flatMap((x) => [
+      ...wall(
+        'x',
+        x,
+        [
+          [-Z, floor],
+          [Z, floor],
+          [Z, high],
+          [0, high + 0.55],
+          [-Z, high],
+        ],
+        0x4d4546,
+      ),
+      ...[-1.2, 0, 1.2].flatMap((z) =>
+        block([x[0] - 0.05, x[1] + 0.05], [floor, high], [z - 0.07, z + 0.07], RUST),
+      ),
+    ]),
+    ...[1, -1].flatMap((s) =>
+      plate([x0 - 0.2, x1 + 0.2], [0, roofLine[2][1]], [s * (Z + 0.2), high - 0.02], 0.1, RUST),
+    ),
+    ...Array.from({ length: 9 }, (_, i) => x0 + ((x1 - x0) * i) / 8).flatMap((x) =>
+      [1, -1].flatMap((s) =>
+        beam([x, high + 0.77, 0], [x, high + 0.12, s * (Z + 0.2)], 0.1, RUST_DARK),
+      ),
+    ),
+    ...block([x0, x1], [high + 0.72, high + 0.82], [-0.35, 0.35], RUST),
+    ...[x0 - 0.1, x1 + 0.1].flatMap((x) =>
+      Array.from({ length: 7 }, (_, i) =>
+        beam([x, floor + 0.4 + i * 0.7, 1.3], [x, floor + 0.4 + i * 0.7, 2], 0.06, RUST_DARK),
+      ).flat(),
+    ),
+  ];
+}
+/** The floor and the wheels of a wagon that lies on its side, with a door hanging off it. */
+export function wreckedWagon(room) {
+  const W = room.x;
+  const lean = 0.3;
+  const flat = (list) => moved(leaning(list, 'x', Math.PI / 2 + lean), [0, 2.5, -0.6]);
+  const under = [
+    ...block([W[0] + 0.45, W[1] - 0.45], [-0.2, 0.2], [-2.45, 2.45], RUST_DARK),
+    ...[-2.3, -1, 1, 2.3].flatMap((z) =>
+      block([W[0] + 0.45, W[1] - 0.45], [-0.5, -0.2], [z - 0.13, z + 0.13], RUST),
+    ),
+    ...[-6, -2, 2, 6].flatMap((x) => block([x - 0.13, x + 0.13], [-0.5, -0.2], [-2.4, 2.4], RUST)),
+    ...[-5, 5].flatMap((b) => [
+      ...block([b - 0.35, b + 0.35], [-1, -0.4], [-1.3, 1.3], RUST_DARK),
+      ...[-0.85, 0.85].flatMap((d) => [
+        ...[-1.05, 1.05].flatMap((z) =>
+          wheel([b + d, -1.3], [z - 0.09, z + 0.09], 0.46, 0x40302e, 0x6b514c),
+        ),
+        ...tube([b + d, -1.3, -1], [b + d, -1.3, 1], 0.08, 0.08, 4, RUST_DARK),
+      ]),
+    ]),
+    ...[W[0], W[1] - 0.5].flatMap((x) =>
+      block([x, x + 0.5], [-0.7, -0.25], [-0.35, 0.35], RUST_DARK),
+    ),
+  ];
+  const leaf = [
+    ...block([-1.9, 1.8], [0, 0.12], [-2.1, 2.1], 0x5d4d4b),
+    ...[-1.8, 0, 1.7].flatMap((x) => block([x - 0.1, x + 0.1], [0.12, 0.22], [-2.1, 2.1], RUST)),
+    ...[-2, 0, 2].flatMap((z) => block([-1.9, 1.8], [0.12, 0.2], [z - 0.1, z + 0.1], RUST)),
+  ];
+  return [...flat(under), ...moved(leaning(leaf, 'x', -0.32), [0, 5.3, 1.7])];
+}
+/** Trunks that lie along x, as [y, z] rows, with snow on the upper ones. */
+function load(x, rows, thick, seed) {
+  const next = chance(seed);
+  return rows.flatMap(([y, z], i) => {
+    const a = [x[0] + next() * 0.7, y + (next() - 0.5) * 0.15, z];
+    const b = [x[1] - next() * 0.7, y + (next() - 0.5) * 0.15, z + (next() - 0.5) * 0.3];
+    const r = thick * (0.88 + 0.2 * next());
+    return [
+      ...tube(a, b, r, r * 0.86, 7, mix(COLORS.log, 0x3f4754, next()), { face: 0x857468 }),
+      ...(i % 3 === 1
+        ? beam(
+            [a[0] + 0.8, y + r * 0.95, z],
+            [b[0] - 1.2, y + r * 0.9, z],
+            r,
+            COLORS.snowBlue,
+            0.12,
+          )
+        : []),
+    ];
+  });
+}
+/** A flat wagon with stakes and a load of trunks. */
+export function logWagon(room, { seed = 1 } = {}) {
+  const floor = 1.75;
+  const x = [room.x[0] + 0.75, room.x[1] - 0.75];
+  const rows = [
+    [2.2, -1.45],
+    [2.2, -0.5],
+    [2.2, 0.45],
+    [2.2, 1.4],
+    [3, -1.3],
+    [3, -0.35],
+    [3, 0.6],
+    [3, 1.45],
+    [3.75, -0.9],
+    [3.75, 0.05],
+    [3.75, 1],
+    [4.4, -0.4],
+    [4.4, 0.5],
+  ];
+  return [
+    ...chassis(room, floor),
+    ...load([x[0] + 0.3, x[1] - 0.3], rows, 0.46, seed),
+    ...Array.from({ length: 6 }, (_, i) => x[0] + 0.4 + ((x[1] - x[0] - 0.8) * i) / 5).flatMap(
+      (at, i) =>
+        [-2.05, 2.05].flatMap((z) =>
+          block(
+            [at - 0.13, at + 0.13],
+            [floor - 0.2, i === 0 || i === 5 ? room.y[1] : 4.6],
+            [z - 0.13, z + 0.13],
+            RUST_DARK,
+          ),
+        ),
+    ),
+    ...[x[0] - 0.05, x[1] + 0.05].flatMap((at) =>
+      rail([at, floor, -1.7], [at, floor, 1.7], 1.5, RUST_DARK, { every: 1.7, thick: 0.1 }),
+    ),
+  ];
+}
+/** The same load after it came off the rails. */
+export function spiltLogs(room, { seed = 5 } = {}) {
+  const x = [room.x[0] + 0.9, room.x[1] - 0.9];
+  const rows = [
+    [1.1, -0.8],
+    [1.1, 0.15],
+    [1.1, 1.1],
+    [1.15, 2.1],
+    [1.95, -0.3],
+    [2, 0.7],
+    [2, 1.7],
+    [2.8, 0.2],
+    [2.85, 1.2],
+    [3.6, 0.7],
+    [3.65, 1.7],
+    [4.4, 1.2],
+  ];
+  const T = (a, b, r) =>
+    tube(a, b, r, r * 0.88, 7, mix(COLORS.log, 0x3f4754, 0.4), { face: 0x857468 });
+  return [
+    ...load(x, rows, 0.47, seed),
+    ...T([-1.4, 0.5, room.z[0] + 0.4], [4.2, room.y[1] - 0.6, 0.2], 0.45),
+    ...T([-1, 5.1, 2.3], [room.x[1] - 0.6, 2.6, room.z[1] - 0.8], 0.42),
+    ...T([-6.4, 2.2, -0.2], [3.8, 4.9, 0.2], 0.4),
+    ...beam(
+      [-0.6, 1.3, room.z[0] + 0.75],
+      [3.6, room.y[1] - 0.45, -0.2],
+      0.4,
+      COLORS.snowBlue,
+      0.12,
+    ),
+    ...[-5.6, -2.6, 0.4, 3.4, 6].flatMap((at, i) =>
+      beam([at, 0.35, -2.2 - (i % 2) * 0.6], [at + 0.7, 0.75, 1.5], 0.24, RUST_DARK),
+    ),
+  ];
+}
+/** A railcar for the crew: an orange body with windows all round and a raised seat for the driver. */
+export function railcar(room) {
+  const [x0, x1] = [room.x[0] + 1.1, room.x[1] - 1.1];
+  const Z = 2.3;
+  const paint = 0xb48646;
+  const edge = 0x935f33;
+  const seat = [-1.7, 1.6];
+  const roof = 4.75;
+  const doorX = -2.35;
+  const sideFaces = [-Z, Z].flatMap((z) => {
+    const face = { axis: 'z', at: z, way: Math.sign(z) };
+    return [
+      ...[-4.15, -0.75, 1.2, 3.15, 4.55].flatMap((u, i) =>
+        pane(face, u, 3.55, [i === 4 ? 0.7 : 1.6, 1.15], {
+          frame: 0x5b4227,
+          glass: 0x5c6a72,
+          cross: false,
+        }),
+      ),
+      ...door(face, doorX, 1.25, { frame: 0x5b4227, leaf: 0x6b655a, wide: 1.2, high: 3 }),
+      ...[1.9, 2.6, 3.3, 3.95].flatMap((y) =>
+        onWall(face, [doorX - 0.6, doorX + 0.6], [y - 0.03, y + 0.03], 0.14, 0x3d342a),
+      ),
+      ...block(
+        [doorX - 0.75, doorX + 0.75],
+        [0.75, 0.9],
+        z > 0 ? [Z, room.z[1]] : [room.z[0], -Z],
+        0x4a4236,
+      ),
+      ...onWall(face, [x0, x1], [roof - 0.25, roof], 0.05, edge),
+    ];
+  });
+  return [
+    ...block([x0, x1], [1.2, roof], [-Z, Z], paint),
+    ...block([x0 - 0.1, x1 + 0.1], [roof, roof + 0.14], [-Z - 0.08, Z + 0.08], 0xc6995f),
+    ...[x0, x1].flatMap((x) =>
+      [-Z, Z].flatMap((z) => block([x - 0.09, x + 0.09], [1.2, roof], [z - 0.09, z + 0.09], edge)),
+    ),
+    ...sideFaces,
+    ...[
+      { axis: 'x', at: x0, way: -1 },
+      { axis: 'x', at: x1, way: 1 },
+    ].flatMap((face) => [
+      ...[-1.15, 1.15].flatMap((u) =>
+        pane(face, u, 3.75, [1.5, 0.95], { frame: 0x5b4227, glass: 0x5c6a72, cross: false }),
+      ),
+      ...onWall(face, [-0.75, 0.75], [1.7, 2.95], 0.35, 0x5b4a35),
+      ...onWall(face, [-0.45, 0.45], [0.75, 1.25], 1, 0x4a4236),
+      ...tube(
+        [face.at + face.way * 0.02, roof + 0.4, 1.4],
+        [face.at + face.way * 0.3, roof + 0.4, 1.4],
+        0.22,
+        0.22,
+        8,
+        0x7a4e2c,
+      ),
+    ]),
+    ...block([seat[0], seat[1]], [roof + 0.1, 6], [-2, 2], paint),
+    ...block([seat[0] - 0.2, seat[1] + 0.2], [6, room.y[1]], [-2.2, 2.2], 0xc6995f),
+    ...[
+      { axis: 'z', at: 2, way: 1 },
+      { axis: 'z', at: -2, way: -1 },
+    ].flatMap((face) =>
+      [-0.85, 0.75].flatMap((u) =>
+        pane(face, u, 5.45, [1.35, 0.85], { frame: 0x5b4227, glass: 0x5c6a72, cross: false }),
+      ),
+    ),
+    ...[
+      { axis: 'x', at: seat[0], way: -1 },
+      { axis: 'x', at: seat[1], way: 1 },
+    ].flatMap((face) =>
+      [-1, 1].flatMap((u) =>
+        pane(face, u, 5.45, [1.5, 0.85], { frame: 0x5b4227, glass: 0x5c6a72, cross: false }),
+      ),
+    ),
+    ...block([x0 + 0.3, x1 - 0.3], [0.8, 1.2], [-1.5, 1.5], 0x36312c),
+    ...[x0 + 1.4, x1 - 1.4].flatMap((b) =>
+      [-0.75, 0.75].flatMap((d) => [
+        ...[-1.05, 1.05].flatMap((z) =>
+          wheel([b + d, 0.45], [z - 0.1, z + 0.1], 0.45, 0x3f3830, 0x6a5d4d),
+        ),
+        ...tube([b + d, 0.45, -1], [b + d, 0.45, 1], 0.08, 0.08, 4, 0x36312c),
+      ]),
+    ),
+    ...[-0.4, 0.4].flatMap((z) =>
+      beam([x0 - 0.15, 1.5, z - 1.3], [x0 - 0.15, room.y[1] - 0.8, z - 1.3], 0.08, 0x4a4236),
+    ),
+    ...Array.from({ length: 8 }, (_, i) =>
+      beam([x0 - 0.15, 1.9 + i * 0.45, -1.7], [x0 - 0.15, 1.9 + i * 0.45, -0.9], 0.06, 0x4a4236),
+    ).flat(),
+  ];
+}
+const WHITE = 0xc3c4c3;
+const GREY = 0x9d9e9f;
+/** A wing from its root to its tip; both are [x, y, z], and `deep` is how far it reaches from front to back. */
+function wing(root, end, [deep0, deep1], way, thick, color = WHITE, tail = GREY) {
+  const loop = (at, deep, t) =>
+    [
+      [0, 0],
+      [0.12, 1],
+      [0.4, 1.15],
+      [1, 0.1],
+      [0.4, -0.35],
+    ].map(([d, u]) => at.map((v, k) => v + way[k] * d * deep + (k === 1 ? u * t : 0)));
+  const [a, b] = [loop(root, deep0, thick), loop(end, deep1, thick * 0.6)];
+  const inside = along(
+    along(root, end, 0.5),
+    along(root, end, 0.5).map((v, k) => v + way[k] * deep0),
+    0.4,
+  );
+  return [
+    ...a.flatMap((p, i) =>
+      side(i === 2 || i === 3 ? tail : color, [p, a[(i + 1) % 5], b[(i + 1) % 5], b[i]], inside),
+    ),
+    ...side(0x2b2c2e, a, inside),
+    ...side(color, b, inside),
+  ];
+}
+export const planeWing = (room) => [
+  ...wing(
+    [room.x[1] - 0.15, 0.55, -0.1],
+    [room.x[0] + 0.1, 2.65, 0.25],
+    [1.4, 0.9],
+    [0.1, 0.02, 1],
+    0.17,
+  ),
+  ...beam([0.8, 1, 1.25], [-2, 1.75, 1.3], 0.35, 0xb0b1b1, 0.07),
+];
+/** The back of the fuselage, broken off, with its three fins. */
+export const planeTail = (room) => [
+  ...tube([0.6, 1.75, 1.7], [-1, 1.05, 0.6], 0.72, 0.28, 8, WHITE, { face: 0x232426 }),
+  ...tube([0.66, 1.78, 1.74], [0.55, 1.73, 1.66], 0.76, 0.76, 8, GREY, { face: 0x1b1c1e }),
+  ...tube([-1, 1.05, 0.6], [-1.5, 0.85, 0.25], 0.28, 0.1, 6, GREY),
+  ...wing(
+    [-0.7, 1.05, 0.9],
+    [room.x[0] + 0.1, 0.55, room.z[1] - 0.3],
+    [0.95, 0.6],
+    [-0.75, -0.1, -0.6],
+    0.07,
+  ),
+  ...wing([-0.6, 1.15, 0.3], [0.7, 1.45, room.z[0] + 0.1], [0.95, 0.6], [-0.8, -0.15, -0.4], 0.07),
+  ...wing([-0.9, 1.35, 0.5], [-1.4, room.y[1] - 0.05, 0.3], [0.9, 0.55], [-0.75, 0.1, -0.5], 0.08),
+  ...beam([room.x[0] + 0.25, 0.05, 2.05], [room.x[0] + 0.3, 1.1, 2.05], 0.5, GREY, 0.06),
+];
+/** The nose: an engine with a propeller, the cabin with empty windows, one wing with its strut and the stump of the other. */
+export function planeNose(room) {
+  const nose = [-0.7, 1.1, 2.35];
+  const cabin = [-1, 1.35, 0.6];
+  const back = [-1.6, 1.0, -1.7];
+  const open = 0x232426;
+  return [
+    ...tube(nose, along(nose, cabin, 0.55), 0.78, 0.82, 8, WHITE, { face: open }),
+    ...tube(
+      [nose[0] + 0.02, nose[1], nose[2] + 0.02],
+      [nose[0] - 0.03, nose[1], nose[2] - 0.12],
+      0.84,
+      0.84,
+      8,
+      GREY,
+      { face: open },
+    ),
+    ...tube(along(nose, cabin, -0.18), along(nose, cabin, 0.1), 0.16, 0.24, 8, 0x8b8c8d),
+    ...[0.4, 2.5, 4.6].flatMap((a) =>
+      beam(
+        [nose[0], nose[1], nose[2] + 0.2],
+        [nose[0] + Math.cos(a) * 1.25, nose[1] + Math.sin(a) * 1.15, nose[2] + 0.28],
+        0.2,
+        0x505254,
+        0.05,
+      ),
+    ),
+    ...tube(along(nose, cabin, 0.55), cabin, 0.82, 0.95, 8, WHITE),
+    ...tube(cabin, back, 0.95, 0.62, 8, WHITE, { face: open }),
+    ...tube(back, [back[0] - 0.12, back[1] - 0.03, back[2] - 0.35], 0.66, 0.6, 7, 0x2f3032, {
+      face: open,
+    }),
+    ...block([cabin[0] - 0.62, cabin[0] + 0.62], [2, 2.55], [-0.4, 0.95], 0x4c5458, {
+      top: { x: [cabin[0] - 0.5, cabin[0] + 0.5], z: [-0.4, 0.5] },
+    }),
+    ...block([cabin[0] - 0.68, cabin[0] + 0.68], [2.5, 2.7], [-0.8, 0.6], WHITE),
+    ...wing(
+      [cabin[0] + 0.6, 2.35, 0.5],
+      [room.x[1] - 0.1, 1.75, -1.6],
+      [1.35, 1.2],
+      [-0.45, -0.05, -0.9],
+      0.13,
+    ),
+    ...beam([cabin[0] + 0.75, 0.75, 0], [room.x[1] - 0.6, 1.7, -1.6], 0.12, GREY, 0.06),
+    ...wing([cabin[0] - 0.6, 2.35, 0.4], [-3.1, 2.5, 1], [1.35, 1.25], [-0.2, -0.05, -0.95], 0.13),
+    ...[-0.2, 0.25].flatMap((d) =>
+      beam([cabin[0] + d, 2.65, -0.1], [cabin[0] + d + 0.05, room.y[1] - 0.05, -0.25], 0.05, GREY),
+    ),
+    ...beam([-1.6, 0.5, 0.8], [-3, 0.35, -2], 0.3, GREY, 0.06),
+    ...beam([-3, 0.1, -2], [-3.5, 1.4, -2.2], 0.4, 0x2f3032, 0.06),
+    ...wing([-3, 0.6, -1.8], [room.x[0] + 0.1, 0.9, -2.3], [0.7, 0.5], [0, 0, 1], 0.06),
+    ...tube([-0.4, 0.5, 1.2], [-0.2, 0.05, 1.3], 0.1, 0.1, 5, GREY),
+  ];
+}

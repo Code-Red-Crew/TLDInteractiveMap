@@ -1,11 +1,13 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
+import { LAND_ROUNDING } from '../constants/terrain';
+import { onLand, readLand } from '../utils/land';
 import { allRegions } from './allFiles';
 import { terrainSchema } from './terrainSchema';
 
-const withTerrain = allRegions.flatMap(({ name, image }) =>
-  image.terrain ? [{ name, image, files: image.terrain }] : [],
+const withTerrain = allRegions.flatMap(({ name, image, markers }) =>
+  image.terrain ? [{ name, image, markers, files: image.terrain }] : [],
 );
 
 test.each(withTerrain)('$name: the files of the 3D map fit', ({ image, files }) => {
@@ -19,6 +21,16 @@ test.each(withTerrain)('$name: the files of the 3D map fit', ({ image, files }) 
     expect(x).toBeLessThanOrEqual(image.width);
     expect(y).toBeLessThanOrEqual(image.height);
   }
+});
+
+test.each(withTerrain)('$name: no marker lies under the land', ({ image, markers, files }) => {
+  const terrain = terrainSchema.parse(JSON.parse(readFileSync(`public/${files.src}`, 'utf8')));
+  const land = readLand(terrain, image);
+  const buried = markers.filter(({ id, x, y }) => {
+    const height = terrain.markerHeights?.[id];
+    return height !== undefined && height < onLand(land, { x, y }).y - LAND_ROUNDING;
+  });
+  expect(buried.map(({ id }) => id)).toEqual([]);
 });
 
 const terrain = {

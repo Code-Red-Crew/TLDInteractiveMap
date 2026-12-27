@@ -34,7 +34,6 @@ export const CAVE_SIZES = {
   /** Below the lowest ground. */
   base: 0.8,
 };
-/** Pixels of the picture of the ground of a cave, and how many spots it has. */
 /** Which walls lean, as under a roof. Lengths are metres. */
 export const LEANING_WALLS = {
   /** The steps of stairs lean as well, but are narrower. */
@@ -48,8 +47,11 @@ export const LEANING_WALLS = {
   turned: 0.1,
 } as const;
 
-/** `underRock`: metres that the ground goes on under the rock around it. */
-export const CAVE_PICTURE = { pixels: 1024, spots: 2600, largest: 34, underRock: 0.8 };
+/**
+ * The picture of the ground of a cave: `pixels` on each side, `facet` metres between the corners of its facets, `uneven`
+ * how far a corner is moved as a part of that, and `underRock` metres that the ground goes on under the rock around it.
+ */
+export const CAVE_PICTURE = { pixels: 1024, facet: 1.3, uneven: 0.7, underRock: 0.8 };
 
 /** Pixels for each metre of the picture of a floor, and the most on its longer side. */
 export const FLOOR_PICTURE = { pixelsPerMetre: 90, most: 4096 };
@@ -81,8 +83,7 @@ export const ROOM_COLORS = {
   pot: '#9a5f42',
   leaves: '#66794f',
   ground: '#8f8a81',
-  groundDark: 'rgb(70 66 62 / 16%)',
-  groundPale: 'rgb(214 212 204 / 16%)',
+  groundFacets: ['#8f8a81', '#89847b', '#959087', '#8c877d'],
   rock: '#76736d',
   rockOther: '#6a6762',
   rockTop: '#4d4a46',

@@ -1,6 +1,7 @@
 import { GROUP_ZOOM_STEP, UNGROUPED_ZOOM } from '../../constants/markerGroups';
 import {
   BADGE_LIFT,
+  COVERED_BADGE,
   FAR_BADGE_PART,
   GROUP_ZOOM_SHIFT,
   NAME_PIXELS,
@@ -32,6 +33,8 @@ interface PlacedBadge extends Badge {
   home: Point;
   climbTop?: Point;
   away: number;
+  /** Land lies in front of it. */
+  isCovered: boolean;
 }
 
 interface Arrangement {
@@ -43,7 +46,7 @@ interface Arrangement {
 export const flatZoom = ({ distance }: OrbitView, land: Land, screen: Size) =>
   Math.log2((focalLength(screen) * land.metresPerPixel) / distance);
 
-/** Draws markers, names, routes and areas over the picture of a 3D map, leaving out what hills hide. */
+/** Draws markers, names, routes and areas over the picture of a 3D map. Hills hide all but the markers, which get faint. */
 export class TerrainOverlay {
   private readonly canvas: HTMLCanvasElement;
   private readonly land: Land;
@@ -136,10 +139,18 @@ export class TerrainOverlay {
     this.drawPlaces(context, view, screen);
 
     this.badges = this.placedBadges(view, screen, eye, place);
-    for (const { center, home } of this.badges) this.painter.paintLine(context, center, home);
     const paint = ({ drawn, ...badge }: PlacedBadge) =>
       this.painter.paint(context, drawn, badge, 0);
-    this.badges.forEach(paint);
+    // Those in sight are drawn over the covered ones.
+    context.save();
+    context.globalAlpha = COVERED_BADGE.opacity;
+    const covered = this.badges.filter(({ isCovered }) => isCovered);
+    for (const { center, home } of covered) this.painter.paintLine(context, center, home);
+    covered.forEach(paint);
+    context.restore();
+    const inSight = this.badges.filter(({ isCovered }) => !isCovered);
+    for (const { center, home } of inSight) this.painter.paintLine(context, center, home);
+    inSight.forEach(paint);
     const hovered = this.badges.find(({ drawn }) => drawn === this.hovered);
     if (hovered) paint(hovered);
   }
@@ -198,8 +209,10 @@ export class TerrainOverlay {
           at.y < screen.height + 2 * SCREEN_MARGIN;
         if (!isOnScreen) return [];
         const { isSelected } = drawn.look;
-        if (!isSelected && !isInSight(this.land, eye, spot)) return [];
-        const part = Math.min(1, Math.max(FAR_BADGE_PART, (1.25 * view.distance) / at.away));
+        const isCovered = !isSelected && !isInSight(this.land, eye, spot);
+        const part =
+          Math.min(1, Math.max(FAR_BADGE_PART, (1.25 * view.distance) / at.away)) *
+          (isCovered ? COVERED_BADGE.part : 1);
         const size = drawn.look.size * (isSelected ? 1 : part);
         const offset = offsets.get(drawn) ?? { x: 0, y: 0 };
         const center = { x: at.x + offset.x, y: at.y + offset.y - size * BADGE_LIFT };
@@ -214,11 +227,13 @@ export class TerrainOverlay {
             home: { x: at.x - center.x, y: at.y - center.y },
             ...(top && { climbTop: { x: top.x - at.x, y: top.y - at.y } }),
             away: at.away,
+            isCovered,
           },
         ];
       })
       .sort(
         (a, b) =>
+          Number(b.isCovered) - Number(a.isCovered) ||
           Number(a.drawn.look.isSelected) - Number(b.drawn.look.isSelected) ||
           Number(b.drawn.isFaded) - Number(a.drawn.isFaded) ||
           b.away - a.away,

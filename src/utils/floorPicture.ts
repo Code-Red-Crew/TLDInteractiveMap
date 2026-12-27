@@ -49,29 +49,40 @@ function square(pixels: number) {
 export const emptyPicture = () => square(1).canvas;
 
 /**
- * Stone with darker and paler spots, always the same. It ends under the rock around the cave: the grid of heights of a large
+ * Stone in large flat facets, always the same. It ends under the rock around the cave: the grid of heights of a large
  * cave has wide steps, and its ground would be seen again behind the rock.
  */
 export function cavePicture({ rims }: Cave, plan: Size, pixelsPerMetre: number): HTMLCanvasElement {
-  const { pixels, spots, largest, underRock } = CAVE_PICTURE;
+  const { pixels, facet, uneven, underRock } = CAVE_PICTURE;
   const { canvas, context } = square(pixels);
   context.fillStyle = ROOM_COLORS.ground;
   context.fillRect(0, 0, pixels, pixels);
-  const chance = (number: number) => Math.abs(Math.sin(number * 12.9898) * 43758.5453) % 1;
-  for (let spot = 0; spot < spots; spot++) {
-    context.fillStyle = spot % 2 ? ROOM_COLORS.groundDark : ROOM_COLORS.groundPale;
-    context.beginPath();
-    const size = 3 + chance(spot + 0.3) ** 3 * largest;
-    context.ellipse(
-      chance(spot) * pixels,
-      chance(spot + 0.6) * pixels,
-      size,
-      size * (0.4 + 0.6 * chance(spot + 0.9)),
-      chance(spot + 0.1) * Math.PI,
-      0,
-      2 * Math.PI,
-    );
-    context.fill();
+  const chance = (column: number, row: number, number: number) =>
+    Math.abs(Math.sin(column * 12.9898 + row * 78.233 + number * 37.719) * 43758.5453) % 1;
+  const side = facet * pixelsPerMetre;
+  const [columns, rows] = [Math.ceil(plan.width / side), Math.ceil(plan.height / side)];
+  const corner = (column: number, row: number): [number, number] => [
+    ((column + (chance(column, row, 1) - 0.5) * uneven) * side * pixels) / plan.width,
+    ((row + (chance(column, row, 2) - 0.5) * uneven) * side * pixels) / plan.height,
+  ];
+  const { groundFacets } = ROOM_COLORS;
+  for (let row = -1; row <= rows; row++) {
+    for (let column = -1; column <= columns; column++) {
+      const [from, to] = [corner(column, row + 1), corner(column + 1, row)];
+      [corner(column, row), corner(column + 1, row + 1)].forEach((tip, half) => {
+        const color = groundFacets[Math.floor(chance(column, row, 3 + half) * groundFacets.length)];
+        context.fillStyle = color ?? ROOM_COLORS.ground;
+        // The line closes the seam between two facets.
+        context.strokeStyle = context.fillStyle;
+        context.beginPath();
+        context.moveTo(...from);
+        context.lineTo(...to);
+        context.lineTo(...tip);
+        context.closePath();
+        context.fill();
+        context.stroke();
+      });
+    }
   }
 
   context.globalCompositeOperation = 'destination-in';

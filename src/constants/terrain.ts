@@ -103,8 +103,15 @@ export const NAME_PIXELS = { far: 20, near: 30, nearDistance: 700 };
 
 /** Far badges are smaller, down to this part. */
 export const FAR_BADGE_PART = 0.62;
+/**
+ * A marker with land in front of it is drawn faintly and smaller, not left out: a player who misses one could not tell
+ * whether a hill hides it or something is wrong.
+ */
+export const COVERED_BADGE = { opacity: 0.5, part: 0.75 };
 /** Of the way from the eye to a marker: land in the last part, such as the slope that it stands on, does not hide it. */
 export const SIGHT_SLACK = 4;
+/** Heights are rounded: a marker may be this many metres under the land before something is wrong. */
+export const LAND_ROUNDING = 0.5;
 /** Points on each side of the grid of a level floor. */
 export const FLAT_POINTS = 17;
 /** Between the points of the land that are looked at to see whether it is in the way. */

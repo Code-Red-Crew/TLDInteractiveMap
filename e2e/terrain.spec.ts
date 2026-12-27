@@ -37,12 +37,16 @@ const picture = async (page: Page) =>
     .update(await land(page).screenshot())
     .digest('hex');
 
-/** Clicks the badge of a marker, which floats over its spot, in the view that a 3D map starts with. */
-async function clickAtStart(page: Page, spot: Point) {
+/**
+ * Clicks the badge of a marker, which floats over its spot, in the view that a 3D map starts with. `under` is how many
+ * metres of land lie over it.
+ */
+async function clickAtStart(page: Page, spot: Point, under = 0) {
   const box = await land(page).boundingBox();
   if (!box) throw new Error('The 3D map is not visible');
   const sample = readLand(terrain, region.image);
-  const at = projection(startView(sample, box), box).place(onLand(sample, spot));
+  const onTop = onLand(sample, spot);
+  const at = projection(startView(sample, box), box).place({ ...onTop, y: onTop.y - under });
   if (!at) throw new Error('The marker is not in view');
   await page.mouse.click(box.x + at.x, box.y + at.y - 20);
 }
@@ -130,6 +134,17 @@ test('opens a marker with a click', async ({ page }) => {
   await expect(card(page)).toContainText(deer.name);
   await page.keyboard.press('Escape');
   await expect(card(page)).toHaveCount(0);
+});
+
+test('still shows a marker that land hides', async ({ page }) => {
+  const under = 10;
+  const height = onLand(readLand(terrain, region.image), deer).y - under;
+  await page.route('**/sample-region/terrain.json', (route) =>
+    route.fulfill({ json: { ...terrain, markerHeights: { [deer.id]: height } } }),
+  );
+  await openTerrain(page);
+  await clickAtStart(page, deer, under);
+  await expect(card(page)).toContainText(deer.name);
 });
 
 test('shows only the markers that the legend shows', async ({ page }) => {
