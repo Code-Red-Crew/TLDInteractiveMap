@@ -6,8 +6,6 @@ import { searchPages } from './vite.searchPages.ts';
 
 /** The site with the map data of some folders. The browser tests add their own. */
 export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
-  // GitHub Pages serves the site from /<repository name>/; the deploy workflow sets BASE_PATH.
-  base: process.env.BASE_PATH ?? '/',
   // The browser tests use their own cache, so they can run next to `npm run dev`.
   cacheDir: process.env.CACHE_DIR,
   plugins: [react(), regionData(folders), searchPages(folders)],

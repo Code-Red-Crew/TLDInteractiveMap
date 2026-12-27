@@ -8,6 +8,7 @@ import {
   progressSchema,
   type Area,
   type FoundMarkers,
+  type Progress,
   type Route,
   type Run,
 } from '../data/progress';
@@ -156,12 +157,16 @@ const actions = {
   exportRuns() {
     downloadText(progressFileName(new Date()), progressFileText(stored.get()));
   },
+  /** Adds runs from elsewhere, next to those that are here. */
+  addRuns(imported: Progress) {
+    stored.update((progress) => withImportedRuns(progress, imported));
+  },
   /** Adds the runs in the file and returns how many, or what is wrong with the file. */
   async importRuns(file: File): Promise<number | ImportProblem> {
     if (file.size > MAX_IMPORT_BYTES) return ImportProblem.TooLarge;
     const imported = parseProgressFile(await file.text());
     if (typeof imported === 'string') return imported;
-    stored.update((progress) => withImportedRuns(progress, imported));
+    actions.addRuns(imported);
     return imported.runs.length;
   },
 };

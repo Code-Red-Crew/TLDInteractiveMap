@@ -9,7 +9,7 @@ test('counts visits to the live site, once for each load of the page', () => {
 
 test('counts nothing elsewhere', () => {
   expect(analyticsSettings('http://localhost:5173/', 'abc')).toBeNull();
-  expect(analyticsSettings('https://example.com/TLDInteractiveMap/', 'abc')).toBeNull();
+  expect(analyticsSettings('https://code-red-crew.github.io/TLDInteractiveMap/', 'abc')).toBeNull();
 });
 
 test('counts nothing without a token', () => {

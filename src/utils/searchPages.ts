@@ -15,6 +15,9 @@ function replaceText(html: string, from: string, to: string): string {
   return html.replaceAll(from, () => to);
 }
 
+const structuredData = (data: object) =>
+  `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+
 /** Adds what the site is and links to the regions, for visitors and search engines that do not run scripts. */
 export function withSiteSummary(html: string, regions: readonly NamedRegion[]): string {
   const links = regions.map(
@@ -22,6 +25,17 @@ export function withSiteSummary(html: string, regions: readonly NamedRegion[]): 
   );
   const summary = `<p>${pagesText.home.description}</p><ul>${links.join('')}</ul>`;
   return replaceText(html, SITE_SUMMARY_SLOT, summary);
+}
+
+/** Tells search engines what the site is called. Google reads this only on the home page of an address. */
+export function withSiteName(html: string): string {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: pagesText.siteName,
+    url: SITE_URL,
+  };
+  return replaceText(html, '</head>', `${structuredData(data)}</head>`);
 }
 
 /** Tells search engines that the page of a region lies under the home page. Google shows it as the path of a result. */
@@ -39,7 +53,7 @@ function breadcrumbs(region: NamedRegion): string {
       ...step,
     })),
   };
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  return structuredData(data);
 }
 
 /** The home page with the title, description, address and place names of a region. */
