@@ -4,6 +4,7 @@ import {
   FINGER_TILT_SLACK,
   FINGER_TURN_SLACK,
   KEY_MOVE_PART,
+  RAISED_LEAST,
   TILT_PER_PIXEL,
   TILT_STEP,
   TOP_TILT,
@@ -13,7 +14,7 @@ import {
   ZOOM_STEP,
 } from '../../constants/terrain';
 import type { Point, Size } from '../../types/geometry';
-import type { Land, OrbitView } from '../../types/space';
+import type { Land, OrbitView, Position3 } from '../../types/space';
 import {
   anchored,
   axesOf,
@@ -21,10 +22,12 @@ import {
   eyeOf,
   glided,
   landUnder,
+  levelUnder,
   startView,
   withinLimits,
   zoomed,
 } from '../../utils/orbitView';
+import { groundAt } from '../../utils/land';
 import { northUp } from '../../utils/rotation';
 
 interface OrbitHandlers {
@@ -61,6 +64,9 @@ export class OrbitControls {
   private fingers:
     { start: readonly [Point, Point]; isTilting: boolean; isTurning: boolean } | undefined;
 
+  /** A spot over the land that was gone to, such as a body on a rock: the view stays with it while it is near. */
+  private raised: Position3 | undefined;
+
   constructor(element: HTMLElement, land: Land, handlers: OrbitHandlers) {
     this.element = element;
     this.land = land;
@@ -96,6 +102,13 @@ export class OrbitControls {
     if (this.frame) return;
     this.frameTime = performance.now();
     this.frame = requestAnimationFrame(this.glide);
+  }
+
+  /** Goes to a spot that can be on a rock, which the land says nothing about. */
+  goToSpot(goal: OrbitView) {
+    const { x, y, z } = goal.target;
+    this.raised = y > groundAt(this.land, x, z) + RAISED_LEAST ? goal.target : undefined;
+    this.goTo(goal);
   }
 
   turn(steps: number) {
@@ -145,11 +158,31 @@ export class OrbitControls {
 
   /** Where the view is going, turning around the land in the middle of the screen. */
   private settled(): OrbitView {
-    return this.goal ?? anchored(this.current(), this.land, this.screen());
+    return this.goal ?? this.anchored();
+  }
+
+  /** The view with its target on what is in the middle of the screen. */
+  private anchored(): OrbitView {
+    const view = this.current();
+    return this.isAtRaised(view) ? view : anchored(view, this.land, this.screen());
+  }
+
+  private isAtRaised({ target, distance }: OrbitView): boolean {
+    const { raised } = this;
+    return (
+      raised !== undefined &&
+      Math.hypot(target.x - raised.x, target.y - raised.y, target.z - raised.z) < distance / 2
+    );
+  }
+
+  /** What is under a point of the screen: the land, or a level as high as the rock that the view is at. */
+  private under(view: OrbitView, point: Point): Position3 | undefined {
+    if (!this.isAtRaised(view)) return landUnder(view, this.land, this.screen(), point);
+    return levelUnder(view, this.screen(), point, view.target.y);
   }
 
   private zoomBy(factor: number, point?: Point) {
-    const spot = point && landUnder(this.current(), this.land, this.screen(), point);
+    const spot = point && this.under(this.current(), point);
     this.goTo(zoomed(this.settled(), this.land, factor, spot));
   }
 
@@ -179,9 +212,9 @@ export class OrbitControls {
 
   /** From here on the land follows the pointer. */
   private grab(point: Point) {
-    const view = anchored(this.current(), this.land, this.screen());
+    const view = this.anchored();
     this.jumpTo(view);
-    const height = landUnder(view, this.land, this.screen(), point)?.y ?? view.target.y;
+    const height = this.under(view, point)?.y ?? view.target.y;
     // Land as high as the eye would move endlessly far.
     this.grabbedHeight = Math.min(height, eyeOf(view).y - view.distance * 0.15);
   }
@@ -259,7 +292,7 @@ export class OrbitControls {
     if (Math.abs(turnBetween(angleOf(start), angleOf(now))) > FINGER_TURN_SLACK) {
       fingers.isTurning = true;
     }
-    const spot = landUnder(view, this.land, this.screen(), from);
+    const spot = this.under(view, from);
     const nearer = zoomed(view, this.land, apart(now) / Math.max(apart(before), 1), spot);
     const turned = fingers.isTurning
       ? { ...nearer, bearing: nearer.bearing - turnBetween(angleOf(before), angleOf(now)) }

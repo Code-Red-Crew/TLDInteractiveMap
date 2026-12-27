@@ -1,3 +1,6 @@
+import { WallKind } from '../enums/WallKind';
+import { LOW_WALL, WALL_FACTOR, WALL_KINDS, WALL_SLANT, WALL_TURNS } from './walls';
+
 /** Programs that the graphics card runs to draw the 3D map (GLSL). */
 
 /** Light from the north-west, as on the drawn map, and haze in the distance. */
@@ -66,9 +69,16 @@ float layered(float often, vec3 normal) {
   vec3 p = at * often;
   vec3 share = pow(abs(normal), vec3(4.0));
   share /= share.x + share.y + share.z;
-  return noise(p.xz + 7.0) * share.y
-    + noise(vec2(p.z * 0.6, p.y * 2.4)) * share.x
-    + noise(vec2(p.x * 0.6, p.y * 2.4) + 31.0) * share.z;
+  // Most land is nearly level: from the sides there is nothing to see, and noise takes time.
+  float sum = noise(p.xz + 7.0) * share.y;
+  sum += share.x > 0.004 ? noise(vec2(p.z * 0.6, p.y * 2.4)) * share.x : 0.5 * share.x;
+  sum += share.z > 0.004 ? noise(vec2(p.x * 0.6, p.y * 2.4) + 31.0) * share.z : 0.5 * share.z;
+  return sum;
+}
+
+/** The same, or its mean where it is too small to be seen. */
+float layeredTo(float mean, float often, vec3 normal, float part) {
+  return part > 0.0 ? mix(mean, layered(often, normal), part) : mean;
 }
 
 vec3 ground(vec3 paint, vec3 normal, float grain) {
@@ -81,9 +91,9 @@ vec3 ground(vec3 paint, vec3 normal, float grain) {
 
   vec2 above = at.xz;
   float steep = smoothstep(0.8, 0.55, normal.y);
-  float large = mix(0.53, layered(0.13, normal), seen(7.0, grain));
-  float middle = mix(0.5, layered(0.55, normal), seen(1.8, grain));
-  float small = mix(0.5, layered(2.3, normal), seen(0.43, grain));
+  float large = layeredTo(0.53, 0.13, normal, seen(7.0, grain));
+  float middle = layeredTo(0.5, 0.55, normal, seen(1.8, grain));
+  float small = layeredTo(0.5, 2.3, normal, seen(0.43, grain));
   float rough = large * 0.45 + middle * 0.35 + small * 0.2;
 
   vec3 stone = vec3(0.5, 0.49, 0.47);
@@ -94,7 +104,8 @@ vec3 ground(vec3 paint, vec3 normal, float grain) {
   float covered = rock * smoothstep(0.72, 0.9, normal.y) * smoothstep(0.52, 0.62, rough);
   paint = mix(paint, snow, covered * 0.6);
   float stony = max(rock * (1.0 - covered), bare);
-  float gaps = cracks(above * 0.35, 0.035) * seen(0.5, grain) * (1.0 - steep);
+  float gapsSeen = stony * seen(0.5, grain) * (1.0 - steep);
+  float gaps = gapsSeen > 0.0 ? cracks(above * 0.35, 0.035) * seen(0.5, grain) * (1.0 - steep) : 0.0;
   paint *= 1.0 + stony * ((rough - 0.5) * 0.5 - gaps * 0.22);
   // Drifts of snow, and stones in the earth.
   float snowy = (1.0 - stony) * (1.0 - wet) * (1.0 - earth);
@@ -103,10 +114,12 @@ vec3 ground(vec3 paint, vec3 normal, float grain) {
 
   // Small bumps catch the light.
   float reach = max(0.35, grain);
-  vec2 lean = vec2(
+  float bumps = seen(1.1, grain);
+  vec2 lean = vec2(0.0);
+  if (bumps > 0.0) lean = bumps * vec2(
     noise((above + vec2(reach, 0.0)) * 0.9) - noise((above - vec2(reach, 0.0)) * 0.9),
     noise((above + vec2(0.0, reach)) * 0.9) - noise((above - vec2(0.0, reach)) * 0.9)
-  ) * seen(1.1, grain);
+  );
   vec3 bumpy = normalize(folded(normal, at) - vec3(lean.x, 0.0, lean.y) * (0.12 * snowy + 0.5 * stony + 0.2 * earth));
   vec3 dry = paint * light(bumpy);
   if (wet <= 0.0) return dry;
@@ -168,7 +181,9 @@ void main() {
   // Metres that one pixel shows. What is smaller than that is left out, or it would flicker.
   float grain = max(length(dFdx(at)), length(dFdy(at)));
   // The edges of what is painted are a little torn.
-  vec2 torn = (vec2(noise(at.xz * 0.9), noise(at.zx * 0.9 + 40.0)) - 0.5) * 1.6 * seen(1.1, grain) * detail;
+  float tears = seen(1.1, grain) * detail;
+  vec2 torn = vec2(0.0);
+  if (tears > 0.0) torn = (vec2(noise(at.xz * 0.9), noise(at.zx * 0.9 + 40.0)) - 0.5) * 1.6 * tears;
   vec4 texel = texture(surface, spot + torn / size);
   if (texel.a < 0.5) discard;
   vec3 shaded = texel.rgb * light(folded(normal, at));
@@ -235,9 +250,11 @@ in vec3 at;
 in vec3 facing;
 in vec3 tone;
 flat in float made;
+flat in float top;
 out vec4 color;
 ${NOISE}${PATTERNS}
 void main() {
+  if (at.y > top) discard;
   vec3 normal = normalize(facing);
   vec3 paint = tone;
   float strength = fract(made);
@@ -269,8 +286,27 @@ out vec3 at;
 out vec3 facing;
 out vec3 tone;
 flat out float made;
+/** What is higher is left out. */
+flat out float top;
+/** Which walls are low (none, those in the way, all), and where the eye is from the middle: a share to the east and to the south. */
+uniform vec3 walls;
+const float EVERYWHERE = 1e9;
+float topOf(float wall) {
+  float about = floor(wall / ${WALL_TURNS}.0);
+  float turn = (wall - about * ${WALL_TURNS}.0) * ${((2 * Math.PI) / WALL_TURNS).toFixed(8)};
+  bool hangs = about >= ${WALL_KINDS}.0;
+  int kind = int(about) - (hangs ? ${WALL_KINDS} : 0);
+  bool isRoof = kind == ${WallKind.Roof};
+  float outside = dot(vec2(cos(turn), sin(turn)), walls.yz);
+  bool isInTheWay = isRoof || (kind == ${WallKind.Outer} && outside > ${WALL_SLANT})
+    || (kind == ${WallKind.Between} && abs(outside) > ${WALL_SLANT});
+  if (walls.x < 0.5 || (walls.x < 1.5 && !isInTheWay)) return EVERYWHERE;
+  return hangs || isRoof ? -EVERYWHERE : ${LOW_WALL};
+}
 void main() {
-  made = pattern;
+  float wall = floor(pattern / ${WALL_FACTOR}.0);
+  made = pattern - wall * ${WALL_FACTOR}.0;
+  top = wall > 0.5 ? topOf(wall - 1.0) : EVERYWHERE;
   at = position;
   facing = normal;
   tone = paint;
@@ -288,17 +324,20 @@ layout(location = 1) in vec3 normal;
 layout(location = 2) in vec3 paint;
 layout(location = 3) in float pattern;
 layout(location = 4) in vec4 place;
+/** Its turn, and how wide it is for its size. */
+layout(location = 5) in vec2 growth;
 out vec3 at;
 out vec3 facing;
 out vec3 tone;
 flat out float made;
+flat out float top;
 void main() {
   made = pattern;
-  // Each one is turned, and thicker or thinner than its neighbour.
+  top = 1e9;
+  // A little darker or paler than its neighbour.
   float chance = fract(place.w * 37.0);
-  float turn = chance * 6.2832;
-  mat2 turned = mat2(cos(turn), sin(turn), -sin(turn), cos(turn));
-  float wide = 0.82 + 0.36 * fract(place.w * 91.0);
+  mat2 turned = mat2(cos(growth.x), sin(growth.x), -sin(growth.x), cos(growth.x));
+  float wide = growth.y;
   vec3 grown = vec3(turned * position.xz * wide, position.y);
   at = place.xyz + grown.xzy * place.w;
   vec2 side = turned * normal.xz;

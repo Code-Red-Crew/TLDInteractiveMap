@@ -3,6 +3,7 @@ import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
 import { choose, openNewRun, runSelect } from './choose';
 import { expect, test } from './fixtures';
+import { openMapSettings } from './mapSettings';
 import { openSidebar } from './sidebar';
 
 /** Rounded, because a browser may place things between two pixels. */
@@ -19,8 +20,8 @@ test('the buttons on the map are the same size and in one column', async ({ page
   const [first, ...others] = await boxes(
     page.locator('.map-tools button, .map-rotation button, .leaflet-bar a'),
   );
-  // Three that draw, the 3D map, three that turn and two that zoom.
-  expect(others).toHaveLength(8);
+  // The settings, three that draw, the 3D map, three that turn and two that zoom.
+  expect(others).toHaveLength(9);
   expect(first?.width).toBe(first?.height);
   for (const box of others) expect(box).toEqual(first);
 });
@@ -90,10 +91,12 @@ test('a click elsewhere closes a list', async ({ page }) => {
 });
 
 test('checkboxes are the same size and can be ticked with the keyboard', async ({ page }) => {
+  await openMapSettings(page);
+  const [second] = await boxes(page.getByRole('checkbox', { name: text.settings.paperGrain }));
+  await page.keyboard.press('Escape');
   await openSidebar(page);
   const hide = page.getByRole('checkbox', { name: text.found.hide });
   const [first] = await boxes(hide);
-  const [second] = await boxes(page.getByRole('checkbox', { name: text.settings.paperGrain }));
   expect(first?.width).toBe(first?.height);
   expect(second?.width).toBe(first?.width);
   await hide.focus();

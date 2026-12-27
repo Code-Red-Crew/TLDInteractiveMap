@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import type { Terrain, TerrainBox } from '../data/terrainSchema';
 import { VehicleKind } from '../enums/VehicleKind';
 import { readLand } from './land';
-import { landShape, pairs, standingShapes, treePlaces } from './terrainShapes';
+import { pairs, standingShapes, stateShapes } from './terrainShapes';
 
 const empty: Terrain = {
   metresPerPixel: 1,
@@ -35,22 +35,6 @@ test('takes a list two at a time', () => {
   ]);
 });
 
-test('leaves out the squares of the land that miss a corner', () => {
-  const { corners, triangles } = landShape(land);
-  expect(corners).toHaveLength(9 * 6);
-  // Three of the four squares, two triangles each.
-  expect(triangles).toHaveLength(3 * 2 * 3);
-  expect([...triangles]).not.toContain(8);
-});
-
-test('trees stand on the land, each always in the same size', () => {
-  const [x, y, z, size] = treePlaces({ trees: [20, 30] }, land);
-  expect([x, y, z]).toEqual([20, 10, 30]);
-  expect(size).toBeGreaterThan(0.6);
-  expect(size).toBeLessThan(1.4);
-  expect(treePlaces({ trees: [20, 30] }, land)[3]).toBe(size);
-});
-
 const triangle = { points: [10, 10, 30, 10, 20, 30], triangles: [0, 1, 2] };
 
 const box: TerrainBox = [30, 30, 12, 8, 20];
@@ -77,6 +61,12 @@ test.each([
   expect(shapes.length).toBeGreaterThan(edge);
   expect(Math.max(...heightsOf(shapes))).toBeGreaterThan(10);
   expect([...shapes].every(Number.isFinite)).toBe(true);
+});
+
+test('a state of a place has its own buildings', () => {
+  const nothing = { houses: [], things: [] };
+  expect(stateShapes(empty, land, nothing)).toHaveLength(0);
+  expect(stateShapes(empty, land, { ...nothing, houses: [{ box }] }).length).toBeGreaterThan(0);
 });
 
 test('a vehicle on a bridge is over the land', () => {

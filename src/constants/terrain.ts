@@ -1,11 +1,12 @@
-import type { ViewScale } from '../types/space';
+import type { ClimbEnds, ViewScale } from '../types/space';
 
 /** Metres and degrees unless another unit is named. */
 
 /** Of a region. It starts seen from the south, with all of the map in view. */
 export const LAND_SCALE: ViewScale = {
-  minDistance: 22,
-  clearance: 3,
+  // Near enough to see a backpack in the snow.
+  minDistance: 7,
+  clearance: 1.5,
   showDistance: 320,
   startTilt: 48,
 };
@@ -40,6 +41,8 @@ export const CAVE_SCALE: ViewScale = {
   showDistance: 16,
   startTilt: 58,
 };
+/** Metres over the land from which on a spot is on something, such as a rock. */
+export const RAISED_LEAST = 1;
 /** Height of the picture as an angle. */
 export const FIELD_OF_VIEW = 42;
 
@@ -108,3 +111,19 @@ export const FLAT_POINTS = 17;
 export const SIGHT_STEP = 9;
 /** Pixels around the screen in which markers are still drawn. */
 export const SCREEN_MARGIN = 40;
+
+/** The land is drawn in square tiles with so many squares of its grid along each side. */
+export const TILE_CELLS = 64;
+/** A far tile leaves out points: it draws every one, or every second, fourth and so on. */
+export const TILE_STEPS = [1, 2, 4, 8, 16] as const;
+/** Pixels: a tile leaves out points only while its squares stay smaller, and no point is further from where it should be. */
+export const FAR_LAND = { square: 4, error: 1 };
+/** Metres along the sides of a tile of trees. */
+export const TREE_TILE = 120;
+/** Pixels: lower trees get the simple shape. */
+export const FAR_TREE = 40;
+
+/** For a 3D picture without them. Always the same ones, or it would be drawn again and again. */
+export const NO_STATES: readonly number[] = [];
+export const NO_HEIGHTS: ReadonlyMap<string, number> = new Map();
+export const NO_CLIMBS: ReadonlyMap<string, ClimbEnds> = new Map();

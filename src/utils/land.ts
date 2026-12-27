@@ -46,8 +46,8 @@ export function readLand(
   };
 }
 
-/** The ground of a floor plan: level, at a height of 0. */
-export function flatLand({ width, height }: Size, pixelsPerMetre: number): Land {
+/** The ground of a floor plan: level, at a height of 0 or `level` metres. */
+export function flatLand({ width, height }: Size, pixelsPerMetre: number, level = 0): Land {
   const [metresWide, metresDeep] = [width / pixelsPerMetre, height / pixelsPerMetre];
   return {
     columns: FLAT_POINTS,
@@ -57,9 +57,9 @@ export function flatLand({ width, height }: Size, pixelsPerMetre: number): Land 
     width: metresWide,
     depth: metresDeep,
     metresPerPixel: 1 / pixelsPerMetre,
-    heights: new Float32Array(FLAT_POINTS * FLAT_POINTS),
-    lowest: 0,
-    highest: 0,
+    heights: new Float32Array(FLAT_POINTS * FLAT_POINTS).fill(level),
+    lowest: level,
+    highest: level,
     scale: ROOM_SCALE,
   };
 }

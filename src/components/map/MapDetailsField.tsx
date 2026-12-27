@@ -4,7 +4,7 @@ import { CheckboxField } from '../ui/CheckboxField';
 
 type MapDetails = Pick<
   Settings,
-  'showPlaceNames' | 'showPaperGrain' | 'showHeights' | 'groupMarkers'
+  'showPlaceNames' | 'showPaperGrain' | 'showHeights' | 'showTrees' | 'groupMarkers'
 >;
 
 interface MapDetailsFieldProps extends MapDetails {
@@ -12,6 +12,10 @@ interface MapDetailsFieldProps extends MapDetails {
   hasPlaceNames: boolean;
   /** The open map can colour the land by its height. */
   hasHeights: boolean;
+  /** The open map can be drawn on paper. */
+  hasPaperGrain: boolean;
+  /** The open map has trees that can be left out. */
+  hasTrees: boolean;
   onChange: (changes: Partial<MapDetails>) => void;
 }
 
@@ -20,14 +24,17 @@ export function MapDetailsField({
   showPlaceNames,
   showPaperGrain,
   showHeights,
+  showTrees,
   groupMarkers,
   hasPlaceNames,
   hasHeights,
+  hasPaperGrain,
+  hasTrees,
   onChange,
 }: MapDetailsFieldProps) {
   return (
     <fieldset>
-      <legend className="visually-hidden">{text.settings.mapDetails}</legend>
+      <legend>{text.settings.mapDetails}</legend>
       {hasPlaceNames && (
         <CheckboxField
           checked={showPlaceNames}
@@ -44,12 +51,19 @@ export function MapDetailsField({
           {text.settings.heights}
         </CheckboxField>
       )}
-      <CheckboxField
-        checked={showPaperGrain}
-        onChange={() => onChange({ showPaperGrain: !showPaperGrain })}
-      >
-        {text.settings.paperGrain}
-      </CheckboxField>
+      {hasTrees && (
+        <CheckboxField checked={showTrees} onChange={() => onChange({ showTrees: !showTrees })}>
+          {text.settings.trees}
+        </CheckboxField>
+      )}
+      {hasPaperGrain && (
+        <CheckboxField
+          checked={showPaperGrain}
+          onChange={() => onChange({ showPaperGrain: !showPaperGrain })}
+        >
+          {text.settings.paperGrain}
+        </CheckboxField>
+      )}
       <CheckboxField
         checked={groupMarkers}
         onChange={() => onChange({ groupMarkers: !groupMarkers })}

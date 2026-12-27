@@ -164,6 +164,20 @@ export function anchored(view: OrbitView, land: Land, screen: Size): OrbitView {
   return { ...view, target, distance };
 }
 
+/** The spot at a height that is under a point of the screen. Undefined when that looks over it. */
+export function levelUnder(
+  view: OrbitView,
+  screen: Size,
+  point: Point,
+  height: number,
+): Position3 | undefined {
+  const { eye, direction } = projection(view, screen);
+  const { x, y, z } = direction(point);
+  const reach = (height - eye.y) / y;
+  if (!(reach > 0) || reach > 3 * view.distance) return undefined;
+  return { x: eye.x + x * reach, y: height, z: eye.z + z * reach };
+}
+
 /** Moves the view so that the spot of the land that was under `from` is under `to`. */
 export function dragged(
   view: OrbitView,

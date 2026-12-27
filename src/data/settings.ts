@@ -5,6 +5,7 @@ import { Locale } from '../enums/Locale';
 import { MapBrightness } from '../enums/MapBrightness';
 import { MarkerType } from '../enums/MarkerType';
 import { SidebarSection } from '../enums/SidebarSection';
+import { WallView } from '../enums/WallView';
 
 /** A list of the enum's values. Those that this version of the site does not know are left out. */
 const knownValues = <T extends Record<string, string>>(values: T) => {
@@ -26,6 +27,12 @@ export const settingsSchema = z.object({
   showPaperGrain: z.boolean().catch(true),
   showHeights: z.boolean().catch(true),
   groupMarkers: z.boolean().catch(true),
+  /** Maps, and the rooms of buildings, in 3D where they have that. */
+  is3D: z.boolean().catch(false),
+  /** On the 3D map: they are high, and hide some of what is among them. */
+  showTrees: z.boolean().catch(true),
+  /** Of the rooms in 3D. */
+  walls: z.enum(WallView).catch(WallView.Auto),
   /** How to move the 3D map, until the player closes it. */
   showTerrainHint: z.boolean().catch(true),
   /** Only for larger screens. On small ones the sidebar is a panel that starts closed. */

@@ -9,6 +9,7 @@ import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { gameRegions } from './gameRegions';
 import { holdBack } from './holdBack';
+import { inMapSettings } from './mapSettings';
 import { openSidebar } from './sidebar';
 
 /** Files of a map have their version at the end. */
@@ -54,9 +55,10 @@ test('adds sharp tiles when zoomed in, over a whole map that never goes away', a
   // Leaflet's own blending adds the tiles to the image below them, which draws white lines at their edges.
   await expect(tiles.first()).toHaveCSS('mix-blend-mode', 'normal');
 
+  // All the way out the button is off, and a click would wait for it. The tiles go a moment after the map stops.
   await expect
     .poll(async () => {
-      await zoomOut.click();
+      if (await zoomOut.isEnabled()) await zoomOut.click();
       return tiles.count();
     })
     .toBe(0);
@@ -211,7 +213,9 @@ test('colours the land by its height, on the whole map and its tiles, until that
   await openSidebar(page);
   const key = page.getByText(text.sidebar.mapKeySamples[MapFeature.Height]);
   await expect(key).toBeVisible();
-  await page.getByRole('checkbox', { name: text.settings.heights }).uncheck();
+  await inMapSettings(page, () =>
+    page.getByRole('checkbox', { name: text.settings.heights }).uncheck(),
+  );
   await expect(mapImage(page)).toHaveAttribute('src', addressOf(heights.plainMap));
   await expect(tiles.first()).toHaveCSS('background-image', 'none');
   // The new image must not cover the sharp tiles.

@@ -1,13 +1,34 @@
 import * as z from 'zod';
 import { FloorShape } from '../enums/FloorShape';
+import { WALL_TURNS } from '../constants/walls';
 import { FurnitureKind } from '../enums/FurnitureKind';
 import { VehicleInside } from '../enums/VehicleInside';
+import { WallKind } from '../enums/WallKind';
 import { idSchema } from './schema';
+import { modelSchema, thingSchema } from './terrainSchema';
 
 const four = z.tuple([z.number(), z.number(), z.number(), z.number()]);
 /** From a spot to another, and the thickness. */
 const wall = z.tuple([z.number(), z.number(), z.number(), z.number(), z.number().positive()]);
 const spot = z.tuple([z.number(), z.number()]);
+
+/** Metres over the floor of the markers that do not lie on it but on a shelf or a table, by their ids. */
+const markerHeights = z.record(z.string(), z.number()).optional();
+
+/** Walls, and what hangs on them: the player can hide them, or only those that stand in the way. */
+const wallsSchema = z.array(
+  thingSchema.extend({
+    /** The side that is away from the room, in steps of `WALL_TURNS`. */
+    turn: z
+      .number()
+      .int()
+      .min(0)
+      .max(WALL_TURNS - 1),
+    kind: z.enum(WallKind),
+    /** Goes away as a whole. The others are cut off. */
+    hangs: z.boolean().optional(),
+  }),
+);
 
 const furnitureSchema = z.strictObject({
   kind: z.enum(FurnitureKind),
@@ -52,6 +73,10 @@ const caveSchema = z
     rims: z.array(z.array(spot).min(3)),
     /** Where the cave can be left: there is no rock there. */
     ways: z.array(spot),
+    /** The rock and what is there as in the game, instead of rock that we draw along the rims. */
+    things: z.array(thingSchema).optional(),
+    walls: wallsSchema.optional(),
+    markerHeights,
   })
   .refine(
     ({ columns, rows, heights }) => heights.length === columns * rows,
@@ -67,15 +92,41 @@ const vehicleInsideSchema = z.strictObject({
   turn: z.number(),
 });
 
-/** The floors of a building, cave or vehicle in 3D. Positions are pixels of the plans. */
-export const roomsSchema = z.strictObject({
-  floors: z
-    .array(z.discriminatedUnion('shape', [roomSchema, caveSchema, vehicleInsideSchema]))
-    .min(1),
+const realSchema = z.strictObject({
+  shape: z.literal(FloorShape.Real),
+  id: idSchema,
+  /** Metres over the ground beside it where players stand, as in a railway wagon. */
+  ground: z.number().positive().optional(),
+  /** From the north-west corner of the plan, and over the floor. The walls are cut off already. */
+  things: z.array(thingSchema),
+  walls: wallsSchema.optional(),
+  markerHeights,
 });
+
+/** The floors of a building, cave or vehicle in 3D. Positions are pixels of the plans. */
+export const roomsSchema = z
+  .strictObject({
+    floors: z
+      .array(
+        z.discriminatedUnion('shape', [roomSchema, caveSchema, vehicleInsideSchema, realSchema]),
+      )
+      .min(1),
+    /** The shapes that the `things` of all floors are made of. */
+    models: z.array(modelSchema).optional(),
+  })
+  .refine(
+    ({ floors, models = [] }) =>
+      floors.every(
+        (floor) =>
+          !('things' in floor) ||
+          [...(floor.things ?? []), ...(floor.walls ?? [])].every(({ of }) => of < models.length),
+      ),
+    'each thing needs a model of the file',
+  );
 
 export type Room = z.infer<typeof roomSchema>;
 export type Cave = z.infer<typeof caveSchema>;
 export type InsideVehicle = z.infer<typeof vehicleInsideSchema>;
 export type FloorIn3D = z.infer<typeof roomsSchema>['floors'][number];
+export type RoomWall = z.infer<typeof wallsSchema>[number];
 export type Furniture = z.infer<typeof furnitureSchema>;

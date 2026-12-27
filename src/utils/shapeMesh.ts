@@ -1,5 +1,6 @@
 import { Pattern } from '../enums/Pattern';
 import type { Position3 } from '../types/space';
+import { GrowingList } from './growingList';
 import { facing } from './matrix';
 
 /** "#8b6a4b" as three numbers from 0 to 1. */
@@ -13,6 +14,8 @@ export interface Paint {
   color: readonly [number, number, number];
   pattern: Pattern;
   strength: number;
+  /** Of a wall that can be hidden: `wallCode`. */
+  wall?: number;
 }
 
 /** A plain colour can be written as it is. */
@@ -30,25 +33,21 @@ export type Outline = readonly { x: number; z: number }[];
 export class ShapeMesh {
   /**
    * For each corner: the position, the direction of its side and the colour, three numbers each. Then the pattern, with
-   * its strength as the part after the point.
+   * its strength as the part after the point, and for a wall its `wallCode` in front.
    */
-  private readonly numbers: number[] = [];
+  private readonly numbers = new GrowingList((length) => new Float32Array(length));
 
   triangle(a: Position3, b: Position3, c: Position3, color: Tone) {
     const normal = facing(a, b, c);
-    const { color: parts, pattern, strength } = paintOf(color);
-    for (const { x, y, z } of [a, b, c]) {
-      this.numbers.push(
-        x,
-        y,
-        z,
-        normal.x,
-        normal.y,
-        normal.z,
-        ...parts,
-        pattern + Math.min(strength, 0.99),
-      );
-    }
+    const { color: parts, pattern, strength, wall = 0 } = paintOf(color);
+    const [red, green, blue] = parts;
+    const made = wall + pattern + Math.min(strength, 0.99);
+    const add = ({ x, y, z }: Position3) => {
+      this.numbers.push(x, y, z, normal.x, normal.y, normal.z, red, green, blue, made);
+    };
+    add(a);
+    add(b);
+    add(c);
   }
 
   quad(a: Position3, b: Position3, c: Position3, d: Position3, color: Tone) {
@@ -131,6 +130,6 @@ export class ShapeMesh {
   }
 
   data(): Float32Array {
-    return new Float32Array(this.numbers);
+    return this.numbers.data();
   }
 }

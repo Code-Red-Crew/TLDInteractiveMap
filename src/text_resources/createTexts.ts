@@ -82,6 +82,7 @@ export function createTexts(locale: Locale, words: Words): TextResources {
     terrain: {
       ...words.terrain,
       stairsTo: (floor, isUp) => `${isUp ? '↑' : '↓'} ${floor}`,
+      burntIn: (within, of) => fill(words.terrain.burntIn, { within, of }),
     },
     sidebar: {
       ...words.sidebar,

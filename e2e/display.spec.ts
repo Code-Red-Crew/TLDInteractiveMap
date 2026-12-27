@@ -8,8 +8,9 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { foundMark } from './mapActions';
+import { inMapSettings, mapSettings, openMapSettings } from './mapSettings';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
-import { inSidebar, openSidebar, sidebarToggle } from './sidebar';
+import { openSidebar, sidebarToggle } from './sidebar';
 
 const total = region.markers.length;
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -49,20 +50,36 @@ test('remembers the icon size', async ({ page }) => {
       expect(await opacityAt(page, { x: edge - 1.5, y })).toBe(0);
     }).toPass();
   await expectSize(IconSize.Medium);
-  await openSidebar(page);
-  await page
-    .getByRole('group', { name: text.settings.iconSize })
-    .getByRole('radio', { name: text.settings.iconSizes[IconSize.Large] })
-    .check();
+  await inMapSettings(page, () =>
+    page
+      .getByRole('group', { name: text.settings.iconSize })
+      .getByRole('radio', { name: text.settings.iconSizes[IconSize.Large] })
+      .check(),
+  );
   await expectSize(IconSize.Large);
   await page.reload();
   await expectSize(IconSize.Large);
 });
 
+test('the gear in the corner opens the settings of the map', async ({ page }) => {
+  await expect(mapSettings(page)).toHaveCount(0);
+  await openMapSettings(page);
+  await expect(mapSettings(page)).toBeInViewport({ ratio: 1 });
+  await expect(mapSettings(page).getByRole('combobox')).toBeVisible();
+  // They are in one place only.
+  await expect(page.getByRole('group', { name: text.settings.iconSize })).toHaveCount(1);
+
+  await page.keyboard.press('Escape');
+  await expect(mapSettings(page)).toHaveCount(0);
+  await openMapSettings(page);
+  await page.locator('.leaflet-container').click({ position: { x: 5, y: 200 } });
+  await expect(mapSettings(page)).toHaveCount(0);
+});
+
 test('remembers the map brightness', async ({ page }) => {
   const image = page.locator('.leaflet-image-layer');
   await expect(image).toHaveCSS('filter', 'none');
-  await inSidebar(page, async () => {
+  await inMapSettings(page, async () => {
     await page
       .getByRole('group', { name: text.settings.mapBrightness })
       .getByRole('radio', { name: text.settings.mapBrightnesses[MapBrightness.Dark] })

@@ -12,6 +12,7 @@ import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { gameRegions } from './gameRegions';
 import { modeTab } from './mapActions';
+import { inMapSettings } from './mapSettings';
 import { sampleMarker } from './markers';
 import { inSidebar } from './sidebar';
 
@@ -70,6 +71,32 @@ test('turns, tilts, zooms and shows the whole map again', async ({ page }) => {
   await expect(async () => expect(await picture(page)).toEqual(start)).toPass();
 });
 
+test('stays in 3D after a visit to the world map and a reload', async ({ page }) => {
+  await openTerrain(page);
+  await map3D(page).locator('.world-button').click();
+  await expect(page.getByRole('heading', { name: text.world.title })).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.terrain-picture')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.terrain-picture')).toBeVisible();
+  await button(page, text.terrain.close).click();
+  await page.reload();
+  await expect(button(page, text.terrain.open)).toBeVisible();
+});
+
+test('the settings can leave the trees out, and remember it', async ({ page }) => {
+  const trees = page.getByRole('checkbox', { name: text.settings.trees });
+  // On the flat map they are part of the drawing.
+  await inMapSettings(page, () => expect(trees).toHaveCount(0));
+  await openTerrain(page);
+  const before = await picture(page);
+  await inMapSettings(page, () => trees.uncheck());
+  await expect(async () => expect(await picture(page)).not.toEqual(before)).toPass();
+  await page.reload();
+  await expect(page.locator('.terrain-picture')).toBeVisible();
+  await inMapSettings(page, () => expect(trees).not.toBeChecked());
+});
+
 test('moves with the mouse and the keyboard', async ({ page }) => {
   await openTerrain(page);
   const start = await picture(page);
@@ -124,12 +151,13 @@ test('looks inside a building and comes back to the 3D map', async ({ page }) =>
   await expect(card(page)).toBeVisible();
 });
 
-test('does not show its tip again once it was closed', async ({ page }) => {
+test('stays open after a reload, without its tip once that was closed', async ({ page }) => {
   await openTerrain(page);
   await expect(page.getByText(text.terrain.hint)).toBeVisible();
   await button(page, text.terrain.hideHint).click();
   await page.reload();
-  await openTerrain(page);
+  await expect(page.locator('.terrain-picture')).toBeVisible();
+  await expect(map3D(page).locator('.map-loading')).toBeEmpty();
   await expect(page.getByText(text.terrain.hint)).toHaveCount(0);
 });
 

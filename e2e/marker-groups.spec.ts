@@ -8,7 +8,7 @@ import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { clickMarker, clickMarkerAt, expectNameAt, onScreen, sampleMarker } from './markers';
 import { mapImageBox } from './mapActions';
-import { inSidebar } from './sidebar';
+import { inMapSettings } from './mapSettings';
 
 const [left, right] = ['flat-stones', 'round-stones'].map(sampleMarker);
 if (!left || !right) throw new Error('The sample region has no markers that lie close together');
@@ -35,7 +35,7 @@ test('the pointer says what a group is, and the legend can take groups apart', a
 }) => {
   test.skip(isMobile, 'Phones have no pointer that rests on a marker');
   await expectNameAt(page, await onScreen(page, middle), group);
-  await inSidebar(page, () =>
+  await inMapSettings(page, () =>
     page.getByRole('checkbox', { name: text.settings.groupMarkers }).uncheck(),
   );
   await expectNameAt(page, await onScreen(page, right), right.name);

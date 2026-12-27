@@ -10,6 +10,7 @@ import {
   landUnder,
   projection,
   startView,
+  levelUnder,
   withinLimits,
   zoomed,
 } from './orbitView';
@@ -139,4 +140,12 @@ test('glides to its goal and then rests there', () => {
   expect(onTheWay.bearing).toBeGreaterThan(0);
   expect(onTheWay.bearing).toBeLessThan(90);
   expect(glided(onTheWay, goal, 5000)).toBe(goal);
+});
+
+test('the middle of the screen at the height of the target is the target', () => {
+  const view = { target: { x: 40, y: 12, z: 50 }, distance: 30, bearing: 20, tilt: 45 };
+  const spot = levelUnder(view, screen, { x: 400, y: 300 }, 12);
+  expect(spot?.x).toBeCloseTo(40);
+  expect(spot?.y).toBeCloseTo(12);
+  expect(spot?.z).toBeCloseTo(50);
 });

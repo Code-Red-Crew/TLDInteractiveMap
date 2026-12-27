@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PHONE_QUERY } from '../../constants/layout';
-import { SHOWN_PART } from '../../constants/terrain';
+import { NO_CLIMBS, NO_HEIGHTS, NO_STATES, SHOWN_PART } from '../../constants/terrain';
 import { TOOL_ICONS } from '../../constants/toolIcons';
 import type { Marker, Place } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
 import { LoadState } from '../../enums/LoadState';
+import { WallView } from '../../enums/WallView';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
-import type { SceneModel } from '../../types/space';
+import type { ClimbEnds, SceneModel } from '../../types/space';
 import { drawnMarkers } from '../../utils/drawnMarkers';
 import { ContourSpinner } from '../ui/ContourSpinner';
 import { CloseButton } from '../ui/CloseButton';
@@ -36,12 +37,24 @@ export interface SceneViewProps {
   shownPlace: Place | undefined;
   /** Routes and the edges of areas. */
   lines: readonly LandLine[];
+  /** Which state of each place in the `states` of the model is there. Must stay the same list until one changes. */
+  states?: readonly number[];
+  /** Where rope climbs are, by the ids of their markers. */
+  climbs?: ReadonlyMap<string, ClimbEnds>;
+  /** Of markers that are not on the land, by their ids. In metres. */
+  heights?: ReadonlyMap<string, number>;
+  /** Leaves the trees of the model out when it is false. */
+  showTrees?: boolean;
+  /** For rooms: which of their walls are low. */
+  walls?: WallView;
   showHint: boolean;
   onHideHint: () => void;
   onSelect: (marker: Marker) => void;
   onCloseMarker: () => void;
   /** Back to the flat map or plan. */
   leave: { label: string; onLeave: () => void };
+  /** The button with the settings of the map. */
+  settings: ReactNode;
   /** Something lies over the whole map: it cannot be used or focused. */
   isCovered: boolean;
   /** The card of the open marker. */
@@ -65,11 +78,17 @@ export function SceneView({
   places,
   shownPlace,
   lines,
+  states = NO_STATES,
+  climbs = NO_CLIMBS,
+  heights = NO_HEIGHTS,
+  showTrees = true,
+  walls = WallView.Full,
   showHint,
   onHideHint,
   onSelect,
   onCloseMarker,
   leave,
+  settings,
   isCovered,
   card,
   children,
@@ -102,13 +121,20 @@ export function SceneView({
   useEffect(() => scene?.setMarkers(drawn, groupMarkers), [scene, drawn, groupMarkers]);
   useEffect(() => scene?.setPlaces(places, shownPlace), [scene, places, shownPlace]);
   useEffect(() => scene?.setLines(lines), [scene, lines]);
+  useEffect(() => scene?.setStates(states), [scene, states]);
+  useEffect(() => scene?.setTrees(showTrees), [scene, showTrees]);
+  useEffect(() => scene?.setWalls(walls), [scene, walls]);
+  useEffect(() => scene?.setClimbs(climbs), [scene, climbs]);
+  useEffect(() => scene?.setHeights(heights), [scene, heights]);
   useEffect(
     () => scene?.setHandlers({ onSelect, onClickLand: onCloseMarker }),
     [scene, onSelect, onCloseMarker],
   );
   const lowest = isPhone ? SHOWN_PART.overCard : SHOWN_PART.most;
   useEffect(() => {
-    if (selected) scene?.show(selected, lowest);
+    if (!selected) return;
+    const height = climbs.get(selected.id)?.top.y ?? heights.get(selected.id);
+    scene?.show(selected, lowest, height);
     // Only when another marker opens: its other changes, such as being found, do not move the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene, selected?.id, lowest]);
@@ -144,6 +170,7 @@ export function SceneView({
       />
       {children}
       <div className="map-tools">
+        {settings}
         <IconButton
           label={leave.label}
           path={TOOL_ICONS.flatMap}

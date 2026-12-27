@@ -2,6 +2,9 @@ import { VehicleKind } from '../enums/VehicleKind';
 
 /** Colours of our own shapes, in the inks of the drawn map. */
 export const SHAPE_COLORS = {
+  rope: '#f2c777',
+  /** Where the player has to bring one: as its badge, but bright enough for dark rock. */
+  ropeMissing: '#ff5b3d',
   edge: '#8d7a5f',
   trunk: '#5b4634',
   needles: '#6b8263',
@@ -52,6 +55,9 @@ export const SHAPE_COLORS = {
 export const SHAPE_SIZES = {
   tree: {
     sides: 8,
+    farSides: 4,
+    /** Every other branch is only this part as long. */
+    short: 0.7,
     trunk: 1.4,
     trunkRadius: 0.3,
     /** From the lowest to the highest: where their branches end, and where they meet at the trunk. */
@@ -61,6 +67,8 @@ export const SHAPE_SIZES = {
       { from: 5.9, to: 9.8, radius: 1.35 },
     ],
   },
+  /** Thicker than a real one, or it could not be seen. One that is not there yet is drawn in dashes. */
+  rope: { thickness: 0.55, dash: 2.2, gap: 1.3 },
   /** Trees differ in size by up to this part. */
   treeVariation: 0.35,
   door: { width: 0.95, height: 2 },
@@ -149,10 +157,16 @@ export const BUILDING_SIZES = {
 /** How many numbers the files of the 3D maps have for each part of a building that is a box. */
 export const PIECE_NUMBERS = 11;
 export const WHEEL_NUMBERS = 8;
+/** The same for each place of a thing that stands in many. */
+export const THING_NUMBERS = 9;
+/** The same for each tree of a forest. */
+export const TREE_NUMBERS = 6;
 /** Their turns are in tenths of a degree. */
 export const TENTHS_IN_RADIANS = Math.PI / 1800;
 /** What the graphics card gets for each corner of a shape: position, direction, colour and pattern, so many numbers each. */
 export const SHAPE_INPUTS = [3, 3, 3, 1] as const;
+/** The same for each tree: its place and size, and its turn with how wide it is. */
+export const TREE_INPUTS = [4, 2] as const;
 export const CORNER_NUMBERS = 10;
 
 /** The sides of a box: the front is the one towards positive v, see `ShapeFrame`. */
@@ -168,3 +182,8 @@ export const RAIL_VEHICLES: ReadonlySet<VehicleKind> = new Set([
   VehicleKind.Locomotive,
   VehicleKind.SteamLocomotive,
 ]);
+
+/** Numbers of each point of the land for the graphics card: its position and direction. */
+export const LAND_POINT_NUMBERS = 6;
+/** Numbers that a list for the graphics card has room for at first. It grows from there. */
+export const FIRST_ROOM = 1024;

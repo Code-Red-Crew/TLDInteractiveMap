@@ -1,8 +1,9 @@
 import { MAX_PIXEL_RATIO, SHOWN_PART } from '../../constants/terrain';
+import type { WallView } from '../../enums/WallView';
 import type { Marker, Place } from '../../data/schema';
 import type { DrawnMarker } from '../../types/drawnMarker';
 import type { Point, Size } from '../../types/geometry';
-import type { Land, OrbitView, SceneModel } from '../../types/space';
+import type { ClimbEnds, Land, OrbitView, SceneModel } from '../../types/space';
 import { isInSight, onLand } from '../../utils/land';
 import { zoomToSplit } from '../../utils/markerGroups';
 import { focalLength, projection } from '../../utils/orbitView';
@@ -109,18 +110,45 @@ export class TerrainScene {
     this.redraw();
   }
 
+  /** Which state of each place in the `states` of the model is there. */
+  setStates(shown: readonly number[]) {
+    this.stage?.renderer.show(shown);
+    this.redraw();
+  }
+
+  setClimbs(climbs: ReadonlyMap<string, ClimbEnds>) {
+    this.stage?.overlay.setClimbs(climbs);
+    this.redraw();
+  }
+
+  setHeights(heights: ReadonlyMap<string, number>) {
+    this.stage?.overlay.setHeights(heights);
+    this.redraw();
+  }
+
+  setWalls(walls: WallView) {
+    this.stage?.renderer.showWalls(walls);
+    this.redraw();
+  }
+
+  setTrees(isShown: boolean) {
+    this.stage?.renderer.showTrees(isShown);
+    this.redraw();
+  }
+
   setLines(lines: readonly LandLine[]) {
     this.stage?.overlay.setLines(lines);
     this.redraw();
   }
 
-  /** Goes to a spot of the map, unless it can be seen well already: not below the `lowest` part of the screen. */
-  show(spot: Point, lowest: number) {
+  /** Goes to a spot of the map, unless it can be seen well already: not below the `lowest` part of the screen. `height` is for one that is not on the land. */
+  show(spot: Point, lowest: number, height?: number) {
     const { stage } = this;
     if (!stage) return;
     const view = stage.controls.current();
     const screen = this.screen(stage);
-    const target = onLand(this.land, spot);
+    const ground = onLand(this.land, spot);
+    const target = { ...ground, y: height ?? ground.y };
     const { eye, place } = projection(view, screen);
     const at = place(target);
     const isSeen =
@@ -132,7 +160,7 @@ export class TerrainScene {
       at.y < screen.height * lowest &&
       isInSight(this.land, eye, target);
     if (isSeen) return;
-    stage.controls.goTo({
+    stage.controls.goToSpot({
       ...view,
       target,
       distance: Math.min(view.distance, this.land.scale.showDistance),

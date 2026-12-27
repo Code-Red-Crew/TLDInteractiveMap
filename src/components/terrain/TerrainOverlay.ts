@@ -9,7 +9,7 @@ import {
 import type { Place } from '../../data/schema';
 import type { DrawnMarker } from '../../types/drawnMarker';
 import type { Point, Size } from '../../types/geometry';
-import type { Land, OrbitView, Position3 } from '../../types/space';
+import type { ClimbEnds, Land, OrbitView, Position3 } from '../../types/space';
 import { isInSight, onLand } from '../../utils/land';
 import { groupedMarkers } from '../../utils/markerGroups';
 import { badgeAt, type Badge } from '../../utils/markerPicking';
@@ -58,6 +58,8 @@ export class TerrainOverlay {
   private lines: readonly LandLine[] = [];
   private badges: PlacedBadge[] = [];
   private hovered: DrawnMarker | undefined;
+  private climbs: ReadonlyMap<string, ClimbEnds> = new Map();
+  private heights: ReadonlyMap<string, number> = new Map();
 
   constructor(canvas: HTMLCanvasElement, land: Land) {
     this.canvas = canvas;
@@ -83,6 +85,28 @@ export class TerrainOverlay {
     this.places = highlighted
       ? [highlighted, ...places.filter(({ name }) => name !== highlighted.name)]
       : places;
+  }
+
+  /** The ends of rope climbs, by the ids of their markers. */
+  setClimbs(climbs: ReadonlyMap<string, ClimbEnds>) {
+    this.climbs = climbs;
+  }
+
+  /** Of markers that are not on the land, by their ids. In metres. */
+  setHeights(heights: ReadonlyMap<string, number>) {
+    this.heights = heights;
+  }
+
+  /** Where a badge points to. A group is as high as its members are in the middle. */
+  private spotOf({ marker, members, spot, climbTop }: DrawnMarker): Position3 {
+    if (members) {
+      const sum = members.reduce((height, member) => height + this.spotOf(member).y, 0);
+      return { ...onLand(this.land, spot), y: sum / members.length };
+    }
+    const climb = this.climbs.get(marker.id);
+    if (climb) return climbTop ? climb.bottom : climb.top;
+    const onItsLand = onLand(this.land, spot);
+    return { ...onItsLand, y: this.heights.get(marker.id) ?? onItsLand.y };
   }
 
   setLines(lines: readonly LandLine[]) {
@@ -164,7 +188,7 @@ export class TerrainOverlay {
     );
     return markers
       .flatMap((drawn): PlacedBadge[] => {
-        const spot = onLand(this.land, drawn.spot);
+        const spot = this.spotOf(drawn);
         const at = place(spot);
         if (!at) return [];
         const isOnScreen =
@@ -179,7 +203,9 @@ export class TerrainOverlay {
         const size = drawn.look.size * (isSelected ? 1 : part);
         const offset = offsets.get(drawn) ?? { x: 0, y: 0 };
         const center = { x: at.x + offset.x, y: at.y + offset.y - size * BADGE_LIFT };
-        const top = drawn.climbTop && place(onLand(this.land, drawn.climbTop));
+        const top =
+          drawn.climbTop &&
+          place(this.climbs.get(drawn.marker.id)?.top ?? onLand(this.land, drawn.climbTop));
         return [
           {
             drawn,

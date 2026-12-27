@@ -1,13 +1,21 @@
 import { EDGE_DEPTH } from '../constants/terrain';
 import { RAIL_VEHICLES, SHAPE_COLORS, SHAPE_SIZES } from '../constants/terrainShapes';
-import type { Terrain, TerrainBox, TerrainOutline, TerrainVehicle } from '../data/terrainSchema';
-import type { Land, Position3 } from '../types/space';
+import type {
+  Terrain,
+  TerrainBox,
+  TerrainOutline,
+  TerrainState,
+  TerrainVehicle,
+} from '../data/terrainSchema';
+import type { Land } from '../types/space';
 import { addBuilding } from './buildingShapes';
 import { addCaveMouth } from './caveMouth';
 import { groundAt, heightAt } from './land';
 import { addTrack, onTrackAt, readTracks, trackOver, type Track } from './railwayShapes';
+import { addRope } from './ropeShapes';
 import { ShapeFrame } from './shapeFrame';
 import { ShapeMesh, type Outline } from './shapeMesh';
+import { addThing } from './thingShapes';
 import { addVehicle } from './vehicleShapes';
 
 const between = (value: number, least: number, most: number) =>
@@ -328,13 +336,27 @@ function addPole(mesh: ShapeMesh, land: Land, x: number, z: number) {
   mesh.box(arm, top - width, top, SHAPE_COLORS.pole);
 }
 
-/** Everything that stands on the land apart from the trees, as our own simple shapes. */
+/** What stands at a place in one of its states, such as a cabin that has burnt down. */
+export function stateShapes(
+  { models }: Pick<Terrain, 'models'>,
+  land: Land,
+  { houses, things }: TerrainState,
+): Float32Array {
+  const mesh = new ShapeMesh();
+  const under = (box: TerrainBox) => groundAlong(land, placedBox(box, land));
+  houses.forEach((house) => addBuilding(mesh, house, land.metresPerPixel, under, models));
+  things.forEach((thing) => addThing(mesh, thing, models));
+  return mesh.data();
+}
+
+/** Everything that always stands on the land apart from the trees, as our own simple shapes. */
 export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
   const under = (box: TerrainBox) => groundAlong(land, placedBox(box, land));
   terrain.houses.forEach((house) =>
     addBuilding(mesh, house, land.metresPerPixel, under, terrain.models),
   );
+  terrain.things?.forEach((thing) => addThing(mesh, thing, terrain.models));
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
   terrain.tunnels.forEach((tunnel) => addTunnel(mesh, land, tunnel));
   const { woodDark, snow, airliner, metal } = SHAPE_COLORS;
@@ -342,10 +364,11 @@ export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   terrain.wrecks.forEach((wreck) => addLow(mesh, land, wreck, { side: airliner, top: metal }));
   const tracks = readTracks(terrain.rails, land);
   terrain.slabs.forEach((slab) => addSlab(mesh, land, tracks, slab));
-  const decks = terrain.slabs.map((slab) => outlineOf(slab, land));
+  const decks = [...terrain.slabs, ...(terrain.decks ?? [])].map((slab) => outlineOf(slab, land));
   tracks.forEach((track) => addTrack(mesh, land, track, decks));
   terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, tracks, vehicle));
   terrain.logs.forEach((box) => addLogs(mesh, land, box));
+  terrain.ropes?.forEach((rope) => addRope(mesh, rope));
   for (const { x, y } of pairs(terrain.caves)) {
     addCave(mesh, land, x * land.metresPerPixel, y * land.metresPerPixel);
   }
@@ -376,89 +399,4 @@ function addEdge(mesh: ShapeMesh, { columns, rows, stepX, stepZ, heights, lowest
     if (Number.isNaN(from.y) || Number.isNaN(to.y)) return;
     mesh.quad({ ...from, y: bottom }, from, to, { ...to, y: bottom }, SHAPE_COLORS.edge);
   });
-}
-
-/** One tree around the origin: whorls of branches that hang, with snow on them. */
-export function treeShape(): Float32Array {
-  const { sides, trunk, trunkRadius, whorls } = SHAPE_SIZES.tree;
-  const mesh = new ShapeMesh();
-  mesh.cone(
-    { radius: trunkRadius, topRadius: trunkRadius * 0.6, sides: 5 },
-    -1,
-    trunk + 1,
-    SHAPE_COLORS.trunk,
-  );
-  whorls.forEach(({ from, to, radius }, whorl) => {
-    /** Every other branch is shorter, and those of the next whorl stand between them. */
-    const at = (side: number, part: number): Position3 => {
-      const angle = ((side + whorl * 0.5) / sides) * 2 * Math.PI;
-      const reach = radius * part * (side % 2 === 0 ? 1 : 0.7);
-      const drop = part === 1 && side % 2 === 0 ? 0.35 : 0;
-      return {
-        x: Math.cos(angle) * reach,
-        y: to - (to - from) * part - drop,
-        z: Math.sin(angle) * reach,
-      };
-    };
-    const top = { x: 0, y: to, z: 0 };
-    const under = { x: 0, y: from + (to - from) * 0.25, z: 0 };
-    const snowTo = 0.62;
-    for (let side = 0; side < sides; side++) {
-      const next = side + 1 === sides ? 0 : side + 1;
-      const [a, b, c, d] = [at(side, 1), at(next, 1), at(next, snowTo), at(side, snowTo)];
-      mesh.triangle(
-        d,
-        top,
-        c,
-        whorl === whorls.length - 1 ? SHAPE_COLORS.needlesSnow : SHAPE_COLORS.needlesTop,
-      );
-      mesh.quad(a, d, c, b, SHAPE_COLORS.needles);
-      mesh.triangle(b, under, a, SHAPE_COLORS.needlesUnder);
-    }
-  });
-  return mesh.data();
-}
-
-/** Where each tree stands and how large it is: x, y, z and size, one tree after the other. */
-export function treePlaces({ trees }: Pick<Terrain, 'trees'>, land: Land): Float32Array {
-  const { treeVariation } = SHAPE_SIZES;
-  return new Float32Array(
-    pairs(trees).flatMap(({ x, y }) => {
-      const spot = { x: x * land.metresPerPixel, z: y * land.metresPerPixel };
-      // Always the same for a tree, but another one for its neighbour.
-      const chance = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-      const size = 1 + (chance * 2 - 1) * treeVariation;
-      return [spot.x, groundAt(land, spot.x, spot.z), spot.z, size];
-    }),
-  );
-}
-
-/** The surface of the land: position and direction of each point of the grid, and the points of its triangles. */
-export function landShape({ columns, rows, stepX, stepZ, heights }: Land) {
-  const corners = new Float32Array(columns * rows * 6);
-  const at = (column: number, row: number, instead: number) => {
-    const isOnGrid = column >= 0 && row >= 0 && column < columns && row < rows;
-    const height = isOnGrid ? (heights[row * columns + column] ?? NaN) : NaN;
-    return Number.isNaN(height) ? instead : height;
-  };
-  const triangles: number[] = [];
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      const index = row * columns + column;
-      const height = at(column, row, 0);
-      const slopeX = (at(column - 1, row, height) - at(column + 1, row, height)) / (2 * stepX);
-      const slopeZ = (at(column, row - 1, height) - at(column, row + 1, height)) / (2 * stepZ);
-      const length = Math.hypot(slopeX, 1, slopeZ);
-      corners.set(
-        [column * stepX, height, row * stepZ, slopeX / length, 1 / length, slopeZ / length],
-        index * 6,
-      );
-      if (column === columns - 1 || row === rows - 1) continue;
-      const square = [index, index + columns, index + 1, index + columns + 1] as const;
-      const [a, b, c, d] = square;
-      if (square.some((corner) => Number.isNaN(heights[corner] ?? NaN))) continue;
-      triangles.push(a, b, c, c, b, d);
-    }
-  }
-  return { corners, triangles: new Uint32Array(triangles) };
 }

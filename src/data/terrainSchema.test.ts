@@ -52,6 +52,26 @@ test.each([
     'a triangle of points that are not there',
     { blocks: [{ points: [0, 0], triangles: [0, 1, 2] }] },
   ],
+  [
+    'a building that has burnt down in every version',
+    {
+      burnable: [
+        {
+          marker: 'cabin',
+          burntIn: 2,
+          of: 2,
+          startsBurnt: true,
+          standing: { houses: [], things: [] },
+          burnt: { houses: [], things: [] },
+        },
+      ],
+    },
+  ],
+  ['a thing whose shape is not there', { things: [{ of: 0, places: [] }] }],
+  [
+    'half a place of a thing',
+    { models: [{ spots: [], sides: [] }], things: [{ of: 0, places: [1, 2, 3] }] },
+  ],
 ])('rejects %s', (_, change) => {
   expect(terrainSchema.safeParse({ ...terrain, ...change }).success).toBe(false);
 });

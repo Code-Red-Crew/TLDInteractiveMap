@@ -37,16 +37,45 @@ export interface Land {
   scale: ViewScale;
 }
 
-/** What a 3D picture is made of. The lists are as `ShapeMesh` makes them. */
+/** The room that something takes up, along the axes. */
+export interface Box3 {
+  low: Position3;
+  high: Position3;
+}
+
+/** Trees of one shape. The lists of shapes are as `ShapeMesh` makes them, with the foot of the tree at 0. */
+export interface TreeKind {
+  near: () => Float32Array;
+  /** The same tree with few sides, for one that is some pixels high. */
+  far: () => Float32Array;
+  /** Six numbers for each tree: x, y, z, its size, its turn in radians, and how wide it is for its size. */
+  places: Float32Array;
+}
+
+/** What a 3D picture is made of. */
 export interface SceneModel {
   land: Land;
   /** Lies on the land. Where it is see-through, there is no land. */
   surface: TexImageSource;
-  shapes: Float32Array;
-  /** Where trees stand, as `treePlaces` makes them. */
-  trees: Float32Array;
+  /**
+   * Makes the list of what stands there, as `ShapeMesh` does. It is long, and only needed until the graphics card has
+   * it.
+   */
+  shapes: () => Float32Array;
+  /**
+   * Places of which one state is there at a time, such as a cabin that stands or has burnt down. Each makes its own list.
+   * With a state that is not in the list, nothing is there.
+   */
+  states: readonly (readonly (() => Float32Array)[])[];
+  trees: readonly TreeKind[];
   /** Far things fade into the background. */
   hasHaze: boolean;
+}
+
+/** Where the two badges of a rope climb are, when that is not on the land: on a rock. */
+export interface ClimbEnds {
+  top: Position3;
+  bottom: Position3;
 }
 
 /** Looks at `target` from a point around it. Angles are in degrees. */

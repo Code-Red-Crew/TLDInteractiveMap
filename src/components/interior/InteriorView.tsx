@@ -10,6 +10,7 @@ import { EditorKind } from '../../enums/EditorKind';
 import type { IconSize } from '../../enums/IconSize';
 import { MarkerType } from '../../enums/MarkerType';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
+import type { WallView } from '../../enums/WallView';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
@@ -67,9 +68,13 @@ interface InteriorViewProps {
   /** The player wants to see rooms in 3D, where there are any. */
   is3D: boolean;
   onToggle3D: () => void;
+  walls: WallView;
+  onChangeWalls: (walls: WallView) => void;
   showHint: boolean;
   onHideHint: () => void;
   onLeave: () => void;
+  /** The button with the settings of the map. */
+  settings: ReactNode;
   /** Controls along the top. */
   children: ReactNode;
 }
@@ -100,9 +105,12 @@ export function InteriorView({
   onGoThrough,
   is3D,
   onToggle3D,
+  walls,
+  onChangeWalls,
   showHint,
   onHideHint,
   onLeave,
+  settings,
   children,
 }: InteriorViewProps) {
   const isPhone = useMediaQuery(PHONE_QUERY);
@@ -145,6 +153,7 @@ export function InteriorView({
                 // Each floor starts with all of it in view.
                 key={floor.id}
                 src={rooms}
+                buildingId={building.id}
                 floorId={floor.id}
                 plan={plan}
                 pixelsPerMetre={interior.pixelsPerMetre}
@@ -165,6 +174,9 @@ export function InteriorView({
                 onSelect={onSelect}
                 onCloseMarker={onCloseItem}
                 onLeave={onToggle3D}
+                walls={walls}
+                onChangeWalls={onChangeWalls}
+                settings={settings}
                 card={
                   item &&
                   !isPhone && (
@@ -241,13 +253,16 @@ export function InteriorView({
               />
             ))}
             <ScaleBar pixelsPerMetre={interior.pixelsPerMetre} />
-            {interior.rooms && !is3D && (
+            {!rooms && (
               <MapPanel className="map-tools">
-                <IconButton
-                  label={text.terrain.rooms}
-                  path={TOOL_ICONS.terrain}
-                  onClick={onToggle3D}
-                />
+                {settings}
+                {interior.rooms && (
+                  <IconButton
+                    label={text.terrain.rooms}
+                    path={TOOL_ICONS.terrain}
+                    onClick={onToggle3D}
+                  />
+                )}
               </MapPanel>
             )}
           </MapView>

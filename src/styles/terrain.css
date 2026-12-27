@@ -107,6 +107,22 @@
   color: var(--card-ink);
 }
 
+/* Under the card of a building that may have burnt down. */
+.burnt-note {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1.5px solid var(--card-ink);
+}
+
+.burnt-note .text-button,
+.burnt-note .text-button:hover:not(:disabled) {
+  color: var(--card-ink);
+}
+
+.burnt-note p {
+  margin: 0 0 0.4rem;
+}
+
 @media (max-width: 700px) {
   .terrain {
     height: calc(100% - var(--panel-header));

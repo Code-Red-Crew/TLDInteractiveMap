@@ -486,15 +486,21 @@ function addShed(
   );
 }
 
-function addModel(frame: ShapeFrame, { spots, sides }: TerrainModel, height: number) {
-  const spotAt = (index = 0) => {
-    const [u = 0, y = 0, v = 0] = spots.slice(3 * index, 3 * index + 3);
-    return frame.at(u / 100, v / 100, height + y / 100);
-  };
+/** Draws a shape of the map. `place` says where a spot of it is, which it gets in metres from the middle of the shape. */
+export function addModel(
+  mesh: ShapeMesh,
+  { spots, sides }: TerrainModel,
+  place: (x: number, y: number, z: number) => Position3,
+  wall = 0,
+) {
+  const placed = Array.from({ length: spots.length / 3 }, (_, i) =>
+    place((spots[3 * i] ?? 0) / 100, (spots[3 * i + 1] ?? 0) / 100, (spots[3 * i + 2] ?? 0) / 100),
+  );
   for (const { color, corners } of sides) {
-    const tone = readPaint([color, Pattern.Plain, 0]);
+    const tone = { ...readPaint([color, Pattern.Plain, 0]), wall };
     for (let i = 0; i < corners.length; i += 3) {
-      frame.mesh.triangle(spotAt(corners[i]), spotAt(corners[i + 1]), spotAt(corners[i + 2]), tone);
+      const [a, b, c] = [corners[i], corners[i + 1], corners[i + 2]].map((at = 0) => placed[at]);
+      if (a && b && c) mesh.triangle(a, b, c, tone);
     }
   }
 }
@@ -519,8 +525,9 @@ export function addBuilding(
   for (const hull of hulls) addHull(mesh, hull, origin);
   if (model && shape) {
     const [x, y, z] = model.at;
-    const place = { x: origin.x + x / 100, z: origin.z + z / 100, angle: model.turn / 10 };
-    addModel(new ShapeFrame(mesh, place), shape, y / 100);
+    const angle = model.turn / 10;
+    const frame = new ShapeFrame(mesh, { x: origin.x + x / 100, z: origin.z + z / 100, angle });
+    addModel(mesh, shape, (u, up, v) => frame.at(u, v, y / 100 + up));
   }
   addWheels(mesh, wheels, origin);
 }

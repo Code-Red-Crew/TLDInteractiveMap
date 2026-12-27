@@ -7,16 +7,26 @@ interface IconButtonProps {
   isPrimary?: boolean;
   /** Draws the icon with a dashed line, as for things the player draws. */
   isDashed?: boolean;
+  /** For a button that opens and closes a panel: whether it is open. */
+  isExpanded?: boolean;
   onClick: () => void;
 }
 
 /** Square button that shows only an icon. */
-export function IconButton({ label, path, isPrimary, isDashed, onClick }: IconButtonProps) {
+export function IconButton({
+  label,
+  path,
+  isPrimary,
+  isDashed,
+  isExpanded,
+  onClick,
+}: IconButtonProps) {
   return (
     <button
       type="button"
       className={isPrimary ? 'icon-button is-primary' : 'icon-button'}
       aria-label={label}
+      aria-expanded={isExpanded}
       title={label}
       onClick={onClick}
     >

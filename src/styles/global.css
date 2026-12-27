@@ -1718,21 +1718,55 @@ dialog h2 {
   stroke-dasharray: 3 3;
 }
 
-/* Display settings in the sidebar: the same tabs, in a framed row. */
-.sidebar .segmented-field {
+.icon-button[aria-expanded='true'] {
+  background: var(--ink-raised);
+  box-shadow: inset 0 -2px 0 var(--flare);
+}
+
+/* What the button with the gear opens. MapSettings.tsx puts it beside that button. */
+.map-settings-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.1rem;
+  width: min(20rem, 100vw - var(--control) - 3 * var(--map-gap));
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  overflow-y: auto;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  color: var(--text);
+  font: 1rem var(--font-body);
+  cursor: auto;
+}
+
+.map-settings-panel h2 {
+  margin: 0;
+  font: 700 1.25rem var(--font-display);
+  text-transform: uppercase;
+}
+
+.map-settings-panel .checkbox-field {
+  min-height: 2.25rem;
+}
+
+/* Display settings: the same tabs, in a framed row. */
+:is(.sidebar, .map-settings-panel) .segmented-field {
   flex-wrap: wrap;
 }
 
-.sidebar .segmented-field label {
+:is(.sidebar, .map-settings-panel) .segmented-field label {
   flex: 1 1 0;
   border: 1px solid var(--line);
 }
 
-.sidebar .segmented-field label + label {
+:is(.sidebar, .map-settings-panel) .segmented-field label + label {
   border-left: 0;
 }
 
-.sidebar .segmented-field span {
+:is(.sidebar, .map-settings-panel) .segmented-field span {
   box-sizing: border-box;
   justify-content: center;
   /* Without the lines of the frame. */

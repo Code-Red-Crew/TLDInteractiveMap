@@ -5,14 +5,7 @@ import { expect, test } from './fixtures';
 import { expectMarkers } from './markers';
 import { openSidebar } from './sidebar';
 
-const titles = [
-  text.save.title,
-  text.sidebar.markers,
-  text.settings.mapDetails,
-  text.settings.iconSize,
-  text.settings.mapBrightness,
-  text.sidebar.about,
-];
+const titles = [text.save.title, text.sidebar.markers, text.sidebar.about];
 const arrow = (page: Page, title: string) =>
   page.getByRole('button', { name: text.sidebar.toggleSection(title), exact: true });
 
@@ -41,7 +34,6 @@ test('folding every section keeps their headings and the markers', async ({ page
   for (const title of titles)
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
   await expect(page.getByRole('button', { name: text.sidebar.showAll })).toHaveCount(0);
-  await expect(page.getByRole('group', { name: text.settings.iconSize })).toBeHidden();
   await expect(page.getByText(text.app.disclaimer)).toBeVisible();
   await expectMarkers(page, region.markers.length);
 });

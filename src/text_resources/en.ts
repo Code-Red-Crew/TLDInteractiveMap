@@ -130,9 +130,19 @@ export const en = {
     hint: 'Drag to move. Turn and tilt with the right mouse button, or with two fingers.',
     hideHint: 'Hide this tip',
     topView: 'Look from above or from the side',
+    /** On the button that goes to the next one. By `WallView`. */
+    walls: {
+      full: 'Walls: all high',
+      auto: 'Walls: only those in the way are low',
+      low: 'Walls: all low',
+    },
     fit: 'Show the whole map',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
+    burntIn: (within: number, of: number) =>
+      `It has burnt down in ${within} of ${of} versions of this place. Each run has one, picked at random.`,
+    showBurnt: 'Show it burnt down',
+    showStanding: 'Show it standing',
     loading: 'Building the 3D map…',
     failed:
       'The 3D map could not be shown. Your browser or graphics card may not support it. The flat map still works.',
@@ -367,6 +377,7 @@ export const en = {
     } satisfies Record<ShareProblem, string>,
   },
   settings: {
+    title: 'Map settings',
     language: 'Language',
     iconSize: 'Icon size',
     iconSizes: {
@@ -378,6 +389,7 @@ export const en = {
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
     heights: 'Height colours',
+    trees: 'Trees',
     groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {
