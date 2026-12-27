@@ -33,15 +33,15 @@ import { front, left, rear, right, shell, trailer } from './houses.mjs';
 
 const SNOW = COLORS.snowBlue;
 /** The same with x and z exchanged: for a ridge along z. */
-const crossed = (model) =>
+export const crossed = (model) =>
   model.map(({ color, p }) => ({ color, p: [p[0], p[2], p[1]].map(([x, y, z]) => [z, y, x]) }));
-const post = (x, z, y, thick, color) =>
+export const post = (x, z, y, thick, color) =>
   block([x - thick / 2, x + thick / 2], y, [z - thick / 2, z + thick / 2], color);
-const panes = (face, list, options) =>
+export const panes = (face, list, options) =>
   list.flatMap(([u, y, wide, high]) => pane(face, u, y, [wide, high], options));
 
 /** Both sides of a roof along x: `zm` is where the ridge is. Snow is a list of [side, from, to, down] in shares of the roof, or true for all of it. */
-function saddle(
+export function saddle(
   x,
   z,
   [eaves, ridge],
@@ -213,20 +213,22 @@ export function huntingLodge() {
 }
 
 /** The maintenance shed: two long halls side by side and a lower wing at -x. */
-export function maintenanceShed() {
-  const skin = 0x857b78;
-  const trim = 0x94785d;
-  const roofs = [0x8d7767, 0x806a5c, 0x998272];
+export function maintenanceShed({
+  skin = 0x857b78,
+  trim = 0x94785d,
+  sheets: roofs = [0x8d7767, 0x806a5c, 0x998272],
+  high = 1,
+} = {}) {
   const next = chance(7);
   const [x, wing] = [
     [-5.3, 18.4],
     [-15.7, -5.3],
   ];
-  const [eaves, ridge] = [6.3, 10.7];
+  const [eaves, ridge] = [6.3, 6.3 + 4.4 * high];
   const halls = [
     { z: [-16.6, 0], at: x, ridge },
     { z: [0, 17.2], at: x, ridge },
-    { z: [-12.9, -4.2], at: wing, ridge: 9.3 },
+    { z: [-12.9, -4.2], at: wing, ridge: 6.3 + 3 * high },
   ];
   const slopeOf = (hall) => (hall.ridge - eaves) / (size(hall.z) / 2);
   /** Something flat on a roof: along x from u0 to u1, and from d0 to d1 metres away from the ridge. */
@@ -565,7 +567,7 @@ export function stoneCabin() {
 }
 
 /** Four walls that a fire left standing, with uneven tops, over snow and fallen boards. */
-function ruin({ x, z, high = 2.3, floor = 1.9 }, color, seed) {
+export function ruin({ x, z, high = 2.3, floor = 1.9 }, color, seed) {
   const next = chance(seed);
   const run = ([from, to], make) => {
     const list = steps(from, to, 0.72);
@@ -608,7 +610,7 @@ function ruin({ x, z, high = 2.3, floor = 1.9 }, color, seed) {
     ),
   ];
 }
-const brick = (x, z, [wide, deep], y) => [
+export const brick = (x, z, [wide, deep], y) => [
   ...block([x - wide / 2, x + wide / 2], [0, y - 0.15], [z - deep / 2, z + deep / 2], 0x3f3b3a),
   ...block(
     [x - wide / 2 - 0.06, x + wide / 2 + 0.06],
@@ -618,7 +620,7 @@ const brick = (x, z, [wide, deep], y) => [
     { lid: SNOW },
   ),
 ];
-const deckOf = (x, z, y, color, open = []) => {
+export const deckOf = (x, z, y, color, open = []) => {
   const c = [
     [x[0], z[0]],
     [x[1], z[0]],

@@ -1,25 +1,27 @@
 import { chance, COLORS, mix, ring, side } from './kit.mjs';
 
-const isLevel = ([a, b, c]) => {
+const UP = [0, 1, 0];
+/** How far a face looks to the side where the snow lies: 1 is straight at it. */
+const facing = ([a, b, c], up) => {
   const u = b.map((v, k) => v - a[k]);
   const w = c.map((v, k) => v - a[k]);
   const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-  return n[1] / (Math.hypot(...n) || 1);
+  return n.reduce((sum, v, k) => sum + v * up[k], 0) / (Math.hypot(...n) || 1);
 };
 
 /** A closed body through uneven rings over each other, with snow on what is nearly level. Each ring is a list of as many corners. */
-export function boulder(rings, { seed = 1, stone = COLORS.rock, snow = 0.62 } = {}) {
+export function boulder(rings, { seed = 1, stone = COLORS.rock, snow = 0.62, up = UP } = {}) {
   const next = chance(seed);
   const center = (loop) =>
     [0, 1, 2].map((k) => loop.reduce((sum, p) => sum + p[k], 0) / loop.length);
   const faces = [];
   const put = (corners, inside) => {
     for (const { p } of side(stone, corners, inside)) {
-      const up = isLevel(p);
+      const level = facing(p, up);
       faces.push({
         p,
         color:
-          up > snow
+          level > snow
             ? mix(COLORS.snow, COLORS.snowBlue, next() * 0.35)
             : mix(stone, next() < 0.5 ? 0x8a898a : 0x232222, next() * 0.16),
       });
@@ -198,7 +200,7 @@ function globe(detail) {
 export function roundBoulder(
   middle,
   far,
-  { seed = 1, stone = COLORS.rock, snow = 0.62, detail = 1 } = {},
+  { seed = 1, stone = COLORS.rock, snow = 0.62, up = UP, detail = 1 } = {},
 ) {
   const next = chance(seed);
   const { points, sides } = globe(detail);
@@ -224,7 +226,7 @@ export function roundBoulder(
     ).map(({ p }) => ({
       p,
       color:
-        isLevel(p) > snow
+        facing(p, up) > snow
           ? mix(COLORS.snow, COLORS.snowBlue, next() * 0.35)
           : mix(stone, next() < 0.5 ? 0x8a898a : 0x232222, next() * 0.16),
     })),
