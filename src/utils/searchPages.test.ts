@@ -4,7 +4,7 @@ import { SITE_SUMMARY_SLOT } from '../constants/pages';
 import { SITE_URL } from '../constants/url';
 import { MarkerType } from '../enums/MarkerType';
 import { pagesText } from '../text_resources/pages';
-import { regionPage, sitemap, withSiteSummary } from './searchPages';
+import { regionPage, sitemap, withSiteName, withSiteSummary } from './searchPages';
 
 const html = readFileSync('index.html', 'utf8');
 const lake = {
@@ -39,6 +39,12 @@ test('says that a region lies under the home page', () => {
     { position: 1, name: pagesText.siteName, item: SITE_URL },
     { position: 2, name: 'Lake', item: lakeUrl },
   ]);
+});
+
+test('says what the site is called', () => {
+  const [, json = ''] =
+    /<script type="application\/ld\+json">(.+?)<\/script>/.exec(withSiteName(html)) ?? [];
+  expect(JSON.parse(json)).toMatchObject({ name: pagesText.siteName, url: SITE_URL });
 });
 
 test('names the places of a region only on its own page', () => {

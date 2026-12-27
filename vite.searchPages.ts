@@ -2,7 +2,7 @@ import type { Plugin } from 'vite';
 // With the extensions: see vite.config.ts.
 import { LEGAL_PATH } from './src/constants/url.ts';
 import { legalPage } from './src/utils/legalPage.ts';
-import { regionPage, sitemap, withSiteSummary } from './src/utils/searchPages.ts';
+import { regionPage, sitemap, withSiteName, withSiteSummary } from './src/utils/searchPages.ts';
 import { readRegions, type DataFolder } from './vite.regionData.ts';
 
 /**
@@ -20,7 +20,7 @@ export function searchPages(folders: readonly DataFolder[]): Plugin {
       const regions = readRegions(folders).map(({ region }) => region);
       const html = withSiteSummary(home.source.toString(), regions);
 
-      home.source = html;
+      home.source = withSiteName(html);
       for (const region of regions) {
         this.emitFile({
           type: 'asset',
