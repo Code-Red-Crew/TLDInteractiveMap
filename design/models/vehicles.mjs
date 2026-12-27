@@ -567,3 +567,84 @@ export function planeNose(room) {
     ...tube([-0.4, 0.5, 1.2], [-0.2, 0.05, 1.3], 0.1, 0.1, 5, GREY),
   ];
 }
+/** A car with its front at +x, as wide as its room: a saloon, or with a `bed` a pickup. Snow lies on it unless `snow` is false. */
+export function car(room, { paint = 0x46607c, bed = false, snow = true } = {}) {
+  const long = room.x[1] - room.x[0];
+  const at = (part) => room.x[0] + part * long;
+  const X = (a, b) => [at(a), at(b)];
+  const m = mid(room.z);
+  const w = (room.z[1] - room.z[0]) / 2 - 0.05;
+  const low = room.y[0];
+  const tall = room.y[1] - low - (snow ? 0.16 : 0.02);
+  const Y = (part) => low + tall * part;
+  const [belly, belt, roof] = [Y(0.2), Y(bed ? 0.6 : 0.58), Y(1)];
+  const glass = mix(paint, 0x5d666c, 0.8);
+  const shade = mix(paint, 0, 0.18);
+  const cab = bed ? [0.42, 0.68] : [0.2, 0.7];
+  const top = bed ? [0.44, 0.58] : [0.33, 0.56];
+  const wide = (k) => [m - w * k, m + w * k];
+  const both = (x, y, a, b, color, more) => [
+    ...block(x, y, [m + w * a, m + w * b], color, more),
+    ...block(x, y, [m - w * b, m - w * a], color, more),
+  ];
+  const cover = (x, y, k) =>
+    snow
+      ? block(X(...x), [y, y + 0.12], wide(k), COLORS.snowBlue, {
+          top: { x: X(x[0] + 0.02, x[1] - 0.02), z: wide(k * 0.82) },
+        })
+      : [];
+  return [
+    ...block(X(0.03, 0.97), [belly - 0.12, belly], wide(0.8), COLORS.dark),
+    // The body in one line, lower at the bonnet, with the glass of the cabin on it.
+    ...block(X(cab[1] - 0.02, 0.97), [belly, belt - 0.02], wide(1), paint, {
+      top: { x: X(cab[1] - 0.02, 0.95), z: wide(0.92) },
+    }),
+    ...block(X(cab[0], cab[1]), [belly, belt], wide(1), paint, { top: { z: wide(0.95) } }),
+    ...block(X(cab[0] + 0.005, cab[1] - 0.005), [belt, roof - 0.05], wide(0.93), glass, {
+      top: { x: X(top[0], top[1]), z: wide(0.78) },
+    }),
+    ...block(X(top[0] - 0.01, top[1] + 0.01), [roof - 0.05, roof], wide(0.8), paint),
+    ...[bed ? cab[0] + 0.03 : 0.42].flatMap((a) =>
+      both(X(a, a + 0.025), [belt, roof - 0.04], 0.84, 0.92, paint),
+    ),
+    ...(bed
+      ? [
+          ...block(X(0.02, cab[0]), [belly, belly + 0.12], wide(1), shade),
+          ...both(X(0.02, cab[0]), [belly + 0.12, belt - 0.02], 0.93, 1, paint),
+          ...block(X(0.02, 0.035), [belly + 0.12, belt - 0.02], wide(1), paint),
+          ...(snow
+            ? block(X(0.04, cab[0] - 0.01), [belly + 0.12, belly + 0.24], wide(0.92), COLORS.snow)
+            : []),
+        ]
+      : [
+          ...block(X(0.03, cab[0]), [belly, belt - 0.03], wide(1), paint, {
+            top: { x: X(0.045, cab[0]), z: wide(0.92) },
+          }),
+          ...cover([0.06, cab[0] - 0.01], belt - 0.03, 0.8),
+        ]),
+    ...cover([cab[1] + 0.03, 0.93], belt - 0.02, 0.8),
+    ...cover([top[0], top[1]], roof, 0.74),
+    ...[0.18, 0.8].flatMap((a) =>
+      [-1, 1].flatMap((s) => [
+        ...wheel(
+          [at(a), low + 0.34],
+          s > 0 ? [m + w - 0.2, m + w + 0.03] : [m - w - 0.03, m - w + 0.2],
+          0.34,
+          0x2f3234,
+          0x8b8f90,
+        ),
+        ...block(
+          [at(a) - 0.42, at(a) + 0.42],
+          [belly - 0.02, belly + 0.36],
+          s > 0 ? [m + w - 0.02, m + w + 0.012] : [m - w - 0.012, m - w + 0.02],
+          COLORS.dark,
+        ),
+      ]),
+    ),
+    ...[0.015, 0.97].flatMap((a) =>
+      block([at(a) - 0.06, at(a) + 0.06], [belly - 0.02, belly + 0.2], wide(1.02), COLORS.dark),
+    ),
+    ...both(X(0.967, 0.976), [belly + 0.26, belly + 0.42], 0.55, 0.9, 0xb9c4c6),
+    ...both(X(0.022, 0.032), [belly + 0.26, belly + 0.42], 0.6, 0.92, 0x8a3a34),
+  ];
+}
