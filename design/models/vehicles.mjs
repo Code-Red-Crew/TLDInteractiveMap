@@ -699,3 +699,22 @@ export function rowBoat(room) {
     ),
   ];
 }
+/** A wagon with nothing but a floor, and a low rail at both ends. */
+export function flatWagon(room) {
+  const floor = 1.5;
+  const [x0, x1] = [room.x[0] + 0.4, room.x[1] - 0.4];
+  const Z = room.z[1] - 0.2;
+  return [
+    ...chassis(room, floor),
+    ...block([x0, x1], [floor - 0.1, floor + 0.12], [-Z, Z], RUST_DARK, { lid: 0x4d4543 }),
+    ...[-Z, Z].flatMap((z) =>
+      block([x0, x1], [floor + 0.1, floor + 0.32], [z - 0.07, z + 0.07], RUST),
+    ),
+    ...[x0, x1].flatMap((x) => [
+      ...block([x - 0.08, x + 0.08], [floor + 0.1, floor + 1], [-Z, Z], RUST_DARK),
+      ...beam([x, floor + 1, -Z + 0.2], [x, room.y[1] - 0.1, -Z + 0.2], 0.08, RUST),
+      ...beam([x, floor + 1, Z - 0.2], [x, room.y[1] - 0.1, Z - 0.2], 0.08, RUST),
+      ...beam([x, room.y[1] - 0.1, -Z + 0.2], [x, room.y[1] - 0.1, Z - 0.2], 0.08, RUST),
+    ]),
+  ];
+}

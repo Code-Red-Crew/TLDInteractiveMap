@@ -1066,3 +1066,78 @@ export const fallenRoof = (room) => {
     ...beam([-2.6, -0.4, 2.4], [2, 0, 3.2], 0.2, SNOW, 0.12),
   ];
 };
+/** The screw of a ship lying on the snow: a hub with four twisted blades. */
+export function propeller(room, { color = 0x6f5453 } = {}) {
+  const c = [mid(room.x), mid(room.z)];
+  const reach = Math.min(size(room.x), size(room.z)) * 0.52;
+  const [low, high] = room.y;
+  const deep = high - low;
+  const at = (angle, far, y) => [c[0] + Math.cos(angle) * far, y, c[1] + Math.sin(angle) * far];
+  return [
+    ...tube(
+      [c[0], low + deep * 0.15, c[1]],
+      [c[0], high, c[1]],
+      reach * 0.24,
+      reach * 0.17,
+      8,
+      color,
+    ),
+    ...Array.from({ length: 4 }, (_, i) => {
+      const a = (i + 0.5) * (Math.PI / 2);
+      const ring = (y0, y1, thick) =>
+        [
+          [
+            at(a - 0.55, reach * 0.17, y0),
+            at(a - 0.42, reach * 0.72, y0),
+            at(a, reach, (y0 + y1) / 2),
+          ],
+          [at(a + 0.42, reach * 0.8, y1), at(a + 0.55, reach * 0.17, y1)],
+        ]
+          .flat()
+          .map(([x, y, z]) => [x, y + thick, z]);
+      const [y0, y1] = [low + deep * 0.08, low + deep * 0.72];
+      return between(ring(y0, y1, 0), ring(y0, y1, 0.13), {
+        sides: mix(color, 0, 0.12),
+        lid: i % 2 ? color : mix(color, 0xffffff, 0.06),
+        bottom: color,
+      });
+    }).flat(),
+  ];
+}
+/** The backbone of a whale along z, with a pair of short bones and a spine at each joint. With `ribs`, a pair of long bones bends up from each. */
+export function whaleBones(room, { ribs = false, color = 0x9a9466 } = {}) {
+  const long = size(room.z);
+  const m = mid(room.x);
+  const half = size(room.x) / 2;
+  const tall = size(room.y);
+  const joints = ribs ? 11 : 15;
+  /** The backbone sags in the middle. */
+  const at = (f) => [
+    m,
+    room.y[0] + tall * (ribs ? 0.12 : 0.22) + (f - 0.4) ** 2 * tall * (ribs ? 0.3 : 1.5),
+    room.z[0] + 0.1 + f * (long - 0.2),
+  ];
+  const thick = ribs ? 0.24 : 0.3;
+  const spine = Array.from({ length: 6 }, (_, i) =>
+    tube(at(i / 6), at((i + 1) / 6), thick * (1 - i * 0.07), thick * (0.93 - i * 0.07), 5, color),
+  ).flat();
+  return [
+    ...spine,
+    ...Array.from({ length: joints }, (_, i) => {
+      const f = (i + 0.5) / joints;
+      const p = at(f);
+      const shade = i % 2 ? color : mix(color, 0, 0.12);
+      const short = (ribs ? 0.55 : half * 0.95) * (1 - f * 0.35);
+      return [
+        ...beam(p, [p[0], p[1] + (ribs ? 0.45 : 0.5) * (1 - f * 0.5), p[2] + 0.12], 0.15, shade),
+        ...[-1, 1].flatMap((s) => {
+          if (!ribs) return beam(p, [p[0] + s * short, p[1] - 0.12, p[2] + 0.1], 0.17, shade);
+          const grown = 0.72 + 0.28 * Math.sin(f * Math.PI);
+          const elbow = [m + s * half * 0.72 * grown, p[1] + tall * 0.24, p[2] + 0.15];
+          const tip = [m + s * half * 0.97 * grown, p[1] + tall * 0.8 * grown, p[2] + 0.3];
+          return [...beam(p, elbow, 0.13, shade), ...beam(elbow, tip, 0.1, shade)];
+        }),
+      ];
+    }).flat(),
+  ];
+}
