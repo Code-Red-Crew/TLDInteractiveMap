@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { PIECE_NUMBERS } from '../constants/terrainShapes';
+import { PIECE_NUMBERS, WHEEL_NUMBERS } from '../constants/terrainShapes';
 import { BlockRoof } from '../enums/BlockRoof';
 import { Pattern } from '../enums/Pattern';
 import { VehicleKind } from '../enums/VehicleKind';
@@ -72,6 +72,52 @@ const roundSchema = z.strictObject({
   top: paintSchema,
 });
 
+/** The skin of something like the body of a plane: rings of spots along it, and a colour for each field between two rings. */
+const hullSchema = z
+  .strictObject({
+    /** How many spots each ring has. */
+    around: z.number().int().min(3),
+    /** Three numbers for each, as the middle of a piece. -1, -1, -1 is where it is open. */
+    spots: z.array(z.number().int()),
+    /** From the first ring on, each field between a spot and the next one around. -1 is where it is open. */
+    colors: z.array(z.number().int()),
+  })
+  .refine(
+    ({ around, spots, colors }) => spots.length === 3 * (colors.length + around),
+    'there must be one ring more than rows of fields',
+  );
+
+/** A shape of flat sides, each in one colour. Equal things share one. */
+const modelSchema = z
+  .strictObject({
+    /** Three numbers for each, in centimetres from the middle of the shape. */
+    spots: z.array(z.number().int()),
+    sides: z.array(
+      z.strictObject({
+        color: z.number().int().min(0).max(0xffffff),
+        /** Three for each triangle: which of the spots its corners are. */
+        corners: z.array(z.number().int().min(0)),
+      }),
+    ),
+  })
+  .refine(
+    ({ spots, sides }) =>
+      sides.every(
+        ({ corners }) =>
+          corners.length % 3 === 0 && corners.every((corner) => 3 * corner < spots.length),
+      ),
+    'each triangle needs three spots of the shape',
+  );
+
+const modelPlaceSchema = z.strictObject({
+  /** Which of the `models` of the map. */
+  of: z.number().int().min(0),
+  /** Where the middle of the shape is, as that of a piece. */
+  at: z.tuple([z.number().int(), z.number().int(), z.number().int()]),
+  /** Tenths of a degree, clockwise. */
+  turn: z.number().int(),
+});
+
 const houseSchema = z.strictObject({
   box: boxSchema,
   blocks: z.array(blockSchema).optional(),
@@ -85,6 +131,16 @@ const houseSchema = z.strictObject({
     .refine((list) => list.length % PIECE_NUMBERS === 0, 'each piece needs all of its numbers')
     .optional(),
   rounds: z.array(roundSchema).optional(),
+  hulls: z.array(hullSchema).optional(),
+  model: modelPlaceSchema.optional(),
+  /**
+   * `WHEEL_NUMBERS` numbers for each: the middle as that of a piece, the radius and the width in centimetres, the turn of its
+   * axle in tenths of a degree, the colour, and the pattern times 100 with its strength.
+   */
+  wheels: z
+    .array(z.number().int())
+    .refine((list) => list.length % WHEEL_NUMBERS === 0, 'each wheel needs all of its numbers')
+    .optional(),
 });
 
 const vehicleSchema = z.strictObject({
@@ -132,6 +188,7 @@ export const terrainSchema = z
     trees: pointList,
     poles: pointList,
     houses: z.array(houseSchema),
+    models: z.array(modelSchema).optional(),
     /** Mouths of caves. */
     caves: pointList,
     /** Buildings that are no box, such as the dam. */
@@ -151,6 +208,10 @@ export const terrainSchema = z
   .refine(
     ({ columns, rows, heights }) => heights.length === columns * rows,
     'the grid needs a height for each of its points',
+  )
+  .refine(
+    ({ houses, models = [] }) => houses.every(({ model }) => !model || model.of < models.length),
+    'a building needs a shape that the map has',
   );
 
 export type Terrain = z.infer<typeof terrainSchema>;
@@ -159,6 +220,8 @@ export type TerrainBlock = z.infer<typeof blockSchema>;
 export type TerrainPaint = z.infer<typeof paintSchema>;
 export type TerrainBands = z.infer<typeof bandsSchema>;
 export type TerrainRound = z.infer<typeof roundSchema>;
+export type TerrainModel = z.infer<typeof modelSchema>;
+export type TerrainHull = z.infer<typeof hullSchema>;
 export type TerrainHouse = z.infer<typeof houseSchema>;
 export type TerrainVehicle = z.infer<typeof vehicleSchema>;
 export type TerrainOutline = z.infer<typeof outlineSchema>;

@@ -3,15 +3,20 @@ import {
   PIECE_NUMBERS,
   SHAPE_COLORS,
   TENTHS_IN_RADIANS,
+  WHEEL_NUMBERS,
+  WHEEL_SIDES,
 } from '../constants/terrainShapes';
 import type {
   TerrainBands,
   TerrainBlock,
   TerrainHouse,
+  TerrainHull,
+  TerrainModel,
   TerrainPaint,
   TerrainRound,
 } from '../data/terrainSchema';
 import { BlockRoof } from '../enums/BlockRoof';
+import { Pattern } from '../enums/Pattern';
 import type { Position3 } from '../types/space';
 import { around } from './shapeParts';
 import { ShapeFrame } from './shapeFrame';
@@ -335,6 +340,86 @@ function addPieces(mesh: ShapeMesh, pieces: readonly number[], origin: { x: numb
   }
 }
 
+/** `WHEEL_NUMBERS` numbers for each, as in the files of the 3D maps. */
+function addWheels(mesh: ShapeMesh, wheels: readonly number[], origin: { x: number; z: number }) {
+  for (let i = 0; i < wheels.length; i += WHEEL_NUMBERS) {
+    const [x = 0, y = 0, z = 0, radius = 0, width = 0, axle = 0, color = 0, made = 0] =
+      wheels.slice(i, i + WHEEL_NUMBERS);
+    const turn = axle * TENTHS_IN_RADIANS;
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+    const at = (part: number, reach: number, side: number): Position3 => {
+      const angle = (part / WHEEL_SIDES) * 2 * Math.PI;
+      const [out, up] = [(side * width) / 2, Math.sin(angle) * radius * reach];
+      const across = Math.cos(angle) * radius * reach;
+      return {
+        x: origin.x + (x + out * cos - across * sin) / 100,
+        y: (y + up) / 100,
+        z: origin.z + (z + out * sin + across * cos) / 100,
+      };
+    };
+    const pattern = Math.floor(made / 100);
+    const tone = readPaint([color, pattern, made % 100]);
+    for (let part = 0; part < WHEEL_SIDES; part++) {
+      mesh.quad(at(part, 1, -1), at(part, 1, 1), at(part + 1, 1, 1), at(part + 1, 1, -1), tone);
+      mesh.triangle(at(part, 1, 1), at(0, 0, 1), at(part + 1, 1, 1), tone);
+      mesh.triangle(at(part + 1, 1, -1), at(0, 0, -1), at(part, 1, -1), tone);
+    }
+  }
+}
+
+/** The body of a plane, a car or a boat: a skin over its rings, closed at both ends. */
+function addHull(
+  mesh: ShapeMesh,
+  { around: count, spots, colors }: TerrainHull,
+  origin: { x: number; z: number },
+) {
+  const spotAt = (ring: number, part: number): Position3 | undefined => {
+    const [x = -1, y = -1, z = -1] = spots.slice(3 * (ring * count + (part % count))).slice(0, 3);
+    if (x === -1 && y === -1 && z === -1) return undefined;
+    return { x: origin.x + x / 100, y: y / 100, z: origin.z + z / 100 };
+  };
+  const toneAt = (ring: number, part: number) => {
+    const color = colors[ring * count + part] ?? -1;
+    return color < 0 ? undefined : readPaint([color, Pattern.Plain, SIZES.hullStrength]);
+  };
+  const last = colors.length / count;
+  for (let part = 0; part < count; part++) {
+    for (let ring = 0; ring < last; ring++) {
+      const tone = toneAt(ring, part);
+      const [a, b, c, d] = [
+        spotAt(ring, part),
+        spotAt(ring + 1, part),
+        spotAt(ring + 1, part + 1),
+        spotAt(ring, part + 1),
+      ];
+      if (tone && a && b && c && d) mesh.quad(a, b, c, d, tone);
+    }
+  }
+  for (const [ring, field] of [
+    [0, 0],
+    [last, last - 1],
+  ] as const) {
+    const known = Array.from({ length: count }, (_, part) => spotAt(ring, part)).filter(
+      (spot) => spot !== undefined,
+    );
+    const middle = known.reduce(
+      (sum, { x, y, z }) => ({
+        x: sum.x + x / known.length,
+        y: sum.y + y / known.length,
+        z: sum.z + z / known.length,
+      }),
+      { x: 0, y: 0, z: 0 },
+    );
+    known.forEach((from, index) => {
+      const to = known[(index + 1) % known.length] ?? from;
+      const tone = toneAt(field, index % count);
+      if (!tone) return;
+      if (ring === 0) mesh.triangle(from, to, middle, tone);
+      else mesh.triangle(to, from, middle, tone);
+    });
+  }
+}
+
 /** Rings on top of each other, such as those of a tank or a lighthouse. */
 function addRound(
   mesh: ShapeMesh,
@@ -401,18 +486,41 @@ function addShed(
   );
 }
 
+function addModel(frame: ShapeFrame, { spots, sides }: TerrainModel, height: number) {
+  const spotAt = (index = 0) => {
+    const [u = 0, y = 0, v = 0] = spots.slice(3 * index, 3 * index + 3);
+    return frame.at(u / 100, v / 100, height + y / 100);
+  };
+  for (const { color, corners } of sides) {
+    const tone = readPaint([color, Pattern.Plain, 0]);
+    for (let i = 0; i < corners.length; i += 3) {
+      frame.mesh.triangle(spotAt(corners[i]), spotAt(corners[i + 1]), spotAt(corners[i + 2]), tone);
+    }
+  }
+}
+
 /** A building of what was measured in the game: blocks with roofs, parts that are boxes, and what is round. */
 export function addBuilding(
   mesh: ShapeMesh,
-  { box, blocks = [], pieces = [], rounds = [] }: TerrainHouse,
+  { box, blocks = [], pieces = [], rounds = [], hulls = [], wheels = [], model }: TerrainHouse,
   metresPerPixel: number,
   groundUnder: GroundUnder,
+  models: readonly TerrainModel[] = [],
 ) {
   const origin = { x: box[0] * metresPerPixel, z: box[1] * metresPerPixel };
-  if (blocks.length + pieces.length + rounds.length === 0) {
+  const parts = [blocks, pieces, rounds, hulls, wheels];
+  const shape = model && models[model.of];
+  if (!shape && parts.every(({ length }) => length === 0)) {
     addShed(mesh, box, metresPerPixel, groundUnder(box));
   }
   for (const block of blocks) addBlock(mesh, block, metresPerPixel, groundUnder);
   addPieces(mesh, pieces, origin);
   for (const round of rounds) addRound(mesh, round, origin);
+  for (const hull of hulls) addHull(mesh, hull, origin);
+  if (model && shape) {
+    const [x, y, z] = model.at;
+    const place = { x: origin.x + x / 100, z: origin.z + z / 100, angle: model.turn / 10 };
+    addModel(new ShapeFrame(mesh, place), shape, y / 100);
+  }
+  addWheels(mesh, wheels, origin);
 }

@@ -162,3 +162,56 @@ test('what is round has the widths of its levels', () => {
   // Where the colour changes is a ring of its own.
   expect(wide(14)).toBeCloseTo(2.5);
 });
+
+test('a wheel is round, and stands upright across its axle', () => {
+  // Its axle goes from west to east.
+  const { corners, x, y, z } = draw({ wheels: [0, 1000, 0, 50, 20, 0, 0x222222, 10] });
+  const rounded = (values: readonly number[]) =>
+    values.map((value) => Math.round(value * 100) / 100);
+  expect(rounded(x)).toEqual([49.9, 50.1]);
+  expect(rounded(y)).toEqual([9.5, 10.5]);
+  expect(rounded(z)).toEqual([49.5, 50.5]);
+  for (const at of corners) {
+    expect((at.x - 50) * at.nx + (at.y - 10) * at.ny + (at.z - 50) * at.nz).toBeGreaterThan(0);
+  }
+});
+
+test('the skin of a hull looks outside, and is open where nothing is known', () => {
+  /** Rings from west to east, around a line one metre over the ground. */
+  const ring = (x: number) => [
+    [x, 1100, 100],
+    [x, 1200, 0],
+    [x, 1100, -100],
+    [x, 1000, 0],
+  ];
+  const spots = [...ring(-200), ...ring(200)].flat();
+  const closed = draw({ hulls: [{ around: 4, spots, colors: [1, 2, 3, 4] }] });
+  for (const at of closed.corners) {
+    expect((at.x - 50) * at.nx + (at.y - 11) * at.ny + (at.z - 50) * at.nz).toBeGreaterThan(0);
+  }
+  const open = draw({ hulls: [{ around: 4, spots, colors: [1, -1, 3, 4] }] });
+  expect(open.corners.length).toBeLessThan(closed.corners.length);
+});
+
+test('a shape that things share stands where each of them is, turned as it is', () => {
+  const mesh = new ShapeMesh();
+  const shape = {
+    spots: [0, 0, 0, 100, 0, 0, 0, 0, 100],
+    sides: [{ color: 0xff0000, corners: [0, 2, 1] }],
+  };
+  const house: TerrainHouse = {
+    box: [100, 100, 20, 20, 0],
+    model: { of: 0, at: [0, 1000, 0], turn: 900 },
+  };
+  addBuilding(mesh, house, 0.5, flat, [shape]);
+  const data = mesh.data();
+  const corners = [0, 1, 2].map((corner) =>
+    [...data.slice(corner * CORNER_NUMBERS, corner * CORNER_NUMBERS + 5)].map(Math.round),
+  );
+  // Its first side went to the east, and goes to the south after a quarter turn.
+  expect(corners).toEqual([
+    [50, 10, 50, 0, 1],
+    [49, 10, 50, 0, 1],
+    [50, 10, 51, 0, 1],
+  ]);
+});

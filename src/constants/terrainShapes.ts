@@ -136,6 +136,8 @@ export const BUILDING_SIZES = {
   /** Under the edge of the roof, beside a side that has no wall. */
   inset: 0.3,
   shed: 2.6,
+  /** Of the pattern on the skin of a hull, in hundredths. */
+  hullStrength: 14,
   /** How high snow lies over a roof, and from how many ninths of the ground around a spot on there is some. */
   snow: 0.28,
   leastSnow: 4.5,
@@ -146,6 +148,7 @@ export const BUILDING_SIZES = {
 
 /** How many numbers the files of the 3D maps have for each part of a building that is a box. */
 export const PIECE_NUMBERS = 11;
+export const WHEEL_NUMBERS = 8;
 /** Their turns are in tenths of a degree. */
 export const TENTHS_IN_RADIANS = Math.PI / 1800;
 /** What the graphics card gets for each corner of a shape: position, direction, colour and pattern, so many numbers each. */

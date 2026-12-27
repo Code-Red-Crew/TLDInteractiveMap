@@ -332,7 +332,9 @@ function addPole(mesh: ShapeMesh, land: Land, x: number, z: number) {
 export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
   const under = (box: TerrainBox) => groundAlong(land, placedBox(box, land));
-  terrain.houses.forEach((house) => addBuilding(mesh, house, land.metresPerPixel, under));
+  terrain.houses.forEach((house) =>
+    addBuilding(mesh, house, land.metresPerPixel, under, terrain.models),
+  );
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
   terrain.tunnels.forEach((tunnel) => addTunnel(mesh, land, tunnel));
   const { woodDark, snow, airliner, metal } = SHAPE_COLORS;
