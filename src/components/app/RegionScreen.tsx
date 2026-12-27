@@ -36,6 +36,7 @@ import { LanguageSelect } from '../sidebar/LanguageSelect';
 import { MapBrightnessSelect } from '../sidebar/MapBrightnessSelect';
 import { MapDetailsField } from '../sidebar/MapDetailsField';
 import { MarkerFilter } from '../sidebar/MarkerFilter';
+import { OfflineMaps } from '../sidebar/OfflineMaps';
 import { LegendSwitch } from '../sidebar/LegendSwitch';
 import { MapKey } from '../sidebar/MapKey';
 import { RopeKey } from '../sidebar/RopeKey';
@@ -573,6 +574,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           />
         </SidebarFold>
         <LanguageSelect />
+        <OfflineMaps regions={regions} />
         <ActionLine
           question={text.feedback.question}
           action={text.feedback.open}

@@ -11,23 +11,15 @@ import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { choose, runSelect } from './choose';
 import { expect, test } from './fixtures';
-import { sampleSave } from './gameSave';
+import { openSave, sampleSave, savePanel as panel } from './gameSave';
 import { holdBack } from './holdBack';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import region from './regions/sample-region.json' with { type: 'json' };
 import links from './saveLinks/sample-region.json' with { type: 'json' };
 import { inSidebar, openSidebar } from './sidebar';
 
-const panel = (page: Page) => page.getByRole('group', { name: text.save.title });
 /** What the panel says about the save. After it can come that the folder was copied. */
 const status = (page: Page) => panel(page).getByRole('status').first();
-
-async function openSave(page: Page, buffer: Buffer, button: string = text.save.open) {
-  const asked = page.waitForEvent('filechooser');
-  await panel(page).getByRole('button', { name: button }).click();
-  // As on the player's disk: without an ending.
-  await (await asked).setFiles({ name: 'sandbox1', mimeType: '', buffer });
-}
 
 const visited = sampleSave({
   name: 'Long winter',

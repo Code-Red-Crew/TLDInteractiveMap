@@ -1,4 +1,6 @@
+import type { Page } from '@playwright/test';
 import type { SurvivalMode } from '../src/enums/SurvivalMode';
+import { en as text } from '../src/text_resources/en';
 
 const LITERAL_BYTES = 32;
 
@@ -174,4 +176,13 @@ export function sampleSave({
       ),
     },
   });
+}
+
+export const savePanel = (page: Page) => page.getByRole('group', { name: text.save.title });
+
+export async function openSave(page: Page, buffer: Buffer, button: string = text.save.open) {
+  const asked = page.waitForEvent('filechooser');
+  await savePanel(page).getByRole('button', { name: button }).click();
+  // As on the player's disk: without an ending.
+  await (await asked).setFiles({ name: 'sandbox1', mimeType: '', buffer });
 }

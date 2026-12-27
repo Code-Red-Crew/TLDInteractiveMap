@@ -3,6 +3,7 @@ import { defineConfig, type ViteUserConfig } from 'vitest/config';
 // With the extension: Vite's planned native config loader needs it.
 import { regionData, type DataFolder } from './vite.regionData.ts';
 import { searchPages } from './vite.searchPages.ts';
+import { siteFiles } from './vite.siteFiles.ts';
 
 /** The site with the map data of some folders. The browser tests add their own. */
 export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
@@ -10,7 +11,7 @@ export const siteConfig = (folders: readonly DataFolder[]): ViteUserConfig => ({
   base: process.env.BASE_PATH ?? '/',
   // The browser tests use their own cache, so they can run next to `npm run dev`.
   cacheDir: process.env.CACHE_DIR,
-  plugins: [react(), regionData(folders), searchPages(folders)],
+  plugins: [react(), regionData(folders), searchPages(folders), siteFiles()],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

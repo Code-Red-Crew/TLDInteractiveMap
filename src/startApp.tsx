@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { WelcomeDialog } from './components/app/WelcomeDialog';
 import { regions } from './data/regions';
+import { updateOfflineMaps } from './hooks/useOfflineMaps';
 import { regionPageSearch } from './utils/selection';
 
 /** Apart from `main.tsx`, because all of this reads the texts of the player's language when it is imported. */
@@ -20,4 +21,6 @@ export function startApp(root: HTMLElement) {
       <WelcomeDialog />
     </StrictMode>,
   );
+
+  updateOfflineMaps(regions).catch((error: unknown) => console.error(error));
 }
