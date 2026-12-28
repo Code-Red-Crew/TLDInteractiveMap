@@ -96,8 +96,9 @@ export function prisonWall(list, y0 = 0, high = 7.5) {
           [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
           [0.8, 1.35],
           degrees,
-          [y0, y0 + high],
+          [y0, y0 + high + 0.08],
           PALE,
+          SNOW,
         ),
       ),
     ];
@@ -140,24 +141,6 @@ export function watchTower(
     ...boxAt(c, [roof, roof], degrees, [tall - 2.3, tall], SNOW, SNOW, 0.02),
   ];
 }
-/** The gate house: the wall, a tower where it turns, and a guards' building at its end. */
-export const gatehouse = () => [
-  ...prisonWall([
-    [-35, -8.2],
-    [2.5, -4.6],
-    [15, 6.4],
-  ]),
-  ...watchTower([17.4, 7], 44, { base: 5, roof: 9 }),
-  ...prisonWall([
-    [20, 5],
-    [27, -1],
-  ]),
-  ...boxAt([30.2, -3], [6, 9], 40, [0, 2], DARK),
-  ...boxAt([30.2, -3], [5.6, 8.6], 40, [2, 9.2], 0x45505a),
-  ...strips([30.2, -3], [5.6, 8.6], 40, [2.6, 8.6], 3, 0x2b3139),
-  ...topAt([30.2, -3], [6, 9], 40, 10.2),
-  ...boxAt([26.3, -4.6], [1.4, 1.4], 40, [0.6, 3], 0x5b4437),
-];
 /** A tower on the wall over the mouth of a tunnel. */
 export const tunnelTower = ({ tunnel = true } = {}) => [
   ...prisonWall([
@@ -177,52 +160,6 @@ export const tunnelTower = ({ tunnel = true } = {}) => [
     : []),
   ...onWall(front(-2.9), [-11.4, -9.8], [1.4, 4.9], 0.1, 0x5b4437),
 ];
-/** The main building of the prison, with its three wings, long passages and the boiler house. */
-export function prisonMain() {
-  const stone = 0x3e4754;
-  const pale = 0x545f6c;
-  const roofed = (c, s, deg, y, count, color = stone) => [
-    ...boxAt(c, s, deg, [0, y - 0.5], color),
-    ...(count ? strips(c, s, deg, [y * 0.5, y * 0.76], count) : []),
-    ...topAt(c, s, deg, y),
-  ];
-  return [
-    ...roofed([31.8, 6.6], [31, 8.3], 14, 8.6, 9),
-    ...roofed([28.5, 20], [31, 8.3], 14, 8.6, 9),
-    ...roofed([25.2, 33.4], [31, 8.3], 14, 8.6, 9),
-    ...roofed([6, 16], [15, 32], 14, 9.2, 4),
-    ...roofed([-9.8, 22], [11.5, 15.5], 14, 11.3, 4),
-    ...boxAt([-19.5, 19], [9.5, 17.5], 14, [0, 11], stone),
-    ...topAt([-19.5, 19], [9.5, 17.5], 14, 11.2),
-    ...boxAt([-19.5, 15.5], [8.4, 9], 14, [11.2, 15], 0x2b3038),
-    ...strips([-19.5, 15.5], [8.4, 9], 14, [12.4, 14.2], 3, 0x6f8794),
-    ...topAt([-19.5, 15.5], [9.6, 10.2], 14, 15.6),
-    ...roofed([-5.5, -4.4], [47, 6], 14, 8.2, 14),
-    ...roofed([-38, -16.8], [23, 6], 30, 8.2, 7),
-    ...roofed([-14.5, -16.5], [6.4, 15], 14, 8.2, 2),
-    ...roofed([11.8, -10.5], [5, 16], 14, 8.6, 2),
-    ...roofed([13.5, -29.2], [42, 12.6], 14, 12.2, 9, pale),
-    ...roofed([13.6, -29.5], [11.5, 22], 14, 16.6, 3, pale),
-    ...[
-      [8.6, -38.4],
-      [18.6, -36],
-    ].flatMap(([x, z]) => tube([x, 0, z], [x, 17.8, z], 1.5, 1.3, 8, 0x6b7683, { face: 0x23262b })),
-    ...prisonWall([
-      [37.8, -41],
-      [37.4, -28.5],
-      [43, -28],
-      [48, -34],
-    ]),
-    ...prisonWall([
-      [-49.5, 33.5],
-      [-38.5, 42],
-    ]),
-    ...prisonWall([
-      [-12, -40.5],
-      [-6.5, -38.5],
-    ]),
-  ];
-}
 /** The power plant on its dam: a wall with openings, the hall of the turbines, and channels of concrete. */
 export function powerPlant() {
   const concrete = 0x59625f;
