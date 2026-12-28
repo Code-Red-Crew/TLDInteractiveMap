@@ -61,8 +61,14 @@ export const SHAPE_PICTURE = 88;
 export const NUDGE = { small: 0.1, large: 1 };
 /** Degrees that a key turns a thing. */
 export const TURN_NUDGE = { small: 1, large: 15 };
-/** While Shift is held, a turned thing stops at each of these degrees. */
-export const TURN_SNAP = 15;
+/** Steps to choose from while things snap as they are dragged. */
+export const METRE_STEPS = [0.1, 0.25, 0.5, 1, 2, 5] as const;
+export const DEGREE_STEPS = [5, 15, 30, 45, 90] as const;
+/** Those at the start. What is in a room is smaller, and stands closer together. */
+export const FIRST_STEPS = {
+  region: { metres: 0.5, degrees: 15 },
+  floor: { metres: 0.1, degrees: 15 },
+};
 /** How far from the first one a copy stands, in metres. */
 export const COPY_DISTANCE = 1;
 
@@ -74,17 +80,27 @@ export const HANDLES = {
   dot: 6,
   /** The ring to turn it is at least this large. */
   leastRing: 46,
-  /** Of the handle to lift it over its top. */
-  lift: 34,
-  /** The same for a marker, over its badge. */
-  liftMarker: 62,
+  /** Length of the arrows to move it along one axis. */
+  arrow: 92,
+  /** The arrow can be taken from here on: what is nearer to the middle belongs to all three. */
+  arrowFrom: 0.35,
+  /** An arrow that looks shorter than this points at the eye, and cannot be used. */
+  leastArrow: 26,
+  head: 13,
+  /** The lines of the axes go on this many times as far as the arrows. */
+  axisReach: 9,
   ringPoints: 48,
+  /** Degrees from its front to the handle on the ring, which would be behind an arrow otherwise. */
+  turnAt: 45,
 };
 /** Pixels that a press may move and still be a click. */
 export const PRESS_SLACK = 4;
 
 export const WORKSHOP_COLORS = {
-  handle: '#ffd447',
+  /** The box around the open thing. */
+  box: '#ffd447',
+  /** The ring that turns it: unlike the box and the three arrows. */
+  ring: '#c77dff',
   handleEdge: '#1c1915',
   name: '#8fd3ff',
   stairs: '#c6f08c',

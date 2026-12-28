@@ -1,7 +1,13 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { DRAWING_COLOR_VALUES } from '../../constants/drawings';
 import { MIN_ROUTE_POINTS, ROUTE_DEFAULT_COLOR, ROUTE_WEIGHT } from '../../constants/routes';
-import { COPY_DISTANCE, NUDGE, TRAIL_GLOW, TURN_NUDGE } from '../../constants/workshop';
+import {
+  COPY_DISTANCE,
+  FIRST_STEPS,
+  NUDGE,
+  TRAIL_GLOW,
+  TURN_NUDGE,
+} from '../../constants/workshop';
 import { TRAIL_STYLES } from '../../constants/trails';
 import type { Placement } from '../../data/editsSchema';
 import type { Route } from '../../data/progress';
@@ -32,6 +38,7 @@ import {
   withTrail,
 } from '../../utils/editList';
 import { onLand } from '../../utils/land';
+import type { SnapSteps } from '../../utils/snap';
 import { lineOnLand } from '../../utils/landLines';
 import { turned } from '../../utils/moveShapes';
 import { itemId, placedItems, staleEdits } from '../../utils/placedItems';
@@ -68,6 +75,7 @@ import { MarkerFields } from './MarkerFields';
 import { NewMarkerForm, type MarkerStart } from './NewMarkerForm';
 import { PlacementFields } from './PlacementFields';
 import { RoutePanel } from './RoutePanel';
+import { SnapFields } from './SnapFields';
 import { ShapePalette } from './ShapePalette';
 import { TrailPanel } from './TrailPanel';
 import type { WorkshopState } from './WorkshopEditor';
@@ -113,6 +121,10 @@ export function WorkshopTable({
   const [surface, setSurface] = useState(WorkshopSurface.Ground);
   const [areWallsLow, setWallsLow] = useState(true);
   const { selected: hidden, toggle: toggleHidden } = useToggleSet<EditLayer>([]);
+  const [isSnapping, setSnapping] = useState(true);
+  const [steps, setSteps] = useState<SnapSteps>(
+    floorId === undefined ? FIRST_STEPS.region : FIRST_STEPS.floor,
+  );
   const [selectedId, setSelectedId] = useState<string>();
   const [placing, setPlacing] = useState<Placing>();
   const [openLineId, setOpenLineId] = useState<string>();
@@ -250,6 +262,8 @@ export function WorkshopTable({
       hiddenLayers: hidden,
       wantsSpot,
       areWallsLow,
+      steps,
+      isSnapping,
       surface: settledGround ?? (bare ?? place.surfaces)[surface],
       lines,
     }),
@@ -259,6 +273,8 @@ export function WorkshopTable({
       hidden,
       wantsSpot,
       areWallsLow,
+      steps,
+      isSnapping,
       settledGround,
       bare,
       place,
@@ -685,6 +701,12 @@ export function WorkshopTable({
                 <p>{text.nothingChosen}</p>
               )}
             </section>
+            <SnapFields
+              isOn={isSnapping}
+              steps={steps}
+              onToggle={() => setSnapping(!isSnapping)}
+              onChange={setSteps}
+            />
             <details>
               <summary>{text.addShape}</summary>
               <ShapePalette

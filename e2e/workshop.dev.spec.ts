@@ -6,6 +6,7 @@ import { WorkshopMode } from '../src/enums/WorkshopMode';
 import { en as siteText } from '../src/text_resources/en';
 import { workshopText as text } from '../src/text_resources/workshop';
 import { selectionSearch } from '../src/utils/selection';
+import { choose } from './choose';
 import { expect, test } from './fixtures';
 import { sampleMarker } from './markers';
 
@@ -122,6 +123,60 @@ test('turns, copies and removes a building', async ({ page }) => {
       to: { x: 820, y: 560, height: 23, turn: 25 },
     },
   ]);
+});
+
+test('things snap to a grid while they are dragged, unless that is off', async ({ page }) => {
+  await openWorkshop(page);
+  await find(page, 'Lakeside cabin');
+  for (const layer of [EditLayer.Markers, EditLayer.Names]) {
+    await workshop(page).getByRole('checkbox', { name: text.layers[layer] }).uncheck();
+  }
+  const { x, y } = await middle(page);
+  await page.mouse.click(x, y);
+  // Two metres are four pixels of the sample map.
+  await choose(workshop(page).getByLabel(text.metreSteps), text.metreStep(2));
+  const position = async () =>
+    Number(await chosenField(page, text.x).inputValue()) +
+    Number(await chosenField(page, text.y).inputValue());
+  const before = await position();
+  await drag(page, { x, y }, 70, 40);
+  await expect.poll(position).not.toBe(before);
+  for (const label of [text.x, text.y]) {
+    expect(Number(await chosenField(page, label).inputValue()) % 4).toBe(0);
+  }
+
+  await button(page, text.undo).click();
+  await workshop(page).getByRole('checkbox', { name: text.snap }).uncheck();
+  await drag(page, { x, y }, 70, 40);
+  await expect.poll(position).not.toBe(before);
+  expect((await position()) % 4).not.toBe(0);
+});
+
+test('an arrow moves a thing along its own axis only', async ({ page }) => {
+  await openWorkshop(page);
+  await find(page, deer.name);
+  await button(page, text.goTo).click();
+  const { x, y } = await middle(page);
+  const position = () =>
+    Promise.all(
+      [text.x, text.y, text.height].map(async (label) =>
+        Number(await chosenField(page, label).inputValue()),
+      ),
+    );
+  const start = await position();
+  // The arrows begin at the marker, in the middle: X goes to the right, Y down and Z up.
+  await drag(page, { x: x + 70, y }, 80, 30);
+  const [east = 0, ...others] = await position();
+  expect(east).toBeGreaterThan(start[0] ?? 0);
+  expect(others).toEqual(start.slice(1));
+
+  await drag(page, { x: x + 80, y: y - 60 }, 0, 0);
+  await button(page, text.undo).click();
+  await find(page, deer.name);
+  await drag(page, { x, y: y - 65 }, 30, -40);
+  const [sameX, sameY, height = 0] = await position();
+  expect([sameX, sameY]).toEqual(start.slice(0, 2));
+  expect(height).toBeGreaterThan(start[2] ?? 0);
 });
 
 test('puts a new marker where the map is pressed', async ({ page }) => {

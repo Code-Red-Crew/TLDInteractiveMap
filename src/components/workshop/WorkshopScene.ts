@@ -1,12 +1,14 @@
 import { MAX_PIXEL_RATIO } from '../../constants/terrain';
 import { WallView } from '../../enums/WallView';
-import { HANDLES, PRESS_SLACK, TURN_SNAP } from '../../constants/workshop';
+import { HANDLES, PRESS_SLACK } from '../../constants/workshop';
 import type { Placement } from '../../data/editsSchema';
+import { Axis } from '../../enums/Axis';
 import { EditLayer } from '../../enums/EditLayer';
 import { IconSize } from '../../enums/IconSize';
 import type { Point, Size } from '../../types/geometry';
 import type { Position3 } from '../../types/space';
 import type { Workplace, WorkshopObject } from '../../types/workshop';
+import { metresAlong } from '../../utils/axes';
 import { joined } from '../../utils/applyEdits';
 import { drawnMarkers } from '../../utils/drawnMarkers';
 import { forestOf } from '../../utils/forest';
@@ -14,6 +16,7 @@ import { carriedTo, onLand } from '../../utils/land';
 import { focalLength, landUnder, levelUnder, projection } from '../../utils/orbitView';
 import { addParts } from '../../utils/partShapes';
 import { boxOf, distanceToBox, firstHit, shapeList, type ShapeList } from '../../utils/shapeList';
+import { snapTo, type SnapSteps } from '../../utils/snap';
 import { ShapeMesh } from '../../utils/shapeMesh';
 import { OrbitControls } from '../terrain/OrbitControls';
 import { TerrainOverlay, type LandLine } from '../terrain/TerrainOverlay';
@@ -53,6 +56,9 @@ export interface WorkshopContent {
   /** The next press names a spot instead of choosing something. */
   wantsSpot: boolean;
   areWallsLow: boolean;
+  steps: SnapSteps;
+  /** Things snap to the steps. While Shift is held it is the other way round. */
+  isSnapping: boolean;
   /** What lies on the ground. */
   surface: TexImageSource;
   lines: readonly LandLine[];
@@ -65,6 +71,8 @@ interface Drag {
   start: Point;
   /** The point that the object was taken at, from the spot that it stands on. */
   held: Position3;
+  /** Where its arrows began. */
+  middle: Position3;
   /** Of the pointer around the object, at the start. */
   angle: number;
   hasMoved: boolean;
@@ -116,6 +124,8 @@ export class WorkshopScene {
   private changed = noShapes;
   private held = noShapes;
   private drag: Drag | undefined;
+  /** Of the open object, under the pointer. */
+  private hoveredGrip: Grip | undefined;
 
   constructor(place: Workplace) {
     this.place = place;
@@ -372,12 +382,22 @@ export class WorkshopScene {
     const selected = this.selected();
     if (!selected || selected.isFixed || !this.isShown(selected)) return undefined;
     const placement = this.placementOf(selected);
+    const spot = this.spotOf(placement);
+    const box = this.held.ranges.get(selected.id)?.box;
     return {
-      spot: this.spotOf(placement),
+      spot,
+      middle: box
+        ? {
+            x: (box.low.x + box.high.x) / 2,
+            y: (box.low.y + box.high.y) / 2,
+            z: (box.low.z + box.high.z) / 2,
+          }
+        : spot,
       turn: placement.turn ?? 0,
-      box: this.held.ranges.get(selected.id)?.box,
+      box,
       canTurn: selected.abilities.turn,
-      canLift: selected.abilities.lift,
+      // The points of lines are dots close together, which arrows would cover.
+      axes: selected.layer ? [Axis.X, Axis.Y, ...(selected.abilities.lift ? [Axis.Z] : [])] : [],
     };
   }
 
@@ -415,7 +435,14 @@ export class WorkshopScene {
       paintDot(context, at, object.dot ?? '', isOpen ? HANDLES.dot * 1.5 : HANDLES.dot);
     }
     const held = this.heldNow();
-    if (held) paintHandles(context, held, handlesOf(held, place, focalLength(screen)), place);
+    if (held)
+      paintHandles(
+        context,
+        held,
+        handlesOf(held, place, focalLength(screen)),
+        place,
+        this.drag?.grip ?? this.hoveredGrip,
+      );
   }
 
   private dots(place: ReturnType<typeof projection>['place']) {
@@ -558,7 +585,12 @@ export class WorkshopScene {
     const dot = point && this.dotAt(stage, point);
     if (stage.overlay.setHovered(point)) this.redraw();
     const name = dot?.name ?? stage.overlay.hoveredName();
-    stage.host.classList.toggle('is-over-marker', name !== undefined || !!this.gripAt(point));
+    const grip = this.gripAt(point)?.grip;
+    if (grip !== this.hoveredGrip) {
+      this.hoveredGrip = grip;
+      this.redraw();
+    }
+    stage.host.classList.toggle('is-over-marker', name !== undefined || grip !== undefined);
     if (name === undefined) stage.host.removeAttribute('title');
     else stage.host.title = name;
   };
@@ -570,18 +602,21 @@ export class WorkshopScene {
     const screen = this.screen(stage);
     const { place } = projection(stage.controls.current(), screen);
     const [held, selected] = [this.heldNow(), this.selected()];
+    const isMarker =
+      selected !== undefined && stage.overlay.markerAt(point)?.marker.id === selected.id;
+    // The arrow for the height goes through the badge, by which a marker is moved.
+    if (held && selected && isMarker) return { grip: 'move', object: selected };
     const grip = held && handleAt(handlesOf(held, place, focalLength(screen)), point);
     if (grip && selected) return { grip, object: selected };
     const dot = this.dotAt(stage, point);
     if (dot) return { grip: 'move', object: dot };
     if (!held || !selected) return undefined;
-    const isMarker = stage.overlay.markerAt(point)?.marker.id === selected.id;
     const isShape =
       firstHit(this.held, this.ray(stage, point), {
         isLeftOut: () => false,
         areWallsLow: content.areWallsLow,
       }) !== undefined;
-    return isMarker || isShape ? { grip: 'move', object: selected } : undefined;
+    return isShape ? { grip: 'move', object: selected } : undefined;
   }
 
   private pointOf({ clientX, clientY }: MouseEvent, { host }: Stage): Point {
@@ -628,6 +663,7 @@ export class WorkshopScene {
       pointerId: event.pointerId,
       start,
       held: { x: grabbed.x - spot.x, y: grabbed.y - spot.y, z: grabbed.z - spot.z },
+      middle: this.heldNow()?.middle ?? spot,
       angle: Math.atan2(under.z - spot.z, under.x - spot.x),
       hasMoved: false,
       placement,
@@ -655,28 +691,25 @@ export class WorkshopScene {
 
   private draggedTo(
     stage: Stage,
-    { grip, object: { placement }, start, held, angle }: Drag,
+    { grip, object: { placement, layer }, start, held, middle, angle }: Drag,
     point: Point,
-    isSnapped: boolean,
+    isShifted: boolean,
   ): Placement | undefined {
     const { land } = this.place;
+    const { content } = this;
+    const steps = content && content.isSnapping !== isShifted ? content.steps : undefined;
     const spot = this.spotOf(placement);
-    if (grip === 'lift') {
-      const screen = this.screen(stage);
-      const view = stage.controls.current();
-      const at = projection(view, screen).place(spot);
-      if (!at) return undefined;
-      // Seen from above, a metre of height is short on the screen.
-      const upright = Math.max(Math.cos((view.tilt * Math.PI) / 180), 0.25);
-      const metres = ((start.y - point.y) * at.away) / (focalLength(screen) * upright);
-      return { ...placement, height: spot.y + metres };
+    if (grip === Axis.X || grip === Axis.Y || grip === Axis.Z) {
+      const [was, now] = [start, point].map((at) => metresAlong(this.ray(stage, at), middle, grip));
+      if (was === undefined || now === undefined) return undefined;
+      return this.movedAlong(placement, grip, now - was, steps);
     }
     if (grip === 'turn') {
       const under = this.levelAt(stage, point, spot.y);
       if (!under) return undefined;
       const now = Math.atan2(under.z - spot.z, under.x - spot.x);
       const turn = (placement.turn ?? 0) + ((now - angle) * 180) / Math.PI;
-      return { ...placement, turn: isSnapped ? Math.round(turn / TURN_SNAP) * TURN_SNAP : turn };
+      return { ...placement, turn: steps ? snapTo(turn, steps.degrees) : turn };
     }
     const { from, direction } = this.ray(stage, point);
     const to = carriedTo(
@@ -686,6 +719,13 @@ export class WorkshopScene {
       { held, lift: spot.y - onLand(land, placement).y },
       4 * Math.max(land.width, land.depth),
     );
+    // The points of a line go where they are wanted: a grid would make corners.
+    if (to && steps && layer) {
+      return this.onGround(placement, {
+        x: snapTo(to.x, steps.metres) / land.metresPerPixel,
+        y: snapTo(to.z, steps.metres) / land.metresPerPixel,
+      });
+    }
     return (
       to && {
         ...placement,
@@ -694,6 +734,23 @@ export class WorkshopScene {
         ...(placement.height !== undefined && { height: to.y }),
       }
     );
+  }
+
+  /** The placement so many metres further along one axis. Its other two coordinates stay as they are. */
+  private movedAlong(
+    placement: Placement,
+    axis: Axis,
+    metres: number,
+    steps: SnapSteps | undefined,
+  ): Placement {
+    const { metresPerPixel } = this.place.land;
+    // The height snaps from where it was: the ground is not on a grid.
+    if (axis === Axis.Z) {
+      const by = steps ? snapTo(metres, steps.metres) : metres;
+      return { ...placement, height: this.spotOf(placement).y + by };
+    }
+    const to = placement[axis] * metresPerPixel + metres;
+    return { ...placement, [axis]: (steps ? snapTo(to, steps.metres) : to) / metresPerPixel };
   }
 
   /** The placement at another spot, as high over the ground as before. */
