@@ -3,7 +3,8 @@ import type { Plugin } from 'vite';
 import { LEGAL_PATH } from './src/constants/url.ts';
 import { legalPage } from './src/utils/legalPage.ts';
 import { regionPage, sitemap, withSiteSummary } from './src/utils/searchPages.ts';
-import { readRegions, type DataFolder } from './vite.regionData.ts';
+import type { DataFolder } from './vite.edits.ts';
+import { readRegions } from './vite.regionData.ts';
 
 /**
  * Gives every region a page of its own for search engines, lists the pages in `sitemap.xml`, and adds the

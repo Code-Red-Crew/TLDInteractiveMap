@@ -52,6 +52,7 @@ export class OrbitControls {
   private readonly element: HTMLElement;
   private readonly land: Land;
   private readonly handlers: OrbitHandlers;
+  private readonly listening = new AbortController();
   private readonly pointers = new Map<number, Point>();
   private view: OrbitView | undefined;
   private goal: OrbitView | undefined;
@@ -71,19 +72,21 @@ export class OrbitControls {
     this.element = element;
     this.land = land;
     this.handlers = handlers;
-    element.addEventListener('pointerdown', this.handleDown);
-    element.addEventListener('pointermove', this.handleMove);
-    element.addEventListener('pointerup', this.handleUp);
-    element.addEventListener('pointercancel', this.handleUp);
-    element.addEventListener('pointerleave', this.handleLeave);
-    element.addEventListener('wheel', this.handleWheel, { passive: false });
-    element.addEventListener('dblclick', this.handleDoubleClick);
-    element.addEventListener('contextmenu', this.handleMenu);
-    element.addEventListener('keydown', this.handleKey);
+    const { signal } = this.listening;
+    element.addEventListener('pointerdown', this.handleDown, { signal });
+    element.addEventListener('pointermove', this.handleMove, { signal });
+    element.addEventListener('pointerup', this.handleUp, { signal });
+    element.addEventListener('pointercancel', this.handleUp, { signal });
+    element.addEventListener('pointerleave', this.handleLeave, { signal });
+    element.addEventListener('wheel', this.handleWheel, { passive: false, signal });
+    element.addEventListener('dblclick', this.handleDoubleClick, { signal });
+    element.addEventListener('contextmenu', this.handleMenu, { signal });
+    element.addEventListener('keydown', this.handleKey, { signal });
   }
 
-  /** The element goes away with its listeners. */
+  /** The element may stay on the page and get other controls. */
   dispose() {
+    this.listening.abort();
     cancelAnimationFrame(this.frame);
   }
 

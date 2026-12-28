@@ -101,10 +101,8 @@ import type { SearchResult } from '../../utils/searchMap';
 import { findSelection } from '../../utils/selection';
 
 // Developers only: the live site is built without this code.
-const PlacementTool = import.meta.env.DEV
-  ? lazy(async () => ({
-      default: (await import('../placement/PlacementTool')).PlacementTool,
-    }))
+const Workshop = import.meta.env.DEV
+  ? lazy(async () => ({ default: (await import('../workshop/Workshop')).Workshop }))
   : null;
 
 // Only for players who open it.
@@ -682,11 +680,6 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         />
         {/* While drawing, a tap in its corner would leave the map and lose the drawing. */}
         {!isPicking && worldButton}
-        {PlacementTool && (
-          <Suspense>
-            <PlacementTool region={region} />
-          </Suspense>
-        )}
       </MapView>
       {terrain && (
         <Suspense>
@@ -873,6 +866,30 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         onClose={() => setRunsOpen(false)}
       />
       <SaveRunDialog question={gameSave.question} onClose={gameSave.dismissQuestion} />
+      {Workshop && (
+        <Suspense>
+          <Workshop
+            region={summary}
+            inside={
+              inside && {
+                interiorId: inside.interior.id,
+                floorId: inside.floor.id,
+                name: inside.building.name,
+              }
+            }
+            routeStore={{
+              routes,
+              save: (route) =>
+                progress.saveRoute(
+                  region.id,
+                  route,
+                  ownRoutes.isShared(progress.progress, region.id, route.id),
+                ),
+              remove: (routeId) => progress.deleteRoute(region.id, routeId),
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

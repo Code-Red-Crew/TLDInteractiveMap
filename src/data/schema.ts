@@ -130,6 +130,9 @@ export const markerSchema = z.strictObject({
   y: z.number().nonnegative(),
 });
 
+/** What a marker says, without its id and where it is. Reads that out of a whole marker. */
+export const markerDataSchema = markerSchema.omit({ id: true, x: true, y: true }).strip();
+
 /** The name of a place, written on the map around this point. */
 const placeSchema = pointSchema.extend({ name: z.string().min(1) });
 

@@ -3,11 +3,15 @@ import type { Circle, Point } from '../types/geometry';
 import type { Land, Position3 } from '../types/space';
 import { onLand } from './land';
 
-/** A line of the map laid over the hills: with a point every few metres, a little over the land. */
-export function lineOnLand(points: readonly Point[], land: Land): Position3[] {
+/** A line of the map laid over the hills: with a point every few metres, a little over the land unless told otherwise. */
+export function lineOnLand(
+  points: readonly Point[],
+  land: Land,
+  clearance = LINE_CLEARANCE,
+): Position3[] {
   const lifted = (point: Point) => {
     const position = onLand(land, point);
-    return { ...position, y: position.y + LINE_CLEARANCE };
+    return { ...position, y: position.y + clearance };
   };
   return points.flatMap((point, index) => {
     const next = points[index + 1];

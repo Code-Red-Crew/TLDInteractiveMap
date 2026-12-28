@@ -10,13 +10,20 @@ import type { Marker, Region } from './src/data/schema.ts';
 import type { IndexedMarker, SearchIndex } from './src/data/searchIndex.ts';
 import { interiorIdsOf, regionFiles } from './src/utils/regionFiles.ts';
 import { allTileSrcs } from './src/utils/tiles.ts';
-
-export interface DataFolder {
-  /** Has the folders `regions`, `interiors` and `saveLinks` with the JSON files, `loot.json` and `itemNames.json`. */
-  data: string;
-  /** Has the images that they name. */
-  images: string;
-}
+import {
+  editedRoomsFile,
+  editedTerrainFile,
+  editedTrailFiles,
+  editsPath,
+  exportedPath,
+  hasOldPictures,
+  readInterior,
+  readRegion,
+  readStaleEdits,
+  siteEdits,
+  type DataFolder,
+  type EditedKind,
+} from './vite.edits.ts';
 
 interface BuiltRegion {
   summary: RegionSummary;
@@ -27,8 +34,11 @@ interface BuiltRegion {
   region: Region;
   interiors: Interior[];
   loot: LootLists;
+  /** Files of public/ that are not as they were exported, by their paths. */
+  editedFiles: ReadonlyMap<string, Buffer | string>;
 }
 
+const contentTypes = { '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 const VIRTUAL_REGIONS = 'virtual:regions';
 const VIRTUAL_SEARCH_INDEX = 'virtual:search-index';
 const VERSION_LENGTH = 10;
@@ -46,12 +56,14 @@ export const readRegions = (folders: readonly DataFolder[]) =>
     .flatMap((folder) =>
       readdirSync(`${folder.data}/regions`)
         .filter((file) => file.endsWith('.json'))
-        .map((file) => {
-          const region: Region = JSON.parse(readFileSync(`${folder.data}/regions/${file}`, 'utf8'));
-          return { folder, region };
-        }),
+        .map((file) => ({ folder, region: readRegion(folder, file.slice(0, -'.json'.length)) })),
     )
     .sort((a, b) => a.region.name.localeCompare(b.region.name));
+
+const editFiles = ({ data }: DataFolder, kind: EditedKind): string[] => {
+  const folder = `${data}/edits/${kind}`;
+  return existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith('.json')) : [];
+};
 
 const readLoot = ({ data }: DataFolder): LootLists =>
   JSON.parse(readFileSync(`${data}/loot.json`, 'utf8'));
@@ -91,12 +103,22 @@ function usedLoot(
 function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): BuiltRegion {
   const { data, images } = folder;
   const interiorIds = new Set(region.markers.flatMap(interiorIdsOf));
-  const interiors = [...interiorIds].map((id): Interior =>
-    JSON.parse(readFileSync(`${data}/interiors/${id}.json`, 'utf8')),
+  const interiors = [...interiorIds].map((id) => readInterior(folder, id));
+  const editedFiles = new Map(
+    [
+      ...editedTrailFiles(folder, region.id),
+      editedTerrainFile(folder, region.id),
+      ...interiors.map(({ id }) => editedRoomsFile(folder, id)),
+    ]
+      .filter((file) => file !== undefined)
+      .map(({ src, content }) => [src, content]),
   );
 
   const contents = new Map(
-    regionFiles(region.image, interiors).map((src) => [src, readFileSync(`${images}/${src}`)]),
+    regionFiles(region.image, interiors).map((src): [string, Buffer | string] => [
+      src,
+      editedFiles.get(src) ?? readFileSync(`${images}/${src}`),
+    ]),
   );
   // A changed file gets a new address, so an old stored copy is never mistaken for it.
   const versioned = (src: string, files = [src]) =>
@@ -151,6 +173,7 @@ function buildRegion(folder: DataFolder, region: Region, allLoot: LootLists): Bu
     region,
     interiors,
     loot,
+    editedFiles,
   };
 }
 
@@ -222,6 +245,27 @@ export function regionData(folders: readonly DataFolder[]): Plugin {
     [`\0${VIRTUAL_SEARCH_INDEX}`]: () => searchIndex(build()),
   };
 
+  /** The file of public/ that an address names, when it is not as it was exported. */
+  const editedFile = (address: string): Buffer | string | undefined => {
+    const [, src, mapId] =
+      /^\/(maps\/([a-z0-9-]+)(?:\/[a-z0-9_]+)?\.(?:svg|webp))(?:\?|$)/.exec(address) ?? [];
+    if (src && mapId) {
+      return folders
+        .filter((folder) => existsSync(exportedPath(folder, 'regions', mapId)))
+        .flatMap((folder) => editedTrailFiles(folder, mapId))
+        .find((file) => file.src === src)?.content;
+    }
+    const [, id] = /^\/maps\/([a-z0-9-]+)\/terrain\.json(?:\?|$)/.exec(address) ?? [];
+    const [, interiorId] = /^\/interiors\/([a-z0-9-]+)\/rooms\.json(?:\?|$)/.exec(address) ?? [];
+    for (const folder of folders) {
+      const file =
+        (id && editedTerrainFile(folder, id)) ||
+        (interiorId && editedRoomsFile(folder, interiorId));
+      if (file) return file.content;
+    }
+    return undefined;
+  };
+
   return {
     name: 'region-data',
     resolveId: (id) =>
@@ -242,8 +286,35 @@ export function regionData(folders: readonly DataFolder[]): Plugin {
       // Browsers read a long JSON text faster than the same data as code.
       return `export default JSON.parse(${JSON.stringify(JSON.stringify(content()))});`;
     },
+    buildStart() {
+      // The development server goes on: the workshop shows these edits, and removes them.
+      if (this.meta.watchMode) return;
+      for (const folder of folders) {
+        for (const kind of Object.values(siteEdits.EditedFile)) {
+          for (const file of editFiles(folder, kind)) {
+            const id = file.slice(0, -'.json'.length);
+            if (kind === 'regions' && hasOldPictures(folder, id)) {
+              this.error(
+                `The pictures of ${id} are not drawn from its present map and trails. Open the workshop there, go to "Trails" and save them again.`,
+              );
+            }
+            const stale = readStaleEdits(folder, kind, id).map(
+              ({ layer, item }) => `${layer} ${item}`,
+            );
+            if (stale.length === 0) continue;
+            this.error(
+              `${editsPath(folder, kind, id)} changes what is not in the map any more: ${stale.join('; ')}. Open the workshop there and remove these edits.`,
+            );
+          }
+        }
+      }
+    },
     generateBundle() {
-      for (const { region, json, saveLinks } of build()) {
+      for (const { region, json, saveLinks, editedFiles } of build()) {
+        // They take the place of the files that are copied from public/.
+        for (const [fileName, source] of editedFiles) {
+          this.emitFile({ type: 'asset', fileName, source });
+        }
         this.emitFile({ type: 'asset', fileName: `data/${region.id}.json`, source: json });
         if (saveLinks !== undefined) {
           const fileName = `data/${region.id}${SAVE_LINKS_ENDING}`;
@@ -252,7 +323,24 @@ export function regionData(folders: readonly DataFolder[]): Plugin {
       }
     },
     configureServer(server) {
+      // Not a reload: the workshop is still open when it has saved.
+      server.watcher.on('all', (_, file) => {
+        if (!/[\\/]edits[\\/](regions|interiors)[\\/]/.test(file)) return;
+        for (const id of Object.keys(modules)) {
+          const module = server.moduleGraph.getModuleById(id);
+          if (module) server.moduleGraph.invalidateModule(module);
+        }
+      });
       server.middlewares.use((request, response, next) => {
+        const edited = editedFile(request.url ?? '');
+        if (edited !== undefined) {
+          const type = Object.entries(contentTypes).find(([ending]) =>
+            request.url?.split('?')[0]?.endsWith(ending),
+          )?.[1];
+          response.setHeader('Content-Type', type ?? 'application/json');
+          response.end(edited);
+          return;
+        }
         const [, id, ending] =
           /^\/data\/([a-z0-9-]+)(\.save)?\.json(?:\?|$)/.exec(request.url ?? '') ?? [];
         const [built] = id ? build(id) : [];

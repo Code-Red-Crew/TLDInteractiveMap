@@ -22,6 +22,7 @@ interface RoomViewProps extends Omit<
   | 'leave'
   | 'places'
   | 'heights'
+  | 'tools'
   | 'shownPlace'
   | 'isCovered'
   | 'children'
@@ -51,7 +52,6 @@ export function RoomView({
   pixelsPerMetre,
   stairs,
   walls = WallView.Auto,
-  settings,
   onChangeWalls,
   onLeave,
   ...view
@@ -81,17 +81,14 @@ export function RoomView({
       places={stairs}
       heights={heights}
       walls={walls}
-      settings={
-        <>
-          {settings}
-          {hasWalls && (
-            <IconButton
-              label={text.terrain.walls[walls]}
-              path={WALL_ICONS[walls]}
-              onClick={() => onChangeWalls(nextWalls)}
-            />
-          )}
-        </>
+      tools={
+        hasWalls && (
+          <IconButton
+            label={text.terrain.walls[walls]}
+            path={WALL_ICONS[walls]}
+            onClick={() => onChangeWalls(nextWalls)}
+          />
+        )
       }
       shownPlace={undefined}
       lines={[]}

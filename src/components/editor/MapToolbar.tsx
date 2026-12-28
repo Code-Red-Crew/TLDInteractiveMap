@@ -73,10 +73,17 @@ export function MapToolbar({ editor, onChange, onOpenTerrain, settings }: MapToo
   return (
     <MapPanel className="map-tools">
       {settings}
+      {onOpenTerrain && (
+        <IconButton
+          label={text.terrain.open}
+          path={TOOL_ICONS.terrain}
+          isPrimary
+          onClick={onOpenTerrain}
+        />
+      )}
       <IconButton
         label={text.editor.add}
         path={TOOL_ICONS.addMarker}
-        isPrimary
         onClick={() => onChange({ kind: EditorKind.PickingSpot })}
       />
       <IconButton
@@ -91,9 +98,6 @@ export function MapToolbar({ editor, onChange, onOpenTerrain, settings }: MapToo
         isDashed
         onClick={() => onChange({ kind: EditorKind.DrawingArea })}
       />
-      {onOpenTerrain && (
-        <IconButton label={text.terrain.open} path={TOOL_ICONS.terrain} onClick={onOpenTerrain} />
-      )}
     </MapPanel>
   );
 }

@@ -238,7 +238,7 @@ A large map can also have `image.tiles`, a square grid of SVG files shown when z
 
 The build also gives every region a page of its own, such as `mystery-lake/`, with a title and description for search engines, and lists the pages and map images in `sitemap.xml`. New regions are added by themselves. The code is in `vite.searchPages.ts` and the text in `src/text_resources/pages.ts`. After each deployment the pages are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/); `public/indexnow.txt` is its public key. Google does not use it.
 
-To add markers by hand to a new region, use the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
+To correct a map or the inside of a building, use the workshop. Run `npm run dev`, open the map or floor and choose "Open workshop". Markers can be created at a spot or at exact X, Y and Z, changed and deleted. Buildings, things, walls and trees can be moved, turned, copied, added and removed, and the points of your own routes can be edited. "Trails" changes the dashed trails that are drawn into the map. "Save" writes the corrections to `src/data/edits/`, with the pictures of a map whose trails were changed. They are kept apart from the exported files and applied to them when the site is built. The build stops when a correction no longer fits anything, or when a map was exported again after its trails were changed; then open the workshop there and save. The workshop is not part of the live site.
 
 If a marker exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
 

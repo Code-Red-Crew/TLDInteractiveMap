@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { heightAt, hitLand, isInSight, onLand, readLand } from './land';
+import { carriedTo, heightAt, hitLand, isInSight, onLand, readLand } from './land';
 
 /** Flat at 10 m, with a ridge of 60 m from north to south in the middle, and no land in the south-east corner. */
 const land = readLand(
@@ -54,4 +54,32 @@ test('a ridge hides what lies behind it, but not from above', () => {
   expect(isInSight(land, { x: 10, y: 20, z: 20 }, behind)).toBe(false);
   expect(isInSight(land, { x: 10, y: 300, z: 20 }, behind)).toBe(true);
   expect(isInSight(land, { x: 10, y: 20, z: 20 }, { x: 45, y: 12, z: 20 })).toBe(true);
+});
+
+describe('carriedTo', () => {
+  const down = { x: 0, y: -1, z: 0 };
+
+  test('keeps its height over the land, up the ridge too', () => {
+    const carry = (x: number) =>
+      carriedTo(land, { x, y: 200, z: 25 }, down, { held: { x: 0, y: 0, z: 0 }, lift: 3 }, 400);
+    expect(carry(20)).toEqual({ x: 20, y: 13, z: 25 });
+    expect(carry(100)).toEqual({ x: 100, y: 63, z: 25 });
+  });
+
+  test('the point that it was taken at stays under the pointer', () => {
+    // Taken at its roof, five metres up and two to the east, and looked at from the west.
+    const from = { x: 0, y: 40, z: 25 };
+    const direction = { x: 0.8, y: -0.6, z: 0 };
+    const held = { x: 2, y: 5, z: 0 };
+    const spot = carriedTo(land, from, direction, { held, lift: 0 }, 400);
+    expect(spot?.y).toBe(10);
+    const along = ((spot?.x ?? 0) + held.x) / direction.x;
+    expect(from.y + direction.y * along).toBeCloseTo(10 + held.y, 1);
+  });
+
+  test('is nowhere when the pointer is over the sky', () => {
+    const up = { x: 0.8, y: 0.6, z: 0 };
+    const held = { x: 0, y: 0, z: 0 };
+    expect(carriedTo(land, { x: 0, y: 40, z: 25 }, up, { held, lift: 0 }, 400)).toBeUndefined();
+  });
 });

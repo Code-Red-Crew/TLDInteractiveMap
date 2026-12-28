@@ -138,3 +138,39 @@ export function isInSight(land: Land, eye: Position3, spot: Position3): boolean 
   }
   return true;
 }
+
+/**
+ * Where something stands when the point that it was taken at is under a ray, and it stays as high over the land as
+ * before. `held` is that point from the spot that it stands on; `lift` is how high that spot is over the land.
+ * Undefined when the ray goes past it.
+ */
+export function carriedTo(
+  land: Land,
+  from: Position3,
+  direction: Position3,
+  { held, lift }: { held: Position3; lift: number },
+  reach: number,
+): Position3 | undefined {
+  const at = (distance: number): Position3 => ({
+    x: from.x + direction.x * distance - held.x,
+    y: from.y + direction.y * distance - held.y,
+    z: from.z + direction.z * distance - held.z,
+  });
+  const isUnder = ({ x, y, z }: Position3) => y <= groundAt(land, x, z) + lift;
+  const isOnMap = ({ x, z }: Position3) => x >= 0 && z >= 0 && x <= land.width && z <= land.depth;
+
+  const step = Math.min(land.stepX, land.stepZ) / 2;
+  for (let distance = 0; distance <= reach; distance += step) {
+    const spot = at(distance);
+    if (!isOnMap(spot) || !isUnder(spot)) continue;
+    let [over, under] = [Math.max(distance - step, 0), distance];
+    for (let halving = 0; halving < 12; halving++) {
+      const middle = (over + under) / 2;
+      if (isUnder(at(middle))) under = middle;
+      else over = middle;
+    }
+    const { x, z } = at(under);
+    return { x, y: groundAt(land, x, z) + lift, z };
+  }
+  return undefined;
+}

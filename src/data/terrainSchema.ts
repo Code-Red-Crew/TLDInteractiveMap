@@ -330,6 +330,7 @@ export type TerrainBands = z.infer<typeof bandsSchema>;
 export type TerrainRound = z.infer<typeof roundSchema>;
 export type TerrainModel = z.infer<typeof modelSchema>;
 export type TerrainThing = z.infer<typeof thingSchema>;
+export type TerrainLoot = z.infer<typeof lootSchema>;
 export type TerrainRope = z.infer<typeof ropeSchema>;
 export type TerrainState = z.infer<typeof stateSchema>;
 export type TerrainBurnable = z.infer<typeof burnableSchema>;

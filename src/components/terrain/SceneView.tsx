@@ -55,6 +55,8 @@ export interface SceneViewProps {
   leave: { label: string; onLeave: () => void };
   /** The button with the settings of the map. */
   settings: ReactNode;
+  /** More buttons, after the one that leaves. */
+  tools?: ReactNode;
   /** Something lies over the whole map: it cannot be used or focused. */
   isCovered: boolean;
   /** The card of the open marker. */
@@ -89,6 +91,7 @@ export function SceneView({
   onCloseMarker,
   leave,
   settings,
+  tools,
   isCovered,
   card,
   children,
@@ -177,6 +180,7 @@ export function SceneView({
           isPrimary
           onClick={leave.onLeave}
         />
+        {tools}
         <IconButton
           label={text.terrain.topView}
           path={TOOL_ICONS.topView}

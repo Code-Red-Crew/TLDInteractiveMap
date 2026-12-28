@@ -28,14 +28,14 @@ import { roomOf, treeTiles } from '../../utils/treeTiles';
 const numberBytes = Float32Array.BYTES_PER_ELEMENT;
 
 /** What a part needs to know of a view to leave out what nobody would see. */
-interface Sight {
+export interface Sight {
   matrix: Matrix;
   eye: Position3;
   /** Pixels for a metre that is one metre away. */
   focal: number;
 }
 
-interface Part {
+export interface Part {
   program: WebGLProgram;
   /** Draws with the program, which is in use and knows the view. */
   draw: (sight: Sight) => void;
@@ -45,17 +45,20 @@ interface Part {
 const pixelsAt = (box: Box3, { matrix, eye, focal }: Sight) =>
   isInPicture(box, matrix) ? focal / Math.max(distanceTo(box, eye), 1) : undefined;
 
-/** Draws the land, the shapes on it and its trees with WebGL. It knows nothing about markers or the player. */
+/**
+ * Draws the land, the shapes on it and its trees with WebGL. It knows nothing about markers or the player. What is
+ * `protected` is for the workshop, which changes the shapes while they are shown.
+ */
 export class TerrainRenderer {
-  private readonly gl: WebGL2RenderingContext;
+  protected readonly gl: WebGL2RenderingContext;
   private readonly land: Land;
   private readonly hasHaze: boolean;
-  private readonly parts: readonly Part[];
+  protected parts: readonly Part[];
   /** Which state of each place in `states` is there. */
   private shown: readonly number[] = [];
   private hasTrees = true;
   private walls = WallView.Full;
-  private readonly surface: WebGLTexture;
+  protected surface: WebGLTexture;
 
   /** Throws when the browser has no WebGL 2, or the graphics card refuses. */
   constructor(
@@ -158,7 +161,7 @@ export class TerrainRenderer {
     this.gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 
-  private surfaceOf(picture: TexImageSource): WebGLTexture {
+  protected surfaceOf(picture: TexImageSource): WebGLTexture {
     const { gl } = this;
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -210,9 +213,10 @@ export class TerrainRenderer {
   }
 
   /** Copies a list to the graphics card and says which numbers of it belong to which input of the program. */
-  private inputs(list: Float32Array, sizes: readonly number[]) {
+  protected inputs(list: Float32Array, sizes: readonly number[]): WebGLBuffer {
     const { gl } = this;
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, list, gl.STATIC_DRAW);
     const stride = sizes.reduce((sum, size) => sum + size, 0) * numberBytes;
     let offset = 0;
@@ -221,6 +225,7 @@ export class TerrainRenderer {
       gl.vertexAttribPointer(index, size, gl.FLOAT, false, stride, offset);
       offset += size * numberBytes;
     });
+    return buffer;
   }
 
   private landPart(program: WebGLProgram): Part {
@@ -266,7 +271,7 @@ export class TerrainRenderer {
     };
   }
 
-  private treePart(program: WebGLProgram, kind: TreeKind): Part {
+  protected treePart(program: WebGLProgram, kind: TreeKind): Part {
     const { gl } = this;
     const shapes = [kind.near(), kind.far()] as const;
     const { places, tiles } = treeTiles(kind.places, roomOf(shapes[0]));

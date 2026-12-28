@@ -1526,24 +1526,6 @@ dialog h2 {
   padding-right: 0.5rem;
 }
 
-.map-panel {
-  position: absolute;
-  top: var(--map-gap);
-  /* Beside the tool buttons. */
-  right: calc(var(--control) + 2 * var(--map-gap));
-  z-index: 1000;
-  box-sizing: border-box;
-  width: min(18rem, 100% - var(--control) - 3 * var(--map-gap));
-  max-height: calc(100% - 1.5rem);
-  padding: 0.75rem;
-  overflow-y: auto;
-  background: var(--ink);
-  box-shadow: var(--hard-shadow);
-  color: var(--text);
-  font: 0.9rem var(--font-body);
-  cursor: auto;
-}
-
 /* Difficulty, as tabs along the top of the map. */
 .mode-tabs {
   position: absolute;
@@ -1828,27 +1810,6 @@ dialog h2 {
   color: var(--text);
   font: 0.9rem var(--font-body);
   cursor: auto;
-}
-
-.placement-form {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-
-.placement-form p {
-  margin: 0;
-}
-
-.placement-form pre {
-  margin: 0;
-  overflow-x: auto;
-  user-select: text;
-}
-
-.problems {
-  margin: 0;
-  padding-left: 1.25rem;
 }
 
 /* The visible area of the map. */
@@ -2292,15 +2253,6 @@ dialog h2 {
   }
 
   /* Developer tools only: kept clear of the controls above. */
-  .map-panel {
-    top: auto;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    left: 0.75rem;
-    width: auto;
-    max-height: 45%;
-  }
-
   .sidebar {
     position: absolute;
     right: 0;

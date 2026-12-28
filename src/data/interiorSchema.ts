@@ -54,3 +54,4 @@ export const interiorSchema = z
 
 export type Interior = z.infer<typeof interiorSchema>;
 export type Floor = Interior['floors'][number];
+export type Stairs = Floor['stairs'][number];

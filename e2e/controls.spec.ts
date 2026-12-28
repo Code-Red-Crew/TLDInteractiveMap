@@ -26,6 +26,18 @@ test('the buttons on the map are the same size and in one column', async ({ page
   for (const box of others) expect(box).toEqual(first);
 });
 
+test('the button for 3D comes right after the settings, and goes back from the same place', async ({
+  page,
+}) => {
+  const second = page.locator('.map-tools:visible').first().getByRole('button').nth(1);
+  await expect(second).toHaveAccessibleName(text.terrain.open);
+  const [before] = await boxes(second);
+  await second.click();
+  const back = page.locator('.terrain .map-tools').getByRole('button').nth(1);
+  await expect(back).toHaveAccessibleName(text.terrain.close);
+  expect(await boxes(back)).toEqual([before]);
+});
+
 test('the buttons of a run are the same size', async ({ page }) => {
   await openSidebar(page);
   await page.getByRole('button', { name: text.runs.manage }).click();

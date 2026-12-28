@@ -336,27 +336,33 @@ function addPole(mesh: ShapeMesh, land: Land, x: number, z: number) {
   mesh.box(arm, top - width, top, SHAPE_COLORS.pole);
 }
 
-/** What stands at a place in one of its states, such as a cabin that has burnt down. */
-export function stateShapes(
+/** Adds what stands at a place in one of its states, such as a cabin that has burnt down. */
+export function addState(
+  mesh: ShapeMesh,
   { models }: Pick<Terrain, 'models'>,
   land: Land,
   { houses, things }: TerrainState,
-): Float32Array {
-  const mesh = new ShapeMesh();
+) {
   const under = (box: TerrainBox) => groundAlong(land, placedBox(box, land));
   houses.forEach((house) => addBuilding(mesh, house, land.metresPerPixel, under, models));
   things.forEach((thing) => addThing(mesh, thing, models));
+}
+
+/** The same as a list of its own. */
+export function stateShapes(
+  terrain: Pick<Terrain, 'models'>,
+  land: Land,
+  state: TerrainState,
+): Float32Array {
+  const mesh = new ShapeMesh();
+  addState(mesh, terrain, land, state);
   return mesh.data();
 }
 
 /** Everything that always stands on the land apart from the trees, as our own simple shapes. */
 export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
-  const under = (box: TerrainBox) => groundAlong(land, placedBox(box, land));
-  terrain.houses.forEach((house) =>
-    addBuilding(mesh, house, land.metresPerPixel, under, terrain.models),
-  );
-  terrain.things?.forEach((thing) => addThing(mesh, thing, terrain.models));
+  addState(mesh, terrain, land, { houses: terrain.houses, things: terrain.things ?? [] });
   terrain.blocks.forEach((block) => addBlock(mesh, land, block));
   terrain.tunnels.forEach((tunnel) => addTunnel(mesh, land, tunnel));
   const { woodDark, snow, airliner, metal } = SHAPE_COLORS;

@@ -260,6 +260,7 @@ export function InteriorView({
                   <IconButton
                     label={text.terrain.rooms}
                     path={TOOL_ICONS.terrain}
+                    isPrimary
                     onClick={onToggle3D}
                   />
                 )}

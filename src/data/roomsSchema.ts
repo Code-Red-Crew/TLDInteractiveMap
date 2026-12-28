@@ -128,5 +128,7 @@ export type Room = z.infer<typeof roomSchema>;
 export type Cave = z.infer<typeof caveSchema>;
 export type InsideVehicle = z.infer<typeof vehicleInsideSchema>;
 export type FloorIn3D = z.infer<typeof roomsSchema>['floors'][number];
+/** The file of a building. */
+export type RoomsFile = z.infer<typeof roomsSchema>;
 export type RoomWall = z.infer<typeof wallsSchema>[number];
 export type Furniture = z.infer<typeof furnitureSchema>;
