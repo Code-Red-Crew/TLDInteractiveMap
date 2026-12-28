@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Mapa hecho por fans. TLD Interactive Map es un proyecto independiente y no ha sido autorizado, patrocinado ni aprobado de ningún otro modo por Hinterland Studio Inc.",
     "trademark": "The Long Dark es una marca de Hinterland Studio Inc., registrada en Estados Unidos y otros países.",
+    "ownership": "The Long Dark y todo lo que se muestra aquí del juego, como mapas, interiores, modelos y nombres, pertenece a Hinterland Studio Inc. Si Hinterland lo pide, retiraremos cualquier parte de este sitio o el sitio entero.",
     "dataUse": "Este sitio cuenta las visitas con Cloudflare Web Analytics, sin cookies. Lo que añades al mapa solo se guarda en tu navegador.",
     "legalNotice": "Privacidad y aviso legal (en inglés)"
   },
   "welcome": {
     "title": "En construcción",
     "message": "Este mapa todavía se está haciendo. Puedes encontrar errores, lentitud o detalles que faltan. ¡Gracias por tu paciencia!",
+    "broken": "Algunos mapas, interiores y modelos 3D pueden verse mal, estar en el lugar equivocado o faltar.",
     "close": "Entendido"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} en el mapa",
     "markerGroup": "{type}: {count} aquí, acerca el mapa",
     "markerKeys": "Marcadores. Muévete entre ellos con las flechas del teclado."
+  },
+  "terrain": {
+    "open": "Mapa 3D",
+    "close": "Volver al mapa plano",
+    "rooms": "Habitaciones en 3D",
+    "plan": "Volver al plano",
+    "label": "Mapa 3D. Muévelo con las flechas, gíralo e inclínalo con Mayús y las flechas, y haz zoom con + y -.",
+    "hint": "Arrastra para mover el mapa. Gíralo e inclínalo con el botón derecho del ratón o con dos dedos.",
+    "hideHint": "Ocultar este consejo",
+    "topView": "Ver desde arriba o de lado",
+    "walls": {
+      "full": "Paredes: todas altas",
+      "auto": "Paredes: solo bajan las que estorban",
+      "low": "Paredes: todas bajas"
+    },
+    "fit": "Mostrar todo el mapa",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "burntIn": "Está quemado en {within} de las {of} versiones de este lugar. Cada partida tiene una, elegida al azar.",
+    "burntAt": "Siempre quemado en: {modes}.",
+    "showBurnt": "Mostrarlo quemado",
+    "showStanding": "Mostrarlo en pie",
+    "loading": "Construyendo el mapa 3D…",
+    "failed": "No se pudo mostrar el mapa 3D. Puede que tu navegador o tu tarjeta gráfica no sea compatible. El mapa plano sigue funcionando."
   },
   "sidebar": {
     "toggle": "Búsqueda y filtros",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Ajustes del mapa",
     "language": "Idioma",
     "iconSize": "Tamaño de los iconos",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Nombres de lugares",
     "paperGrain": "Textura de papel",
     "heights": "Colores de altura",
+    "trees": "Árboles",
     "groupMarkers": "Ordenar marcadores cercanos",
     "mapBrightness": "Brillo del mapa",
     "mapBrightnesses": {

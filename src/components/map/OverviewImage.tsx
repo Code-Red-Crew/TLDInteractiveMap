@@ -27,10 +27,19 @@ export function OverviewImage({ url, width, height, onStateChange }: OverviewIma
       isRedrawn: isVector,
     });
     onStateChange(LoadState.Loading);
-    overlay.on('load', () => onStateChange(LoadState.Ready));
+    let isGone = false;
+    // A loaded picture still has to be unpacked before it can be seen.
+    overlay.on('load', () => {
+      const show = () => {
+        if (!isGone) onStateChange(LoadState.Ready);
+      };
+      // One that is loaded can be shown, even if this fails: then the browser unpacks it when it paints.
+      overlay.getElement()?.decode().then(show, show);
+    });
     overlay.on('error', () => onStateChange(LoadState.Failed));
     overlay.addTo(map);
     return () => {
+      isGone = true;
       // In this order: removing it needs Leaflet's own listeners.
       overlay.remove();
       overlay.off();

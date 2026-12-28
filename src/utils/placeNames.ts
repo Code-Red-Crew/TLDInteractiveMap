@@ -18,11 +18,19 @@ export function placesWithRoom(
   zoom: number,
   rotation: number,
 ): readonly Place[] {
-  const size = placeNameSize(zoom);
   const scale = 2 ** zoom;
+  const onScreen = places.map((place) => ({
+    ...rotatePoint({ x: place.x * scale, y: place.y * scale }, rotation),
+    name: place.name,
+    place,
+  }));
+  return namesWithRoom(onScreen, placeNameSize(zoom)).map(({ place }) => place);
+}
+
+/** Those of the names on the screen, written in `size` pixels, that no earlier one is in the way of. */
+export function namesWithRoom<T extends Place>(names: readonly T[], size: number): readonly T[] {
   const written: { x: number; y: number; width: number }[] = [];
-  return places.filter(({ name, ...point }) => {
-    const { x, y } = rotatePoint({ x: point.x * scale, y: point.y * scale }, rotation);
+  return names.filter(({ name, x, y }) => {
     const width = name.length * size * PLACE_NAME_BOX.widthPerLetter;
     const hasRoom = written.every(
       (other) =>

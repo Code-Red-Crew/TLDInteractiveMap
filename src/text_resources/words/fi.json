@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Fanien tekemä kartta. TLD Interactive Map on itsenäinen projekti, jota Hinterland Studio Inc. ei ole valtuuttanut, sponsoroinut tai muuten hyväksynyt.",
     "trademark": "The Long Dark on Hinterland Studio Inc:n tavaramerkki, joka on rekisteröity Yhdysvalloissa ja muissa maissa.",
+    "ownership": "The Long Dark ja kaikki, mitä pelistä näytetään täällä, kuten kartat, sisätilat, mallit ja nimet, kuuluu Hinterland Studio Inc:lle. Jos Hinterland pyytää, poistamme minkä tahansa osan tästä sivustosta tai koko sivuston.",
     "dataUse": "Sivusto laskee käynnit Cloudflare Web Analyticsilla ilman evästeitä. Se, mitä lisäät kartalle, tallentuu vain selaimeesi.",
     "legalNotice": "Tietosuoja ja oikeudelliset tiedot (englanniksi)"
   },
   "welcome": {
     "title": "Työn alla",
     "message": "Tätä karttaa tehdään yhä. Voit kohdata virheitä, hitautta tai puuttuvia yksityiskohtia. Kiitos kärsivällisyydestäsi!",
+    "broken": "Jotkin kartat, sisätilat ja 3D-mallit voivat näyttää rikkinäisiltä, olla väärässä paikassa tai puuttua.",
     "close": "Selvä"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} kartalla",
     "markerGroup": "{type}: täällä {count}, lähennä",
     "markerKeys": "Merkit. Siirry niiden välillä nuolinäppäimillä."
+  },
+  "terrain": {
+    "open": "3D-kartta",
+    "close": "Takaisin tasaiseen karttaan",
+    "rooms": "Huoneet 3D:nä",
+    "plan": "Takaisin tasaiseen pohjapiirrokseen",
+    "label": "3D-kartta. Siirrä sitä nuolinäppäimillä, käännä ja kallista vaihtonäppäimellä ja nuolilla, zoomaa näppäimillä + ja -.",
+    "hint": "Siirrä karttaa vetämällä. Käännä ja kallista sitä hiiren oikealla painikkeella tai kahdella sormella.",
+    "hideHint": "Piilota vihje",
+    "topView": "Katso ylhäältä tai sivulta",
+    "walls": {
+      "full": "Seinät: kaikki korkeina",
+      "auto": "Seinät: vain edessä olevat matalina",
+      "low": "Seinät: kaikki matalina"
+    },
+    "fit": "Näytä koko kartta",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "burntIn": "Se on palanut {within}/{of} tämän paikan versioista. Jokaisessa pelissä on yksi, satunnaisesti valittu.",
+    "burntAt": "Aina palanut vaikeusasteilla: {modes}.",
+    "showBurnt": "Näytä palaneena",
+    "showStanding": "Näytä ehjänä",
+    "loading": "Rakennetaan 3D-karttaa…",
+    "failed": "3D-karttaa ei voitu näyttää. Selaimesi tai näytönohjaimesi ei ehkä tue sitä. Tasainen kartta toimii yhä."
   },
   "sidebar": {
     "toggle": "Haku ja suodattimet",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Kartan asetukset",
     "language": "Kieli",
     "iconSize": "Kuvakkeiden koko",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Paikannimet",
     "paperGrain": "Paperin pinta",
     "heights": "Korkeusvärit",
+    "trees": "Puut",
     "groupMarkers": "Järjestä lähekkäiset merkit",
     "mapBrightness": "Kartan kirkkaus",
     "mapBrightnesses": {

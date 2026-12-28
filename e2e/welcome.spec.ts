@@ -9,6 +9,8 @@ const welcome = (page: Page) => page.getByRole('dialog', { name: text.welcome.ti
 
 test('says on the first visit that the site is in progress, and only then', async ({ page }) => {
   await expect(welcome(page)).toContainText(text.welcome.message);
+  await expect(welcome(page)).toContainText(text.welcome.broken);
+  await expect(welcome(page)).toContainText(text.app.ownership);
   await expect(welcome(page)).toContainText(text.app.dataUse);
   await expect(welcome(page)).toBeInViewport({ ratio: 1 });
   await welcome(page).getByRole('button', { name: text.welcome.close }).click();
@@ -21,6 +23,17 @@ test('says on the first visit that the site is in progress, and only then', asyn
   await page.reload();
   await expect(page.locator('.map')).toBeVisible();
   await expect(welcome(page)).toBeHidden();
+});
+
+test('is shown once more to players who closed it before its text changed', async ({
+  page,
+  context,
+}) => {
+  await context.addInitScript(() =>
+    localStorage.setItem('tld-interactive-map.welcome-seen', 'true'),
+  );
+  await page.reload();
+  await expect(welcome(page)).toBeVisible();
 });
 
 test('Escape closes the message for good as well', async ({ page }) => {

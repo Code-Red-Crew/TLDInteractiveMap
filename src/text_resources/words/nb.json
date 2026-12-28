@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Kart laget av fans. TLD Interactive Map er et uavhengig prosjekt og er ikke autorisert, sponset eller på annen måte godkjent av Hinterland Studio Inc.",
     "trademark": "The Long Dark er et varemerke som tilhører Hinterland Studio Inc., registrert i USA og andre land.",
+    "ownership": "The Long Dark og alt som vises her fra spillet, som kart, interiører, modeller og navn, tilhører Hinterland Studio Inc. Hvis Hinterland ber om det, fjerner vi en hvilken som helst del av dette nettstedet, eller hele nettstedet.",
     "dataUse": "Nettstedet teller besøk med Cloudflare Web Analytics, uten informasjonskapsler. Det du legger til på kartet, lagres bare i nettleseren din.",
     "legalNotice": "Personvern og juridisk informasjon (på engelsk)"
   },
   "welcome": {
     "title": "Under arbeid",
     "message": "Dette kartet er fortsatt under arbeid. Du kan støte på feil, trege øyeblikk eller manglende detaljer. Takk for tålmodigheten!",
+    "broken": "Noen kart, interiører og 3D-modeller kan se ødelagte ut, stå på feil sted eller mangle.",
     "close": "Skjønner"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} på kartet",
     "markerGroup": "{type}: {count} her, zoom inn",
     "markerKeys": "Markører. Flytt mellom dem med piltastene."
+  },
+  "terrain": {
+    "open": "3D-kart",
+    "close": "Tilbake til det flate kartet",
+    "rooms": "Rom i 3D",
+    "plan": "Tilbake til den flate planen",
+    "label": "3D-kart. Flytt det med piltastene, drei og vipp det med Shift og piltastene, zoom med + og -.",
+    "hint": "Dra for å flytte kartet. Drei og vipp det med høyre museknapp eller med to fingre.",
+    "hideHint": "Skjul tipset",
+    "topView": "Se ovenfra eller fra siden",
+    "walls": {
+      "full": "Vegger: alle høye",
+      "auto": "Vegger: bare de som er i veien, er lave",
+      "low": "Vegger: alle lave"
+    },
+    "fit": "Vis hele kartet",
+    "zoomIn": "Zoom inn",
+    "zoomOut": "Zoom ut",
+    "burntIn": "Det er nedbrent i {within} av {of} versjoner av dette stedet. Hvert spill har én, tilfeldig valgt.",
+    "burntAt": "Alltid nedbrent på: {modes}.",
+    "showBurnt": "Vis nedbrent",
+    "showStanding": "Vis uskadd",
+    "loading": "Bygger 3D-kartet…",
+    "failed": "3D-kartet kunne ikke vises. Nettleseren eller skjermkortet ditt støtter det kanskje ikke. Det flate kartet virker fortsatt."
   },
   "sidebar": {
     "toggle": "Søk og filtre",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Kartinnstillinger",
     "language": "Språk",
     "iconSize": "Ikonstørrelse",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Stedsnavn",
     "paperGrain": "Papirtekstur",
     "heights": "Høydefarger",
+    "trees": "Trær",
     "groupMarkers": "Rydd opp i nære markører",
     "mapBrightness": "Kartets lysstyrke",
     "mapBrightnesses": {

@@ -1,0 +1,25 @@
+/** Furniture that the rooms in 3D draw in their own way. The files of the rooms have these values. */
+export enum FurnitureKind {
+  Bunk = 'bunk',
+  Bed = 'bed',
+  Mattress = 'mattress',
+  Workbench = 'workbench',
+  Stool = 'stool',
+  Chair = 'chair',
+  Bench = 'bench',
+  Toilet = 'toilet',
+  Sink = 'sink',
+  Stove = 'stove',
+  Fridge = 'fridge',
+  /** Panels, computers and other devices. */
+  Machine = 'machine',
+  Shelf = 'shelf',
+  Counter = 'counter',
+  Cabinet = 'cabinet',
+  Table = 'table',
+  Sofa = 'sofa',
+  Barrel = 'barrel',
+  Crate = 'crate',
+  Plant = 'plant',
+  Rug = 'rug',
+}

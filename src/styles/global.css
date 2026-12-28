@@ -1526,24 +1526,6 @@ dialog h2 {
   padding-right: 0.5rem;
 }
 
-.map-panel {
-  position: absolute;
-  top: var(--map-gap);
-  /* Beside the tool buttons. */
-  right: calc(var(--control) + 2 * var(--map-gap));
-  z-index: 1000;
-  box-sizing: border-box;
-  width: min(18rem, 100% - var(--control) - 3 * var(--map-gap));
-  max-height: calc(100% - 1.5rem);
-  padding: 0.75rem;
-  overflow-y: auto;
-  background: var(--ink);
-  box-shadow: var(--hard-shadow);
-  color: var(--text);
-  font: 0.9rem var(--font-body);
-  cursor: auto;
-}
-
 /* Difficulty, as tabs along the top of the map. */
 .mode-tabs {
   position: absolute;
@@ -1718,21 +1700,55 @@ dialog h2 {
   stroke-dasharray: 3 3;
 }
 
-/* Display settings in the sidebar: the same tabs, in a framed row. */
-.sidebar .segmented-field {
+.icon-button[aria-expanded='true'] {
+  background: var(--ink-raised);
+  box-shadow: inset 0 -2px 0 var(--flare);
+}
+
+/* What the button with the gear opens. MapSettings.tsx puts it beside that button. */
+.map-settings-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.1rem;
+  width: min(20rem, 100vw - var(--control) - 3 * var(--map-gap));
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  overflow-y: auto;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  color: var(--text);
+  font: 1rem var(--font-body);
+  cursor: auto;
+}
+
+.map-settings-panel h2 {
+  margin: 0;
+  font: 700 1.25rem var(--font-display);
+  text-transform: uppercase;
+}
+
+.map-settings-panel .checkbox-field {
+  min-height: 2.25rem;
+}
+
+/* Display settings: the same tabs, in a framed row. */
+:is(.sidebar, .map-settings-panel) .segmented-field {
   flex-wrap: wrap;
 }
 
-.sidebar .segmented-field label {
+:is(.sidebar, .map-settings-panel) .segmented-field label {
   flex: 1 1 0;
   border: 1px solid var(--line);
 }
 
-.sidebar .segmented-field label + label {
+:is(.sidebar, .map-settings-panel) .segmented-field label + label {
   border-left: 0;
 }
 
-.sidebar .segmented-field span {
+:is(.sidebar, .map-settings-panel) .segmented-field span {
   box-sizing: border-box;
   justify-content: center;
   /* Without the lines of the frame. */
@@ -1794,27 +1810,6 @@ dialog h2 {
   color: var(--text);
   font: 0.9rem var(--font-body);
   cursor: auto;
-}
-
-.placement-form {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-
-.placement-form p {
-  margin: 0;
-}
-
-.placement-form pre {
-  margin: 0;
-  overflow-x: auto;
-  user-select: text;
-}
-
-.problems {
-  margin: 0;
-  padding-left: 1.25rem;
 }
 
 /* The visible area of the map. */
@@ -2258,15 +2253,6 @@ dialog h2 {
   }
 
   /* Developer tools only: kept clear of the controls above. */
-  .map-panel {
-    top: auto;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    left: 0.75rem;
-    width: auto;
-    max-height: 45%;
-  }
-
   .sidebar {
     position: absolute;
     right: 0;

@@ -32,12 +32,14 @@
   "app": {
     "disclaimer": "粉絲製作的地圖。TLD Interactive Map 是獨立專案，未獲 Hinterland Studio Inc. 授權、贊助或以任何其他方式認可。",
     "trademark": "The Long Dark 是 Hinterland Studio Inc. 在美國及其他國家註冊的商標。",
+    "ownership": "The Long Dark 以及此處展示的一切遊戲內容，例如地圖、室內、模型和名稱，均歸 Hinterland Studio Inc. 所有。如果 Hinterland 提出要求，我們會移除本網站的任何部分或整個網站。",
     "dataUse": "本網站使用 Cloudflare Web Analytics 計算造訪次數，不使用 Cookie。你加到地圖上的內容只會儲存在你的瀏覽器中。",
     "legalNotice": "隱私權與法律聲明（英文）"
   },
   "welcome": {
     "title": "仍在製作中",
     "message": "這張地圖仍在製作。你可能會遇到錯誤、延遲或缺少的細節。感謝你的耐心！",
+    "broken": "部分地圖、室內和 3D 模型可能顯示異常、位置錯誤或缺少。",
     "close": "知道了"
   },
   "nav": {
@@ -57,6 +59,30 @@
     "markerCount": "地圖上有{markers}",
     "markerGroup": "{type}：此處有 {count} 個，請放大",
     "markerKeys": "標記。使用方向鍵在標記之間移動。"
+  },
+  "terrain": {
+    "open": "3D 地圖",
+    "close": "返回平面地圖",
+    "rooms": "3D 房間",
+    "plan": "返回平面圖",
+    "label": "3D 地圖。用方向鍵移動，按住 Shift 和方向鍵旋轉與傾斜，用 + 和 - 縮放。",
+    "hint": "拖曳可移動地圖。用滑鼠右鍵或兩根手指旋轉與傾斜。",
+    "hideHint": "隱藏提示",
+    "topView": "從上方或側面檢視",
+    "walls": {
+      "full": "牆壁：全部顯示",
+      "auto": "牆壁：僅降低擋住視線的牆",
+      "low": "牆壁：全部降低"
+    },
+    "fit": "顯示整張地圖",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "burntIn": "此地點共有 {of} 種版本，其中 {within} 種已燒毀。每場遊戲隨機採用一種。",
+    "burntAt": "以下難度中始終已燒毀：{modes}。",
+    "showBurnt": "顯示燒毀狀態",
+    "showStanding": "顯示完好狀態",
+    "loading": "正在建立 3D 地圖…",
+    "failed": "無法顯示 3D 地圖。你的瀏覽器或顯示卡可能不支援。平面地圖仍可使用。"
   },
   "sidebar": {
     "toggle": "搜尋與篩選",
@@ -260,6 +286,7 @@
     }
   },
   "settings": {
+    "title": "地圖設定",
     "language": "語言",
     "iconSize": "圖示大小",
     "iconSizes": {
@@ -271,6 +298,7 @@
     "placeNames": "地名",
     "paperGrain": "紙張紋理",
     "heights": "高度顏色",
+    "trees": "樹木",
     "groupMarkers": "整理相近的標記",
     "mapBrightness": "地圖亮度",
     "mapBrightnesses": {

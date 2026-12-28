@@ -42,12 +42,14 @@
   "app": {
     "disclaimer": "Mapa stworzona przez fanów. TLD Interactive Map to niezależny projekt, którego Hinterland Studio Inc. nie autoryzowało, nie sponsorowało ani w inny sposób nie zatwierdziło.",
     "trademark": "The Long Dark jest znakiem towarowym Hinterland Studio Inc., zarejestrowanym w Stanach Zjednoczonych i innych krajach.",
+    "ownership": "The Long Dark i wszystko, co jest tu pokazane z gry, na przykład mapy, wnętrza, modele i nazwy, należy do Hinterland Studio Inc. Na żądanie Hinterland usuniemy dowolną część tej strony lub całą stronę.",
     "dataUse": "Ta strona liczy odwiedziny za pomocą Cloudflare Web Analytics, bez plików cookie. To, co dodasz do mapy, zapisuje się tylko w twojej przeglądarce.",
     "legalNotice": "Prywatność i informacje prawne (po angielsku)"
   },
   "welcome": {
     "title": "Prace trwają",
     "message": "Ta mapa wciąż powstaje. Możesz trafić na błędy, spowolnienia lub brakujące szczegóły. Dziękujemy za cierpliwość!",
+    "broken": "Niektóre mapy, wnętrza i modele 3D mogą wyglądać na uszkodzone, stać w złym miejscu lub ich brakować.",
     "close": "Rozumiem"
   },
   "nav": {
@@ -67,6 +69,30 @@
     "markerCount": "{markers} na mapie",
     "markerGroup": "{type}: tutaj {count}, przybliż mapę",
     "markerKeys": "Znaczniki. Przechodź między nimi strzałkami na klawiaturze."
+  },
+  "terrain": {
+    "open": "Mapa 3D",
+    "close": "Wróć do płaskiej mapy",
+    "rooms": "Pokoje w 3D",
+    "plan": "Wróć do płaskiego planu",
+    "label": "Mapa 3D. Przesuwaj ją klawiszami strzałek, obracaj i pochylaj klawiszem Shift ze strzałkami, powiększaj klawiszami + i -.",
+    "hint": "Przeciągnij, aby przesunąć mapę. Obracaj ją i pochylaj prawym przyciskiem myszy lub dwoma palcami.",
+    "hideHint": "Ukryj wskazówkę",
+    "topView": "Patrz z góry lub z boku",
+    "walls": {
+      "full": "Ściany: wszystkie wysokie",
+      "auto": "Ściany: niskie tylko te, które zasłaniają",
+      "low": "Ściany: wszystkie niskie"
+    },
+    "fit": "Pokaż całą mapę",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Pomniejsz",
+    "burntIn": "Wersje tego miejsca, w których budynek spłonął: {within} z {of}. Każda gra ma jedną, wybraną losowo.",
+    "burntAt": "Zawsze spalony na poziomach: {modes}.",
+    "showBurnt": "Pokaż spalony",
+    "showStanding": "Pokaż cały",
+    "loading": "Tworzenie mapy 3D…",
+    "failed": "Nie udało się pokazać mapy 3D. Twoja przeglądarka lub karta graficzna może jej nie obsługiwać. Płaska mapa nadal działa."
   },
   "sidebar": {
     "toggle": "Szukaj i filtruj",
@@ -270,6 +296,7 @@
     }
   },
   "settings": {
+    "title": "Ustawienia mapy",
     "language": "Język",
     "iconSize": "Rozmiar ikon",
     "iconSizes": {
@@ -281,6 +308,7 @@
     "placeNames": "Nazwy miejsc",
     "paperGrain": "Faktura papieru",
     "heights": "Kolory wysokości",
+    "trees": "Drzewa",
     "groupMarkers": "Porządkuj bliskie znaczniki",
     "mapBrightness": "Jasność mapy",
     "mapBrightnesses": {

@@ -32,12 +32,14 @@
   "app": {
     "disclaimer": "팬이 만든 지도입니다. TLD Interactive Map은 독립적인 프로젝트이며, Hinterland Studio Inc.의 허가, 후원 또는 그 밖의 승인을 받지 않았습니다.",
     "trademark": "The Long Dark는 미국 및 기타 국가에 등록된 Hinterland Studio Inc.의 상표입니다.",
+    "ownership": "The Long Dark와 지도, 실내, 모델, 이름 등 여기에 표시된 게임의 모든 것은 Hinterland Studio Inc.의 소유입니다. Hinterland가 요청하면 이 사이트의 일부 또는 전체를 삭제하겠습니다.",
     "dataUse": "이 사이트는 쿠키 없이 Cloudflare Web Analytics로 방문 수를 셉니다. 지도에 추가한 내용은 사용 중인 브라우저에만 저장됩니다.",
     "legalNotice": "개인정보 및 법적 고지 (영어)"
   },
   "welcome": {
     "title": "제작 중입니다",
     "message": "이 지도는 아직 만드는 중입니다. 오류가 있거나 느리거나 빠진 정보가 있을 수 있습니다. 기다려 주셔서 감사합니다!",
+    "broken": "일부 지도, 실내, 3D 모델은 깨져 보이거나 잘못된 위치에 있거나 빠져 있을 수 있습니다.",
     "close": "확인"
   },
   "nav": {
@@ -57,6 +59,30 @@
     "markerCount": "지도에 있는 {markers}",
     "markerGroup": "{type}: 여기에 {count}개, 확대하세요",
     "markerKeys": "표시입니다. 화살표 키로 이동하세요."
+  },
+  "terrain": {
+    "open": "3D 지도",
+    "close": "평면 지도로 돌아가기",
+    "rooms": "방을 3D로 보기",
+    "plan": "평면도로 돌아가기",
+    "label": "3D 지도. 화살표 키로 이동하고, Shift와 화살표 키로 돌리고 기울이며, +와 -로 확대·축소합니다.",
+    "hint": "드래그하여 지도를 이동합니다. 마우스 오른쪽 버튼이나 두 손가락으로 돌리고 기울일 수 있습니다.",
+    "hideHint": "도움말 숨기기",
+    "topView": "위에서 또는 옆에서 보기",
+    "walls": {
+      "full": "벽: 모두 높게",
+      "auto": "벽: 시야를 가리는 벽만 낮게",
+      "low": "벽: 모두 낮게"
+    },
+    "fit": "전체 지도 보기",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "burntIn": "이 장소의 {of}가지 버전 중 {within}가지에서 불타 있습니다. 게임마다 하나가 무작위로 정해집니다.",
+    "burntAt": "항상 불타 있는 난이도: {modes}.",
+    "showBurnt": "불탄 모습 보기",
+    "showStanding": "온전한 모습 보기",
+    "loading": "3D 지도를 만드는 중…",
+    "failed": "3D 지도를 표시할 수 없습니다. 브라우저나 그래픽 카드가 지원하지 않을 수 있습니다. 평면 지도는 계속 사용할 수 있습니다."
   },
   "sidebar": {
     "toggle": "검색 및 필터",
@@ -260,6 +286,7 @@
     }
   },
   "settings": {
+    "title": "지도 설정",
     "language": "언어",
     "iconSize": "아이콘 크기",
     "iconSizes": {
@@ -271,6 +298,7 @@
     "placeNames": "장소 이름",
     "paperGrain": "종이 질감",
     "heights": "높이 색상",
+    "trees": "나무",
     "groupMarkers": "가까운 표시 정리",
     "mapBrightness": "지도 밝기",
     "mapBrightnesses": {

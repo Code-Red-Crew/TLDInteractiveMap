@@ -1,6 +1,6 @@
 # TLD Interactive Map
 
-A free fan-made interactive map for [The Long Dark](https://www.thelongdark.com/). All regions, with Tales from the Far Territory and Iron Road: loot, shelters, animals, plants and the inside of buildings. Open your save to see what is really there in your own game. In 19 languages.
+A free fan-made interactive map for [The Long Dark](https://www.thelongdark.com/). All regions, with Tales from the Far Territory and Iron Road: loot, shelters, animals, plants and the inside of buildings, flat or in 3D. Open your save to see what is really there in your own game. In 19 languages.
 
 [![TLD Interactive Map, a free fan-made map for The Long Dark](docs/images/banner.jpg)](https://code-red-crew.github.io/TLDInteractiveMap/)
 
@@ -11,6 +11,7 @@ It runs in your browser, on a computer or a phone. It is free, with no ads and n
 - 30 maps: every region, the places between them, and the Far Territory and Iron Road expansions
 - More than 30,000 markers outdoors: shelter, loot, tools, plants, animals, rope climbs and more
 - More than 600 buildings, caves and vehicles that you can look inside
+- Every map in 3D too, and almost every inside of a building, cave or vehicle
 - Markers for each difficulty: Pilgrim, Voyageur, Stalker, Interloper and Misery
 
 **Spoiler warning:** the map shows where things are. If you want to explore on your own first, show only "Shelter and travel".
@@ -38,7 +39,7 @@ All markers at once are a lot. Use the buttons under "Legend":
 - **Hunting:** animals and fishing spots
 - **Gathering:** plants, wood and other resources
 
-A marker with a **?** may not be there in your game, because the game leaves some of them out of each run. Open your save (step 5) to find out.
+A marker with a **?** may not be there in your game, because the game leaves some of them out of each run. Open your save (step 6) to find out.
 
 You can also search. Type an item, such as "rifle", to see which containers can hold it.
 
@@ -48,7 +49,23 @@ You can also search. Type an item, such as "rifle", to see which containers can 
 
 Click a building, cave or vehicle and choose **Look inside**. You get a plan of each floor with its beds, containers, items and doors. Use the stairs on the plan to change floors. For a prepper cache you see every inside that it can have, and how likely each is.
 
-### 4. See what a container can hold
+### 4. See it in 3D
+
+![The flat map of Mystery Lake turns into a 3D map, which is then turned around the Camp Office and shown as a whole](docs/images/map-3d.gif)
+
+Click the **cube** at the top right of a map to see it in 3D: hills, cliffs, trees, buildings and bridges, with the same markers. It helps when you want to know how high a climb is or which way around a cliff you can walk.
+
+- Drag to move, and use the mouse wheel to zoom
+- Hold the right mouse button and drag to turn and tilt. On a phone, use two fingers.
+- Click the same button again to go back to the flat map
+
+![The plan of the Camp Office turns into a 3D room, its walls become low, and the loft opens](docs/images/room-3d.gif)
+
+It works inside too. Open a building, cave or vehicle and click the cube there. One button makes the walls high or low, so that you can see what is behind them.
+
+The models are simplified drawings made for this map, so they don't look exactly like the game. Some may be in the wrong place or missing. If you find one, please tell us with **send feedback**. The 3D map needs a browser with WebGL 2; the flat map always works.
+
+### 5. See what a container can hold
 
 ![The list of what a file cabinet can hold changes with the difficulty](docs/images/loot.gif)
 
@@ -56,7 +73,7 @@ Click a container to see what it can hold and how likely each item is. Choose yo
 
 The chances are estimates. To see what is really in there in your own game, open your save.
 
-### 5. Open your save
+### 6. Open your save
 
 ![A save file is dragged onto the page, and the Camp Office then shows only what is really there](docs/images/save.gif)
 
@@ -79,7 +96,7 @@ Each save gets its own run, which remembers the save and your progress. The save
 
 Your save stays on your device. The map only reads it and never changes it.
 
-### 6. Plan and share your run
+### 7. Plan and share your run
 
 ![A route is drawn on the map, named and saved](docs/images/routes.gif)
 
@@ -185,16 +202,18 @@ The browser tests need a one-time download: `npx playwright install chromium`.
 
 ```
 design/               Source of the link preview image and the vehicle drawings
+design/models/        Drawings of the buildings, vehicles and things of the 3D maps
 docs/images/          Pictures of this README
 e2e/                  Browser tests
-public/maps/          Map images, each as one WebP and a grid of SVG tiles
-public/interiors/     Plans of the floors of buildings
+public/maps/          Map images, each as one WebP and a grid of SVG tiles, and the 3D maps
+public/interiors/     Plans of the floors of buildings, and their rooms in 3D
 src/components/ui/    Generic, reusable components
 src/components/       Other components, grouped by area
 src/constants/        Fixed values: colours, zoom limits, defaults
 src/data/             Data schema and loader
 src/data/regions/     One JSON file per region
 src/data/interiors/   One JSON file per building interior
+src/data/edits/       Corrections made in the workshop
 src/data/names/       Names of places and things, one file per language
 src/data/saveLinks/   What connects the markers with a save of the game
 src/enums/            Enums, one per file
@@ -220,6 +239,7 @@ The markers of the regions, the interiors and their plans are generated. Do not 
 - `src/data/loot.json`, `src/data/itemNames.json` and `src/data/saveLinks/`
 - `src/data/names/`, the names in other languages
 - `public/interiors/`
+- the 3D maps: `terrain.json` and `surface.webp` in `public/maps/<region-id>/`, and `rooms.json` in `public/interiors/`
 
 If a marker is missing or wrong, open an issue with the "Marker correction" form.
 
@@ -237,7 +257,7 @@ A large map can also have `image.tiles`, a square grid of SVG files shown when z
 
 The build also gives every region a page of its own, such as `mystery-lake/`, with a title and description for search engines, and lists the pages and map images in `sitemap.xml`. New regions are added by themselves. The code is in `vite.searchPages.ts` and the text in `src/text_resources/pages.ts`. After each deployment the pages are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/); `public/indexnow.txt` is its public key. Google does not use it.
 
-To add markers by hand to a new region, use the placement tool. Run `npm run dev`, choose "Place a marker" on the map, click a spot and fill in the form. Then copy the JSON into the `markers` list of the region file. The tool is not part of the live site.
+To correct a map or the inside of a building, use the workshop. Run `npm run dev`, open the map or floor and choose "Open workshop". Markers can be created at a spot or at exact X, Y and Z, changed and deleted. Buildings, things, walls and trees can be moved, turned, copied, added and removed, and the points of your own routes can be edited. "Trails" changes the dashed trails that are drawn into the map. "Save" writes the corrections to `src/data/edits/`, with the pictures of a map whose trails were changed. They are kept apart from the exported files and applied to them when the site is built. The build stops when a correction no longer fits anything, or when a map was exported again after its trails were changed; then open the workshop there and save. The workshop is not part of the live site.
 
 If a marker exists only in some difficulty modes, list them in `modes`; leave it out otherwise.
 
@@ -276,10 +296,12 @@ The legal notice (`legal.ts`) and the pages for search engines (`pages.ts`) are 
 
 ## License
 
-Copyright (c) 2026 Code Red Crew. All rights reserved. The code is public for viewing only: you may not use, copy, change or distribute it without written permission. See [LICENSE](LICENSE). This does not cover The Long Dark itself, or map images and data credited to other authors.
+Copyright (c) 2026 Code Red Crew. All rights reserved. The code is public for viewing only: you may not use, copy, change or distribute it without written permission. See [LICENSE](LICENSE). This does not cover The Long Dark or anything shown from it, or map images and data credited to other authors.
 
 ## Disclaimer
 
 This is a free, non-commercial project made by fans. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.
 
 The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.
+
+The Long Dark and everything shown here from the game, such as maps, interiors, models and names, belong to Hinterland Studio Inc. If Hinterland asks us to, we will remove any part of this site, or all of it.

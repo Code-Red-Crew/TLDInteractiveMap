@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Karta gjord av fans. TLD Interactive Map är ett oberoende projekt och har inte auktoriserats, sponsrats eller på annat sätt godkänts av Hinterland Studio Inc.",
     "trademark": "The Long Dark är ett varumärke som tillhör Hinterland Studio Inc., registrerat i USA och andra länder.",
+    "ownership": "The Long Dark och allt som visas här från spelet, som kartor, interiörer, modeller och namn, tillhör Hinterland Studio Inc. Om Hinterland ber om det tar vi bort vilken del som helst av den här webbplatsen, eller hela webbplatsen.",
     "dataUse": "Webbplatsen räknar besök med Cloudflare Web Analytics, utan kakor. Det du lägger till på kartan sparas bara i din webbläsare.",
     "legalNotice": "Integritet och juridisk information (på engelska)"
   },
   "welcome": {
     "title": "Under arbete",
     "message": "Den här kartan håller fortfarande på att göras. Du kan stöta på fel, långsamma stunder eller saknade detaljer. Tack för ditt tålamod!",
+    "broken": "Vissa kartor, interiörer och 3D-modeller kan se trasiga ut, stå på fel plats eller saknas.",
     "close": "Jag förstår"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} på kartan",
     "markerGroup": "{type}: {count} här, zooma in",
     "markerKeys": "Markörer. Flytta mellan dem med piltangenterna."
+  },
+  "terrain": {
+    "open": "3D-karta",
+    "close": "Tillbaka till den platta kartan",
+    "rooms": "Rum i 3D",
+    "plan": "Tillbaka till den platta planen",
+    "label": "3D-karta. Flytta den med piltangenterna, vrid och luta den med Skift och piltangenterna, zooma med + och -.",
+    "hint": "Dra för att flytta kartan. Vrid och luta den med höger musknapp eller med två fingrar.",
+    "hideHint": "Dölj tipset",
+    "topView": "Titta uppifrån eller från sidan",
+    "walls": {
+      "full": "Väggar: alla höga",
+      "auto": "Väggar: bara de som är i vägen är låga",
+      "low": "Väggar: alla låga"
+    },
+    "fit": "Visa hela kartan",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "burntIn": "Det har brunnit ner i {within} av {of} versioner av den här platsen. Varje spel har en, slumpvis vald.",
+    "burntAt": "Alltid nedbrunnet på: {modes}.",
+    "showBurnt": "Visa nedbrunnet",
+    "showStanding": "Visa helt",
+    "loading": "Bygger 3D-kartan…",
+    "failed": "3D-kartan kunde inte visas. Din webbläsare eller ditt grafikkort kanske inte stöder den. Den platta kartan fungerar fortfarande."
   },
   "sidebar": {
     "toggle": "Sök och filter",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Kartinställningar",
     "language": "Språk",
     "iconSize": "Ikonstorlek",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Platsnamn",
     "paperGrain": "Papperstextur",
     "heights": "Höjdfärger",
+    "trees": "Träd",
     "groupMarkers": "Ordna nära markörer",
     "mapBrightness": "Kartans ljusstyrka",
     "mapBrightnesses": {

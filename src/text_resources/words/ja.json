@@ -32,12 +32,14 @@
   "app": {
     "disclaimer": "ファンが制作したマップです。TLD Interactive Map は独立したプロジェクトであり、Hinterland Studio Inc. による許可、後援、その他の承認を受けたものではありません。",
     "trademark": "The Long Dark は、米国およびその他の国で登録された Hinterland Studio Inc. の商標です。",
+    "ownership": "The Long Dark と、マップ、屋内、モデル、名称など、ここに表示されているゲームに由来するものはすべて Hinterland Studio Inc. に帰属します。Hinterland から求めがあれば、このサイトの一部または全体を削除します。",
     "dataUse": "このサイトは Cloudflare Web Analytics を使い、Cookie なしで訪問数を数えています。マップに追加した内容は、お使いのブラウザーにのみ保存されます。",
     "legalNotice": "プライバシーと法的情報（英語）"
   },
   "welcome": {
     "title": "制作中です",
     "message": "このマップはまだ制作中です。不具合や動作の遅さ、情報の不足があるかもしれません。ご了承ください。",
+    "broken": "一部のマップ、屋内、3Dモデルは、表示が崩れていたり、位置が間違っていたり、欠けていたりすることがあります。",
     "close": "わかりました"
   },
   "nav": {
@@ -57,6 +59,30 @@
     "markerCount": "マップ上の{markers}",
     "markerGroup": "{type}：ここに{count}個、拡大してください",
     "markerKeys": "マーカー。矢印キーで移動できます。"
+  },
+  "terrain": {
+    "open": "3Dマップ",
+    "close": "平面マップに戻る",
+    "rooms": "部屋を3Dで見る",
+    "plan": "平面図に戻る",
+    "label": "3Dマップ。矢印キーで移動、Shift＋矢印キーで回転と傾き、+と-で拡大・縮小できます。",
+    "hint": "ドラッグで移動します。マウスの右ボタンまたは2本の指で回転と傾きを変えられます。",
+    "hideHint": "ヒントを閉じる",
+    "topView": "真上または斜めから見る",
+    "walls": {
+      "full": "壁：すべて高く",
+      "auto": "壁：視界をふさぐものだけ低く",
+      "low": "壁：すべて低く"
+    },
+    "fit": "マップ全体を表示",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "burntIn": "この場所の{of}通りのうち{within}通りで焼け落ちています。プレイごとに1つがランダムに選ばれます。",
+    "burntAt": "常に焼け落ちている難易度: {modes}。",
+    "showBurnt": "焼け落ちた状態を表示",
+    "showStanding": "焼けていない状態を表示",
+    "loading": "3Dマップを作成中…",
+    "failed": "3Dマップを表示できませんでした。ブラウザまたはグラフィックカードが対応していない可能性があります。平面マップは引き続き使えます。"
   },
   "sidebar": {
     "toggle": "検索と絞り込み",
@@ -260,6 +286,7 @@
     }
   },
   "settings": {
+    "title": "マップの設定",
     "language": "言語",
     "iconSize": "アイコンの大きさ",
     "iconSizes": {
@@ -271,6 +298,7 @@
     "placeNames": "地名",
     "paperGrain": "紙の質感",
     "heights": "高さの色分け",
+    "trees": "木",
     "groupMarkers": "近いマーカーを整理",
     "mapBrightness": "マップの明るさ",
     "mapBrightnesses": {

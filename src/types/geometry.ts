@@ -3,6 +3,12 @@ export interface Point {
   y: number;
 }
 
+/** What part of a flat map is seen: the spot in the middle, in Leaflet's coordinates, and the zoom. */
+export interface MapPosition {
+  center: { lat: number; lng: number };
+  zoom: number;
+}
+
 export interface Size {
   width: number;
   height: number;

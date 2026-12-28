@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Von Fans gemachte Karte. TLD Interactive Map ist ein unabhängiges Projekt und wurde von Hinterland Studio Inc. weder autorisiert noch gesponsert oder anderweitig genehmigt.",
     "trademark": "The Long Dark ist eine Marke von Hinterland Studio Inc., eingetragen in den Vereinigten Staaten und anderen Ländern.",
+    "ownership": "The Long Dark und alles, was hier aus dem Spiel gezeigt wird, etwa Karten, Innenräume, Modelle und Namen, gehört Hinterland Studio Inc. Wenn Hinterland es verlangt, entfernen wir jeden Teil dieser Seite oder die ganze Seite.",
     "dataUse": "Diese Seite zählt Besuche mit Cloudflare Web Analytics, ohne Cookies. Was du zur Karte hinzufügst, wird nur in deinem Browser gespeichert.",
     "legalNotice": "Datenschutz und Rechtliches (auf Englisch)"
   },
   "welcome": {
     "title": "Noch in Arbeit",
     "message": "Diese Karte entsteht noch. Es kann Fehler, langsame Momente oder fehlende Einzelheiten geben. Danke für deine Geduld!",
+    "broken": "Einige Karten, Innenräume und 3D-Modelle können fehlerhaft aussehen, am falschen Ort stehen oder fehlen.",
     "close": "Verstanden"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} auf der Karte",
     "markerGroup": "{type}: {count} hier, zoome hinein",
     "markerKeys": "Markierungen. Mit den Pfeiltasten wechselst du zwischen ihnen."
+  },
+  "terrain": {
+    "open": "3D-Karte",
+    "close": "Zurück zur flachen Karte",
+    "rooms": "Räume in 3D",
+    "plan": "Zurück zum flachen Plan",
+    "label": "3D-Karte. Bewege sie mit den Pfeiltasten, drehe und neige sie mit Umschalt und den Pfeiltasten, zoome mit + und -.",
+    "hint": "Ziehe, um die Karte zu bewegen. Drehe und neige sie mit der rechten Maustaste oder mit zwei Fingern.",
+    "hideHint": "Tipp ausblenden",
+    "topView": "Von oben oder von der Seite ansehen",
+    "walls": {
+      "full": "Wände: alle hoch",
+      "auto": "Wände: nur die im Weg sind niedrig",
+      "low": "Wände: alle niedrig"
+    },
+    "fit": "Ganze Karte zeigen",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "burntIn": "In {within} von {of} Varianten dieses Ortes ist es abgebrannt. Jedes Spiel hat eine davon, zufällig gewählt.",
+    "burntAt": "Immer abgebrannt bei: {modes}.",
+    "showBurnt": "Abgebrannt zeigen",
+    "showStanding": "Unversehrt zeigen",
+    "loading": "3D-Karte wird aufgebaut…",
+    "failed": "Die 3D-Karte konnte nicht angezeigt werden. Vielleicht unterstützt dein Browser oder deine Grafikkarte sie nicht. Die flache Karte funktioniert weiterhin."
   },
   "sidebar": {
     "toggle": "Suche und Filter",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Karteneinstellungen",
     "language": "Sprache",
     "iconSize": "Symbolgröße",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Ortsnamen",
     "paperGrain": "Papierstruktur",
     "heights": "Höhenfarben",
+    "trees": "Bäume",
     "groupMarkers": "Nahe Markierungen ordnen",
     "mapBrightness": "Kartenhelligkeit",
     "mapBrightnesses": {

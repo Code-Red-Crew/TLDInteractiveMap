@@ -130,6 +130,9 @@ export const markerSchema = z.strictObject({
   y: z.number().nonnegative(),
 });
 
+/** What a marker says, without its id and where it is. Reads that out of a whole marker. */
+export const markerDataSchema = markerSchema.omit({ id: true, x: true, y: true }).strip();
+
 /** The name of a place, written on the map around this point. */
 const placeSchema = pointSchema.extend({ name: z.string().min(1) });
 
@@ -166,6 +169,16 @@ export const regionSchema = z
             .regex(/^maps\//, 'must start with maps/')
             .regex(/\{column\}.*\{row\}/, 'must contain {column} and then {row}'),
           count: z.number().int().positive(),
+        })
+        .optional(),
+
+      /** For the 3D map. Left out when the region has none. */
+      terrain: z
+        .strictObject({
+          /** The land and what stands on it, as in `terrainSchema`. */
+          src: z.string().regex(/^maps\//, 'must start with maps/'),
+          /** A picture of the whole map that lies on the land: without symbols, as things have shapes there. */
+          surface: z.string().regex(/^maps\//, 'must start with maps/'),
         })
         .optional(),
     }),

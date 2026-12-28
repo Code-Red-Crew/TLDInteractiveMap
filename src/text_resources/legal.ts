@@ -108,9 +108,22 @@ const sections: readonly LegalSection[] = [
   {
     title: 'Using the map',
     paragraphs: [
-      'The site is offered as it is, without any warranty. The map can have mistakes or be out of date, and the site can change or be unavailable. Export your runs to keep a safe copy.',
-      'You may use the site and share links to it. The code and the original material of the site belong to Code Red Crew; all rights reserved. This does not cover The Long Dark itself.',
-      'If you own rights to something shown here and want it changed or removed, contact us on GitHub.',
+      'The site is offered as it is, without any warranty. The map can have mistakes or be out of date, some maps, interiors and models can be broken, and the site can change or be unavailable. Export your runs to keep a safe copy.',
+      'You may use the site and share links to it. The code and the design of the site belong to Code Red Crew; all rights reserved. This does not cover The Long Dark or anything shown from it.',
+      'If you own other rights to something shown here and want it changed or removed, contact us on GitHub.',
+    ],
+  },
+  {
+    title: 'What belongs to Hinterland',
+    paragraphs: [
+      'The Long Dark belongs to Hinterland Studio Inc. So does everything that this site shows from the game, such as its maps, places, interiors, models, items and names. We claim no rights in any of it, also where we drew it ourselves.',
+      'Hinterland can ask us at any time to change or remove any part of this site, or to take down the whole site, and we will do so. An issue on GitHub is enough.',
+    ],
+    links: [
+      {
+        label: 'Contact us on GitHub',
+        href: 'https://github.com/Code-Red-Crew/TLDInteractiveMap/issues',
+      },
     ],
   },
   {
@@ -126,11 +139,13 @@ export const legalText = {
   title: 'Privacy and legal notice',
   description:
     'What TLD Interactive Map saves in your browser, how visits are counted, and who runs the site.',
-  updated: 'Last updated: 25 December 2026',
+  updated: 'Last updated: 28 December 2026',
   back: 'Open the map',
   disclaimer:
     'Fan-made map. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.',
   trademark:
     'The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.',
+  ownership:
+    'The Long Dark and everything shown here from the game, such as maps, interiors, models and names, belong to Hinterland Studio Inc. If Hinterland asks us to, we will remove any part of this site, or all of it.',
   sections,
 };

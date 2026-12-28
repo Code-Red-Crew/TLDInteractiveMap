@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Mappa fatta dai fan. TLD Interactive Map è un progetto indipendente e non è stato autorizzato, sponsorizzato o altrimenti approvato da Hinterland Studio Inc.",
     "trademark": "The Long Dark è un marchio di Hinterland Studio Inc., registrato negli Stati Uniti e in altri paesi.",
+    "ownership": "The Long Dark e tutto ciò che qui viene mostrato del gioco, come mappe, interni, modelli e nomi, appartengono a Hinterland Studio Inc. Se Hinterland lo chiede, rimuoveremo qualsiasi parte di questo sito o l’intero sito.",
     "dataUse": "Questo sito conta le visite con Cloudflare Web Analytics, senza cookie. Ciò che aggiungi alla mappa viene salvato solo nel tuo browser.",
     "legalNotice": "Privacy e note legali (in inglese)"
   },
   "welcome": {
     "title": "Lavori in corso",
     "message": "Questa mappa è ancora in lavorazione. Potresti incontrare errori, rallentamenti o dettagli mancanti. Grazie per la pazienza!",
+    "broken": "Alcune mappe, alcuni interni e alcuni modelli 3D potrebbero apparire difettosi, trovarsi nel posto sbagliato o mancare.",
     "close": "Ho capito"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} sulla mappa",
     "markerGroup": "{type}: {count} qui, ingrandisci",
     "markerKeys": "Segnaposto. Spostati tra loro con i tasti freccia."
+  },
+  "terrain": {
+    "open": "Mappa 3D",
+    "close": "Torna alla mappa piatta",
+    "rooms": "Stanze in 3D",
+    "plan": "Torna alla pianta",
+    "label": "Mappa 3D. Spostala con i tasti freccia, ruotala e inclinala con Maiusc e i tasti freccia, ingrandisci con + e -.",
+    "hint": "Trascina per spostare la mappa. Ruotala e inclinala con il tasto destro del mouse o con due dita.",
+    "hideHint": "Nascondi il suggerimento",
+    "topView": "Guarda dall’alto o di lato",
+    "walls": {
+      "full": "Pareti: tutte alte",
+      "auto": "Pareti: basse solo quelle che coprono la vista",
+      "low": "Pareti: tutte basse"
+    },
+    "fit": "Mostra tutta la mappa",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "burntIn": "È bruciato in {within} delle {of} versioni di questo luogo. Ogni partita ne ha una, scelta a caso.",
+    "burntAt": "Sempre bruciato in: {modes}.",
+    "showBurnt": "Mostralo bruciato",
+    "showStanding": "Mostralo intatto",
+    "loading": "Costruzione della mappa 3D…",
+    "failed": "Impossibile mostrare la mappa 3D. Forse il tuo browser o la tua scheda grafica non la supporta. La mappa piatta funziona ancora."
   },
   "sidebar": {
     "toggle": "Ricerca e filtri",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Impostazioni della mappa",
     "language": "Lingua",
     "iconSize": "Dimensione delle icone",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Nomi dei luoghi",
     "paperGrain": "Trama della carta",
     "heights": "Colori delle altitudini",
+    "trees": "Alberi",
     "groupMarkers": "Ordina i segnaposto vicini",
     "mapBrightness": "Luminosità della mappa",
     "mapBrightnesses": {

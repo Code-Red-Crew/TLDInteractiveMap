@@ -9,6 +9,7 @@ import { languageNames } from '../src/text_resources/languageNames';
 import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
+import { openMapSettings } from './mapSettings';
 import { openSidebar } from './sidebar';
 
 const uk = createTexts(Locale.Ukrainian, ukrainianWords);
@@ -23,7 +24,7 @@ test.describe('for a player whose browser is in Ukrainian', () => {
   test('is in Ukrainian from the start', async ({ page }) => {
     await expect(html(page)).toHaveAttribute('lang', Locale.Ukrainian);
     await openSidebar(page, uk);
-    await expect(page.getByRole('heading', { name: uk.settings.mapDetails })).toBeVisible();
+    await expect(page.getByRole('heading', { name: uk.save.title })).toBeVisible();
     await expect(page).toHaveTitle(uk.pages.region(region.name, region.markers.length).title);
   });
 
@@ -36,7 +37,7 @@ test.describe('for a player whose browser is in Ukrainian', () => {
   });
 
   test('keeps the language that the player chooses', async ({ page }) => {
-    await openSidebar(page, uk);
+    await openMapSettings(page, uk);
     await choose(select(page, uk.settings.language), languageNames[Locale.English]);
     await expect(html(page)).toHaveAttribute('lang', Locale.English);
     await page.reload();
@@ -45,7 +46,7 @@ test.describe('for a player whose browser is in Ukrainian', () => {
 });
 
 test('changes to another language and stays on the same map', async ({ page }) => {
-  await openSidebar(page);
+  await openMapSettings(page);
   await choose(select(page, en.settings.language), languageNames[Locale.Ukrainian]);
   await expect(html(page)).toHaveAttribute('lang', Locale.Ukrainian);
   expect(new URL(page.url()).search).toBe(selectionSearch(region.id));

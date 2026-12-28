@@ -32,12 +32,14 @@
   "app": {
     "disclaimer": "粉丝制作的地图。TLD Interactive Map 是独立项目，未获得 Hinterland Studio Inc. 的授权、赞助或任何其他形式的认可。",
     "trademark": "The Long Dark 是 Hinterland Studio Inc. 在美国和其他国家注册的商标。",
+    "ownership": "The Long Dark 以及此处展示的一切游戏内容，例如地图、室内、模型和名称，均归 Hinterland Studio Inc. 所有。如果 Hinterland 提出要求，我们会移除本网站的任何部分或整个网站。",
     "dataUse": "本站使用 Cloudflare Web Analytics 统计访问量，不使用 Cookie。你添加到地图上的内容只保存在你的浏览器中。",
     "legalNotice": "隐私与法律声明（英文）"
   },
   "welcome": {
     "title": "仍在制作中",
     "message": "这张地图仍在制作。你可能会遇到错误、卡顿或缺失的细节。感谢你的耐心！",
+    "broken": "部分地图、室内和 3D 模型可能显示异常、位置错误或缺失。",
     "close": "知道了"
   },
   "nav": {
@@ -57,6 +59,30 @@
     "markerCount": "地图上有{markers}",
     "markerGroup": "{type}：此处有 {count} 个，请放大",
     "markerKeys": "标记。使用方向键在标记之间移动。"
+  },
+  "terrain": {
+    "open": "3D 地图",
+    "close": "返回平面地图",
+    "rooms": "3D 房间",
+    "plan": "返回平面图",
+    "label": "3D 地图。用方向键移动，按住 Shift 和方向键旋转和倾斜，用 + 和 - 缩放。",
+    "hint": "拖动可移动地图。用鼠标右键或两根手指旋转和倾斜。",
+    "hideHint": "隐藏提示",
+    "topView": "从上方或侧面查看",
+    "walls": {
+      "full": "墙壁：全部显示",
+      "auto": "墙壁：仅降低挡住视线的墙",
+      "low": "墙壁：全部降低"
+    },
+    "fit": "显示整张地图",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "burntIn": "此地点共有 {of} 种版本，其中 {within} 种已烧毁。每局游戏随机采用一种。",
+    "burntAt": "以下难度中始终已烧毁：{modes}。",
+    "showBurnt": "显示烧毁状态",
+    "showStanding": "显示完好状态",
+    "loading": "正在构建 3D 地图…",
+    "failed": "无法显示 3D 地图。你的浏览器或显卡可能不支持。平面地图仍可使用。"
   },
   "sidebar": {
     "toggle": "搜索与筛选",
@@ -260,6 +286,7 @@
     }
   },
   "settings": {
+    "title": "地图设置",
     "language": "语言",
     "iconSize": "图标大小",
     "iconSizes": {
@@ -271,6 +298,7 @@
     "placeNames": "地名",
     "paperGrain": "纸张纹理",
     "heights": "高度颜色",
+    "trees": "树木",
     "groupMarkers": "整理相近的标记",
     "mapBrightness": "地图亮度",
     "mapBrightnesses": {

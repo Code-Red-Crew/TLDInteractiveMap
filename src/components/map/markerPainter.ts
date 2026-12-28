@@ -85,8 +85,8 @@ export class MarkerPainter {
     const side = size * (1 + 2 * BADGE_MARGIN);
     context.save();
     context.translate(center.x, center.y);
-    if (isFaded) context.globalAlpha = FADED_OPACITY;
-    else if (isFound) context.globalAlpha = FOUND_OPACITY;
+    if (isFaded) context.globalAlpha *= FADED_OPACITY;
+    else if (isFound) context.globalAlpha *= FOUND_OPACITY;
     context.rotate((-rotation * Math.PI) / 180);
     context.drawImage(this.badge(look), -side / 2, -side / 2, side, side);
     if (climbTop) {
