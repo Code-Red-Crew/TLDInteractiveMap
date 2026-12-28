@@ -11,7 +11,7 @@ import { projection, startView } from '../src/utils/orbitView';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
 import { gameRegions } from './gameRegions';
-import { modeTab } from './mapActions';
+import { mapImageBox, modeTab } from './mapActions';
 import { inMapSettings } from './mapSettings';
 import { sampleMarker } from './markers';
 import { inSidebar } from './sidebar';
@@ -58,6 +58,63 @@ test('opens the 3D map and goes back to the flat one', async ({ page }) => {
   await button(page, text.terrain.close).click();
   await expect(map3D(page)).toHaveCount(0);
   await expect(button(page, text.editor.add)).toBeVisible();
+});
+
+test('loads only the map that is shown', async ({ page }) => {
+  await openTerrain(page);
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+  await page.reload();
+  await expect(page.locator('.terrain-picture')).toBeVisible();
+  await expect(map3D(page).locator('.map-loading')).toBeEmpty();
+  await expect(page.locator('.map-frame')).toHaveCount(0);
+  expect(asked.some((path) => path.endsWith('/terrain.json'))).toBe(true);
+
+  await button(page, text.terrain.close).click();
+  asked.length = 0;
+  await page.reload();
+  await expect(page.locator('img.leaflet-image-layer')).toBeVisible();
+  await expect(map3D(page)).toHaveCount(0);
+  expect(asked.filter((path) => path.endsWith('/terrain.json'))).toEqual([]);
+});
+
+test('says that it loads until the 3D map can be seen', async ({ page }) => {
+  await page.evaluate(() => {
+    const seen = { drawn: false, empty: 0, message: 0 };
+    Object.assign(window, { seen });
+    const { drawElements } = WebGL2RenderingContext.prototype;
+    WebGL2RenderingContext.prototype.drawElements = function (...values) {
+      seen.drawn = true;
+      drawElements.apply(this, values);
+    };
+    const look = () => {
+      if (document.querySelector('.terrain') && !seen.drawn) {
+        if (document.querySelector('.terrain .page-loading')) seen.message++;
+        else seen.empty++;
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await openTerrain(page);
+  const seen = await page.evaluate(() => ({ ...Reflect.get(window, 'seen') }));
+  expect(seen).toEqual({ drawn: true, empty: 0, message: expect.any(Number) });
+  expect(seen.message).toBeGreaterThan(0);
+});
+
+test('the flat map is where it was after a look at the 3D map', async ({ page }) => {
+  const start = await mapImageBox(page);
+  await button(page, 'Zoom in').click();
+  await expect(page.locator('.map')).not.toHaveClass(/is-gliding/);
+  await expect.poll(async () => (await mapImageBox(page)).width).toBeGreaterThan(start.width * 1.2);
+  const before = await mapImageBox(page);
+  await openTerrain(page);
+  await button(page, text.terrain.close).click();
+  await expect
+    .poll(async () => Math.abs((await mapImageBox(page)).width - before.width))
+    .toBeLessThan(2);
+  const after = await mapImageBox(page);
+  expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeLessThan(3);
 });
 
 test('turns, tilts, zooms and shows the whole map again', async ({ page }) => {

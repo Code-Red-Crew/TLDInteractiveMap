@@ -34,6 +34,8 @@ export class TerrainScene {
   private readonly model: SceneModel;
   private stage: Stage | undefined;
   private frame = 0;
+  /** Called once the first picture is on the screen. */
+  private onFirstPicture: (() => void) | undefined;
   private handlers: SceneHandlers = { onSelect: () => undefined, onClickLand: () => undefined };
 
   constructor(model: SceneModel) {
@@ -41,8 +43,11 @@ export class TerrainScene {
     this.land = model.land;
   }
 
-  /** Puts the map into an element. `onRefused` is called when this browser cannot draw it, or stops doing so. */
-  attach(host: HTMLElement, onRefused: () => void) {
+  /**
+   * Puts the map into an element. `onRefused` is called when this browser cannot draw it, or stops doing so, and `onDrawn`
+   * once it can be seen.
+   */
+  attach(host: HTMLElement, onRefused: () => void, onDrawn: () => void) {
     const [picture, overlayCanvas] = [
       document.createElement('canvas'),
       document.createElement('canvas'),
@@ -72,6 +77,7 @@ export class TerrainScene {
     });
     const resizes = new ResizeObserver(() => this.redraw());
     resizes.observe(host);
+    this.onFirstPicture = onDrawn;
     this.stage = { host, picture, overlayCanvas, renderer, overlay, controls, resizes };
     // The names are drawn with a font that may still load.
     void document.fonts.ready.then(() => this.redraw());
@@ -81,6 +87,7 @@ export class TerrainScene {
   detach() {
     const { stage } = this;
     this.stage = undefined;
+    this.onFirstPicture = undefined;
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     if (!stage) return;
@@ -175,7 +182,12 @@ export class TerrainScene {
     if (this.frame || !this.stage) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = 0;
-      if (this.stage) this.draw(this.stage, this.stage.controls.current());
+      if (!this.stage) return;
+      this.draw(this.stage, this.stage.controls.current());
+      const { onFirstPicture } = this;
+      this.onFirstPicture = undefined;
+      // In the next frame, when the browser has shown this one.
+      if (onFirstPicture) requestAnimationFrame(onFirstPicture);
     });
   }
 

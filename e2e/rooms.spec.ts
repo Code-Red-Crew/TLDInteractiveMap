@@ -24,6 +24,8 @@ async function openRooms(page: Page) {
 test('shows the rooms of a building in 3D, and its plan again', async ({ page }) => {
   await page.goto(inside);
   await openRooms(page);
+  // Neither the plan nor the map is there as well.
+  await expect(page.locator('.map-frame')).toHaveCount(0);
   await rooms(page).getByRole('button', { name: text.terrain.plan }).click();
   await expect(rooms(page)).toHaveCount(0);
   await expect(sheet(page).locator('img.leaflet-image-layer')).toBeVisible();

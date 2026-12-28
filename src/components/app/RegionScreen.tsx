@@ -24,6 +24,7 @@ import { Expansion } from '../../enums/Expansion';
 import { SidebarSection } from '../../enums/SidebarSection';
 import { EXPANSION_SETTINGS } from '../../constants/expansions';
 import { ownedExpansions } from '../../utils/ownedExpansions';
+import { SceneLoading } from '../terrain/SceneLoading';
 import { ShowTypesButtons } from '../sidebar/ShowTypesButtons';
 import { SidebarFold } from '../sidebar/SidebarFold';
 import { RunSelect } from '../runs/RunSelect';
@@ -74,6 +75,7 @@ import { useTypeFilter } from '../../hooks/useTypeFilter';
 import { useUrlSearch } from '../../hooks/useUrlSearch';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
+import type { MapPosition } from '../../types/geometry';
 import type { Highlight } from '../../types/highlight';
 import { containersInMode, containersWith, idsToHighlight } from '../../utils/containers';
 import { isInside } from '../../utils/coordinates';
@@ -149,6 +151,13 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
+  // Where the flat map was before the 3D map took its place.
+  const [flatPosition, setFlatPosition] = useState<{ regionId: string; position: MapPosition }>();
+  const regionId = summary.id;
+  const keepFlatPosition = useCallback(
+    (position: MapPosition) => setFlatPosition({ regionId, position }),
+    [regionId],
+  );
   const [highlight, setHighlight] = useState<Highlight>();
   // Always the same function; see `MarkerPopup`.
   const showGroup = useCallback(
@@ -598,91 +607,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           />
         </SidebarFold>
       </Sidebar>
-      <MapView
-        key={region.id}
-        region={region}
-        dataState={regionData.state}
-        markers={shown}
-        // It opens again when the player comes back out.
-        selected={inside || terrain ? undefined : selected}
-        highlightedIds={highlightedIds}
-        interior={interiorOfOpen}
-        onLookInside={select}
-        exitLinks={exitLinks}
-        isCovered={inside !== undefined || terrain !== undefined}
-        foundIds={foundIds}
-        emptyIds={markedAsEmpty}
-        iconSize={settings.iconSize}
-        groupMarkers={settings.groupMarkers}
-        notes={notes}
-        saveText={openSaveText}
-        loot={regionData.loot}
-        mode={mode}
-        showGrain={settings.showPaperGrain}
-        showHeights={settings.showHeights}
-        rotation={rotation}
-        rotationButtons={{
-          upright: text.map.northUp,
-          uprightIcon: TOOL_ICONS.north,
-          left: text.map.turnLeft,
-          right: text.map.turnRight,
-        }}
-        onRotate={setRotation}
-        // While drawing, a tap on a marker uses its position.
-        onSelect={(marker) =>
-          isPicking ? pickPoint({ x: marker.x, y: marker.y }) : select(region.id, marker.id)
-        }
-        onClose={clearMarker}
-        onToggleFound={progress.toggleFound}
-        onEdit={setEditor}
-        onShowGroup={hasGroup ? showGroup : undefined}
-        onHideType={outdoorTypes.remove}
-        onReport={openFeedback}
-        labels={
-          <>
-            <MapGrid image={image} />
-            {selected && <PassageLines passages={passagesFrom(selected, markers)} image={image} />}
-            {(settings.showPlaceNames || shownPlace) && (
-              <PlaceNames
-                places={settings.showPlaceNames ? region.places : []}
-                highlighted={shownPlace}
-                image={image}
-                rotation={rotation}
-              />
-            )}
-          </>
-        }
-      >
-        <Drawings
-          image={region.image}
-          routes={showRoutes ? routes : []}
-          areas={showAreas ? areas : []}
-          editor={editor}
-          rotation={rotation}
-          onEdit={isPicking ? undefined : setEditor}
-        />
-        {isPicking && (
-          <MapClicks
-            image={region.image}
-            onClick={(point) => {
-              if (isInside(point, region.image)) pickPoint(point);
-            }}
-          />
-        )}
-        {!terrain && phoneSearch}
-        {shownPlace && <ShowPlace place={shownPlace} image={image} />}
-        {!inside && !terrain && topControls}
-        <MapToolbar
-          editor={editor}
-          onChange={changeTool}
-          onOpenTerrain={image.terrain && openTerrain}
-          settings={mapSettings}
-        />
-        {/* While drawing, a tap in its corner would leave the map and lose the drawing. */}
-        {!isPicking && worldButton}
-      </MapView>
-      {terrain && (
-        <Suspense>
+      {/* Only the map that is seen is on the page: each has files of its own that take a while to load. */}
+      {terrain ? (
+        <Suspense fallback={<SceneLoading />}>
           <TerrainView
             key={region.id}
             image={image}
@@ -736,6 +663,94 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             {worldButton}
           </TerrainView>
         </Suspense>
+      ) : (
+        <MapView
+          key={region.id}
+          region={region}
+          dataState={regionData.state}
+          markers={shown}
+          // It opens again when the player comes back out.
+          selected={inside ? undefined : selected}
+          highlightedIds={highlightedIds}
+          interior={interiorOfOpen}
+          onLookInside={select}
+          exitLinks={exitLinks}
+          isCovered={inside !== undefined}
+          startPosition={flatPosition?.regionId === region.id ? flatPosition.position : undefined}
+          onLeave={keepFlatPosition}
+          foundIds={foundIds}
+          emptyIds={markedAsEmpty}
+          iconSize={settings.iconSize}
+          groupMarkers={settings.groupMarkers}
+          notes={notes}
+          saveText={openSaveText}
+          loot={regionData.loot}
+          mode={mode}
+          showGrain={settings.showPaperGrain}
+          showHeights={settings.showHeights}
+          rotation={rotation}
+          rotationButtons={{
+            upright: text.map.northUp,
+            uprightIcon: TOOL_ICONS.north,
+            left: text.map.turnLeft,
+            right: text.map.turnRight,
+          }}
+          onRotate={setRotation}
+          // While drawing, a tap on a marker uses its position.
+          onSelect={(marker) =>
+            isPicking ? pickPoint({ x: marker.x, y: marker.y }) : select(region.id, marker.id)
+          }
+          onClose={clearMarker}
+          onToggleFound={progress.toggleFound}
+          onEdit={setEditor}
+          onShowGroup={hasGroup ? showGroup : undefined}
+          onHideType={outdoorTypes.remove}
+          onReport={openFeedback}
+          labels={
+            <>
+              <MapGrid image={image} />
+              {selected && (
+                <PassageLines passages={passagesFrom(selected, markers)} image={image} />
+              )}
+              {(settings.showPlaceNames || shownPlace) && (
+                <PlaceNames
+                  places={settings.showPlaceNames ? region.places : []}
+                  highlighted={shownPlace}
+                  image={image}
+                  rotation={rotation}
+                />
+              )}
+            </>
+          }
+        >
+          <Drawings
+            image={region.image}
+            routes={showRoutes ? routes : []}
+            areas={showAreas ? areas : []}
+            editor={editor}
+            rotation={rotation}
+            onEdit={isPicking ? undefined : setEditor}
+          />
+          {isPicking && (
+            <MapClicks
+              image={region.image}
+              onClick={(point) => {
+                if (isInside(point, region.image)) pickPoint(point);
+              }}
+            />
+          )}
+          {phoneSearch}
+          {shownPlace && <ShowPlace place={shownPlace} image={image} />}
+          {!inside && topControls}
+          <MapToolbar
+            editor={editor}
+            onChange={changeTool}
+            onOpenTerrain={image.terrain && openTerrain}
+            settings={mapSettings}
+          />
+          {/* While drawing, a tap in its corner would leave the map and lose the drawing. */}
+          {!isPicking && worldButton}
+        </MapView>
       )}
       {inside && (
         <InteriorView

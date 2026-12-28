@@ -6,6 +6,7 @@ import type { Marker, Place } from '../../data/schema';
 import type { IconSize } from '../../enums/IconSize';
 import { LoadState } from '../../enums/LoadState';
 import { WallView } from '../../enums/WallView';
+import { useHasPainted } from '../../hooks/useHasPainted';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
 import type { ClimbEnds, SceneModel } from '../../types/space';
@@ -98,18 +99,30 @@ export function SceneView({
 }: SceneViewProps) {
   const isPhone = useMediaQuery(PHONE_QUERY);
   const host = useRef<HTMLDivElement>(null);
-  const scene = useMemo(() => model && new TerrainScene(model), [model]);
+  // Building it can take a second, in which the browser shows nothing new: the message has to be there before.
+  const hasPainted = useHasPainted();
+  const scene = useMemo(
+    () => (hasPainted && model ? new TerrainScene(model) : undefined),
+    [hasPainted, model],
+  );
   // This browser or its graphics card could not draw it.
   const [refused, setRefused] = useState<TerrainScene>();
   const isRefused = scene !== undefined && refused === scene;
+  // The files are there before there is anything to see.
+  const [drawn, setDrawn] = useState<TerrainScene>();
+  const isDrawn = scene !== undefined && drawn === scene;
 
   useEffect(() => {
     if (!scene || !host.current) return;
-    scene.attach(host.current, () => setRefused(scene));
+    scene.attach(
+      host.current,
+      () => setRefused(scene),
+      () => setDrawn(scene),
+    );
     return () => scene.detach();
   }, [scene]);
 
-  const drawn = useMemo(
+  const drawnBadges = useMemo(
     () =>
       drawnMarkers(markers, {
         iconSize,
@@ -121,7 +134,7 @@ export function SceneView({
     [markers, iconSize, foundIds, emptyIds, selected?.id, highlightedIds],
   );
   // These come after the scene is on the page, also when it is put there again.
-  useEffect(() => scene?.setMarkers(drawn, groupMarkers), [scene, drawn, groupMarkers]);
+  useEffect(() => scene?.setMarkers(drawnBadges, groupMarkers), [scene, drawnBadges, groupMarkers]);
   useEffect(() => scene?.setPlaces(places, shownPlace), [scene, places, shownPlace]);
   useEffect(() => scene?.setLines(lines), [scene, lines]);
   useEffect(() => scene?.setStates(states), [scene, states]);
@@ -148,11 +161,9 @@ export function SceneView({
   // The keyboard goes on from here, not from the map behind.
   useEffect(() => host.current?.focus(), []);
 
-  const message = {
-    [LoadState.Loading]: text.terrain.loading,
-    [LoadState.Failed]: text.terrain.failed,
-    [LoadState.Ready]: undefined,
-  }[isRefused ? LoadState.Failed : state];
+  const isFailed = isRefused || state === LoadState.Failed;
+  const isLoading = !isFailed && !isDrawn;
+  const message = isFailed ? text.terrain.failed : isLoading && text.terrain.loading;
   const controls = () => scene?.controls();
 
   return (
@@ -226,7 +237,7 @@ export function SceneView({
       <div role="status" className="map-loading">
         {message && (
           <p className="page-loading">
-            {state === LoadState.Loading && <ContourSpinner />}
+            {isLoading && <ContourSpinner />}
             {message}
           </p>
         )}

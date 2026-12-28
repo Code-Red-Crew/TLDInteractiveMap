@@ -50,6 +50,18 @@
   filter: brightness(0.55) saturate(0.85);
 }
 
+/*
+ * A region in 3D always takes a moment, so its message is there at once. It also goes on without a break when the code
+ * has arrived and the files follow. Rooms are often there sooner than a message could be read.
+ */
+.terrain .page-loading {
+  animation: none;
+}
+
+.interior .terrain .page-loading {
+  animation: appear 0.2s 0.3s backwards;
+}
+
 /* Turn and zoom buttons, where the flat map has them. */
 .terrain-turn {
   position: absolute;
