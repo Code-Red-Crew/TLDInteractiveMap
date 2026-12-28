@@ -136,6 +136,7 @@ export function TerrainView({
                 isBurnt={burnable.startsBurnt !== changedIds.has(burnable.marker)}
                 burntIn={burnable.burntIn}
                 of={burnable.of}
+                burntAt={burnable.burntAt}
                 onToggle={() => toggleState([burnable.marker])}
               />
             )}

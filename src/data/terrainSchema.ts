@@ -7,6 +7,7 @@ import {
 } from '../constants/terrainShapes';
 import { BlockRoof } from '../enums/BlockRoof';
 import { Pattern } from '../enums/Pattern';
+import { SurvivalMode } from '../enums/SurvivalMode';
 import { VehicleKind } from '../enums/VehicleKind';
 
 /** Whole numbers, checked in one go: these lists have up to a million of them, and one check for each takes a while. */
@@ -194,20 +195,23 @@ const stateSchema = z.strictObject({
   things: z.array(thingSchema),
 });
 
-/** A building that has burnt down in some runs, picked at random. */
+/** A building that has burnt down in some runs, picked at random or by the difficulty. */
 const burnableSchema = z
   .strictObject({
     /** The id of its marker. */
     marker: z.string(),
     /** In how many of the versions of its place it has burnt down. */
-    burntIn: z.number().int().min(1),
-    of: z.number().int().min(2),
+    burntIn: z.number().int().min(0),
+    of: z.number().int().min(1),
+    /** Where it has burnt down in every run. The versions are for the other difficulties. */
+    burntAt: z.array(z.enum(SurvivalMode)).min(1).optional(),
     /** How the map shows it until the player changes that. */
     startsBurnt: z.boolean(),
     standing: stateSchema,
     burnt: stateSchema,
   })
-  .refine(({ burntIn, of }) => burntIn < of, 'it has to stand in some versions');
+  .refine(({ burntIn, of }) => burntIn < of, 'it has to stand in some versions')
+  .refine(({ burntIn, burntAt }) => burntIn > 0 || burntAt, 'it has to burn down somewhere');
 
 /** A climbing rope, from its anchor down. */
 const ropeSchema = z.strictObject({

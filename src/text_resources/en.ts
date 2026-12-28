@@ -141,6 +141,7 @@ export const en = {
     zoomOut: 'Zoom out',
     burntIn: (within: number, of: number) =>
       `It has burnt down in ${within} of ${of} versions of this place. Each run has one, picked at random.`,
+    burntAt: (modes: readonly SurvivalMode[]) => `Always burnt down on: ${modeList(modes)}.`,
     showBurnt: 'Show it burnt down',
     showStanding: 'Show it standing',
     loading: 'Building the 3D map…',

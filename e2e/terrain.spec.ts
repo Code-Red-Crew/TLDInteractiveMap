@@ -136,10 +136,41 @@ test('opens a marker with a click', async ({ page }) => {
   await expect(card(page)).toHaveCount(0);
 });
 
+test('tells where a building always burns down, and shows it both ways', async ({ page }) => {
+  const burntAt = [SurvivalMode.Interloper, SurvivalMode.Misery];
+  const [standing, ...others] = terrain.houses;
+  await page.route('**/sample-region/terrain.json*', (route) =>
+    route.fulfill({
+      json: {
+        ...terrain,
+        houses: others,
+        burnable: [
+          {
+            marker: deer.id,
+            burntIn: 0,
+            of: 1,
+            burntAt,
+            startsBurnt: false,
+            standing: { houses: [standing], things: [] },
+            burnt: { houses: [], things: [] },
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto(selectionSearch(region.id, deer.id));
+  await openTerrain(page);
+  await expect(card(page)).toContainText(text.terrain.burntAt(burntAt));
+  const whole = await picture(page);
+  await button(page, text.terrain.showBurnt).click();
+  await expect(button(page, text.terrain.showStanding)).toBeVisible();
+  await expect.poll(() => picture(page)).not.toBe(whole);
+});
+
 test('still shows a marker that land hides', async ({ page }) => {
   const under = 10;
   const height = onLand(readLand(terrain, region.image), deer).y - under;
-  await page.route('**/sample-region/terrain.json', (route) =>
+  await page.route('**/sample-region/terrain.json*', (route) =>
     route.fulfill({ json: { ...terrain, markerHeights: { [deer.id]: height } } }),
   );
   await openTerrain(page);

@@ -1,3 +1,4 @@
+import { SurvivalMode } from '../enums/SurvivalMode';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { MAX_IMAGE_FILE_BYTES } from '../constants/map';
@@ -79,6 +80,21 @@ test.each([
       ],
     },
   ],
+  [
+    'a building that never burns down',
+    {
+      burnable: [
+        {
+          marker: 'cabin',
+          burntIn: 0,
+          of: 1,
+          startsBurnt: false,
+          standing: { houses: [], things: [] },
+          burnt: { houses: [], things: [] },
+        },
+      ],
+    },
+  ],
   ['a thing whose shape is not there', { things: [{ of: 0, places: [] }] }],
   [
     'half a place of a thing',
@@ -86,4 +102,20 @@ test.each([
   ],
 ])('rejects %s', (_, change) => {
   expect(terrainSchema.safeParse({ ...terrain, ...change }).success).toBe(false);
+});
+
+test('accepts a building that only the difficulty burns down', () => {
+  const state = { houses: [], things: [] };
+  const burnable = [
+    {
+      marker: 'cabin',
+      burntIn: 0,
+      of: 1,
+      burntAt: [SurvivalMode.Misery],
+      startsBurnt: false,
+      standing: state,
+      burnt: state,
+    },
+  ];
+  expect(terrainSchema.safeParse({ ...terrain, burnable }).success).toBe(true);
 });
