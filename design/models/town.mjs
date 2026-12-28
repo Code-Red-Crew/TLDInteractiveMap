@@ -1670,11 +1670,8 @@ export function truckWithTrailers() {
   ];
   return [
     ...moved(swung(leaning(cab, 'x', 0.15), 0.45), [-17.4, 0.2, 2.6]),
-    ...moved(swung(leaning(trailer, 'z', 0.07), 0.13), [-6.9, 2.2, 0.3]),
-    ...moved(swung(leaning(trailer, 'x', -0.14), -0.42), [11.9, 4, -0.1]).map(({ color, p }) => ({
-      color,
-      p,
-    })),
+    ...moved(swung(leaning(trailer, 'z', 0.07), -0.17), [-6.4, 2.2, 0.6]),
+    ...moved(swung(leaning(trailer, 'x', -0.14), 0.42), [11.9, 4, -0.1]),
   ];
 }
 /** A steel bridge on slanted legs over a gorge. */

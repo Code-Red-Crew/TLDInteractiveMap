@@ -1746,26 +1746,42 @@ export const mineTruck = () => {
   ];
   return [
     ...[-2.2, 2.2].flatMap((z) => [...wheel(-3, z, 0.55), ...wheel(2.5, z, 0.42)]),
-    ...block([-4, 3.9], [1.3, 2], [-1, 1], dark),
+    ...block([-4, 3.9], [1, 2.6], [-1.1, 1.1], dark),
     ...block([2, 4.6], [1.2, 3], [-1.9, 1.9], yellow),
     ...block([4.6, 4.75], [1.5, 2.8], [-1, 1], dark),
     ...block([1.6, 3.5], [3, 4.7], [-1.8, 0.7], yellow),
     ...block([1.7, 3.56], [3.6, 4.5], [-1.7, 0.6], 0x3a4146),
-    ...between(bed([3.6, 2.2]), bed([5.9, 5.1], true), {
+    ...between(bed([2.9, 2.3]), bed([5.1, 4.7], true), {
       sides: yellow,
       lid: mix(yellow, 0, 0.35),
     }),
     ...steps(-4.6, 1.4, 1.2).flatMap(([a]) =>
       [-2.36, 2.3].flatMap((z) =>
         beam(
-          [a + 0.3, 3.4 - (a + 4.6) * 0.18, z],
-          [a, 5.7 - (a + 4.6) * 0.12, z],
+          [a + 0.3, 2.8 - (a + 4.6) * 0.08, z],
+          [a, 4.95 - (a + 4.6) * 0.05, z],
           0.2,
           mix(yellow, 0, 0.25),
         ),
       ),
     ),
-    ...plate([1.2, 4.4], [-2.5, 5.3], [2.5, 5.3], 0.2, yellow),
+    ...[[-2.4, 2.4]].flatMap(([z, end]) =>
+      between(
+        [
+          [1.1, 4.5, z],
+          [4.3, 5.9, z],
+          [4.3, 5.9, end],
+          [1.1, 4.5, end],
+        ],
+        [
+          [1.1, 4.75, z],
+          [4.3, 6.1, z],
+          [4.3, 6.1, end],
+          [1.1, 4.75, end],
+        ],
+        { sides: yellow, lid: yellow },
+      ),
+    ),
     ...[-1.7, 1.7].flatMap((z) => block([4.6, 4.8], [2.2, 2.6], [z - 0.2, z + 0.2], 0xb0a98f)),
   ];
 };
@@ -2463,5 +2479,67 @@ export const boardTank = ({ x, y, z }) => {
     ...tip(loop(0.82, 2), [c[0], y[1], c[1]], SNOW, wood),
     ...beam([c[0] + 1.6, at(0.76), c[1] + 0.6], [c[0] + 2.4, at(0.4), c[1] + 1], 0.3, wood),
     ...beam([c[0] + 2.4, at(0.4), c[1] + 1], [x[1], at(0.32), z[1] - 0.2], 0.3, wood),
+  ];
+};
+/** A shed over the rails that snow slides broke: leaning frames below what is left of its snowy roof. */
+export const brokenSnowShed = () => {
+  const wood = 0x7b736b;
+  const dark = 0x635b51;
+  return [
+    ...[-11.8, -7.2, -2.6, 2, 6.6, 11.6].flatMap((x, i) => {
+      const lean = [0.5, 1.6, -0.8, 2.2, 0.6, -0.4][i];
+      const high = [9.5, 11.2, 12.4, 10.8, 12.8, 11.4][i];
+      return [
+        ...beam([x, 0, -5], [x + lean, high, -4.4], 0.42, wood),
+        ...beam([x, 0, 5.8], [x + lean * 0.6, high - 1.6, 5.4], 0.42, wood),
+        ...beam([x + lean, high - 0.4, -5.2], [x + lean * 0.6, high - 1.9, 6.2], 0.4, dark),
+        ...beam([x + 0.2, 1.2, -4.8], [x + lean * 0.5, high * 0.6, 5.2], 0.26, dark),
+      ];
+    }),
+    ...[2.4, 5.4, 8.4].flatMap((y) => beam([-11.6, y, -4.9], [11.4, y + 0.6, -4.6], 0.3, dark)),
+    ...[2, 4.6].flatMap((y) => beam([1, y, 5.7], [11.8, y + 0.3, 5.6], 0.3, wood)),
+    ...beam([-10, 0.2, 7.6], [-4.4, 5.8, 3.6], 0.32, wood),
+    ...beam([-1.6, 0.2, 8.4], [1.8, 6.4, 4.2], 0.32, dark),
+    ...beam([5, 0.2, -6.8], [9.6, 4.2, 1.4], 0.32, wood),
+  ];
+};
+/** The hut of a telegraph line on short posts: a sloping snowy roof, a door with steps, and a boardwalk. */
+export const telegraphHut = () => {
+  const pale = 0xb6b0ad;
+  const wood = 0x86766d;
+  const base = 0x625a64;
+  return [
+    ...wall(
+      'x',
+      [-2.2, 2.2],
+      [
+        [-3.4, 1.6],
+        [1.4, 1.6],
+        [1.4, 4.7],
+        [-3.4, 5.5],
+      ],
+      pale,
+    ),
+    ...block([-2.3, 2.3], [1, 1.7], [-3.5, 1.5], base),
+    ...[-2.1, 1.7].flatMap((x) =>
+      [-3.2, -0.9, 1].flatMap((z) => block([x, x + 0.4], [0, 1], [z, z + 0.4], base)),
+    ),
+    ...plate([-2.45, 2.5], [-3.75, 5.54], [1.8, 4.62], 0.16, 0x8b5d46, 0x9e674b),
+    ...plate([-2.35, 2.3], [-3.85, 5.7], [1.2, 4.86], 0.5, SNOW, SNOW),
+    ...hole('x', 2.22, [-1.6, -0.5], [1.75, 3.9], 0x3c4446, 0x9a9492),
+    ...hole('z', -3.42, [-1, 0.5], [3.9, 4.5], 0x9bb0be, 0x6d6663),
+    ...[0.7, 1.05, 1.4].flatMap((y, i) =>
+      block([2.3, 3.3 - i * 0.32], [y, y + 0.1], [-1.8, -0.4], wood),
+    ),
+    ...[2.4, 3.3, 4.2, 5.1, 6, 6.9].flatMap((x) =>
+      block([x, x + 0.75], [0.6, 0.72], [-2.5, 0.1], wood),
+    ),
+    ...[-2.1, -0.3].flatMap((z) => block([2.3, 7.65], [0.42, 0.6], [z, z + 0.18], base)),
+    ...[0, 0.75, 1.5, 2.25, 3].flatMap((y, i) =>
+      block([-0.75, 2.2], [y, y + 0.75], [-3.75 - (i % 2) * 0.1, -3.6], i % 2 ? wood : 0x918275),
+    ),
+    ...block([0.2, 1.4], [0.7, 3.1], [1.45, 1.6], wood),
+    ...block([-0.6, 0.1], [0.7, 2.6], [1.45, 1.6], base),
+    ...beam([2, 0.7, 3.8], [4.8, 0.7, 1.6], 0.3, wood),
   ];
 };
