@@ -62,6 +62,7 @@ export function WorldScreen() {
           <footer className="legal">
             <p>{text.app.disclaimer}</p>
             <p>{text.app.trademark}</p>
+            <p>{text.app.ownership}</p>
             <DataUse />
           </footer>
         </div>

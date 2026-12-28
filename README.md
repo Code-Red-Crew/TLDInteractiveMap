@@ -277,10 +277,12 @@ The legal notice (`legal.ts`) and the pages for search engines (`pages.ts`) are 
 
 ## License
 
-Copyright (c) 2026 Code Red Crew. All rights reserved. The code is public for viewing only: you may not use, copy, change or distribute it without written permission. See [LICENSE](LICENSE). This does not cover The Long Dark itself, or map images and data credited to other authors.
+Copyright (c) 2026 Code Red Crew. All rights reserved. The code is public for viewing only: you may not use, copy, change or distribute it without written permission. See [LICENSE](LICENSE). This does not cover The Long Dark or anything shown from it, or map images and data credited to other authors.
 
 ## Disclaimer
 
 This is a free, non-commercial project made by fans. TLD Interactive Map is an independent project and has not been authorized, sponsored, or otherwise approved by Hinterland Studio Inc.
 
 The Long Dark is a trademark of Hinterland Studio Inc., registered in the United States and other countries.
+
+The Long Dark and everything shown here from the game, such as maps, interiors, models and names, belong to Hinterland Studio Inc. If Hinterland asks us to, we will remove any part of this site, or all of it.

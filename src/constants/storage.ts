@@ -7,8 +7,8 @@ export const PROGRESS_KEY = 'tld-interactive-map.progress';
 /** How the player wants the map to look. */
 export const SETTINGS_KEY = 'tld-interactive-map.settings';
 
-/** Whether the message for the first visit was closed. */
-export const WELCOME_SEEN_KEY = 'tld-interactive-map.welcome-seen';
+/** Whether the message for the first visit was closed. Another number shows it once more to everyone, after its text changed. */
+export const WELCOME_SEEN_KEY = 'tld-interactive-map.welcome-seen-2';
 
 /** Version of the saved format. Raise it only together with code that converts older data. */
 export const PROGRESS_VERSION = 1;

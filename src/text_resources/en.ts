@@ -89,6 +89,7 @@ export const en = {
   app: {
     disclaimer: legalText.disclaimer,
     trademark: legalText.trademark,
+    ownership: legalText.ownership,
     dataUse:
       'This site counts visits with Cloudflare Web Analytics, without cookies. What you add to the map is saved only in your browser.',
     legalNotice: legalText.title,
@@ -97,6 +98,8 @@ export const en = {
     title: 'Work in progress',
     message:
       'This map is still being made. You may run into bugs, slow moments or missing details. Thank you for your patience!',
+    broken:
+      'Some maps, interiors and 3D models may look broken, stand in the wrong place or be missing.',
     close: 'Got it',
   },
   nav: {

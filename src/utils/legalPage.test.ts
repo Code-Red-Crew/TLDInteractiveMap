@@ -12,6 +12,7 @@ test('has every section and link of the notice', () => {
   }
   expect(page).toContain(legalText.disclaimer);
   expect(page).toContain(legalText.trademark);
+  expect(page).toContain(legalText.ownership);
 });
 
 test('names the address that the counting script comes from', () => {
