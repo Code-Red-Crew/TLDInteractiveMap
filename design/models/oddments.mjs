@@ -297,6 +297,18 @@ export const brokenBridge = () => {
       ...beam([-3.8, 10.8, z * 0.8], [-18.4, 0.4, z], 0.6, timber),
       ...beam([11.6, 11.6, z * 0.8], [22.8, 2.6, z], 0.6, timber),
     ]),
+    // Snow on the beams across and in heaps on the decks.
+    ...[...left, ...right].flatMap(([x, y]) =>
+      beam([x, y + 0.45, -4.3], [x, y + 0.45, 4.3], 1.3, SNOW, 0.35),
+    ),
+    ...[
+      [-33, 10.9, -1.5],
+      [-22, 12.1, 1.6],
+      [-9, 13.4, -1.2],
+      [12, 15.5, 1.4],
+      [24, 17.5, -1.5],
+      [35, 19.4, 1],
+    ].flatMap(([x, y, z]) => beam([x - 2, y, z], [x + 2, y + 0.4, z + 0.8], 2.6, SNOW, 0.3)),
   ];
 };
 /** The bare cellar walls of a house, with the flight of steps down into them at +x. */

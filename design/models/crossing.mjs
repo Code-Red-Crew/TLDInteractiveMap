@@ -1,4 +1,5 @@
 import {
+  onWall,
   beam,
   between,
   block,
@@ -17,7 +18,6 @@ import {
   wall,
 } from './kit.mjs';
 import { boxAt, prisonWall, watchTower, wallPanel } from './prison.mjs';
-import { prisonBus } from './town.mjs';
 
 // The prison as survivors find it, the ore works and the railway of the passes that the expansions add, drawn by hand.
 
@@ -94,6 +94,71 @@ export const gateWithTower = () => [
   ]),
   ...boxAt([-6.3, 5.3], [1.6, 0.4], -20, [1.7, 4.3], 0x5b4437),
 ];
+/** The bus of the prison without its wheels, which lie beside it as things of their own. Its nose is at +x. */
+export const coach = ({ paint = 0x3f5666, snow = true } = {}) => {
+  const dark = mix(paint, 0, 0.35);
+  const black = 0x23282b;
+  const pane0 = 0x78909a;
+  const Z = 1.27;
+  const [back, front] = [-6.1, 4.1];
+  const face = (z) => ({ axis: 'z', at: z, way: Math.sign(z) });
+  const windows = steps(back + 0.35, 2.9, 0.93);
+  return [
+    // The body: skirt, sides and a roof with sloping edges.
+    ...block([back, front], [0.45, 2.1], [-Z, Z], paint),
+    ...block([back, front], [2.1, 3], [-Z + 0.05, Z - 0.05], dark),
+    ...block([back, front], [3, 3.35], [-Z, Z], paint),
+    ...block([back, front], [3.35, 3.8], [-Z, Z], paint, {
+      top: { x: [back + 0.15, front - 0.15], z: [-0.85, 0.85] },
+      lid: snow ? SNOW : paint,
+    }),
+    ...(snow
+      ? block([back + 0.2, front - 0.2], [3.8, 3.98], [-0.8, 0.8], SNOW, {
+          top: { x: [back + 0.45, front - 0.45], z: [-0.55, 0.55] },
+        })
+      : []),
+    ...[-Z, Z].flatMap((z) => [
+      ...windows.flatMap(([a, b], i) => [
+        ...onWall(face(z), [a + 0.05, b - 0.05], [2.14, 2.96], 0.03, i % 3 ? black : pane0),
+        ...onWall(face(z), [a - 0.03, a + 0.05], [2.1, 3], 0.05, paint),
+      ]),
+      ...[1.35, 1.95].flatMap((y) =>
+        onWall(face(z), [back, front], [y - 0.05, y + 0.05], 0.05, dark),
+      ),
+      // The arches over the wheels.
+      ...onWall(face(z), [-3.75, -2.45], [0.45, 1.2], 0.03, black),
+    ]),
+    // The way in at the front and the open door at the back.
+    ...onWall(face(Z), [3.05, 3.85], [0.5, 2.95], 0.06, black),
+    ...block([back - 0.03, back], [0.75, 2.9], [-0.42, 0.42], black),
+    ...block([back - 0.05, back], [2.15, 2.9], [0.55, 1.12], pane0),
+    ...block([back - 0.05, back], [2.15, 2.9], [-1.12, -0.55], pane0),
+    ...block([front, front + 0.05], [2.15, 2.95], [-1.1, -0.05], pane0),
+    ...block([front, front + 0.05], [2.15, 2.95], [0.05, 1.1], pane0),
+    ...[-0.95, -0.6, 0.6, 0.95].flatMap((z) =>
+      block([front, front + 0.07], [3.1, 3.22], [z - 0.08, z + 0.08], 0xa8643a),
+    ),
+    // The nose with its grille, lights and bumper.
+    ...block([front, 5.75], [0.75, 1.75], [-1.02, 1.02], paint, {
+      top: { x: [front, 5.65], z: [-0.92, 0.92] },
+    }),
+    ...block([front, 5.65], [1.75, 2.1], [-0.92, 0.92], paint, {
+      top: { x: [front, 5.4], z: [-0.7, 0.7] },
+      lid: snow ? SNOW : paint,
+    }),
+    ...block([5.75, 5.8], [0.85, 1.7], [-0.55, 0.55], black),
+    ...[-0.78, 0.78].flatMap((z) =>
+      block([5.75, 5.82], [1.1, 1.38], [z - 0.17, z + 0.17], 0xc9c4b0),
+    ),
+    ...[-1.03, 1.03].flatMap((z) => onWall(face(z), [4.35, 5.45], [0.75, 1.3], 0.03, black)),
+    ...block([5.75, 5.95], [0.45, 0.75], [-1.22, 1.22], black),
+    ...block([back - 0.15, back], [0.45, 0.68], [-1.2, 1.2], black),
+    ...[-1, 1].flatMap((s) => [
+      ...beam([4.15, 2.5, s * 1.2], [4.5, 2.6, s * 1.55], 0.05, black),
+      ...block([4.45, 4.55], [2.3, 2.75], [s * 1.55 - 0.12, s * 1.55 + 0.12], black),
+    ]),
+  ];
+};
 /** The garage at the wall with a bus under its roof. */
 export const busGarage = () => [
   ...block([-10.2, 8], [0, 3], [-5.4, 3.4], 0x565c5a),
@@ -117,13 +182,13 @@ export const busGarage = () => [
     ...block([x - 0.14, x + 0.14], [0, 7.4], [6.3, 6.58], WOOD),
     ...beam([x, 6.4, 6.4], [x, 7.5, 5.2], 0.14, WOOD),
   ]),
-  ...moved(swung(prisonBus(), -Math.PI / 2), [3.6, 2.6, 3.2]).filter(({ p }) =>
+  ...moved(swung(coach(), -Math.PI / 2), [3.6, 2.55, 3.2]).filter(({ p }) =>
     p.some(([, , z]) => z > 3.3),
   ),
 ];
 /** A bus that ran against a barrier of concrete. */
 export const busAtBarrier = () => [
-  ...moved(prisonBus(), [0, 0.4, 0]),
+  ...coach(),
   ...moved(
     swung(
       [

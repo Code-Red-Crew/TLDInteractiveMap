@@ -588,44 +588,47 @@ export const bathTub = lengthwise((r, c, { feet = false } = {}) => {
   ];
 });
 /** A shower in a corner, with a tray and glass on its open sides. */
-export const showerCabin = (r, c) => [
-  ...block(r.x, [r.y[0], r.y[0] + 0.12], r.z, 0xb3b9bc),
-  ...block(inset(r.x, 0.07), [r.y[0] + 0.12, r.y[0] + 0.125], inset(r.z, 0.07), 0x8d9497),
-  ...block(r.x, [r.y[0] + 0.12, r.y[1]], [r.z[0], r.z[0] + 0.03], c[0]),
-  ...block([r.x[0], r.x[0] + 0.03], [r.y[0] + 0.12, r.y[1]], r.z, c[0]),
+/** The frame of a pane of glass, from one spot `[x, z]` to another. Glass is clear, so only its frame is drawn. */
+const showerPane = ([x0, z0], [x1, z1], y) => [
+  ...[y[0] + 0.03, y[1] - 0.03].flatMap((h) => beam([x0, h, z0], [x1, h, z1], 0.06, 0x9aa1a5)),
   ...[
-    [r.x[0], r.z[1]],
-    [r.x[1], r.z[0]],
-    [r.x[1], r.z[1]],
-  ].flatMap(([x, z]) =>
-    block(
-      [Math.min(x, r.x[1] - 0.04), Math.min(x, r.x[1] - 0.04) + 0.04],
-      [r.y[0] + 0.12, r.y[1]],
-      [Math.min(z, r.z[1] - 0.04), Math.min(z, r.z[1] - 0.04) + 0.04],
-      0x9aa1a5,
-    ),
-  ),
-  ...block(r.x, [r.y[1] - 0.05, r.y[1]], [r.z[1] - 0.04, r.z[1]], 0x9aa1a5),
-  ...block([r.x[1] - 0.04, r.x[1]], [r.y[1] - 0.05, r.y[1]], r.z, 0x9aa1a5),
-  ...block(
-    [r.x[1] - 0.025, r.x[1] - 0.015],
-    [r.y[0] + 0.12, r.y[1] - 0.05],
-    inset(r.z, 0.04),
-    0x86a0ab,
-  ),
-  ...rod(
-    [r.x[0] + 0.05, at(r.y, 0.45), mid(r.z)],
-    [r.x[0] + 0.05, at(r.y, 0.88), mid(r.z)],
-    0.015,
-    0x7f8588,
-  ),
-  ...rod(
-    [r.x[0] + 0.05, at(r.y, 0.88), mid(r.z)],
-    [r.x[0] + 0.24, at(r.y, 0.86), mid(r.z)],
-    0.03,
-    0x7f8588,
-  ),
+    [x0, z0],
+    [x1, z1],
+  ].flatMap(([x, z]) => beam([x, y[0], z], [x, y[1], z], 0.05, 0x9aa1a5)),
 ];
+/** The door of a shower cabin, across the cut corner of its tray. */
+export const showerDoor = (r) => showerPane([r.x[0], r.z[1]], [r.x[1], r.z[0]], r.y);
+/** A shower cabin in the corner of a room: a tray with glass on two sides, and the corner between them open for the door. */
+export const showerCabin = (r) => {
+  const [x, z] = [r.x[0] + size(r.x) * 0.45, r.z[0] + size(r.z) * 0.45];
+  const [right, front] = [r.x[1] - 0.03, r.z[1] - 0.03];
+  const rim = [
+    [r.x[0], r.z[0]],
+    [r.x[0], r.z[1]],
+    [x, r.z[1]],
+    [r.x[1], z],
+    [r.x[1], r.z[0]],
+  ];
+  const ring = (y) => rim.map(([a, b]) => [a, y, b]);
+  const y = [r.y[0] + 0.12, r.y[1]];
+  return [
+    ...between(ring(r.y[0]), ring(y[0]), { sides: 0xb3b9bc, lid: 0x8d9497 }),
+    ...showerPane([r.x[0], front], [x, front], y),
+    ...showerPane([right, r.z[0]], [right, z], y),
+    ...rod(
+      [r.x[0] + 0.05, at(r.y, 0.45), mid(r.z)],
+      [r.x[0] + 0.05, at(r.y, 0.88), mid(r.z)],
+      0.015,
+      0x7f8588,
+    ),
+    ...rod(
+      [r.x[0] + 0.05, at(r.y, 0.88), mid(r.z)],
+      [r.x[0] + 0.24, at(r.y, 0.86), mid(r.z)],
+      0.03,
+      0x7f8588,
+    ),
+  ];
+};
 /** A basin on a wall with its pipes. */
 export const pipeSink = (r, c) => {
   const y = at(r.y, 0.5);

@@ -913,19 +913,19 @@ export function lighthouse() {
 }
 
 /** The whaling ship, aground with its bow at +x low and its stern up. */
-export function whalingShip(room) {
-  const iron = 0x453d3d;
+export function whalingShip() {
+  const iron = 0x4c3f3d;
   const dark = 0x373131;
   const deck = 0x564d4c;
   /** Along the ship: how wide the deck is, how wide the hull is low down, and how high the deck lies. */
   const ribs = [
-    [-21, 2.2, 0.5, 1.5],
-    [-18.5, 3.7, 1.4, 1.1],
-    [-10, 4.4, 2.7, 0.2],
-    [2, 4.4, 2.8, 0],
-    [12, 3.7, 1.8, 0.7],
-    [18, 1.9, 0.6, 1.8],
-    [21, 0.25, 0.1, 2.6],
+    [-21.6, 1.9, 0.5, 0.3],
+    [-19, 3.2, 1.3, 0.1],
+    [-10, 3.9, 2.4, 0],
+    [2, 3.8, 2.5, 0],
+    [12, 3, 1.6, 0],
+    [17.6, 1.9, 0.6, 0.2],
+    [21.2, 0.25, 0.1, 0.5],
   ].map(([x, wide, low, high]) => ({
     x,
     wide,
@@ -934,20 +934,34 @@ export function whalingShip(room) {
       [x, high, -wide],
       [x, high, wide],
       [x - (x > 15 ? (x - 15) * 0.15 : 0), -3.2, low + (wide - low) * 0.55],
-      [x - (x > 15 ? (x - 15) * 0.4 : 0), -6 + Math.max(0, -x - 15) * 0.5, low * 0.25],
-      [x - (x > 15 ? (x - 15) * 0.4 : 0), -6 + Math.max(0, -x - 15) * 0.5, -low * 0.25],
+      [x - (x > 15 ? (x - 15) * 0.4 : 0), -6.2 + Math.max(0, -x - 15) * 0.5, low * 0.25],
+      [x - (x > 15 ? (x - 15) * 0.4 : 0), -6.2 + Math.max(0, -x - 15) * 0.5, -low * 0.25],
       [x - (x > 15 ? (x - 15) * 0.15 : 0), -3.2, -low - (wide - low) * 0.55],
     ],
   }));
   const hull = ribs.slice(1).flatMap((r, i) =>
     between(ribs[i].ring, r.ring, {
-      sides: i % 2 ? iron : mix(iron, 0, 0.06),
+      sides: iron,
       lid: i === ribs.length - 2 ? iron : null,
       bottom: i ? null : dark,
     }),
   );
+  const planks = ribs.slice(1).flatMap((r, i) => {
+    const q = ribs[i];
+    const [a, b, c, d] = [
+      [q.x, q.high + 0.03, -q.wide],
+      [q.x, q.high + 0.03, q.wide],
+      [r.x, r.high + 0.03, r.wide],
+      [r.x, r.high + 0.03, -r.wide],
+    ];
+    return [
+      { color: deck, p: [a, b, c] },
+      { color: deck, p: [a, c, d] },
+    ];
+  });
   const ship = [
     ...hull,
+    ...planks,
     ...ribs.slice(1).flatMap((r, i) => {
       const q = ribs[i];
       return [-1, 1].flatMap((s) => [
@@ -968,54 +982,56 @@ export function whalingShip(room) {
       ]);
     }),
     // The deckhouse and the bridge on it, the funnel behind them.
-    ...block([-15, -2.5], [0, 2.3], [-2.9, 2.9], iron, { lid: deck }),
-    ...block([-9.6, -3.2], [2.3, 5], [-2.7, 2.7], mix(iron, 0xffffff, 0.06)),
-    ...block([-10, -2.6], [5, 5.25], [-3, 3], dark, { lid: 0x5a5250 }),
-    ...[-1.7, 0, 1.7].flatMap((u) =>
-      pane(right(-3.2), u, 3.9, [1.2, 0.95], { frame: dark, cross: false }),
+    ...block([-15.4, -3], [0, 3.1], [-2.8, 2.8], iron, { lid: deck }),
+    ...block([-11.4, -4.3], [3.1, 6], [-2.1, 2.1], mix(iron, 0xffffff, 0.06)),
+    ...block([-11.8, -3.8], [6, 6.25], [-2.4, 2.4], dark, { lid: 0x5a5250 }),
+    ...[-1.3, 0, 1.3].flatMap((u) =>
+      pane(right(-4.3), u, 4.8, [0.95, 0.95], { frame: dark, cross: false }),
     ),
-    ...[front(2.7), rear(-2.7)].flatMap((face) =>
+    ...[front(2.1), rear(-2.1)].flatMap((face) =>
       panes(
         face,
         [
-          [-5, 3.9, 1.4, 0.95],
-          [-7.6, 3.9, 1.4, 0.95],
+          [-6, 4.8, 1.4, 0.95],
+          [-9, 4.8, 1.4, 0.95],
         ],
         { frame: dark, cross: false },
       ),
     ),
-    ...tube([-12.6, 2.2, 0], [-13.2, 9, 0], 0.85, 0.75, 8, dark, { face: COLORS.black }),
-    ...tube([-10.8, 2.2, 1.6], [-10.9, 6.6, 1.6], 0.16, 0.13, 5, dark),
+    ...tube([-13.2, 2.5, 0], [-13.6, 9.4, 0], 0.85, 0.75, 8, dark, { face: COLORS.black }),
+    ...tube([-12.2, 2.5, 1.5], [-12.3, 6.8, 1.5], 0.16, 0.13, 5, dark),
     ...tube([-14.6, 2.2, -1.4], [-14.8, 5.4, -1.4], 0.2, 0.2, 5, dark),
-    ...block([3, 7.5], [0, 0.9], [-1.7, 1.7], dark, { lid: deck }),
+    ...block([2, 7], [0, 0.18], [-1.7, 1.7], dark, { lid: deck }),
     // The mast on three legs, with its boom and stays, and the gun at the bow.
     ...[
-      [11.2, -2.2],
-      [11.2, 2.2],
-      [15, 0],
-    ].flatMap(([x, z]) => beam([x, 0.8, z], [12.4, 13, 0], 0.32, 0x554c4a)),
+      [8.8, -2.2],
+      [8.8, 2.2],
+      [12.6, 0],
+    ].flatMap(([x, z]) => beam([x, 0, z], [10, 13, 0], 0.32, 0x554c4a)),
     ...lattice(
       [
-        [11.2, 0.8, -2.2],
-        [12.3, 12, -0.15],
+        [8.8, 0, -2.2],
+        [9.9, 12, -0.15],
       ],
       [
-        [11.2, 0.8, 2.2],
-        [12.3, 12, 0.15],
+        [8.8, 0, 2.2],
+        [9.9, 12, 0.15],
       ],
       9,
       0.09,
       dark,
       { both: false },
     ),
-    ...beam([12.4, 12.4, 0], [12.4, 15, 0], 0.2, dark),
-    ...beam([11.6, 5, 0], [6, 10.6, 0.4], 0.2, dark),
-    ...beam([5.4, 11.2, 0.4], [7, 9.9, 0.4], 0.2, dark),
-    ...beam([12.4, 13, 0], [6, 10.6, 0.4], 0.06, dark),
-    ...block([17, 18.6], [1.5, 2.4], [-0.6, 0.6], dark),
-    ...tube([17.8, 2.4, 0], [20.4, 3.2, 0], 0.2, 0.15, 6, dark),
+    ...beam([10, 12.4, 0], [10, 14.4, 0], 0.2, dark),
+    ...beam([9.2, 5, 0], [3.6, 10.6, 0.4], 0.2, dark),
+    ...beam([3, 11.2, 0.4], [4.6, 9.9, 0.4], 0.2, dark),
+    ...beam([10, 13, 0], [3.6, 10.6, 0.4], 0.06, dark),
+    ...block([16.6, 18.2], [0.1, 1], [-0.6, 0.6], dark),
+    ...tube([17.4, 1, 0], [20, 1.8, 0], 0.2, 0.15, 6, dark),
   ];
-  return fitted(leaning(leaning(ship, 'x', -0.1), 'z', -0.24), room);
+  // She lies on one side, a little across her box, with the bow down.
+  const onSide = swung(leaning(ship, 'x', -0.26), 0.1);
+  return leaning(moved(onSide, [-2, 9.7, 1.6]), 'z', -0.24);
 }
 
 /** The church: a tall nave and a lower chancel at +x under roofs of long boards, with pointed windows. */

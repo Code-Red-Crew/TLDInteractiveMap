@@ -1615,3 +1615,54 @@ export const pipePole = () => {
     ...girderOf([0.1, -3.4, 3.2], [0.1, 0.9, -2.4], [0.1, -2.6, 3.8], [0.1, 1.7, -1.6], 5),
   ];
 };
+/** A bridge of boards on ropes, 100 m long along x, that sags between two stands of timber. */
+export const hangingBridge = () => {
+  const wood = 0x63554a;
+  const board = 0x7a6a5b;
+  const rope = 0x4a4038;
+  const end = 43.4;
+  const deckAt = (x) => 0.6 - 3.5 * (1 - (x / end) ** 2);
+  const railAt = (x) => 3.5 - 4 * (1 - (x / end) ** 2);
+  const wideAt = (x) => 0.75 + 0.45 * (x / end) ** 2;
+  const parts = steps(-end, end, 4.35);
+  return [
+    ...steps(-end, end, 0.72).flatMap(([a, b], i) => {
+      const x = mid([a, b]);
+      // Here and there a board is gone.
+      return i % 17 === 9
+        ? []
+        : beam(
+            [x, deckAt(x), -0.68],
+            [x, deckAt(x), 0.68],
+            0.46,
+            mix(board, i % 3 ? 0 : 0xffffff, 0.08),
+            0.08,
+          );
+    }),
+    ...[-1, 1].flatMap((s) =>
+      parts.flatMap(([a, b]) => [
+        ...beam([a, deckAt(a) - 0.08, s * 0.6], [b, deckAt(b) - 0.08, s * 0.6], 0.1, rope),
+        ...beam([a, railAt(a), s * wideAt(a)], [b, railAt(b), s * wideAt(b)], 0.09, rope),
+        ...beam([a, deckAt(a), s * 0.66], [a, railAt(a), s * wideAt(a)], 0.05, rope),
+      ]),
+    ),
+    ...[-1, 1].flatMap((way) => [
+      ...steps(43.4, 50, 0.5).flatMap(([a, b], i) =>
+        block(
+          way > 0 ? [a, b - 0.03] : [-b + 0.03, -a],
+          [0.52, 0.64],
+          [-0.95, 0.95],
+          mix(board, i % 2 ? 0 : 0xffffff, 0.06),
+        ),
+      ),
+      ...[-1, 1].flatMap((s) => [
+        ...beam([way * 43.5, -0.3, s], [way * 43.5, 3.9, s * 1.35], 0.24, wood),
+        ...beam([way * 43.4, 0.4, s], [way * 46.4, -7.2, s * 0.95], 0.26, wood),
+        ...[45.2, 47.4].flatMap((x) =>
+          beam([way * x, 0.5, s * 0.85], [way * x, -3, s * 0.85], 0.22, wood),
+        ),
+        ...beam([way * 43.5, 3.7, s * 1.3], [way * 49.6, 0.6, s * 0.9], 0.09, rope),
+      ]),
+    ]),
+  ];
+};
