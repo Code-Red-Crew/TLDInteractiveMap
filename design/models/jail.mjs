@@ -13,9 +13,10 @@ import {
   swung,
   tube,
 } from './kit.mjs';
-import { lampMast } from './crossing.mjs';
+import { coach, lampMast } from './crossing.mjs';
 import { front, left, rear, right } from './houses.mjs';
-import { barracks, boxAt, prisonWall, watchTower } from './prison.mjs';
+import { barracks, boxAt, prisonWall, tyreRack, watchTower } from './prison.mjs';
+import { pickup } from './rides.mjs';
 
 // The buildings of the prison as survivors find it, drawn by hand from plain boxes: the castle at the gate with the cell
 // wings behind it, the barracks with the infirmary, and the workshop.
@@ -713,16 +714,20 @@ export const workshop = () => [
     [
       ...ward({
         wide: 22.8,
-        deep: 14.4,
+        deep: 10.4,
         high: 8.6,
-        long: 6,
-        short: 3,
-        rows: [[4.4, 6.4]],
-        pane: 1.9,
+        short: 2,
+        rows: [[5.6, 7]],
+        pane: 2.6,
+        glass: GLASS,
       }),
-      ...onWall(front(7.2), [-8, -3.6], [2.6, 6.4], 0.12, 0x59626d),
+      ...windows(front(5.2), [-10.6, 10.6], 4, [5.6, 7], 3, GLASS),
+      ...windows(rear(-5.2), [-4, 1.2], 2, [4.2, 6.6], 1.3, GLASS),
+      // The wide way in under a small roof.
+      ...doorway(rear(-5.2), -8.6, 2.7, [3.6, 3.4]),
+      ...block([-10.8, -6.2], [6.6, 6.85], [-6.9, -5.2], TRIM, { lid: SNOW }),
     ],
-    [-10, -1.9],
+    [-11.2, -0.4],
     44,
   ),
   ...roofBox([-7.2, 7.4], [4.4, 4.4], [8.5, 10.3], 44),
@@ -735,7 +740,12 @@ export const workshop = () => [
     [-5, 4.4],
     44,
   ),
-  ...put(ward({ wide: 4.8, deep: 4.6, high: 6.2 }), [-2.7, -1.7], 44),
+  // The way down to the steam tunnels: a small house in front of the workshop.
+  ...put(
+    [...ward({ wide: 4.8, deep: 4.1, high: 6 }), ...doorway(left(-2.4), 0, 2.8, [1.3, 2.4])],
+    [-2.5, -2.3],
+    44,
+  ),
   ...put(ward({ wide: 13.4, deep: 5.4, high: 7.5 }), [6, 1.4], 133),
   ...prisonWall(
     [
@@ -748,7 +758,7 @@ export const workshop = () => [
   ...prisonWall(
     [
       [0.8, 6.4],
-      [6.8, 12.2],
+      [7.7, 13.1],
     ],
     0.6,
     7.4,
@@ -770,39 +780,6 @@ export const workshop = () => [
 const stretch = (walls, tower, degrees) => [
   ...walls.flatMap((wall) => prisonWall(wall, 0.3, 7.4)),
   ...watchTower(tower, degrees, { base: 3.3, roof: 7.1, tall: 15.9 }),
-];
-/** The way in: the wall, a tower and the guards' house beside the gate. */
-export const guardGate = () => [
-  ...stretch(
-    [
-      [
-        [-4.2, 1.9],
-        [4.4, -1.1],
-      ],
-      [
-        [8.6, -2],
-        [12.2, 6.2],
-      ],
-    ],
-    [6.6, -0.6],
-    69,
-  ),
-  ...put(
-    [
-      ...ward({
-        wide: 8.6,
-        deep: 6.8,
-        high: 10,
-        long: 2,
-        rows: [[6.6, 8.2]],
-        pane: 2.4,
-        glass: GLASS,
-      }),
-      ...doorway(front(3.4), 2.4, 2.8, [1.3, 2.4]),
-    ],
-    [-8, 3.8],
-    -19,
-  ),
 ];
 export const wallAtGate = () => [
   ...stretch(
@@ -864,4 +841,113 @@ export const longWall = () =>
     ],
     [-7.6, 1.5],
     29,
+  );
+
+// --- The maintenance bay ---
+
+const BUS = 0x3f5666;
+/** The bus without its roof: a floor with an aisle, two rows of seats, the seat of the driver and the frame of the windows. */
+const openCoach = () => {
+  const dark = mix(BUS, 0, 0.35);
+  const [back, nose, half] = [-6.1, 4.1, 1.27];
+  const seat = (x, z) => [
+    ...block([x - 0.25, x + 0.25], [1.05, 1.5], z, 0x2f3438),
+    ...block([x - 0.32, x - 0.2], [1.4, 2.1], z, 0x3a4045),
+  ];
+  return [
+    ...coach({ snow: true }).filter(
+      ({ p }) => p.every(([x]) => x > nose - 0.05) || p.every(([, y]) => y < 1.3),
+    ),
+    ...block([back, nose], [0.9, 1.05], [-half, half], 0x565d61),
+    ...[-half, half - 0.08].flatMap((z) => [
+      ...block([back, nose], [0.45, 2.1], [z, z + 0.08], BUS),
+      ...block([back, nose], [2.95, 3.1], [z, z + 0.08], BUS),
+      ...steps(back, nose, 1.02).flatMap(([x]) =>
+        block([x, x + 0.1], [2.1, 2.95], [z, z + 0.08], dark),
+      ),
+    ]),
+    ...[back, nose - 0.08].flatMap((x) => [
+      ...block([x, x + 0.08], [2.95, 3.1], [-half, half], BUS),
+      ...[-half, half - 0.1].flatMap((z) => block([x, x + 0.08], [2.1, 2.95], [z, z + 0.1], BUS)),
+    ]),
+    ...block([nose - 0.08, nose], [0.9, 2.1], [-half, half], BUS),
+    ...[
+      [-half, -0.45],
+      [0.45, half],
+    ].flatMap((z) => block([back, back + 0.08], [0.45, 2.1], z, BUS)),
+    // The cage behind the driver.
+    ...[
+      [-half + 0.08, -0.4],
+      [0.4, half - 0.08],
+    ].flatMap((z) => block([2.05, 2.12], [1.05, 2.9], z, dark)),
+    ...steps(back + 0.6, 1.7, 1.02).flatMap(([x]) => [
+      ...seat(x + 0.4, [-1.15, -0.35]),
+      ...seat(x + 0.4, [0.35, 1.15]),
+    ]),
+    ...seat(2.9, [-1, -0.3]),
+    ...beam([3.7, 1.9, -0.65], [3.5, 2, -0.65], 0.5, 0x22272a, 0.5),
+  ];
+};
+
+/** The bay is open at the front, where a bus and a pickup stand on the bare ground; a raised floor with the workshop is on its left. */
+function bay(isOpen) {
+  const top = isOpen ? 6.1 : 9.2;
+  const foot = isOpen ? 2.1 : 0;
+  const wall = (x, z, y = [foot, top]) => [
+    ...block(x, y, z, STONE),
+    ...block([x[0] - 0.08, x[1] + 0.08], [foot, 3.55], [z[0] - 0.08, z[1] + 0.08], 0x59626d),
+  ];
+  const post = (x, z) => [
+    ...block([x - 0.14, x + 0.14], [1.6, isOpen ? top : 7.6], [z - 0.14, z + 0.14], TIMBER),
+    ...block([x - 0.3, x + 0.3], [1.6, 2.7], [z - 0.3, z + 0.3], TRIM),
+  ];
+  return [
+    ...wall([-11.2, 8.2], [-6.4, -6]),
+    ...wall([-11.2, -10.8], [-6.4, 3.4]),
+    ...wall([7.8, 8.2], [-6.4, 3.4]),
+    ...wall([-11.2, -5.8], [3, 3.4]),
+    // The raised floor, and the columns.
+    ...block([-10.8, -6.1], [foot, 3.55], [-6, 3], 0x767d80),
+    ...[
+      [-10.6, -5.7],
+      [-5.9, -5.7],
+      [0.5, -5.7],
+      [7.5, -5.7],
+      [-5.9, 2.5],
+      [7.5, 2.9],
+    ].flatMap(([x, z]) => block([x - 0.2, x + 0.2], [2, top], [z - 0.2, z + 0.2], TIMBER)),
+    ...(isOpen ? tyreRack({ x: [-10.75, -9.85], y: [3.55, 6.1], z: [-2.5, -1.1] }) : []),
+    ...post(-6.1, 6.4),
+    ...post(7.7, 6.4),
+    ...(isOpen
+      ? block([-10.8, 7.8], [2.1, 2.42], [-6, 8.9], 0xc1cace)
+      : [
+          ...block([-5.8, 7.8], [6.5, top], [3, 3.4], STONE),
+          ...block([-11.5, 8.5], [9, 9.5], [-6.7, 3.7], TRIM, { lid: SNOW }),
+          ...roofBox([-9.4, 0], [2, 3.4], [9.4, 10.8]),
+          ...windows(front(3.4), [-10.4, -6.6], 1, [6.4, 7.4], 2.8, GLASS),
+          ...windows(rear(-6.4), [-10, 7], 3, [6.6, 7.5], 2.8, GLASS),
+          ...beam([1, 8.2, 3.3], [1, 7.4, 6.7], 14.4, TIMBER, 0.25),
+          ...beam([1, 8.45, 3.3], [1, 7.65, 6.7], 14.4, SNOW, 0.25),
+          ...prisonWall(
+            [
+              [-11.6, -7.3],
+              [10.8, -7.3],
+              [12.4, -6.2],
+            ],
+            1.2,
+            7.4,
+          ),
+        ]),
+    ...moved(put(isOpen ? openCoach() : coach(), [3.7, 2.7], 86), [0, 2.5, 0]),
+  ];
+}
+export const maintenanceBay = () => bay(false);
+/** The pickups of the prison: dark, with snow on them. */
+const guardsTruck = (options) => pickup({ paint: 0x35445c, ...options });
+export const prisonTruck = () => moved(put(guardsTruck(), [0, 0], 180), [0, -0.6, 0]);
+/** The bay as the player looks into it, in the axes of its plan: from its back, with the floor at 0. */
+export const openMaintenanceBay = () =>
+  [...bay(true), ...moved(put(guardsTruck({ isOpen: true }), [-1.3, 1.4], 66), [0, 2.46, 0])].map(
+    ({ color, p }) => ({ color, p: p.map(([x, y, z]) => [8.6 - x, y - 3.48, 6.7 - z]) }),
   );

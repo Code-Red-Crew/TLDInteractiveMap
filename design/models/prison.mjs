@@ -72,6 +72,26 @@ const strips = (c, [w, d], degrees, y, count, color = 0x20242b) => {
   );
 };
 
+/** A coil of security wire over the top of a wall, as one line that goes round and round. */
+const coil = (a, b, y) => {
+  const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [ux, uz] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long];
+  const corners = [
+    [0, 0.05],
+    [0.55, 0.6],
+    [0, 1.15],
+    [-0.55, 0.6],
+  ];
+  const count = Math.max(4, Math.round(long / 0.28));
+  const at = (i) => {
+    const [out, up] = corners[i % 4];
+    const along = (i / count) * long;
+    return [a[0] + ux * along - uz * out, y + up, a[1] + uz * along + ux * out];
+  };
+  return Array.from({ length: count }, (_, i) =>
+    tube(at(i), at(i + 1), 0.035, 0.035, 3, 0x6b5a52, { ends: false }),
+  ).flat();
+};
 /** One stretch of the high wall from a to b in the plan: a pale foot, dark panels, a cap and pillars. */
 export function prisonWall(list, y0 = 0, high = 7.5) {
   return list.slice(1).flatMap((b, n) => {
@@ -101,6 +121,7 @@ export function prisonWall(list, y0 = 0, high = 7.5) {
           SNOW,
         ),
       ),
+      ...coil(a, b, y0 + high),
     ];
   });
 }
@@ -523,6 +544,7 @@ export const wallPanel = (room, { broken, solid = false } = {}) => {
       DARK,
     ),
     ...put(u, [y[1] - 0.35, y[1]], v, mix(PALE, 0xffffff, 0.12), { lid: SNOW }),
+    ...(solid ? [] : coil(isX ? [u[0], c] : [c, u[0]], isX ? [u[1], c] : [c, u[1]], y[1])),
   ];
 };
 export const BROKEN = {

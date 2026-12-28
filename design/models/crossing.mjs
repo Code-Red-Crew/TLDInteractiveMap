@@ -159,33 +159,6 @@ export const coach = ({ paint = 0x3f5666, snow = true } = {}) => {
     ]),
   ];
 };
-/** The garage at the wall with a bus under its roof. */
-export const busGarage = () => [
-  ...block([-10.2, 8], [0, 3], [-5.4, 3.4], 0x565c5a),
-  ...block([-10.1, 7.9], [3, 9], [-5.3, 3.3], WALL),
-  ...block([-10.5, 8.3], [9, 9.5], [-5.7, 3.7], STONE, { lid: SNOW }),
-  ...block([-9.4, -7.4], [9.5, 10.8], [-1.6, 0.6], STONE, { lid: SNOW }),
-  ...[-10.2, 7.95].flatMap((x) =>
-    [-3.2, 0.3].flatMap((z) => block([x, x + 0.1], [6.3, 7.4], [z, z + 2.8], COLORS.glass)),
-  ),
-  ...prisonWall(
-    [
-      [-11.3, -6.7],
-      [10.6, -6.7],
-      [12.4, -5.7],
-    ],
-    0.4,
-    8,
-  ),
-  ...plate([-6.6, 7.9], [3.3, 8.1], [6.9, 7.4], 0.35, WOOD, SNOW),
-  ...[-6.3, 0.4, 7.6].flatMap((x) => [
-    ...block([x - 0.14, x + 0.14], [0, 7.4], [6.3, 6.58], WOOD),
-    ...beam([x, 6.4, 6.4], [x, 7.5, 5.2], 0.14, WOOD),
-  ]),
-  ...moved(swung(coach(), -Math.PI / 2), [3.6, 2.55, 3.2]).filter(({ p }) =>
-    p.some(([, , z]) => z > 3.3),
-  ),
-];
 /** A bus that ran against a barrier of concrete. */
 export const busAtBarrier = () => [
   ...coach(),
