@@ -16,7 +16,7 @@ import {
   tube,
   wall,
 } from './kit.mjs';
-import { boxAt, prisonWall, toothedTower, watchTower, wallPanel } from './prison.mjs';
+import { boxAt, prisonWall, watchTower, wallPanel } from './prison.mjs';
 import { prisonBus } from './town.mjs';
 
 // The prison as survivors find it, the ore works and the railway of the passes that the expansions add, drawn by hand.
@@ -61,7 +61,28 @@ export const lampMast = ([x, z], [y0, y1]) => {
 };
 /** The gate house with its tower and the wall between them. */
 export const gateWithTower = () => [
-  ...swung(toothedTower({ x: [-13, -4.2], y: [0, 10.3], z: [0.2, 4.9] }), 0.35, [-8.6, 2.5]),
+  ...boxAt([-8.6, 2.5], [8.4, 4.4], -20, [0, 1.9], 0x343a45),
+  ...boxAt([-8.6, 2.5], [8, 4], -20, [1.9, 9.4], WALL),
+  ...[-0.98, -0.36, 0.36, 0.98].flatMap((u) =>
+    boxAt(
+      [-8.6 + Math.cos(-0.35) * u * 3.9, 2.5 + Math.sin(-0.35) * u * 3.9],
+      [0.7, 4.3],
+      -20,
+      [1.9, 9.4],
+      STONE,
+    ),
+  ),
+  ...boxAt([-8.6, 2.5], [8.9, 4.9], -20, [9.3, 9.8], STONE, SNOW),
+  ...[-0.9, -0.54, -0.18, 0.18, 0.54, 0.9].flatMap((u) =>
+    boxAt(
+      [-8.6 + Math.cos(-0.35) * u * 4.4, 2.5 + Math.sin(-0.35) * u * 4.4],
+      [0.9, 4.9],
+      -20,
+      [9.8, 10.3],
+      STONE,
+      SNOW,
+    ),
+  ),
   ...prisonWall([
     [-4.4, 1.3],
     [3.6, -1.3],
@@ -290,7 +311,6 @@ export const oreBunker = () => {
     ...block([25.1, 27.6], [2.4, 9.3], [-3.3, 3.3], mix(c, 0, 0.08), { lid: mix(c, 0, 0.3) }),
     ...block([19, 24], [12.4, 12.95], [-2, 2], BLACK),
     ...block([14, 16.3], [1, 9.6], [-2.05, 2.05], PLANK),
-    ...plate([-2.3, 2.3], [0, 0], [0.01, 0], 0.01, WOOD),
     ...[-2.05, 1.95].flatMap((z) => block([14.8, 16], [5, 7.4], [z - 0.02, z + 0.12], 0x2c2e31)),
     ...between(
       [
@@ -338,8 +358,31 @@ export const railStation = () => {
   const [z0, z1] = [-1.8, 4.6];
   const ridge = mid([z0, z1]);
   return [
-    ...block([-13, 13.3], [0, 0.85], [-5.8, -3.2], 0x3f4143, { lid: 0x55585a }),
-    ...block([-13, -10.2], [0, 0.85], [-3.2, 3], 0x3f4143, { lid: 0x55585a }),
+    ...wall(
+      'z',
+      [-5.8, -3],
+      [
+        [-13, 0],
+        [13.3, 0],
+        [13.3, 0.9],
+        [6.4, 1.95],
+        [-13, 1.95],
+      ],
+      0x3f4143,
+      0x4b4d50,
+    ),
+    ...wall(
+      'x',
+      [-13, -10.2],
+      [
+        [-3, 0],
+        [3.2, 0],
+        [3.2, 0.3],
+        [-3, 1.95],
+      ],
+      0x3f4143,
+    ),
+    ...rail([-13, 1.95, -5.7], [6.4, 1.95, -5.7], 1, 0x8d7f72, { every: 0.9 }),
     ...block([-7.2, 6.7], [0, 1.9], [z0 - 0.1, z1 + 0.1], 0x7e8084),
     ...block([-7, 6.5], [1.9, 5.7], [z0, z1], green),
     ...block([-7.05, 6.55], [1.9, 2.15], [z0 - 0.05, z1 + 0.05], 0x5a4a40),
@@ -454,7 +497,7 @@ export const slopeWall = ({ x, y, z }) => {
 };
 /** A long railway bridge of iron: two walls of crosses with beams over and under the track, along x. */
 export const trussBridge = ({ x, y, z }, color = 0x688f92) => {
-  const w = 6.2;
+  const w = Math.min(6.2, size(z) / 2 - 0.4);
   const m = mid(z);
   const [low, high] = [y[0] + size(y) * 0.18, y[1] - size(y) * 0.12];
   const count = Math.max(4, Math.round(size(x) / 7));
