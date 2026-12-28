@@ -278,3 +278,58 @@ export function fallen(
     }).flat(),
   ];
 }
+/** A trunk over a gap, with stumps of branches all round and snow along its top. */
+export function crossingLog(
+  points,
+  { seed, thick, tip, up = [0, 1, 0], bark = BARK, stumps = 16 },
+) {
+  const next = chance(seed);
+  const last = points.length - 1;
+  const far = (part) => thick + (tip - thick) * part;
+  const at = (part) => {
+    const n = Math.min(last - 1, Math.floor(part * last));
+    return along(points[n], points[n + 1], part * last - n);
+  };
+  const lifted = (p, by) => p.map((v, k) => v + up[k] * by);
+  return [
+    ...points
+      .slice(1)
+      .flatMap((p, i) =>
+        tube(points[i], p, far(i / last), far((i + 1) / last), 8, bark, { face: 0x7a6c62 }),
+      ),
+    ...points.slice(1).flatMap((p, i) => {
+      const [a, b] = [i / last, (i + 1) / last];
+      return tube(
+        lifted(points[i], far(a) * 0.55),
+        lifted(p, far(b) * 0.55),
+        far(a) * 0.62,
+        far(b) * 0.62,
+        6,
+        COLORS.snowBlue,
+      );
+    }),
+    ...Array.from({ length: stumps }, (_, i) => {
+      const part = 0.28 + (0.66 * i) / stumps;
+      const p = at(part);
+      const angle = i * 2.4 + next();
+      const r = far(part);
+      const reach = r + 0.5 + next() * 0.9;
+      const way = [Math.cos(angle), Math.sin(angle)];
+      const to = along(points[0], points[last], Math.min(1, part + 0.03));
+      const base = along(points[0], points[last], part);
+      return tube(
+        p,
+        [
+          p[0] + (to[0] - base[0]),
+          p[1] + (to[1] - base[1]) + way[1] * reach,
+          p[2] + (to[2] - base[2]) + way[0] * reach,
+        ],
+        0.13,
+        0.07,
+        4,
+        mix(bark, 0x39404e, 0.4),
+        { ends: false },
+      );
+    }).flat(),
+  ];
+}

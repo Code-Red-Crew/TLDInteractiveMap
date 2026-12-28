@@ -1348,6 +1348,39 @@ export const bridgeDeck = (room, { color = 0x55463f, railing = false, snow = fal
       : []),
   ];
 };
+/** A piece of a railway bridge between two girders: `deck` is how high its sleepers lie in the room, `girder` how high the girders go. */
+export const girderBridge = (room, { deck, girder = 1, color = 0x5a5044, railing = false }) => {
+  const isX = size(room.x) > size(room.z);
+  const [a, b] = isX ? [room.x, room.z] : [room.z, room.x];
+  const put = (u, y, v, c, o) => (isX ? block(u, y, v, c, o) : block(v, y, u, c, o));
+  const [y0, y1] = room.y;
+  const at = (part) => y0 + size(room.y) * part;
+  const wide = 0.7;
+  const top = at(deck);
+  return [
+    ...[b[0], b[1] - wide].flatMap((v) => put(a, [y0, at(girder)], [v, v + wide], color)),
+    ...[0.3, 0.7].flatMap((f) => {
+      const v = b[0] + size(b) * f;
+      return put(a, [y0, top - 0.25], [v - 0.15, v + 0.15], mix(color, 0, 0.25));
+    }),
+    ...steps(...a, 0.62).flatMap(([u, v]) =>
+      put(
+        [u + 0.1, v - 0.1],
+        [top - 0.25, top],
+        [b[0] + wide, b[1] - wide],
+        mix(color, 0x4a3b34, 0.5),
+      ),
+    ),
+    ...(railing
+      ? [b[0] + 0.12, b[1] - 0.12].flatMap((v) => [
+          ...put(a, [y1 - 0.12, y1], [v - 0.06, v + 0.06], color),
+          ...steps(...a, 1.8).flatMap(([u]) =>
+            put([u, u + 0.12], [at(girder), y1], [v - 0.05, v + 0.05], color),
+          ),
+        ])
+      : []),
+  ];
+};
 /** A pillar of stone under a bridge, a little wider at its foot. */
 export const bridgePier = ({ x, y, z }, color = 0x5e6266) => {
   const loop = (h, f) =>

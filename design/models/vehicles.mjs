@@ -296,7 +296,7 @@ function load(x, rows, thick, seed) {
   });
 }
 /** A flat wagon with stakes and a load of trunks. */
-export function logWagon(room, { seed = 1 } = {}) {
+export function logWagon(room, { seed = 1, few = false } = {}) {
   const floor = 1.75;
   const x = [room.x[0] + 0.75, room.x[1] - 0.75];
   const rows = [
@@ -314,15 +314,25 @@ export function logWagon(room, { seed = 1 } = {}) {
     [4.4, -0.4],
     [4.4, 0.5],
   ];
+  const lying = few
+    ? [
+        [2.05, -0.95],
+        [2.05, 0],
+        [2.05, 0.95],
+        [2.75, -0.5],
+        [2.75, 0.45],
+        [3.4, 0],
+      ]
+    : rows;
   return [
     ...chassis(room, floor),
-    ...load([x[0] + 0.3, x[1] - 0.3], rows, 0.46, seed),
+    ...load([x[0] + 0.3, x[1] - 0.3], lying, few ? 0.4 : 0.46, seed),
     ...Array.from({ length: 6 }, (_, i) => x[0] + 0.4 + ((x[1] - x[0] - 0.8) * i) / 5).flatMap(
       (at, i) =>
         [-2.05, 2.05].flatMap((z) =>
           block(
             [at - 0.13, at + 0.13],
-            [floor - 0.2, i === 0 || i === 5 ? room.y[1] : 4.6],
+            [floor - 0.2, i === 0 || i === 5 || few ? room.y[1] : 4.6],
             [z - 0.13, z + 0.13],
             RUST_DARK,
           ),
@@ -744,5 +754,62 @@ export function flatWagon(room) {
       ...beam([x, floor + 1, Z - 0.2], [x, room.y[1] - 0.1, Z - 0.2], 0.08, RUST),
       ...beam([x, room.y[1] - 0.1, -Z + 0.2], [x, room.y[1] - 0.1, Z - 0.2], 0.08, RUST),
     ]),
+  ];
+}
+/** An open wagon for ore: its ends slope down to the hatches under it, and snow lies in a half of it. */
+export function hopperWagon(room) {
+  const floor = 1.6;
+  const top = room.y[1];
+  const x = [room.x[0] + 0.9, room.x[1] - 0.9];
+  const Z = 1.85;
+  const low = 1.75;
+  const side = [
+    [x[0], top],
+    [x[0], top - 1.3],
+    [x[0] + 2.1, low],
+    [x[1] - 2.1, low],
+    [x[1], top - 1.3],
+    [x[1], top],
+  ];
+  const within = 0x241817;
+  return [
+    ...chassis(room, floor),
+    ...[
+      [-Z, -Z + 0.1],
+      [Z - 0.1, Z],
+    ].flatMap((z) => wall('z', z, side, RUST, within)),
+    ...[x[0], x[1] - 0.1].flatMap((at) => block([at, at + 0.1], [top - 1.3, top], [-Z, Z], RUST)),
+    ...[
+      [x[0], x[0] + 2.1],
+      [x[1], x[1] - 2.1],
+    ].flatMap(([a, b]) => beam([a, top - 1.3, 0], [b, low, 0], Z * 2 - 0.1, within, 0.1)),
+    ...block([x[0] + 2, x[1] - 2], [low - 0.05, low + 0.05], [-Z, Z], within),
+    ...[-2.6, 0, 2.6].flatMap((at) =>
+      block([at - 0.7, at + 0.7], [1, low], [-1.2, 1.2], RUST_DARK, {
+        top: { x: [at - 1.25, at + 1.25] },
+      }),
+    ),
+    ...Array.from({ length: 9 }, (_, i) => x[0] + 0.15 + ((x[1] - x[0] - 0.3) * i) / 8).flatMap(
+      (at, i) =>
+        [-Z, Z].flatMap((z) =>
+          block(
+            [at - 0.07, at + 0.07],
+            [i === 0 || i === 8 ? top - 1.3 : low, top],
+            [z - 0.06, z + 0.06],
+            RUST_DARK,
+          ),
+        ),
+    ),
+    ...[-Z, Z].flatMap((z) =>
+      block([x[0] - 0.05, x[1] + 0.05], [top - 0.14, top], [z - 0.09, z + 0.09], RUST_DARK),
+    ),
+    ...[room.x[0] + 0.5, room.x[1] - 0.5].flatMap((at) =>
+      [-Z + 0.1, Z - 0.1].flatMap((z) =>
+        block([at - 0.06, at + 0.06], [floor, top - 0.6], [z - 0.06, z + 0.06], RUST_DARK),
+      ),
+    ),
+    ...block([0, x[1] - 0.6], [low + 0.05, top - 2.2], [-Z + 0.12, Z - 0.12], COLORS.snowBlue, {
+      top: { x: [2.6, x[1] - 0.4] },
+    }),
   ];
 }

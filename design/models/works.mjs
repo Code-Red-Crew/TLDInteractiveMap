@@ -541,7 +541,7 @@ export function trussBridge(room, { broken = false } = {}) {
   const next = chance(6);
   const model = [
     ...[-1, 1].flatMap((s) => [
-      ...block([s * 27 - 4, s * 27 + 4], [-5.4, 10], [-6.7, 6.7], stone, { lid: 0x757a7c }),
+      ...block([s * 27 - 4, s * 27 + 4], [-5.4, 9.3], [-6.7, 6.7], stone, { lid: 0x757a7c }),
       ...[-5, 5].flatMap((z) => beam([s * 23, 0, z], [s * 15.5, 10, z], 0.7, wood)),
     ]),
     ...clipped(-36, 36).flatMap(([a, b]) =>
@@ -550,14 +550,14 @@ export function trussBridge(room, { broken = false } = {}) {
         void all;
         return block(
           [p + 0.05, q - 0.05],
-          [10.2, 10.9],
+          [9.4, 10.1],
           isEdge ? [-6.9 + next() * 5, 6.9 - next() * 5] : [-7.3, 7.3],
           mix(pale, i % 2 ? 0 : 0xffffff, 0.05),
         );
       }),
     ),
     ...[-7.8, 7.8].flatMap((z) => [
-      ...clipped(-27, 27).flatMap(([a, b]) => beam([a, 11.2, z], [b, 11.2, z], 0.7, wood, 0.9)),
+      ...clipped(-27, 27).flatMap(([a, b]) => beam([a, 10.6, z], [b, 10.6, z], 0.7, wood, 1.2)),
       ...clipped(-21, 21).flatMap(([a, b]) => beam([a, 23.6, z], [b, 23.6, z], 0.7, wood, 0.8)),
       ...[-1, 1].flatMap((s) => [
         ...beam([s * 26.5, 11, z], [s * 23.4, 17.5, z], 1, end),
@@ -625,19 +625,17 @@ export function roadBridge() {
       ...block([s * 16.6 - 0.9, s * 16.6 + 0.9], [-7.2, 9.6], [-9, 9], mix(pale, 0, 0.15)),
       ...block([s * 29 - 12.4, s * 29 + 12.4], [8.6, 10], [-10, 10], pale),
     ]),
-    ...block([-44.5, 45], [10, 12.2], [-8.6, 8.6], 0x4f5b57, { lid: 0x9aa7ae }),
+    ...block([-44.5, 45], [10, 13.9], [-8.6, 8.6], 0x4f5b57, { lid: 0x9aa7ae }),
     ...[-9.4, 9.4].flatMap((z) => [
-      ...block([-41, 41], [9.6, 13.4], [z - 0.8, z + 0.8], pale),
+      ...block([-41, 41], [9.6, 14.6], [z - 0.8, z + 0.8], pale),
       ...[
         [-32, -8],
         [-3, 15],
         [20, 33],
-      ].flatMap(([a, b]) => beam([a, 13.55, z], [b, 13.55, z], 1.1, SNOW, 0.4)),
+      ].flatMap(([a, b]) => beam([a, 14.7, z], [b, 14.7, z], 1.1, SNOW, 0.4)),
       ...beam([-13, 9.7, z * 1.06], [7, 9.7, z * 1.06], 0.6, SNOW, 0.3),
     ]),
-    ...rail([18, 13.4, -9.4], [24, 13.4, -9.4], 1.6, 0x7f8f87, { every: 1.5, thick: 0.2 }),
-    ...beam([20, 15.5, -9.4], [21, 13, -15.4], 0.7, 0x7f8f87),
-    ...beam([22, 15.8, -9.6], [21, 13.2, -15.2], 0.25, 0x7f8f87),
+    ...rail([18, 14.4, -9.4], [24, 14.4, -9.4], 1.6, 0x7f8f87, { every: 1.5, thick: 0.2 }),
   ];
 }
 

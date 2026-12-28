@@ -322,22 +322,47 @@ function mast(at, [y0, y1], [wide0, wide1], legs, count, thick, color) {
     }).flat();
   });
 }
-export function radioMast(room) {
-  const at = [-3.2, -1.6];
-  const top = 45.5;
-  const color = (part) => (Math.floor(part * 7) % 2 ? 0xb9bdb5 : 0xa8413f);
+export function radioMast() {
+  const top = 46;
+  const bands = [6.5, 13, 19, 26, 38, 43, top];
+  const tone = (y) => (bands.findIndex((v) => y < v) % 2 ? 0xb4b5aa : 0x9c4440);
+  const far = (y) => 4.4 - (y / top) * 2.4;
+  const leg = (i, y) => ring(3, y, far(y), i + 0.25)[0];
+  const floors = [0, 3.4, 6.5, 9.7, 13, 16, 19, 22.4, 26, 29, 32, 35, 38, 40.5, 43, top];
   return [
-    ...mast(at, [room.y[0], top], [2.5, 1.05], 4, 15, 0.13, color),
-    ...block([at[0] - 1.6, at[0] + 1.6], [top - 0.15, top], [at[1] - 1.6, at[1] + 1.6], 0xa8413f),
-    ...[0, 1, 2, 3].flatMap((i) => {
-      const [px, , pz] = ring(4, 0, 2.6, i + 0.5, at)[0];
+    ...floors.slice(1).flatMap((high, n) => {
+      const low = floors[n];
+      const color = tone(low + 0.1);
+      return [0, 1, 2].flatMap((i) => [
+        ...beam(leg(i, low), leg(i, high), 0.42 - n * 0.013, color),
+        ...beam(leg(i, high), leg(i + 1, high), 0.16, color),
+        ...beam(
+          leg(n % 2 ? i : i + 1, low),
+          leg(n % 2 ? i + 1 : i, high),
+          0.13,
+          mix(color, 0, 0.1),
+        ),
+      ]);
+    }),
+    // The frames for the antennas, one at each leg.
+    ...[0, 1, 2].flatMap((i) => {
+      const p = leg(i, top);
+      const out = ring(3, top + 0.8, 4.6, i + 0.25)[0];
+      const [dx, dz] = [-out[2] / 4.6, out[0] / 4.6];
+      const side3 = (s, y) => [out[0] + dx * s * 2.3, y, out[2] + dz * s * 2.3];
       return [
-        ...beam([at[0], top - 0.6, at[1]], [px, top - 0.4, pz], 0.12, 0xb9bdb5),
-        ...block([px - 0.18, px + 0.18], [top - 1.4, top + 1.4], [pz - 0.18, pz + 0.18], 0xb9bdb5),
-        ...beam([px, top + 1.4, pz], [px, i % 2 ? top + 3.2 : room.y[1], pz], 0.07, 0xa8413f),
+        ...[-1, 1].flatMap((s) => beam([p[0], top, p[2]], side3(s, top + 0.8), 0.14, 0x9c4440)),
+        ...[0.4, 1.4].flatMap((y) => beam(side3(-1, top + y), side3(1, top + y), 0.14, 0x9c4440)),
+        ...[-1, 0, 1].flatMap((s) =>
+          beam(side3(s, top - 0.4), side3(s, top + (s ? 4.2 : 2)), 0.12, 0xb4b5aa),
+        ),
       ];
     }),
-    ...stairsUp([at[0] + 1.6, room.y[0], at[1]], [at[0] + 0.8, top, at[1]], 0.5, 0x9a9d98),
+    // The cables, and the box that they end in.
+    ...[-0.15, 0.15].flatMap((x) => {
+      const [a, b] = [0, top].map((y) => along(leg(0, y), leg(1, y), 0.5 + x * 0.2));
+      return beam(a, b, 0.14, 0x26292b);
+    }),
   ];
 }
 const stairsUp = (a, b, wide, color) =>

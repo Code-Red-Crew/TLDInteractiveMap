@@ -496,7 +496,7 @@ export const slopeWall = ({ x, y, z }) => {
   ];
 };
 /** A long railway bridge of iron: two walls of crosses with beams over and under the track, along x. */
-export const trussBridge = ({ x, y, z }, color = 0x688f92) => {
+export const trussBridge = ({ x, y, z }, color = 0x688f92, { deckOnTop = false } = {}) => {
   const w = Math.min(6.2, size(z) / 2 - 0.4);
   const m = mid(z);
   const [low, high] = [y[0] + size(y) * 0.18, y[1] - size(y) * 0.12];
@@ -512,6 +512,9 @@ export const trussBridge = ({ x, y, z }, color = 0x688f92) => {
       ]),
     ]),
     ...block(x, [low - 0.3, low + 0.2], [m - w, m + w], mix(color, 0, 0.2)),
+    ...(deckOnTop
+      ? block(x, [high + 0.9, y[1] - 0.9], [m - w - 1.1, m + w + 1.1], mix(color, 0xffffff, 0.12))
+      : []),
     ...steps(...x, size(x) / 7).flatMap(([a]) => [
       ...block([a, a + 0.7], [low - 0.9, low], z, color),
       ...block([a, a + 0.7], [high + 0.5, high + 1.6], [m - w - 0.6, m + w + 0.6], color),

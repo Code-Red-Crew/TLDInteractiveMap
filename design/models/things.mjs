@@ -16,6 +16,7 @@ import {
   side,
   size,
   steps,
+  tip,
   tube,
 } from './kit.mjs';
 
@@ -259,6 +260,103 @@ export const barrel = (room, color = 0x5a4d50) => {
     ...T(y, room.y[1], 0.95, color, mix(color, 0xffffff, 0.12)),
     ...[0.33, 0.66].flatMap((p) => T(y + h * p - 0.025, y + h * p + 0.025, 1)),
     ...T(room.y[1] - 0.04, room.y[1], 1, color, mix(color, 0xffffff, 0.12)),
+  ];
+};
+/** An open drum with a fire of boards in it: rust below, soot above, holes for the air at its foot. */
+export const fireBarrel = (room) => {
+  const [y0, y1] = room.y;
+  const h = size(room.y);
+  const r = Math.min(size(room.x), size(room.z)) / 2;
+  const c = [mid(room.x), mid(room.z)];
+  const [rust, worn, soot] = [0x5c3a2a, 0x4a322a, 0x2a2625];
+  const sides = 12;
+  const at = (y) => y0 + h * y;
+  const drum = (from, to, far, color) =>
+    tube([c[0], at(from), c[1]], [c[0], at(to), c[1]], r * far, r * far, sides, color, {
+      ends: false,
+    });
+  const hoop = (y) =>
+    tube([c[0], at(y - 0.018), c[1]], [c[0], at(y + 0.018), c[1]], r, r, sides, soot);
+  const spot = (turn, far) => [c[0] + Math.cos(turn) * r * far, c[1] + Math.sin(turn) * r * far];
+  const inner = ring(sides, at(1), r * 0.88, 0.5, c);
+  const coals = ring(sides, at(0.8), r * 0.86, 0.5, c);
+  return [
+    ...drum(0, 0.34, 0.94, rust),
+    ...drum(0.34, 0.68, 0.94, worn),
+    ...drum(0.68, 1, 0.94, soot),
+    ...hoop(0.34),
+    ...hoop(0.68),
+    // The rim, the wall inside it and the embers.
+    ...between(ring(sides, at(0.965), r, 0.5, c), ring(sides, at(1), r, 0.5, c), {
+      sides: 0x3b3432,
+      lid: null,
+      bottom: null,
+    }),
+    ...ring(sides, at(1), r, 0.5, c).flatMap((p, i, out) => {
+      const j = (i + 1) % sides;
+      return [
+        ...side(0x3b3432, [p, inner[i], inner[j], out[j]], [c[0], at(0), c[1]]),
+        ...side(
+          0x1d1918,
+          [inner[i], coals[i], coals[j], inner[j]],
+          along([c[0], p[1], c[1]], p, 3),
+        ),
+      ];
+    }),
+    ...coals.flatMap((p, i) =>
+      side(0xb4481c, [p, [c[0], at(0.83), c[1]], coals[(i + 1) % sides]], [c[0], at(0), c[1]]),
+    ),
+    ...[
+      [0.2, 0.2, 0.85],
+      [1.25, -0.25, 0.88],
+      [2.3, 0.3, 0.92],
+      [2.9, -0.1, 0.95],
+    ].flatMap(([turn, aside, y], i) => {
+      const [a, b] = [spot(turn, 0.72), spot(turn + Math.PI, 0.72)];
+      const by = spot(turn + Math.PI / 2, aside);
+      const move = [by[0] - c[0], by[1] - c[1]];
+      return beam(
+        [a[0] + move[0], at(y - 0.05), a[1] + move[1]],
+        [b[0] + move[0], at(y + 0.05), b[1] + move[1]],
+        r * 0.24,
+        i % 2 ? 0x33261f : 0x46342a,
+        r * 0.16,
+      );
+    }),
+    ...[0.3, 1.5].flatMap((turn) => {
+      const p = spot(turn, 0.25);
+      return tip(ring(4, at(0.86), r * 0.2, 0.5, p), [p[0], at(1.0), p[1]], 0xd9791f);
+    }),
+    ...[0, 1, 2, 3, 4, 5].flatMap((i) => {
+      const [x, z] = spot((i / 6) * Math.PI * 2 + 0.26, 0.9);
+      return block([x - 0.03, x + 0.03], [at(0.1), at(0.16)], [z - 0.03, z + 0.03], 0x8a3a1c);
+    }),
+  ];
+};
+/** A round grate of bars with a handle along z, to cook over a fire. */
+export const grate = (room, color = 0x3a3c3d) => {
+  const alongZ = size(room.z) >= size(room.x);
+  const [long, wide] = alongZ ? [room.z, room.x] : [room.x, room.z];
+  const r = size(wide) / 2;
+  const y = mid(room.y);
+  const m = mid(wide);
+  const n = long[0] + r;
+  const put = (u, v) => (alongZ ? [v, y, u] : [u, y, v]);
+  const rim = Array.from({ length: 10 }, (_, i) => (i / 10) * Math.PI * 2).map((a) =>
+    put(n + Math.cos(a) * r * 0.95, m + Math.sin(a) * r * 0.95),
+  );
+  return [
+    ...rim.flatMap((p, i) => beam(p, rim[(i + 1) % 10], 0.04, color)),
+    ...[-0.72, -0.48, -0.24, 0, 0.24, 0.48, 0.72].flatMap((f) => {
+      const half = Math.sqrt(1 - f * f) * r * 0.93;
+      return beam(
+        put(n - half, m + f * r),
+        put(n + half, m + f * r),
+        0.022,
+        mix(color, 0xffffff, 0.12),
+      );
+    }),
+    ...(size(long) > r * 2 + 0.05 ? beam(put(n + r * 0.9, m), put(long[1], m), 0.05, color) : []),
   ];
 };
 export const lamp = (room, color = 0x7d8c8e) => [

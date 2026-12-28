@@ -50,27 +50,44 @@ export function plankDeck(room, color = DECK) {
     );
   });
 }
-/** A piece of a walkway: two side beams with boards between them, some of which are gone. */
-export function walkway(room, { missing = 0, color = DECK } = {}) {
+/** A piece of a walkway: two side beams with boards between them. From the part `loose` of its length on, only a few boards are left, askew. */
+export function walkway(room, { loose = 1, color = DECK } = {}) {
   const alongX = size(room.x) >= size(room.z);
-  const next = chance(Math.round(size(room.x) * 7 + missing * 13));
   const [long, wide] = alongX ? [room.x, room.z] : [room.z, room.x];
   const put = (u, y, v, c) => (alongX ? block(u, y, v, c) : block(v, y, u, c));
   const [y0, y1] = room.y;
+  const deck = [y0 + (y1 - y0) * 0.38, y0 + (y1 - y0) * 0.68];
+  const firm = [long[0], long[0] + size(long) * loose];
+  const tone = (i) => mix(color, i % 2 ? 0 : 0xffffff, 0.03 + (i % 3) * 0.015);
+  const askew = [
+    [0.1, -0.03, 0.09],
+    [0.3, 0.05, 0.16],
+    [0.47, -0.02, 0.1],
+    [0.58, 0.05, 0.1],
+    [0.76, -0.04, 0.17],
+    [0.92, 0.03, 0.11],
+  ].filter(([at]) => at > loose);
   return [
     ...[wide[0], wide[1] - 0.18].flatMap((v) =>
-      put(long, [y0, y1], [v, v + 0.18], mix(color, 0, 0.15)),
+      put(long, [y0, y1], [v, v + 0.18], mix(color, 0, 0.12)),
     ),
-    ...steps(...long, 0.42).flatMap(([a, b], i) =>
-      next() < missing
-        ? []
-        : put(
-            [a + 0.02, b - 0.03],
-            [y0 + (y1 - y0) * 0.45, y0 + (y1 - y0) * 0.85],
-            [wide[0] + 0.12, wide[1] - 0.12],
-            mix(color, i % 2 ? 0 : 0xffffff, 0.05),
-          ),
-    ),
+    ...(loose > 0
+      ? steps(...firm, 0.4).flatMap(([a, b], i) =>
+          put([a, b], deck, [wide[0] + 0.14, wide[1] - 0.14], tone(i)),
+        )
+      : []),
+    ...askew.flatMap(([at, lean, thick], i) => {
+      const u = long[0] + size(long) * at;
+      const by = size(long) * lean;
+      const end = (v, s) => (alongX ? [u + s * by, mid(deck), v] : [v, mid(deck), u + s * by]);
+      return beam(
+        end(wide[0] + 0.14, -1),
+        end(wide[1] - 0.14, 1),
+        size(long) * thick,
+        tone(i),
+        size(deck),
+      );
+    }),
   ];
 }
 /** An arch of timber that carries a walkway, along x. */
@@ -174,11 +191,13 @@ export const postGroup = (room, { braced = false, color = 0x7a625d } = {}) => {
       .slice(1)
       .flatMap((x, i) =>
         braced
-          ? beam([at[i], room.y[1] - 0.1, z], [x, room.y[0] + 0.1, z], 0.07, color)
-          : [
-              ...beam([at[i], 0.1, z], [mid([at[i], x]), 0.9, z], 0.05, color),
-              ...beam([x, 0.1, z], [mid([at[i], x]), 0.9, z], 0.05, color),
-            ],
+          ? beam(
+              [at[i], room.y[i ? 1 : 0] + (i ? -0.12 : 0.1), z],
+              [x, room.y[i ? 0 : 1] + (i ? 0.1 : -0.12), z],
+              0.09,
+              color,
+            )
+          : [...beam([x - 0.1, 0.15, z], [mid([at[i], x]), room.y[1] - 0.1, z], 0.06, color)],
       ),
   ];
 };
@@ -700,7 +719,7 @@ export function canneryMill() {
   const z = [-15, 14.6];
   const glass = { frame: trim };
   return [
-    ...block([-21, 24], [6.6, 7.2], [-16.5, 16.5], DECK),
+    ...block([-21, 24], [6.6, 7.7], [-16.5, 16.5], DECK),
     ...stilts([-21, -2], [-16, -8], [0, 6.6], 4.2),
     ...stilts([-21, -14], [8, 16], [0, 6.6], 4.2),
     ...stilts([10, 23], [-16, -10], [0, 6.6], 4.2),

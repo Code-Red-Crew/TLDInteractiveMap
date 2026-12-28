@@ -1692,12 +1692,16 @@ export const girders = (r, c) => [
     ),
   ),
 ];
-export const wavy = (r, c) =>
-  steps(r.x[0], r.x[1], 0.22).flatMap(([a, b], i) =>
-    block(
-      [a, b],
-      i % 2 ? [r.y[0], r.y[0] + 0.03] : [r.y[1] - 0.03, r.y[1]],
-      r.z,
-      i % 2 ? c[0] : light(c[0], 0.08),
-    ),
-  );
+/** A corrugated sheet, whichever way it stands or lies: ribs beside each other across its thinnest side. */
+export const wavy = (r, c) => {
+  const all = [r.x, r.y, r.z];
+  const [thin, wide] = [0, 1, 2].sort((a, b) => size(all[a]) - size(all[b]));
+  const thick = Math.max(0.03, size(all[thin]) * 0.4);
+  return steps(...all[wide], 0.22).flatMap(([a, b], i) => {
+    const rib = [...all];
+    const m = mid(all[thin]) + (i % 2 ? thick : -thick) / 3;
+    rib[wide] = [a, b];
+    rib[thin] = [m - thick / 2, m + thick / 2];
+    return block(...rib, i % 2 ? c[0] : light(c[0], 0.08));
+  });
+};
