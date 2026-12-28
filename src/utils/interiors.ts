@@ -54,6 +54,14 @@ export function indoorFloors(interior: Interior, buildingId: string): Floor[] {
   }));
 }
 
+/** Heights of markers from the file of the rooms, by the ids that the markers have in this building. */
+export function indoorHeights(
+  heights: Readonly<Record<string, number>>,
+  buildingId: string,
+): ReadonlyMap<string, number> {
+  return new Map(Object.entries(heights).map(([id, height]) => [indoorId(buildingId, id), height]));
+}
+
 /** The floor that a player comes in on. */
 export function entranceFloor({ floors }: Interior): Floor {
   const floor = floors.find(({ kind }) => kind === FloorKind.Ground) ?? floors[0];

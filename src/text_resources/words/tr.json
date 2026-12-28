@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Hayran yapımı harita. TLD Interactive Map bağımsız bir projedir; Hinterland Studio Inc. tarafından yetkilendirilmemiş, desteklenmemiş veya başka bir şekilde onaylanmamıştır.",
     "trademark": "The Long Dark, Hinterland Studio Inc. şirketinin Amerika Birleşik Devletleri ve diğer ülkelerde tescilli ticari markasıdır.",
+    "ownership": "The Long Dark ve burada oyundan gösterilen haritalar, iç mekânlar, modeller ve adlar gibi her şey Hinterland Studio Inc. şirketine aittir. Hinterland isterse bu sitenin herhangi bir bölümünü veya tamamını kaldırırız.",
     "dataUse": "Bu site ziyaretleri Cloudflare Web Analytics ile, çerez kullanmadan sayar. Haritaya eklediklerin yalnızca tarayıcında saklanır.",
     "legalNotice": "Gizlilik ve yasal bilgiler (İngilizce)"
   },
   "welcome": {
     "title": "Yapım aşamasında",
     "message": "Bu harita hâlâ yapılıyor. Hatalar, yavaşlamalar veya eksik ayrıntılarla karşılaşabilirsin. Sabrın için teşekkürler!",
+    "broken": "Bazı haritalar, iç mekânlar ve 3B modeller bozuk görünebilir, yanlış yerde durabilir veya eksik olabilir.",
     "close": "Anladım"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "Haritada {markers}",
     "markerGroup": "{type}: burada {count}, yakınlaştır",
     "markerKeys": "İşaretler. Aralarında ok tuşlarıyla gezin."
+  },
+  "terrain": {
+    "open": "3B harita",
+    "close": "Düz haritaya dön",
+    "rooms": "3B odalar",
+    "plan": "Düz plana dön",
+    "label": "3B harita. Ok tuşlarıyla taşıyın, Shift ve ok tuşlarıyla döndürüp eğin, + ve - ile yakınlaştırın.",
+    "hint": "Haritayı taşımak için sürükleyin. Farenin sağ düğmesiyle ya da iki parmakla döndürüp eğin.",
+    "hideHint": "İpucunu gizle",
+    "topView": "Yukarıdan veya yandan bak",
+    "walls": {
+      "full": "Duvarlar: hepsi yüksek",
+      "auto": "Duvarlar: yalnızca görüşü kapatanlar alçak",
+      "low": "Duvarlar: hepsi alçak"
+    },
+    "fit": "Tüm haritayı göster",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "burntIn": "Bu yerin {of} sürümünden {within} tanesinde yanmış durumda. Her oyunda rastgele seçilen bir sürüm bulunur.",
+    "burntAt": "Her zaman yanmış olduğu zorluklar: {modes}.",
+    "showBurnt": "Yanmış hâlini göster",
+    "showStanding": "Sağlam hâlini göster",
+    "loading": "3B harita oluşturuluyor…",
+    "failed": "3B harita gösterilemedi. Tarayıcınız veya ekran kartınız desteklemiyor olabilir. Düz harita çalışmaya devam ediyor."
   },
   "sidebar": {
     "toggle": "Arama ve filtreler",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Harita ayarları",
     "language": "Dil",
     "iconSize": "Simge boyutu",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Yer adları",
     "paperGrain": "Kâğıt dokusu",
     "heights": "Yükseklik renkleri",
+    "trees": "Ağaçlar",
     "groupMarkers": "Yakın işaretleri düzenle",
     "mapBrightness": "Harita parlaklığı",
     "mapBrightnesses": {

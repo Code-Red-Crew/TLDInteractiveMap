@@ -11,7 +11,8 @@ const list = (items: readonly string[] = []) =>
 
 /** The privacy and legal notice as a page of its own, which needs no script. */
 export function legalPage(): string {
-  const { title, description, updated, back, disclaimer, trademark, sections } = legalText;
+  const { title, description, updated, back, disclaimer, trademark, ownership, sections } =
+    legalText;
   const content = sections.map((section) =>
     [
       `<h2>${section.title}</h2>`,
@@ -39,7 +40,7 @@ export function legalPage(): string {
       <h1>${title}</h1>
       <p>${updated}</p>
       ${content.join('\n')}
-      <footer>${paragraphs([disclaimer, trademark])}</footer>
+      <footer>${paragraphs([disclaimer, trademark, ownership])}</footer>
     </main>
   </body>
 </html>

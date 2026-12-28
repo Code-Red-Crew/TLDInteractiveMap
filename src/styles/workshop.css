@@ -1,0 +1,245 @@
+/* The workshop, a tool for developers. Only loaded on the development server. */
+.workshop-entry {
+  position: fixed;
+  bottom: var(--map-gap);
+  left: 50%;
+  z-index: 1002;
+  transform: translateX(-50%);
+}
+
+dialog.workshop {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+.workshop-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.workshop-page > header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 3px solid var(--ink-deep);
+}
+
+.workshop-page > header h2 {
+  margin-right: auto;
+  font-size: 1.5rem;
+}
+
+.workshop-page > header .select-field {
+  display: flex;
+  align-items: center;
+}
+
+.workshop-page > [role='alert'] {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--flare);
+  color: var(--ink-deep);
+}
+
+.workshop-table {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 21rem 1fr;
+  min-height: 0;
+}
+
+.workshop-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.workshop-panel > * {
+  flex: none;
+}
+
+.workshop-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.workshop-panel h3 {
+  margin: 0 0 0.5rem;
+  font: 600 1rem var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.workshop-panel fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.workshop-panel summary {
+  min-height: 2rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.workshop-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.workshop-fields .text-field {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.workshop-fields input {
+  width: 100%;
+}
+
+.workshop-fields > p,
+.workshop-fields > button {
+  grid-column: 1 / -1;
+}
+
+.workshop-form textarea {
+  min-height: 9rem;
+  font: 0.8rem var(--font-mono);
+}
+
+.workshop-problems {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--flare);
+}
+
+.workshop-changes small {
+  text-align: right;
+}
+
+.workshop-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.workshop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.workshop-palette ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  max-height: 32rem;
+  margin: 0.6rem 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.workshop-palette {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.workshop-palette li button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #8fa0a8;
+  cursor: pointer;
+}
+
+.workshop-palette li button:hover {
+  border-color: var(--flare);
+}
+
+.workshop-palette canvas {
+  display: block;
+  width: 100%;
+}
+
+.workshop-changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workshop-changes li {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.workshop-changes li > button:first-child {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.workshop-changes li > button[aria-pressed='true'] {
+  color: var(--flare);
+}
+
+.workshop-stale {
+  padding: 0.75rem;
+  border-left: 4px solid var(--flare);
+}
+
+.workshop-view {
+  --haze: #aebcc3;
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+  background: var(--haze);
+}
+
+.workshop-view .terrain-host[data-wants-spot='true'] {
+  cursor: crosshair;
+}
+
+.workshop-hint {
+  position: absolute;
+  top: var(--map-gap);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  box-shadow: var(--hard-shadow);
+  transform: translateX(-50%);
+}
+
+.workshop-message {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  height: 100%;
+  margin: 0;
+}

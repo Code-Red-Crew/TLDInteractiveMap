@@ -57,6 +57,13 @@
   background: #7a7365;
 }
 
+/* The floor as a plan, and over it in 3D. */
+.interior-plan {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
 .interior-rail {
   display: flex;
   flex-direction: column;
@@ -532,11 +539,13 @@
     box-shadow: inset 0 -3px 0 var(--flare);
   }
 
-  .interior .map-frame {
+  .interior-plan {
     flex: 1 1 45%;
     width: 100%;
-    height: auto;
-    min-height: 0;
+  }
+
+  .interior .map-frame {
+    height: 100%;
   }
 
   .interior-rail {

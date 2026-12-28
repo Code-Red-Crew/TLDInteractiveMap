@@ -21,12 +21,14 @@ test.each(all)('$id belongs to a building on a map', ({ id }) => {
 
 test.each(all)(
   '$id: every plan exists and is small enough to load on a phone',
-  ({ id, floors }) => {
+  ({ id, floors, rooms }) => {
     for (const { plan } of floors) {
       expect(existsSync(`public/${plan.src}`), plan.src).toBe(true);
       expect(statSync(`public/${plan.src}`).size).toBeLessThanOrEqual(MAX_IMAGE_FILE_BYTES);
     }
-    expect(readdirSync(`public/interiors/${id}`)).toHaveLength(floors.length);
+    expect(readdirSync(`public/interiors/${id}`)).toHaveLength(
+      floors.length + (rooms === undefined ? 0 : 1),
+    );
   },
 );
 

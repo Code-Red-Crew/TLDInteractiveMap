@@ -4,7 +4,7 @@ import { MarkerGroup } from '../src/enums/MarkerGroup';
 import { MarkerType } from '../src/enums/MarkerType';
 import { SurvivalMode } from '../src/enums/SurvivalMode';
 import { en as text } from '../src/text_resources/en';
-import { placementText } from '../src/text_resources/placement';
+import { workshopText } from '../src/text_resources/workshop';
 import { expect, test } from './fixtures';
 import { modeTab } from './mapActions';
 import { clickMarker, expectMarkers, expectNameAt, onScreen, sampleMarker } from './markers';
@@ -60,7 +60,7 @@ test('shows the fan project notices', async ({ page }) => {
 });
 
 test('is built without the developer tools', async ({ page }) => {
-  await expect(page.locator('.map-panel')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: workshopText.open })).toHaveCount(0);
 
   const scripts = await page
     .locator('script[src]')
@@ -68,7 +68,7 @@ test('is built without the developer tools', async ({ page }) => {
   expect(scripts.length).toBeGreaterThan(0);
   for (const src of scripts) {
     const code = await (await page.request.get(src ?? '')).text();
-    expect(code).not.toContain(placementText.open);
+    expect(code).not.toContain(workshopText.open);
   }
 });
 

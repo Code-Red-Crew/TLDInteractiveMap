@@ -5,6 +5,7 @@ import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { modeTab } from './mapActions';
 import { expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
+import { inMapSettings } from './mapSettings';
 import { inSidebar } from './sidebar';
 
 const results = (page: Page) =>
@@ -59,7 +60,7 @@ test('finds a place by name and moves the map there', async ({ page }) => {
   const [, ridge] = region.places;
   if (!ridge) throw new Error('The sample region has too few places');
   // Also when the names are switched off.
-  await inSidebar(page, async () => {
+  await inMapSettings(page, async () => {
     await page.getByRole('checkbox', { name: text.settings.placeNames }).uncheck();
   });
   await search(page, ridge.name);

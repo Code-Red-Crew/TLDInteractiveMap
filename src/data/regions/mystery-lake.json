@@ -12,6 +12,10 @@
     "tiles": {
       "src": "maps/mystery-lake/{column}_{row}.svg",
       "count": 10
+    },
+    "terrain": {
+      "src": "maps/mystery-lake/terrain.json",
+      "surface": "maps/mystery-lake/surface.webp"
     }
   },
   "markers": [
@@ -1856,7 +1860,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 2912,
@@ -1869,7 +1873,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 2912,
@@ -1882,7 +1886,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 3193,
@@ -1895,7 +1899,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 3196,
@@ -1927,7 +1931,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 2765,
@@ -1940,7 +1944,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 2768,
@@ -1953,7 +1957,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 3294,
@@ -1966,7 +1970,7 @@
       "facts": [
         {
           "kind": "pile",
-          "count": 4
+          "count": 3
         }
       ],
       "x": 3295,
@@ -2953,6 +2957,19 @@
       "id": "building-1452-m50",
       "type": "building",
       "name": "Cabin",
+      "random": {
+        "kind": "layouts",
+        "group": "0f5993d6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        },
+        "in": 1
+      },
       "interior": "lake-cabin-d",
       "x": 3046,
       "y": 3430
@@ -2961,6 +2978,19 @@
       "id": "building-1469-m45",
       "type": "building",
       "name": "Cabin",
+      "random": {
+        "kind": "layouts",
+        "group": "0f5993d6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        },
+        "in": 2
+      },
       "interior": "lake-cabin-b",
       "x": 3079,
       "y": 3419
@@ -2993,6 +3023,19 @@
       "id": "building-1598-50",
       "type": "building",
       "name": "Cabin",
+      "random": {
+        "kind": "layouts",
+        "group": "0f5993d6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        },
+        "in": 2
+      },
       "interior": "lake-cabin-a",
       "x": 3328,
       "y": 3235
@@ -3009,6 +3052,19 @@
       "id": "building-1629-81",
       "type": "building",
       "name": "Cabin",
+      "random": {
+        "kind": "layouts",
+        "group": "0f5993d6",
+        "of": 3,
+        "counts": {
+          "pilgrim": 1,
+          "voyageur": 1,
+          "stalker": 1,
+          "interloper": 1,
+          "misery": 1
+        },
+        "in": 1
+      },
       "interior": "lake-cabin-f",
       "x": 3388,
       "y": 3175
@@ -9990,13 +10046,6 @@
       "id": "sapling-1122-m152",
       "type": "sapling",
       "name": "Green Maple Sapling",
-      "x": 2406,
-      "y": 3627
-    },
-    {
-      "id": "sapling-1122-m152-2",
-      "type": "sapling",
-      "name": "Green Maple Sapling",
       "random": {
         "kind": "spots",
         "group": "f1a7ba10",
@@ -10203,21 +10252,7 @@
       "y": 2552
     },
     {
-      "id": "sapling-m5-403-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 223,
-      "y": 2552
-    },
-    {
       "id": "sapling-558-471",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 1314,
-      "y": 2420
-    },
-    {
-      "id": "sapling-558-471-2",
       "type": "sapling",
       "name": "Green Birch Sapling",
       "random": {
@@ -10334,13 +10369,6 @@
       "id": "sapling-1461-593",
       "type": "sapling",
       "name": "Green Birch Sapling",
-      "x": 3063,
-      "y": 2183
-    },
-    {
-      "id": "sapling-1461-593-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
       "random": {
         "kind": "spots",
         "group": "e8b13d5f",
@@ -10376,13 +10404,6 @@
       "y": 2182
     },
     {
-      "id": "sapling-1459-594-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 3059,
-      "y": 2182
-    },
-    {
       "id": "sapling-1461-594",
       "type": "sapling",
       "name": "Green Birch Sapling",
@@ -10402,21 +10423,7 @@
       "y": 2181
     },
     {
-      "id": "sapling-1461-594-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 3063,
-      "y": 2181
-    },
-    {
       "id": "sapling-1460-596",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 3061,
-      "y": 2178
-    },
-    {
-      "id": "sapling-1460-596-2",
       "type": "sapling",
       "name": "Green Birch Sapling",
       "random": {
@@ -10450,13 +10457,6 @@
           "misery": 2
         }
       },
-      "x": 3059,
-      "y": 2176
-    },
-    {
-      "id": "sapling-1459-596-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
       "x": 3059,
       "y": 2176
     },
@@ -10575,13 +10575,6 @@
       "y": 1923
     },
     {
-      "id": "sapling-1444-727-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 3031,
-      "y": 1923
-    },
-    {
       "id": "sapling-423-1002",
       "type": "sapling",
       "name": "Green Maple Sapling",
@@ -10621,13 +10614,6 @@
     },
     {
       "id": "sapling-1-1007",
-      "type": "sapling",
-      "name": "Green Maple Sapling",
-      "x": 234,
-      "y": 1382
-    },
-    {
-      "id": "sapling-1-1007-2",
       "type": "sapling",
       "name": "Green Maple Sapling",
       "random": {
@@ -10760,13 +10746,6 @@
       "y": 1278
     },
     {
-      "id": "sapling-50-1060-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 330,
-      "y": 1278
-    },
-    {
       "id": "sapling-62-1095",
       "type": "sapling",
       "name": "Green Maple Sapling",
@@ -10843,21 +10822,7 @@
       "y": 821
     },
     {
-      "id": "sapling-110-1296-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 446,
-      "y": 821
-    },
-    {
       "id": "sapling-106-1296",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 438,
-      "y": 821
-    },
-    {
-      "id": "sapling-106-1296-2",
       "type": "sapling",
       "name": "Green Birch Sapling",
       "random": {
@@ -10877,13 +10842,6 @@
     },
     {
       "id": "sapling-107-1296",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 440,
-      "y": 821
-    },
-    {
-      "id": "sapling-107-1296-2",
       "type": "sapling",
       "name": "Green Birch Sapling",
       "random": {
@@ -10921,21 +10879,7 @@
       "y": 819
     },
     {
-      "id": "sapling-107-1297-2",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 440,
-      "y": 819
-    },
-    {
       "id": "sapling-110-1298",
-      "type": "sapling",
-      "name": "Green Birch Sapling",
-      "x": 446,
-      "y": 817
-    },
-    {
-      "id": "sapling-110-1298-2",
       "type": "sapling",
       "name": "Green Birch Sapling",
       "random": {
@@ -11121,13 +11065,6 @@
           "misery": 3
         }
       },
-      "x": 316,
-      "y": 274
-    },
-    {
-      "id": "sapling-43-1579-2",
-      "type": "sapling",
-      "name": "Green Maple Sapling",
       "x": 316,
       "y": 274
     },

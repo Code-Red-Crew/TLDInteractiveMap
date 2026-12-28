@@ -13,6 +13,7 @@ import { LoadState } from '../../enums/LoadState';
 import type { MarkerType } from '../../enums/MarkerType';
 import type { SurvivalMode } from '../../enums/SurvivalMode';
 import type { Editor } from '../../types/editor';
+import type { MapPosition } from '../../types/geometry';
 import { imageBounds } from '../../utils/coordinates';
 import { combinedState } from '../../utils/loadState';
 import { FitToContainer } from './FitToContainer';
@@ -20,7 +21,8 @@ import { MapLoading } from './MapLoading';
 import { MapOverlay } from './MapOverlay';
 import { MapRotation } from './MapRotation';
 import { MarkerCanvas } from './MarkerCanvas';
-import { MarkerPopup, type ExitLinks, type GoThrough, type LookInside } from './MarkerPopup';
+import type { ExitLinks, GoThrough, LookInside } from './MarkerCard';
+import { MarkerPopup } from './MarkerPopup';
 import { PanLimits } from './PanLimits';
 import { PaperGrain } from './PaperGrain';
 import { RegionImage } from './RegionImage';
@@ -76,6 +78,10 @@ interface MapViewProps {
   onLookInside?: LookInside;
   exitLinks?: ExitLinks;
   onGoThrough?: GoThrough;
+  /** Where to start instead of with the whole map. */
+  startPosition?: MapPosition;
+  /** Told where the map was when it goes away. Keep it the same between renders. */
+  onLeave?: (position: MapPosition) => void;
   /** Something lies over the whole map: it cannot be used or focused. */
   isCovered?: boolean;
   /** What is written on the map, under the markers. */
@@ -123,6 +129,8 @@ export function MapView({
   onLookInside,
   exitLinks,
   onGoThrough,
+  startPosition,
+  onLeave,
   isCovered = false,
   labels,
   children,
@@ -161,7 +169,7 @@ export function MapView({
         // Otherwise a closed popup stays on screen as an empty bubble while it fades.
         fadeAnimation={false}
       >
-        <StartView image={image} />
+        <StartView image={image} position={startPosition} onLeave={onLeave} />
         <FitToContainer />
         <PanLimits
           width={image.width}

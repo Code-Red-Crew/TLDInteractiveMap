@@ -9,7 +9,9 @@ import { Drawings } from '../map/Drawings';
 import { HighlightBar } from '../map/HighlightBar';
 import { MapClicks } from '../map/MapClicks';
 import { MapGrid } from '../map/MapGrid';
+import { MapSettings } from '../map/MapSettings';
 import { MapView } from '../map/MapView';
+import { MarkerCard } from '../map/MarkerCard';
 import { ModeTabs } from '../map/ModeTabs';
 import { PassageLines } from '../map/PassageLines';
 import { PhoneSearch } from '../map/PhoneSearch';
@@ -22,6 +24,7 @@ import { Expansion } from '../../enums/Expansion';
 import { SidebarSection } from '../../enums/SidebarSection';
 import { EXPANSION_SETTINGS } from '../../constants/expansions';
 import { ownedExpansions } from '../../utils/ownedExpansions';
+import { SceneLoading } from '../terrain/SceneLoading';
 import { ShowTypesButtons } from '../sidebar/ShowTypesButtons';
 import { SidebarFold } from '../sidebar/SidebarFold';
 import { RunSelect } from '../runs/RunSelect';
@@ -31,10 +34,6 @@ import { BuildingTitle } from '../sidebar/BuildingTitle';
 import { ConnectionsLine } from '../sidebar/ConnectionsLine';
 import { DrawingList } from '../sidebar/DrawingList';
 import { FoundProgress } from '../sidebar/FoundProgress';
-import { IconSizeSelect } from '../sidebar/IconSizeSelect';
-import { LanguageSelect } from '../sidebar/LanguageSelect';
-import { MapBrightnessSelect } from '../sidebar/MapBrightnessSelect';
-import { MapDetailsField } from '../sidebar/MapDetailsField';
 import { MarkerFilter } from '../sidebar/MarkerFilter';
 import { LegendSwitch } from '../sidebar/LegendSwitch';
 import { MapKey } from '../sidebar/MapKey';
@@ -76,6 +75,7 @@ import { useTypeFilter } from '../../hooks/useTypeFilter';
 import { useUrlSearch } from '../../hooks/useUrlSearch';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
+import type { MapPosition } from '../../types/geometry';
 import type { Highlight } from '../../types/highlight';
 import { containersInMode, containersWith, idsToHighlight } from '../../utils/containers';
 import { isInside } from '../../utils/coordinates';
@@ -94,6 +94,7 @@ import { modeOptions } from '../../utils/modeOptions';
 import { isOwnMarker, ownMarkers, withOwnMarkers } from '../../utils/ownMarkers';
 import { passagesFrom } from '../../utils/passages';
 import { placedId, placedMarkers } from '../../utils/placedMarkers';
+import { expectFile } from '../../utils/fetchFile';
 import { randomGroupOf } from '../../utils/randomGroup';
 import { emptyContainers, regionInRun } from '../../utils/savedSpots';
 import { chosenFile, droppedFile } from '../../utils/saveSource';
@@ -102,11 +103,14 @@ import type { SearchResult } from '../../utils/searchMap';
 import { findSelection } from '../../utils/selection';
 
 // Developers only: the live site is built without this code.
-const PlacementTool = import.meta.env.DEV
-  ? lazy(async () => ({
-      default: (await import('../placement/PlacementTool')).PlacementTool,
-    }))
+const Workshop = import.meta.env.DEV
+  ? lazy(async () => ({ default: (await import('../workshop/Workshop')).Workshop }))
   : null;
+
+// Only for players who open it.
+const TerrainView = lazy(async () => ({
+  default: (await import('../terrain/TerrainView')).TerrainView,
+}));
 
 const { select, clearMarker, leaveBuilding, clearItem, goThrough, openWorld } = selectionActions;
 
@@ -147,6 +151,13 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Degrees the map is turned clockwise. Kept when the region changes.
   const [rotation, setRotation] = useState(0);
+  // Where the flat map was before the 3D map took its place.
+  const [flatPosition, setFlatPosition] = useState<{ regionId: string; position: MapPosition }>();
+  const regionId = summary.id;
+  const keepFlatPosition = useCallback(
+    (position: MapPosition) => setFlatPosition({ regionId, position }),
+    [regionId],
+  );
   const [highlight, setHighlight] = useState<Highlight>();
   // Always the same function; see `MarkerPopup`.
   const showGroup = useCallback(
@@ -166,6 +177,12 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const indoorTypes = useTypeFilter('indoor');
 
   const { id, name, image } = summary;
+  const terrain = settings.is3D ? image.terrain : undefined;
+  const openTerrain = () => {
+    // The files come while the code of the 3D map is still on its way.
+    if (image.terrain) [image.terrain.src, image.terrain.surface].forEach(expectFile);
+    changeSettings({ is3D: true });
+  };
   const hasHeights = image.heights !== undefined;
   const foundIds = new Set(progress.run.found[id]);
   const inRun = regionInRun(
@@ -388,6 +405,22 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     </>
   );
 
+  const interiorOfOpen =
+    selected?.interior === undefined ? undefined : interiors.get(selected.interior);
+  const phoneSearch = <PhoneSearch {...search} onOpenMenu={() => setSidebarOpen(true)} />;
+  const worldButton = <WorldButton world={world} regionId={region.id} onClick={openWorld} />;
+  const isShownIn3D = inside ? settings.is3D && inside.interior.rooms !== undefined : !!terrain;
+  const mapSettings = (
+    <MapSettings
+      settings={settings}
+      hasPlaceNames={!inside && region.places.length > 0}
+      hasHeights={!inside && !isShownIn3D && hasHeights}
+      hasPaperGrain={!isShownIn3D}
+      hasTrees={!inside && isShownIn3D}
+      onChange={changeSettings}
+    />
+  );
+
   return (
     <div
       className="app"
@@ -549,30 +582,6 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             )}
           </>
         )}
-        <SidebarFold {...fold(SidebarSection.MapDetails, text.settings.mapDetails)}>
-          <MapDetailsField
-            showPlaceNames={settings.showPlaceNames}
-            showPaperGrain={settings.showPaperGrain}
-            showHeights={settings.showHeights}
-            groupMarkers={settings.groupMarkers}
-            hasPlaceNames={!inside && region.places.length > 0}
-            hasHeights={!inside && hasHeights}
-            onChange={changeSettings}
-          />
-        </SidebarFold>
-        <SidebarFold {...fold(SidebarSection.IconSize, text.settings.iconSize)}>
-          <IconSizeSelect
-            value={settings.iconSize}
-            onChange={(iconSize) => changeSettings({ iconSize })}
-          />
-        </SidebarFold>
-        <SidebarFold {...fold(SidebarSection.MapBrightness, text.settings.mapBrightness)}>
-          <MapBrightnessSelect
-            value={settings.mapBrightness}
-            onChange={(mapBrightness) => changeSettings({ mapBrightness })}
-          />
-        </SidebarFold>
-        <LanguageSelect />
         <ActionLine
           question={text.feedback.question}
           action={text.feedback.open}
@@ -598,89 +607,151 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           />
         </SidebarFold>
       </Sidebar>
-      <MapView
-        key={region.id}
-        region={region}
-        dataState={regionData.state}
-        markers={shown}
-        // It opens again when the player comes back out.
-        selected={inside ? undefined : selected}
-        highlightedIds={highlightedIds}
-        interior={selected?.interior === undefined ? undefined : interiors.get(selected.interior)}
-        onLookInside={select}
-        exitLinks={exitLinks}
-        isCovered={inside !== undefined}
-        foundIds={foundIds}
-        emptyIds={markedAsEmpty}
-        iconSize={settings.iconSize}
-        groupMarkers={settings.groupMarkers}
-        notes={notes}
-        saveText={openSaveText}
-        loot={regionData.loot}
-        mode={mode}
-        showGrain={settings.showPaperGrain}
-        showHeights={settings.showHeights}
-        rotation={rotation}
-        rotationButtons={{
-          upright: text.map.northUp,
-          uprightIcon: TOOL_ICONS.north,
-          left: text.map.turnLeft,
-          right: text.map.turnRight,
-        }}
-        onRotate={setRotation}
-        // While drawing, a tap on a marker uses its position.
-        onSelect={(marker) =>
-          isPicking ? pickPoint({ x: marker.x, y: marker.y }) : select(region.id, marker.id)
-        }
-        onClose={clearMarker}
-        onToggleFound={progress.toggleFound}
-        onEdit={setEditor}
-        onShowGroup={hasGroup ? showGroup : undefined}
-        onHideType={outdoorTypes.remove}
-        onReport={openFeedback}
-        labels={
-          <>
-            <MapGrid image={image} />
-            {selected && <PassageLines passages={passagesFrom(selected, markers)} image={image} />}
-            {(settings.showPlaceNames || shownPlace) && (
-              <PlaceNames
-                places={settings.showPlaceNames ? region.places : []}
-                highlighted={shownPlace}
-                image={image}
-                rotation={rotation}
-              />
-            )}
-          </>
-        }
-      >
-        <Drawings
-          image={region.image}
-          routes={showRoutes ? routes : []}
-          areas={showAreas ? areas : []}
-          editor={editor}
+      {/* Only the map that is seen is on the page: each has files of its own that take a while to load. */}
+      {terrain ? (
+        <Suspense fallback={<SceneLoading />}>
+          <TerrainView
+            key={region.id}
+            image={image}
+            files={terrain}
+            showTrees={settings.showTrees}
+            markers={shown}
+            selected={inside ? undefined : selected}
+            highlightedIds={highlightedIds}
+            foundIds={foundIds}
+            emptyIds={markedAsEmpty}
+            iconSize={settings.iconSize}
+            groupMarkers={settings.groupMarkers}
+            places={settings.showPlaceNames ? region.places : []}
+            shownPlace={shownPlace}
+            routes={showRoutes ? routes : []}
+            areas={showAreas ? areas : []}
+            showHint={settings.showTerrainHint}
+            onHideHint={() => changeSettings({ showTerrainHint: false })}
+            onSelect={(marker) => select(region.id, marker.id)}
+            onCloseMarker={clearMarker}
+            onLeave={() => changeSettings({ is3D: false })}
+            settings={mapSettings}
+            isCovered={inside !== undefined}
+            card={
+              selected &&
+              !inside && (
+                <MarkerCard
+                  key={selected.id}
+                  regionId={region.id}
+                  marker={selected}
+                  note={notes[selected.id]}
+                  saveText={openSaveText}
+                  loot={selected.loot === undefined ? undefined : regionData.loot[selected.loot]}
+                  mode={mode}
+                  isFound={isFound(selected)}
+                  onToggleFound={progress.toggleFound}
+                  onEdit={setEditor}
+                  onShowGroup={hasGroup ? showGroup : undefined}
+                  onHideType={outdoorTypes.remove}
+                  onReport={openFeedback}
+                  interior={interiorOfOpen}
+                  onLookInside={select}
+                  exitLinks={exitLinks}
+                  onClose={clearMarker}
+                />
+              )
+            }
+          >
+            {phoneSearch}
+            {!inside && topControls}
+            {worldButton}
+          </TerrainView>
+        </Suspense>
+      ) : (
+        <MapView
+          key={region.id}
+          region={region}
+          dataState={regionData.state}
+          markers={shown}
+          // It opens again when the player comes back out.
+          selected={inside ? undefined : selected}
+          highlightedIds={highlightedIds}
+          interior={interiorOfOpen}
+          onLookInside={select}
+          exitLinks={exitLinks}
+          isCovered={inside !== undefined}
+          startPosition={flatPosition?.regionId === region.id ? flatPosition.position : undefined}
+          onLeave={keepFlatPosition}
+          foundIds={foundIds}
+          emptyIds={markedAsEmpty}
+          iconSize={settings.iconSize}
+          groupMarkers={settings.groupMarkers}
+          notes={notes}
+          saveText={openSaveText}
+          loot={regionData.loot}
+          mode={mode}
+          showGrain={settings.showPaperGrain}
+          showHeights={settings.showHeights}
           rotation={rotation}
-          onEdit={isPicking ? undefined : setEditor}
-        />
-        {isPicking && (
-          <MapClicks
+          rotationButtons={{
+            upright: text.map.northUp,
+            uprightIcon: TOOL_ICONS.north,
+            left: text.map.turnLeft,
+            right: text.map.turnRight,
+          }}
+          onRotate={setRotation}
+          // While drawing, a tap on a marker uses its position.
+          onSelect={(marker) =>
+            isPicking ? pickPoint({ x: marker.x, y: marker.y }) : select(region.id, marker.id)
+          }
+          onClose={clearMarker}
+          onToggleFound={progress.toggleFound}
+          onEdit={setEditor}
+          onShowGroup={hasGroup ? showGroup : undefined}
+          onHideType={outdoorTypes.remove}
+          onReport={openFeedback}
+          labels={
+            <>
+              <MapGrid image={image} />
+              {selected && (
+                <PassageLines passages={passagesFrom(selected, markers)} image={image} />
+              )}
+              {(settings.showPlaceNames || shownPlace) && (
+                <PlaceNames
+                  places={settings.showPlaceNames ? region.places : []}
+                  highlighted={shownPlace}
+                  image={image}
+                  rotation={rotation}
+                />
+              )}
+            </>
+          }
+        >
+          <Drawings
             image={region.image}
-            onClick={(point) => {
-              if (isInside(point, region.image)) pickPoint(point);
-            }}
+            routes={showRoutes ? routes : []}
+            areas={showAreas ? areas : []}
+            editor={editor}
+            rotation={rotation}
+            onEdit={isPicking ? undefined : setEditor}
           />
-        )}
-        <PhoneSearch {...search} onOpenMenu={() => setSidebarOpen(true)} />
-        {shownPlace && <ShowPlace place={shownPlace} image={image} />}
-        {!inside && topControls}
-        <MapToolbar editor={editor} onChange={changeTool} />
-        {/* While drawing, a tap in its corner would leave the map and lose the drawing. */}
-        {!isPicking && <WorldButton world={world} regionId={region.id} onClick={openWorld} />}
-        {PlacementTool && (
-          <Suspense>
-            <PlacementTool region={region} />
-          </Suspense>
-        )}
-      </MapView>
+          {isPicking && (
+            <MapClicks
+              image={region.image}
+              onClick={(point) => {
+                if (isInside(point, region.image)) pickPoint(point);
+              }}
+            />
+          )}
+          {phoneSearch}
+          {shownPlace && <ShowPlace place={shownPlace} image={image} />}
+          {!inside && topControls}
+          <MapToolbar
+            editor={editor}
+            onChange={changeTool}
+            onOpenTerrain={image.terrain && openTerrain}
+            settings={mapSettings}
+          />
+          {/* While drawing, a tap in its corner would leave the map and lose the drawing. */}
+          {!isPicking && worldButton}
+        </MapView>
+      )}
       {inside && (
         <InteriorView
           key={`${inside.building.id}/${inside.layout?.interior ?? ''}`}
@@ -714,7 +785,14 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           onHideType={indoorTypes.remove}
           onReport={openFeedback}
           onGoThrough={goThrough}
+          is3D={settings.is3D}
+          onToggle3D={() => changeSettings({ is3D: !settings.is3D })}
+          walls={settings.walls}
+          onChangeWalls={(walls) => changeSettings({ walls })}
+          showHint={settings.showTerrainHint}
+          onHideHint={() => changeSettings({ showTerrainHint: false })}
           onLeave={leaveBuilding}
+          settings={mapSettings}
         >
           {topControls}
           {!highlighted && inside.layout && (
@@ -803,6 +881,30 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         onClose={() => setRunsOpen(false)}
       />
       <SaveRunDialog question={gameSave.question} onClose={gameSave.dismissQuestion} />
+      {Workshop && (
+        <Suspense>
+          <Workshop
+            region={summary}
+            inside={
+              inside && {
+                interiorId: inside.interior.id,
+                floorId: inside.floor.id,
+                name: inside.building.name,
+              }
+            }
+            routeStore={{
+              routes,
+              save: (route) =>
+                progress.saveRoute(
+                  region.id,
+                  route,
+                  ownRoutes.isShared(progress.progress, region.id, route.id),
+                ),
+              remove: (routeId) => progress.deleteRoute(region.id, routeId),
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

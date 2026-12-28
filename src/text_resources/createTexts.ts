@@ -79,6 +79,12 @@ export function createTexts(locale: Locale, words: Words): TextResources {
       markerCount: (count) => fill(words.map.markerCount, { markers: counted('markers', count) }),
       markerGroup: (type, count) => fill(words.map.markerGroup, { type, count }),
     },
+    terrain: {
+      ...words.terrain,
+      stairsTo: (floor, isUp) => `${isUp ? '↑' : '↓'} ${floor}`,
+      burntIn: (within, of) => fill(words.terrain.burntIn, { within, of }),
+      burntAt: (modes) => fill(words.terrain.burntAt, { modes: modeNames(modes).join(', ') }),
+    },
     sidebar: {
       ...words.sidebar,
       count: (found, total) => (total === 0 ? '0' : `${found}/${total}`),

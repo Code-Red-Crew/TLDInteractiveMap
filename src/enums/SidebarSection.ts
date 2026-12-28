@@ -4,8 +4,5 @@ export enum SidebarSection {
   Legend = 'legend',
   Routes = 'routes',
   Areas = 'areas',
-  MapDetails = 'map-details',
-  IconSize = 'icon-size',
-  MapBrightness = 'map-brightness',
   About = 'about',
 }

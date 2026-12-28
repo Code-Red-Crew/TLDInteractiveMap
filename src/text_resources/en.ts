@@ -89,6 +89,7 @@ export const en = {
   app: {
     disclaimer: legalText.disclaimer,
     trademark: legalText.trademark,
+    ownership: legalText.ownership,
     dataUse:
       'This site counts visits with Cloudflare Web Analytics, without cookies. What you add to the map is saved only in your browser.',
     legalNotice: legalText.title,
@@ -97,6 +98,8 @@ export const en = {
     title: 'Work in progress',
     message:
       'This map is still being made. You may run into bugs, slow moments or missing details. Thank you for your patience!',
+    broken:
+      'Some maps, interiors and 3D models may look broken, stand in the wrong place or be missing.',
     close: 'Got it',
   },
   nav: {
@@ -118,6 +121,35 @@ export const en = {
       `${markers} ${markers === 1 ? 'marker' : 'markers'} on the map`,
     markerGroup: (type: string, markers: number) => `${type}: ${markers} here, zoom in`,
     markerKeys: 'Markers. Move between them with the arrow keys.',
+  },
+  terrain: {
+    open: '3D map',
+    close: 'Back to the flat map',
+    rooms: 'Rooms in 3D',
+    plan: 'Back to the flat plan',
+    stairsTo: (floor: string, isUp: boolean) => `${isUp ? '↑' : '↓'} ${floor}`,
+    label:
+      '3D map. Move it with the arrow keys, turn and tilt it with Shift and the arrow keys, zoom with + and -.',
+    hint: 'Drag to move. Turn and tilt with the right mouse button, or with two fingers.',
+    hideHint: 'Hide this tip',
+    topView: 'Look from above or from the side',
+    /** On the button that goes to the next one. By `WallView`. */
+    walls: {
+      full: 'Walls: all high',
+      auto: 'Walls: only those in the way are low',
+      low: 'Walls: all low',
+    },
+    fit: 'Show the whole map',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    burntIn: (within: number, of: number) =>
+      `It has burnt down in ${within} of ${of} versions of this place. Each run has one, picked at random.`,
+    burntAt: (modes: readonly SurvivalMode[]) => `Always burnt down on: ${modeList(modes)}.`,
+    showBurnt: 'Show it burnt down',
+    showStanding: 'Show it standing',
+    loading: 'Building the 3D map…',
+    failed:
+      'The 3D map could not be shown. Your browser or graphics card may not support it. The flat map still works.',
   },
   sidebar: {
     toggle: 'Search and filters',
@@ -349,6 +381,7 @@ export const en = {
     } satisfies Record<ShareProblem, string>,
   },
   settings: {
+    title: 'Map settings',
     language: 'Language',
     iconSize: 'Icon size',
     iconSizes: {
@@ -360,6 +393,7 @@ export const en = {
     placeNames: 'Place names',
     paperGrain: 'Paper texture',
     heights: 'Height colours',
+    trees: 'Trees',
     groupMarkers: 'Tidy up close markers',
     mapBrightness: 'Map brightness',
     mapBrightnesses: {

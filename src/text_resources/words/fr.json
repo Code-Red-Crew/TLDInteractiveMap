@@ -37,12 +37,14 @@
   "app": {
     "disclaimer": "Carte faite par des fans. TLD Interactive Map est un projet indépendant qui n’a été ni autorisé, ni parrainé, ni approuvé d’une autre manière par Hinterland Studio Inc.",
     "trademark": "The Long Dark est une marque de Hinterland Studio Inc., déposée aux États-Unis et dans d’autres pays.",
+    "ownership": "The Long Dark et tout ce qui est montré ici du jeu, comme les cartes, les intérieurs, les modèles et les noms, appartiennent à Hinterland Studio Inc. Si Hinterland le demande, nous retirerons n’importe quelle partie de ce site, ou le site entier.",
     "dataUse": "Ce site compte les visites avec Cloudflare Web Analytics, sans cookies. Ce que vous ajoutez à la carte n’est enregistré que dans votre navigateur.",
     "legalNotice": "Confidentialité et mentions légales (en anglais)"
   },
   "welcome": {
     "title": "En construction",
     "message": "Cette carte est encore en cours de réalisation. Vous pouvez rencontrer des bugs, des lenteurs ou des détails manquants. Merci de votre patience !",
+    "broken": "Certaines cartes, certains intérieurs et certains modèles 3D peuvent s’afficher mal, être au mauvais endroit ou manquer.",
     "close": "Compris"
   },
   "nav": {
@@ -62,6 +64,30 @@
     "markerCount": "{markers} sur la carte",
     "markerGroup": "{type} : {count} ici, zoomez",
     "markerKeys": "Repères. Passez de l’un à l’autre avec les flèches du clavier."
+  },
+  "terrain": {
+    "open": "Carte 3D",
+    "close": "Revenir à la carte plate",
+    "rooms": "Pièces en 3D",
+    "plan": "Revenir au plan à plat",
+    "label": "Carte 3D. Déplacez-la avec les flèches, tournez-la et inclinez-la avec Maj et les flèches, zoomez avec + et -.",
+    "hint": "Faites glisser pour déplacer la carte. Tournez-la et inclinez-la avec le bouton droit de la souris ou avec deux doigts.",
+    "hideHint": "Masquer ce conseil",
+    "topView": "Voir d’en haut ou de côté",
+    "walls": {
+      "full": "Murs : tous hauts",
+      "auto": "Murs : seuls ceux qui gênent sont bas",
+      "low": "Murs : tous bas"
+    },
+    "fit": "Afficher toute la carte",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "burntIn": "Il a brûlé dans {within} des {of} versions de ce lieu. Chaque partie en a une, choisie au hasard.",
+    "burntAt": "Toujours brûlé en mode : {modes}.",
+    "showBurnt": "L’afficher brûlé",
+    "showStanding": "L’afficher intact",
+    "loading": "Construction de la carte 3D…",
+    "failed": "La carte 3D n’a pas pu être affichée. Votre navigateur ou votre carte graphique ne la prend peut-être pas en charge. La carte plate fonctionne toujours."
   },
   "sidebar": {
     "toggle": "Recherche et filtres",
@@ -265,6 +291,7 @@
     }
   },
   "settings": {
+    "title": "Paramètres de la carte",
     "language": "Langue",
     "iconSize": "Taille des icônes",
     "iconSizes": {
@@ -276,6 +303,7 @@
     "placeNames": "Noms des lieux",
     "paperGrain": "Texture du papier",
     "heights": "Couleurs des altitudes",
+    "trees": "Arbres",
     "groupMarkers": "Regrouper les repères proches",
     "mapBrightness": "Luminosité de la carte",
     "mapBrightnesses": {

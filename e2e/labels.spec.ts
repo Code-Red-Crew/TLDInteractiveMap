@@ -2,8 +2,8 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
+import { inMapSettings } from './mapSettings';
 import { clickMarker } from './markers';
-import { inSidebar } from './sidebar';
 
 test('writes the names of places on the map', async ({ page }) => {
   await expect(page.locator('.place-name')).toHaveText(region.places.map(({ name }) => name));
@@ -12,7 +12,7 @@ test('writes the names of places on the map', async ({ page }) => {
 test('remembers that place names are hidden', async ({ page }) => {
   const names = page.locator('.place-name');
   await expect(names).toHaveCount(region.places.length);
-  await inSidebar(page, async () => {
+  await inMapSettings(page, async () => {
     await page.getByRole('checkbox', { name: text.settings.placeNames }).uncheck();
   });
   await expect(names).toHaveCount(0);
@@ -24,7 +24,7 @@ test('remembers that place names are hidden', async ({ page }) => {
 test('remembers that the paper texture is hidden, also inside buildings', async ({ page }) => {
   const grain = page.locator('.paper-grain');
   await expect(grain).toHaveCount(1);
-  await inSidebar(page, async () => {
+  await inMapSettings(page, async () => {
     await page.getByRole('checkbox', { name: text.settings.paperGrain }).uncheck();
   });
   await expect(grain).toHaveCount(0);

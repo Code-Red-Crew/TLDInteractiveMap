@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css';
 import './styles/global.css';
 import './styles/interiors.css';
+import './styles/terrain.css';
 import './styles/world.css';
 import { ANALYTICS_SCRIPT_URL, ANALYTICS_TOKEN } from './constants/analytics';
 import { DEFAULT_LOCALE } from './constants/locale';
