@@ -1,4 +1,17 @@
-import { beam, between, block, COLORS, mid, mix, pane, size, steps, tube } from './kit.mjs';
+import {
+  beam,
+  between,
+  block,
+  COLORS,
+  facing,
+  fitted,
+  mid,
+  mix,
+  pane,
+  size,
+  steps,
+  tube,
+} from './kit.mjs';
 
 // Vehicles that the player looks into: the same as in vehicles.mjs, but hollow, and with their front at -x. Doors are things of their own.
 
@@ -465,4 +478,35 @@ export function openCar(room, { paint = 0x46607c, bed = false } = {}) {
       ]),
     ),
   ];
+}
+/** A tractor whose cab has lost its roof, nose at +z: the seat, the wheel and the mudguards beside it. */
+export function openTractor(room) {
+  if (size(room.x) > size(room.z)) return facing(1, room, openTractor);
+  const orange = 0xb0733a;
+  const dark = 0x26272a;
+  const grey = 0x6a6d66;
+  const wheel = (x, y, z, r, w) =>
+    tube([x - w / 2, y, z], [x + w / 2, y, z], r, r, 10, dark, { face: 0x5d4636 });
+  const made = [
+    ...block([-0.4, 0.4], [0.95, 1.75], [0.5, 2.3], orange),
+    ...block([-0.36, 0.36], [0.7, 0.95], [0.4, 2.35], dark),
+    ...block([-0.32, 0.32], [1, 1.6], [2.3, 2.34], dark),
+    ...tube([0.3, 1.75, 1.1], [0.3, 2.35, 1.1], 0.07, 0.07, 7, dark),
+    ...block([-0.75, 0.75], [0.8, 0.95], [-1.5, 0.45], grey),
+    ...[-1, 1].flatMap((s) => [
+      ...block([s * 0.76 - 0.05, s * 0.76 + 0.05], [0.95, 1.35], [-1.5, 0.45], orange),
+      ...block([s * 1.02 - 0.27, s * 1.02 + 0.27], [1.62, 1.78], [-1.75, -0.2], orange),
+      ...block([s * 0.72 - 0.05, s * 0.72 + 0.05], [1.35, 2.2], [0.36, 0.46], orange),
+      ...block([s * 0.72 - 0.05, s * 0.72 + 0.05], [1.35, 2.2], [-1.5, -1.4], orange),
+      ...wheel(s * 1.02, 0.82, -0.95, 0.82, 0.46),
+      ...wheel(s * 0.82, 0.48, 1.75, 0.48, 0.32),
+    ]),
+    ...block([-0.77, 0.77], [2.12, 2.2], [0.36, 0.46], orange),
+    ...block([-0.77, 0.77], [2.12, 2.2], [-1.5, -1.4], orange),
+    ...block([-0.26, 0.26], [0.95, 1.3], [-0.95, -0.45], 0x4b3f38),
+    ...block([-0.26, 0.26], [1.3, 1.75], [-1.05, -0.92], 0x4b3f38),
+    ...block([-0.2, 0.2], [0.95, 1.5], [0.2, 0.42], dark),
+    ...tube([0, 1.55, 0.12], [0, 1.6, 0.08], 0.22, 0.22, 10, dark),
+  ];
+  return fitted(made, room);
 }

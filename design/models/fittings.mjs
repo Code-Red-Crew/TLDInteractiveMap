@@ -1,5 +1,5 @@
 /** Machines and furniture of the insides of the expansions. Metres, y up; each is drawn as it stands, and is fitted to its room by the export. `c` is the colour of the real one. */
-import { beam, block, COLORS, mix, steps, tube, wall } from './kit.mjs';
+import { beam, between, block, COLORS, mix, steps, tube, wall } from './kit.mjs';
 
 const DARK = 0x26282b;
 const STEEL = 0x8b9094;
@@ -580,4 +580,67 @@ export const campBed = (c = 0x5f9189) => [
   ...block([-0.47, 0.47], [0.48, 0.68], [-1.02, 1.02], 0x8c8a86),
   ...block([-0.48, 0.48], [0.68, 0.74], [-1, 1], c),
   ...block([-0.3, 0.3], [0.74, 0.84], [-0.92, -0.5], 0x9a958f),
+];
+/** The boards that close the space below a winding stair: a wall that bends round the middle of a tower and gets lower, with a cupboard at its high end. */
+export const stairCladding = (c = 0x6a5c57) => {
+  const N = 14;
+  const spot = (i, r) => {
+    const a = 2.05 - (i / N) * 1.88;
+    return [Math.cos(a) * r, -Math.sin(a) * r];
+  };
+  const high = (i) => 2.4 * (1 - (i / N) ** 1.5) + 0.02;
+  return Array.from({ length: N }, (_, i) => i).flatMap((i) => {
+    const [p, q] = [spot(i, 2.33), spot(i + 1, 2.33)];
+    const [s, t] = [spot(i, 2.39), spot(i + 1, 2.39)];
+    const tone = mix(c, 0, i % 2 ? 0.08 : 0);
+    const wallPart = between(
+      [
+        [p[0], 0, p[1]],
+        [q[0], 0, q[1]],
+        [t[0], 0, t[1]],
+        [s[0], 0, s[1]],
+      ],
+      [
+        [p[0], high(i), p[1]],
+        [q[0], high(i + 1), q[1]],
+        [t[0], high(i + 1), t[1]],
+        [s[0], high(i), s[1]],
+      ],
+      { sides: tone },
+    );
+    if (i > 3) return wallPart;
+    const [u, v] = [spot(i, 2.82), spot(i + 1, 2.82)];
+    return [
+      ...wallPart,
+      ...between(
+        [
+          [s[0], 0, s[1]],
+          [t[0], 0, t[1]],
+          [v[0], 0, v[1]],
+          [u[0], 0, u[1]],
+        ],
+        [
+          [s[0], 1.1, s[1]],
+          [t[0], 1.1, t[1]],
+          [v[0], 1.1, v[1]],
+          [u[0], 1.1, u[1]],
+        ],
+        { sides: mix(c, 0xffffff, 0.08) },
+      ),
+    ];
+  });
+};
+/** A market stand: three bins with snow in them behind a board, its high back at +z. */
+export const binStand = (c = 0x55634b) => [
+  ...[-1.3, 1.2].flatMap((x) => block([x, x + 0.1], [-0.25, 1.2], [-0.5, 0.5], c)),
+  ...block([-1.3, 1.3], [0, 1.25], [0.42, 0.5], c),
+  ...block([-1.3, 1.3], [0, 0.95], [-0.5, -0.42], c),
+  ...[-0.42, 0.36].flatMap((x) => block([x, x + 0.07], [0.3, 1.05], [-0.45, 0.45], c)),
+  ...block([-1.36, 1.36], [1.25, 1.31], [0.4, 0.56], mix(c, 0, 0.12)),
+  ...block([-1.2, 1.2], [0.3, 0.36], [-0.42, 0.42], mix(c, 0, 0.25)),
+  ...[-0.82, 0, 0.8].flatMap((x) =>
+    block([x - 0.32, x + 0.32], [0.36, 0.78], [-0.4, 0.4], SNOW, {
+      top: { x: [x - 0.24, x + 0.26], z: [-0.25, 0.36] },
+    }),
+  ),
 ];
