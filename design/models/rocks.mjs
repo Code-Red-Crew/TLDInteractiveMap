@@ -121,15 +121,17 @@ export function climbCliff(room, { seed = 1, face = -13, top = room.y[1] - 1.7, 
     [x0 * 0.45, back],
     [x0, back * 0.3],
   ];
-  const levels = [room.y[0], top * 0.24, top * 0.5, top * 0.77, top];
+  // The wall itself is thin. Only its top reaches back to the land that players come to.
+  const levels = [room.y[0], top * 0.24, top * 0.5, top * 0.77, top - 4.5, top - 2, top];
+  const thin = [0.05, 0.12, 0.2, 0.15, 0.2, 0.9, 1];
   return boulder(
     levels.map((y, n) =>
       outline.map(([x, z], i) => [
-        x * (1 - 0.02 * n) + (next() - 0.5) * 1.6,
-        n === 0 || n === 4 ? y : y + (next() - 0.5) * 3,
+        x * (1 - 0.015 * n) + (next() - 0.5) * 1.6,
+        n === 0 || n > 3 ? y : y + (next() - 0.5) * 3,
         i < 6
-          ? z + next() * 1.6 - lip * [0.6, 0.3, 0, 0, 1][n]
-          : z * (1 - 0.06 * n) + (next() - 0.5) * 2,
+          ? z + next() * 1.6 - lip * [0.6, 0.3, 0, 0, 0.6, 1, 1][n]
+          : z * thin[n] + (next() - 0.5) * (n > 4 ? 0.8 : 1.6),
       ]),
     ),
     { seed },

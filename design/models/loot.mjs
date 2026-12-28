@@ -137,7 +137,7 @@ export function carcass(room, { antlers = false } = {}) {
   const pale = 0x94785f;
   const k = size(room.z) / 2.3;
   const at = ([x, y, z]) => [mid(room.x) + (x - 0.25) * k, y * k, mid(room.z) + (z + 0.25) * k];
-  const T = (a, b, r0, r1, c, n = 6) => tube(at(a), at(b), r0 * k, r1 * k, n, c);
+  const T = (a, b, r0, r1, c, n = 6) => tube(at(a), at(b), r0 * k * 1.18, r1 * k * 1.18, n, c);
   return [
     ...T([0, 0.26, -0.45], [0, 0.27, 0.25], 0.25, 0.27, fur, 7),
     ...T([0, 0.27, 0.25], [0.02, 0.24, 0.62], 0.27, 0.14, pale, 7),
