@@ -330,6 +330,8 @@ test('places a shape of another map', async ({ page }) => {
 
 // The sample region has no tiles, and trails are drawn into those. This only needs a map that has some trail.
 test('redraws a trail of the map, and its pictures', async ({ page }) => {
+  // Drawing a whole map again takes 20 seconds on a fast computer, and much longer in CI.
+  test.setTimeout(120_000);
   const pictures: string[] = [];
   const saves = await catchSaves(page);
   await page.route('**/__workshop/picture/**', (route) => {
@@ -370,7 +372,7 @@ test('redraws a trail of the map, and its pictures', async ({ page }) => {
 
   await button(page, text.save).click();
   await expect(workshop(page).getByText(text.saved, { exact: true })).toBeVisible({
-    timeout: 20_000,
+    timeout: 80_000,
   });
   expect(saves[0]?.edits).toMatchObject([
     { kind: EditKind.Line, layer: EditLayer.Trails },
