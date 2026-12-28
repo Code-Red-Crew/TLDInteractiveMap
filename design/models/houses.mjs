@@ -567,8 +567,8 @@ export function campHouse(room) {
     ...beam([room.x[0], ridge - 0.02, zm], [x[0], ridge - 0.02, zm], 0.22, trim),
   ];
 }
-/** A barn that falls apart: boards with gaps, a way in at +z, and a roof with holes. */
-export function barn(room, { seed = 4 } = {}) {
+/** A barn that falls apart: boards with gaps, a way in at +z, one at the end at +x with `endGate`, and a roof with holes. */
+export function barn(room, { seed = 4, endGate = false } = {}) {
   const next = chance(seed);
   const x = [-8.5, 7];
   const z = [-4.4, 3.35];
@@ -588,6 +588,7 @@ export function barn(room, { seed = 4 } = {}) {
         : block([at - 0.05, at + 0.05], y, span, tone);
     });
   const isGate = (u) => u > -3.6 && u < 3.6;
+  const isEndGate = (u) => endGate && Math.abs(u - zm) < 1.9;
   const slopes = [
     [
       zm,
@@ -614,14 +615,22 @@ export function barn(room, { seed = 4 } = {}) {
     ...row('z', z[1], x, isGate),
     ...row('z', z[0], x),
     ...row('x', x[0], z),
-    ...row('x', x[1], z),
+    ...row('x', x[1], z, isEndGate),
     ...row('x', -3.7, [zm, z[1]]),
     ...[
       [z[0], x],
       [z[1], [x[0], -3.6]],
       [z[1], [3.6, x[1]]],
     ].flatMap(([at, span]) => block(span, [0, 0.38], [at - 0.12, at + 0.12], COLORS.wood)),
-    ...x.flatMap((at) => block([at - 0.12, at + 0.12], [0, 0.38], z, COLORS.wood)),
+    ...[
+      [x[0], z],
+      ...(endGate
+        ? [
+            [x[1], [z[0], zm - 1.9]],
+            [x[1], [zm + 1.9, z[1]]],
+          ]
+        : [[x[1], z]]),
+    ].flatMap(([at, span]) => block([at - 0.12, at + 0.12], [0, 0.38], span, COLORS.wood)),
     ...x.flatMap((at) =>
       wall(
         'x',
