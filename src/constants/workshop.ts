@@ -44,16 +44,6 @@ export const POINT_ABILITIES: LayerAbilities = {
   copy: false,
 };
 
-/** Layers with shapes to choose from for a new thing. */
-export const SHAPE_LAYERS = [
-  EditLayer.Things,
-  EditLayer.Buildings,
-  EditLayer.Trees,
-  EditLayer.Walls,
-] as const;
-
-/** Shapes on one page of the list to choose from. */
-export const SHAPES_PER_PAGE = 18;
 /** Screen pixels of the picture of a shape. */
 export const SHAPE_PICTURE = 88;
 

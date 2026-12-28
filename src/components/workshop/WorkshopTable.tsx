@@ -20,7 +20,7 @@ import { WorkshopSurface } from '../../enums/WorkshopSurface';
 import { useTrailPreview } from '../../hooks/useTrailPreview';
 import { useToggleSet } from '../../hooks/useToggleSet';
 import { workshopText as text } from '../../text_resources/workshop';
-import type { EditItem, PlacedItem } from '../../types/editItem';
+import type { PlacedItem } from '../../types/editItem';
 import type { Point } from '../../types/geometry';
 import type { Position3 } from '../../types/space';
 import type { Workplace } from '../../types/workshop';
@@ -38,6 +38,7 @@ import {
   withTrail,
 } from '../../utils/editList';
 import { onLand } from '../../utils/land';
+import type { PaletteShape } from '../../utils/shapeData';
 import type { SnapSteps } from '../../utils/snap';
 import { lineOnLand } from '../../utils/landLines';
 import { turned } from '../../utils/moveShapes';
@@ -83,7 +84,7 @@ import { WorkshopScene, type WorkshopHandlers } from './WorkshopScene';
 import { WorkshopViewport } from './WorkshopViewport';
 
 /** What the next press on the map puts there. */
-type Placing = { kind: 'shape'; item: EditItem } | { kind: 'marker'; start: MarkerStart };
+type Placing = { kind: 'shape'; shape: PaletteShape } | { kind: 'marker'; start: MarkerStart };
 
 interface WorkshopTableProps {
   place: Workplace;
@@ -137,14 +138,8 @@ export function WorkshopTable({
   const inLines = inTrails || mode === WorkshopMode.Routes;
 
   const ownEdits = useMemo(() => edits.filter((edit) => edit.floor === floorId), [edits, floorId]);
-  const placed = useMemo(
-    () => placedItems(place.items, ownEdits, place.itemOfMarker),
-    [place, ownEdits],
-  );
-  const exported = useMemo(
-    () => placedItems(place.items, [], place.itemOfMarker).map(objectOf),
-    [place],
-  );
+  const placed = useMemo(() => placedItems(place.items, ownEdits, place.make), [place, ownEdits]);
+  const exported = useMemo(() => placedItems(place.items, [], place.make).map(objectOf), [place]);
   const stale = useMemo(
     () => [
       ...staleEdits(place.items, ownEdits),
@@ -350,13 +345,41 @@ export function WorkshopTable({
       addMarker(placing.start, { ...at, height: spot.y });
       return;
     }
-    const { item } = placing;
-    const { placement, layer, key } = item;
-    const one: PlacedItem = { id: itemId(layer, key), item, key, placement, isEdited: false };
+    const { item: source, data, name } = placing.shape;
+    const key = unusedKey(EditLayer.Things, '');
+    const shape = source ? undefined : data();
+    const item = source ?? (shape && place.make.shape(key, shape, name));
+    if (!item) return;
+    const { placement, layer } = item;
+    const one: PlacedItem = {
+      id: itemId(layer, item.key),
+      item,
+      key: item.key,
+      placement,
+      isEdited: false,
+    };
+    // With its lowest point on the spot, wherever its middle is.
     const there = { ...placement, ...at };
     const foot = scene.boxAt(objectOf(one), there)?.low.y;
-    const height = placement.height ?? 0;
-    addCopy(one, { ...there, height: height + (foot === undefined ? 0 : spot.y - foot) });
+    const lift = foot === undefined ? 0 : spot.y - foot;
+    const to = { ...there, height: (placement.height ?? 0) + lift };
+    if (!shape) {
+      addCopy(one, to);
+      return;
+    }
+    setEdits((before) => [
+      ...before,
+      {
+        kind: EditKind.NewShape,
+        layer: EditLayer.Things,
+        item: key,
+        ...(floorId !== undefined && { floor: floorId }),
+        ...(name !== undefined && { name }),
+        shape,
+        to: tidy(to, EditLayer.Things),
+      },
+    ]);
+    setSelectedId(itemId(EditLayer.Things, key));
   };
 
   const copyChosen = () => {
@@ -711,7 +734,7 @@ export function WorkshopTable({
               <summary>{text.addShape}</summary>
               <ShapePalette
                 place={place}
-                onChoose={(item) => setPlacing({ kind: 'shape', item })}
+                onChoose={(shape) => setPlacing({ kind: 'shape', shape })}
               />
             </details>
             <details>

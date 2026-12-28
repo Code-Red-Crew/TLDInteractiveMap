@@ -1,10 +1,9 @@
 import type { LayerAbilities } from '../constants/workshop';
 import type { Placement } from '../data/editsSchema';
 import type { TerrainModel } from '../data/terrainSchema';
-import type { Marker } from '../data/schema';
 import type { EditLayer } from '../enums/EditLayer';
 import type { WorkshopSurface } from '../enums/WorkshopSurface';
-import type { EditItem, MapParts } from './editItem';
+import type { EditItem, ItemMakers, MapParts } from './editItem';
 import type { Size } from './geometry';
 import type { Land } from './space';
 
@@ -28,7 +27,7 @@ export interface WorkshopObject {
 /** A map or floor in the workshop, as it was exported. */
 export interface Workplace {
   items: readonly EditItem[];
-  itemOfMarker: (marker: Marker) => EditItem;
+  make: ItemMakers;
   /** In the pixels that positions are measured in. */
   size: Size;
   land: Land;

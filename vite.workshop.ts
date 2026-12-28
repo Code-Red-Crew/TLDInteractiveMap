@@ -78,6 +78,7 @@ const answer = (response: ServerResponse, status: number, content: unknown) => {
 /**
  * What the workshop needs of the development server; the built site has none of it:
  * - `GET source/<regions|interiors>/<id>`: the exported file and its edits, as they are on the disk
+ * - `GET interiors`: the ids of all buildings
  * - `GET file/<path inside public/>`: an exported file, without its edits
  * - `PUT edits/<regions|interiors>/<id>`: saves the edits
  * - `PUT picture/<id>/<name>`: saves a picture of the map with other trails, after the edits
@@ -102,6 +103,16 @@ export function workshop(folders: readonly DataFolder[]): Plugin {
     apply: 'serve',
     configureServer(server) {
       const handle = async (request: IncomingMessage, response: ServerResponse) => {
+        if (/^\/interiors(?:\?|$)/.test(request.url ?? '') && request.method === 'GET') {
+          const ids = folders.flatMap(({ data }) => readdirSync(`${data}/interiors`));
+          return answer(
+            response,
+            200,
+            ids
+              .filter((file) => file.endsWith('.json'))
+              .map((file) => file.slice(0, -'.json'.length)),
+          );
+        }
         const [, action, rest = ''] =
           /^\/(source|file|edits|picture)\/([^?]+)/.exec(request.url ?? '') ?? [];
         if (action === 'file' && request.method === 'GET') {

@@ -3,6 +3,7 @@ import { EditKind } from '../enums/EditKind';
 import { EditLayer } from '../enums/EditLayer';
 import { TrailLook } from '../enums/TrailLook';
 import { idSchema, markerDataSchema, markerSchema } from './schema';
+import { modelSchema, thingSchema } from './terrainSchema';
 
 /** Where something stands. */
 export const placementSchema = z.strictObject({
@@ -23,6 +24,18 @@ const markerChangeSchema = z.strictObject({
   /** Fields that it does not have any more. */
   unset: z.array(z.string()).min(1).optional(),
 });
+
+/** A shape by itself, so that it stays when the map that it is from changes. */
+export const shapeDataSchema = z
+  .strictObject({
+    models: z.array(modelSchema).min(1),
+    /** As in `thingSchema`, from the middle of the shape. `of` counts the `models` here. */
+    places: z.array(thingSchema).min(1),
+  })
+  .refine(
+    ({ models, places }) => places.every(({ of }) => of < models.length),
+    'each place needs a model of the shape',
+  );
 
 /** Which thing it is about. */
 const target = {
@@ -59,6 +72,14 @@ export const editSchema = z.discriminatedUnion('kind', [
     to: placementSchema,
   }),
   z.strictObject({
+    kind: z.literal(EditKind.NewShape),
+    ...target,
+    layer: z.literal(EditLayer.Things),
+    name: z.string().min(1).optional(),
+    shape: shapeDataSchema,
+    to: placementSchema,
+  }),
+  z.strictObject({
     kind: z.literal(EditKind.Line),
     ...target,
     layer: z.literal(EditLayer.Trails),
@@ -84,6 +105,7 @@ export const editsFileSchema = z
   );
 
 export type Placement = z.infer<typeof placementSchema>;
+export type ShapeData = z.infer<typeof shapeDataSchema>;
 export type MarkerChange = z.infer<typeof markerChangeSchema>;
 export type Edit = z.infer<typeof editSchema>;
 export type EditsFile = z.infer<typeof editsFileSchema>;

@@ -1,4 +1,4 @@
-import type { Placement } from '../data/editsSchema';
+import type { Placement, ShapeData } from '../data/editsSchema';
 import type { Stairs } from '../data/interiorSchema';
 import type { RoomWall } from '../data/roomsSchema';
 import type { Marker, Place } from '../data/schema';
@@ -42,6 +42,12 @@ export interface EditItem {
   look: string;
   /** What it is in the files when it stands there. The exported `placement` gives back exactly what was exported. */
   at: (placement: Placement, key: string) => Partial<MapParts>;
+}
+
+/** Make items of what was never exported. */
+export interface ItemMakers {
+  marker: (marker: Marker) => EditItem;
+  shape: (key: string, shape: ShapeData, name: string | undefined) => EditItem;
 }
 
 /** An item where the edits put it. */

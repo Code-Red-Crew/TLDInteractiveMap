@@ -1,75 +1,112 @@
-import { useMemo, useState } from 'react';
-import { SHAPE_LAYERS, SHAPES_PER_PAGE } from '../../constants/workshop';
-import { EditLayer } from '../../enums/EditLayer';
+import { useEffect, useMemo, useState } from 'react';
+import { regions } from '../../data/regions';
+import { loadInteriorIds, loadShapes, type ShapeSource } from '../../data/workshopSource';
+import { EditedFile } from '../../enums/EditedFile';
+import type { EditLayer } from '../../enums/EditLayer';
 import { workshopText as text } from '../../text_resources/workshop';
-import type { EditItem } from '../../types/editItem';
 import type { Workplace } from '../../types/workshop';
-import { itemName } from '../../utils/workshopObjects';
-import { Button } from '../ui/Button';
+import { paletteOf, type PaletteShape } from '../../utils/shapeData';
 import { SelectField } from '../ui/SelectField';
 import { ShapePicture } from './ShapePicture';
 
+const here = 'here';
+const all = 'all';
+const sourceId = ({ kind, id }: ShapeSource) => `${kind}/${id}`;
+
+const nameOf = ({ name, layer, id }: PaletteShape) =>
+  name ?? text.itemName(text.item[layer], text.shapeName(id.slice(id.indexOf('/') + 1)));
+
 interface ShapePaletteProps {
   place: Pick<Workplace, 'items' | 'land' | 'models'>;
-  onChoose: (item: EditItem) => void;
+  onChoose: (shape: PaletteShape) => void;
 }
 
-/** Every shape of the open map or floor once, to place another one like it. */
+/** Every shape of the open map or floor once, or of another map or building, to place one like it. */
 export function ShapePalette({ place, onChoose }: ShapePaletteProps) {
   const { items, land, models } = place;
-  const shapes = useMemo(() => {
-    const byLayer = new Map<EditLayer, Map<string, EditItem>>();
-    for (const item of items) {
-      const looks = byLayer.get(item.layer) ?? new Map<string, EditItem>();
-      if (!looks.has(item.look)) looks.set(item.look, item);
-      byLayer.set(item.layer, looks);
-    }
-    return byLayer;
-  }, [items]);
-  const layers = SHAPE_LAYERS.filter((layer) => shapes.has(layer));
-  const [chosenLayer, setLayer] = useState<EditLayer>();
-  const [page, setPage] = useState(0);
-  const layer = chosenLayer ?? layers[0];
-  if (!layer) return null;
+  const [from, setFrom] = useState(here);
+  const [layer, setLayer] = useState<EditLayer | typeof all>(all);
+  const [interiorIds, setInteriorIds] = useState<readonly string[]>([]);
+  /** Those of other maps, by the ids of these. Undefined while they load. */
+  const [loaded, setLoaded] = useState<ReadonlyMap<string, readonly PaletteShape[]>>(new Map());
+  const [hasFailed, setFailed] = useState(false);
 
-  const all = [...(shapes.get(layer)?.values() ?? [])];
-  const pages = Math.ceil(all.length / SHAPES_PER_PAGE);
+  const own = useMemo(
+    () => paletteOf(items, models, land.metresPerPixel, true),
+    [items, models, land],
+  );
+  useEffect(() => {
+    loadInteriorIds().then(setInteriorIds, (error: unknown) => console.error(error));
+  }, []);
+  const sources = useMemo(
+    () => [
+      ...regions.map(({ id, name }) => ({
+        source: { kind: EditedFile.Regions, id },
+        name: text.fromMap(name),
+      })),
+      ...interiorIds.map((id) => ({
+        source: { kind: EditedFile.Interiors, id },
+        name: text.fromBuilding(id),
+      })),
+    ],
+    [interiorIds],
+  );
+
+  const choose = (id: string) => {
+    setFrom(id);
+    setLayer(all);
+    setFailed(false);
+    const source = sources.find((one) => sourceId(one.source) === id)?.source;
+    if (!source || loaded.has(id)) return;
+    loadShapes(source).then(
+      (shapes) => setLoaded((before) => new Map(before).set(id, shapes)),
+      (error: unknown) => {
+        console.error(error);
+        setFailed(true);
+      },
+    );
+  };
+
+  const shapes = from === here ? own : loaded.get(from);
+  const layers = [...new Set(shapes?.map((shape) => shape.layer))];
+  const shown = shapes?.filter((shape) => layer === all || shape.layer === layer);
   return (
     <div className="workshop-palette">
       <SelectField
-        label={text.shapesOf}
-        options={layers.map((id) => ({ id, name: text.layers[id] }))}
-        value={layer}
-        onChange={(id) => {
-          setLayer(id);
-          setPage(0);
-        }}
+        label={text.shapesFrom}
+        options={[
+          { id: here, name: text.fromHere },
+          ...sources.map(({ source, name }) => ({ id: sourceId(source), name })),
+        ]}
+        value={from}
+        onChange={choose}
       />
-      <ul>
-        {all.slice(page * SHAPES_PER_PAGE, (page + 1) * SHAPES_PER_PAGE).map((item) => (
-          <li key={item.look}>
+      <SelectField
+        label={text.shapesOf}
+        options={[
+          { id: all, name: text.allShapes },
+          ...layers.map((id) => ({ id, name: text.shapeLayers[id] })),
+        ]}
+        value={layer}
+        onChange={setLayer}
+      />
+      <p role="status">
+        {shown ? text.shapeCount(shown.length) : hasFailed ? text.failed : text.loadingShapes}
+      </p>
+      <ul aria-label={text.shapes}>
+        {shown?.map((shape) => (
+          <li key={shape.id}>
             <button
               type="button"
-              aria-label={text.placeShape(itemName(item))}
-              title={itemName(item)}
-              onClick={() => onChoose(item)}
+              aria-label={text.placeShape(nameOf(shape))}
+              title={nameOf(shape)}
+              onClick={() => onChoose(shape)}
             >
-              <ShapePicture item={item} land={land} models={models} />
+              <ShapePicture shape={shape} land={land} />
             </button>
           </li>
         ))}
       </ul>
-      {pages > 1 && (
-        <div className="workshop-row">
-          <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
-            {text.previousPage}
-          </Button>
-          <span>{text.page(page + 1, pages)}</span>
-          <Button disabled={page + 1 === pages} onClick={() => setPage(page + 1)}>
-            {text.nextPage}
-          </Button>
-        </div>
-      )}
     </div>
   );
 }

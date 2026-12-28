@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { LAND_SCALE } from '../constants/terrain';
 import { PLAN_PICTURE, USUAL_METRES_PER_PIXEL, WORKSHOP_PATH } from '../constants/workshop';
-import type { EditedFile } from '../enums/EditedFile';
+import { EditedFile } from '../enums/EditedFile';
 import { FloorShape } from '../enums/FloorShape';
 import { TrailLook } from '../enums/TrailLook';
 import { WorkshopSurface } from '../enums/WorkshopSurface';
@@ -10,16 +10,18 @@ import type { Workplace } from '../types/workshop';
 import {
   floorItems,
   groundOfFloor,
+  itemMakers,
   regionItems,
   surroundingsOnFloor,
   surroundingsOnLand,
 } from '../utils/applyEdits';
-import { markerItem, terrainItems } from '../utils/editItems';
+import { terrainItems } from '../utils/editItems';
 import { fetchFile } from '../utils/fetchFile';
 import { floorModel } from '../utils/floorModel';
 import { flatLand, readLand } from '../utils/land';
 import { loadImage } from '../utils/loadImage';
 import { standingShapes } from '../utils/terrainShapes';
+import { paletteOf, type PaletteShape } from '../utils/shapeData';
 import type { Trail } from '../utils/trails';
 import { editsFileSchema, type Edit } from './editsSchema';
 import type { Floor, Interior } from './interiorSchema';
@@ -94,7 +96,7 @@ async function openRegion({ image, markers, places }: Region): Promise<Workplace
   if (!terrain || !image.terrain) {
     return {
       items: regionItems({ markers, places }),
-      itemOfMarker: (marker) => markerItem(marker),
+      make: itemMakers(undefined, []),
       size,
       land: { ...flatLand(size, 1 / USUAL_METRES_PER_PIXEL), scale: LAND_SCALE },
       models: [],
@@ -106,12 +108,14 @@ async function openRegion({ image, markers, places }: Region): Promise<Workplace
   }
   const land = readLand(terrain, size);
   const around = surroundingsOnLand(terrain, land);
+  // New shapes add their models to it.
+  const models = [...(terrain.models ?? [])];
   return {
     items: [...regionItems({ markers, places }, around), ...terrainItems(terrain)],
-    itemOfMarker: (marker) => markerItem(marker, around),
+    make: itemMakers(around, models),
     size,
     land,
-    models: terrain.models ?? [],
+    models,
     background: () => standingShapes({ ...terrain, houses: [], things: [], ropes: [] }, land),
     plainTrees: terrain.trees,
     surfaces: {
@@ -141,7 +145,7 @@ async function openFloor(
   rooms: RoomsFile | undefined,
 ): Promise<Workplace> {
   const floor = rooms?.floors.find(({ id }) => id === flat.id);
-  const models = rooms?.models ?? [];
+  const models = [...(rooms?.models ?? [])];
   const size = { width: flat.plan.width, height: flat.plan.height };
   const land = groundOfFloor(floor, size, pixelsPerMetre);
   const around = surroundingsOnFloor(floor, land);
@@ -151,7 +155,7 @@ async function openFloor(
   const isDrawn = floor && !(floor.shape === FloorShape.Real || 'things' in floor);
   return {
     items: floorItems(flat, around, floor, models),
-    itemOfMarker: (marker) => markerItem(marker, around),
+    make: itemMakers(around, models),
     size,
     land,
     models,
@@ -183,6 +187,36 @@ export async function loadInteriorSource(kind: EditedFile, id: string): Promise<
       return openFloor(exported, flat, rooms);
     },
   };
+}
+
+/** A map or building that shapes can be taken from. */
+export interface ShapeSource {
+  kind: EditedFile;
+  id: string;
+}
+
+/** Every shape of another map or building. */
+export async function loadShapes({ kind, id }: ShapeSource): Promise<PaletteShape[]> {
+  const source = await (kind === EditedFile.Regions ? loadRegionSource : loadInteriorSource)(
+    kind,
+    id,
+  );
+  const places = await Promise.all(
+    (source.floors.length > 0 ? source.floors.map((floor) => floor.id) : [undefined]).map(
+      source.open,
+    ),
+  );
+  const shapes = places.flatMap(({ items, models, land }) =>
+    // The floors of a building share their models, so a shape has the same name on each.
+    paletteOf(items, models, land.metresPerPixel, false),
+  );
+  return [...new Map(shapes.map((shape) => [shape.id, shape])).values()];
+}
+
+/** Ids of all buildings, caves and vehicles. */
+export async function loadInteriorIds(): Promise<string[]> {
+  const response = await fetchFile(`${WORKSHOP_PATH}interiors`);
+  return z.array(z.string()).parse(await response.json());
 }
 
 /** Sends something to the development server. Throws with its answer when it refuses. */

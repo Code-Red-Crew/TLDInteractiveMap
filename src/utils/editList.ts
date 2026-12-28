@@ -92,13 +92,16 @@ export function withMarkerData(
 export function withRemoved(edits: readonly Edit[], placed: PlacedItem, floor?: string): Edit[] {
   const target = targetOf(placed, floor);
   // A copy was never exported, so nothing has to say that it is gone.
-  const isExported = placed.key === placed.item.key && !isNewMarker(edits, target);
+  const isExported = placed.key === placed.item.key && !isNew(edits, target);
   const without = withoutEdit(edits, target);
   return isExported ? [...without, { kind: EditKind.Removed, ...target }] : without;
 }
 
-const isNewMarker = (edits: readonly Edit[], target: Target) =>
-  edits.find(isAbout(target))?.kind === EditKind.NewMarker;
+/** Whether it is there only by its edit. */
+function isNew(edits: readonly Edit[], target: Target): boolean {
+  const kind = edits.find(isAbout(target))?.kind;
+  return kind === EditKind.NewMarker || kind === EditKind.NewShape;
+}
 
 /** Gives a trail another course or look, or adds one with a new key. */
 export function withTrail(
@@ -157,10 +160,11 @@ export function withCopy(
 ): Edit[] {
   const target: Target = { layer: source.layer, item, ...(floor !== undefined && { floor }) };
   const original = edits.find(isAbout({ ...target, item: key }));
-  // What a new marker is stands in its edit only.
+  // What a new one is stands in its edit only.
   if (original?.kind === EditKind.NewMarker) {
     return [...edits, { ...original, item, marker: { ...original.marker, id: item }, to }];
   }
+  if (original?.kind === EditKind.NewShape) return [...edits, { ...original, item, to }];
   const change = original && 'change' in original ? original.change : undefined;
   return [
     ...edits,

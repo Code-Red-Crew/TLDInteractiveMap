@@ -6,7 +6,7 @@ import type { Region } from '../data/schema';
 import type { Terrain, TerrainModel } from '../data/terrainSchema';
 import { EditLayer } from '../enums/EditLayer';
 import { FloorShape } from '../enums/FloorShape';
-import type { EditItem } from '../types/editItem';
+import type { EditItem, ItemMakers } from '../types/editItem';
 import type { Size } from '../types/geometry';
 import type { Land } from '../types/space';
 import {
@@ -19,6 +19,7 @@ import {
   type MarkerSurroundings,
 } from './editItems';
 import { flatLand, onLand, readLand } from './land';
+import { shapeMaker } from './shapeData';
 import { partsOf, placedItems, staleEdits } from './placedItems';
 
 export const surroundingsOnLand = (
@@ -58,6 +59,18 @@ export const surroundingsOnFloor = (
   loot: [],
   ropes: [],
 });
+
+/** `models` are those of the map: a new shape adds its own to them. */
+export function itemMakers(
+  around: MarkerSurroundings | undefined,
+  models: TerrainModel[],
+): ItemMakers {
+  const shape = shapeMaker(models);
+  return {
+    marker: (marker) => markerItem(marker, around),
+    shape: (key, data, name) => shape(key, data, name, around?.metresPerPixel ?? 1),
+  };
+}
 
 export const regionItems = (
   { markers, places }: Pick<Region, 'markers' | 'places'>,
@@ -111,7 +124,7 @@ export function editedRegion(region: Region, edits: readonly Edit[]): Region {
   if (edits.length === 0) return region;
   const own = edits.filter(isOfLayers(EditLayer.Markers, EditLayer.Names));
   const { markers, names } = partsOf(
-    placedItems(regionItems(region), own, (one) => markerItem(one)),
+    placedItems(regionItems(region), own, itemMakers(undefined, [])),
   );
   return { ...region, markers, places: names };
 }
@@ -120,9 +133,12 @@ export function editedRegion(region: Region, edits: readonly Edit[]): Region {
 export function editedTerrain(terrain: Terrain, region: Region, edits: readonly Edit[]): Terrain {
   if (edits.length === 0) return terrain;
   const around = surroundingsOnLand(terrain, readLand(terrain, region.image));
+  const models = [...(terrain.models ?? [])];
   const parts = partsOf(
-    placedItems([...regionItems(region, around), ...terrainItems(terrain)], edits, (one) =>
-      markerItem(one, around),
+    placedItems(
+      [...regionItems(region, around), ...terrainItems(terrain)],
+      edits,
+      itemMakers(around, models),
     ),
   );
   return {
@@ -134,6 +150,7 @@ export function editedTerrain(terrain: Terrain, region: Region, edits: readonly 
     loot: parts.loot,
     ropes: parts.ropes,
     markerHeights: Object.fromEntries(parts.markerHeights),
+    models,
   };
 }
 
@@ -145,7 +162,7 @@ export function editedInterior(interior: Interior, edits: readonly Edit[]): Inte
     floors: interior.floors.map((floor) => {
       const items = floorItems(floor, undefined, undefined);
       const { markers, stairs } = partsOf(
-        placedItems(items, own.filter(isOnFloor(floor.id)), (one) => markerItem(one)),
+        placedItems(items, own.filter(isOnFloor(floor.id)), itemMakers(undefined, [])),
       );
       return { ...floor, markers, stairs };
     }),
@@ -159,34 +176,31 @@ export function editedRooms(
   edits: readonly Edit[],
 ): RoomsFile {
   if (edits.length === 0) return rooms;
-  return {
-    ...rooms,
-    floors: rooms.floors.map((floor) => {
-      const flat = interior.floors.find(({ id }) => id === floor.id);
-      const own = edits.filter(isOnFloor(floor.id));
-      const hasThings = floor.shape === FloorShape.Real || floor.shape === FloorShape.Cave;
-      if (!flat || !hasThings || own.length === 0) return floor;
-      const land = groundOfFloor(floor, flat.plan, interior.pixelsPerMetre);
-      const around = surroundingsOnFloor(floor, land);
-      const { things, walls, markerHeights } = partsOf(
-        placedItems(floorItems(flat, around, floor, rooms.models), own, (one) =>
-          markerItem(one, around),
+  const models = [...(rooms.models ?? [])];
+  const floors = rooms.floors.map((floor) => {
+    const flat = interior.floors.find(({ id }) => id === floor.id);
+    const own = edits.filter(isOnFloor(floor.id));
+    const hasThings = floor.shape === FloorShape.Real || floor.shape === FloorShape.Cave;
+    if (!flat || !hasThings || own.length === 0) return floor;
+    const land = groundOfFloor(floor, flat.plan, interior.pixelsPerMetre);
+    const around = surroundingsOnFloor(floor, land);
+    const { things, walls, markerHeights } = partsOf(
+      placedItems(floorItems(flat, around, floor, rooms.models), own, itemMakers(around, models)),
+    );
+    const written = {
+      markerHeights: Object.fromEntries(markerHeights),
+      ...(floor.walls && {
+        walls: joined(walls, ({ of, turn, kind, hangs }) =>
+          JSON.stringify([of, turn, kind, hangs]),
         ),
-      );
-      const written = {
-        markerHeights: Object.fromEntries(markerHeights),
-        ...(floor.walls && {
-          walls: joined(walls, ({ of, turn, kind, hangs }) =>
-            JSON.stringify([of, turn, kind, hangs]),
-          ),
-        }),
-      };
-      const joinedThings = joined(things, ({ of }) => String(of));
-      if (floor.shape === FloorShape.Real) return { ...floor, ...written, things: joinedThings };
-      // A cave without things gets rock along its rims.
-      return { ...floor, ...written, ...(floor.things && { things: joinedThings }) };
-    }),
-  };
+      }),
+    };
+    const joinedThings = joined(things, ({ of }) => String(of));
+    if (floor.shape === FloorShape.Real) return { ...floor, ...written, things: joinedThings };
+    // A cave without things gets rock along its rims.
+    return { ...floor, ...written, ...(floor.things && { things: joinedThings }) };
+  });
+  return { ...rooms, floors, ...(models.length > 0 && { models }) };
 }
 
 /** Edits that nothing in the exported files fits any more. */

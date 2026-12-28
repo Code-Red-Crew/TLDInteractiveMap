@@ -143,9 +143,16 @@ dialog.workshop {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.4rem;
+  max-height: 32rem;
   margin: 0.6rem 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
+}
+
+.workshop-palette {
+  display: grid;
+  gap: 0.6rem;
 }
 
 .workshop-palette li button {

@@ -8,6 +8,7 @@ import { workshopText as text } from '../src/text_resources/workshop';
 import { selectionSearch } from '../src/utils/selection';
 import { choose } from './choose';
 import { expect, test } from './fixtures';
+import { gameRegions } from './gameRegions';
 import { sampleMarker } from './markers';
 
 // The view goes where it should be at once.
@@ -303,6 +304,28 @@ test('shows changes that fit nothing any more, and removes them', async ({ page 
   await button(page, text.dropStale).click();
   await expect(workshop(page).getByRole('alert')).toBeHidden();
   await expect(button(page, text.save)).toBeEnabled();
+});
+
+test('places a shape of another map', async ({ page }) => {
+  const saves = await catchSaves(page);
+  await openWorkshop(page);
+  await workshop(page).getByText(text.addShape).click();
+  const shapes = workshop(page).getByRole('list', { name: text.shapes }).getByRole('button');
+  const own = await shapes.count();
+  const [other] = gameRegions;
+  const from = workshop(page).getByRole('combobox', { name: text.shapesFrom, exact: true });
+  await choose(from, text.fromMap(other?.name ?? ''));
+  await expect.poll(() => shapes.count(), { timeout: 20_000 }).toBeGreaterThan(own);
+  await shapes.first().click();
+  const { x, y } = await middle(page);
+  await page.mouse.click(x, y);
+  await expect(workshop(page).getByText(text.changesTitle(1))).toBeVisible();
+  await button(page, text.save).click();
+  await expect(workshop(page).getByText(text.saved, { exact: true })).toBeVisible();
+  // It has its shape with it, whatever happens to the other map.
+  expect(saves[0]?.edits).toMatchObject([
+    { kind: EditKind.NewShape, shape: { models: expect.arrayContaining([expect.anything()]) } },
+  ]);
 });
 
 // The sample region has no tiles, and trails are drawn into those. This only needs a map that has some trail.

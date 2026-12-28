@@ -1,8 +1,7 @@
 import type { Edit, MarkerChange } from '../data/editsSchema';
-import type { Marker } from '../data/schema';
 import { EditKind } from '../enums/EditKind';
 import type { EditLayer } from '../enums/EditLayer';
-import type { EditItem, MapParts, PlacedItem } from '../types/editItem';
+import type { EditItem, ItemMakers, MapParts, PlacedItem } from '../types/editItem';
 import { withMarkerChange } from './markerChanges';
 import { isTrailEdit } from './trails';
 
@@ -12,11 +11,11 @@ export const itemId = (layer: EditLayer, key: string) => `${layer}/${key}`;
 export function placedItems(
   items: readonly EditItem[],
   edits: readonly Edit[],
-  itemOfMarker: (marker: Marker) => EditItem,
+  make: ItemMakers,
 ): PlacedItem[] {
   /** The item with the data that an edit gives it, if it is a marker. */
   const changed = (item: EditItem, change: MarkerChange | undefined) =>
-    item.marker && change ? itemOfMarker(withMarkerChange(item.marker, change)) : item;
+    item.marker && change ? make.marker(withMarkerChange(item.marker, change)) : item;
   const byId = new Map(items.map((item) => [itemId(item.layer, item.key), item]));
   const editOf = new Map(edits.map((edit) => [itemId(edit.layer, edit.item), edit]));
 
@@ -34,7 +33,11 @@ export function placedItems(
   const added = edits.flatMap((edit): PlacedItem[] => {
     const id = itemId(edit.layer, edit.item);
     if (edit.kind === EditKind.NewMarker) {
-      const item = itemOfMarker(edit.marker);
+      const item = make.marker(edit.marker);
+      return [{ id, item, key: edit.item, placement: edit.to, isEdited: true }];
+    }
+    if (edit.kind === EditKind.NewShape) {
+      const item = make.shape(edit.item, edit.shape, edit.name);
       return [{ id, item, key: edit.item, placement: edit.to, isEdited: true }];
     }
     if (edit.kind !== EditKind.Copied) return [];
@@ -59,6 +62,7 @@ export function staleEdits(items: readonly EditItem[], all: readonly Edit[]): Ed
       case EditKind.Copied:
         return isKnown || !ids.has(itemId(edit.layer, edit.copyOf));
       case EditKind.NewMarker:
+      case EditKind.NewShape:
         return isKnown;
       // See `staleTrailEdits`.
       case EditKind.Line:
