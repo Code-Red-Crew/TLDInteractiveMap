@@ -694,19 +694,19 @@ export function rowBoat(room, { paint = 0xb06f4a, snow = false } = {}) {
           ...block(
             [room.x[0] + long * 0.06, room.x[0] + long * 0.4],
             [low + 0.1, low + (rim - low) * 0.62],
-            [m - half * 0.6, m + half * 0.6],
+            [m - half * 0.42, m + half * 0.42],
             COLORS.snowBlue,
             {
               top: {
                 x: [room.x[0] + long * 0.12, room.x[0] + long * 0.34],
-                z: [m - half * 0.4, m + half * 0.45],
+                z: [m - half * 0.5, m + half * 0.55],
               },
             },
           ),
           ...block(
-            [room.x[0] + long * 0.55, room.x[0] + long * 0.88],
-            [low + 0.1, low + (rim - low) * 0.7],
-            [m - half * 0.45, m + half * 0.45],
+            [room.x[0] + long * 0.55, room.x[0] + long * 0.78],
+            [low + 0.16, low + (rim - low) * 0.7],
+            [m - half * 0.26, m + half * 0.26],
             COLORS.snowBlue,
             {
               top: {

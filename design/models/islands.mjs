@@ -2543,3 +2543,288 @@ export const telegraphHut = () => {
     ...beam([2, 0.7, 3.8], [4.8, 0.7, 1.6], 0.3, wood),
   ];
 };
+/** A fishing hut that lost its roof: jagged green walls with snow on their tops, and a scrap of the roof over a corner. */
+export const rooflessHut = () => {
+  const green = 0x436a43;
+  const inner = 0x33261e;
+  const foot = 0x4a3228;
+  const [x0, x1, z0, z1] = [-3.3, 0.35, -2.15, 1.05];
+  // The top of a wall in steps: [where it starts, where it ends, its height at both ends].
+  const jagged = (side, at, tops) =>
+    tops.flatMap(([a, b, ha, hb]) => {
+      const profile = (low, ya, yb) => [
+        [a, low],
+        [b, low],
+        [b, yb],
+        [a, ya],
+      ];
+      const slab = (from, to, shape, color) => wall(side, [from, to], shape, color);
+      return [
+        ...slab(at - 0.06, at + 0.06, profile(0.2, ha, hb), green),
+        ...slab(
+          at - 0.1,
+          at + 0.1,
+          [
+            [a, ha],
+            [b, hb],
+            [b, hb + 0.12],
+            [a, ha + 0.12],
+          ],
+          SNOW,
+        ),
+      ];
+    });
+  return [
+    ...block([x0 - 0.05, x1 + 0.05], [0, 0.22], [z0 - 0.05, z1 + 0.05], foot, { lid: inner }),
+    ...jagged('z', z1, [
+      [x0, -2.6, 1.9, 1.8],
+      [-2.6, -1.5, 1.8, 2.2],
+      [-1.5, -0.6, 2.2, 2.8],
+      [-0.6, x1, 2.8, 2.8],
+    ]),
+    ...jagged('z', z0, [
+      [x0, -2.3, 2.7, 2.4],
+      [-2.3, -1.2, 2.4, 2.1],
+      [-1.2, x1, 2.1, 2.7],
+    ]),
+    ...jagged('x', x0, [
+      [z0, -1.2, 2.7, 2.3],
+      [-1.2, z1, 2.3, 1.9],
+    ]),
+    ...jagged('x', x1, [
+      [z0, -1.1, 2.7, 2.2],
+      [0.2, z1, 2.4, 2.9],
+    ]),
+    ...block([x1 - 0.1, x1 + 0.12], [0.2, 2.3], [-1.25, -1.05], foot),
+    ...block([x1 - 0.1, x1 + 0.12], [0.2, 2.3], [0.15, 0.35], foot),
+    ...block([x1 - 0.1, x1 + 0.12], [2.2, 2.4], [-1.25, 0.35], foot, { lid: SNOW }),
+    ...[-3.1, -1.55].flatMap((x) => block([x, x + 0.14], [1.8, 2.9], [z1 - 0.2, z1 - 0.06], foot)),
+    ...[-1.25, -0.8, -0.35, 0.1].flatMap((x) =>
+      plate([x, x + 0.34], [-0.45, 3.6], [1.45, 2.8], 0.12, foot, SNOW),
+    ),
+    ...[0.1, 1].flatMap((z) =>
+      beam([-1.3, 3.55 - (z + 0.45) * 0.42, z], [0.45, 3.55 - (z + 0.45) * 0.42, z], 0.12, foot),
+    ),
+  ];
+};
+/** A small concrete works on a high base: a raised skylight, three chutes at +x, and an annex at -x. */
+export const pumpWorks = () => {
+  const grey = 0x676d72;
+  const base = 0x565e5e;
+  const rust = 0x5e3a35;
+  return [
+    ...block([-6.1, 3.7], [0, 2.5], [-4.7, 3.9], base),
+    ...block([-8.3, -6.1], [0, 2.7], [-4.5, 2.6], base, { lid: SNOW }),
+    ...block([3.7, 5.6], [0, 2.6], [-3.9, 4.6], base, { lid: SNOW }),
+    ...block([-5.9, 3.4], [2.5, 6.1], [-4.4, 3.6], grey),
+    ...block([-6.1, 3.7], [6.1, 6.45], [-4.7, 3.9], mix(grey, 0, 0.15), { lid: SNOW }),
+    ...wall(
+      'z',
+      [-4.5, 0.4],
+      [
+        [-1.5, 6.4],
+        [3.6, 6.4],
+        [3.6, 7.1],
+        [-1.5, 6.6],
+      ],
+      0x5b7284,
+    ),
+    ...beam([-1.8, 6.75, -2.05], [3.8, 7.35, -2.05], 5.3, SNOW, 0.35),
+    ...hole('z', 3.62, [-4.9, -2.6], [4.8, 5.5], 0x5c7488, 0x4b4f53),
+    ...hole('z', -4.42, [-5, -2.7], [4.8, 5.5], 0x5c7488, 0x4b4f53),
+    ...hole('x', 3.42, [1.3, 2.7], [2.6, 4.7], 0x6b4a43, 0x44393a),
+    ...block([3.4, 4.3], [4.9, 5.15], [1, 2.9], grey, { lid: SNOW }),
+    ...hole('x', -5.92, [1, 2.2], [2.6, 4.8], 0x6b4a43, 0x44393a),
+    ...block([-7.9, -5.9], [2.7, 4], [-4, -0.7], 0x6c5a4c, { lid: SNOW }),
+    ...hole('x', -7.92, [-1.8, -0.9], [2.9, 3.8], 0x2a2a2b, 0x4b4f53),
+    ...[-3.3, -2.3, -1.3].flatMap((z) => [
+      ...beam([3.5, 4.8, z], [6.3, 2.9, z], 0.6, rust),
+      ...block([3.8, 4.4], [2.6, 3.2], [z - 0.3, z + 0.3], rust, { lid: SNOW }),
+    ]),
+    ...[-3.8, -0.7].flatMap((z) =>
+      [3.8, 5.4].flatMap((x) =>
+        block([x, x + 0.16], [2.6, x < 5 ? 5.4 : 4.1], [z, z + 0.16], rust),
+      ),
+    ),
+    ...block([3.8, 3.96], [5.3, 5.45], [-3.8, -0.6], rust),
+  ];
+};
+/** Patches of snow on a roof that falls from its ridge along z or x: [from, to] along it, and how far down they start and end. */
+const roofSnow = (axis, [low, high], eaves, patches) =>
+  patches.flatMap(([side, a, b, from, to]) => {
+    const spot = (along, part, up) => {
+      const out = mid([eaves[0], eaves[1]]) + side * (size(eaves) / 2) * part;
+      const h = high - (high - low) * part + up;
+      return axis === 'x' ? [along, h, out] : [out, h, along];
+    };
+    const four = (up) => [spot(a, from, up), spot(b, from, up), spot(b, to, up), spot(a, to, up)];
+    return between(four(0.02), four(0.3), { sides: mix(SNOW, 0, 0.12), lid: SNOW });
+  });
+/** The engine hall of a mine: brown boards on a stone base, red trims, a wide door in both ends. */
+export const engineHall = () => {
+  const brown = 0x7b6a59;
+  const base = 0x5b585c;
+  const red = 0x94595c;
+  const roof = 0x5f5b57;
+  const [x0, x1, z0, z1] = [-12, 10.2, -8.3, 11];
+  const m = mid([z0, z1]);
+  const slope = (s) =>
+    between(
+      [
+        [x0 - 0.3, 10.5, m + s * 10.4],
+        [x1 + 0.3, 10.5, m + s * 10.4],
+        [x1 + 0.3, 16.5, m],
+        [x0 - 0.3, 16.5, m],
+      ],
+      [
+        [x0 - 0.3, 10.9, m + s * 10.4],
+        [x1 + 0.3, 10.9, m + s * 10.4],
+        [x1 + 0.3, 16.9, m],
+        [x0 - 0.3, 16.9, m],
+      ],
+      { sides: red, lid: roof },
+    );
+  return [
+    ...block([x0 - 0.3, x1 + 0.2], [0, 4.5], [z0 - 0.2, z1 + 0.3], base),
+    ...block([x0, x1], [4.5, 10.6], [z0, z1], brown),
+    ...wall(
+      'x',
+      [x0, x1],
+      [
+        [z0, 10.6],
+        [z1, 10.6],
+        [m, 16.4],
+      ],
+      brown,
+    ),
+    ...block([x0 - 0.1, x1 + 0.1], [10.3, 10.6], [z0 - 0.1, z1 + 0.1], red),
+    ...slope(1),
+    ...slope(-1),
+    ...roofSnow(
+      'x',
+      [10.9, 16.9],
+      [m - 10.4, m + 10.4],
+      [
+        [1, -12.2, -4, 0.02, 0.98],
+        [1, -3.6, 9.6, 0.55, 0.98],
+        [1, 2, 10.2, 0.02, 0.3],
+        [-1, -6, 3, 0.02, 0.5],
+        [-1, 4.5, 10.2, 0.05, 0.95],
+        [-1, -12, -7, 0.6, 0.98],
+      ],
+    ),
+    ...[-6.3, 4.1].flatMap((x) => [
+      ...hole('z', z1 + 0.02, [x - 1.6, x + 1.6], [6.4, 8.6], 0x7f97a6, red),
+      ...hole('z', z0 - 0.02, [x - 1.6, x + 1.6], [6.4, 8.6], 0x7f97a6, red),
+    ]),
+    ...[x0 - 0.02, x1 + 0.02].flatMap((x) => [
+      ...hole('x', x, [-2, 3.4], [4.6, 9], 0x8a7768, red),
+      ...hole('x', x, [0.6, 2], [12.4, 13.7], 0x7f97a6, red),
+    ]),
+    ...hole('x', x0 - 0.02, [-5, -3.9], [4.6, 6.8], 0x2f2b2a),
+    ...[-5.9, -4.3].flatMap((z) => beam([x1 + 3.6, 2.8, z], [x1, 13.2, z], 0.2, 0x5b3b33)),
+    ...[0.12, 0.3, 0.48, 0.66, 0.84].flatMap((p) => {
+      const at = [x1 + 3.6 - 3.6 * p, 2.8 + 10.4 * p];
+      return beam([...at, -5.9], [...at, -4.3], 0.16, 0x5b3b33);
+    }),
+    ...[-1.7, 1.7].flatMap((x) => [
+      ...tube([x, 4.5, -10], [x, 9, -10], 1.2, 1.2, 8, 0x5b4234),
+      ...tube([x, 6.2, -10], [x, 7.4, -10], 1.25, 1.25, 8, 0x8a5a35),
+    ]),
+  ];
+};
+/** The main hall of a mine with a lower wing at both sides; its roof has holes. */
+export const mineHall = () => {
+  const brown = 0x7d6d5b;
+  const base = 0x63625f;
+  const roof = 0x5e5f5d;
+  const [z0, z1] = [-16.6, 13.8];
+  const slope = (a, b, span) => {
+    const four = (up) => [
+      [a[0], a[1] + up, span[0]],
+      [a[0], a[1] + up, span[1]],
+      [b[0], b[1] + up, span[1]],
+      [b[0], b[1] + up, span[0]],
+    ];
+    return between(four(0), four(0.35), { sides: mix(roof, 0, 0.2), lid: roof });
+  };
+  const main = [
+    [13, 12.2],
+    [1.5, 18],
+    [-11.6, 11.4],
+  ];
+  return [
+    ...block([-18, 18.2], [0, 4.4], [z0, z1], base),
+    ...block([-10.4, 12], [4.4, 11.8], [z0, z1], brown),
+    ...block([-18, -10.4], [4.4, 8.8], [z0, z1], brown),
+    ...block([12, 18.2], [4.4, 9.2], [-10.6, 7.2], brown),
+    ...block([12, 18.2], [4.35, 4.5], [z0, z1], base, { lid: SNOW }),
+    ...wall(
+      'z',
+      [z0, z1],
+      [
+        [-10.4, 11.8],
+        [12, 11.8],
+        [1.5, 17.8],
+      ],
+      brown,
+    ),
+    ...slope(main[1], main[0], [z0 - 0.3, z1 + 0.3]),
+    ...slope(main[2], main[1], [z0 - 0.3, z1 + 0.3]),
+    ...slope([-18.4, 9.1], [-10.3, 11], [z0 - 0.3, z1 + 0.3]),
+    ...slope([12, 11.6], [18.6, 9.3], [-10.9, 7.5]),
+    ...roofSnow(
+      'z',
+      [11.9, 18.3],
+      [-10.6, 13.6],
+      [
+        [1, -16.8, -9, 0.02, 0.98],
+        [1, -8, 4, 0.55, 0.98],
+        [1, 5, 14, 0.05, 0.7],
+        [-1, -16.8, -6, 0.02, 0.9],
+        [-1, -4.5, 4, 0.1, 0.55],
+        [-1, 6, 14, 0.4, 0.95],
+      ],
+    ),
+    ...block([12.4, 18.2], [9.7, 10.9], [-10, 6.6], SNOW),
+    // The light and the holes of the roof, as dark and pale squares on its slope.
+    ...[-10, -3, 7].flatMap((z) =>
+      [
+        [5.4, 16.15],
+        [-3.4, 15.7],
+      ].flatMap(([x, y]) =>
+        beam(
+          [x - 0.9, y + (x > 0 ? 0.55 : -0.45), z],
+          [x + 0.9, y - (x > 0 ? 0.45 : -0.55), z],
+          3,
+          0x8aa1ae,
+          0.5,
+        ),
+      ),
+    ),
+    ...[
+      [-8, 13.5, 9],
+      [8, 14.9, 10.5],
+    ].flatMap(([x, y, z]) =>
+      beam(
+        [x - 1.6, y + (x > 0 ? 0.85 : -0.85), z],
+        [x + 1.6, y - (x > 0 ? 0.85 : -0.85), z],
+        3.4,
+        0x2b2927,
+        0.3,
+      ),
+    ),
+    ...[-4.2, 1.8, 7.6].flatMap((x) =>
+      hole('z', z1 + 0.02, [x - 1.3, x + 1.3], [10, 11.7], 0x7f97a6, 0x6b5a4a),
+    ),
+    ...hole('z', z1 + 0.02, [-15.6, -12.6], [7.8, 8.6], 0x7f97a6, 0x6b5a4a),
+    ...hole('z', z1 + 0.02, [13.6, 15.8], [6, 7.2], 0x7f97a6, 0x6b5a4a),
+    ...hole('z', z0 - 0.02, [-8, -1.4], [4.5, 9.9], 0x6f6050, 0x55483b),
+    ...hole('z', z0 - 0.02, [4, 10.2], [4.5, 9.9], 0x2e2a27, 0x55483b),
+    ...hole('z', z0 - 0.02, [13.6, 15.8], [4.5, 6.6], 0x3b3531, 0x55483b),
+    ...[-6.5, 3].flatMap((z) => hole('x', 18.22, [z - 2.6, z + 2.6], [6, 7.3], 0x7f97a6, 0x6b5a4a)),
+    ...[-11.4, -4.6, 1.6].flatMap((z) =>
+      hole('x', -18.02, [z - 1.7, z + 1.7], [5.4, 7.6], 0x56636b, 0x6b5a4a),
+    ),
+  ];
+};
