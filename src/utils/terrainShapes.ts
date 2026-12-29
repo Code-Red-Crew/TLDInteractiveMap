@@ -3,10 +3,13 @@ import { RAIL_VEHICLES, SHAPE_COLORS, SHAPE_SIZES } from '../constants/terrainSh
 import type {
   Terrain,
   TerrainBox,
+  TerrainMouth,
   TerrainOutline,
+  TerrainRail,
   TerrainState,
   TerrainVehicle,
 } from '../data/terrainSchema';
+import type { Point } from '../types/geometry';
 import type { Land } from '../types/space';
 import { addBuilding } from './buildingShapes';
 import { addCaveMouth } from './caveMouth';
@@ -170,15 +173,47 @@ function addLow(
   );
 }
 
-/** Opens downhill, where players come from. */
-function addCave(mesh: ShapeMesh, land: Land, x: number, z: number) {
+/** Where the mouth of a cave stands on the land. It opens downhill, where players come from. */
+export function mouthOnLand(land: Land, spot: Point): TerrainMouth {
+  const [x, z] = [spot.x * land.metresPerPixel, spot.y * land.metresPerPixel];
   const around = 6;
   const slope = {
     x: groundAt(land, x - around, z) - groundAt(land, x + around, z),
     z: groundAt(land, x, z - around) - groundAt(land, x, z + around),
   };
-  const angle = (Math.atan2(slope.z, slope.x) * 180) / Math.PI - 90;
-  addCaveMouth(new ShapeFrame(mesh, { x, z, angle }), groundAt(land, x, z));
+  const turn = (Math.atan2(slope.z, slope.x) * 180) / Math.PI - 90;
+  return { x: spot.x, y: spot.y, height: groundAt(land, x, z), turn };
+}
+
+function addMouth(mesh: ShapeMesh, { metresPerPixel }: Land, { x, y, height, turn }: TerrainMouth) {
+  const at = { x: x * metresPerPixel, z: y * metresPerPixel, angle: turn };
+  addCaveMouth(new ShapeFrame(mesh, at), height);
+}
+
+/** Cave mouths, tracks and vehicles. A track needs no supports on one of the `decks`. */
+export function addWaysAndVehicles(
+  mesh: ShapeMesh,
+  land: Land,
+  {
+    caves,
+    mouths,
+    rails,
+    vehicles,
+    decks,
+  }: {
+    caves: readonly Point[];
+    mouths: readonly TerrainMouth[];
+    rails: readonly TerrainRail[];
+    vehicles: readonly TerrainVehicle[];
+    decks: readonly TerrainOutline[];
+  },
+) {
+  const tracks = readTracks(rails, land);
+  const under = decks.map((deck) => outlineOf(deck, land));
+  tracks.forEach((track) => addTrack(mesh, land, track, under));
+  vehicles.forEach((vehicle) => placeVehicle(mesh, land, tracks, vehicle));
+  for (const cave of caves) addMouth(mesh, land, mouthOnLand(land, cave));
+  for (const mouth of mouths) addMouth(mesh, land, mouth);
 }
 
 /**
@@ -359,6 +394,12 @@ export function stateShapes(
   return mesh.data();
 }
 
+/** What a track can lie on instead of the land. */
+export const decksOf = ({ slabs, decks = [] }: Pick<Terrain, 'slabs' | 'decks'>) => [
+  ...slabs,
+  ...decks,
+];
+
 /** Everything that always stands on the land apart from the trees, as our own simple shapes. */
 export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   const mesh = new ShapeMesh();
@@ -370,14 +411,15 @@ export function standingShapes(terrain: Terrain, land: Land): Float32Array {
   terrain.wrecks.forEach((wreck) => addLow(mesh, land, wreck, { side: airliner, top: metal }));
   const tracks = readTracks(terrain.rails, land);
   terrain.slabs.forEach((slab) => addSlab(mesh, land, tracks, slab));
-  const decks = [...terrain.slabs, ...(terrain.decks ?? [])].map((slab) => outlineOf(slab, land));
-  tracks.forEach((track) => addTrack(mesh, land, track, decks));
-  terrain.vehicles.forEach((vehicle) => placeVehicle(mesh, land, tracks, vehicle));
+  addWaysAndVehicles(mesh, land, {
+    caves: pairs(terrain.caves),
+    mouths: terrain.mouths ?? [],
+    rails: terrain.rails,
+    vehicles: terrain.vehicles,
+    decks: decksOf(terrain),
+  });
   terrain.logs.forEach((box) => addLogs(mesh, land, box));
   terrain.ropes?.forEach((rope) => addRope(mesh, rope));
-  for (const { x, y } of pairs(terrain.caves)) {
-    addCave(mesh, land, x * land.metresPerPixel, y * land.metresPerPixel);
-  }
   for (const { x, y } of pairs(terrain.poles)) {
     addPole(mesh, land, x * land.metresPerPixel, y * land.metresPerPixel);
   }

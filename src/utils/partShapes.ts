@@ -1,12 +1,12 @@
 import { TENTHS_IN_RADIANS, TREE_NUMBERS } from '../constants/terrainShapes';
-import type { TerrainModel, TerrainTreeKind } from '../data/terrainSchema';
+import type { TerrainModel, TerrainOutline, TerrainTreeKind } from '../data/terrainSchema';
 import type { MapParts } from '../types/editItem';
 import type { Land } from '../types/space';
 import { addModel } from './buildingShapes';
 import { inGroups } from './moveShapes';
 import { addRope } from './ropeShapes';
 import type { ShapeMesh } from './shapeMesh';
-import { addState } from './terrainShapes';
+import { addState, addWaysAndVehicles } from './terrainShapes';
 import { addThing } from './thingShapes';
 import { wallCode } from './wallCode';
 
@@ -39,6 +39,10 @@ export function addParts(
   mesh: ShapeMesh,
   {
     houses = [],
+    caves = [],
+    mouths = [],
+    rails = [],
+    vehicles = [],
     things = [],
     burnable = [],
     walls = [],
@@ -46,10 +50,15 @@ export function addParts(
     loot = [],
     ropes = [],
   }: Partial<MapParts>,
-  { land, models }: { land: Land; models: TerrainModel[] },
+  {
+    land,
+    models,
+    decks = [],
+  }: { land: Land; models: TerrainModel[]; decks?: readonly TerrainOutline[] },
 ) {
   const terrain = { models };
   addState(mesh, terrain, land, { houses, things });
+  addWaysAndVehicles(mesh, land, { caves, mouths, rails, vehicles, decks });
   for (const { startsBurnt, burnt, standing } of burnable) {
     addState(mesh, terrain, land, startsBurnt ? burnt : standing);
   }

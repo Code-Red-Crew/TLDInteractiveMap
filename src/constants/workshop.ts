@@ -10,6 +10,12 @@ export const INSIDES_OPEN_KEY = 'workshop.insides-open';
 /** How the export names insides that stand open on the map. */
 export const ON_MAP_PREFIX = 'open-';
 
+/** Where the browser tab keeps the types of markers that the workshop hides. */
+export const HIDDEN_TYPES_KEY = 'workshop.hidden-types';
+
+/** Where the browser tab keeps the view of each place; the place follows. */
+export const KEPT_VIEW_KEY = 'workshop.view.';
+
 /** Stands for no choice in a dropdown. */
 export const ALL_OPTION = 'all';
 
@@ -32,12 +38,22 @@ export const LAYER_ABILITIES: Record<EditLayer, LayerAbilities> = {
   [EditLayer.Buildings]: { turn: true, lift: true, scale: false, copy: true },
   // Belongs to one marker.
   [EditLayer.Burnable]: { turn: true, lift: true, scale: false, copy: false },
+  [EditLayer.CaveMouths]: { turn: true, lift: true, scale: false, copy: true },
+  [EditLayer.Rails]: { turn: true, lift: true, scale: false, copy: true },
   [EditLayer.Things]: { turn: true, lift: true, scale: true, copy: true },
   [EditLayer.Walls]: { turn: true, lift: true, scale: true, copy: true },
   [EditLayer.Trees]: { turn: true, lift: true, scale: true, copy: true },
   // Lines: their points are moved.
   [EditLayer.Trails]: { turn: false, lift: false, scale: false, copy: false },
 };
+
+/** Layers without shapes of the map's own `models`: cave mouths and tracks can only be copied. */
+export const NOT_IN_PALETTE: ReadonlySet<EditLayer> = new Set([
+  EditLayer.Names,
+  EditLayer.Stairs,
+  EditLayer.CaveMouths,
+  EditLayer.Rails,
+]);
 
 /** Layers whose positions are whole pixels, as in the exported files. The others have hundredths. */
 export const WHOLE_PIXEL_LAYERS: ReadonlySet<EditLayer> = new Set([

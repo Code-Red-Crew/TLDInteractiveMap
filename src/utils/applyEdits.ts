@@ -132,11 +132,12 @@ export function editedRegion(region: Region, edits: readonly Edit[]): Region {
 /** The 3D map of a region with its edits. `region` is the exported one. */
 export function editedTerrain(terrain: Terrain, region: Region, edits: readonly Edit[]): Terrain {
   if (edits.length === 0) return terrain;
-  const around = surroundingsOnLand(terrain, readLand(terrain, region.image));
+  const land = readLand(terrain, region.image);
+  const around = surroundingsOnLand(terrain, land);
   const models = [...(terrain.models ?? [])];
   const parts = partsOf(
     placedItems(
-      [...regionItems(region, around), ...terrainItems(terrain)],
+      [...regionItems(region, around), ...terrainItems(terrain, land)],
       edits,
       itemMakers(around, models),
     ),
@@ -146,6 +147,10 @@ export function editedTerrain(terrain: Terrain, region: Region, edits: readonly 
     houses: parts.houses,
     things: joined(parts.things, ({ of }) => String(of)),
     burnable: parts.burnable,
+    caves: parts.caves.flatMap(({ x, y }) => [x, y]),
+    ...(parts.mouths.length > 0 && { mouths: parts.mouths }),
+    rails: parts.rails,
+    vehicles: parts.vehicles,
     forest: joined(parts.trees, ({ near, far }) => `${near} ${far}`),
     loot: parts.loot,
     ropes: parts.ropes,
@@ -209,7 +214,8 @@ export function staleInRegion(
   terrain: Terrain | undefined,
   edits: readonly Edit[],
 ) {
-  return staleEdits([...regionItems(region), ...(terrain ? terrainItems(terrain) : [])], edits);
+  const items = terrain ? terrainItems(terrain, readLand(terrain, region.image)) : [];
+  return staleEdits([...regionItems(region), ...items], edits);
 }
 
 export function staleInInterior(

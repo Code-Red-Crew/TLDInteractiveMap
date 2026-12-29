@@ -20,7 +20,7 @@ import { fetchFile } from '../utils/fetchFile';
 import { floorModel } from '../utils/floorModel';
 import { flatLand, readLand } from '../utils/land';
 import { loadImage } from '../utils/loadImage';
-import { standingShapes } from '../utils/terrainShapes';
+import { decksOf, standingShapes } from '../utils/terrainShapes';
 import { paletteOf, type PaletteShape } from '../utils/shapeData';
 import type { Trail } from '../utils/trails';
 import { editsFileSchema, type Edit } from './editsSchema';
@@ -112,12 +112,26 @@ async function openRegion({ image, markers, places }: Region): Promise<Workplace
   // New shapes add their models to it.
   const models = [...(terrain.models ?? [])];
   return {
-    items: [...regionItems({ markers, places }, around), ...terrainItems(terrain)],
+    items: [...regionItems({ markers, places }, around), ...terrainItems(terrain, land)],
     make: itemMakers(around, models),
     size,
     land,
     models,
-    background: () => standingShapes({ ...terrain, houses: [], things: [], ropes: [] }, land),
+    decks: decksOf(terrain),
+    background: () =>
+      standingShapes(
+        {
+          ...terrain,
+          houses: [],
+          things: [],
+          ropes: [],
+          caves: [],
+          mouths: [],
+          rails: [],
+          vehicles: [],
+        },
+        land,
+      ),
     plainTrees: terrain.trees,
     surfaces: {
       [WorkshopSurface.Ground]: await loadImage(exportedSrc(image.terrain.surface)),

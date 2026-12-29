@@ -92,6 +92,10 @@ export function RoomView({
     [loaded, cave, floor, buildingId],
   );
 
+  const origin = useMemo(() => {
+    const at = cave?.levels.find(({ id }) => id === floorId)?.at;
+    return at && { x: at[0], y: at[1], z: at[2] };
+  }, [cave, floorId]);
   const hasWalls = (cave ? loaded?.floors : floor && [floor])?.some(
     (one) => 'walls' in one && one.walls && one.walls.length > 0,
   );
@@ -106,6 +110,7 @@ export function RoomView({
       places={stairs}
       heights={heights}
       goOn={cave && (isAlone ? overNearestGround : (view) => view)}
+      origin={origin}
       walls={walls}
       tools={
         hasWalls && (

@@ -5,11 +5,13 @@ import { LoadState } from '../../enums/LoadState';
 import { MIN_ROUTE_POINTS } from '../../constants/routes';
 import type { Edit } from '../../data/editsSchema';
 import type { Route } from '../../data/progress';
+import { keepView, keptView } from '../../data/keptViews';
 import { saveEdits, savePictures } from '../../data/workshopSource';
 import { useHistory } from '../../hooks/useHistory';
 import { useLoaded } from '../../hooks/useLoaded';
 import { text as siteText } from '../../text_resources';
 import { workshopText as text } from '../../text_resources/workshop';
+import { pageView, viewOver } from '../../utils/pageView';
 import { editedTrails, isTrailEdit } from '../../utils/trails';
 import { Button } from '../ui/Button';
 import { SelectField } from '../ui/SelectField';
@@ -52,6 +54,10 @@ export function WorkshopEditor({
   const history = useHistory(firstState);
   const { value, saved, isChanged, markSaved } = history;
   const [floorId, setFloorId] = useState(firstFloorId ?? source.floors[0]?.id);
+  // The page lies under the workshop and does not move meanwhile. It shows only one of the floors.
+  const [page] = useState(pageView);
+  const pageHere = floorId === firstFloorId ? page : undefined;
+  const placeKey = [kind, id, floorId].join('/');
   const { loaded: place, state } = useLoaded(floorId ?? '', source.open);
   const [message, setMessage] = useState('');
   /** The trail edits that the pictures show, once this was open for them. */
@@ -186,6 +192,10 @@ export function WorkshopEditor({
           pictures={source.pictures}
           state={value}
           hasRoutes={routeStore !== undefined}
+          startAt={(land, screen) =>
+            keptView(placeKey, pageHere) ?? (pageHere && viewOver(pageHere, land, screen))
+          }
+          onLeave={(view, isPageLeaving) => keepView(placeKey, view, pageHere, isPageLeaving)}
           onChange={(change) => {
             setMessage('');
             history.change(change);

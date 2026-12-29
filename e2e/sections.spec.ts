@@ -3,13 +3,30 @@ import region from './regions/sample-region.json' with { type: 'json' };
 import { en as text } from '../src/text_resources/en';
 import { expect, test } from './fixtures';
 import { expectMarkers } from './markers';
-import { openSidebar } from './sidebar';
+import { openSidebar, unfoldSave } from './sidebar';
 
 const titles = [text.save.title, text.sidebar.markers, text.sidebar.about];
 const arrow = (page: Page, title: string) =>
   page.getByRole('button', { name: text.sidebar.toggleSection(title), exact: true });
 
+test('the save section starts folded on phones and tablets, until it is opened', async ({
+  page,
+  isMobile,
+}) => {
+  const save = page.getByRole('group', { name: text.save.title });
+  await openSidebar(page);
+  await expect(arrow(page, text.save.title)).toHaveAttribute('aria-expanded', String(!isMobile));
+  await expect(save).toBeVisible({ visible: !isMobile });
+  if (!isMobile) return;
+  await arrow(page, text.save.title).click();
+  await expect(save).toBeVisible();
+  await page.reload();
+  await openSidebar(page);
+  await expect(save).toBeVisible();
+});
+
 test('the arrow of a section folds it, and it stays so after a reload', async ({ page }) => {
+  await unfoldSave(page);
   const save = page.getByRole('group', { name: text.save.title });
   const fold = arrow(page, text.save.title);
   await openSidebar(page);
@@ -29,6 +46,7 @@ test('the arrow of a section folds it, and it stays so after a reload', async ({
 });
 
 test('folding every section keeps their headings and the markers', async ({ page }) => {
+  await unfoldSave(page);
   await openSidebar(page);
   for (const title of titles) await arrow(page, title).click();
   for (const title of titles)
@@ -39,6 +57,7 @@ test('folding every section keeps their headings and the markers', async ({ page
 });
 
 test('a folded save section opens while a file is dragged over the page', async ({ page }) => {
+  await unfoldSave(page);
   await openSidebar(page);
   await arrow(page, text.save.title).click();
   const dataTransfer = await page.evaluateHandle(() => {

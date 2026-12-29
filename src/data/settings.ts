@@ -39,6 +39,8 @@ export const settingsSchema = z.object({
   isSidebarHidden: z.boolean().catch(false),
   /** Parts of the sidebar that the player folded. What they do goes on as it was. */
   foldedSections: knownValues(SidebarSection),
+  /** Parts that start folded on this device, and that the player opened. */
+  openedSections: knownValues(SidebarSection),
   /**
    * What the legend hides, on the map and inside buildings: types hidden to make room on the map are still
    * wanted inside. Saved as what is hidden, so a type that is added later shows.

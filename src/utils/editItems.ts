@@ -10,22 +10,29 @@ import type {
   TerrainHouse,
   TerrainLoot,
   TerrainModel,
+  TerrainRail,
   TerrainRope,
   TerrainState,
   TerrainThing,
   TerrainTreeKind,
+  TerrainVehicle,
 } from '../data/terrainSchema';
 import { EditLayer } from '../enums/EditLayer';
 import type { EditItem, MapParts } from '../types/editItem';
 import type { Point } from '../types/geometry';
+import type { Land } from '../types/space';
+import { onLand } from './land';
+import { mouthOnLand, pairs } from './terrainShapes';
 import {
   inGroups,
   movedHouse,
+  movedRail,
   movedRope,
   movedSpot,
   movedState,
   movedThings,
   movedTree,
+  movedVehicle,
   movedWallTurn,
   shiftBetween,
   type Shift,
@@ -367,20 +374,109 @@ export const treeItems = (
   );
 };
 
+export const caveMouthItems = (caves: Terrain['caves'], land: Land): EditItem[] =>
+  withOwnKeys(
+    pairs(caves).map((cave, index) => {
+      const { turn, ...spot } = mouthOnLand(land, cave);
+      const placement: Placement = { ...spot, turn: cleanTurn(turn) };
+      return {
+        layer: EditLayer.CaveMouths,
+        key: `${cave.x},${cave.y}`,
+        placement,
+        name: String(index + 1),
+        look: 'mouth',
+        at: (to) => {
+          if (to === placement) return { caves: [cave] };
+          const { x, y, height = mouthOnLand(land, to).height, turn: turned = 0 } = to;
+          return { mouths: [{ x, y, height, turn: turned }] };
+        },
+      };
+    }),
+  );
+
+/** A track is moved as a whole, by the point in its middle. */
+export const railItems = (rails: readonly TerrainRail[], metresPerPixel: number): EditItem[] =>
+  withOwnKeys(
+    rails.map((rail, index) => {
+      const points = inGroups(rail, 3);
+      const [x = 0, y = 0, height = 0] = points[Math.floor(points.length / 2)] ?? [];
+      const placement: Placement = { x: Math.max(x, 0), y: Math.max(y, 0), height, turn: 0 };
+      return {
+        layer: EditLayer.Rails,
+        key: [...rail.slice(0, 3), ...rail.slice(-3)].join(','),
+        placement,
+        name: String(index + 1),
+        look: `rail-${index + 1}`,
+        at: (to) => ({
+          rails: [
+            to === placement ? rail : movedRail(shiftBetween(placement, to, metresPerPixel), rail),
+          ],
+        }),
+      };
+    }),
+  );
+
+/** Those without a shape of the game. Most vehicles are buildings. */
+export const vehicleItems = (vehicles: readonly TerrainVehicle[], land: Land): EditItem[] =>
+  withOwnKeys(
+    vehicles.map((vehicle) => {
+      const [x, y, , , turn] = vehicle.box;
+      const groundUnder = (spot: Point) => onLand(land, spot).y;
+      const placement: Placement = {
+        x,
+        y,
+        height: vehicle.height ?? groundUnder({ x, y }),
+        turn: cleanTurn(turn),
+      };
+      return {
+        layer: EditLayer.Buildings,
+        key: vehicle.box.join(','),
+        placement,
+        name: vehicle.kind,
+        look: vehicle.kind ?? 'vehicle',
+        at: (to) => {
+          if (to === placement) return { vehicles: [vehicle] };
+          const { height } = to;
+          const isOnLand =
+            height === undefined || Math.abs(height - groundUnder(to)) < GROUND_SLACK;
+          const shift = shiftBetween(placement, to, land.metresPerPixel);
+          return { vehicles: [movedVehicle(shift, vehicle, isOnLand ? undefined : height)] };
+        },
+      };
+    }),
+  );
+
 /** Everything of a 3D map that can be edited, apart from its markers. */
-export const terrainItems = ({
-  metresPerPixel,
-  houses,
-  burnable = [],
-  things = [],
-  forest = [],
-  models = [],
-}: Pick<
-  Terrain,
-  'metresPerPixel' | 'houses' | 'burnable' | 'things' | 'forest' | 'models'
->): EditItem[] => [
+export const terrainItems = (
+  {
+    metresPerPixel,
+    houses,
+    burnable = [],
+    things = [],
+    forest = [],
+    models = [],
+    caves,
+    rails,
+    vehicles,
+  }: Pick<
+    Terrain,
+    | 'metresPerPixel'
+    | 'houses'
+    | 'burnable'
+    | 'things'
+    | 'forest'
+    | 'models'
+    | 'caves'
+    | 'rails'
+    | 'vehicles'
+  >,
+  land: Land,
+): EditItem[] => [
   ...buildingItems(houses, metresPerPixel),
+  ...vehicleItems(vehicles, land),
   ...burnableItems(burnable, metresPerPixel),
+  ...caveMouthItems(caves, land),
+  ...railItems(rails, metresPerPixel),
   ...thingItems(things, models, metresPerPixel),
   ...treeItems(forest, metresPerPixel),
 ];
