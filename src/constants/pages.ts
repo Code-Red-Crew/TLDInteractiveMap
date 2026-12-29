@@ -1,6 +1,12 @@
 /** Where `index.html` gets its description and the links to the pages of the regions. */
 export const SITE_SUMMARY_SLOT = '<!-- site summary -->';
 
+/**
+ * Names of the list of pages for search engines. Google can go on saying that it could not fetch an address, without
+ * trying it again, so the list has a second name to give to Google. The first is the one that others look for.
+ */
+export const SITEMAP_FILES = ['sitemap.xml', 'sitemap_index.xml'] as const;
+
 /** Look of the legal notice. It has no stylesheet or fonts of its own to load. The colours are those of `global.css`. */
 export const LEGAL_PAGE_STYLE = `
   :root { color-scheme: dark; background: #161d22; color: #e4ddcf; font: 1rem/1.6 system-ui, sans-serif; }

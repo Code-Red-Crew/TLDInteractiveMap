@@ -1,4 +1,5 @@
 import region from './regions/sample-region.json' with { type: 'json' };
+import { SITEMAP_FILES } from '../src/constants/pages';
 import { SITE_URL } from '../src/constants/url';
 import { pagesText } from '../src/text_resources/pages';
 import { selectionSearch } from '../src/utils/selection';
@@ -101,6 +102,18 @@ test('the sitemap lists pages that exist', async ({ page, baseURL }) => {
     const html = await (await page.request.get(url.replace(SITE_URL, baseURL ?? ''))).text();
     expect(html).toContain(`<link rel="canonical" href="${url}"`);
   }
+});
+
+test('the sitemap has a second name for Google', async ({ page }) => {
+  const [first, second] = await Promise.all(
+    SITEMAP_FILES.map(async (file) => {
+      const response = await page.request.get(file);
+      expect(response.headers()['content-type']).toContain('xml');
+      return response.text();
+    }),
+  );
+  expect(second).toContain('<urlset');
+  expect(second).toBe(first);
 });
 
 test.describe('without JavaScript', () => {
