@@ -53,6 +53,9 @@ export interface SceneViewProps {
   goOn?: (view: OrbitView, land: Land) => OrbitView;
   /** For rooms: which of their walls are low. */
   walls?: WallView;
+  /** That it is not finished. Shown on every visit until the player closes it. */
+  showWarning: boolean;
+  onHideWarning: () => void;
   showHint: boolean;
   onHideHint: () => void;
   onSelect: (marker: Marker) => void;
@@ -92,6 +95,8 @@ export function SceneView({
   showTrees = true,
   goOn,
   walls = WallView.Full,
+  showWarning,
+  onHideWarning,
   showHint,
   onHideHint,
   onSelect,
@@ -255,12 +260,23 @@ export function SceneView({
           </p>
         )}
       </div>
-      {showHint && !message && !card && (
-        <p className="terrain-hint">
-          {text.terrain.hint}
-          <CloseButton label={text.terrain.hideHint} onClick={onHideHint} />
-        </p>
-      )}
+      <div className="terrain-notes">
+        {showWarning && (
+          <p className="terrain-warning">
+            <span>
+              <strong>{text.terrain.inProgress}</strong>
+              {text.terrain.warning}
+            </span>
+            <CloseButton label={text.terrain.hideWarning} onClick={onHideWarning} />
+          </p>
+        )}
+        {showHint && !message && !card && (
+          <p className="terrain-hint">
+            {text.terrain.hint}
+            <CloseButton label={text.terrain.hideHint} onClick={onHideHint} />
+          </p>
+        )}
+      </div>
       {card && <div className="terrain-card">{card}</div>}
     </section>
   );

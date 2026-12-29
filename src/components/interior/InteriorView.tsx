@@ -72,6 +72,8 @@ interface InteriorViewProps {
   onToggle3D: () => void;
   walls: WallView;
   onChangeWalls: (walls: WallView) => void;
+  showWarning: boolean;
+  onHideWarning: () => void;
   showHint: boolean;
   onHideHint: () => void;
   onLeave: () => void;
@@ -109,6 +111,8 @@ export function InteriorView({
   onToggle3D,
   walls,
   onChangeWalls,
+  showWarning,
+  onHideWarning,
   showHint,
   onHideHint,
   onLeave,
@@ -179,6 +183,8 @@ export function InteriorView({
                   y,
                   name: text.terrain.stairsTo(nameOf(to), levelOf(to) < levelOf(floor.id)),
                 }))}
+                showWarning={showWarning}
+                onHideWarning={onHideWarning}
                 showHint={showHint}
                 onHideHint={onHideHint}
                 onSelect={onSelect}

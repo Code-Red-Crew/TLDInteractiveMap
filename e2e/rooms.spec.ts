@@ -102,3 +102,18 @@ test('shows all levels of a cave as one in 3D', async ({ page }) => {
   await choice(text.interior.allLevels).check();
   await expect(rooms(page).locator('.terrain-picture')).toBeVisible();
 });
+
+test('says that the 3D view is in progress until that is closed', async ({ page }) => {
+  await page.goto(inside);
+  await openRooms(page);
+  const notice = rooms(page).getByText(text.terrain.warning);
+  await expect(notice).toBeVisible();
+  await rooms(page).getByRole('button', { name: text.terrain.hideWarning }).click();
+  await expect(notice).toHaveCount(0);
+  // Not on another floor either, but on the next visit.
+  await sheet(page).getByRole('radio', { name: text.interior.kinds[FloorKind.Loft] }).check();
+  await expect(rooms(page).locator('.terrain-picture')).toBeVisible();
+  await expect(notice).toHaveCount(0);
+  await page.reload();
+  await expect(notice).toBeVisible();
+});

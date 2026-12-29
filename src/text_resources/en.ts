@@ -132,6 +132,11 @@ export const en = {
       '3D map. Move it with the arrow keys, turn and tilt it with Shift and the arrow keys, zoom with + and -.',
     hint: 'Drag to move. Turn and tilt with the right mouse button, or with two fingers.',
     hideHint: 'Hide this tip',
+    /** Stands in front of `warning`. */
+    inProgress: 'In progress',
+    warning:
+      'We are still working on the 3D view. Some places may be unfinished, and some models or markers may be missing or in the wrong spot.',
+    hideWarning: 'Hide this notice',
     topView: 'Look from above or from the side',
     /** On the button that goes to the next one. By `WallView`. */
     walls: {

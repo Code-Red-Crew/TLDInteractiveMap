@@ -147,6 +147,8 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   });
   const searchIndex = useSearchIndex();
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
+  // Not kept: the notice about the 3D view is there again on the next visit.
+  const [isWarningHidden, setWarningHidden] = useState(false);
   const [showRoutes, setShowRoutes] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -623,6 +625,8 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             shownPlace={shownPlace}
             routes={showRoutes ? routes : []}
             areas={showAreas ? areas : []}
+            showWarning={!isWarningHidden}
+            onHideWarning={() => setWarningHidden(true)}
             showHint={settings.showTerrainHint}
             onHideHint={() => changeSettings({ showTerrainHint: false })}
             onSelect={(marker) => select(region.id, marker.id)}
@@ -786,6 +790,8 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           onToggle3D={() => changeSettings({ is3D: !settings.is3D })}
           walls={settings.walls}
           onChangeWalls={(walls) => changeSettings({ walls })}
+          showWarning={!isWarningHidden}
+          onHideWarning={() => setWarningHidden(true)}
           showHint={settings.showTerrainHint}
           onHideHint={() => changeSettings({ showTerrainHint: false })}
           onLeave={leaveBuilding}

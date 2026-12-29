@@ -73,21 +73,31 @@
   gap: var(--map-gap);
 }
 
-.terrain-hint {
+/* The notice that the 3D view is not finished, and the tip on how to move. */
+.terrain-notes {
   position: absolute;
   bottom: var(--map-gap);
   left: 50%;
   z-index: 1000;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  box-sizing: border-box;
+  gap: 0.5rem;
   width: max-content;
   /* Clear of the world map on the left and the buttons on the right. */
   max-width: calc(100% - 23rem);
-  margin: 0;
-  padding-left: 0.9rem;
   translate: -50%;
+}
+
+.terrain-warning,
+.terrain-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  margin: 0;
+  padding-block: 0.2rem;
+  padding-left: 0.9rem;
   /* Indoors it lies on paper, whose own text is dark. */
   color: var(--text);
   background: var(--ink);
@@ -95,7 +105,16 @@
   font-size: 0.9rem;
 }
 
-.terrain-hint .close-button {
+.terrain-warning {
+  border-left: 4px solid var(--flare);
+}
+
+.terrain-warning strong {
+  margin-right: 0.6rem;
+  color: var(--flare);
+}
+
+.terrain-notes .close-button {
   flex-shrink: 0;
   width: var(--control);
   height: var(--control);
@@ -142,7 +161,8 @@
     height: calc(100% - var(--panel-header));
   }
 
-  .terrain-hint {
+  .terrain-notes {
+    align-items: start;
     top: calc(2 * var(--control) + 3 * var(--map-gap));
     bottom: auto;
     left: var(--map-gap);
@@ -189,7 +209,12 @@
 }
 
 @media (max-width: 700px) {
-  .interior-sheet .terrain-hint {
+  /* One at a time: there is little room. */
+  .terrain-warning + .terrain-hint {
+    display: none;
+  }
+
+  .interior-sheet .terrain-notes {
     top: var(--map-gap);
     left: calc(var(--control) + 2 * var(--map-gap));
     max-width: calc(100% - 2 * var(--control) - 4 * var(--map-gap));
