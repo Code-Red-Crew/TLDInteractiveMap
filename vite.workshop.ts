@@ -13,12 +13,15 @@ import {
   pictureSource,
   readEdits,
   readExportedTrails,
+  readInterior,
+  readRegion,
   siteEdits,
   type DataFolder,
   type EditedKind,
 } from './vite.edits.ts';
 
-const { editsFileSchema, EditedFile, isTrailEdit, TRAIL_PICTURES, WORKSHOP_PATH } = siteEdits;
+const { editsFileSchema, EditedFile, insideList, isTrailEdit, TRAIL_PICTURES, WORKSHOP_PATH } =
+  siteEdits;
 const MAX_BODY_BYTES = 20_000_000;
 
 async function readBody(request: IncomingMessage): Promise<Buffer> {
@@ -62,6 +65,11 @@ function writePicture(folder: DataFolder, id: string, name: string, body: Buffer
   writeFileSync(`${target}/made-from.txt`, `${pictureSource(folder, id)}\n`);
 }
 
+const idsIn = ({ data }: DataFolder, kind: EditedKind) =>
+  readdirSync(`${data}/${kind}`)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => file.slice(0, -'.json'.length));
+
 const fileTypes: Record<string, string> = {
   json: 'application/json',
   svg: 'image/svg+xml',
@@ -79,6 +87,7 @@ const answer = (response: ServerResponse, status: number, content: unknown) => {
  * What the workshop needs of the development server; the built site has none of it:
  * - `GET source/<regions|interiors>/<id>`: the exported file and its edits, as they are on the disk
  * - `GET interiors`: the ids of all buildings
+ * - `GET insides`: every inside, with the markers that have it
  * - `GET file/<path inside public/>`: an exported file, without its edits
  * - `PUT edits/<regions|interiors>/<id>`: saves the edits
  * - `PUT picture/<id>/<name>`: saves a picture of the map with other trails, after the edits
@@ -104,13 +113,21 @@ export function workshop(folders: readonly DataFolder[]): Plugin {
     configureServer(server) {
       const handle = async (request: IncomingMessage, response: ServerResponse) => {
         if (/^\/interiors(?:\?|$)/.test(request.url ?? '') && request.method === 'GET') {
-          const ids = folders.flatMap(({ data }) => readdirSync(`${data}/interiors`));
+          const ids = folders.flatMap((folder) => idsIn(folder, EditedFile.Interiors));
+          return answer(response, 200, ids);
+        }
+        if (/^\/insides(?:\?|$)/.test(request.url ?? '') && request.method === 'GET') {
           return answer(
             response,
             200,
-            ids
-              .filter((file) => file.endsWith('.json'))
-              .map((file) => file.slice(0, -'.json'.length)),
+            insideList(
+              folders.flatMap((folder) =>
+                idsIn(folder, EditedFile.Regions).map((id) => readRegion(folder, id)),
+              ),
+              folders.flatMap((folder) =>
+                idsIn(folder, EditedFile.Interiors).map((id) => readInterior(folder, id)),
+              ),
+            ),
           );
         }
         const [, action, rest = ''] =

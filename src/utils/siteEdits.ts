@@ -13,6 +13,7 @@ export {
   staleInInterior,
   staleInRegion,
 } from './applyEdits';
+export { insideList } from './insideList';
 export { interiorIdsOf } from './regionFiles';
 export { allTileSrcs } from './tiles';
 export { editedTrails, isTrailEdit, readTrails, staleTrailEdits, withTrails } from './trails';

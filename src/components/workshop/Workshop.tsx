@@ -1,8 +1,12 @@
 import { useState } from 'react';
+import * as z from 'zod';
+import { INSIDES_OPEN_KEY } from '../../constants/workshop';
 import type { Route } from '../../data/progress';
 import { EditedFile } from '../../enums/EditedFile';
+import { useSessionState } from '../../hooks/useSessionState';
 import { workshopText as text } from '../../text_resources/workshop';
 import { Button } from '../ui/Button';
+import { InsidePanel } from './InsidePanel';
 import { WorkshopDialog } from './WorkshopDialog';
 import '../../styles/workshop.css';
 
@@ -23,10 +27,13 @@ interface WorkshopProps {
 /** Developer tool to move, turn, add and remove what is on the open map or floor, and to edit routes. */
 export function Workshop({ region, inside, routeStore }: WorkshopProps) {
   const [isOpen, setOpen] = useState(false);
+  const [isListOpen, setListOpen] = useSessionState(INSIDES_OPEN_KEY, z.boolean(), false);
 
   return (
     <div className="workshop-entry">
       <Button onClick={() => setOpen(true)}>{text.open}</Button>
+      <Button onClick={() => setListOpen(!isListOpen)}>{text.insides.title}</Button>
+      {isListOpen && <InsidePanel onClose={() => setListOpen(false)} />}
       {isOpen && (
         <WorkshopDialog
           kind={inside ? EditedFile.Interiors : EditedFile.Regions}

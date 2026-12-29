@@ -3,6 +3,16 @@ import { EditLayer } from '../enums/EditLayer';
 /** Where the development server answers the workshop, under the address of the site. */
 export const WORKSHOP_PATH = '__workshop/';
 
+/** Where the browser tab keeps what the list of insides shows, and whether it is open. */
+export const INSIDES_KEY = 'workshop.insides';
+export const INSIDES_OPEN_KEY = 'workshop.insides-open';
+
+/** How the export names insides that stand open on the map. */
+export const ON_MAP_PREFIX = 'open-';
+
+/** Stands for no choice in a dropdown. */
+export const ALL_OPTION = 'all';
+
 /** A marker this near to the ground, in metres, is on it: its height is not written down. */
 export const GROUND_SLACK = 0.05;
 
