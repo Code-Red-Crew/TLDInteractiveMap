@@ -4,7 +4,7 @@ import { PREVIEW_IMAGE, SITE_SUMMARY_SLOT } from '../constants/pages';
 import { SITE_URL } from '../constants/url';
 import { MarkerType } from '../enums/MarkerType';
 import { pagesText } from '../text_resources/pages';
-import { regionPage, sitemap, withSiteSummary } from './searchPages';
+import { regionPage, sitemap, textSitemap, withSiteSummary } from './searchPages';
 
 const html = readFileSync('index.html', 'utf8');
 const lake = {
@@ -91,4 +91,8 @@ test('lists the map image of a region in the sitemap', () => {
 test('lists the home page and every region in the sitemap', () => {
   const urls = [...sitemap([lake]).matchAll(/<loc>(.+?)<\/loc>/g)].map(([, url]) => url);
   expect(urls).toEqual([SITE_URL, lakeUrl]);
+});
+
+test('lists the same pages as plain text', () => {
+  expect(textSitemap([lake])).toBe(`${SITE_URL}\n${lakeUrl}\n`);
 });
