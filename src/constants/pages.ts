@@ -1,6 +1,12 @@
 /** Where `index.html` gets its description and the links to the pages of the regions. */
 export const SITE_SUMMARY_SLOT = '<!-- site summary -->';
 
+/**
+ * Names of the list of pages for search engines. Google can go on saying that it could not fetch an address, without
+ * trying it again, so the list has a second name to give to Google. The first is the one that others look for.
+ */
+export const SITEMAP_FILES = ['sitemap.xml', 'sitemap_index.xml'] as const;
+
 /** The picture for shared links in `index.html`. The pages of the regions show their map instead. */
 export const PREVIEW_IMAGE = {
   src: 'social-preview.jpg',
