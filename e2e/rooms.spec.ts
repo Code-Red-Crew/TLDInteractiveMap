@@ -47,6 +47,8 @@ test('changes floors in 3D', async ({ page }) => {
 test('opens what is in a room with a click', async ({ page }) => {
   await page.goto(inside);
   await openRooms(page);
+  // On a phone, the notice lies over the stove.
+  await rooms(page).getByRole('button', { name: text.terrain.hideWarning }).click();
   const floor = cabin.floors.find(({ id }) => id === FloorKind.Ground);
   const stove = floor?.markers.find(({ id }) => id === 'stove');
   const box = await rooms(page).locator('.terrain-host').boundingBox();
@@ -79,6 +81,7 @@ test('shows all levels of a cave as one in 3D', async ({ page }) => {
   const choice = (name: string) => sheet(page).getByRole('radio', { name });
   await expect(choice(text.interior.allLevels)).toHaveCount(0);
   await openRooms(page);
+  await rooms(page).getByRole('button', { name: text.terrain.hideWarning }).click();
   // What is on another level can be opened.
   await expect(choice(text.interior.allLevels)).toBeChecked();
   const cave = wholeCave(interiorSchema.parse(mine));
