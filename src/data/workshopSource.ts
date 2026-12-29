@@ -24,6 +24,7 @@ import { standingShapes } from '../utils/terrainShapes';
 import { paletteOf, type PaletteShape } from '../utils/shapeData';
 import type { Trail } from '../utils/trails';
 import { editsFileSchema, type Edit } from './editsSchema';
+import { insideListSchema, type ListedInside } from './insideListSchema';
 import type { Floor, Interior } from './interiorSchema';
 import { interiorSchema } from './interiorSchema';
 import { roomsSchema, type RoomsFile } from './roomsSchema';
@@ -217,6 +218,12 @@ export async function loadShapes({ kind, id }: ShapeSource): Promise<PaletteShap
 export async function loadInteriorIds(): Promise<string[]> {
   const response = await fetchFile(`${WORKSHOP_PATH}interiors`);
   return z.array(z.string()).parse(await response.json());
+}
+
+/** Every inside of all maps, and where it is. */
+export async function loadInsides(): Promise<ListedInside[]> {
+  const response = await fetchFile(`${WORKSHOP_PATH}insides`);
+  return insideListSchema.parse(await response.json());
 }
 
 /** Sends something to the development server. Throws with its answer when it refuses. */

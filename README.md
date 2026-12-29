@@ -61,7 +61,7 @@ Click the **cube** at the top right of a map to see it in 3D: hills, cliffs, tre
 
 ![The plan of the Camp Office turns into a 3D room, its walls become low, and the loft opens](docs/images/room-3d.gif)
 
-It works inside too. Open a building, cave or vehicle and click the cube there. One button makes the walls high or low, so that you can see what is behind them.
+It works inside too. Open a building, cave or vehicle and click the cube there. One button makes the walls high or low, so that you can see what is behind them. A cave with several levels is shown as one, and the buttons on the right show one level alone.
 
 The models are simplified drawings made for this map, so they don't look exactly like the game. Some may be in the wrong place or missing. If you find one, please tell us with **send feedback**. The 3D map needs a browser with WebGL 2; the flat map always works.
 

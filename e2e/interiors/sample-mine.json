@@ -1,0 +1,47 @@
+{
+  "id": "sample-mine",
+  "pixelsPerMetre": 10,
+  "rooms": "interiors/sample-mine/rooms.json",
+  "floors": [
+    {
+      "id": "level-1",
+      "kind": "level-1",
+      "plan": {
+        "src": "interiors/sample-cabin/basement.svg",
+        "width": 400,
+        "height": 400
+      },
+      "at": [0, 12, 0],
+      "stairs": [],
+      "markers": [
+        {
+          "id": "lantern",
+          "type": "supplies",
+          "name": "Lantern",
+          "x": 200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "kind": "level-2",
+      "plan": {
+        "src": "interiors/sample-cabin/basement.svg",
+        "width": 400,
+        "height": 400
+      },
+      "at": [50, 0, 10],
+      "stairs": [],
+      "markers": [
+        {
+          "id": "ore-cart",
+          "type": "supplies",
+          "name": "Ore cart",
+          "x": 200,
+          "y": 200
+        }
+      ]
+    }
+  ]
+}

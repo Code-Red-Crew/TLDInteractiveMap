@@ -13,6 +13,11 @@ const floorSchema = z.strictObject({
     width: z.number().int().positive(),
     height: z.number().int().positive(),
   }),
+  /**
+   * Of a level of a cave: metres to the east, up and to the south from the corner of the whole cave to that of this plan,
+   * so that all levels can be shown as one.
+   */
+  at: z.tuple([z.number().min(0), z.number().min(0), z.number().min(0)]).optional(),
   /** Ways to other floors, at the spot where they start on this one. */
   stairs: z.array(pointSchema.extend({ to: idSchema })),
   markers: z.array(markerSchema),

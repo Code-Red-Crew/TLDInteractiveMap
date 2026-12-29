@@ -17,3 +17,6 @@ export const STAIRS_SIDE_PART = 0.2;
 /** Lengths that a scale bar can show, from short to long. */
 export const SCALE_BAR_METRES = [0.5, 1, 2, 5, 10, 20, 50] as const;
 export const MAX_SCALE_BAR_PIXELS = 120;
+
+/** Stands for all levels of a cave where one of them can be chosen. No floor has this id. */
+export const ALL_LEVELS = 'all';

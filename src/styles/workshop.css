@@ -2,9 +2,92 @@
 .workshop-entry {
   position: fixed;
   bottom: var(--map-gap);
-  left: 50%;
+  /* In the middle without `translate`, which would hold the list of insides in this box. */
+  right: 0;
+  left: 0;
   z-index: 1002;
-  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  margin-inline: auto;
+}
+
+/* Over the sidebar, so that the page beside it shows the chosen inside. */
+.inside-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1003;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  width: min(22rem, 100vw);
+  padding: 0.75rem;
+  background: var(--ink);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.inside-panel > header,
+.inside-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inside-panel h2 {
+  margin: 0 auto 0 0;
+  font-size: 1.5rem;
+}
+
+.inside-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.inside-steps p {
+  margin: 0 0 0 auto;
+}
+
+.inside-panel > ul {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.inside-panel li button {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-bottom: 1px solid var(--ink-raised);
+  border-left: 4px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inside-panel li button:hover {
+  background: var(--ink-raised);
+}
+
+.inside-panel li button[aria-current] {
+  border-left-color: var(--flare);
+  background: var(--ink-raised);
+}
+
+.inside-panel li :is(span, small) {
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 dialog.workshop {
