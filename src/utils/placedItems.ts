@@ -80,6 +80,10 @@ export function partsOf(placed: readonly PlacedItem[]): MapParts {
     stairs: [],
     houses: [],
     burnable: [],
+    caves: [],
+    mouths: [],
+    rails: [],
+    vehicles: [],
     things: [],
     walls: [],
     trees: [],
@@ -94,6 +98,10 @@ export function partsOf(placed: readonly PlacedItem[]): MapParts {
     all.stairs.push(...(parts.stairs ?? []));
     all.houses.push(...(parts.houses ?? []));
     all.burnable.push(...(parts.burnable ?? []));
+    all.caves.push(...(parts.caves ?? []));
+    all.mouths.push(...(parts.mouths ?? []));
+    all.rails.push(...(parts.rails ?? []));
+    all.vehicles.push(...(parts.vehicles ?? []));
     all.things.push(...(parts.things ?? []));
     all.walls.push(...(parts.walls ?? []));
     all.trees.push(...(parts.trees ?? []));

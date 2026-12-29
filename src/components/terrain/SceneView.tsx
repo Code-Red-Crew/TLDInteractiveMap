@@ -9,7 +9,8 @@ import { WallView } from '../../enums/WallView';
 import { useHasPainted } from '../../hooks/useHasPainted';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
-import type { ClimbEnds, Land, OrbitView, SceneModel } from '../../types/space';
+import type { ClimbEnds, Land, OrbitView, Position3, SceneModel } from '../../types/space';
+import { sharePageView } from '../../utils/pageView';
 import { drawnMarkers } from '../../utils/drawnMarkers';
 import { ContourSpinner } from '../ui/ContourSpinner';
 import { CloseButton } from '../ui/CloseButton';
@@ -51,6 +52,8 @@ export interface SceneViewProps {
    * it in view.
    */
   goOn?: (view: OrbitView, land: Land) => OrbitView;
+  /** Where the open floor starts in a model of several. */
+  origin?: Position3;
   /** For rooms: which of their walls are low. */
   walls?: WallView;
   /** That it is not finished. Shown on every visit until the player closes it. */
@@ -94,6 +97,7 @@ export function SceneView({
   heights = NO_HEIGHTS,
   showTrees = true,
   goOn,
+  origin,
   walls = WallView.Full,
   showWarning,
   onHideWarning,
@@ -139,6 +143,17 @@ export function SceneView({
     // Only another model starts anew.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
+
+  useEffect(() => {
+    if (!scene || isCovered) return;
+    return sharePageView(() => {
+      const view = scene.controls()?.current();
+      if (!view || !origin) return view && { orbit: view };
+      const { x, y, z } = view.target;
+      const target = { x: x - origin.x, y: y - origin.y, z: z - origin.z };
+      return { orbit: { ...view, target } };
+    });
+  }, [scene, isCovered, origin]);
 
   const drawnBadges = useMemo(
     () =>

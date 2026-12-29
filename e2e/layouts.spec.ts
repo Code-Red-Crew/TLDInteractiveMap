@@ -9,7 +9,7 @@ import { mapStandsStill, modeTab } from './mapActions';
 import { sampleSave } from './gameSave';
 import { sampleMarker } from './markers';
 import links from './saveLinks/sample-region.json' with { type: 'json' };
-import { inSidebar } from './sidebar';
+import { inSidebar, unfoldSave } from './sidebar';
 
 const hatch = sampleMarker('storm-hatch');
 const layouts = (page: Page) =>
@@ -58,6 +58,8 @@ test('another floor and a reload keep the same inside', async ({ page }) => {
 });
 
 test.describe('with a save', () => {
+  test.beforeEach(({ page }) => unfoldSave(page));
+
   const card = (page: Page) => page.locator('.leaflet-popup-content');
   const openSave = async (page: Page, content: Parameters<typeof sampleSave>[0]) => {
     await inSidebar(page, async () => {

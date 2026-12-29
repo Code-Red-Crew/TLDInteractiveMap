@@ -10,4 +10,6 @@ test('opens every section to a player who never chose, or whose choice cannot be
 test('keeps the folded sections that it knows', () => {
   const saved = { foldedSections: ['gone', SidebarSection.GameSave] };
   expect(settingsSchema.parse(saved).foldedSections).toEqual([SidebarSection.GameSave]);
+  const opened = { openedSections: ['gone', SidebarSection.GameSave] };
+  expect(settingsSchema.parse(opened).openedSections).toEqual([SidebarSection.GameSave]);
 });

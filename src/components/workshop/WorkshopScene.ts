@@ -6,7 +6,7 @@ import { Axis } from '../../enums/Axis';
 import { EditLayer } from '../../enums/EditLayer';
 import { IconSize } from '../../enums/IconSize';
 import type { Point, Size } from '../../types/geometry';
-import type { Position3 } from '../../types/space';
+import type { Land, OrbitView, Position3 } from '../../types/space';
 import type { Workplace, WorkshopObject } from '../../types/workshop';
 import { metresAlong } from '../../utils/axes';
 import { joined } from '../../utils/applyEdits';
@@ -37,6 +37,9 @@ export interface Near {
   /** So many map pixels away is still near on the screen. */
   reach: number;
 }
+
+/** Where to look at first. Undefined: at all of it. */
+export type ViewStart = (land: Land, screen: Size) => OrbitView | undefined;
 
 export interface WorkshopHandlers {
   /** Undefined: a press beside everything. */
@@ -95,6 +98,8 @@ const listedLayers = [
   EditLayer.Markers,
   EditLayer.Buildings,
   EditLayer.Burnable,
+  EditLayer.CaveMouths,
+  EditLayer.Rails,
   EditLayer.Things,
   EditLayer.Walls,
 ];
@@ -135,8 +140,16 @@ export class WorkshopScene {
     this.handlers = handlers;
   }
 
-  /** Puts it into an element. `exported` is everything before any edit. Throws when this browser cannot draw it. */
-  attach(host: HTMLElement, exported: readonly WorkshopObject[], surface: TexImageSource) {
+  /**
+   * Puts it into an element. `exported` is everything before any edit. Starts with all of it in view, or with what
+   * `startAt` gives. Throws when this browser cannot draw it.
+   */
+  attach(
+    host: HTMLElement,
+    exported: readonly WorkshopObject[],
+    surface: TexImageSource,
+    startAt: ViewStart,
+  ) {
     const { land, background, hasHaze } = this.place;
     const [picture, overlayCanvas, handleCanvas] = [
       document.createElement('canvas'),
@@ -157,11 +170,17 @@ export class WorkshopScene {
     host.addEventListener('pointermove', this.handleMove, { capture: true });
     host.addEventListener('pointerup', this.handleUp, { capture: true });
     host.addEventListener('pointercancel', this.handleCancel, { capture: true });
-    const controls = new OrbitControls(host, land, {
-      onView: () => this.redraw(),
-      onClick: this.handleClick,
-      onHover: this.handleHover,
-    });
+    const screen = { width: Math.max(host.clientWidth, 1), height: Math.max(host.clientHeight, 1) };
+    const controls = new OrbitControls(
+      host,
+      land,
+      {
+        onView: () => this.redraw(),
+        onClick: this.handleClick,
+        onHover: this.handleHover,
+      },
+      startAt(land, screen),
+    );
     const resizes = new ResizeObserver(() => this.redraw());
     resizes.observe(host);
     this.stage = {
@@ -275,9 +294,9 @@ export class WorkshopScene {
   }
 
   private shapesOf(objects: readonly WorkshopObject[]): ShapeList {
-    const { land, models } = this.place;
+    const { land, models, decks } = this.place;
     return shapeList(objects, (mesh, { parts, placement }) => {
-      if (parts) addParts(mesh, parts(placement), { land, models });
+      if (parts) addParts(mesh, parts(placement), { land, models, decks });
     });
   }
 

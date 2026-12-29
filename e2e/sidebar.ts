@@ -26,3 +26,13 @@ export async function inSidebar(page: Page, action: () => Promise<void>) {
     await toggle.click();
   }
 }
+
+/** Opens the section for the game save, which starts folded on phones. The page remembers it. */
+export const unfoldSave = (page: Page) =>
+  inSidebar(page, async () => {
+    const arrow = page.getByRole('button', {
+      name: en.sidebar.toggleSection(en.save.title),
+      exact: true,
+    });
+    if ((await arrow.getAttribute('aria-expanded')) === 'false') await arrow.click();
+  });

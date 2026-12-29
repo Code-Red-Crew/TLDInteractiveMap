@@ -234,6 +234,17 @@ const vehicleSchema = z.strictObject({
   height: z.number().optional(),
 });
 
+/** The mouth of a cave that was put where it stands by hand: the others follow the land. */
+const mouthSchema = z.strictObject({
+  /** Map pixels. */
+  x: z.number(),
+  y: z.number(),
+  /** Of its ground, in metres. */
+  height: z.number(),
+  /** Degrees, clockwise. At 0 it opens to the south. */
+  turn: z.number(),
+});
+
 /** A track: x and y in map pixels and the height of its bed in metres, one point after the other. */
 const railSchema = z
   .array(z.number())
@@ -286,8 +297,9 @@ export const terrainSchema = z
     ropes: z.array(ropeSchema).optional(),
     /** By the ids of markers that are not on the land, such as those on a rock: their height over the sea in metres. */
     markerHeights: z.record(z.string(), z.number()).optional(),
-    /** Mouths of caves. */
+    /** Mouths of caves, which open downhill. */
     caves: pointList,
+    mouths: z.array(mouthSchema).optional(),
     /** Buildings that are no box, such as the dam. */
     blocks: z.array(outlineSchema),
     tunnels: z.array(outlineSchema),
@@ -337,5 +349,7 @@ export type TerrainBurnable = z.infer<typeof burnableSchema>;
 export type TerrainTreeKind = z.infer<typeof treeKindSchema>;
 export type TerrainHull = z.infer<typeof hullSchema>;
 export type TerrainHouse = z.infer<typeof houseSchema>;
+export type TerrainMouth = z.infer<typeof mouthSchema>;
+export type TerrainRail = z.infer<typeof railSchema>;
 export type TerrainVehicle = z.infer<typeof vehicleSchema>;
 export type TerrainOutline = z.infer<typeof outlineSchema>;
