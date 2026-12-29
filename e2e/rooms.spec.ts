@@ -1,11 +1,16 @@
 import type { Page } from '@playwright/test';
 import cabin from './interiors/sample-cabin.json' with { type: 'json' };
+import mine from './interiors/sample-mine.json' with { type: 'json' };
+import mineRooms from './public/interiors/sample-mine/rooms.json' with { type: 'json' };
 import region from './regions/sample-region.json' with { type: 'json' };
+import { interiorSchema } from '../src/data/interiorSchema';
+import { roomsSchema } from '../src/data/roomsSchema';
 import { FloorKind } from '../src/enums/FloorKind';
 import { en as text } from '../src/text_resources/en';
 import { flatLand, onLand } from '../src/utils/land';
 import { projection, startView } from '../src/utils/orbitView';
 import { selectionSearch } from '../src/utils/selection';
+import { inWholeCave, wholeCave, wholeCaveLand } from '../src/utils/wholeCave';
 import { expect, test } from './fixtures';
 
 // The view goes where it should be at once.
@@ -67,4 +72,33 @@ test('a building without rooms has only its plan', async ({ page }) => {
   await page.goto(selectionSearch(region.id, 'hillside-cave', { floorId: FloorKind.Ground }));
   await expect(sheet(page)).toBeVisible();
   await expect(sheet(page).getByRole('button', { name: text.terrain.rooms })).toHaveCount(0);
+});
+
+test('shows all levels of a cave as one in 3D', async ({ page }) => {
+  await page.goto(selectionSearch(region.id, 'buried-cache', { floorId: FloorKind.Level1 }));
+  const choice = (name: string) => sheet(page).getByRole('radio', { name });
+  await expect(choice(text.interior.allLevels)).toHaveCount(0);
+  await openRooms(page);
+  // What is on another level can be opened.
+  await expect(choice(text.interior.allLevels)).toBeChecked();
+  const cave = wholeCave(interiorSchema.parse(mine));
+  const cart = mine.floors[1]?.markers[0];
+  const box = await rooms(page).locator('.terrain-host').boundingBox();
+  if (!cave || !cart || !box) throw new Error('The sample mine has a cart on its second level');
+  const model = wholeCaveLand(cave, roomsSchema.parse(mineRooms).floors);
+  const [spot] = inWholeCave(cave, FloorKind.Level2, [cart]);
+  const at = spot && projection(startView(model, box), box).place(onLand(model, spot));
+  if (!at) throw new Error('The cart is not in view');
+  await page.mouse.click(box.x + at.x, box.y + at.y - 16);
+  await expect(sheet(page).locator('.marker-details')).toContainText(cart.name);
+  await expect(page).toHaveURL(/item=ore-cart/);
+  // It stays open when its level is shown alone, and is not there on another one.
+  await choice(text.interior.kinds[FloorKind.Level2]).check();
+  await expect(rooms(page).locator('.terrain-picture')).toBeVisible();
+  await expect(sheet(page).locator('.marker-details')).toContainText(cart.name);
+  await choice(text.interior.kinds[FloorKind.Level1]).check();
+  await expect(choice(text.interior.kinds[FloorKind.Level1])).toBeChecked();
+  await expect(sheet(page).locator('.marker-details')).toHaveCount(0);
+  await choice(text.interior.allLevels).check();
+  await expect(rooms(page).locator('.terrain-picture')).toBeVisible();
 });

@@ -10,6 +10,8 @@ export function addThing(
   models: readonly TerrainModel[] = [],
   /** `wallCode`, for what can be hidden as a wall. */
   wall = 0,
+  /** Metres to the east, up and to the south that all of its places are moved. */
+  [movedEast, higher, south]: readonly [number, number, number] = [0, 0, 0],
 ) {
   const model = models[of];
   if (!model) return;
@@ -41,11 +43,11 @@ export function addThing(
         const [u, v, w] = [(x * long) / 100, (y * high) / 100, (z * deep) / 100];
         // First around the axis to the south, then the one to the east, then the upright one.
         const [east, up] = [u * cosRoll - v * sinRoll, u * sinRoll + v * cosRoll];
-        const [over, south] = [up * cosPitch - w * sinPitch, up * sinPitch + w * cosPitch];
+        const [over, down] = [up * cosPitch - w * sinPitch, up * sinPitch + w * cosPitch];
         return {
-          x: left / 100 + east * cosYaw + south * sinYaw,
-          y: height / 100 + over,
-          z: top / 100 - east * sinYaw + south * cosYaw,
+          x: movedEast + left / 100 + east * cosYaw + down * sinYaw,
+          y: higher + height / 100 + over,
+          z: south + top / 100 - east * sinYaw + down * cosYaw,
         };
       },
       wall,

@@ -9,7 +9,7 @@ import { WallView } from '../../enums/WallView';
 import { useHasPainted } from '../../hooks/useHasPainted';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
-import type { ClimbEnds, SceneModel } from '../../types/space';
+import type { ClimbEnds, Land, OrbitView, SceneModel } from '../../types/space';
 import { drawnMarkers } from '../../utils/drawnMarkers';
 import { ContourSpinner } from '../ui/ContourSpinner';
 import { CloseButton } from '../ui/CloseButton';
@@ -46,6 +46,11 @@ export interface SceneViewProps {
   heights?: ReadonlyMap<string, number>;
   /** Leaves the trees of the model out when it is false. */
   showTrees?: boolean;
+  /**
+   * Where the view goes on when the model changes to another of the same place. Left out: a new model starts with all of
+   * it in view.
+   */
+  goOn?: (view: OrbitView, land: Land) => OrbitView;
   /** For rooms: which of their walls are low. */
   walls?: WallView;
   showHint: boolean;
@@ -85,6 +90,7 @@ export function SceneView({
   climbs = NO_CLIMBS,
   heights = NO_HEIGHTS,
   showTrees = true,
+  goOn,
   walls = WallView.Full,
   showHint,
   onHideHint,
@@ -112,14 +118,21 @@ export function SceneView({
   const [drawn, setDrawn] = useState<TerrainScene>();
   const isDrawn = scene !== undefined && drawn === scene;
 
+  const lastView = useRef<OrbitView>(undefined);
   useEffect(() => {
     if (!scene || !host.current) return;
     scene.attach(
       host.current,
       () => setRefused(scene),
       () => setDrawn(scene),
+      lastView.current && goOn?.(lastView.current, scene.land),
     );
-    return () => scene.detach();
+    return () => {
+      lastView.current = scene.controls()?.current();
+      scene.detach();
+    };
+    // Only another model starts anew.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 
   const drawnBadges = useMemo(

@@ -629,6 +629,8 @@ export const en = {
     back: (region: string) => `Back to ${region}`,
     close: 'Back to the map',
     floors: 'Floors',
+    /** Of a cave in 3D, instead of one of them. */
+    allLevels: 'All levels',
     stairsTo: (floor: string) => `Stairs: ${floor}`,
     planUpright: 'Turn plan upright',
     turnLeft: 'Turn plan left',

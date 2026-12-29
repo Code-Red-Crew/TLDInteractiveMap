@@ -68,9 +68,11 @@ export class OrbitControls {
   /** A spot over the land that was gone to, such as a body on a rock: the view stays with it while it is near. */
   private raised: Position3 | undefined;
 
-  constructor(element: HTMLElement, land: Land, handlers: OrbitHandlers) {
+  /** Starts with the whole map in view, or with `view`. */
+  constructor(element: HTMLElement, land: Land, handlers: OrbitHandlers, view?: OrbitView) {
     this.element = element;
     this.land = land;
+    this.view = view && withinLimits(view, land);
     this.handlers = handlers;
     const { signal } = this.listening;
     element.addEventListener('pointerdown', this.handleDown, { signal });

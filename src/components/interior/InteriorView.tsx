@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import { INDOOR_ICON_SIZE } from '../../constants/interiors';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ALL_LEVELS, INDOOR_ICON_SIZE } from '../../constants/interiors';
 import { PHONE_QUERY } from '../../constants/layout';
 import { FLOORS_PAN_PADDING_RIGHT } from '../../constants/map';
 import { TOOL_ICONS } from '../../constants/toolIcons';
@@ -15,6 +15,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { text } from '../../text_resources';
 import type { Editor } from '../../types/editor';
 import type { Inside } from '../../utils/interiors';
+import { inWholeCave, wholeCave } from '../../utils/wholeCave';
 import { KeepWhole } from '../map/KeepWhole';
 import { LootTable } from '../map/LootTable';
 import { MapView } from '../map/MapView';
@@ -121,7 +122,13 @@ export function InteriorView({
   const [rotation, setRotation] = useState(0);
   const { plan } = floor;
   const rooms = is3D ? interior.rooms : undefined;
-  const markers = shownOn(floor);
+  const whole = useMemo(() => wholeCave(interior), [interior]);
+  // In 3D, all levels of a cave are shown as one, or the one that the player chose alone.
+  const cave = rooms ? whole : undefined;
+  const [isAlone, setIsAlone] = useState(false);
+  const markers = cave
+    ? (isAlone ? [floor] : floors).flatMap((level) => inWholeCave(cave, level.id, shownOn(level)))
+    : shownOn(floor);
   const itemLoot = item?.loot === undefined ? undefined : loot[item.loot];
 
   // The keyboard goes on from here, not from the map behind.
@@ -152,20 +159,22 @@ export function InteriorView({
             <Suspense fallback={<SceneLoading />}>
               <RoomView
                 // Each floor starts with all of it in view.
-                key={floor.id}
+                key={cave ? interior.id : floor.id}
                 src={rooms}
                 buildingId={building.id}
                 floorId={floor.id}
-                plan={plan}
+                cave={cave}
+                isAlone={isAlone}
+                plan={cave?.size ?? plan}
                 pixelsPerMetre={interior.pixelsPerMetre}
                 markers={markers}
-                selected={item}
+                selected={cave ? markers.find(({ id }) => id === item?.id) : item}
                 highlightedIds={highlightedIds}
                 foundIds={foundIds}
                 emptyIds={emptyIds}
                 iconSize={INDOOR_ICON_SIZE[iconSize]}
                 groupMarkers={groupMarkers}
-                stairs={floor.stairs.map(({ to, x, y }) => ({
+                stairs={(cave ? [] : floor.stairs).map(({ to, x, y }) => ({
                   x,
                   y,
                   name: text.terrain.stairsTo(nameOf(to), levelOf(to) < levelOf(floor.id)),
@@ -273,13 +282,20 @@ export function InteriorView({
             <SegmentedField
               label={text.interior.floors}
               hideLabel
-              options={floors.map((other) => ({
-                id: other.id,
-                name: text.interior.kinds[other.kind],
-                detail: String(shownOn(other).length),
-              }))}
-              value={floor.id}
-              onChange={(floorId) => goTo(floorId)}
+              options={[
+                ...(cave ? [{ id: ALL_LEVELS, name: text.interior.allLevels }] : []),
+                ...floors.map((other) => ({
+                  id: other.id,
+                  name: text.interior.kinds[other.kind],
+                  detail: String(shownOn(other).length),
+                })),
+              ]}
+              value={cave && !isAlone ? ALL_LEVELS : floor.id}
+              onChange={(floorId) => {
+                setIsAlone(floorId !== ALL_LEVELS);
+                // The open marker stays when its own level is chosen.
+                if (floorId !== ALL_LEVELS && floorId !== floor.id) goTo(floorId);
+              }}
             />
           )}
         </div>
