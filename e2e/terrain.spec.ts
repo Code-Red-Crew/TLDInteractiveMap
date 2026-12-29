@@ -119,6 +119,7 @@ test('the flat map is where it was after a look at the 3D map', async ({ page })
 
 test('turns, tilts, zooms and shows the whole map again', async ({ page }) => {
   await openTerrain(page);
+  await button(page, text.terrain.hideWarning).click();
   await button(page, text.terrain.hideHint).click();
   // The button that was clicked last looks different, and lies over the picture.
   await button(page, text.terrain.fit).click();
@@ -256,6 +257,8 @@ test('looks inside a building and comes back to the 3D map', async ({ page }) =>
 
 test('stays open after a reload, without its tip once that was closed', async ({ page }) => {
   await openTerrain(page);
+  // On a phone, the tip comes after the notice.
+  await button(page, text.terrain.hideWarning).click();
   await expect(page.getByText(text.terrain.hint)).toBeVisible();
   await button(page, text.terrain.hideHint).click();
   await page.reload();

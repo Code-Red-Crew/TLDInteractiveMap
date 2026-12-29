@@ -382,3 +382,17 @@ test('redraws a trail of the map, and its pictures', async ({ page }) => {
     ['map', 'plain', 'surface'].map((name) => `/__workshop/picture/winding-river/${name}`),
   );
 });
+
+test('lists every inside, and opens them one after another', async ({ page }) => {
+  await page.goto(selectionSearch(region.id));
+  await page.getByRole('button', { name: text.insides.title }).click();
+  const list = page.getByRole('complementary', { name: text.insides.title });
+  await list.getByLabel(text.insides.search).fill('sample-');
+  await list.getByRole('button', { name: /sample-cabin/ }).click();
+  await expect(page.locator('.interior-sheet')).toBeVisible();
+  await expect(page).toHaveURL(/marker=lakeside-cabin/);
+  // The list stays, also when the page is loaded again.
+  await page.reload();
+  await expect(list.locator('[aria-current]')).toContainText('sample-cabin');
+  await expect(list.getByLabel(text.insides.search)).toHaveValue('sample-');
+});

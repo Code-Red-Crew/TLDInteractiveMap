@@ -45,9 +45,9 @@ export class TerrainScene {
 
   /**
    * Puts the map into an element. `onRefused` is called when this browser cannot draw it, or stops doing so, and `onDrawn`
-   * once it can be seen.
+   * once it can be seen. Starts with the whole map in view, or with `view`.
    */
-  attach(host: HTMLElement, onRefused: () => void, onDrawn: () => void) {
+  attach(host: HTMLElement, onRefused: () => void, onDrawn: () => void, view?: OrbitView) {
     const [picture, overlayCanvas] = [
       document.createElement('canvas'),
       document.createElement('canvas'),
@@ -67,14 +67,19 @@ export class TerrainScene {
     });
     host.append(picture, overlayCanvas);
     const overlay = new TerrainOverlay(overlayCanvas, this.land);
-    const controls = new OrbitControls(host, this.land, {
-      onView: (view) => {
-        host.style.setProperty('--map-rotation', `${-view.bearing}deg`);
-        this.redraw();
+    const controls = new OrbitControls(
+      host,
+      this.land,
+      {
+        onView: ({ bearing }) => {
+          host.style.setProperty('--map-rotation', `${-bearing}deg`);
+          this.redraw();
+        },
+        onClick: this.handleClick,
+        onHover: this.handleHover,
       },
-      onClick: this.handleClick,
-      onHover: this.handleHover,
-    });
+      view,
+    );
     const resizes = new ResizeObserver(() => this.redraw());
     resizes.observe(host);
     this.onFirstPicture = onDrawn;

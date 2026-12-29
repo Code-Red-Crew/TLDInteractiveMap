@@ -83,6 +83,8 @@ export const ROOM_COLORS = {
   pot: '#9a5f42',
   leaves: '#66794f',
   ground: '#8f8a81',
+  /** Levels of a cave under the one that is shown alone. */
+  groundBelow: '#bfb39d',
   groundFacets: ['#8f8a81', '#89847b', '#959087', '#8c877d'],
   rock: '#76736d',
   rockOther: '#6a6762',

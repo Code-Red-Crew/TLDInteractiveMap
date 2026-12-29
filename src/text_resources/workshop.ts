@@ -1,5 +1,6 @@
 import { EditKind } from '../enums/EditKind';
 import { EditLayer } from '../enums/EditLayer';
+import { InsideKind } from '../enums/InsideKind';
 import { TrailLook } from '../enums/TrailLook';
 import { WorkshopMode } from '../enums/WorkshopMode';
 import { WorkshopSurface } from '../enums/WorkshopSurface';
@@ -7,6 +8,36 @@ import { WorkshopSurface } from '../enums/WorkshopSurface';
 /** Text of the workshop. Kept apart from `en.ts` because it is for developers only, and not translated. */
 export const workshopText = {
   open: 'Open workshop',
+  insides: {
+    title: 'All insides',
+    search: 'Name, id or region',
+    kind: 'Kind',
+    kinds: {
+      [InsideKind.All]: 'All',
+      [InsideKind.Own]: 'Behind a door',
+      [InsideKind.OnMap]: 'Open on the map',
+    } satisfies Record<InsideKind, string>,
+    type: 'Type',
+    allTypes: 'All types',
+    region: 'Region',
+    allRegions: 'All regions',
+    previous: 'Previous',
+    next: 'Next',
+    count: (shown: number, all: number) => `${shown} of ${all}`,
+    loading: 'Loading the list...',
+    failed: 'The list could not be loaded. The console says why.',
+    where: (region: string, others: number) =>
+      others > 0 ? `${region} (+${others}: click again)` : region,
+    about: (type: string, floors: number, markers: number, has3D: boolean) =>
+      [
+        type,
+        floors > 1 && `${floors} floors`,
+        `${markers} ${markers === 1 ? 'marker' : 'markers'}`,
+        !has3D && 'no 3D',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+  },
   title: (place: string) => `Workshop: ${place}`,
   close: 'Close',
   loading: 'Loading the exported files...',
