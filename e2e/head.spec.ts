@@ -1,5 +1,7 @@
 import region from './regions/sample-region.json' with { type: 'json' };
 import { SITE_URL } from '../src/constants/url';
+import { MarkerType } from '../src/enums/MarkerType';
+import { en } from '../src/text_resources/en';
 import { pagesText } from '../src/text_resources/pages';
 import { selectionSearch } from '../src/utils/selection';
 import { expect, test } from './fixtures';
@@ -57,6 +59,7 @@ test('every region has a page for search engines, which opens its map', async ({
   expect(html).toContain(`<title>${title}</title>`);
   expect(html).toContain(description);
   expect(html).toContain(`<link rel="canonical" href="${SITE_URL}${region.id}/"`);
+  expect(html).toContain(`content="${SITE_URL}${region.image.src}"`);
 
   await expect(page).toHaveURL(new RegExp(`/TLDInteractiveMap/\\${selectionSearch(region.id)}$`));
   await expect(page).toHaveTitle(title);
@@ -77,6 +80,9 @@ test('the running app says what the page is and links to the regions', async ({ 
   await expect(
     page.getByText(pagesText.places(region.places.map(({ name }) => name))),
   ).toBeVisible();
+  // What is on the map, and where its exits lead.
+  await expect(page.locator('.about-map')).toContainText(`${en.types[MarkerType.Cave]} 1`);
+  await expect(page.getByText(pagesText.exits(['Mystery Lake', 'Sample Coast']))).toBeVisible();
 
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(pagesText.home.title);
@@ -116,5 +122,11 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.no-script')).toContainText(
       pagesText.places(region.places.map(({ name }) => name)),
     );
+    const picture = page.locator('.no-script img');
+    await expect(picture).toHaveAttribute('alt', pagesText.regionLink(region.name));
+    const response = await page.request.get(
+      new URL((await picture.getAttribute('src')) ?? '', page.url()).href,
+    );
+    expect(response.headers()['content-type']).toContain('image/');
   });
 });

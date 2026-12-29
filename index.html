@@ -13,6 +13,8 @@
       content="Fan-made interactive map for The Long Dark. Search and filter shelters, loot, plants and animals, look inside buildings and tick off what you have found."
     />
     <link rel="canonical" href="https://code-red-crew.github.io/TLDInteractiveMap/" />
+    <!-- Lets Google show a large picture of the map beside a result. -->
+    <meta name="robots" content="max-image-preview:large" />
     <meta name="theme-color" content="#161d22" />
     <!-- Raise ?v= when an icon changes: browsers keep icons apart from the page, by address. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -72,6 +74,11 @@
 
         .no-script a {
           color: inherit;
+        }
+
+        .no-script img {
+          max-width: 100%;
+          height: auto;
         }
       </style>
     </noscript>

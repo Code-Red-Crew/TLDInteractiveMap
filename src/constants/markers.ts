@@ -6,6 +6,21 @@ import { MarkerType } from '../enums/MarkerType';
 export const MARKER_GROUPS = Object.values(MarkerGroup);
 export const MARKER_TYPES = Object.values(MarkerType);
 
+/** What the text about a map counts: what players look for on a map, in this order. */
+export const SUMMARY_TYPES: readonly MarkerType[] = [
+  MarkerType.Building,
+  MarkerType.Cave,
+  MarkerType.Bunker,
+  MarkerType.SupplyCache,
+  MarkerType.Workbench,
+  MarkerType.Forge,
+  MarkerType.Firearm,
+  MarkerType.RopeClimb,
+  MarkerType.Wolf,
+  MarkerType.Bear,
+  MarkerType.Moose,
+];
+
 export const TYPE_GROUPS: Record<MarkerType, MarkerGroup> = {
   [MarkerType.Building]: MarkerGroup.Shelter,
   [MarkerType.Cave]: MarkerGroup.Shelter,

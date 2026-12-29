@@ -8,6 +8,11 @@ export interface RegionExit {
   leadsTo: readonly Connection[];
 }
 
+/** The names of the regions that exits lead to. Each name once. */
+export const namesBehind = (exits: readonly { leadsTo?: readonly Connection[] | undefined }[]) => [
+  ...new Set(exits.flatMap(({ leadsTo = [] }) => leadsTo.map(({ name }) => name))),
+];
+
 /**
  * The exit of the other region that the player comes out of: one that leads back to where they came from, by the
  * same way if there are several. Undefined when none does.

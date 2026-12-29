@@ -1,7 +1,7 @@
 interface AboutMapProps {
   description: string;
-  /** The names of the places on the open map. */
-  places?: string;
+  /** More about the open map, a paragraph each. */
+  details?: readonly string[];
   links: readonly { href: string; label: string }[];
 }
 
@@ -9,11 +9,13 @@ interface AboutMapProps {
  * What the site is, with links to the pages of the maps. Search engines read the page as it is once the app
  * has started, so they find those pages here.
  */
-export function AboutMap({ description, places, links }: AboutMapProps) {
+export function AboutMap({ description, details = [], links }: AboutMapProps) {
   return (
     <section className="about-map">
       <p>{description}</p>
-      {places && <p>{places}</p>}
+      {details.map((detail) => (
+        <p key={detail}>{detail}</p>
+      ))}
       <ul>
         {links.map(({ href, label }) => (
           <li key={href}>

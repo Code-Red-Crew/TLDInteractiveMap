@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { allRegions } from '../data/allFiles';
-import { arrivalExit, type RegionExit } from './connections';
+import { arrivalExit, namesBehind, type RegionExit } from './connections';
 
 const exit = (id: string, region: string, through: string[]): RegionExit => ({
   id,
@@ -42,4 +42,8 @@ test('every way between two published regions leads back', () => {
       }
     }
   }
+});
+
+test('names each region behind the exits once', () => {
+  expect(namesBehind([...exits, {}])).toEqual(['valley', 'lake']);
 });
