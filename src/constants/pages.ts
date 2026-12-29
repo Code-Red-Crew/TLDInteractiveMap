@@ -7,6 +7,9 @@ export const SITE_SUMMARY_SLOT = '<!-- site summary -->';
  */
 export const SITEMAP_FILES = ['sitemap.xml', 'sitemap_index.xml'] as const;
 
+/** The same pages as plain text, which Google reads too: an address on each line, without the map images. */
+export const TEXT_SITEMAP_FILE = 'sitemap.txt';
+
 /** The picture for shared links in `index.html`. The pages of the regions show their map instead. */
 export const PREVIEW_IMAGE = {
   src: 'social-preview.jpg',
