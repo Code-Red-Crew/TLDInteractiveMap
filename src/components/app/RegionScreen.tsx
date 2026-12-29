@@ -97,6 +97,7 @@ import { placedId, placedMarkers } from '../../utils/placedMarkers';
 import { expectFile } from '../../utils/fetchFile';
 import { randomGroupOf } from '../../utils/randomGroup';
 import { emptyContainers, regionInRun } from '../../utils/savedSpots';
+import { mapDetails } from '../../utils/mapDetails';
 import { chosenFile, droppedFile } from '../../utils/saveSource';
 import { saveText } from '../../utils/saveText';
 import type { SearchResult } from '../../utils/searchMap';
@@ -595,11 +596,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
         <SidebarFold {...fold(SidebarSection.About, text.sidebar.about)}>
           <AboutMap
             description={page.description}
-            places={
-              region.places.length > 0
-                ? text.pages.places(region.places.map(({ name }) => name))
-                : undefined
-            }
+            details={mapDetails(summary, regionData)}
             links={regions.map((region) => ({
               href: `${import.meta.env.BASE_URL}${region.id}/`,
               label: text.pages.regionLink(region.name),

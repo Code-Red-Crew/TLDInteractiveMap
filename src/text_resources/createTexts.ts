@@ -73,6 +73,11 @@ export function createTexts(locale: Locale, words: Words): TextResources {
       }),
       regionLink: (region) => fill(words.pages.regionLink, { region }),
       places: (names) => fill(words.pages.places, { names: names.join(', ') }),
+      exits: (names) => fill(words.pages.exits, { names: names.join(', ') }),
+      contents: (types) =>
+        fill(words.pages.contents, {
+          types: types.map(({ name, count }) => `${name} ${numbers.format(count)}`).join(', '),
+        }),
     },
     map: {
       ...words.map,

@@ -1,8 +1,9 @@
 // With the extensions: the build reads this file, see vite.config.ts.
-import { SITE_SUMMARY_SLOT } from '../constants/pages.ts';
+import { PREVIEW_IMAGE, SITE_SUMMARY_SLOT } from '../constants/pages.ts';
 import { SITE_URL } from '../constants/url.ts';
 import type { Region } from '../data/schema.ts';
 import { pagesText } from '../text_resources/pages.ts';
+import { namesBehind } from './connections.ts';
 
 type NamedRegion = Pick<Region, 'id' | 'name'>;
 type MappedRegion = Pick<Region, 'id' | 'image'>;
@@ -42,21 +43,34 @@ function breadcrumbs(region: NamedRegion): string {
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
-/** The home page with the title, description, address and place names of a region. */
+/** The home page with the title, description, address, map picture and place names of a region. */
 export function regionPage(
   html: string,
-  region: NamedRegion & Pick<Region, 'places' | 'markers'>,
+  region: NamedRegion & Pick<Region, 'image' | 'places' | 'markers'>,
 ): string {
   const { home } = pagesText;
   const page = pagesText.region(region.name, region.markers.length);
   const summary = `<p>${page.description}</p>`;
-  const places = pagesText.places(region.places.map(({ name }) => name));
+  const alt = pagesText.regionLink(region.name);
+  const { src, width, height } = region.image;
+  // Only seen without scripts. The page lies one folder below the images.
+  const picture = `<img src="../${src}" alt="${alt}" width="${width}" height="${height}" />`;
+  const places = region.places.map(({ name }) => name);
+  const neighbours = namesBehind(region.markers);
+  const details = [
+    ...(places.length > 0 ? [pagesText.places(places)] : []),
+    ...(neighbours.length > 0 ? [pagesText.exits(neighbours)] : []),
+  ].map((detail) => `<p>${detail}</p>`);
   return [
     [home.title, page.title] as const,
     [home.description, page.description] as const,
     [`"${SITE_URL}"`, `"${regionUrl(region)}"`] as const,
     ['</head>', `${breadcrumbs(region)}</head>`] as const,
-    ...(region.places.length > 0 ? [[summary, `${summary}<p>${places}</p>`] as const] : []),
+    [summary, [summary, picture, ...details].join('')] as const,
+    [`${SITE_URL}${PREVIEW_IMAGE.src}`, `${SITE_URL}${src}`] as const,
+    [PREVIEW_IMAGE.alt, alt] as const,
+    // The size of the shared picture. Left out for a map: its file can be smaller than the map.
+    ...PREVIEW_IMAGE.sizeTags.map((tag) => [tag, ''] as const),
   ].reduce((result, [from, to]) => replaceText(result, from, to), html);
 }
 

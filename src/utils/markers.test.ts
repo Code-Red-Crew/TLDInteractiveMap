@@ -9,6 +9,7 @@ import { SurvivalMode } from '../enums/SurvivalMode';
 import { MarkerGroup } from '../enums/MarkerGroup';
 import { RandomKind } from '../enums/RandomKind';
 import {
+  countTypes,
   markersInMode,
   markersOfTypes,
   hasRandomLoot,
@@ -87,4 +88,12 @@ test.each([
   ['no text', {}, false],
 ])('random loot: %s', (_, marker, isRandom) => {
   expect(hasRandomLoot(marker)).toBe(isRandom);
+});
+
+test('counts the markers of each type, in the order asked for', () => {
+  const types = [MarkerType.Bear, MarkerType.Safe, MarkerType.Cave];
+  expect(countTypes([cave, safe, cave], types)).toEqual([
+    { type: MarkerType.Safe, count: 1 },
+    { type: MarkerType.Cave, count: 2 },
+  ]);
 });

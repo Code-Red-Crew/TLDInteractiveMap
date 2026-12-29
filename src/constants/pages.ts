@@ -7,6 +7,16 @@ export const SITE_SUMMARY_SLOT = '<!-- site summary -->';
  */
 export const SITEMAP_FILES = ['sitemap.xml', 'sitemap_index.xml'] as const;
 
+/** The picture for shared links in `index.html`. The pages of the regions show their map instead. */
+export const PREVIEW_IMAGE = {
+  src: 'social-preview.jpg',
+  alt: 'A paper map of Mystery Lake with markers for shelters, wildlife and a route',
+  sizeTags: [
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+  ],
+} as const;
+
 /** Look of the legal notice. It has no stylesheet or fonts of its own to load. The colours are those of `global.css`. */
 export const LEGAL_PAGE_STYLE = `
   :root { color-scheme: dark; background: #161d22; color: #e4ddcf; font: 1rem/1.6 system-ui, sans-serif; }

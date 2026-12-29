@@ -12,6 +12,15 @@ export function typesInGroup(group: MarkerGroup): MarkerType[] {
   return MARKER_TYPES.filter((type) => TYPE_GROUPS[type] === group);
 }
 
+/** How many of the markers have each type, in the order of the types. Types that none has are left out. */
+export const countTypes = (
+  markers: readonly Pick<Marker, 'type'>[],
+  types: readonly MarkerType[],
+): { type: MarkerType; count: number }[] =>
+  types
+    .map((type) => ({ type, count: markers.filter((marker) => marker.type === type).length }))
+    .filter(({ count }) => count > 0);
+
 /** Types of the group that at least one of the markers has, in enum order. */
 export function typesInGroupWithMarkers(
   group: MarkerGroup,
