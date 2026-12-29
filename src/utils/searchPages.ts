@@ -74,6 +74,10 @@ export function regionPage(
   ].reduce((result, [from, to]) => replaceText(result, from, to), html);
 }
 
+/** The address of every page for search engines, one on each line. */
+export const textSitemap = (regions: readonly Pick<Region, 'id'>[]) =>
+  [SITE_URL, ...regions.map(regionUrl), ''].join('\n');
+
 /** The list of pages for search engines, with the map images for image search. */
 export function sitemap(regions: readonly MappedRegion[]): string {
   return [

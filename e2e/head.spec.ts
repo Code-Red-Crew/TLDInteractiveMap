@@ -1,5 +1,5 @@
 import region from './regions/sample-region.json' with { type: 'json' };
-import { SITEMAP_FILES } from '../src/constants/pages';
+import { SITEMAP_FILES, TEXT_SITEMAP_FILE } from '../src/constants/pages';
 import { SITE_URL } from '../src/constants/url';
 import { MarkerType } from '../src/enums/MarkerType';
 import { en } from '../src/text_resources/en';
@@ -120,6 +120,14 @@ test('the sitemap has a second name for Google', async ({ page }) => {
   );
   expect(second).toContain('<urlset');
   expect(second).toBe(first);
+});
+
+test('the sitemap is there as plain text too', async ({ page }) => {
+  const response = await page.request.get(TEXT_SITEMAP_FILE);
+  expect(response.headers()['content-type']).toContain('text/plain');
+  const urls = (await response.text()).trimEnd().split('\n');
+  const sitemap = await (await page.request.get(SITEMAP_FILES[0])).text();
+  expect(urls).toEqual([...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(([, url]) => url));
 });
 
 test.describe('without JavaScript', () => {

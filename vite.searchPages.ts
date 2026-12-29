@@ -1,9 +1,9 @@
 import type { Plugin } from 'vite';
 // With the extensions: see vite.config.ts.
-import { SITEMAP_FILES } from './src/constants/pages.ts';
+import { SITEMAP_FILES, TEXT_SITEMAP_FILE } from './src/constants/pages.ts';
 import { LEGAL_PATH } from './src/constants/url.ts';
 import { legalPage } from './src/utils/legalPage.ts';
-import { regionPage, sitemap, withSiteSummary } from './src/utils/searchPages.ts';
+import { regionPage, sitemap, textSitemap, withSiteSummary } from './src/utils/searchPages.ts';
 import type { DataFolder } from './vite.edits.ts';
 import { readRegions } from './vite.regionData.ts';
 
@@ -33,6 +33,7 @@ export function searchPages(folders: readonly DataFolder[]): Plugin {
       for (const fileName of SITEMAP_FILES) {
         this.emitFile({ type: 'asset', fileName, source: sitemap(regions) });
       }
+      this.emitFile({ type: 'asset', fileName: TEXT_SITEMAP_FILE, source: textSitemap(regions) });
       this.emitFile({ type: 'asset', fileName: `${LEGAL_PATH}index.html`, source: legalPage() });
     },
     configureServer(server) {
