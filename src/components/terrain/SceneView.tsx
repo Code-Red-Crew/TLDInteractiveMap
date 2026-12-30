@@ -56,9 +56,8 @@ export interface SceneViewProps {
   origin?: Position3;
   /** For rooms: which of their walls are low. */
   walls?: WallView;
-  /** That it is not finished. Shown on every visit until the player closes it. */
-  showWarning: boolean;
-  onHideWarning: () => void;
+  /** Notices with independent visibility and dismiss actions. */
+  warningMessages: readonly TerrainWarningMessage[];
   showHint: boolean;
   onHideHint: () => void;
   onSelect: (marker: Marker) => void;
@@ -75,6 +74,13 @@ export interface SceneViewProps {
   card: ReactNode;
   /** Controls and panels over the map. */
   children?: ReactNode;
+}
+
+export interface TerrainWarningMessage {
+  warning: string;
+  showInProgress: boolean;
+  showWarning: boolean;
+  onHideWarning: () => void;
 }
 
 /** A 3D picture with markers over it, its controls, and the card of the open marker. */
@@ -99,8 +105,7 @@ export function SceneView({
   goOn,
   origin,
   walls = WallView.Full,
-  showWarning,
-  onHideWarning,
+  warningMessages,
   showHint,
   onHideHint,
   onSelect,
@@ -276,14 +281,17 @@ export function SceneView({
         )}
       </div>
       <div className="terrain-notes">
-        {showWarning && (
-          <p className="terrain-warning">
-            <span>
-              <strong>{text.terrain.inProgress}</strong>
-              {text.terrain.warning}
-            </span>
-            <CloseButton label={text.terrain.hideWarning} onClick={onHideWarning} />
-          </p>
+        {warningMessages.map(
+          ({ warning, showInProgress, showWarning, onHideWarning }, index) =>
+            showWarning && (
+              <p className="terrain-warning" key={index}>
+                <span>
+                  {showInProgress && <strong>{text.terrain.inProgress}</strong>}
+                  {warning}
+                </span>
+                <CloseButton label={text.terrain.hideWarning} onClick={onHideWarning} />
+              </p>
+            ),
         )}
         {showHint && !message && !card && (
           <p className="terrain-hint">

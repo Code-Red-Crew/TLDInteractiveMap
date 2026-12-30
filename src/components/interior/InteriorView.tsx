@@ -26,6 +26,7 @@ import { IconButton } from '../ui/IconButton';
 import { CloseButton } from '../ui/CloseButton';
 import { SegmentedField } from '../ui/SegmentedField';
 import { SceneLoading } from '../terrain/SceneLoading';
+import type { TerrainWarningMessage } from '../terrain/SceneView';
 import { DoorLink } from './DoorLink';
 import { IndoorList } from './IndoorList';
 import { ScaleBar } from './ScaleBar';
@@ -72,8 +73,7 @@ interface InteriorViewProps {
   onToggle3D: () => void;
   walls: WallView;
   onChangeWalls: (walls: WallView) => void;
-  showWarning: boolean;
-  onHideWarning: () => void;
+  warningMessages: readonly TerrainWarningMessage[];
   showHint: boolean;
   onHideHint: () => void;
   onLeave: () => void;
@@ -111,8 +111,7 @@ export function InteriorView({
   onToggle3D,
   walls,
   onChangeWalls,
-  showWarning,
-  onHideWarning,
+  warningMessages,
   showHint,
   onHideHint,
   onLeave,
@@ -183,8 +182,7 @@ export function InteriorView({
                   y,
                   name: text.terrain.stairsTo(nameOf(to), levelOf(to) < levelOf(floor.id)),
                 }))}
-                showWarning={showWarning}
-                onHideWarning={onHideWarning}
+                warningMessages={warningMessages}
                 showHint={showHint}
                 onHideHint={onHideHint}
                 onSelect={onSelect}

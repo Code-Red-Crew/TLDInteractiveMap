@@ -48,7 +48,9 @@ test('opens what is in a room with a click', async ({ page }) => {
   await page.goto(inside);
   await openRooms(page);
   // On a phone, the notice lies over the stove.
-  await rooms(page).getByRole('button', { name: text.terrain.hideWarning }).click();
+  await rooms(page)
+    .getByRole('button', { name: text.terrain.hideWarning })
+    .click();
   const floor = cabin.floors.find(({ id }) => id === FloorKind.Ground);
   const stove = floor?.markers.find(({ id }) => id === 'stove');
   const box = await rooms(page).locator('.terrain-host').boundingBox();
@@ -81,7 +83,9 @@ test('shows all levels of a cave as one in 3D', async ({ page }) => {
   const choice = (name: string) => sheet(page).getByRole('radio', { name });
   await expect(choice(text.interior.allLevels)).toHaveCount(0);
   await openRooms(page);
-  await rooms(page).getByRole('button', { name: text.terrain.hideWarning }).click();
+  await rooms(page)
+    .getByRole('button', { name: text.terrain.hideWarning })
+    .click();
   // What is on another level can be opened.
   await expect(choice(text.interior.allLevels)).toBeChecked();
   const cave = wholeCave(interiorSchema.parse(mine));
@@ -109,9 +113,11 @@ test('shows all levels of a cave as one in 3D', async ({ page }) => {
 test('says that the 3D view is in progress until that is closed', async ({ page }) => {
   await page.goto(inside);
   await openRooms(page);
-  const notice = rooms(page).getByText(text.terrain.warning);
+  const notice = rooms(page).getByText(text.terrain.warningMessages[0]!.warning);
   await expect(notice).toBeVisible();
-  await rooms(page).getByRole('button', { name: text.terrain.hideWarning }).click();
+  await rooms(page)
+    .getByRole('button', { name: text.terrain.hideWarning })
+    .click();
   await expect(notice).toHaveCount(0);
   // Not on another floor either, but on the next visit.
   await sheet(page).getByRole('radio', { name: text.interior.kinds[FloorKind.Loft] }).check();
