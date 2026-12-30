@@ -49,7 +49,9 @@ test('opens what is in a room with a click', async ({ page }) => {
   await openRooms(page);
   // On a phone, the notice lies over the stove.
   await rooms(page)
-    .getByRole('button', { name: text.terrain.hideWarning })
+    .locator('.terrain-warning')
+    .filter({ hasText: text.terrain.warningMessages[0]!.warning })
+    .getByRole('button', { name: text.terrain.hideWarning, exact: true })
     .click();
   const floor = cabin.floors.find(({ id }) => id === FloorKind.Ground);
   const stove = floor?.markers.find(({ id }) => id === 'stove');
@@ -84,7 +86,9 @@ test('shows all levels of a cave as one in 3D', async ({ page }) => {
   await expect(choice(text.interior.allLevels)).toHaveCount(0);
   await openRooms(page);
   await rooms(page)
-    .getByRole('button', { name: text.terrain.hideWarning })
+    .locator('.terrain-warning')
+    .filter({ hasText: text.terrain.warningMessages[0]!.warning })
+    .getByRole('button', { name: text.terrain.hideWarning, exact: true })
     .click();
   // What is on another level can be opened.
   await expect(choice(text.interior.allLevels)).toBeChecked();
@@ -110,19 +114,30 @@ test('shows all levels of a cave as one in 3D', async ({ page }) => {
   await expect(rooms(page).locator('.terrain-picture')).toBeVisible();
 });
 
-test('says that the 3D view is in progress until that is closed', async ({ page }) => {
+test('terrain warnings can be closed independently', async ({ page }) => {
   await page.goto(inside);
   await openRooms(page);
-  const notice = rooms(page).getByText(text.terrain.warningMessages[0]!.warning);
-  await expect(notice).toBeVisible();
-  await rooms(page)
-    .getByRole('button', { name: text.terrain.hideWarning })
+  const firstWarning = text.terrain.warningMessages[0]!.warning;
+  const secondWarning = text.terrain.warningMessages[1]!.warning;
+  const notices = rooms(page).locator('.terrain-warning');
+  await expect(notices).toHaveCount(2);
+  await expect(notices.filter({ hasText: firstWarning })).toBeVisible();
+  await expect(notices.filter({ hasText: secondWarning })).toBeVisible();
+  await notices
+    .filter({ hasText: firstWarning })
+    .getByRole('button', { name: text.terrain.hideWarning, exact: true })
     .click();
-  await expect(notice).toHaveCount(0);
-  // Not on another floor either, but on the next visit.
+  await expect(notices.filter({ hasText: firstWarning })).toHaveCount(0);
+  await expect(notices.filter({ hasText: secondWarning })).toBeVisible();
+  await notices
+    .filter({ hasText: secondWarning })
+    .getByRole('button', { name: text.terrain.hideWarning, exact: true })
+    .click();
+  await expect(notices).toHaveCount(0);
+  // Both remain hidden when changing floors, but return on the next visit.
   await sheet(page).getByRole('radio', { name: text.interior.kinds[FloorKind.Loft] }).check();
   await expect(rooms(page).locator('.terrain-picture')).toBeVisible();
-  await expect(notice).toHaveCount(0);
+  await expect(notices).toHaveCount(0);
   await page.reload();
-  await expect(notice).toBeVisible();
+  await expect(notices).toHaveCount(2);
 });
