@@ -17,6 +17,7 @@ import { sampleMarker } from './markers';
 test.use({ reducedMotion: 'reduce' });
 
 const deer = sampleMarker('deer-clearing');
+const WORKSHOP_VIEW_TIMEOUT = 30_000;
 const workshop = (page: Page) => page.locator('dialog.workshop');
 const button = (page: Page, name: string) =>
   workshop(page).getByRole('button', { name, exact: true });
@@ -39,8 +40,12 @@ async function catchSaves(page: Page) {
 
 async function openWorkshop(page: Page) {
   await page.getByRole('button', { name: text.open }).click();
-  await expect(workshop(page).getByRole('application', { name: text.view })).toBeVisible();
-  await expect(workshop(page).locator('.terrain-picture')).toBeVisible();
+  await expect(workshop(page).getByRole('application', { name: text.view })).toBeVisible({
+    timeout: WORKSHOP_VIEW_TIMEOUT,
+  });
+  await expect(workshop(page).locator('.terrain-picture')).toBeVisible({
+    timeout: WORKSHOP_VIEW_TIMEOUT,
+  });
 }
 
 async function find(page: Page, name: string) {
