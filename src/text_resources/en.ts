@@ -141,8 +141,7 @@ export const en = {
         showInProgress: true,
       },
       {
-        warning:
-          "If you're having trouble optimizing the 3D map, enable hardware acceleration in your browser",
+        warning: 'If the 3D map is lagging, enable hardware acceleration in your browser.',
         showInProgress: false,
       },
     ],
