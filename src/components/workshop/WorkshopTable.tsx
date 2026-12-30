@@ -1,9 +1,11 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
+import * as z from 'zod';
 import { DRAWING_COLOR_VALUES } from '../../constants/drawings';
 import { MIN_ROUTE_POINTS, ROUTE_DEFAULT_COLOR, ROUTE_WEIGHT } from '../../constants/routes';
 import {
   COPY_DISTANCE,
   FIRST_STEPS,
+  HIDDEN_TYPES_KEY,
   NUDGE,
   TRAIL_GLOW,
   TURN_NUDGE,
@@ -14,15 +16,17 @@ import type { Route } from '../../data/progress';
 import type { TrailPictures } from '../../data/trailPictures';
 import { EditKind } from '../../enums/EditKind';
 import { EditLayer } from '../../enums/EditLayer';
+import { MarkerType } from '../../enums/MarkerType';
 import { TrailLook } from '../../enums/TrailLook';
 import { WorkshopMode } from '../../enums/WorkshopMode';
 import { WorkshopSurface } from '../../enums/WorkshopSurface';
+import { useSessionState } from '../../hooks/useSessionState';
 import { useTrailPreview } from '../../hooks/useTrailPreview';
 import { useToggleSet } from '../../hooks/useToggleSet';
 import { workshopText as text } from '../../text_resources/workshop';
 import type { PlacedItem } from '../../types/editItem';
 import type { Point } from '../../types/geometry';
-import type { Position3 } from '../../types/space';
+import type { OrbitView, Position3 } from '../../types/space';
 import type { Workplace } from '../../types/workshop';
 import { createId } from '../../utils/createId';
 import {
@@ -73,6 +77,7 @@ import { ChangeList } from './ChangeList';
 import { ItemFinder } from './ItemFinder';
 import { LayerList } from './LayerList';
 import { MarkerFields } from './MarkerFields';
+import { MarkerTypeList } from './MarkerTypeList';
 import { NewMarkerForm, type MarkerStart } from './NewMarkerForm';
 import { PlacementFields } from './PlacementFields';
 import { RoutePanel } from './RoutePanel';
@@ -80,7 +85,7 @@ import { SnapFields } from './SnapFields';
 import { ShapePalette } from './ShapePalette';
 import { TrailPanel } from './TrailPanel';
 import type { WorkshopState } from './WorkshopEditor';
-import { WorkshopScene, type WorkshopHandlers } from './WorkshopScene';
+import { WorkshopScene, type ViewStart, type WorkshopHandlers } from './WorkshopScene';
 import { WorkshopViewport } from './WorkshopViewport';
 
 /** What the next press on the map puts there. */
@@ -99,6 +104,8 @@ interface WorkshopTableProps {
   pictures: TrailPictures | undefined;
   state: WorkshopState;
   hasRoutes: boolean;
+  startAt: ViewStart;
+  onLeave: (view: OrbitView, isPageLeaving: boolean) => void;
   onChange: (change: (state: WorkshopState) => WorkshopState) => void;
 }
 
@@ -115,6 +122,8 @@ export function WorkshopTable({
   pictures,
   state,
   hasRoutes,
+  startAt,
+  onLeave,
   onChange,
 }: WorkshopTableProps) {
   const { edits, routes } = state;
@@ -122,6 +131,18 @@ export function WorkshopTable({
   const [surface, setSurface] = useState(WorkshopSurface.Ground);
   const [areWallsLow, setWallsLow] = useState(true);
   const { selected: hidden, toggle: toggleHidden } = useToggleSet<EditLayer>([]);
+  const [hiddenTypes, setHiddenTypes] = useSessionState<readonly MarkerType[]>(
+    HIDDEN_TYPES_KEY,
+    z.array(z.enum(MarkerType)),
+    [],
+  );
+  const hiddenTypeSet = useMemo(() => new Set(hiddenTypes), [hiddenTypes]);
+  /** Single things, by their ids. */
+  const {
+    selected: hiddenIds,
+    toggle: toggleHiddenIds,
+    replace: replaceHiddenIds,
+  } = useToggleSet<string>([]);
   const [isSnapping, setSnapping] = useState(true);
   const [steps, setSteps] = useState<SnapSteps>(
     floorId === undefined ? FIRST_STEPS.region : FIRST_STEPS.floor,
@@ -186,7 +207,24 @@ export function WorkshopTable({
     () => lineSpots(inTrails ? editable.filter(({ id }) => id === openLineId) : editable),
     [inTrails, editable, openLineId],
   );
-  const mapObjects = useMemo(() => placed.map(objectOf), [placed]);
+  const markerCounts = useMemo(() => {
+    const all = new Map<MarkerType, number>();
+    for (const { item } of placed) {
+      if (item.marker) all.set(item.marker.type, (all.get(item.marker.type) ?? 0) + 1);
+    }
+    return all;
+  }, [placed]);
+  // What is hidden is not there for the view, so it cannot be chosen by accident. The chosen one is always shown.
+  const mapObjects = useMemo(
+    () =>
+      placed
+        .filter(
+          ({ id, item: { marker } }) =>
+            id === selectedId || !(hiddenIds.has(id) || (marker && hiddenTypeSet.has(marker.type))),
+        )
+        .map(objectOf),
+    [placed, selectedId, hiddenIds, hiddenTypeSet],
+  );
   const objects = useMemo(
     () =>
       inLines
@@ -686,6 +724,14 @@ export function WorkshopTable({
                     {chosenObject.abilities.copy && (
                       <Button onClick={copyChosen}>{text.copy}</Button>
                     )}
+                    <Button
+                      onClick={() => {
+                        toggleHiddenIds([chosen.id]);
+                        setSelectedId(undefined);
+                      }}
+                    >
+                      {text.hide}
+                    </Button>
                     <Button onClick={removeChosen}>{text.remove}</Button>
                     {chosen.isEdited && exportedItem && (
                       <Button
@@ -723,6 +769,14 @@ export function WorkshopTable({
               ) : (
                 <p>{text.nothingChosen}</p>
               )}
+              {hiddenIds.size > 0 && (
+                <>
+                  <Button onClick={() => replaceHiddenIds([])}>
+                    {text.showHidden(hiddenIds.size)}
+                  </Button>
+                  <p>{text.hiddenHint}</p>
+                </>
+              )}
             </section>
             <SnapFields
               isOn={isSnapping}
@@ -757,6 +811,9 @@ export function WorkshopTable({
           </>
         )}
         <LayerList counts={counts} hidden={hidden} onToggle={(layer) => toggleHidden([layer])} />
+        {markerCounts.size > 0 && (
+          <MarkerTypeList counts={markerCounts} hidden={hiddenTypeSet} onChange={setHiddenTypes} />
+        )}
         {counts.has(EditLayer.Walls) && (
           <CheckboxField checked={areWallsLow} onChange={() => setWallsLow(!areWallsLow)}>
             {text.lowWalls}
@@ -766,7 +823,14 @@ export function WorkshopTable({
         <p>{text.keys}</p>
       </div>
       <div className="workshop-view">
-        <WorkshopViewport scene={scene} exported={exported} content={content} handlers={handlers} />
+        <WorkshopViewport
+          scene={scene}
+          exported={exported}
+          content={content}
+          handlers={handlers}
+          startAt={startAt}
+          onLeave={onLeave}
+        />
         {(isPlacing || (inLines && isDrawing)) && (
           <div className="workshop-hint">
             <span role="status">{text.pickSpot}</span>

@@ -6,6 +6,7 @@ import type {
   TerrainTreeKind,
 } from '../data/terrainSchema';
 import { THING_NUMBERS, TREE_NUMBERS } from '../constants/terrainShapes';
+import { NOT_IN_PALETTE } from '../constants/workshop';
 import { EditLayer } from '../enums/EditLayer';
 import type { EditItem, MapParts } from '../types/editItem';
 import { inGroups, movedThings, shiftBetween } from './moveShapes';
@@ -123,7 +124,7 @@ export function paletteOf(
       if (!one) continue;
       add(item, () => one.standing, `${item.look}/standing`, false);
       add(item, () => one.burnt, `${item.look}/burnt`, false);
-    } else if (item.layer !== EditLayer.Names && item.layer !== EditLayer.Stairs) {
+    } else if (!NOT_IN_PALETTE.has(item.layer) && !whole().vehicles) {
       add(item, whole, item.look, true);
     }
   }

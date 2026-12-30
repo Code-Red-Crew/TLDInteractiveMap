@@ -65,6 +65,8 @@ import { LoadState } from '../../enums/LoadState';
 import { SearchResultKind } from '../../enums/SearchResultKind';
 import { useEditor } from '../../hooks/useEditor';
 import { useFileDrop } from '../../hooks/useFileDrop';
+import { COMPUTER_QUERY } from '../../constants/layout';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useGameSave } from '../../hooks/useGameSave';
 import { useProgress } from '../../hooks/useProgress';
 import { useRegionData } from '../../hooks/useRegionData';
@@ -137,6 +139,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   );
   const regionData = useRegionData(summary, owned);
   const canReadSaves = summary.saveLinksSrc !== undefined;
+  const isComputer = useMediaQuery(COMPUTER_QUERY);
   const gameSave = useGameSave(regionData.markers, regionData.interiors, summary.saveLinksSrc, {
     ...progress,
     markFound: (markerIds) => progress.markFound(summary.id, markerIds),
@@ -147,8 +150,13 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   });
   const searchIndex = useSearchIndex();
   const { editor, setEditor, isPicking, pickPoint } = useEditor();
-  // Not kept: the notice about the 3D view is there again on the next visit.
-  const [isWarningHidden, setWarningHidden] = useState(false);
+  // Not kept: terrain notices are there again on the next visit.
+  const [hiddenWarnings, setHiddenWarnings] = useState<ReadonlySet<number>>(() => new Set());
+  const warningMessages = text.terrain.warningMessages.map((message, index) => ({
+    ...message,
+    showWarning: !hiddenWarnings.has(index),
+    onHideWarning: () => setHiddenWarnings((hidden) => new Set(hidden).add(index)),
+  }));
   const [showRoutes, setShowRoutes] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -319,10 +327,14 @@ export function RegionScreen({ summary }: RegionScreenProps) {
     clearMarker();
     setEditor(next);
   };
+  // The game and its saves are on a computer: on phones and tablets the steps would only be in the way.
+  const startsFolded = (section: SidebarSection) =>
+    section === SidebarSection.GameSave && !isComputer;
   const toggleSection = (section: SidebarSection) =>
-    changeSettings(({ foldedSections }) => ({
-      foldedSections: [...toggled(new Set(foldedSections), [section])],
-    }));
+    changeSettings((before) => {
+      const list = startsFolded(section) ? 'openedSections' : 'foldedSections';
+      return { [list]: [...toggled(new Set(before[list]), [section])] };
+    });
   const closeEditor = () => setEditor({ kind: EditorKind.Closed });
 
   const openFromSearch = (result: SearchResult) => {
@@ -373,7 +385,9 @@ export function RegionScreen({ summary }: RegionScreenProps) {
   const fold = (section: SidebarSection, title: string) => ({
     section,
     title,
-    open: !settings.foldedSections.includes(section),
+    open: startsFolded(section)
+      ? settings.openedSections.includes(section)
+      : !settings.foldedSections.includes(section),
     onToggle: toggleSection,
   });
   // A file can still be dropped while it is folded: then it says what to do, or what went wrong.
@@ -625,8 +639,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
             shownPlace={shownPlace}
             routes={showRoutes ? routes : []}
             areas={showAreas ? areas : []}
-            showWarning={!isWarningHidden}
-            onHideWarning={() => setWarningHidden(true)}
+            warningMessages={warningMessages}
             showHint={settings.showTerrainHint}
             onHideHint={() => changeSettings({ showTerrainHint: false })}
             onSelect={(marker) => select(region.id, marker.id)}
@@ -790,8 +803,7 @@ export function RegionScreen({ summary }: RegionScreenProps) {
           onToggle3D={() => changeSettings({ is3D: !settings.is3D })}
           walls={settings.walls}
           onChangeWalls={(walls) => changeSettings({ walls })}
-          showWarning={!isWarningHidden}
-          onHideWarning={() => setWarningHidden(true)}
+          warningMessages={warningMessages}
           showHint={settings.showTerrainHint}
           onHideHint={() => changeSettings({ showTerrainHint: false })}
           onLeave={leaveBuilding}

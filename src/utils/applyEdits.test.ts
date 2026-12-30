@@ -9,6 +9,7 @@ import { terrainSchema, type Terrain } from '../data/terrainSchema';
 import { EditKind } from '../enums/EditKind';
 import { EditLayer } from '../enums/EditLayer';
 import { FloorShape } from '../enums/FloorShape';
+import { VehicleKind } from '../enums/VehicleKind';
 import {
   editedInterior,
   editedRegion,
@@ -276,4 +277,48 @@ test('edits of what is gone are found', () => {
   const gone = changed(EditLayer.Things, '1,2,3,0,0,0', { x: 1, y: 1 });
   const known = changed(EditLayer.Trees, '500,10,500', { x: 1, y: 1 });
   expect(staleInRegion(region, terrain, [gone, known])).toEqual([gone]);
+});
+
+test('moves cave mouths, tracks and vehicles, and leaves the others as they were exported', () => {
+  const map: Terrain = {
+    ...terrain,
+    caves: [100, 200, 300, 400],
+    rails: [
+      [10, 10, 5, 20, 10, 5, 30, 10, 6],
+      [50, 50, 1, 60, 50, 1],
+    ],
+    vehicles: [{ box: [500, 500, 6, 3, 20], kind: VehicleKind.Boat }],
+  };
+  const edits = [
+    changed(EditLayer.CaveMouths, '100,200', { x: 110, y: 205, height: 4, turn: 90 }),
+    // Ten pixels to the south, a metre up and a quarter turn around its middle.
+    changed(EditLayer.Rails, '10,10,5,30,10,6', { x: 20, y: 20, height: 6, turn: 90 }),
+    changed(EditLayer.Buildings, '500,500,6,3,20', { x: 600, y: 500, height: 99, turn: 30 }),
+  ];
+  expect(staleInRegion(region, map, edits)).toEqual([]);
+  expect(terrainSchema.parse(editedTerrain(map, region, edits))).toMatchObject({
+    caves: [300, 400],
+    mouths: [{ x: 110, y: 205, height: 4, turn: 90 }],
+    rails: [
+      [20, 10, 6, 20, 20, 6, 20, 30, 7],
+      [50, 50, 1, 60, 50, 1],
+    ],
+    vehicles: [{ box: [600, 500, 6, 3, 30], kind: VehicleKind.Boat, height: 99 }],
+  });
+});
+
+test('removes a cave mouth, and copies it', () => {
+  const map: Terrain = { ...terrain, caves: [100, 200] };
+  const target = { layer: EditLayer.CaveMouths, item: '100,200' } as const;
+  const gone: Edit = { kind: EditKind.Removed, ...target };
+  expect(editedTerrain(map, region, [gone]).caves).toEqual([]);
+  const to = { x: 5, y: 6, height: 7, turn: 8 };
+  const copy: Edit = {
+    kind: EditKind.Copied,
+    layer: target.layer,
+    item: 'copy',
+    copyOf: '100,200',
+    to,
+  };
+  expect(editedTerrain(map, region, [copy])).toMatchObject({ caves: [100, 200], mouths: [to] });
 });

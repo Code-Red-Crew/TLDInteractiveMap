@@ -6,11 +6,15 @@ import type {
   TerrainBurnable,
   TerrainHouse,
   TerrainLoot,
+  TerrainMouth,
+  TerrainRail,
   TerrainRope,
   TerrainThing,
   TerrainTreeKind,
+  TerrainVehicle,
 } from '../data/terrainSchema';
 import type { EditLayer } from '../enums/EditLayer';
+import type { Point } from './geometry';
 
 /** Parts of the site's files, as they are written there. */
 export interface MapParts {
@@ -21,6 +25,11 @@ export interface MapParts {
   stairs: Stairs[];
   houses: TerrainHouse[];
   burnable: TerrainBurnable[];
+  /** Cave mouths as they were exported, and those that were put somewhere by hand. */
+  caves: Point[];
+  mouths: TerrainMouth[];
+  rails: TerrainRail[];
+  vehicles: TerrainVehicle[];
   things: TerrainThing[];
   walls: RoomWall[];
   trees: TerrainTreeKind[];

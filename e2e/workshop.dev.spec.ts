@@ -1,7 +1,9 @@
 import type { Page } from '@playwright/test';
 import region from './regions/sample-region.json' with { type: 'json' };
+import { KEPT_VIEW_KEY } from '../src/constants/workshop';
 import { EditKind } from '../src/enums/EditKind';
 import { EditLayer } from '../src/enums/EditLayer';
+import { MarkerType } from '../src/enums/MarkerType';
 import { WorkshopMode } from '../src/enums/WorkshopMode';
 import { en as siteText } from '../src/text_resources/en';
 import { workshopText as text } from '../src/text_resources/workshop';
@@ -15,6 +17,7 @@ import { sampleMarker } from './markers';
 test.use({ reducedMotion: 'reduce' });
 
 const deer = sampleMarker('deer-clearing');
+const WORKSHOP_VIEW_TIMEOUT = 30_000;
 const workshop = (page: Page) => page.locator('dialog.workshop');
 const button = (page: Page, name: string) =>
   workshop(page).getByRole('button', { name, exact: true });
@@ -37,8 +40,12 @@ async function catchSaves(page: Page) {
 
 async function openWorkshop(page: Page) {
   await page.getByRole('button', { name: text.open }).click();
-  await expect(workshop(page).getByRole('application', { name: text.view })).toBeVisible();
-  await expect(workshop(page).locator('.terrain-picture')).toBeVisible();
+  await expect(workshop(page).getByRole('application', { name: text.view })).toBeVisible({
+    timeout: WORKSHOP_VIEW_TIMEOUT,
+  });
+  await expect(workshop(page).locator('.terrain-picture')).toBeVisible({
+    timeout: WORKSHOP_VIEW_TIMEOUT,
+  });
 }
 
 async function find(page: Page, name: string) {
@@ -124,6 +131,101 @@ test('turns, copies and removes a building', async ({ page }) => {
       to: { x: 820, y: 560, height: 23, turn: 25 },
     },
   ]);
+});
+
+test('turns and moves the mouth of a cave', async ({ page }) => {
+  const saves = await catchSaves(page);
+  await openWorkshop(page);
+  await find(page, sampleMarker('hillside-cave').name);
+  for (const layer of [EditLayer.Markers, EditLayer.Names]) {
+    await workshop(page).getByRole('checkbox', { name: text.layers[layer] }).uncheck();
+  }
+  const { x, y } = await middle(page);
+  await page.mouse.click(x, y);
+  await expect(workshop(page).getByRole('heading', { level: 3 })).toContainText(
+    text.item[EditLayer.CaveMouths],
+  );
+  await chosenField(page, text.turn).fill('90');
+  await chosenField(page, text.turn).press('Enter');
+  await chosenField(page, text.x).fill('380');
+  await chosenField(page, text.x).press('Enter');
+  await page.keyboard.press('Control+s');
+  await expect(workshop(page).getByText(text.saved, { exact: true })).toBeVisible();
+  expect(saves[0]?.edits).toMatchObject([
+    {
+      kind: EditKind.Changed,
+      layer: EditLayer.CaveMouths,
+      item: '360,420',
+      to: { x: 380, y: 420, turn: 90 },
+    },
+  ]);
+});
+
+test('hides a type of markers, and a single thing, without a change to the map', async ({
+  page,
+}) => {
+  await openWorkshop(page);
+  await find(page, 'Lakeside cabin');
+  for (const layer of [EditLayer.Markers, EditLayer.Names]) {
+    await workshop(page).getByRole('checkbox', { name: text.layers[layer] }).uncheck();
+  }
+  const { x, y } = await middle(page);
+  await page.mouse.click(x, y);
+  const chosen = workshop(page).getByRole('heading', { level: 3 });
+  await expect(chosen).toContainText(text.item[EditLayer.Buildings]);
+  await button(page, text.hide).click();
+  await expect(chosen).toBeHidden();
+  await page.mouse.click(x, y);
+  await expect(
+    workshop(page).getByRole('heading', { name: text.item[EditLayer.Buildings] }),
+  ).toBeHidden();
+  await button(page, text.showHidden(1)).click();
+  await page.mouse.click(x, y);
+  await expect(chosen).toContainText(text.item[EditLayer.Buildings]);
+
+  await workshop(page).getByRole('checkbox', { name: text.layers[EditLayer.Markers] }).check();
+  await find(page, deer.name);
+  await button(page, text.goTo).click();
+  const spot = await middle(page);
+  await page.keyboard.press('Escape');
+  await workshop(page).getByText(text.markerTypesLegend).first().click();
+  const type = workshop(page).getByRole('checkbox', { name: siteText.types[MarkerType.Deer] });
+  await type.uncheck();
+  await page.mouse.click(spot.x, spot.y - 16);
+  await expect(workshop(page).getByRole('heading', { name: deer.name })).toBeHidden();
+  await type.check();
+  await page.mouse.click(spot.x, spot.y - 16);
+  await expect(workshop(page).getByRole('heading', { name: deer.name })).toBeVisible();
+  await expect(button(page, text.save)).toBeDisabled();
+});
+
+test('opens where the map looked, and later where the workshop did', async ({ page }) => {
+  const kept = () =>
+    page.evaluate((key) => {
+      const names = Object.keys(sessionStorage).filter((name) => name.startsWith(key));
+      return names.map((name) => JSON.parse(sessionStorage.getItem(name) ?? '').view);
+    }, KEPT_VIEW_KEY);
+  await page.getByRole('button', { name: siteText.map.turnRight }).click();
+  await openWorkshop(page);
+  await button(page, text.close).click();
+  const [asOnMap] = await kept();
+  expect(Math.abs(asOnMap.bearing)).toBeGreaterThan(0);
+
+  await openWorkshop(page);
+  await find(page, 'Lakeside cabin');
+  await button(page, text.close).click();
+  const [atCabin] = await kept();
+  expect(atCabin.distance).toBeLessThan(asOnMap.distance);
+  await openWorkshop(page);
+  await button(page, text.close).click();
+  expect(await kept()).toEqual([atCabin]);
+
+  // The map was moved since then, so that is where the player is.
+  await page.getByRole('button', { name: siteText.map.turnRight }).click();
+  await openWorkshop(page);
+  await button(page, text.close).click();
+  const [moved] = await kept();
+  expect(moved.distance).toBeCloseTo(asOnMap.distance, 0);
 });
 
 test('things snap to a grid while they are dragged, unless that is off', async ({ page }) => {

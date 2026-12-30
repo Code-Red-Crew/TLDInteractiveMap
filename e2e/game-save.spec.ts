@@ -16,7 +16,9 @@ import { holdBack } from './holdBack';
 import { clickMarker, expectMarkers, onScreen, opacityAt, sampleMarker } from './markers';
 import region from './regions/sample-region.json' with { type: 'json' };
 import links from './saveLinks/sample-region.json' with { type: 'json' };
-import { inSidebar, openSidebar } from './sidebar';
+import { inSidebar, openSidebar, unfoldSave } from './sidebar';
+
+test.beforeEach(({ page }) => unfoldSave(page));
 
 const panel = (page: Page) => page.getByRole('group', { name: text.save.title });
 /** What the panel says about the save. After it can come that the folder was copied. */

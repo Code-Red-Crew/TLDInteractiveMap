@@ -9,6 +9,9 @@ export enum EditLayer {
   Buildings = 'buildings',
   /** Buildings that have burnt down in some runs. */
   Burnable = 'burnable',
+  /** Our own mouths of caves. Those among the shapes of the game are things. */
+  CaveMouths = 'cave-mouths',
+  Rails = 'rails',
   Things = 'things',
   Walls = 'walls',
   Trees = 'trees',

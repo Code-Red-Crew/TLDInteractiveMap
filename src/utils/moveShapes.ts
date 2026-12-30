@@ -12,8 +12,10 @@ import type {
   TerrainBox,
   TerrainHouse,
   TerrainHull,
+  TerrainRail,
   TerrainRope,
   TerrainState,
+  TerrainVehicle,
 } from '../data/terrainSchema';
 import type { Position3 } from '../types/space';
 
@@ -115,6 +117,26 @@ function movedBox(shift: Shift, [x, y, length, width, angle]: TerrainBox): Terra
     rounded(angle + shift.turn),
   ];
 }
+
+/** Each point is x and y in pixels with a height in metres. */
+export const movedRail = (shift: Shift, rail: TerrainRail): TerrainRail => {
+  const { metresPerPixel } = shift;
+  return inGroups(rail, 3).flatMap(([x = 0, y = 0, height = 0]) => {
+    const spot = movedSpot(shift, { x: x * metresPerPixel, y: height, z: y * metresPerPixel });
+    return [rounded(spot.x / metresPerPixel), rounded(spot.z / metresPerPixel), rounded(spot.y)];
+  });
+};
+
+/** Without a height it stands on the land, and leans as that does. */
+export const movedVehicle = (
+  shift: Shift,
+  { box, kind }: TerrainVehicle,
+  height: number | undefined,
+): TerrainVehicle => ({
+  box: movedBox(shift, box),
+  ...(kind && { kind }),
+  ...(height !== undefined && { height }),
+});
 
 const liftOf = ({ from, to }: Shift) => to.y - from.y;
 

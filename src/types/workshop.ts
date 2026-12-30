@@ -1,6 +1,6 @@
 import type { LayerAbilities } from '../constants/workshop';
 import type { Placement } from '../data/editsSchema';
-import type { TerrainModel } from '../data/terrainSchema';
+import type { TerrainModel, TerrainOutline } from '../data/terrainSchema';
 import type { EditLayer } from '../enums/EditLayer';
 import type { WorkshopSurface } from '../enums/WorkshopSurface';
 import type { EditItem, ItemMakers, MapParts } from './editItem';
@@ -32,6 +32,8 @@ export interface Workplace {
   size: Size;
   land: Land;
   models: TerrainModel[];
+  /** Where tracks need no supports: bridges. */
+  decks?: readonly TerrainOutline[];
   /** What is there but cannot be edited. */
   background: () => Float32Array;
   /** Trees that have a spot only, as in `terrainSchema`. */

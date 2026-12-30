@@ -28,6 +28,7 @@ import { PaperGrain } from './PaperGrain';
 import { RegionImage } from './RegionImage';
 import { RotationControls, type RotationButtons } from './RotationControls';
 import { SmoothZoom } from './SmoothZoom';
+import { ShareView } from './ShareView';
 import { StartView } from './StartView';
 import { TilesAhead } from './TilesAhead';
 
@@ -171,6 +172,7 @@ export function MapView({
       >
         <StartView image={image} position={startPosition} onLeave={onLeave} />
         <FitToContainer />
+        {!isCovered && <ShareView image={image} rotation={rotation} />}
         <PanLimits
           width={image.width}
           height={image.height}
